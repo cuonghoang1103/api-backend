@@ -1,0 +1,120 @@
+=== 121-1
+[vi]
+Dấu ngoặc nhọn trong `/loans/{id}` là một chỗ trống nằm *ngay trong đường dẫn*. Điền 7 vào đó, phần còn lại giữ nguyên, và đừng quên phương thức đứng trước: `GET /loans/7`.
+
+- `GET /loans?id=7`: nhìn hợp lý vì vẫn có chữ id và số 7. Nhưng đây là gọi tới `/loans`, một đường khác, thường trả danh sách. Tệ là nó có thể vẫn trả 200, chỉ là trả nhầm thứ.
+- `POST /loans/7`: đúng đường, sai phương thức. Nếu chỉ khai GET, Spring trả 405.
+- `GET /7`: thay cả đoạn đường dẫn thay vì thay mỗi chỗ trống.
+
+Muốn biết tham số nằm đâu, tìm dòng `in:` trong tài liệu OpenAPI. `in: path` là ngoặc nhọn, `in: query` là sau dấu hỏi, `in: header` là header. Phía Java tương ứng là `@PathVariable` và `@RequestParam`. Dùng nhầm hai annotation này là lỗi rất quen của người mới.
+
+[en]
+The braces in `/loans/{id}` mark a blank *inside the path itself*. Put 7 there, leave the rest alone, and keep the method in front: `GET /loans/7`.
+
+- `GET /loans?id=7` looks sensible, with an id and a 7 in it. But it calls `/loans`, a different route that usually returns a list. Worse, it may still answer 200 with the wrong thing.
+- `POST /loans/7` has the right path and the wrong method. If only GET is declared, Spring replies 405.
+- `GET /7` replaces a whole path segment rather than just the blank.
+
+To see where a parameter lives, find the `in:` line in the OpenAPI document. `in: path` means braces, `in: query` means after the question mark, `in: header` means a header. On the Java side these are `@PathVariable` and `@RequestParam`. Mixing up those two annotations is a classic beginner mistake.
+
+=== 121-2
+[vi]
+Dòng vào có hai phần khác kiểu: ô đầu là danh sách *bắt buộc*, nối bằng dấu phẩy; các ô sau là tên *đang có*. Hỏi "thiếu gì?" thì phải đi theo danh sách bắt buộc, và tra trong danh sách đang có. Đi ngược lại sẽ trả lời một câu khác: "thừa gì?".
+
+Bản đầu đi đúng chiều, chỉ là thấy thiếu rồi vẫn trả `"OK"`.
+[code]
+**Chạy tay** `id,days,label id label`: `id` có; `days` không có, trả `days` ngay. `label` chưa được xét tới, và đúng như vậy vì đề cần tên thiếu *đầu tiên* theo thứ tự khai báo.
+
+**Quên dấu** `!` thì `id,label id` ra `id`: báo thiếu đúng cái đang có. Còn so số lượng ("bắt buộc 2, có 2, ổn") thì lọt trường hợp hai trường nhưng sai tên. Ví dụ `id,label id name` đếm vẫn đủ hai.
+
+`contains` ở đây so nguyên tên, vì `present` là danh sách. Nếu bạn gọi `line.contains("id")` trên cả chuỗi thì `paid` cũng được tính là có `id`.
+
+**Đi làm** bạn hiếm khi tự viết phép kiểm này, thư viện đọc OpenAPI làm hộ. Nhưng hiểu nó giúp đọc được thông báo "required property 'label' not found". Và nhớ: `required` chỉ đòi trường *có mặt*, còn giá trị có được `null` không là luật khác.
+
+[en]
+The line has two parts in different formats: the first cell is the *required* list, joined by commas; the remaining cells are the names *present*. To ask "what is missing?" you walk the required list and look things up among those present. Walk the other way and you answer another question: "what is extra?".
+
+The starter walks the right way; it just returns `"OK"` even after spotting a gap.
+[code]
+**Trace** `id,days,label id label`: `id` is there; `days` is not, so return `days` at once. `label` is never examined, which is correct because the task wants the *first* missing name in declaration order.
+
+**Drop the** `!` and `id,label id` gives `id`, reporting the one that is there. Comparing counts ("2 required, 2 present, fine") lets the right number of wrong names through: `id,label id name` still counts two.
+
+`contains` compares whole names here because `present` is a list. Call `line.contains("id")` on the raw string and `paid` would count as `id`.
+
+**On the job** you rarely write this check; a library reads the OpenAPI file for you. Understanding it lets you read "required property 'label' not found". And remember that `required` only demands that a field be *present*. Whether its value may be `null` is a separate rule.
+
+=== 121-3
+[vi]
+Manh mối nằm ở `format: date`. Kiểu này theo thứ tự *năm, tháng, ngày*, tháng và ngày luôn đủ hai chữ số: ngày 3 tháng 2 năm 2030 là `2030-02-03`.
+
+- `2030-03-02`: đúng dạng, sai ngày. Nó là mùng 2 tháng 3. Máy không bắt được lỗi này vì chuỗi hoàn toàn hợp lệ.
+- `03/02/2030`: quen mắt với người Việt, nhưng người Mỹ đọc là 2 tháng 3. Chính vì vậy API không dùng.
+- `2030-02-03T08:00Z`: có thêm giờ, thuộc về `format: date-time`.
+
+Trong Java, `format: date` ứng với `LocalDate`, còn `date-time` ứng với `Instant` hoặc `OffsetDateTime`. Hạn trả theo ngày thì dùng `LocalDate`. Nếu cố nhét giờ vào, bạn sẽ phải trả lời câu "giờ của múi giờ nào?" cho một thứ vốn không có giờ.
+
+Khi viết ví dụ trong tài liệu API, hãy chọn ngày lớn hơn 12, như `2030-02-25`. Người đọc nhìn là biết ngay số nào là tháng.
+
+[en]
+The clue is `format: date`. Its order is *year, month, day*, with month and day always two digits, so February 3, 2030 is `2030-02-03`.
+
+- `2030-03-02` has the right shape and the wrong day: it is the 2nd of March. No validator catches it, since the string is perfectly valid.
+- `03/02/2030` reads as 3 February in many countries and as March 2 in the US. That is exactly why APIs avoid it.
+- `2030-02-03T08:00Z` carries a time and belongs to `format: date-time`.
+
+In Java, `format: date` maps to `LocalDate`, while `date-time` maps to `Instant` or `OffsetDateTime`. A due date counted in days is a `LocalDate`. Force a time into it and you must answer "in which zone?" for something that never had a time.
+
+When you write examples in API docs, choose a day above 12, such as `2030-02-25`. Readers then see immediately which number is the month.
+
+=== 121-4
+[vi]
+Số đầu dòng là mã *tài liệu hứa*, các số sau là mã *chạy thật*. Ta đi tìm lần đầu hai bên không khớp.
+
+Bản đầu có vòng lặp và phép so đúng, nhưng khi thấy lệch lại trả `"OK"`. Nói cách khác, máy dò có thấy lỗi mà không báo.
+[code]
+**Chạy tay** `200 404 400`: mã hứa là 200. Vị trí 1 là 404, khác, trả `404` và dừng. Mã 400 không được xét. Dòng `201 201 409`: vị trí 1 khớp, vị trí 2 lệch, ra `409`.
+
+**Các kiểu sai**
+- Trả mã cuối cùng: ca đầu ra `400`. Vẫn là một mã lệch thật, nhưng không phải lượt lệch *đầu tiên*, người gỡ lỗi sẽ mở nhầm lượt gọi.
+- Chỉ xem mã ngay sau mã hứa: `201 201 409` được `OK` oan.
+- Bắt đầu vòng lặp từ 0 thì không sai, chỉ thừa một lần so với chính nó.
+
+Có một điểm bài này cố ý làm đơn giản: tài liệu thật thường khai nhiều mã cho một thao tác, ví dụ 200, 400, 404. Khi đó bạn so với một `Set` thay vì một giá trị. Lúc viết OpenAPI, người ta hay chỉ khai 200 rồi quên các mã lỗi, và phía giao diện là nơi chịu hậu quả.
+
+[en]
+The first number is the status the *documentation promises*; the others are what *actually happened*. We look for the first mismatch.
+
+The starter has the right loop and comparison, but on a mismatch it returns `"OK"`. The detector sees the problem and does not report it.
+[code]
+**Trace** `200 404 400`: the promise is 200. Position 1 is 404, different, so return `404` and stop. The 400 is never looked at. For `201 201 409`, position 1 matches, position 2 does not, giving `409`.
+
+**Ways to get it wrong**
+- Returning the last status: the first input gives `400`. That is a real mismatch but not the *first* one, so whoever debugs opens the wrong call.
+- Checking only the status right after the promise: `201 201 409` gets an undeserved `OK`.
+- Starting the loop at 0 is not wrong, merely one pointless comparison with itself.
+
+This task simplifies one thing on purpose: real documents declare several statuses per operation, say 200, 400 and 404. You would then compare against a `Set` rather than one value. People writing OpenAPI often list 200 and forget the error codes, and it is the frontend that pays for it.
+
+=== 121-5
+[vi]
+Tài liệu nói `days` bắt buộc, máy chủ lại trả phiếu không có `days`. Hai bên nói khác nhau, và bạn *chưa biết bên nào sai*. Có thể máy chủ lỗi, có thể tài liệu đã cũ. Vì thế bước đầu là dựng một phép kiểm so phản hồi thật với schema: **kiểm hợp đồng** (contract test).
+
+- **Đổi giao diện**: thêm một câu `days ?? 0` cho khỏi vỡ. Trang chạy lại, còn lỗi nằm yên và lần sau hiện "0 ngày" cho người mượn.
+- **Tải lại trang**: may ra gặp phiếu khác có đủ trường.
+- **Đổi tên đường dẫn**: không liên quan, đường gọi vẫn đúng.
+
+Phép kiểm đỏ rồi thì cuộc nói chuyện với nhóm backend dễ hẳn: "đây là phản hồi, đây là hợp đồng, chỗ này lệch". Sửa xong, nó ở lại trong CI để lần sau lệch là biết ngay.
+
+Với Spring, tài liệu sinh từ mã (springdoc) giảm bớt chuyện hai bên lệch nhau, nhưng không xoá hẳn. Một trường khai bắt buộc mà lúc chạy mang `null` thì tài liệu vẫn đẹp như thường.
+
+[en]
+The document says `days` is required, and the server returns a ticket without it. The two disagree and you *do not yet know which one is wrong*. The server may have a bug, or the document may be stale. So the first step is a check that compares the real response with the schema: a **contract test**.
+
+- **Change UI**: add `days ?? 0` so nothing crashes. The page works again, the fault stays, and next time a borrower sees "0 days".
+- **Reload page** may just land on another ticket that has the field.
+- **Rename route** is unrelated; the route was right.
+
+With a red test in hand, talking to the backend team is easy: here is the response, here is the contract, this is where they differ. After the fix the test stays in CI and catches the next drift.
+
+In Spring, generating the document from code (springdoc) reduces such drift without removing it. A field declared required that turns out `null` at run time leaves the document looking as good as ever.

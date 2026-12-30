@@ -1,0 +1,132 @@
+=== 143-1
+[vi]
+Lúc nào thì câu "bạn đã mượn thành công" trở thành sự thật? Chỉ khi giao dịch đã chốt. Trước giây phút đó, hết thiết bị hay lỗi ràng buộc đều có thể huỷ tất cả. Vậy chọn **AFTER_COMMIT**.
+
+- `BEFORE_COMMIT`: rất sát rồi, nhưng chốt vẫn có thể thất bại ngay sau đó. Thư đã gửi thì không rút lại được.
+- `AFTER_ROLLBACK`: chạy khi *thất bại*, hợp để báo "rất tiếc, chưa mượn được".
+- `AFTER_COMPLETION`: chạy trong cả hai trường hợp, nên người bị huỷ cũng nhận thư chúc mừng.
+
+May là `@TransactionalEventListener` mặc định đã là AFTER_COMMIT. Còn `@EventListener` thường thì chạy ngay lúc phát sự kiện, giữa giao dịch, chính là lỗi trong đề.
+
+Một điều nên biết trước khi dùng: nếu hàm nghe ném lỗi sau commit, phiếu vẫn được lưu và người gọi không thấy gì cả. Chạy thử thì Spring chỉ ghi lỗi vào log. Hợp lý, vì thư hỏng không nên làm mất phiếu, nhưng bạn phải có cách nhận ra những thư chưa gửi.
+
+[en]
+When does "your loan is confirmed" become true? Only when the transaction has committed. Up to that instant a missing device or a constraint error can undo everything. So choose **AFTER_COMMIT**.
+
+- `BEFORE_COMMIT` is close, but the commit itself can still fail right afterwards. A sent message cannot be recalled.
+- `AFTER_ROLLBACK` runs on *failure*, good for "sorry, that did not go through".
+- `AFTER_COMPLETION` runs either way, so people whose loan was cancelled are congratulated too.
+
+Luckily AFTER_COMMIT is already the default of `@TransactionalEventListener`. A plain `@EventListener` runs the moment the event is published, inside the transaction, which is the bug in the story.
+
+One thing to know before using it: if the listener throws after the commit, the loan stays saved and the caller notices nothing. In our run Spring just logged the error. That makes sense, since a broken email should not lose a loan, but you need some way to spot the messages that were never sent.
+
+=== 143-2
+[vi]
+Dữ liệu đi theo cặp: `A C` là phiếu A đã lưu, `B R` là phiếu B bị huỷ. Phát sự kiện thì ai cũng phát, nhưng chỉ phiếu có `C` mới đáng nhận biên nhận. Vì đi theo cặp nên vòng lặp nhảy hai ô mỗi lần: `i` là mã, `i+1` là kết quả của chính mã đó.
+
+`StringJoiner` lo hai việc phiền phức: chỉ chèn dấu phẩy ở *giữa*, và khi chẳng có gì thì in giá trị đã dặn trước là `-`.
+[code]
+**Chạy tay** `A C B C`: i=0, A có C, thêm. i=2, B có C, thêm. Ra `A,B`. `A R B R`: không thêm gì, `-`.
+
+Bản đầu so với chữ `X`, thứ không bao giờ xuất hiện, nên dòng nào cũng in `-`.
+
+**Nhầm** `R` **với** `C` thì `A C B R` in `B`: gửi biên nhận cho đúng người bị huỷ. **Quên nhảy hai** (`i++`) thì ô kết quả cũng bị coi là mã; với `A C B R`, tới i=3 còn vượt khỏi mảng và nổ `ArrayIndexOutOfBoundsException`.
+
+**Đằng sau mô hình này:** mỗi cặp là một giao dịch độc lập. B bị huỷ không kéo A theo. Trong Spring cũng vậy, sự kiện gắn với giao dịch *đang chạy lúc nó được phát*, và chờ kết quả của riêng giao dịch đó.
+
+[en]
+The data comes in pairs: `A C` means loan A was committed, `B R` means loan B was rolled back. Every loan published an event, but only those with `C` deserve a receipt. Because of the pairs the loop moves two cells at a time: `i` is the ID and `i+1` is the outcome of that same ID.
+
+`StringJoiner` takes care of two nuisances: commas go only *between* items, and with nothing added it prints the value you set in advance, `-`.
+[code]
+**Trace** `A C B C`: at i=0 A has C, add it. At i=2 B has C, add it. The result is `A,B`. `A R B R` adds nothing, `-`.
+
+The starter compares with `X`, which never occurs, so every line prints `-`.
+
+**Mixing up** `R` **and** `C` makes `A C B R` print `B`: a receipt goes to precisely the person whose loan was cancelled. **Forgetting to jump by two** (`i++`) treats outcomes as IDs, and for `A C B R` the step i=3 runs off the array with an `ArrayIndexOutOfBoundsException`.
+
+**Behind the model:** each pair is an independent transaction. B's rollback does not drag A along. Spring behaves the same: an event is tied to the transaction *running when it was published* and waits for that transaction's outcome alone.
+
+=== 143-3
+[vi]
+Hàm nghe được dặn "chờ giao dịch chốt rồi chạy". Tác vụ nền phát sự kiện khi chẳng có giao dịch nào. Không có gì để chờ, và với `fallbackExecution=false` (mặc định), Spring bỏ qua luôn sự kiện. Không lỗi, không cảnh báo. Nguyên nhân: **thiếu giao dịch**.
+
+Đo thử hai cấu hình ngoài giao dịch: `false` thì hàm không chạy, `true` thì chạy ngay lập tức.
+
+- **Sai cổng**: sự kiện này đi trong bộ nhớ của ứng dụng, không qua mạng.
+- **Trùng mã**, **Đầy cache**: Spring không kiểm trùng sự kiện và cũng không cất nó vào cache.
+
+Có hai hướng sửa, chọn theo ý nghĩa chứ không theo độ ngắn. Nếu tác vụ nền có ghi dữ liệu, hãy cho nó `@Transactional`, sự kiện lại có mốc để chờ. Nếu nó thật sự không ghi gì, bật `fallbackExecution = true`.
+
+Lỗi này gặp nhiều nhất trong *test*: gọi hàm phát sự kiện mà quên giao dịch, rồi ngồi thắc mắc sao listener không chạy. Ngược lại, test có `@Transactional` thì cuối cùng rollback, nên AFTER_COMMIT cũng im lặng.
+
+[en]
+The listener was told "wait for the transaction to commit, then run". The background job publishes with no transaction at all. There is nothing to wait for, and with `fallbackExecution=false` (the default) Spring simply skips the event. No error, no warning. The cause: **no transaction**.
+
+We tried both settings outside a transaction: with `false` the method did not run, with `true` it ran immediately.
+
+- **Wrong port**: this event travels inside the application's memory, not over the network.
+- **Duplicate ID** and **Full cache**: Spring neither de-duplicates events nor stores them in a cache.
+
+There are two repairs; choose by meaning, not by length. If the job writes data, give it `@Transactional` and the event again has a commit to wait for. If it truly writes nothing, set `fallbackExecution = true`.
+
+You will meet this most often in *tests*: you call the publishing method without a transaction and wonder why the listener is silent. Conversely, a test annotated `@Transactional` rolls back at the end, so AFTER_COMMIT stays silent there too.
+
+=== 143-4
+[vi]
+Hai người gác cổng độc lập: một người hỏi "đã lưu chưa?", người kia hỏi "người ta có muốn nhận không?". Phải qua được *cả hai*. Chữ "cả hai" là `&&`.
+
+Bản đầu so kết quả với `R`, nên `C 1` lại bị `SKIP`, còn người bị huỷ thì được gửi.
+[code]
+**Lập bảng bốn dòng**, vì chỉ có hai cờ:
+- `C 1`: đạt cả hai, `SEND`.
+- `C 0`: đã lưu nhưng người ta không muốn, `SKIP`.
+- `R 1`: muốn nhận nhưng chưa có gì để báo, `SKIP`.
+- `R 0`: `SKIP`.
+
+**Đổi** `&&` **thành** `||` chỉ còn dòng cuối đúng là `SKIP`. Người đã tắt thông báo vẫn bị làm phiền, và người bị huỷ nhận tin vui. Khi có hai điều kiện đúng/sai, viết đủ bốn ca kiểm là phủ hết, chẳng có lý do gì để bỏ bớt.
+
+**Đi làm, nên hỏi thêm một câu:** cờ đồng ý đọc lúc nào? Nếu gói cờ vào sự kiện lúc phát, người dùng tắt thông báo sau đó vài giây vẫn nhận thư. Đọc lại ngay trước khi gửi thì sát ý họ hơn. Ngoài ra đừng gộp mọi loại thư vào một cờ: người ta tắt tin quảng cáo, nhưng thường vẫn muốn thư nhắc hạn trả.
+
+[en]
+Two independent gatekeepers: one asks "was it saved?", the other asks "do they want to hear?". You must pass *both*, and "both" is `&&`.
+
+The starter compares the outcome with `R`, so `C 1` is skipped while a cancelled loan gets a message.
+[code]
+**Write the four-line table**, since there are only two flags:
+- `C 1`: both pass, `SEND`.
+- `C 0`: saved, but they opted out, `SKIP`.
+- `R 1`: they want news, but there is none, `SKIP`.
+- `R 0`: `SKIP`.
+
+**With** `||` **instead of** `&&` only the last line is still `SKIP`. People who opted out are disturbed, and people whose loan failed get good news. With two yes/no conditions, four test inputs cover everything, so there is no excuse to leave one out.
+
+**One more question for real work:** when is the consent flag read? If it is packed into the event at publication, someone who opts out seconds later still gets the message. Reading it again just before sending is closer to what they want. Also, do not put every kind of mail behind one flag: people switch off promotions but usually still want due-date reminders.
+
+=== 143-5
+[vi]
+Tới lúc hàm nghe chạy, giao dịch cũ *đã commit xong* nhưng Spring chưa dọn hẳn nó đi. Hàm ghi nào "xin đi nhờ" sẽ lên một chuyến xe đã tới bến: không còn lần commit nào nữa. Dòng nhật ký cần chuyến riêng: **REQUIRES_NEW**.
+
+Đo với JPA, ghi qua một bean khác ngay sau commit, rồi đếm dòng:
+- `REQUIRES_NEW`: 1 dòng.
+- `SUPPORTS`: 0 dòng và *không báo lỗi gì*. `REQUIRED`, giá trị mặc định, cũng y vậy.
+- `NEVER`: ném `IllegalTransactionStateException`, vì nó vẫn thấy giao dịch cũ.
+- `NOT_SUPPORTED`: tạm gác giao dịch cũ và chạy không giao dịch, nên `persist` ném `TransactionRequiredException`.
+
+Đáng sợ nhất là hai kiểu im lặng: hàm chạy, log sạch, bảng trống. Vì hay nhầm nên Spring nay chặn sớm: đặt `@Transactional` mặc định thẳng lên hàm `@TransactionalEventListener` là ứng dụng không khởi động được.
+
+Đừng quên cái giá: hai giao dịch nghĩa là phiếu có thể lưu mà nhật ký thì không. Nhật ký bắt buộc phải có thì ghi *cùng* giao dịch với phiếu.
+
+[en]
+By the time the listener runs, the old transaction *has already committed*, though Spring has not finished clearing it away. Any write that hitches a ride boards a bus already at the terminus: there will be no further commit. The audit row needs its own trip: **REQUIRES_NEW**.
+
+Measured with JPA, writing through another bean right after the commit and counting rows:
+- `REQUIRES_NEW`: 1 row.
+- `SUPPORTS`: 0 rows and *no error at all*. `REQUIRED`, the default, does the same.
+- `NEVER` throws `IllegalTransactionStateException`, because it still sees the old transaction.
+- `NOT_SUPPORTED` sets the old one aside and runs without any, so `persist` throws `TransactionRequiredException`.
+
+The silent pair is the scary one: the method ran, the log is clean, the table is empty. The mistake is so common that Spring now stops it early: put a default `@Transactional` directly on a `@TransactionalEventListener` method and the application refuses to start.
+
+Remember the price: two transactions mean the loan can be saved while the audit row is not. If the audit is mandatory, write it in the *same* transaction as the loan.

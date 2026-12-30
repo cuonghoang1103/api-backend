@@ -1,0 +1,676 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-13-3-cache-invalidation",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-13-3-cache-invalidation"
+  },
+  "exercises": [
+    {
+      "title": "Opening rush",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 15,
+      "points": 30,
+      "concepts": [
+        "Invalidation, stampede and consistency",
+        "Interview",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Phỏng vấn",
+        "Phỏng vấn",
+        "interview"
+      ],
+      "problemHtml": "<p>One hundred kiosks request a label as its key expires. Storage gets a hundred simultaneous reads.</p><p>A cache stampede occurs when many requests reload one expired entry together. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose how to reduce reads within one process.</li></ul><pre>100 × M</pre><h4>Comparison case</h4><pre>M,L\n2</pre><p>Two distinct keys require separate loads.</p>",
+      "problemHtmlVi": "<p>Một trăm máy quầy cùng hỏi tên thiết bị khi khóa vừa hết hạn. Kho nhận một trăm lượt đọc cùng lúc.</p><p>Cache stampede là hiện tượng nhiều yêu cầu cùng tải lại một dữ liệu vừa hết hạn. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn cách giảm số lượt đọc trong một tiến trình.</li></ul><pre>100 × M</pre><h4>Trường hợp đối chiếu</h4><pre>M,L\n2</pre><p>Hai khóa khác nhau cần hai lần tải riêng.</p>",
+      "inputSpec": "One hundred kiosks request a label as its key expires. Storage gets a hundred simultaneous reads.|||Một trăm máy quầy cùng hỏi tên thiết bị khi khóa vừa hết hạn. Kho nhận một trăm lượt đọc cùng lúc.",
+      "outputSpec": "Choose how to reduce reads within one process.|||Chọn cách giảm số lượt đọc trong một tiến trình.",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "M,L",
+          "output": "2",
+          "explanation": "Two distinct keys require separate loads.|||Hai khóa khác nhau cần hai lần tải riêng."
+        }
+      ],
+      "hintsJson": [
+        "Do requests need the same value?|||Các máy cần cùng giá trị không?",
+        "Share a single load per key.|||Cho các lượt cùng khóa chờ một lần tải.",
+        "Look for per-key coordination.|||Tìm cách phối hợp theo khóa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "100 × M\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "100 × M\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "Coalesce by key|||Gộp theo khóa\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A hundred kiosks ask for M just as the key expires. All hundred see \"not there\" and all run to storage. But they want <em>the same thing</em>. One can go while the other 99 wait a few milliseconds and share the result: <strong>coalesce by key</strong>.</p><ul><li><strong>Clear all keys</strong> removes more data and sends more callers to storage.</li><li><strong>Add threads</strong> lets more of them hit storage at once, which hurts it further.</li><li><strong>Remove cache</strong> sends every call there.</li></ul><p>In Spring it takes <code>@Cacheable(value = \"gear\", sync = true)</code>. We tried 20 threads asking for one key, with each load taking 200 ms: the default loaded 20 times, <code>sync = true</code> loaded once.</p><p>Mention the limit in an interview: with an in-memory cache the merging works within <em>one process</em>. Four servers mean up to four loads, usually fine. A little randomness in the TTL helps too, so thousands of keys do not all expire in the same second.</p>",
+      "solutionExplanationHtmlVi": "<p>Một trăm máy cùng hỏi M, khoá vừa hết hạn. Cả trăm máy cùng thấy \"không có\", cùng chạy xuống kho. Nhưng họ hỏi <em>cùng một thứ</em>. Một người đi lấy là đủ, 99 người còn lại chờ vài mili giây rồi dùng chung kết quả: <strong>gộp theo khóa</strong>.</p><ul><li><strong>Xóa mọi khóa</strong>: thêm dữ liệu biến mất, thêm người xuống kho.</li><li><strong>Tăng số luồng</strong>: cho nhiều người xuống kho cùng lúc hơn, kho càng khổ.</li><li><strong>Bỏ cache</strong>: lượt nào cũng xuống kho.</li></ul><p>Trong Spring chỉ cần <code>@Cacheable(value = \"gear\", sync = true)</code>. Đo thử với 20 luồng cùng hỏi một khoá, mỗi lần tải mất 200 ms: để mặc định thì tải 20 lần, có <code>sync = true</code> thì tải đúng 1 lần.</p><p>Giới hạn cần nói khi phỏng vấn: với cache trong RAM, phép gộp chỉ có tác dụng trong <em>một tiến trình</em>. Bốn máy chủ thì tối đa bốn lần tải, thường vẫn chấp nhận được. Thêm một chút ngẫu nhiên vào TTL cũng giúp, để hàng nghìn khoá không rủ nhau hết hạn cùng một giây.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Choose how to reduce reads within one process.|||Chọn cách giảm số lượt đọc trong một tiến trình.",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Add threads|||Tăng số luồng"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Coalesce by key|||Gộp theo khóa"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Clear all keys|||Xóa mọi khóa"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Remove cache|||Bỏ cache"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A hundred kiosks ask for M just as the key expires. All hundred see \"not there\" and all run to storage. But they want <em>the same thing</em>. One can go while the other 99 wait a few milliseconds and share the result: <strong>coalesce by key</strong>.</p><ul><li><strong>Clear all keys</strong> removes more data and sends more callers to storage.</li><li><strong>Add threads</strong> lets more of them hit storage at once, which hurts it further.</li><li><strong>Remove cache</strong> sends every call there.</li></ul><p>In Spring it takes <code>@Cacheable(value = \"gear\", sync = true)</code>. We tried 20 threads asking for one key, with each load taking 200 ms: the default loaded 20 times, <code>sync = true</code> loaded once.</p><p>Mention the limit in an interview: with an in-memory cache the merging works within <em>one process</em>. Four servers mean up to four loads, usually fine. A little randomness in the TTL helps too, so thousands of keys do not all expire in the same second.</p>|||<p>Một trăm máy cùng hỏi M, khoá vừa hết hạn. Cả trăm máy cùng thấy \"không có\", cùng chạy xuống kho. Nhưng họ hỏi <em>cùng một thứ</em>. Một người đi lấy là đủ, 99 người còn lại chờ vài mili giây rồi dùng chung kết quả: <strong>gộp theo khóa</strong>.</p><ul><li><strong>Xóa mọi khóa</strong>: thêm dữ liệu biến mất, thêm người xuống kho.</li><li><strong>Tăng số luồng</strong>: cho nhiều người xuống kho cùng lúc hơn, kho càng khổ.</li><li><strong>Bỏ cache</strong>: lượt nào cũng xuống kho.</li></ul><p>Trong Spring chỉ cần <code>@Cacheable(value = \"gear\", sync = true)</code>. Đo thử với 20 luồng cùng hỏi một khoá, mỗi lần tải mất 200 ms: để mặc định thì tải 20 lần, có <code>sync = true</code> thì tải đúng 1 lần.</p><p>Giới hạn cần nói khi phỏng vấn: với cache trong RAM, phép gộp chỉ có tác dụng trong <em>một tiến trình</em>. Bốn máy chủ thì tối đa bốn lần tải, thường vẫn chấp nhận được. Thêm một chút ngẫu nhiên vào TTL cũng giúp, để hàng nghìn khoá không rủ nhau hết hạn cùng một giây.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A longer TTL only postpones expiry.|||Tăng TTL chỉ dời thời điểm hết hạn."
+        },
+        {
+          "loi": "Do requests need the same value? Share a single load per key.|||Các máy cần cùng giá trị không? Cho các lượt cùng khóa chờ một lần tải."
+        }
+      ]
+    },
+    {
+      "title": "Read bursts",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "Invalidation, stampede and consistency",
+        "Debug",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Làm quen",
+        "Sửa lỗi"
+      ],
+      "problemHtml": "<p>The team models concurrent request bursts. A colleague carries results forward after eviction.</p><p>In this model each burst shares loads by key, then clears all results. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read the device IDs in burst order, separated by spaces.</li><li>Consecutive identical IDs form a burst.</li><li>Print the number of loads, one per burst.</li></ul><h4>Try this input</h4><pre>A A B A</pre><pre>3</pre><p>A A B A returns 3 because the final A starts another burst.</p>",
+      "problemHtmlVi": "<p>Nhóm mô phỏng các đợt yêu cầu đồng thời. Đồng nghiệp giữ kết quả từ đợt cũ dù quầy đã xóa cache.</p><p>Trong mô hình này mỗi đợt gộp các lượt cùng khóa, rồi xóa toàn bộ kết quả. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Đọc chuỗi mã thiết bị theo thứ tự từng đợt, cách nhau bằng dấu cách.</li><li>Các mã giống nhau liên tiếp thuộc cùng đợt.</li><li>In số lần tải, mỗi đợt cần một lượt.</li></ul><h4>Thử với dữ liệu này</h4><pre>A A B A</pre><pre>3</pre><p>A A B A trả 3 vì A cuối thuộc đợt mới.</p>",
+      "inputSpec": "Read the device IDs in burst order, separated by spaces.|||Đọc chuỗi mã thiết bị theo thứ tự từng đợt, cách nhau bằng dấu cách.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "A A B A",
+          "output": "3\n",
+          "explanation": "A A B A returns 3 because the final A starts another burst.|||A A B A trả 3 vì A cuối thuộc đợt mới."
+        },
+        {
+          "input": "A B C",
+          "output": "3\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Is A after B part of the same burst?|||A xuất hiện sau B có còn cùng đợt?",
+        "Count changes between adjacent IDs.|||Đếm lúc mã thay đổi.",
+        "Start with one burst then compare adjacent pairs.|||Khởi tạo một đợt rồi so từng cặp liền nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var ids = line.split(\" \");\n        int loads = 1;\n        for (int i = 1; i < ids.length; i++) {\n            if (!ids[i].equals(ids[i-1])) loads += 0;\n        }\n        return Integer.toString(loads);\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "A A B A\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "A B C\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-133-2 — Read bursts\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-133-2\",\n \"title\": \"Read bursts\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"A A B A\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"A B C\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiQSBBIEFcbiIsImV4cGVjdGVkIjoiMVxuIn0=\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiQiBBIEIgQyBBIERcbiIsImV4cGVjdGVkIjoiNlxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var ids = line.split(\" \");\n        int loads = 1;\n        for (int i = 1; i < ids.length; i++) {\n            if (!ids[i].equals(ids[i-1])) loads++;\n        }\n        return Integer.toString(loads);\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "A A B A\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "A B C\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-133-2 — Read bursts\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-133-2\",\n \"title\": \"Read bursts\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"A A B A\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"A B C\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiQSBBIEFcbiIsImV4cGVjdGVkIjoiMVxuIn0=\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiQiBBIEIgQyBBIERcbiIsImV4cGVjdGVkIjoiNlxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Read the model's rules closely: <em>adjacent</em> identical IDs form one burst, each burst loads once, and the result is dropped afterwards. So A coming back after B is a <em>new</em> burst and must load again. This is not the count of distinct IDs from the earlier lesson.</p><p>Counting bursts means counting <em>changes</em>, plus one for the opening burst.</p><pre>var ids = line.split(\" \");\nint loads = 1;\nfor (int i = 1; i &lt; ids.length; i++) {\n    if (!ids[i].equals(ids[i-1])) loads++;\n}\nreturn Integer.toString(loads);</pre><p><strong>Trace</strong> <code>A A B A</code>: start at 1. A after A, no change. B differs from A, 2. A differs from B, 3. Print <code>3</code>. <code>A A A</code> never changes and stays 1.</p><p><strong>The wrong reference point:</strong> with <code>ids[0]</code> in place of <code>ids[i-1]</code>, <code>A A B A</code> gives 2 because the final A equals the first. Conversely <code>A B B</code> would give 3 for two bursts, since both Bs differ from the first A. To know whether something <em>just</em> changed, look at the neighbour right before it.</p><p><strong>A</strong> <code>Set</code> also gives 2 on the first input, and that amounts to keeping results from an old burst, the colleague's mistake in the story.</p><p>\"Compare with the previous element\" turns up often in interviews: compressing strings, counting sessions, finding where a reading crosses a threshold. Two things to settle each time: does the count start at 1 or 0, and the loop begins at index 1.</p>",
+      "solutionExplanationHtmlVi": "<p>Đọc kỹ luật của mô hình: các mã <em>giống nhau đứng liền nhau</em> là một đợt, mỗi đợt tải một lần, xong đợt thì kết quả bị xoá. Vì vậy A quay lại sau B là đợt <em>mới</em>, phải tải lại. Đây không phải bài đếm mã khác nhau như ở phần trước.</p><p>Đếm đợt nghĩa là đếm số lần <em>đổi mã</em>, cộng một cho đợt mở đầu.</p><pre>var ids = line.split(\" \");\nint loads = 1;\nfor (int i = 1; i &lt; ids.length; i++) {\n    if (!ids[i].equals(ids[i-1])) loads++;\n}\nreturn Integer.toString(loads);</pre><p><strong>Chạy tay</strong> <code>A A B A</code>: bắt đầu 1. A sau A, không đổi. B khác A, 2. A khác B, 3. In <code>3</code>. <code>A A A</code> không đổi lần nào, còn 1.</p><p><strong>So sai mốc:</strong> dùng <code>ids[0]</code> thay cho <code>ids[i-1]</code> thì <code>A A B A</code> ra 2, vì A cuối trùng với A đầu. Đảo lại, <code>A B B</code> sẽ ra 3 dù chỉ có hai đợt, vì cả hai chữ B đều khác A đầu. Muốn biết \"có vừa đổi không\", phải nhìn hàng xóm ngay trước.</p><p><strong>Dùng</strong> <code>Set</code> cũng ra 2 ở ca đầu, và đó là lúc bạn đang giữ kết quả của đợt cũ, đúng lỗi của đồng nghiệp trong đề.</p><p>Mẫu \"so với phần tử liền trước\" gặp rất nhiều khi phỏng vấn: nén chuỗi, đếm phiên truy cập, tìm chỗ nhiệt độ vượt ngưỡng. Hai điểm luôn phải nghĩ: khởi đầu bằng 1 hay 0, và vòng lặp chạy từ 1.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "A A B A\n",
+            "mongDoi": "3\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "A B C\n",
+            "mongDoi": "3\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "A A A\n",
+            "mongDoi": "1\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "B A B C A D\n",
+            "mongDoi": "6\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting distinct IDs gives only 2.|||Đếm mã khác nhau chỉ cho 2."
+        },
+        {
+          "loi": "Is A after B part of the same burst? Count changes between adjacent IDs.|||A xuất hiện sau B có còn cùng đợt? Đếm lúc mã thay đổi."
+        }
+      ]
+    },
+    {
+      "title": "Early eviction",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 15,
+      "points": 30,
+      "concepts": [
+        "Invalidation, stampede and consistency",
+        "Interview",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Phỏng vấn",
+        "Phỏng vấn",
+        "interview"
+      ],
+      "problemHtml": "<p>Staff rename a device. A read between eviction and commit caches the old label again.</p><p>Commit makes a transaction’s changes durable. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose when to evict to prevent this sequence.</li></ul><pre>evict → read → commit</pre><h4>Comparison case</h4><pre>rollback\nGiữ tên cũ~Keep old name</pre><p>Storage retains the original value.</p>",
+      "problemHtmlVi": "<p>Nhân viên sửa tên máy. Một lượt đọc giữa lúc xóa cache và lúc giao dịch hoàn tất lại lưu tên cũ.</p><p>Commit là lúc thay đổi trong giao dịch được ghi nhận thành công. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn thời điểm xóa để tránh tình huống đã mô tả.</li></ul><pre>evict → read → commit</pre><h4>Trường hợp đối chiếu</h4><pre>rollback\nGiữ tên cũ~Keep old name</pre><p>Kho vẫn chứa giá trị trước khi sửa.</p>",
+      "inputSpec": "Staff rename a device. A read between eviction and commit caches the old label again.|||Nhân viên sửa tên máy. Một lượt đọc giữa lúc xóa cache và lúc giao dịch hoàn tất lại lưu tên cũ.",
+      "outputSpec": "Choose when to evict to prevent this sequence.|||Chọn thời điểm xóa để tránh tình huống đã mô tả.",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "rollback",
+          "output": "Giữ tên cũ~Keep old name",
+          "explanation": "Storage retains the original value.|||Kho vẫn chứa giá trị trước khi sửa."
+        }
+      ],
+      "hintsJson": [
+        "When does storage contain the new label?|||Lúc nào kho đã có tên mới?",
+        "Wait for successful completion.|||Đợi giao dịch thành công.",
+        "Look for an after-commit callback.|||Tìm callback sau commit."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "evict → read → commit\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "evict → read → commit\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "After commit|||Sau commit\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Watch it in slow motion: <code>evict → read → commit</code>. The cache was just cleared and the new name is not final yet. At that moment a reader arrives, finds the cache empty, goes to storage and gets the <em>old name</em> (not committed yet), then stores it. Now the transaction commits. Storage has the new name, the cache holds the old one, and nobody evicts again.</p><p>So evict <strong>after commit</strong>, when any fresh read sees the new name.</p><ul><li><strong>Before editing</strong> and <strong>At startup</strong> make the gap even longer.</li><li><strong>On rollback</strong>: nothing changed in storage, so evicting is pointless, and the successful case is forgotten.</li></ul><p>In Spring, <code>@CacheEvict</code> evicts after the method returns by default, but \"method returned\" is not always \"committed\" when an outer class has <code>@Transactional</code>. The clearest route is to publish an event and evict inside a <code>@TransactionalEventListener</code>.</p><p>A very thin gap remains: a reader takes the old name before the commit and stores it after your eviction. A short TTL is the safety net for that, so never let keys live forever.</p>",
+      "solutionExplanationHtmlVi": "<p>Xem lại băng quay chậm: <code>evict → read → commit</code>. Cache vừa bị xoá, tên mới chưa được chốt. Đúng lúc đó một người đọc tới, thấy cache trống, xuống kho lấy và nhận <em>tên cũ</em> (vì chưa commit), rồi cất nó vào cache. Sau đó giao dịch commit. Kho có tên mới, cache giữ tên cũ, và không ai xoá nữa.</p><p>Vậy phải xoá <strong>sau commit</strong>, khi ai đọc lại cũng thấy tên mới.</p><ul><li><strong>Trước khi sửa</strong>, <strong>Khi bắt đầu</strong>: khoảng hở còn dài hơn.</li><li><strong>Khi rollback</strong>: lúc đó kho chẳng đổi gì, xoá cũng vô ích, còn trường hợp thành công thì bị bỏ quên.</li></ul><p>Trong Spring, <code>@CacheEvict</code> mặc định xoá sau khi hàm chạy xong, nhưng \"hàm xong\" chưa chắc là \"commit xong\" nếu có <code>@Transactional</code> ở lớp ngoài. Cách rõ ràng nhất: phát một sự kiện rồi xoá trong <code>@TransactionalEventListener</code>.</p><p>Vẫn còn một khe rất hẹp: người đọc lấy tên cũ trước commit nhưng cất vào cache sau khi bạn xoá. TTL ngắn là tấm lưới đỡ cho trường hợp đó, nên đừng để khoá sống vô hạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Choose when to evict to prevent this sequence.|||Chọn thời điểm xóa để tránh tình huống đã mô tả.",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "At startup|||Khi bắt đầu"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Before editing|||Trước khi sửa"
+              },
+              {
+                "ma": "c",
+                "noiDung": "After commit|||Sau commit"
+              },
+              {
+                "ma": "d",
+                "noiDung": "On rollback|||Khi rollback"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Watch it in slow motion: <code>evict → read → commit</code>. The cache was just cleared and the new name is not final yet. At that moment a reader arrives, finds the cache empty, goes to storage and gets the <em>old name</em> (not committed yet), then stores it. Now the transaction commits. Storage has the new name, the cache holds the old one, and nobody evicts again.</p><p>So evict <strong>after commit</strong>, when any fresh read sees the new name.</p><ul><li><strong>Before editing</strong> and <strong>At startup</strong> make the gap even longer.</li><li><strong>On rollback</strong>: nothing changed in storage, so evicting is pointless, and the successful case is forgotten.</li></ul><p>In Spring, <code>@CacheEvict</code> evicts after the method returns by default, but \"method returned\" is not always \"committed\" when an outer class has <code>@Transactional</code>. The clearest route is to publish an event and evict inside a <code>@TransactionalEventListener</code>.</p><p>A very thin gap remains: a reader takes the old name before the commit and stores it after your eviction. A short TTL is the safety net for that, so never let keys live forever.</p>|||<p>Xem lại băng quay chậm: <code>evict → read → commit</code>. Cache vừa bị xoá, tên mới chưa được chốt. Đúng lúc đó một người đọc tới, thấy cache trống, xuống kho lấy và nhận <em>tên cũ</em> (vì chưa commit), rồi cất nó vào cache. Sau đó giao dịch commit. Kho có tên mới, cache giữ tên cũ, và không ai xoá nữa.</p><p>Vậy phải xoá <strong>sau commit</strong>, khi ai đọc lại cũng thấy tên mới.</p><ul><li><strong>Trước khi sửa</strong>, <strong>Khi bắt đầu</strong>: khoảng hở còn dài hơn.</li><li><strong>Khi rollback</strong>: lúc đó kho chẳng đổi gì, xoá cũng vô ích, còn trường hợp thành công thì bị bỏ quên.</li></ul><p>Trong Spring, <code>@CacheEvict</code> mặc định xoá sau khi hàm chạy xong, nhưng \"hàm xong\" chưa chắc là \"commit xong\" nếu có <code>@Transactional</code> ở lớp ngoài. Cách rõ ràng nhất: phát một sự kiện rồi xoá trong <code>@TransactionalEventListener</code>.</p><p>Vẫn còn một khe rất hẹp: người đọc lấy tên cũ trước commit nhưng cất vào cache sau khi bạn xoá. TTL ngắn là tấm lưới đỡ cho trường hợp đó, nên đừng để khoá sống vô hạn.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Early eviction allows stale repopulation.|||Xóa sớm cho phép nạp lại dữ liệu cũ."
+        },
+        {
+          "loi": "When does storage contain the new label? Wait for successful completion.|||Lúc nào kho đã có tên mới? Đợi giao dịch thành công."
+        }
+      ]
+    },
+    {
+      "title": "Post-transaction label",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "Invalidation, stampede and consistency",
+        "Debug",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Như đi làm",
+        "Sửa lỗi"
+      ],
+      "problemHtml": "<p>The desk edits a label inside a transaction. A reader checks it after transaction and cache handling.</p><p>Rollback discards pending changes while commit records them. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read original label, COMMIT or ROLLBACK, and new label separated by spaces.</li><li>Print the next label when eviction happens only on commit.</li></ul><h4>Try this input</h4><pre>A COMMIT B</pre><pre>B</pre><p>A COMMIT B gives B because the new name was saved.</p>",
+      "problemHtmlVi": "<p>Quầy thử sửa tên trong giao dịch. Máy đọc lại sau khi giao dịch kết thúc và cache đã được xử lý.</p><p>Rollback hủy thay đổi chưa lưu, còn commit ghi nhận thay đổi. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Đọc tên cũ, COMMIT hoặc ROLLBACK, rồi tên mới cách nhau bằng dấu cách.</li><li>In tên người đọc nhận sau khi xóa cache chỉ lúc commit.</li></ul><h4>Thử với dữ liệu này</h4><pre>A COMMIT B</pre><pre>B</pre><p>A COMMIT B cho B vì đã lưu tên mới.</p>",
+      "inputSpec": "Read original label, COMMIT or ROLLBACK, and new label separated by spaces.|||Đọc tên cũ, COMMIT hoặc ROLLBACK, rồi tên mới cách nhau bằng dấu cách.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "A COMMIT B",
+          "output": "B\n",
+          "explanation": "A COMMIT B gives B because the new name was saved.|||A COMMIT B cho B vì đã lưu tên mới."
+        },
+        {
+          "input": "A ROLLBACK B",
+          "output": "A\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "What survives a rollback?|||Khi hủy thì kho chứa gì?",
+        "Choose the persisted value by transaction outcome.|||Chọn giá trị đã lưu theo kết quả giao dịch.",
+        "Use the middle token to select an endpoint.|||Dùng phần tử giữa để chọn một trong hai đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        return false ? p[2] : p[0];\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "A COMMIT B\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "B\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "A ROLLBACK B\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "A\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-133-4 — Post-transaction label\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-133-4\",\n \"title\": \"Post-transaction label\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"A COMMIT B\\n\",\n   \"expected\": \"B\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"A ROLLBACK B\\n\",\n   \"expected\": \"A\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiWCBDT01NSVQgWVxuIiwiZXhwZWN0ZWQiOiJZXG4ifQ==\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiWiBST0xMQkFDSyBXXG4iLCJleHBlY3RlZCI6IlpcbiJ9\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        return p[1].equals(\"COMMIT\") ? p[2] : p[0];\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "A COMMIT B\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "B\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "A ROLLBACK B\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "A\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-133-4 — Post-transaction label\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-133-4\",\n \"title\": \"Post-transaction label\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"A COMMIT B\\n\",\n   \"expected\": \"B\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"A ROLLBACK B\\n\",\n   \"expected\": \"A\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiWCBDT01NSVQgWVxuIiwiZXhwZWN0ZWQiOiJZXG4ifQ==\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiWiBST0xMQkFDSyBXXG4iLCJleHBlY3RlZCI6IlpcbiJ9\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The cache is evicted only on commit. So what does the next reader get? Ask what storage holds, because both cases lead there:</p><ul><li><code>COMMIT</code>: the new name is stored, the cache is cleared, a fresh read gives the new name.</li><li><code>ROLLBACK</code>: storage keeps the old name, the cache is untouched and holds the old name too. The two agree.</li></ul><pre>var p = line.split(\" \");\nreturn p[1].equals(\"COMMIT\") ? p[2] : p[0];</pre><p><strong>Trace</strong> <code>A ROLLBACK B</code>: <code>p[1]</code> is not <code>COMMIT</code>, so return <code>p[0]</code>, <code>A</code>. <code>X COMMIT Y</code> returns <code>Y</code>.</p><p>The starter's condition is <code>false</code>, so it always prints the old name. It is right for every <code>ROLLBACK</code> and wrong only when the edit succeeds.</p><p><strong>Always returning the new name</strong> fails the other way: <code>A ROLLBACK B</code> prints <code>B</code>, a name that never existed in storage. This really happens when code writes the new name into the cache <em>while</em> the transaction is still open. The transaction is cancelled and the cache keeps showing a fictional name until it expires. That is worse than stale data, since there is nothing to check it against.</p><p><strong>A rule to take to work:</strong> write storage first, then remove the key, and remove rather than overwrite. Removing is the safe operation: one eviction too many costs just one extra read.</p>",
+      "solutionExplanationHtmlVi": "<p>Cache chỉ bị xoá khi commit. Vậy người đọc sau đó nhận gì? Cứ hỏi kho đang có gì, vì hai trường hợp đều dẫn về kho:</p><ul><li><code>COMMIT</code>: tên mới đã vào kho, cache bị xoá, đọc lại ra tên mới.</li><li><code>ROLLBACK</code>: kho giữ tên cũ, cache không bị đụng tới và cũng là tên cũ. Hai nơi khớp nhau.</li></ul><pre>var p = line.split(\" \");\nreturn p[1].equals(\"COMMIT\") ? p[2] : p[0];</pre><p><strong>Chạy tay</strong> <code>A ROLLBACK B</code>: <code>p[1]</code> không phải <code>COMMIT</code>, trả <code>p[0]</code> là <code>A</code>. <code>X COMMIT Y</code> trả <code>Y</code>.</p><p>Bản đầu để điều kiện là <code>false</code>, nên luôn in tên cũ. Nó đúng ở mọi ca <code>ROLLBACK</code>, chỉ sai khi sửa thành công.</p><p><strong>Luôn trả tên mới</strong> thì sai chiều ngược lại: <code>A ROLLBACK B</code> in <code>B</code>, một cái tên chưa từng tồn tại trong kho. Đây là chuyện có thật khi người ta ghi thẳng tên mới vào cache <em>trong lúc</em> giao dịch còn dang dở. Giao dịch huỷ, cache vẫn khoe tên không có thật cho tới khi hết hạn. So với đọc phải dữ liệu cũ thì tệ hơn, vì không có cách nào đối chiếu ra.</p><p><strong>Quy tắc mang đi làm:</strong> ghi kho trước, xoá khoá sau, và xoá thay vì ghi đè. Xoá là thao tác an toàn: thừa một lần thì chỉ tốn thêm một lượt đọc kho.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "A COMMIT B\n",
+            "mongDoi": "B\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "A ROLLBACK B\n",
+            "mongDoi": "A\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "X COMMIT Y\n",
+            "mongDoi": "Y\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "Z ROLLBACK W\n",
+            "mongDoi": "Z\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always taking the new name yields B even on rollback.|||Luôn lấy tên mới cho B cả khi hủy."
+        },
+        {
+          "loi": "What survives a rollback? Choose the persisted value by transaction outcome.|||Khi hủy thì kho chứa gì? Chọn giá trị đã lưu theo kết quả giao dịch."
+        }
+      ]
+    },
+    {
+      "title": "Labels across instances",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 15,
+      "points": 30,
+      "concepts": [
+        "Invalidation, stampede and consistency",
+        "Interview",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Phỏng vấn",
+        "Phỏng vấn",
+        "interview"
+      ],
+      "problemHtml": "<p>Desk A renames a device. Desk B still sees the old label after A clears its local cache.</p><p>An in-process cache belongs to one application instance. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the cause when the desks run in separate processes.</li></ul><pre>A.evict(M) → B.get(M)</pre><h4>Comparison case</h4><pre>A.evict(M) → A.get(M)\nMISS</pre><p>A just evicted its own entry.</p>",
+      "problemHtmlVi": "<p>Quầy A vừa đổi tên thiết bị. Quầy B vẫn thấy tên cũ dù A đã xóa bộ đệm cục bộ.</p><p>Bộ đệm trong tiến trình chỉ thuộc về một bản ứng dụng. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn nguyên nhân khi hai quầy chạy trên hai tiến trình riêng.</li></ul><pre>A.evict(M) → B.get(M)</pre><h4>Trường hợp đối chiếu</h4><pre>A.evict(M) → A.get(M)\nMISS</pre><p>Quầy A vừa xóa khóa của chính mình.</p>",
+      "inputSpec": "Desk A renames a device. Desk B still sees the old label after A clears its local cache.|||Quầy A vừa đổi tên thiết bị. Quầy B vẫn thấy tên cũ dù A đã xóa bộ đệm cục bộ.",
+      "outputSpec": "Choose the cause when the desks run in separate processes.|||Chọn nguyên nhân khi hai quầy chạy trên hai tiến trình riêng.",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "A.evict(M) → A.get(M)",
+          "output": "MISS",
+          "explanation": "A just evicted its own entry.|||Quầy A vừa xóa khóa của chính mình."
+        }
+      ],
+      "hintsJson": [
+        "Did B receive an eviction notice?|||Quầy B có nhận thông báo không?",
+        "Locate each cached copy.|||Xác định vị trí lưu mỗi bản.",
+        "Compare eviction scope with the read location.|||So phạm vi của lệnh xóa với nơi đọc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "A.evict(M) → B.get(M)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "A.evict(M) → B.get(M)\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "Separate caches|||Hai cache riêng\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A did everything right: it changed storage and evicted M from <em>its own</em> cache. But the cache lives in each process's memory. A can clear A's memory, not B's, and nobody tells B. The cause is <strong>separate caches</strong>.</p><ul><li><strong>Wrong ID type</strong> would make A itself see the old name on re-reading.</li><li><strong>Missing table</strong> and <strong>Missing column</strong> would raise SQL errors, not quietly show an old name.</li></ul><p>The real-life symptom is distinctive: refresh a few times and the name flips between new and old. The load balancer is sending you back and forth between machines. On a laptop with one process you never see it.</p><p>Three remedies, easiest first: use a short TTL and accept a few dozen seconds of staleness; use a shared cache such as Redis so one eviction counts for everybody; or keep local caches and broadcast \"M changed\" to the others. For device names the first is often enough.</p>",
+      "solutionExplanationHtmlVi": "<p>A đã làm đúng: sửa kho, xoá khoá M trong cache của <em>mình</em>. Nhưng cache nằm trong RAM của từng tiến trình. RAM của A thì A xoá được, RAM của B thì không, và cũng chẳng có ai báo cho B. Nguyên nhân: <strong>hai cache riêng</strong>.</p><ul><li><strong>Sai kiểu ID</strong>: nếu vậy chính A đọc lại cũng thấy tên cũ.</li><li><strong>Mất bảng</strong>, <strong>Thiếu cột</strong>: sẽ có lỗi SQL, chứ không phải một cái tên cũ hiện ra êm ả.</li></ul><p>Dấu hiệu rất đặc trưng ngoài đời: F5 vài lần, lúc thấy tên mới, lúc thấy tên cũ. Bộ cân bằng tải đang đưa bạn qua lại giữa các máy. Trên laptop chỉ chạy một tiến trình nên không bao giờ gặp.</p><p>Ba hướng chữa, từ dễ tới khó: đặt TTL ngắn và chấp nhận cũ vài chục giây; dùng cache chung như Redis để một lần xoá có tác dụng cho mọi máy; hoặc giữ cache riêng và phát tin báo \"M đã đổi\" cho các máy khác. Với tên thiết bị, cách đầu thường là đủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Choose the cause when the desks run in separate processes.|||Chọn nguyên nhân khi hai quầy chạy trên hai tiến trình riêng.",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Wrong ID type|||Sai kiểu ID"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Missing table|||Mất bảng"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Separate caches|||Hai cache riêng"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Missing column|||Thiếu cột"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>A did everything right: it changed storage and evicted M from <em>its own</em> cache. But the cache lives in each process's memory. A can clear A's memory, not B's, and nobody tells B. The cause is <strong>separate caches</strong>.</p><ul><li><strong>Wrong ID type</strong> would make A itself see the old name on re-reading.</li><li><strong>Missing table</strong> and <strong>Missing column</strong> would raise SQL errors, not quietly show an old name.</li></ul><p>The real-life symptom is distinctive: refresh a few times and the name flips between new and old. The load balancer is sending you back and forth between machines. On a laptop with one process you never see it.</p><p>Three remedies, easiest first: use a short TTL and accept a few dozen seconds of staleness; use a shared cache such as Redis so one eviction counts for everybody; or keep local caches and broadcast \"M changed\" to the others. For device names the first is often enough.</p>|||<p>A đã làm đúng: sửa kho, xoá khoá M trong cache của <em>mình</em>. Nhưng cache nằm trong RAM của từng tiến trình. RAM của A thì A xoá được, RAM của B thì không, và cũng chẳng có ai báo cho B. Nguyên nhân: <strong>hai cache riêng</strong>.</p><ul><li><strong>Sai kiểu ID</strong>: nếu vậy chính A đọc lại cũng thấy tên cũ.</li><li><strong>Mất bảng</strong>, <strong>Thiếu cột</strong>: sẽ có lỗi SQL, chứ không phải một cái tên cũ hiện ra êm ả.</li></ul><p>Dấu hiệu rất đặc trưng ngoài đời: F5 vài lần, lúc thấy tên mới, lúc thấy tên cũ. Bộ cân bằng tải đang đưa bạn qua lại giữa các máy. Trên laptop chỉ chạy một tiến trình nên không bao giờ gặp.</p><p>Ba hướng chữa, từ dễ tới khó: đặt TTL ngắn và chấp nhận cũ vài chục giây; dùng cache chung như Redis để một lần xoá có tác dụng cho mọi máy; hoặc giữ cache riêng và phát tin báo \"M đã đổi\" cho các máy khác. Với tên thiết bị, cách đầu thường là đủ.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Repeating eviction on A leaves B unchanged.|||Xóa lại ở A không tác động B."
+        },
+        {
+          "loi": "Did B receive an eviction notice? Locate each cached copy.|||Quầy B có nhận thông báo không? Xác định vị trí lưu mỗi bản."
+        }
+      ]
+    }
+  ]
+}

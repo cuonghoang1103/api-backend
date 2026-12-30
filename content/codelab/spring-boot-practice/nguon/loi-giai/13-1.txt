@@ -1,0 +1,122 @@
+=== 131-1
+[vi]
+Bạn vừa đi bộ xuống kho lấy được tên "Mic" cho mã M, vì tờ ghi chú ở quầy không có. Việc tiếp theo là gì? Ghi nó vào tờ ghi chú: **put(M,label)**. Không ghi thì người sau hỏi, bạn lại đi bộ.
+
+- `clear()`: vứt luôn cả tờ ghi chú, mọi mã khác cũng phải đi lấy lại.
+- `load(M)`: xuống kho lần nữa để lấy thứ đang cầm trên tay.
+- `remove(M)`: xoá một mục chưa hề có.
+
+Ba bước tra, tải, cất này gọi là cache-aside. Khoá lúc cất phải *y hệt* khoá lúc tra; tra bằng `M` mà cất bằng `m` thì cache có dữ liệu nhưng không bao giờ trúng.
+
+Trong Spring bạn không viết tay ba bước, chỉ đặt `@Cacheable("gear")` lên hàm đọc. Có một điều hay bị bất ngờ: với bộ nhớ đệm mặc định trong RAM, kết quả `null` cũng được cất. Hỏi một mã chưa tồn tại, rồi thêm thiết bị đó vào kho, lần hỏi sau vẫn nhận `null` cho tới khi xoá khoá.
+
+[en]
+You just walked down to the store room and fetched the name "Mic" for M, because the note at the counter did not have it. What next? Write it on the note: **put(M,label)**. Skip that and the next person sends you walking again.
+
+- `clear()` throws the whole note away, so every other ID must be fetched again too.
+- `load(M)` goes back for the thing already in your hand.
+- `remove(M)` deletes an entry that was never there.
+
+Look up, load, store: this is cache-aside. The key you store under must be *identical* to the key you looked up. Look up `M`, store `m`, and the cache fills without ever producing a hit.
+
+In Spring you do not write the three steps; you put `@Cacheable("gear")` on the reading method. One surprise awaits: with the default in-memory cache, a `null` result is stored as well. Ask for an ID that does not exist, add that device, and the next lookup still says `null` until the key is evicted.
+
+=== 131-2
+[vi]
+Bộ đệm lúc đầu rỗng và không hết hạn, nên mỗi mã chỉ tốn *một* chuyến xuống kho, vào lần gặp đầu tiên. Đếm số lần đọc kho chính là đếm số mã khác nhau.
+
+`HashSet.add` trả `true` khi phần tử chưa có, `false` khi đã có. Một lời gọi vừa hỏi "gặp chưa?" vừa ghi nhớ, khỏi cần `contains` rồi `add`.
+[code]
+**Chạy tay** `A A B A`: A mới, đếm 1. A đã có. B mới, đếm 2. A đã có. In `2`.
+
+**Lật ngược điều kiện** (đếm khi `add` trả `false`) là đếm số lần *trúng*. Trớ trêu là `A A B A` cũng ra 2, vì có đúng hai lượt trúng. Phải thử `A` một mình mới thấy: đáng lẽ 1, lại ra 0. Đây là ví dụ đẹp cho việc đừng tin một ca mẫu duy nhất.
+
+Còn đếm *mọi* lượt sẽ ra 4, tức coi như không có bộ đệm.
+
+**Đi làm** bạn đo đúng con số này để biết cache có đáng giữ không: tỷ lệ trúng = lượt trúng chia tổng lượt. Ở `A A B A` là 2 trên 4. Bộ đệm có tỷ lệ trúng vài phần trăm chỉ thêm chỗ để dữ liệu cũ nằm lại. Bộ đệm thật còn hết hạn và bị xoá, khi đó một mã có thể phải đọc nhiều lần.
+
+[en]
+The cache starts empty and never expires, so each ID costs *one* trip to storage, on first sight. Counting storage reads means counting distinct IDs.
+
+`HashSet.add` returns `true` when the item was new and `false` when it was already there. One call asks "seen it?" and remembers it, with no separate `contains` and `add`.
+[code]
+**Trace** `A A B A`: A is new, 1. A is known. B is new, 2. A is known. Print `2`.
+
+**Flip the condition** (count when `add` returns `false`) and you are counting *hits*. Ironically `A A B A` still gives 2, since there are exactly two hits. You need the input `A` alone to see it: it should be 1 and comes out 0. A lovely example of why one sample proves little.
+
+Counting *every* call gives 4, as if there were no cache at all.
+
+**On the job** you measure this very number to decide whether a cache earns its place: hit rate is hits over calls, 2 out of 4 for `A A B A`. A cache with a hit rate of a few percent is mostly a place for stale data to sit. Real caches also expire and get evicted, so one ID may be read several times.
+
+=== 131-3
+[vi]
+`cached=1 stored=0`: tờ ghi chú nói còn một máy, trong kho thật đã hết. Nếu tin tờ ghi chú, hai khách cùng được hứa một máy. Vậy việc *hiển thị* có thể dùng cache, còn việc *quyết định cấp máy* phải để kho làm, trong một câu lệnh vừa kiểm vừa trừ:
+
+`UPDATE gear SET stock = stock - 1 WHERE id = ? AND stock > 0`
+
+Sửa được 1 dòng là được cấp, 0 dòng là hết. Đó là **cập nhật có điều kiện**. Hai khách bấm cùng lúc thì cơ sở dữ liệu xếp hàng hai câu lệnh, câu sau thấy `stock = 0`.
+
+- **Đọc cache**: đang là nguyên nhân.
+- **Tăng TTL**: số cũ sống lâu hơn. Giảm TTL cũng chỉ thu nhỏ khoảng sai, không xoá được.
+- **Đếm trên giao diện**: mỗi trình duyệt có con số của riêng nó.
+
+Kiểu "đọc ra, thấy còn, rồi ghi" cũng sai dù đọc thẳng từ kho, vì giữa đọc và ghi có người khác chen vào. Phỏng vấn hay hỏi bài "chiếc vé cuối cùng" chính là chỗ này.
+
+[en]
+`cached=1 stored=0`: the note says one device left, the real shelf is empty. Trust the note and two people are promised one device. So *displaying* may use the cache, but *deciding* must happen in storage, in one statement that checks and subtracts together:
+
+`UPDATE gear SET stock = stock - 1 WHERE id = ? AND stock > 0`
+
+One row changed means issued; zero rows means sold out. That is a **conditional update**. If two people click at once the database lines the statements up, and the second sees `stock = 0`.
+
+- **Read cache** is the current cause.
+- **Increase TTL** keeps the old number alive longer. Shortening it only narrows the window without closing it.
+- **Count in UI**: every browser has its own number.
+
+"Read it, see one left, then write" is wrong even when you read straight from storage, because someone can slip in between. The "last ticket" interview question is about exactly this.
+
+=== 131-4
+[vi]
+Khoá của bộ đệm phải trả lời đủ câu hỏi "dữ liệu này là *của ai* và *về cái gì*?". Bản đầu chỉ dùng mã phiếu, nên U1 đọc phiếu M xong, U2 hỏi phiếu M của mình sẽ nhận luôn phiếu của U1. Đây không chỉ là lỗi hiển thị, mà là lộ dữ liệu giữa hai tài khoản.
+[code]
+**Chạy tay:** `U1 M` cho `U1:M`; `U2 M` cho `U2:M`. Hai khoá khác nhau, không ai đọc nhầm của ai.
+
+**Đảo thành** `M:U1` thì vẫn phân biệt được người, nên ngoài đời cũng dùng được. Ở đây đề chốt thứ tự `người:mã`, và mọi nơi đọc ghi phải theo cùng một thứ tự. Đặt người lên trước còn tiện khi cần xoá mọi khoá của U1.
+
+**Bỏ dấu hai chấm được không?** Nối trần thì người `U1` phiếu `1M` và người `U11` phiếu `M` đều ra `U11M`, đụng nhau. Đề hứa hai mã chỉ có chữ và số nên dấu `:` không thể nằm trong mã, vì vậy ghép kiểu này an toàn.
+
+**Trong Spring:** hàm `loan(String user, String id)` với `@Cacheable("loan")` tự dùng *cả hai* tham số làm khoá. Lỗi hay xảy ra khi người dùng được lấy ngầm từ phiên đăng nhập chứ không phải tham số: Spring không biết để đưa vào khoá. Khi đó phải khai `key` cho rõ.
+
+[en]
+A cache key must fully answer "*whose* data is this, and *about what*?". The starter uses only the loan ID, so after U1 reads loan M, U2 asks for their own loan M and gets U1's. That is not a display glitch but a leak between two accounts.
+[code]
+**Trace:** `U1 M` gives `U1:M`; `U2 M` gives `U2:M`. Two keys, and nobody reads the other's entry.
+
+**Reversing it to** `M:U1` still separates people, so it would work in practice. This task fixes the order `user:loan`, and every reader and writer must share one order. Putting the user first also helps when you need to drop all of U1's keys.
+
+**Can the colon go?** With plain concatenation, user `U1` with loan `1M` and user `U11` with loan `M` both become `U11M` and collide. The task promises alphanumeric IDs, so `:` can never occur inside one, which is what makes this join safe.
+
+**In Spring**, a method `loan(String user, String id)` with `@Cacheable("loan")` uses *both* parameters as the key by itself. The bug appears when the user comes silently from the login instead of a parameter: Spring cannot know to include it. Then you must declare `key` explicitly.
+
+=== 131-5
+[vi]
+`@Cacheable` hoạt động nhờ một lớp đứng *trước* đối tượng của bạn: proxy. Người ngoài gọi `reader.label(id)` thì gặp proxy trước, nó xem bộ đệm rồi mới quyết định có gọi vào trong không. Còn `this.label(id)` là đối tượng tự nói chuyện với chính mình, proxy đứng ngoài cửa không hề biết. Đó là **gọi nội bộ**.
+
+Đo thật: một hàm gọi `this.label("M")` hai lần làm bộ đếm đọc kho tăng 2. Gọi từ bên ngoài hai lần thì chỉ tăng 1.
+
+- **Hết bộ nhớ**: cache trong RAM kiểu này không tự bỏ mục vì chật.
+- **Sai kiểu**: sai kiểu sẽ có ngoại lệ.
+- **Thiếu TTL**: không có hạn thì mục còn sống mãi, càng dễ trúng.
+
+Cách chữa gọn nhất là chuyển hàm đọc sang một bean khác rồi tiêm vào. Nhớ một lần, dùng cho cả nhà: `@Transactional`, `@Async`, `@CacheEvict`, `@PreAuthorize` đều đi qua proxy và đều im lặng y như vậy khi bị gọi bằng `this`.
+
+[en]
+`@Cacheable` works through a layer standing *in front of* your object: the proxy. An outside call to `reader.label(id)` meets the proxy first, which checks the cache and decides whether to go in. `this.label(id)` is the object talking to itself; the proxy at the door never hears about it. That is **self-invocation**.
+
+Measured: a method calling `this.label("M")` twice raised the storage counter by 2. Two calls from outside raised it by 1.
+
+- **Memory pressure**: this kind of in-memory cache does not drop entries for lack of space.
+- **Wrong type** would throw an exception.
+- **Missing TTL**: with no expiry an entry lives forever, which makes hits more likely.
+
+The neatest cure is to move the reading method to another bean and inject it. Learn it once and use it everywhere: `@Transactional`, `@Async`, `@CacheEvict` and `@PreAuthorize` all go through a proxy, and all stay just as silent when called through `this`.

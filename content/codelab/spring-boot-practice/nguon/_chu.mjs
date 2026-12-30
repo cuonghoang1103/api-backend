@@ -11,7 +11,7 @@ let total=0;
 const hints=new Set();
 for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-practice__'))){
   const pathName=path.relative(process.cwd(),path.join(base,file));
-  const isNew=/__sb-(?:7|8|9|11)-|__sb-moc-(?:8|9|10|12)\./.test(file);
+  const isNew=/__sb-(?:7|8|9|10|11|12|13|14)-|__sb-moc-(?:8|9|10|11|12|13|14|15)\./.test(file);
   const original=isNew?null:JSON.parse(execFileSync('git',['show','519c20b51:'+pathName],{encoding:'utf8'}));
   const published=JSON.parse(fs.readFileSync(pathName));
   const module=(await import('./'+published.moduleSlug+'.mjs')).default;
@@ -43,7 +43,7 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
       }
     }
     if(isNew){total++;continue;}
-    if(ex.title!=='First eight bytes' && ex.title!=='Declared image type'){
+    if(ex.title!=='First eight bytes' && ex.title!=='Declared image type' && ex.title!=='Thread cleanup'){
       assert.deepEqual(ex.starterCodeJson,past.starterCodeJson,ex.title);
       assert.deepEqual(ex.solutionCodeJson,past.solutionCodeJson,ex.title);
     }
@@ -56,12 +56,15 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
       delete q.giaiThich;
       delete old.giaiThich;
     }
-    assert.deepEqual(t,past.testsJson,ex.title);
+    // Đề 4.4-5 đổi bộ kiểm vì bản cũ luôn ra 0.
+    if(ex.title!=='Thread cleanup')assert.deepEqual(t,past.testsJson,ex.title);
     total++;
   }
 }
-assert.equal(total,241);
-assert.equal(hints.size,1446);
+const track=JSON.parse(fs.readFileSync(path.join(base,'_track.json')));
+const expected=track.modules.reduce((n,m)=>n+(/lab-|moc-/.test(m.slug)?1:5),0);
+assert.equal(total,expected);
+assert.equal(hints.size,expected*6);
 console.log({total,hints:hints.size,repeatCount:repeats.size});
 for(const [s,n] of repeats)console.log(n,s);
 assert.equal(repeats.size,0);

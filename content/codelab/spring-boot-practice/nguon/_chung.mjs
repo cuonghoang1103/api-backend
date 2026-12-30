@@ -16,6 +16,7 @@ import './_p7.mjs';
 import './_p8.mjs';
 import './_p9.mjs';
 import './_p11.mjs';
+import './_p4v.mjs';
 import course from '../../../courses/spring-boot.mjs';
 
 const json = name => JSON.parse(fs.readFileSync(new URL(name, import.meta.url)));
@@ -185,7 +186,7 @@ export function lesson(url,ds) {
   const item=course.sections[section].lessons.find(l=>l.slug===slug);
   const key=slug.startsWith('sb-moc-') ? 'm'+slug.split('-').at(-1) : slug.split('-').slice(1,3).join('');
   const name=item.title.split('|||')[1].replace(' — ',' ');
-  const ten=key.startsWith('m') ? section+'.'+(section===3?9:section===4?7:section===5?6:section===8?6:section===9?8:7)+' '+name.replace('🛠 ','') : name;
+  const ten=key.startsWith('m') ? section+'.'+(section===3?9:section===4?7:section===5?6:section===8?6:section===9?8:section===12?6:section===13?5:7)+' '+name.replace('🛠 ','') : name;
   const topic=item.title.split('|||')[0].replace(/^\d+\.\d+ — /,'');
   const de=ds.map((s,i)=>teach(build(key,topic,s,i),s,key,i,slug,answers['sb-'+key+'-'+(i+1)]));
   return {slug,ten,khoa:'spring-boot',ngonNgu:'java',de};

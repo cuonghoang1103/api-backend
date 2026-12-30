@@ -1,0 +1,126 @@
+=== 141-1
+[vi]
+`@Async` không tự có phép màu trong hàm `send`. Người đẩy việc sang luồng khác là proxy đứng trước bean. Viết `this.send()` là đi thẳng vào trong, không gặp proxy, nên việc chạy ngay trên luồng đang gọi và người mượn phải đợi. Đáp án: **bỏ qua proxy**.
+
+Đo thử: gọi từ bean khác, luồng chạy tên `nen-1`; gọi qua `this`, luồng chạy là `main`, chính luồng của người gọi.
+
+- **Thiếu RAM**, **Đầy hàng đợi**: cả hai đều giả định việc *đã* tới executor. Ở đây nó chưa từng tới.
+- **Sai địa chỉ**: thì phải lỗi khi gửi, không liên quan tới việc trả lời chậm.
+
+Cách tự kiểm rẻ nhất: in `Thread.currentThread().getName()` trong hàm. Thấy tên luồng HTTP là biết ngay `@Async` không có tác dụng.
+
+Tách `send` sang bean `ReceiptSender` rồi tiêm vào là xong. Quên `@EnableAsync` cũng cho triệu chứng y hệt, nhưng đề đã nói phần đó bật rồi.
+
+[en]
+`@Async` has no magic inside `send` itself. The one who hands work to another thread is the proxy in front of the bean. Writing `this.send()` walks straight in without meeting the proxy, so the work runs on the calling thread and the borrower waits. The answer: **proxy bypass**.
+
+Measured: called from another bean, the thread is `nen-1`; called through `this`, it is `main`, the caller's own thread.
+
+- **Low memory** and **Full queue** both assume the task *reached* the executor. Here it never did.
+- **Wrong address** would fail while sending and has nothing to do with a slow reply.
+
+The cheapest check is to print `Thread.currentThread().getName()` inside the method. If you see the HTTP thread's name, `@Async` is not working.
+
+Move `send` to a `ReceiptSender` bean and inject it. Forgetting `@EnableAsync` gives exactly the same symptom, but the task says it is already on.
+
+=== 141-2
+[vi]
+Hình dung một tiệm cắt tóc: 2 thợ, 3 ghế chờ. Tiệm chứa được 5 khách: 2 người đang cắt, 3 người đang đợi. Đã có 4 khách thì còn nhận được 1.
+
+Bản đầu quên ghế chờ, chỉ tính thợ, nên `2 3 4` thành `max(0, 2 - 4)` là 0 và tiệm đuổi khách trong khi còn ghế.
+[code]
+**Chạy tay** `4 3 1`: 7 chỗ, đã nhận 1, còn 6. `2 3 5`: vừa đầy, 0. `1 2 9`: tính ra -6, chặn về 0.
+
+**Quên** `Math.max` thì ca cuối in -6. Con số ấy có nghĩa (quá tải 6 việc) nhưng đề hỏi *chỗ còn lại*, mà chỗ thì không âm.
+
+**Executor thật rắc rối hơn một chút.** `ThreadPoolTaskExecutor` có ba số: `corePoolSize`, `queueCapacity`, `maxPoolSize`. Thứ tự dùng ngược với trực giác: đủ core thì việc mới vào *hàng đợi*, hàng đợi đầy rồi mới mở thêm luồng tới max. Vì thế hàng đợi vô hạn khiến `maxPoolSize` không bao giờ có tác dụng.
+
+Spring Boot mặc định dùng hàng đợi không giới hạn. Nghe tiện, nhưng khi dịch vụ gửi thư chậm, việc cứ chất lên trong RAM. Đặt một sức chứa cụ thể giúp bạn *biết* mình đang quá tải, thay vì phát hiện lúc hết bộ nhớ.
+
+[en]
+Picture a barber shop: 2 barbers, 3 waiting chairs. It holds 5 customers: 2 in the chair, 3 waiting. With 4 already inside, there is room for 1.
+
+The starter forgets the waiting chairs and counts only barbers, so `2 3 4` becomes `max(0, 2 - 4)`, 0, and the shop turns people away while a chair is free.
+[code]
+**Trace** `4 3 1`: 7 places, 1 taken, 6 left. `2 3 5`: exactly full, 0. `1 2 9`: the sum is -6, floored to 0.
+
+**Without** `Math.max` the last one prints -6. That number means something (overloaded by 6), but the task asks for *places left*, and places cannot be negative.
+
+**A real executor is a little trickier.** `ThreadPoolTaskExecutor` has three numbers: `corePoolSize`, `queueCapacity`, `maxPoolSize`. The order surprises people: once the core is busy, new work goes to the *queue*, and only when the queue is full are extra threads added up to the maximum. So with an unbounded queue `maxPoolSize` never matters.
+
+Spring Boot's default queue is unbounded. Convenient, until the mail service slows down and work piles up in memory. A definite capacity lets you *know* you are overloaded instead of discovering it when memory runs out.
+
+=== 141-3
+[vi]
+Tên chính sách nói thẳng đáp án: *caller runs*, người gọi tự làm. Hàng đợi đầy, executor trả việc lại cho luồng vừa gửi nó, ở đây là luồng HTTP. Luồng ấy phải làm xong mới trả lời khách, nên quầy chậm đi: **CallerRunsPolicy**.
+
+Chạy thử với một luồng và một chỗ chờ, gửi việc thứ ba:
+- `CallerRunsPolicy`: việc chạy trên `main`, luồng của người gửi.
+- `AbortPolicy`: ném `TaskRejectedException`. Đây là mặc định, và khách nhận lỗi chứ không phải chậm.
+- `DiscardPolicy`: việc biến mất, không ai hay. Nhanh, và mất biên nhận.
+- `DiscardOldestPolicy`: bỏ việc đợi lâu nhất để lấy chỗ cho việc mới.
+
+Đừng vội coi chính sách này là "cấu hình sai". Làm chậm người gửi cũng là một cách hãm tải: việc vào chậm lại thì hàng đợi có dịp vơi. Nó chỉ xấu khi luồng bị giữ lại là luồng HTTP và việc kéo dài hàng giây. Chọn chính sách nào thì tự hỏi: khi quá tải, tôi muốn *chậm*, muốn *báo lỗi*, hay chịu *mất*?
+
+[en]
+The policy's name says it all: *caller runs*. The queue is full, so the executor hands the task back to the thread that submitted it, here the HTTP thread. That thread must finish before answering the client, and the desk slows down: **CallerRunsPolicy**.
+
+We tried one worker and one waiting slot, then submitted a third task:
+- `CallerRunsPolicy`: it ran on `main`, the submitting thread.
+- `AbortPolicy` threw `TaskRejectedException`. This is the default, and clients see an error rather than slowness.
+- `DiscardPolicy`: the task vanished and nobody was told. Fast, with a lost receipt.
+- `DiscardOldestPolicy` drops the longest-waiting task to make room.
+
+Do not write this policy off as a misconfiguration. Slowing the submitter is a form of back-pressure: work comes in slower and the queue can drain. It hurts only when the thread being held is an HTTP thread and the task takes seconds. When choosing, ask yourself: under overload, do I want to be *slow*, to *report an error*, or to accept *loss*?
+
+=== 141-4
+[vi]
+Giới hạn là 5 giây. Ở giây 3 còn thời gian, chờ tiếp. Ở giây 5 thì sao? Đề viết "STOP từ lúc *đạt* giới hạn", nên đúng 5 là dừng. Câu chữ ấy dịch thành dấu nhỏ hơn hẳn: `đã đợi < giới hạn` thì `WAIT`.
+[code]
+**Chạy tay** `5 5`: `5 < 5` sai, `STOP`. `0 0`: giới hạn 0 nghĩa là không chờ chút nào, dừng ngay.
+
+Bản đầu lật dấu thành `>`: mới đợi 3 giây đã `STOP`, quá giờ rồi lại `WAIT` mãi. Còn `<=` chỉ sai đúng một điểm, `5 5`, nên nếu không có ca này bạn sẽ tưởng mình đúng.
+
+**Để ý thứ tự ô nhập:** ô đầu là *giới hạn*, ô sau mới là thời gian đã đợi. Đổi chỗ hai ô thì `5 3` thành "đợi 5 trên giới hạn 3".
+
+**Trong Spring Boot**, phần chờ khi tắt máy do cấu hình lo: `spring.lifecycle.timeout-per-shutdown-phase`, mặc định 30 giây, dành cho các yêu cầu HTTP đang chạy. Việc `@Async` thì phải bật riêng bằng `spring.task.execution.shutdown.await-termination=true` kèm `await-termination-period`, nếu không việc đang nằm trong hàng đợi sẽ mất khi triển khai bản mới.
+
+Bên ngoài cũng có đồng hồ: Docker mặc định chờ 10 giây rồi giết tiến trình. Đặt trong ứng dụng 30 giây mà ngoài chỉ cho 10 thì con số 30 vô nghĩa.
+
+[en]
+The limit is 5 seconds. At second 3 there is time left, keep waiting. At second 5? The task says "STOP *at* or beyond the limit", so exactly 5 stops. That wording translates into a strict less-than: `elapsed < limit` means `WAIT`.
+[code]
+**Trace** `5 5`: `5 < 5` is false, `STOP`. `0 0`: a limit of 0 means no waiting at all, stop at once.
+
+The starter flips the sign to `>`: after 3 seconds it says `STOP`, and past the deadline it says `WAIT` forever. `<=` is wrong at a single point, `5 5`, so without that input you would believe you were right.
+
+**Mind the order of the cells:** the first is the *limit*, the second the time already waited. Swap them and `5 3` reads as "waited 5 against a limit of 3".
+
+**In Spring Boot** the shutdown wait is configuration: `spring.lifecycle.timeout-per-shutdown-phase`, 30 seconds by default, covers HTTP requests in progress. `@Async` work must be switched on separately with `spring.task.execution.shutdown.await-termination=true` plus an `await-termination-period`; otherwise tasks still queued are lost on every deployment.
+
+There is a clock outside as well: Docker waits 10 seconds by default and then kills the process. An application limit of 30 is meaningless if the outside allows 10.
+
+=== 141-5
+[vi]
+Khối `catch` bao quanh lời gọi, nhưng lời gọi trả về *ngay*, lúc thư còn chưa gửi. Vài giây sau lỗi mới nổ, trên một luồng khác, khi khối `catch` đã đi qua từ lâu. Muốn biết thì phải để lại lời nhắn: "xong hay hỏng thì báo tôi", đó là **whenComplete**.
+
+- `join`, `get`: có nhận được lỗi, nhưng bằng cách đứng chờ. Khi đó gửi nền còn ý nghĩa gì.
+- `sleep`: đoán mò thời gian, mà vẫn không nhận được lỗi nào.
+
+Chạy thử đúng tình huống này: lời gọi trả về bình thường, rồi `whenComplete` nhận được `CompletionException` bọc `IllegalStateException: smtp`. Để ý lớp bọc, muốn xem lỗi gốc thì gọi `getCause()`.
+
+`future.whenComplete((v, loi) -> { if (loi != null) log.error("gửi thất bại", loi); })`
+
+Hàm `@Async` trả `void` thì không có gì để gắn vào. Spring chỉ ghi lỗi ra log qua `AsyncUncaughtExceptionHandler`. Và nếu tiến trình tắt giữa chừng, cả hai cách đều không cứu được; việc không được phép mất phải nằm trong bảng.
+
+[en]
+The `catch` surrounds the call, but the call returns *immediately*, before the mail is sent. The failure comes seconds later on another thread, long after execution has left the `catch`. To hear about it you leave a message: "tell me when it finishes or fails". That is **whenComplete**.
+
+- `join` and `get` do deliver the error, by standing still until it arrives. Then why send in the background?
+- `sleep` guesses a duration and still delivers no error.
+
+We ran this very case: the call returned normally, then `whenComplete` received a `CompletionException` wrapping `IllegalStateException: smtp`. Mind the wrapper; use `getCause()` to see the original.
+
+`future.whenComplete((v, error) -> { if (error != null) log.error("send failed", error); })`
+
+An `@Async` method returning `void` gives you nothing to attach to. Spring only logs the failure through `AsyncUncaughtExceptionHandler`. And if the process dies midway neither helps; work that must not be lost belongs in a table.

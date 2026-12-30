@@ -1,0 +1,98 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-12-5-lab-12",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-12-5-lab-12"
+  },
+  "exercises": [
+    {
+      "title": "Tied deadlines",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "Chapter 12 lab + interview questions",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>The desk shows two loans per page. Staff want the smaller ID first when deadlines tie.</p><p>A tie-breaker stabilizes pagination on unchanged data. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-5-lab-12\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fix page to sort by ascending due then ascending ID.</li><li>Keep after as the number of rows to skip.</li><li>Run mvn test.</li></ul><h4>Predict before running</h4><p>Does loan 2 appear first?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest checks the first, next and empty pages.</li><li><code>src/main/java/lab/Desk.java</code> Desk needs an ID comparison for tied dates.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.first · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Tied deadlines · Initially first fail → After the fix, 3/3 pass with no skips.</p><h4>Starter</h4><pre>200 [2]\n200 [8,7]\n200 []</pre><h4>After the fix</h4><pre>200 [2]\n200 [7,8]\n200 []</pre><p>after=0 returns [7,8] because both have deadline 4.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Tied deadlines</p>",
+      "problemHtmlVi": "<p>Giao diện quầy hiển thị hai phiếu mỗi trang. Khi hai phiếu cùng hạn, người trực muốn thấy mã nhỏ trước.</p><p>Thứ tự phụ giúp phân trang ổn định trên dữ liệu cố định. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-5-lab-12\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa page để sắp theo due tăng dần rồi id tăng dần.</li><li>Giữ after là số dòng bỏ qua.</li><li>Chạy mvn test.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Phiếu 2 có lên đầu không?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest kiểm trang đầu, trang kế và trang rỗng.</li><li><code>src/main/java/lab/Desk.java</code> Desk cần so mã khi hai hạn bằng nhau.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.first · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Hai phiếu cùng hạn · Ban đầu trượt first → Sau khi sửa, 3/3 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>200 [2]\n200 [8,7]\n200 []</pre><h4>Sau khi sửa</h4><pre>200 [2]\n200 [7,8]\n200 []</pre><p>after=0 trả [7,8] vì cả hai có hạn 4.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Hai phiếu cùng hạn</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially first fail. After the fix, 3/3 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt first. Sau khi sửa, 3/3 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "200 [2]\n200 [7,8]\n200 []",
+          "explanation": "after=0 returns [7,8] because both have deadline 4.|||after=0 trả [7,8] vì cả hai có hạn 4."
+        }
+      ],
+      "hintsJson": [
+        "Does loan 2 appear first?|||Phiếu 2 có lên đầu không?",
+        "DeskTest checks the first, next and empty pages.|||DeskTest kiểm trang đầu, trang kế và trang rỗng.",
+        "Desk needs an ID comparison for tied dates.|||Desk cần so mã khi hai hạn bằng nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@RestController\nclass Desk {\n    record Loan(int id, int due) {}\n\n    @GetMapping(\"/loans\")\n    List<Integer> page(@RequestParam int after) {\n        return List.of(new Loan(8,4), new Loan(7,4), new Loan(2,5)).stream()\n            .sorted(Comparator.comparingInt(Loan::due))\n            .skip(after).limit(2).map(Loan::id).toList();\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    void page(int after, String result) throws Exception {\n        log(mvc(new Desk()).perform(get(\"/loans\").param(\"after\", \"\" + after)))\n            .andExpect(status().isOk()).andExpect(content().string(result));\n    }\n    @Test void first() throws Exception { page(0,\"[7,8]\"); }\n    @Test void next() throws Exception { page(2,\"[2]\"); }\n    @Test void end() throws Exception { page(3,\"[]\"); }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@RestController\nclass Desk {\n    record Loan(int id, int due) {}\n\n    @GetMapping(\"/loans\")\n    List<Integer> page(@RequestParam int after) {\n        return List.of(new Loan(8,4), new Loan(7,4), new Loan(2,5)).stream()\n            .sorted(Comparator.comparingInt(Loan::due).thenComparingInt(Loan::id))\n            .skip(after).limit(2).map(Loan::id).toList();\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    void page(int after, String result) throws Exception {\n        log(mvc(new Desk()).perform(get(\"/loans\").param(\"after\", \"\" + after)))\n            .andExpect(status().isOk()).andExpect(content().string(result));\n    }\n    @Test void first() throws Exception { page(0,\"[7,8]\"); }\n    @Test void next() throws Exception { page(2,\"[2]\"); }\n    @Test void end() throws Exception { page(3,\"[]\"); }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>first</code> is the only red test: it expects <code>[7,8]</code> and gets <code>[8,7]</code>. Both tickets have deadline 4, so a <code>Comparator</code> on <code>due</code> calls them equal. A <code>Stream</code> sort keeps the original order on ties, and the source list happens to put 8 first. You are looking at an <em>accidental</em> order, not a requested one.</p><p>Add the second criterion right after the first: <code>.sorted(Comparator.comparingInt(Loan::due).thenComparingInt(Loan::id))</code></p><pre>200 [2]\n200 [7,8]\n200 []</pre><p><strong>Trace</strong> <code>after=0</code>: sorted gives 7, 8 (deadline 4), then 2 (deadline 5); skip 0, take 2, <code>[7,8]</code>. <code>after=2</code>: skip two, <code>[2]</code> remains. <code>after=3</code>: nothing left, <code>[]</code>, which is a valid empty page rather than a 404.</p><p><strong>The sneakiest wrong fix</strong> is to reorder <code>List.of</code> so 7 comes first. All three tests go green and the sort is still incomplete. Another is <code>.sorted(by due).sorted(by id)</code>: the second sort overrides the first, ticket 2 jumps to the top, and <code>first</code> gives <code>[2,7]</code>.</p><p>Step order matters as well: sort <em>before</em> <code>skip</code> and <code>limit</code>. Cut the page first and you are only sorting two leftover tickets.</p><p><strong>In a real project</strong> this belongs in the database: <code>ORDER BY due, id LIMIT 2 OFFSET ?</code>. The fixed in-memory list hides the weakness of counting rows with <code>after</code>: if someone inserts a ticket on an earlier page, the next page repeats a row. A <code>(due, id)</code> cursor avoids that.</p>",
+      "solutionExplanationHtmlVi": "<p><code>first</code> là test đỏ duy nhất: mong <code>[7,8]</code>, nhận <code>[8,7]</code>. Hai phiếu ấy cùng hạn 4, nên <code>Comparator</code> theo <code>due</code> coi chúng bằng nhau. Sắp xếp của <code>Stream</code> giữ nguyên thứ tự ban đầu khi hoà, mà danh sách gốc viết phiếu 8 trước. Bạn đang thấy thứ tự <em>tình cờ</em>, không phải thứ tự được yêu cầu.</p><p>Thêm tiêu chí thứ hai ngay sau tiêu chí đầu: <code>.sorted(Comparator.comparingInt(Loan::due).thenComparingInt(Loan::id))</code></p><pre>200 [2]\n200 [7,8]\n200 []</pre><p><strong>Chạy tay</strong> <code>after=0</code>: sắp được 7, 8 (hạn 4) rồi 2 (hạn 5); bỏ 0, lấy 2, ra <code>[7,8]</code>. <code>after=2</code>: bỏ hai, còn <code>[2]</code>. <code>after=3</code>: hết, <code>[]</code>, một trang rỗng hợp lệ chứ không phải lỗi 404.</p><p><strong>Sửa nhầm khéo nhất:</strong> đổi thứ tự trong <code>List.of</code> cho phiếu 7 lên trước. Cả ba test xanh, còn hàm sắp thì vẫn thiếu. Kiểu khác là gọi <code>.sorted(theo due).sorted(theo id)</code>: lần sắp sau đè lần trước, phiếu 2 nhảy lên đầu và <code>first</code> ra <code>[2,7]</code>.</p><p>Thứ tự các bước cũng quan trọng: sắp <em>trước</em> khi <code>skip</code>, <code>limit</code>. Cắt trang rồi mới sắp là sắp trong phạm vi hai phiếu lẻ.</p><p><strong>Lên dự án thật</strong> việc này nằm ở cơ sở dữ liệu: <code>ORDER BY due, id LIMIT 2 OFFSET ?</code>. Bài dùng danh sách cố định trong bộ nhớ nên chưa cho thấy điểm yếu của <code>after</code> kiểu đếm dòng: có người thêm phiếu ở trang trước, trang sau sẽ lặp một dòng. Muốn tránh thì dùng con trỏ <code>(due, id)</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Sorting by deadline alone retains [8,7].|||Chỉ sắp hạn giữ thứ tự [8,7]."
+        },
+        {
+          "loi": "Does loan 2 appear first? DeskTest checks the first, next and empty pages.|||Phiếu 2 có lên đầu không? DeskTest kiểm trang đầu, trang kế và trang rỗng."
+        }
+      ]
+    }
+  ]
+}

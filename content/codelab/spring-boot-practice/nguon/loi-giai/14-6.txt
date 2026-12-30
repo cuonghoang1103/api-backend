@@ -1,0 +1,57 @@
+=== 146-1
+[vi]
+Hai test chạy cùng một đoạn, chỉ khác kết cục của giao dịch. Bản đầu cho `[M]` trong *cả hai*, nên `cancelled` đỏ: phiếu bị huỷ vẫn có biên nhận. Hàm nghe đã đợi giao dịch rồi, nhưng đợi nhầm mốc. `AFTER_COMPLETION` nghĩa là "xong, kiểu gì cũng được", gồm cả huỷ.
+
+Đổi sang `TransactionPhase.AFTER_COMMIT`.
+[code]
+**Chạy tay** `cancelled`: phát `Issued("M")` giữa giao dịch, Spring giữ lại chưa gọi `notify`. `setRollbackOnly` khiến giao dịch kết thúc bằng huỷ. Mốc AFTER_COMMIT không xảy ra, `notify` không chạy, danh sách rỗng. `saved` thì commit, `notify` chạy, có `[M]`.
+
+**Ba cách khác và chỗ lộ của từng cách**
+- `@EventListener` thường: chạy ngay lúc phát, `cancelled` vẫn đỏ.
+- `BEFORE_COMMIT`: *cả hai test đều xanh* (đã chạy thử), vì khi huỷ thì bước này bị bỏ qua. Nhưng lần chốt còn có thể hỏng ngay sau đó, và biên nhận đã phát rồi. Test ở đây không dựng được tình huống ấy, nên hiểu nghĩa vẫn quan trọng hơn màu xanh.
+- Xoá mã khỏi `sent` khi huỷ: với danh sách trong RAM thì được, với thư đã gửi thì không có nút xoá.
+
+**Giới hạn:** `sent` nằm trong bộ nhớ. Tiến trình chết ngay sau commit thì biên nhận mất luôn, không ai gửi lại. Không chấp nhận được thì cần outbox: ghi việc cần gửi vào bảng, cùng giao dịch với phiếu.
+
+[en]
+Both tests run the same steps with a different ending. The starter gives `[M]` in *both*, so `cancelled` is red: a cancelled loan still has a receipt. The listener does wait for the transaction, just for the wrong moment. `AFTER_COMPLETION` means "finished, one way or another", cancellation included.
+
+Change it to `TransactionPhase.AFTER_COMMIT`.
+[code]
+**Trace** `cancelled`: `Issued("M")` is published mid-transaction and Spring holds it without calling `notify`. `setRollbackOnly` makes the transaction end in a rollback. AFTER_COMMIT never happens, `notify` does not run, the list is empty. In `saved` the commit happens, `notify` runs, and you get `[M]`.
+
+**Three other attempts and what gives them away**
+- A plain `@EventListener` runs at publication; `cancelled` stays red.
+- `BEFORE_COMMIT`: *both tests go green* (we ran it), because a rollback skips that phase. But the commit can still fail right afterwards with the receipt already out. These tests cannot stage that, so understanding still matters more than the colour.
+- Removing the ID from `sent` on rollback works for a list in memory; a sent email has no undo.
+
+**The limit:** `sent` lives in memory. If the process dies right after the commit the receipt is gone and nobody resends it. When that is unacceptable you need an outbox: store the job in a table, in the same transaction as the loan.
+
+=== m15-1
+[vi]
+Hai test đều in `[M, M]` ở bản đầu, và một trong hai *đúng*. Đó là điều hay của bài này: hai biên nhận M có lúc là lỗi (E1 giao lại), có lúc là đúng (E1 và E2 là hai lần mượn cùng một máy). Vậy nhìn vào `device` không thể phân biệt. Phải nhìn `eventId`.
+
+Tập `processed` đã có sẵn mà chưa ai dùng. `add` trả `true` khi mã còn mới, nên:
+`if (processed.add(eventId)) receipts.add(device);`
+[code]
+**Chạy tay** `duplicate`: E1 mới, thêm M; E1 lần hai, `add` trả `false`, bỏ qua, còn `[M]`. `distinct`: E1 mới, E2 cũng mới, `[M, M]`.
+
+**Chống trùng theo máy** (`processed.add(device)`) thì `duplicate` xanh nhưng `distinct` đỏ: người mượn thứ hai không có biên nhận. Cùng kiểu là đổi `receipts` thành `Set`. Chọn sai khoá chống trùng thì hoặc xử lý thừa, hoặc *nuốt mất việc thật*, và trường hợp sau khó phát hiện hơn nhiều.
+
+**Vì sao trùng lại xảy ra?** RabbitMQ và outbox đều giao *ít nhất một lần*. Người nhận xử lý xong nhưng chết trước khi xác nhận thì tin quay lại, không phải do ai lập trình sai.
+
+**Bản dùng thật khác hai điểm.** Một, `HashSet` mất khi khởi động lại, nên mã sự kiện phải nằm trong bảng với ràng buộc duy nhất. Hai, lưu mã và lưu biên nhận phải trong *cùng một giao dịch*. Lưu mã trước rồi chết giữa chừng, lần giao lại sẽ bị bỏ qua và biên nhận không bao giờ có.
+
+[en]
+In the starter both tests print `[M, M]`, and one of them is *right*. That is what makes this task good: two receipts for M are sometimes a bug (E1 redelivered) and sometimes correct (E1 and E2 are two loans of the same device). Looking at `device` cannot tell them apart. You must look at `eventId`.
+
+The `processed` set already exists and nobody uses it. `add` returns `true` while the ID is new, so:
+`if (processed.add(eventId)) receipts.add(device);`
+[code]
+**Trace** `duplicate`: E1 is new, add M; E1 again, `add` returns `false`, skip, leaving `[M]`. `distinct`: E1 is new and so is E2, `[M, M]`.
+
+**De-duplicating by device** (`processed.add(device)`) turns `duplicate` green and `distinct` red: the second borrower gets no receipt. Turning `receipts` into a `Set` is the same mistake. The wrong key either repeats work or *swallows real work*, and the second is much harder to notice.
+
+**Why do duplicates happen?** RabbitMQ and the outbox both deliver *at least once*. A receiver that finishes the work and dies before acknowledging gets the message again. Nobody wrote a bug.
+
+**A production version differs in two ways.** First, a `HashSet` is lost on restart, so event IDs belong in a table with a unique constraint. Second, saving the ID and saving the receipt must share *one transaction*. Save the ID first, die in between, and the redelivery is skipped, so the receipt never appears.

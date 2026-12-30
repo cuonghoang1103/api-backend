@@ -323,18 +323,18 @@
     "expected": "NEW\n"
   },
   "sb-44-5": {
-    "bam": "b4c7be516b82547f",
+    "bam": "82c28d29ea0a862a",
     "ra": [
-      "0\n",
-      "0\n",
-      "0\n",
-      "0\n"
+      "A - B\n",
+      "A -\n",
+      "- C -\n",
+      "A - B -\n"
     ],
     "starterFailed": 1,
-    "wrongFailed": 1,
-    "wrongInput": "A:fail B:ok\n",
-    "wrongOutput": "1\n",
-    "expected": "0\n"
+    "wrongFailed": 2,
+    "wrongInput": "A:fail -:ok\n",
+    "wrongOutput": "A A\n",
+    "expected": "A -\n"
   },
   "sb-45-2": {
     "bam": "8e1f8c7ab0f148cf",
@@ -1217,5 +1217,512 @@
     "wrongInput": "403 200\n",
     "wrongOutput": "PASS\n",
     "expected": "FAIL\n"
+  },
+  "sb-101-2": {
+    "bam": "224def465f90d298",
+    "ra": [
+      "id\n",
+      "OK\n",
+      "status\n",
+      "OK\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "status id\n",
+    "wrongOutput": "id\n",
+    "expected": "status\n"
+  },
+  "sb-101-4": {
+    "bam": "31bead6f6149f72f",
+    "ra": [
+      "M-4\n",
+      "B-1\n",
+      "M-12\n",
+      "L-2\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "M U2 4\n",
+    "wrongOutput": "M-U2\n",
+    "expected": "M-4\n"
+  },
+  "sb-102-2": {
+    "bam": "5640f77c6276de87",
+    "ra": [
+      "1\n",
+      "0\n",
+      "2\n",
+      "0\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "U1 U1:O U2:O U1:R\n",
+    "wrongOutput": "2\n",
+    "expected": "1\n"
+  },
+  "sb-102-4": {
+    "bam": "7736f0a3f4b9afb2",
+    "ra": [
+      "NO\n",
+      "YES\n",
+      "YES\n",
+      "NO\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "A A B\n",
+    "wrongOutput": "YES\n",
+    "expected": "NO\n"
+  },
+  "sb-103-2": {
+    "bam": "b1c5199515fc51f1",
+    "ra": [
+      "2\n",
+      "1\n",
+      "0\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "id = ? AND owner = ?\n",
+    "wrongOutput": "5\n",
+    "expected": "2\n"
+  },
+  "sb-103-4": {
+    "bam": "d9704ab3520941b8",
+    "ra": [
+      "OPEN,U1\n",
+      "HOLD,U2\n",
+      "CLOSED,U1\n",
+      "OPEN,U3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "U1 OPEN\n",
+    "wrongOutput": "OPEN,OPEN\n",
+    "expected": "OPEN,U1\n"
+  },
+  "sb-104-2": {
+    "bam": "9f69c9828279902e",
+    "ra": [
+      "NO\n",
+      "OK\n",
+      "OK\n",
+      "NO\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "https://desk.test:8443\n",
+    "wrongOutput": "OK\n",
+    "expected": "NO\n"
+  },
+  "sb-104-4": {
+    "bam": "5baffb1463553108",
+    "ra": [
+      "READ\n",
+      "HIDE\n",
+      "READ\n",
+      "HIDE\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "Trace trace\n",
+    "wrongOutput": "HIDE\n",
+    "expected": "READ\n"
+  },
+  "sb-105-2": {
+    "bam": "4bcae039d41743d9",
+    "ra": [
+      "2\n",
+      "0\n",
+      "4\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "3 A A B\n",
+    "wrongOutput": "1\n",
+    "expected": "2\n"
+  },
+  "sb-105-4": {
+    "bam": "b4196fde77cf0d11",
+    "ra": [
+      "R7 500\n",
+      "R8 200\n",
+      "R2 404\n",
+      "R1 201\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "R7 U1 500\n",
+    "wrongOutput": "R7 U1\n",
+    "expected": "R7 500\n"
+  },
+  "sb-121-2": {
+    "bam": "48f5d63cda408872",
+    "ra": [
+      "label\n",
+      "OK\n",
+      "id\n",
+      "days\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "id,label id\n",
+    "wrongOutput": "id\n",
+    "expected": "label\n"
+  },
+  "sb-121-4": {
+    "bam": "7c26fc47158c3f53",
+    "ra": [
+      "404\n",
+      "OK\n",
+      "409\n",
+      "200\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "200 404 400\n",
+    "wrongOutput": "400\n",
+    "expected": "404\n"
+  },
+  "sb-122-2": {
+    "bam": "b9a165454814d7d1",
+    "ra": [
+      "4:8\n",
+      "2:1\n",
+      "7:10\n",
+      "4:9\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "4 7 4 8 5 1\n",
+    "wrongOutput": "5:1\n",
+    "expected": "4:8\n"
+  },
+  "sb-122-4": {
+    "bam": "4ba2ffa4522ba6d5",
+    "ra": [
+      "due_at:DESC\n",
+      "label:ASC\n",
+      "BAD\n",
+      "BAD\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 4,
+    "wrongInput": "due down\n",
+    "wrongOutput": "due_at:DOWN\n",
+    "expected": "BAD\n"
+  },
+  "sb-123-2": {
+    "bam": "806444dffdcc3cce",
+    "ra": [
+      "PATCH\n",
+      "OK\n",
+      "PUT\n",
+      "DELETE\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "GET POST PATCH\n",
+    "wrongOutput": "POST\n",
+    "expected": "PATCH\n"
+  },
+  "sb-123-4": {
+    "bam": "7231b6de36c69e17",
+    "ra": [
+      "HIDE\n",
+      "SHOW\n",
+      "SHOW\n",
+      "HIDE\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "200 0\n",
+    "wrongOutput": "SHOW\n",
+    "expected": "HIDE\n"
+  },
+  "sb-124-2": {
+    "bam": "b09235dd3d89a3f8",
+    "ra": [
+      "DROP\n",
+      "SHOW\n",
+      "DROP\n",
+      "DROP\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "1 3\n",
+    "wrongOutput": "SHOW\n",
+    "expected": "DROP\n"
+  },
+  "sb-124-4": {
+    "bam": "b88ea1b294e47867",
+    "ra": [
+      "6\n",
+      "15\n",
+      "0\n",
+      "3\n",
+      "22\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "23 7\n",
+    "wrongOutput": "23\n",
+    "expected": "6\n"
+  },
+  "sb-131-2": {
+    "bam": "2c7a495b0f08a6ad",
+    "ra": [
+      "2\n",
+      "1\n",
+      "3\n",
+      "4\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "A\n",
+    "wrongOutput": "0\n",
+    "expected": "1\n"
+  },
+  "sb-131-4": {
+    "bam": "0af3b4b53f700620",
+    "ra": [
+      "U1:M\n",
+      "U2:M\n",
+      "U1:L\n",
+      "X:A\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "U1 M\n",
+    "wrongOutput": "M:U1\n",
+    "expected": "U1:M\n"
+  },
+  "sb-132-2": {
+    "bam": "a0cf9d15095b327e",
+    "ra": [
+      "MISS\n",
+      "HIT\n",
+      "HIT\n",
+      "MISS\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "10 5 15\n",
+    "wrongOutput": "HIT\n",
+    "expected": "MISS\n"
+  },
+  "sb-132-4": {
+    "bam": "49397c0ba681ea32",
+    "ra": [
+      "3\n",
+      "0\n",
+      "0\n",
+      "8\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "5 7 13\n",
+    "wrongOutput": "-1\n",
+    "expected": "0\n"
+  },
+  "sb-133-2": {
+    "bam": "933c3cbd1b478ce4",
+    "ra": [
+      "3\n",
+      "3\n",
+      "1\n",
+      "6\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A A B A\n",
+    "wrongOutput": "2\n",
+    "expected": "3\n"
+  },
+  "sb-133-4": {
+    "bam": "d8c78f12db7e29e0",
+    "ra": [
+      "B\n",
+      "A\n",
+      "Y\n",
+      "Z\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "A ROLLBACK B\n",
+    "wrongOutput": "B\n",
+    "expected": "A\n"
+  },
+  "sb-141-2": {
+    "bam": "e4a2e0e9318050ab",
+    "ra": [
+      "1\n",
+      "0\n",
+      "0\n",
+      "6\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "1 2 9\n",
+    "wrongOutput": "-6\n",
+    "expected": "0\n"
+  },
+  "sb-141-4": {
+    "bam": "328da8c87fde7878",
+    "ra": [
+      "WAIT\n",
+      "STOP\n",
+      "STOP\n",
+      "STOP\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "5 5\n",
+    "wrongOutput": "WAIT\n",
+    "expected": "STOP\n"
+  },
+  "sb-142-2": {
+    "bam": "33ce08b9e56709e4",
+    "ra": [
+      "18\n",
+      "10\n",
+      "4\n",
+      "8\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "10 13 5\n",
+    "wrongOutput": "23\n",
+    "expected": "18\n"
+  },
+  "sb-142-4": {
+    "bam": "03302e4967f4c083",
+    "ra": [
+      "7\n",
+      "21\n",
+      "3\n",
+      "1\n",
+      "18\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 2,
+    "wrongInput": "23 2\n",
+    "wrongOutput": "9\n",
+    "expected": "21\n"
+  },
+  "sb-143-2": {
+    "bam": "61c1a587ffb7abab",
+    "ra": [
+      "A\n",
+      "B\n",
+      "-\n",
+      "A,B\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A C B R\n",
+    "wrongOutput": "B\n",
+    "expected": "A\n"
+  },
+  "sb-143-4": {
+    "bam": "baaabd6ebd52ede6",
+    "ra": [
+      "SEND\n",
+      "SKIP\n",
+      "SKIP\n",
+      "SKIP\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "R 1\n",
+    "wrongOutput": "SEND\n",
+    "expected": "SKIP\n"
+  },
+  "sb-144-2": {
+    "bam": "1868b394f79a8f42",
+    "ra": [
+      "A,B\n",
+      "A\n",
+      "C,B,A\n",
+      "B,C,A\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "C B A\n",
+    "wrongOutput": "A,B,C\n",
+    "expected": "C,B,A\n"
+  },
+  "sb-144-4": {
+    "bam": "8cdd8c6fcae63868",
+    "ra": [
+      "2\n",
+      "0\n",
+      "3\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "P S P\n",
+    "wrongOutput": "3\n",
+    "expected": "2\n"
+  },
+  "sb-145-2": {
+    "bam": "3daae9dfd8204972",
+    "ra": [
+      "8\n",
+      "1\n",
+      "40\n",
+      "60\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 4,
+    "wrongInput": "10 5\n",
+    "wrongOutput": "160\n",
+    "expected": "60\n"
+  },
+  "sb-145-4": {
+    "bam": "7d6b485706fe99a2",
+    "ra": [
+      "DEAD\n",
+      "RETRY\n",
+      "DEAD\n",
+      "ACK\n",
+      "ACK\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "3 TEMP\n",
+    "wrongOutput": "RETRY\n",
+    "expected": "DEAD\n"
+  },
+  "sb-148-2": {
+    "bam": "18b2e104e5114fa8",
+    "ra": [
+      "2\n",
+      "3\n",
+      "0\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "OK TEMP OK\n",
+    "wrongOutput": "3\n",
+    "expected": "2\n"
+  },
+  "sb-148-4": {
+    "bam": "0cf65c5589ad1a18",
+    "ra": [
+      "2\n",
+      "0\n",
+      "0\n",
+      "2\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "7 5\n",
+    "wrongOutput": "-2\n",
+    "expected": "0\n"
   }
 }

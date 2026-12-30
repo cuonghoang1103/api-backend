@@ -1,0 +1,126 @@
+=== 122-1
+[vi]
+Phiếu 7 và phiếu 8 cùng hạn 4. Nếu chỉ sắp theo `due`, cơ sở dữ liệu coi hai phiếu là "bằng nhau" và được quyền trả theo thứ tự nào cũng được, mỗi lần một khác. Trang 1 có thể kết thúc bằng phiếu 7, trang 2 lại mở đầu bằng phiếu 7, còn phiếu 8 không bao giờ hiện. Dữ liệu chẳng đổi mà danh sách vẫn nhảy.
+
+Thêm một cột không bao giờ trùng để phân định: `due,id`.
+
+- `due`: thiếu cột phân định, chính là lỗi đang gặp.
+- `id,due`: ổn định, nhưng `id` đã duy nhất nên `due` phía sau không còn tác dụng. Danh sách hết ưu tiên hạn trả.
+- `due,room`: hai phiếu cùng hạn cùng phòng thì vẫn hoà.
+
+Quy tắc bỏ túi: đã phân trang thì cột sắp cuối cùng phải là cột duy nhất. Trong Spring Data: `Sort.by("due").and(Sort.by("id"))`. Lỗi này hầu như không hiện với mười dòng dữ liệu trên máy bạn.
+
+[en]
+Tickets 7 and 8 share deadline 4. Sort by `due` alone and the database treats them as equal, free to return them in any order, differently each time. Page 1 may end with ticket 7, page 2 may begin with ticket 7 again, and ticket 8 never appears. The data did not change and the list still jumps.
+
+Add a column that never ties: `due,id`.
+
+- `due` has no tie-breaker, which is the current bug.
+- `id,due` is stable, but `id` is already unique, so the `due` after it does nothing. Deadlines lose their priority.
+- `due,room`: two tickets with the same deadline in the same room still tie.
+
+A pocket rule: whenever you paginate, the last sort column must be unique. In Spring Data that is `Sort.by("due").and(Sort.by("id"))`. With ten rows on your laptop this bug hardly ever shows.
+
+=== 122-2
+[vi]
+Con trỏ (cursor) giống cái kẹp sách: "lần trước tôi đọc tới cặp hạn 4, mã 7". Phiếu kế tiếp là cặp đầu tiên *đứng sau* cái kẹp.
+
+"Đứng sau" theo hai cột nghĩa là gì? Giống xếp tên trong danh bạ: so họ trước, trùng họ mới so tên. Ở đây: hạn lớn hơn thì chắc chắn đứng sau; hạn *bằng* thì xét mã.
+[code]
+**Chạy tay** `4 7 4 8 5 1`: kẹp ở (4,7). Cặp (4,8): hạn bằng, mã 8 lớn hơn 7, trả `4:8`. Với `1 3 2 1`: hạn 2 lớn hơn 1, trả `2:1` luôn, dù mã 1 nhỏ hơn 3.
+
+**Hai cách viết thiếu**
+- Chỉ so hạn: ca đầu nhảy tới `5:1`, phiếu 8 biến mất khỏi mọi trang. Đây là lỗi nặng vì không ai báo, chỉ là thiếu một dòng.
+- Viết `hạn >= && mã >`: ca đầu đúng, nhưng `1 3 2 1` bỏ qua (2,1) vì mã 1 nhỏ hơn 3.
+
+`&&` được tính trước `||` nên không cần ngoặc, song thêm ngoặc cho người đọc thì tốt hơn.
+
+**Trong SQL** viết là `WHERE due > ? OR (due = ? AND id > ?)`, PostgreSQL còn cho gọn thành `(due, id) > (?, ?)`. So với `OFFSET`, cách này không bị trùng hay sót khi có người vừa thêm dòng ở trang trước.
+
+[en]
+A cursor is a bookmark: "last time I stopped at deadline 4, ID 7". The next ticket is the first pair that comes *after* the bookmark.
+
+What does "after" mean with two columns? Think of a phone book: compare surnames first, and only on a tie compare first names. Here a later deadline always comes after; on an *equal* deadline, look at the ID.
+[code]
+**Trace** `4 7 4 8 5 1`: the bookmark is (4,7). Pair (4,8) has an equal deadline and 8 is above 7, so return `4:8`. For `1 3 2 1`, deadline 2 is above 1, so return `2:1` even though ID 1 is below 3.
+
+**Two incomplete versions**
+- Comparing deadlines only: the first input jumps to `5:1` and ticket 8 vanishes from every page. This is serious because nothing complains; a row is just missing.
+- Writing `deadline >= && id >`: the first input works, but `1 3 2 1` skips (2,1) because 1 is below 3.
+
+`&&` binds tighter than `||`, so no parentheses are required, though adding them is kinder to readers.
+
+**In SQL** it is `WHERE due > ? OR (due = ? AND id > ?)`, and PostgreSQL lets you shorten that to `(due, id) > (?, ?)`. Unlike `OFFSET`, it neither repeats nor skips rows when someone has just inserted one on an earlier page.
+
+=== 122-3
+[vi]
+Phản hồi có ba mẩu: `field=days`, `code=DAYS_RANGE`, `detail=Invalid`. Mẩu nào sẽ *không đổi* khi quầy chuyển sang tiếng Anh? Là **code**. Nó viết cho máy đọc, nên giao diện dựa vào nó để chọn câu: tiếng Việt "Số ngày phải từ 1 đến 14", tiếng Anh "Choose 1 to 14 days".
+
+- **detail**: câu cho người đọc. Ai đó sửa "Invalid" thành "Invalid value." là mọi phép so trong giao diện hỏng, mà bên backend không hề biết mình vừa làm vỡ gì.
+- **status**: 400 dùng chung cho hàng chục lỗi, không nói được ô days sai ra sao.
+- **timestamp**: lúc nào xảy ra, không phải chuyện gì xảy ra.
+
+`field` thì dùng để biết đặt câu đó *cạnh ô nào*. Hai mẩu đi cặp với nhau.
+
+Đã phát hành thì coi `code` như tên hàm công khai: thêm mã mới thoải mái, đổi tên mã cũ là làm hỏng khách. Nên có một file liệt kê các mã để hai nhóm cùng xem.
+
+[en]
+The response has three pieces: `field=days`, `code=DAYS_RANGE`, `detail=Invalid`. Which stays *the same* when the desk switches languages? The **code**. It is written for machines, so the UI uses it to pick a sentence: "Choose 1 to 14 days" in English, its translation in Vietnamese.
+
+- **detail** is a sentence for people. Someone edits "Invalid" to "Invalid value." and every comparison in the UI breaks, while the backend has no idea it broke anything.
+- **status**: 400 is shared by dozens of errors and cannot say what is wrong with days.
+- **timestamp** says when, not what.
+
+`field` tells you *which input* to put the message beside. The two work as a pair.
+
+Once released, treat a `code` like a public method name: add new ones freely, but renaming an old one breaks clients. Keep a file listing the codes that both teams can read.
+
+=== 122-4
+[vi]
+Giao diện gửi hai từ, và mỗi từ có danh sách hợp lệ riêng. Khoá thì *đổi tên* (`due` thành `due_at`), chiều thì *giữ nguyên nhưng phải kiểm*. Quên một trong hai là hở một nửa.
+
+`Map.of(...).get(khoá)` làm hai việc một lúc: khoá quen thì cho tên cột, khoá lạ thì cho `null`. Kiểm `null` xong mới kiểm tiếp chiều.
+[code]
+**Chạy tay** `due down`: tra được `due_at`; `down` không thuộc `asc`, `desc`, ra `BAD`. `days desc`: tra ra `null`, `BAD` ngay từ vế đầu.
+
+**Chỉ kiểm cột** thì `due down` in `due_at:DOWN`. Trong bài là một chuỗi xấu. Ở dự án thật, phần này được ghép vào `ORDER BY`, và chỗ ghép chữ của người dùng vào SQL chính là chỗ bị tiêm mã.
+
+**Vì sao** `Locale.ROOT`? Trên máy đặt tiếng Thổ Nhĩ Kỳ, chữ `i` viết hoa thành `İ` có chấm. Hai từ `asc`, `desc` không có `i` nên hôm nay không sao, nhưng viết kèm `Locale.ROOT` cho mọi chuỗi dành cho máy là thói quen rẻ mà tránh được lỗi khó tin.
+
+**Cách khác:** một `enum SortKey { DUE("due_at"), NAME("label") }`. Dài hơn, bù lại trình biên dịch nhắc bạn khi thêm khoá.
+
+[en]
+The UI sends two words, each with its own list of valid values. The key gets *renamed* (`due` to `due_at`); the direction *stays but must be checked*. Forget either and half the door is open.
+
+`Map.of(...).get(key)` does two jobs at once: a known key yields the column, an unknown one yields `null`. Check for `null`, then check the direction.
+[code]
+**Trace** `due down`: the lookup gives `due_at`; `down` is neither `asc` nor `desc`, so `BAD`. `days desc`: the lookup gives `null`, `BAD` from the first half.
+
+**Checking only the column** prints `due_at:DOWN`. Here that is just an ugly string. In a real project this text is spliced into `ORDER BY`, and splicing user text into SQL is exactly where injection happens.
+
+**Why** `Locale.ROOT`? On a machine set to Turkish, `i` uppercases to a dotted `İ`. Neither `asc` nor `desc` has an `i`, so nothing breaks today, but adding `Locale.ROOT` to machine-readable strings is a cheap habit that prevents an unbelievable bug.
+
+**Alternative:** an `enum SortKey { DUE("due_at"), NAME("label") }`. Longer, but the compiler helps when you add a key.
+
+=== 122-5
+[vi]
+Bạn cập nhật được máy chủ, nhưng không cập nhật được mọi máy quầy cùng một giây. Sẽ có lúc máy cũ (đọc `name`) và máy mới (đọc `label`) cùng gọi một API. Đề cho biết máy cũ bỏ qua trường lạ, vậy cứ **giữ cả hai**, cùng một giá trị: `{"name":"Lens","label":"Lens"}`.
+
+- **Xóa name ngay**: máy mới vui, máy cũ hiện ô trống.
+- **Đổi kiểu**: ví dụ biến `name` thành đối tượng. Máy cũ đang chờ chuỗi nên hỏng nặng hơn cả khi thiếu.
+- **Bỏ giá trị**: có trường mà rỗng thì cũng như mất.
+
+Đây mới là *bước đầu*. Các bước sau: chuyển hết máy sang đọc `label`, xem log cho tới khi không còn ai dùng `name`, rồi mới xoá. Người ta gọi cách này là "mở rộng rồi thu hẹp" (expand and contract). Đổi tên cột trong cơ sở dữ liệu cũng đi đúng ba nhịp đó.
+
+Trong record Java, bạn có thể thêm một hàm trả về cùng giá trị cho tên cũ và đánh dấu `@Deprecated` để nhắc cả nhóm.
+
+[en]
+You can update the server, but not every kiosk in the same second. For a while old clients (reading `name`) and new ones (reading `label`) will call the same API. The task says old clients ignore unknown fields, so **keep both** with one value: `{"name":"Lens","label":"Lens"}`.
+
+- **Drop name immediately** pleases the new client and leaves a blank on the old one.
+- **Change type**, say turning `name` into an object, is worse than omitting it: the old client expects a string and breaks.
+- **Omit value**: a field that is present but empty might as well be gone.
+
+This is only the *first step*. Next, move every client to `label`, watch the logs until nobody uses `name`, and only then remove it. The approach is called expand and contract. Renaming a database column follows the same three beats.
+
+In a Java record you can add an accessor that returns the same value under the old name and mark it `@Deprecated` to remind the team.

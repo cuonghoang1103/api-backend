@@ -1,0 +1,118 @@
+=== 123-1
+[vi]
+Máy chủ trả cùng một danh mục cho hai trang, chỉ khác một header: trang quầy nhận `Access-Control-Allow-Origin` ghi nguồn của quầy, trang kho nhận nguồn của kho. Bộ nhớ đệm ở giữa không biết điều đó. Nó lưu theo URL, nên đưa bản của quầy cho trang kho, và trình duyệt bên kho chặn lại. Lúc được lúc không, tuỳ ai gọi trước.
+
+**Vary: Origin** dặn bộ nhớ đệm: "muốn dùng lại bản này thì header Origin phải giống".
+
+- `Vary: Accept`: dặn đúng kiểu nhưng sai header, dùng khi phản hồi đổi theo định dạng (JSON hay XML).
+- `Content-Type`: mô tả thân, không ảnh hưởng cách chọn bản lưu.
+- `Allow: GET`: liệt kê phương thức, chẳng dính tới bộ nhớ đệm.
+
+Tin vui: dùng `addCorsMappings` của Spring thì header này được thêm sẵn, kể cả khi yêu cầu không có `Origin` (đã thấy trong lần chạy thử). Bạn chỉ phải tự lo khi viết CORS bằng tay trong filter hay ở nginx, và đó cũng là nơi người ta hay quên.
+
+[en]
+The server gives both pages the same catalogue with one header different: the desk page gets its own origin in `Access-Control-Allow-Origin`, the warehouse page gets its own. A cache in the middle does not know that. It stores by URL, hands the desk's copy to the warehouse, and the warehouse browser blocks it. It works or fails depending on who called first.
+
+**Vary: Origin** tells the cache: reuse this copy only when the Origin header is the same.
+
+- `Vary: Accept` is the right kind of instruction for the wrong header; use it when the response depends on format (JSON or XML).
+- `Content-Type` describes the body and has no say in choosing a stored copy.
+- `Allow: GET` lists methods and has nothing to do with caching.
+
+Good news: Spring's `addCorsMappings` adds this header for you, even when a request has no `Origin` (we saw it in a trial run). You only need to handle it yourself when writing CORS by hand in a filter or in nginx, which is also where people forget it.
+
+=== 123-2
+[vi]
+Cấu hình chỉ duyệt GET và POST. Ta duyệt từng từ, gặp từ đầu tiên nằm ngoài hai từ ấy thì trả ra ngay. Bản đầu tìm thấy rồi mà vẫn trả `"OK"`, nên giao diện tưởng mọi thứ ổn cho tới lúc mở trình duyệt.
+[code]
+**Chạy tay** `GET POST PATCH`: GET qua, POST qua, PATCH không có trong tập, in `PATCH`. `GET DELETE POST` dừng ở `DELETE`, không cần xét tiếp.
+
+**Tập chỉ có GET** (bản cài lỗi) sẽ in `POST` ở ca đầu: chặn nhầm một phương thức hợp lệ. Dữ liệu toàn GET không lộ lỗi này, nên ca thử tốt phải đi qua *từng* phần tử của danh sách cho phép.
+
+**Chuyện thật trong Spring:** `addMapping("/loans/**")` mà không nói gì thêm thì chỉ cho GET, HEAD và POST. Ngày đầu làm trang sửa phiếu, bạn sẽ thấy đọc danh sách ngon lành còn nút Lưu (PATCH hoặc PUT) thì đỏ. Khai `allowedMethods("GET", "POST", "PATCH")` là xong. Lần chạy thử với PATCH được duyệt mà hỏi DELETE, Spring trả 403 `Invalid CORS request`, và hàm xử lý không hề chạy.
+
+Cũng nên nhớ: duyệt phương thức ở CORS không phải phân quyền. Ai gọi bằng `curl` thì không hỏi trước gì cả.
+
+[en]
+The configuration approves only GET and POST. Go word by word and return the first one outside that pair. The starter finds it and still returns `"OK"`, so the frontend believes all is well until someone opens a browser.
+[code]
+**Trace** `GET POST PATCH`: GET passes, POST passes, PATCH is not in the set, print `PATCH`. `GET DELETE POST` stops at `DELETE` with no need to look further.
+
+**A set holding just GET** (the faulty version) prints `POST` for the first input: it rejects a valid method. Data made only of GET hides this, so good test data visits *every* member of the allowed list.
+
+**In real Spring**, `addMapping("/loans/**")` with nothing else allows only GET, HEAD and POST. On day one of your edit page the list loads nicely and the Save button (PATCH or PUT) goes red. Declare `allowedMethods("GET", "POST", "PATCH")` and it works. In a trial with PATCH approved, asking for DELETE got 403 `Invalid CORS request` and the handler never ran.
+
+Remember too that approving a method in CORS is not authorization. Someone using `curl` does not ask first.
+
+=== 123-3
+[vi]
+Hỏi một câu là ra: `X-Desk` đi theo chiều nào? Trang *gửi* nó lên. Vậy cần khai trong **allowedHeaders**. Trong yêu cầu hỏi trước, trình duyệt ghi `Access-Control-Request-Headers: X-Desk` và chờ máy chủ gật đầu.
+
+- `exposedHeaders`: chiều ngược lại, cho JavaScript *đọc* header trong phản hồi như `X-Trace`. Đây là phương án nhầm nhiều nhất vì hai tên na ná.
+- `allowedMethods`: danh sách GET, POST...
+- `maxAge`: trình duyệt được nhớ câu trả lời của lần hỏi trước trong bao lâu.
+
+Chạy thử với cấu hình chỉ cho `Content-Type`: lần hỏi kèm `X-Desk` bị 403 `Invalid CORS request`, bỏ header ấy đi thì qua.
+
+Trong Spring, không khai `allowedHeaders` thì mặc định cho mọi header. Cho nên lỗi này thường xuất hiện *sau khi* ai đó siết danh sách lại, và bạn nghe câu quen thuộc "hôm qua còn chạy". Header hay bị bỏ quên nhất khi siết là `Authorization`.
+
+[en]
+One question settles it: which way does `X-Desk` travel? The page *sends* it. So it belongs in **allowedHeaders**. In the preflight the browser writes `Access-Control-Request-Headers: X-Desk` and waits for the server to agree.
+
+- `exposedHeaders` is the opposite direction: it lets JavaScript *read* a response header such as `X-Trace`. This is the favourite wrong answer because the names look alike.
+- `allowedMethods` lists GET, POST and so on.
+- `maxAge` is how long the browser may remember the previous answer.
+
+In a trial that allowed only `Content-Type`, the preflight with `X-Desk` got 403 `Invalid CORS request`; without that header it passed.
+
+In Spring, leaving out `allowedHeaders` allows every header by default. So this error usually appears *after* somebody tightened the list, along with the familiar "it worked yesterday". The header most often forgotten in that tightening is `Authorization`.
+
+=== 123-4
+[vi]
+Có hai câu hỏi độc lập: "yêu cầu có thành công không?" (mã HTTP) và "trang có được phép đọc phản hồi không?" (CORS). Đề chỉ hỏi câu thứ hai, nên mã HTTP là mồi nhử. Nhìn ô thứ hai thôi.
+
+Bản đầu xét `parts[0]`, tức hỏi "mã HTTP có bằng 1 không?". Không bao giờ, nên luôn `HIDE`.
+[code]
+**Chạy tay** `200 0`: thành công nhưng không được đọc, `HIDE`. `404 1`: thất bại nhưng được đọc, `SHOW`, vì trang cần thân lỗi để hiện "không tìm thấy phiếu".
+
+**Tưởng "200 là đọc được"** thì sai cả hai đầu: `200 0` thành `SHOW`, `404 1` thành `HIDE`.
+
+**Ngoài đời lỗi này đánh lừa rất giỏi.** Trang báo "Failed to fetch" hoặc "CORS error", bạn lao vào sửa CORS. Trong khi nguyên nhân là máy chủ trả 401 hay 500 từ một chỗ chạy *trước* phần thêm header CORS, chẳng hạn từ chuỗi filter bảo mật. Trình duyệt chỉ thấy thiếu header nên kêu CORS. Hãy mở tab Network xem mã thật trước. Với Spring Security, bật `http.cors(Customizer.withDefaults())` để phần CORS chạy sớm, nhờ đó phản hồi 401 cũng có header và trang đọc được.
+
+[en]
+Two independent questions: "did the request succeed?" (the HTTP status) and "may the page read the response?" (CORS). The task asks only the second, so the status is bait. Look at the second cell alone.
+
+The starter tests `parts[0]`, asking "is the HTTP status equal to 1?". Never, hence `HIDE` every time.
+[code]
+**Trace** `200 0`: it succeeded but may not be read, `HIDE`. `404 1`: it failed but may be read, `SHOW`, because the page needs the error body to say "ticket not found".
+
+**Believing "200 means readable"** fails at both ends: `200 0` becomes `SHOW` and `404 1` becomes `HIDE`.
+
+**In real life this one is a master of disguise.** The page says "Failed to fetch" or "CORS error" and you rush off to fix CORS. The actual cause is a 401 or 500 produced *before* the CORS headers are added, for instance in the security filter chain. The browser only sees missing headers and blames CORS. Open the Network tab and read the real status first. With Spring Security, enable `http.cors(Customizer.withDefaults())` so CORS runs early; then a 401 carries the headers too and the page can read it.
+
+=== 123-5
+[vi]
+Cấu hình duy nhất là `addMapping("/catalogue/**")`. Đặt `/loans/1` lên trên mẫu đó: phần trước `/**` là `/catalogue`, không trùng `/loans`. Vậy phiếu nằm ngoài vùng phủ, tức **thiếu mẫu** `/loans/**`.
+
+- **Sai cổng**: cùng một trang gọi cả hai đường, danh mục chạy được thì nguồn đã đúng.
+- **Thiếu GET**: đề nói dùng cùng phương thức, danh mục cũng GET.
+- **Sai JSON**: CORS không đọc nội dung.
+
+Cách loại trừ này đáng giữ lại: khi A chạy còn B hỏng, chỉ xét những gì *khác nhau* giữa A và B. Ở đây chỉ khác đường dẫn.
+
+Chạy thử `/loans/1` với cấu hình trên: máy chủ vẫn trả 200 và đủ nội dung, chỉ không có header `Access-Control-Allow-Origin` nào. Vì vậy log máy chủ sạch bong, còn trình duyệt kêu lỗi.
+
+Khai `/**` cho nhanh thì hết lỗi, nhưng đường quản trị cũng được mở theo. Nên liệt kê các nhóm đường, hoặc gom API công khai dưới một tiền tố như `/api/**`.
+
+[en]
+The only configuration is `addMapping("/catalogue/**")`. Lay `/loans/1` over that pattern: the part before `/**` is `/catalogue`, which is not `/loans`. The tickets lie outside the covered area, so what is **missing** is the `/loans/**` mapping.
+
+- **Wrong port**: one page calls both routes, and the catalogue works, so the origin is right.
+- **Missing GET**: the task says the same method is used, and the catalogue is GET as well.
+- **Invalid JSON**: CORS does not read content.
+
+This way of ruling things out is worth keeping: when A works and B fails, look only at what *differs* between them. Here that is the path.
+
+We ran `/loans/1` with this configuration: the server still answered 200 with the full body, just without any `Access-Control-Allow-Origin`. So the server log is spotless while the browser complains.
+
+Declaring `/**` makes the error go away and opens the admin routes along with it. List the route groups, or keep the public API under one prefix such as `/api/**`.

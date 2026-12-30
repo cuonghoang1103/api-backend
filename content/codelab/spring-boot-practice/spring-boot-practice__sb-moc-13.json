@@ -1,0 +1,98 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-moc-13",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-moc-13"
+  },
+  "exercises": [
+    {
+      "title": "Page size contract",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "🛠 Project milestone 13 — An API front-end developers enjoy: OpenAPI, CORS and a first page",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>The UI needs to highlight size when staff request too many rows. The API only returns Invalid.</p><p>A consistent error contract identifies the field to correct. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-moc-13\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fix page to return Failure with code RANGE and field size outside 1 through 20.</li><li>Keep status 400.</li><li>Run all four tests.</li></ul><h4>Predict before running</h4><p>Is 20 allowed?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest covers both endpoints and two values outside the range.</li><li><code>src/main/java/lab/Desk.java</code> Desk defines the Failure response type.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.tooLarge · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Page size contract · Initially tooLarge, zero fail → After the fix, 4/4 pass with no skips.</p><h4>Starter</h4><pre>200 [7,8]\n200 [7]\n400 Invalid\n400 Invalid</pre><h4>After the fix</h4><pre>200 [7,8]\n200 [7]\n400 {\"code\":\"RANGE\",\"field\":\"size\"}\n400 {\"code\":\"RANGE\",\"field\":\"size\"}</pre><p>size=0 returns 400 with RANGE because it falls below 1.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Page size contract</p>",
+      "problemHtmlVi": "<p>Giao diện cần đánh dấu ô size khi người trực nhập quá nhiều dòng. API hiện chỉ trả văn bản Invalid.</p><p>Hợp đồng lỗi thống nhất giúp giao diện xác định trường cần sửa. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-moc-13\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa page để trả đối tượng Failure với code RANGE và field size khi size ngoài 1 đến 20.</li><li>Giữ mã 400.</li><li>Chạy bốn test.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Giá trị 20 có hợp lệ không?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest kiểm cả hai đầu khoảng và hai giá trị ngoài khoảng.</li><li><code>src/main/java/lab/Desk.java</code> Desk đã có kiểu Failure cho thân lỗi.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.tooLarge · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Giới hạn số dòng · Ban đầu trượt tooLarge, zero → Sau khi sửa, 4/4 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>200 [7,8]\n200 [7]\n400 Invalid\n400 Invalid</pre><h4>Sau khi sửa</h4><pre>200 [7,8]\n200 [7]\n400 {\"code\":\"RANGE\",\"field\":\"size\"}\n400 {\"code\":\"RANGE\",\"field\":\"size\"}</pre><p>size=0 trả 400 với RANGE vì thấp hơn 1.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Giới hạn số dòng</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially tooLarge, zero fail. After the fix, 4/4 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt tooLarge, zero. Sau khi sửa, 4/4 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "200 [7,8]\n200 [7]\n400 {\"code\":\"RANGE\",\"field\":\"size\"}\n400 {\"code\":\"RANGE\",\"field\":\"size\"}",
+          "explanation": "size=0 returns 400 with RANGE because it falls below 1.|||size=0 trả 400 với RANGE vì thấp hơn 1."
+        }
+      ],
+      "hintsJson": [
+        "Is 20 allowed?|||Giá trị 20 có hợp lệ không?",
+        "DeskTest covers both endpoints and two values outside the range.|||DeskTest kiểm cả hai đầu khoảng và hai giá trị ngoài khoảng.",
+        "Desk defines the Failure response type.|||Desk đã có kiểu Failure cho thân lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@RestController\nclass Desk {\n    record Failure(String code, String field) {}\n\n    @GetMapping(\"/loans\")\n    ResponseEntity<?> page(@RequestParam int size) {\n        if (size < 1 || size > 20) {\n            return ResponseEntity.badRequest().body(\"Invalid\");\n        }\n        return ResponseEntity.ok(List.of(7, 8).stream().limit(size).toList());\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    void request(int size, int status, String body) throws Exception {\n        log(mvc(new Desk()).perform(get(\"/loans\").param(\"size\",\"\" + size)))\n            .andExpect(status().is(status)).andExpect(content().string(body));\n    }\n    final String error = \"{\\\"code\\\":\\\"RANGE\\\",\\\"field\\\":\\\"size\\\"}\";\n    @Test void zero() throws Exception { request(0,400,error); }\n    @Test void tooLarge() throws Exception { request(21,400,error); }\n    @Test void upper() throws Exception { request(20,200,\"[7,8]\"); }\n    @Test void one() throws Exception { request(1,200,\"[7]\"); }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@RestController\nclass Desk {\n    record Failure(String code, String field) {}\n\n    @GetMapping(\"/loans\")\n    ResponseEntity<?> page(@RequestParam int size) {\n        if (size < 1 || size > 20) {\n            return ResponseEntity.badRequest().body(new Failure(\"RANGE\", \"size\"));\n        }\n        return ResponseEntity.ok(List.of(7, 8).stream().limit(size).toList());\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    void request(int size, int status, String body) throws Exception {\n        log(mvc(new Desk()).perform(get(\"/loans\").param(\"size\",\"\" + size)))\n            .andExpect(status().is(status)).andExpect(content().string(body));\n    }\n    final String error = \"{\\\"code\\\":\\\"RANGE\\\",\\\"field\\\":\\\"size\\\"}\";\n    @Test void zero() throws Exception { request(0,400,error); }\n    @Test void tooLarge() throws Exception { request(21,400,error); }\n    @Test void upper() throws Exception { request(20,200,\"[7,8]\"); }\n    @Test void one() throws Exception { request(1,200,\"[7]\"); }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The red tests are <code>zero</code> and <code>tooLarge</code>; both receive <code>400 Invalid</code>. The 400 is right and only the <em>body</em> is wrong: from one bare word, how would the UI know which input to highlight? The contract wants <code>{\"code\":\"RANGE\",\"field\":\"size\"}</code>.</p><p><code>Failure</code> is already declared as a record. Return it instead of the string: <code>ResponseEntity.badRequest().body(new Failure(\"RANGE\", \"size\"))</code>. Spring turns the record into JSON, taking field names from its components.</p><pre>200 [7,8]\n200 [7]\n400 {\"code\":\"RANGE\",\"field\":\"size\"}\n400 {\"code\":\"RANGE\",\"field\":\"size\"}</pre><p><strong>Trace:</strong> size 0 is below 1, 400 with JSON. Size 21 is above 20, the same. Sizes 20 and 1 are the two valid ends and return <code>[7,8]</code> and <code>[7]</code>.</p><p><strong>Wrong fixes:</strong></p><ul><li>Building the JSON string by hand. The tests may pass, but <code>Content-Type</code> easily ends up <code>text/plain</code>, and one quote in the data breaks it.</li><li>\"Tidying\" the condition into <code>size &gt;= 20</code>. The <code>upper</code> test fails at once: 20 is allowed.</li><li>Returning 200 with an error body. The UI takes the success branch.</li></ul><p>The return type is <code>ResponseEntity&lt;?&gt;</code> because the method has two body shapes: a list when fine, a <code>Failure</code> when not.</p><p><strong>Going further in a real project:</strong> a <code>@RestControllerAdvice</code> builds <code>Failure</code> for every endpoint, so the whole API speaks with one voice when it fails. Spring also ships <code>ProblemDetail</code>, following RFC 9457; add <code>code</code> and <code>field</code> with <code>setProperty</code>. Note a case this task does not cover: <code>size=abc</code> fails during type conversion, before your method runs, so its error body does not follow this contract yet.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai test đỏ là <code>zero</code> và <code>tooLarge</code>, cả hai nhận <code>400 Invalid</code>. Mã 400 đã đúng, chỉ <em>thân</em> sai: một chữ trơn thì giao diện biết tô đỏ ô nào? Hợp đồng cần <code>{\"code\":\"RANGE\",\"field\":\"size\"}</code>.</p><p><code>Failure</code> đã khai sẵn là record. Trả nó thay cho chuỗi: <code>ResponseEntity.badRequest().body(new Failure(\"RANGE\", \"size\"))</code>. Spring tự chuyển record thành JSON, tên trường lấy từ tên thành phần.</p><pre>200 [7,8]\n200 [7]\n400 {\"code\":\"RANGE\",\"field\":\"size\"}\n400 {\"code\":\"RANGE\",\"field\":\"size\"}</pre><p><strong>Chạy tay:</strong> size 0 nhỏ hơn 1, 400 kèm JSON. Size 21 lớn hơn 20, cũng vậy. Size 20 và 1 là hai đầu hợp lệ, trả <code>[7,8]</code> và <code>[7]</code>.</p><p><strong>Sửa nhầm:</strong></p><ul><li>Tự ghép chuỗi JSON trong Java. Test có thể xanh, nhưng <code>Content-Type</code> dễ thành <code>text/plain</code>, và một dấu nháy trong dữ liệu là hỏng.</li><li>Tiện tay \"dọn\" điều kiện thành <code>size &gt;= 20</code>. Test <code>upper</code> đỏ ngay: 20 là số được phép.</li><li>Trả 200 với thân lỗi. Giao diện sẽ đi nhánh thành công.</li></ul><p>Kiểu trả về là <code>ResponseEntity&lt;?&gt;</code> vì hàm có hai dạng thân: danh sách khi ổn, <code>Failure</code> khi hỏng.</p><p><strong>Mở rộng khi làm thật:</strong> một <code>@RestControllerAdvice</code> dựng <code>Failure</code> cho mọi endpoint, để cả API nói cùng một giọng khi lỗi. Spring có sẵn <code>ProblemDetail</code> theo chuẩn RFC 9457, thêm <code>code</code> và <code>field</code> vào đó bằng <code>setProperty</code>. Để ý một trường hợp bài chưa phủ: <code>size=abc</code> hỏng ở bước đổi kiểu, trước khi vào hàm, nên thân lỗi lúc đó vẫn chưa theo hợp đồng này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Using >= 20 rejects an allowed value.|||Dùng >= 20 từ chối cả giá trị hợp lệ."
+        },
+        {
+          "loi": "Is 20 allowed? DeskTest covers both endpoints and two values outside the range.|||Giá trị 20 có hợp lệ không? DeskTest kiểm cả hai đầu khoảng và hai giá trị ngoài khoảng."
+        }
+      ]
+    }
+  ]
+}

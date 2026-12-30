@@ -6,8 +6,9 @@
   "color": "#438b26",
   "docsUrl": "https://docs.spring.io/spring-boot/",
   "status": "PUBLISHED",
+  "capNhatMoTa": true,
   "level": "INTERMEDIATE",
-  "description": "Chương 3–9 và 11 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
+  "description": "Chương 3–14 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
   "modules": [
     {
       "slug": "sb-3-0-ban-do-request",
@@ -334,6 +335,48 @@
       "description": "Ai đổi tên · Trường thay đổi · Ghi cùng giao dịch · Lọc trường nhật ký · Quyền ghi lịch sử"
     },
     {
+      "slug": "sb-10-1-mass-assignment",
+      "name": "10.1 Mass assignment",
+      "level": "INTERMEDIATE",
+      "description": "Hồ sơ tại quầy · Phiếu chỉnh sửa · Mã bất biến · Biên nhận công khai · Cập nhật một phần"
+    },
+    {
+      "slug": "sb-10-2-idor",
+      "name": "10.2 IDOR và phân quyền cấp đối tượng",
+      "level": "INTERMEDIATE",
+      "description": "Khóa theo chủ · Lọc danh sách riêng · Phiếu ngoài phạm vi · Phạm vi hủy nhóm · Kho hồ sơ chung"
+    },
+    {
+      "slug": "sb-10-3-injection-jpql",
+      "name": "10.3 Injection trong JPQL và native query",
+      "level": "INTERMEDIATE",
+      "description": "Tên có dấu nháy · Số đối số · Cột trên màn hình · Thứ tự truyền giá trị · Bộ lọc tùy chọn"
+    },
+    {
+      "slug": "sb-10-4-cors-csrf",
+      "name": "10.4 CORS và CSRF cho API dùng JWT",
+      "level": "INTERMEDIATE",
+      "description": "Đổi cổng máy quầy · Hai trang được duyệt · Câu hỏi trước khi gửi · Mã theo dõi trên trình duyệt · Cookie của quầy"
+    },
+    {
+      "slug": "sb-10-5-rate-limit-secret",
+      "name": "10.5 Giới hạn tần suất, bí mật và lộ Actuator",
+      "level": "INTERMEDIATE",
+      "description": "Hạn mức theo phút · Lượt còn lại · Khóa dịch vụ · Nhật ký tối giản · Lỗi tại quầy"
+    },
+    {
+      "slug": "sb-10-6-lab-10",
+      "name": "10.6 Lab chương 10 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Số phiếu trên màn hình"
+    },
+    {
+      "slug": "sb-moc-11",
+      "name": "10.7 Mốc dự án 11 Tấn công chính API của mình, rồi vá",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu không công khai"
+    },
+    {
       "slug": "sb-11-1-junit5",
       "name": "11.1 JUnit 5 và AssertJ",
       "level": "INTERMEDIATE",
@@ -374,6 +417,120 @@
       "name": "11.7 Mốc dự án 12 Bộ test đáng tin: unit, lát cắt và CSDL thật",
       "level": "INTERMEDIATE",
       "description": "Đổi thứ tự kiểm quyền"
+    },
+    {
+      "slug": "sb-12-1-openapi-spring",
+      "name": "12.1 Tài liệu OpenAPI với springdoc",
+      "level": "INTERMEDIATE",
+      "description": "Đường dẫn trên tài liệu · Trường bắt buộc · Kiểu dữ liệu ngày · Phản hồi chưa ghi · Tài liệu và dữ liệu thật"
+    },
+    {
+      "slug": "sb-12-2-thiet-ke-api-fe",
+      "name": "12.2 Thiết kế API mà frontend dùng thấy dễ chịu",
+      "level": "INTERMEDIATE",
+      "description": "Vị trí cuối trang · Sau con trỏ · Thông báo điền sai · Từ khóa sắp xếp · Tên trường cũ"
+    },
+    {
+      "slug": "sb-12-3-cors-spring",
+      "name": "12.3 Cấu hình CORS đúng cách",
+      "level": "INTERMEDIATE",
+      "description": "Hai trang dùng chung máy · Danh sách phương thức · Tiêu đề gửi lên · Lỗi không hiện trên trang · Phạm vi cấu hình"
+    },
+    {
+      "slug": "sb-12-4-gan-vao-react",
+      "name": "12.4 Gắn một trang React thật vào API",
+      "level": "INTERMEDIATE",
+      "description": "Trang tìm kiếm chậm · Lượt tìm đang mở · Phản hồi không có thân · Giờ hiển thị · Giờ trả qua hai nơi"
+    },
+    {
+      "slug": "sb-12-5-lab-12",
+      "name": "12.5 Lab chương 12 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Hai phiếu cùng hạn"
+    },
+    {
+      "slug": "sb-moc-13",
+      "name": "12.6 Mốc dự án 13 API mà frontend thích dùng: OpenAPI, CORS và trang đầu tiên",
+      "level": "INTERMEDIATE",
+      "description": "Giới hạn số dòng"
+    },
+    {
+      "slug": "sb-13-1-cache-abstraction",
+      "name": "13.1 Lớp trừu tượng Spring Cache",
+      "level": "INTERMEDIATE",
+      "description": "Danh mục đọc nhiều · Số lượt đọc kho · Giá trị dễ đổi · Khóa phiếu cá nhân · Lời gọi nội bộ"
+    },
+    {
+      "slug": "sb-13-2-redis-cache",
+      "name": "13.2 Redis làm cache: TTL và tuần tự hoá",
+      "level": "INTERMEDIATE",
+      "description": "Khóa không hết hạn · Đúng giây hết hạn · Bản ghi sau nâng cấp · Đồng hồ đếm ngược · Thời hạn sau khi đọc"
+    },
+    {
+      "slug": "sb-13-3-cache-invalidation",
+      "name": "13.3 Vô hiệu hoá cache, bùng tải và nhất quán",
+      "level": "INTERMEDIATE",
+      "description": "Quầy đông lúc mở cửa · Các đợt đọc · Xóa trước khi lưu · Tên sau giao dịch · Tên máy giữa hai quầy"
+    },
+    {
+      "slug": "sb-13-4-lab-13",
+      "name": "13.4 Lab chương 13 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Tên thiết bị đọc lại"
+    },
+    {
+      "slug": "sb-moc-14",
+      "name": "13.5 Mốc dự án 14 Cache một đường đọc nóng bằng Redis — và giữ cho nó trung thực",
+      "level": "INTERMEDIATE",
+      "description": "Đổi tên tại quầy"
+    },
+    {
+      "slug": "sb-14-1-async",
+      "name": "14.1 @Async và executor",
+      "level": "INTERMEDIATE",
+      "description": "Lượt gửi chậm · Chỗ trống hàng đợi · Hàng đợi đầy · Hết thời gian chờ · Kết quả gửi nền"
+    },
+    {
+      "slug": "sb-14-2-scheduled",
+      "name": "14.2 Tác vụ hẹn giờ @Scheduled",
+      "level": "INTERMEDIATE",
+      "description": "Lịch kiểm tra kho · Nghỉ giữa hai lượt · Hai máy cùng nhắc · Giờ chạy tại phòng lab · Báo cáo buổi sáng"
+    },
+    {
+      "slug": "sb-14-3-application-event",
+      "name": "14.3 Sự kiện ứng dụng và @TransactionalEventListener",
+      "level": "INTERMEDIATE",
+      "description": "Thông báo trước khi lưu · Phiếu được xác nhận · Sự kiện ngoài giao dịch · Tùy chọn nhận báo · Lưu nhật ký sau commit"
+    },
+    {
+      "slug": "sb-14-4-outbox",
+      "name": "14.4 Mẫu transactional outbox",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu chưa có thông báo · Bản tin phát lại · Dừng sau gửi · Số dòng đang chờ · Lượt quét song song"
+    },
+    {
+      "slug": "sb-14-5-rabbitmq",
+      "name": "14.5 Hàng đợi tin nhắn với RabbitMQ",
+      "level": "INTERMEDIATE",
+      "description": "Biên nhận biến mất · Khoảng chờ tăng dần · Tin không đọc được · Giới hạn thử lại · Số tin đang giữ"
+    },
+    {
+      "slug": "sb-14-6-lab-14",
+      "name": "14.6 Lab chương 14 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Biên nhận sau giao dịch"
+    },
+    {
+      "slug": "sb-moc-15",
+      "name": "14.7 Mốc dự án 15 Việc không nên chặn request: sự kiện, async và hẹn giờ",
+      "level": "INTERMEDIATE",
+      "description": "Biên nhận khi phát lại"
+    },
+    {
+      "slug": "sb-14-8-gui-email",
+      "name": "14.8 Gửi email: xác nhận địa chỉ, đặt lại mật khẩu",
+      "level": "INTERMEDIATE",
+      "description": "Hộp thư thử · Báo cáo gửi thư · Thư đến quá sớm · Lượt thử còn lại · Thư báo lỗi vĩnh viễn"
     }
   ]
 }

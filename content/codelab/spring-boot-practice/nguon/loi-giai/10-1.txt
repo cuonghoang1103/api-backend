@@ -1,0 +1,102 @@
+=== 101-1
+[vi]
+Hãy hỏi ngược: người dùng được phép quyết định điều gì ở màn hình này? Chỉ một thứ, cái tên. Vậy kiểu nhận vào cũng chỉ nên có đúng một ô: `Rename(String name)`. Máy quầy cũ có gửi kèm `id` thì cũng không có chỗ nào để giá trị ấy rơi vào. Chạy thử trên Spring Boot 4.1.2 với thân `{"name":"D","id":9}`, controller chỉ nhận được `Rename[name=D]`.
+
+- `Account`: gõ nhanh nhất nên rất hay gặp. Nhưng mọi trường của tài khoản, kể cả `id`, đều thành ô cho người ngoài điền.
+- `Map<String,Object>`: nhận hết mọi thứ. Có thể tự lọc, song quên một lần là hở.
+- `Rename(String name, long id)`: có tách kiểu riêng nhưng lại mở đúng ô nguy hiểm.
+
+Lỗi này tên là mass assignment. Mẹo khi đọc code của bạn cùng nhóm: thấy `@RequestBody` nhận thẳng một entity thì dừng lại hỏi "trường nào ở đây người dùng không được đụng?".
+
+[en]
+Turn the question around: what is the user allowed to decide on this screen? One thing, the name. So the input type should have exactly one slot: `Rename(String name)`. If the old kiosk also sends `id`, that value has nowhere to land. Tried on Spring Boot 4.1.2 with the body `{"name":"D","id":9}`, the controller received just `Rename[name=D]`.
+
+- `Account` is the quickest to type, which is why it is so common. But every account field, `id` included, becomes a box a stranger can fill.
+- `Map<String,Object>` accepts anything. You could filter it yourself, and one forgotten filter opens the hole.
+- `Rename(String name, long id)` is a separate type, yet it opens the very slot that is dangerous.
+
+The flaw is called mass assignment. When you review a teammate's code and see `@RequestBody` taking an entity directly, stop and ask which of its fields the user must not touch.
+
+=== 101-2
+[vi]
+Bản đầu in `OK` cho mọi dòng, vì khi gặp tên lạ nó cũng trả `"OK"`. Vòng lặp và phép kiểm đã đúng, chỉ sai thứ được trả về.
+
+Đề cần *tên đầu tiên* nằm ngoài danh sách. Duyệt từ trái sang, gặp tên không thuộc `name`, `photo` thì trả luôn chính tên đó. `return` giữa vòng lặp dừng hàm ngay nên những tên phía sau không chen vào được. Đi hết mà không vướng mới là `OK`.
+[code]
+**Chạy tay** `name id photo`: `name` có trong tập, đi tiếp; `id` không có, trả `id`. Dòng `photo photo` không vướng gì nên ra `OK`, trùng tên không phải lỗi.
+
+**Cách làm ngược hay gặp:** viết danh sách *cấm*, ví dụ chỉ chặn `id`. Thử `name id photo` vẫn đúng. Nhưng `status id` sẽ trả `id`, bỏ lọt `status` đứng trước. Tháng sau thêm cột `role`, danh sách cấm cũng không biết. Danh sách cho phép thì mặc định đóng: thứ gì chưa ai duyệt đều bị chặn.
+
+Khi phỏng vấn có câu "allowlist hay blocklist?", hãy trả lời bằng ví dụ cột mới thêm này.
+
+[en]
+The starter prints `OK` for every line, because it returns `"OK"` even when it meets an unknown name. The loop and the check are fine; only the returned value is wrong.
+
+The task wants the *first* name outside the list. Walk from the left, and on a name that is not `name` or `photo`, return that very name. A `return` inside the loop ends the method at once, so later names cannot interfere. Reaching the end without trouble means `OK`.
+[code]
+**Trace** `name id photo`: `name` is in the set, move on; `id` is not, return `id`. The line `photo photo` hits nothing and gives `OK`; a repeated name is not an error.
+
+**The common backwards version** lists what is *forbidden*, say only `id`. `name id photo` still passes. But `status id` then returns `id` and lets the earlier `status` through. Add a `role` column next month and the forbidden list knows nothing about it. An allowlist is closed by default: whatever nobody approved is blocked.
+
+If an interviewer asks "allowlist or blocklist?", answer with that newly added column.
+
+=== 101-3
+[vi]
+Mã phiếu đổi vào *lúc nào*? Đi theo đối tượng `loan` qua từng lệnh. Trước `copyProperties` nó còn mã cũ. Sau lệnh đó, mọi trường trùng tên giữa `form` và `loan` đã bị chép đè, có cả `id` nếu form chứa nó. Đến lúc gọi `save` thì đối tượng đã sai sẵn, `save` chỉ ghi lại đúng cái đang có.
+
+- `save`: nơi lỗi *lộ ra*, không phải nơi lỗi *sinh ra*. Sửa ở đây thì đối tượng trong bộ nhớ vẫn sai.
+- `flush`: đẩy thay đổi đang chờ xuống cơ sở dữ liệu, không tự nghĩ ra giá trị mới.
+- `commit`: chốt giao dịch, cũng không đụng vào trường nào.
+
+Thói quen gỡ lỗi đáng tập: khi thấy dữ liệu sai trong bảng, hãy đi ngược dòng tới chỗ cuối cùng giá trị còn đúng. Ở đây sửa bằng `loan.setName(form.name())`, dài hơn một chút nhưng người đọc thấy ngay trường nào được đổi.
+
+[en]
+*When* does the loan ID change? Follow the `loan` object through each call. Before `copyProperties` it holds the old ID. Afterwards every property that `form` and `loan` share by name has been overwritten, `id` too if the form carries one. By the time `save` runs the object is already wrong, and `save` simply writes what it is given.
+
+- `save` is where the fault *shows*, not where it is *made*. Patch it and the object in memory stays wrong.
+- `flush` pushes pending changes to the database; it invents no values.
+- `commit` finalises the transaction and touches no field either.
+
+A debugging habit worth building: when a table holds bad data, walk upstream to the last point where the value was still right. The fix here is `loan.setName(form.name())`. It is a little longer, but a reader sees at once which field changes.
+
+=== 101-4
+[vi]
+Dòng `M U2 4` có ba ô: thiết bị, người mượn, số ngày. Bản đầu trả nguyên cả dòng, nên biên nhận in luôn `U2`, mã của người mượn, thứ máy in không cần biết.
+
+Bạn không đi "xoá U2", mà *chọn* hai ô được phép ra ngoài. Cắt theo dấu cách, lấy ô 0 và ô 2, nối bằng gạch ngang.
+[code]
+**Chạy tay** `M U3 12`: các ô là `M`, `U3`, `12`; kết quả `M-12`. Số ngày hai chữ số vẫn ổn vì ta cắt theo ô chứ không theo vị trí ký tự.
+
+**Sai chỗ nào là dễ nhất?** Lấy nhầm chỉ số 1 thay vì 2. Khi đó `M U2 4` ra `M-U2`: đúng dạng, đúng dấu gạch, chỉ là lộ người mượn. Lỗi này khó thấy bằng mắt nếu bạn không đối chiếu với ô gốc.
+
+Đây là bản thu nhỏ của DTO (Data Transfer Object, đối tượng chỉ mang dữ liệu cần gửi đi). Trong Spring bạn sẽ viết `record Receipt(String device, int days)` rồi dựng nó từ entity. Lợi ích lớn nhất đến sau này: ai đó thêm cột số điện thoại vào bảng, biên nhận vẫn không tự nhiên in ra số điện thoại.
+
+[en]
+The line `M U2 4` has three cells: device, borrower, days. The starter returns the whole line, so the receipt prints `U2`, the borrower ID, which the printer has no business knowing.
+
+Do not think "remove U2"; *pick* the two cells that may leave. Split on spaces, take cells 0 and 2, join with a hyphen.
+[code]
+**Trace** `M U3 12`: the cells are `M`, `U3`, `12`; the result is `M-12`. A two-digit duration is fine because we split by cell, not by character position.
+
+**The easiest slip** is index 1 instead of 2. Then `M U2 4` becomes `M-U2`: right shape, right hyphen, and it leaks the borrower. You will not spot it unless you compare it with the original cells.
+
+This is a miniature DTO (Data Transfer Object, an object carrying only the data to be sent). In Spring you would write `record Receipt(String device, int days)` and build it from the entity. The real payoff comes later: someone adds a phone-number column, and the receipt does not start printing phone numbers.
+
+=== 101-5
+[vi]
+Máy gửi `name=Desk` và không nói gì về ảnh. "Không nói gì" khác với "hãy xoá ảnh". Mã cũ gộp hai ý đó làm một: thiếu `photo` thì giá trị nhận được là `null`, rồi `setPhoto(null)` xoá luôn ảnh. Cách sửa là chỉ gán khi trường thật sự có mặt.
+
+- **Gán null**: chính là lỗi đang xảy ra.
+- **Đặt ảnh mặc định**: màn hình trông đỡ trống nhưng ảnh của người ta vẫn mất.
+- **Xóa hồ sơ**: phá nhiều hơn cả lỗi ban đầu.
+
+Có một cái bẫy ở bước tiếp theo. Với một record thường, `{"name":"D"}` và `{"name":"D","photo":null}` đều cho `photo = null` (đã chạy thử). Vì vậy câu `if (photo != null)` giữ được ảnh cũ, nhưng cũng khiến người dùng không còn cách nào chủ động xoá ảnh. Cần cả hai ý thì phải nhận kiểu phân biệt được "vắng mặt", hoặc làm một endpoint riêng như `DELETE /me/photo`.
+
+[en]
+The kiosk sends `name=Desk` and says nothing about the photo. Saying nothing is not the same as "delete it". The old code merges the two: a missing `photo` arrives as `null`, then `setPhoto(null)` wipes the picture. The cure is to assign only when the field is actually present.
+
+- **Assign null** is precisely the current bug.
+- **Set default photo** makes the screen less empty, but the person's photo is still gone.
+- **Delete record** does more damage than the original fault.
+
+There is a trap one step further. With an ordinary record, `{"name":"D"}` and `{"name":"D","photo":null}` both give `photo = null` (we ran it). So `if (photo != null)` keeps the old photo, yet it also leaves users no way to remove one on purpose. If you need both meanings, accept a type that can express "absent", or add a separate endpoint such as `DELETE /me/photo`.

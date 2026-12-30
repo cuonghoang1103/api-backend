@@ -1,0 +1,6 @@
+### kiem
+$ bash check.sh
+engine: libquery_engine-linux-musl-openssl-3.0.x.so.node
+debian engine on Alpine -> build stops
+no engine at all        -> build stops
+ĐẠT

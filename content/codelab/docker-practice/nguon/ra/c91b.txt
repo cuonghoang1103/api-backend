@@ -1,0 +1,14 @@
+### loi
+$ docker compose down -t 1
+ Container dkp-c91b-try-api-1 Stopping 
+ Container dkp-c91b-try-api-1 Stopped 
+ Container dkp-c91b-try-api-1 Removing 
+ Container dkp-c91b-try-api-1 Removed 
+ Network dkp-c91b-try_default Removing 
+ Network dkp-c91b-try_default Resource is still in use 
+$ docker ps -a --filter name=dkp-c91b-try --format '{{.Names}} · {{.Status}}'
+dkp-c91b-try-api-run-724aec5eff6e · Up 1 second
+### kiem
+$ bash check.sh
+order 42
+ĐẠT

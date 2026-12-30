@@ -1,0 +1,12 @@
+### loi
+$ docker run -d --name dkp-c82b-news -p 127.0.0.1:28206:80 nginx:1.27-alpine 2>&1 | grep -o 'failed to bind.*'
+failed to bind host port 127.0.0.1:28206/tcp: address already in use
+$ docker ps --filter name=dkp-c82b --filter publish=28206 | wc -l
+1
+$ ss -ltnp 'sport = :28206'
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                             
+LISTEN 0      5          127.0.0.1:28206      0.0.0.0:*    users:(("python3",pid=722302,fd=3))
+### kiem
+$ bash check.sh
+<title>Welcome to nginx!</title>
+ĐẠT

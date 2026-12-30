@@ -1,0 +1,23 @@
+### doc
+$ grep RUN packs/Dockerfile
+RUN --mount=type=cache,id=dkp-c53a-doc,target=/cache sh /fetch.sh
+$ cat packs/list.txt
+express
+zod
+pg
+redis
+$ docker build --progress=plain -t dkp-c53a:doc packs 2>&1 | grep -E 'downloaded|from cache'
+#7 0.379 from cache: express
+#7 0.379 from cache: zod
+#7 0.381 from cache: pg
+#7 0.383 downloaded: redis
+### doan
+$ docker build --no-cache --progress=plain -t dkp-c53a:doc packs 2>&1 | grep -E 'downloaded|from cache'
+#7 0.298 downloaded: express
+#7 1.300 downloaded: zod
+#7 2.301 downloaded: pg
+#7 3.303 downloaded: redis
+### kiem
+$ bash check.sh
+one package added -> downloaded: 1, from cache: 5
+ĐẠT

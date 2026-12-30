@@ -1,0 +1,18 @@
+### loi
+$ docker run --rm dkp-c43b:report
+exec /start.sh: no such file or directory
+$ docker run --rm dkp-c43b:report ls -l /start.sh
+-rwxr-xr-x    1 root     root            32 Dec 30 19:58 /start.sh
+$ head -1 report/start.sh | od -c
+0000000   #   !   /   b   i   n   /   s   h  \r  \n
+0000013
+### truoc
+$ docker run --rm dkp-c43b:old printf '<%s>' "two pages"; echo
+starting
+<two><pages>
+### kiem
+$ bash check.sh
+stdout: default job
+arguments: <two pages><one>
+process number of the command: 1
+ĐẠT

@@ -1,0 +1,29 @@
+### doc
+$ head shop/price.txt shop/ops/price.txt
+==> shop/price.txt <==
+latte 45000
+
+==> shop/ops/price.txt <==
+latte 10000 (test)
+$ cat shop/ops/Dockerfile
+FROM alpine:3.20
+COPY price.txt /price.txt
+CMD ["cat", "/price.txt"]
+$ docker build -q -t dkp-c41a:menu -f shop/ops/Dockerfile shop
+sha256:47ad44b10c6c70381cd15256745cda8a982c866b9c65ebb1c9734303018bfdec
+$ docker run --rm dkp-c41a:menu
+latte 45000
+### doan
+$ du -sh hall/calls
+58M	hall/calls
+$ docker build --progress=plain -t dkp-c41a:hall hall 2>&1 | grep 'transferring context'
+#3 transferring context: 2B done
+#5 transferring context: 105B done
+### hong
+$ docker build -t dkp-c41a:ok work/api 2>&1 | tail -1
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref wy1n2sry5bvkana5bxa1kbb73::r85rp3l68aok532wn00snakg0: "/shared/tax.txt": not found
+### kiem
+$ bash check.sh
+shared/tax.txt = 8  -> tax 8%
+shared/tax.txt = 10 -> tax 10%
+ĐẠT

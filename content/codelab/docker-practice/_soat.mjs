@@ -13,7 +13,16 @@ const ok = (test, message) => { if (!test) errors.push(id + ' · ' + message) }
 const same = (a, b, message) => ok(JSON.stringify(a) === JSON.stringify(b), message)
 const isPair = p => Array.isArray(p) && p.length === 2 && p.every(s => typeof s === 'string' && s.trim())
 const letters = s => plain(s).length
-const COUNT = { read: 15, predict: 16, order: 12, manual: 30, incident: 21, interview: 15 }
+const chapter = number => Number(number.split('.')[0])
+/** Chương đã duyệt: số đề mỗi dạng phải giữ nguyên. Chương 4–6 mỗi chương có thêm một bài .7 gồm hai bài máy. */
+const APPROVED = [
+  { ten: 'Chương 1–3', co: n => n <= 3, so: { read: 15, predict: 16, order: 12, manual: 30, incident: 21, interview: 15 } },
+  { ten: 'Chương 4–6', co: n => n >= 4 && n <= 6, so: { read: 15, predict: 15, order: 15, manual: 36, incident: 15, interview: 15 } },
+  { ten: 'Chương 7–9', co: n => n >= 7, so: { read: 15, predict: 15, order: 15, manual: 30, incident: 15, interview: 15 } },
+]
+/** Dockerfile trong lab chỉ dùng ảnh nền có sẵn, ảnh trống hoặc một stage khai ở trên. */
+const nenAnh = ['alpine:3.20', 'nginx:1.27-alpine', 'scratch']
+const composeImages = ['alpine:3.20', 'nginx:1.27-alpine']
 
 ok(!tronTu('tag', 'staged') && tronTu('tag', 'tag:stable') && !tronTu('PID 1', 'PID 10'), 'biên từ của tronTu sai')
 
@@ -84,17 +93,44 @@ function shape(d) {
 }
 /** Tệp Bash đưa cho người học: báo rõ khi thiếu ảnh, chỉ đụng thứ của lab, xem trước rồi mới xoá. */
 function scripts(lab) {
+  // Volume có từ Chương 7, Compose có từ Chương 9. Lab chương trước dùng tới là viết nhầm chỗ.
+  const chuong = Number(lab[1]), banned = chuong < 7 ? /--volume|docker (?:run|create)\b[^\n|]* -v / : /\s--volume[ =]|\/var\/lib\/docker/
   const label = 'dkp.lab=' + lab, name = 'dkp-' + lab
   const [setup, check, cleanup, solution] = ['setup', 'check', 'cleanup', 'solution'].map(x => script(lab, x))
   for (const [x, code] of Object.entries({ setup, check, cleanup, solution })) {
-    ok(!/\bprune\b|--privileged|--network[ =]host|docker\.sock|swarm init|--mount|--volume| -v |sed -i|readarray|docker rm \s*\$\(/.test(code), lab + '/' + x + ' có lệnh bị cấm')
+    // --mount chỉ được đứng ngay sau RUN của Dockerfile. Ở docker run thì phải chờ tới Chương 7.
+    const mounts = [...code.matchAll(/--mount(\S*)/g)], trongRun = [...code.matchAll(/^RUN (?:--mount=type=(?:cache|secret|bind)\S* (?:\\\n\s*)?)+/gm)]
+    if (chuong < 7) {
+      const inRun = trongRun.reduce((n, [s]) => n + s.split('--mount').length - 1, 0)
+      const inGrep = code.split('\n').filter(l => /grep .*--mount/.test(l)).reduce((n, l) => n + l.split('--mount').length - 1, 0)
+      ok(mounts.length === inRun + inGrep, lab + '/' + x + ' có --mount ngoài bước RUN')
+    }
+    for (const [, dockerfile] of code.matchAll(/<<'DOCKER'\n([^]*?)\nDOCKER\n/g)) dockerFile(lab, x, dockerfile)
+    ok(!/\bprune\b|--privileged|--network[ =]host|docker\.sock|swarm init|sed -i|readarray|docker rm \s*\$\(/.test(code) && !banned.test(code), lab + '/' + x + ' có lệnh bị cấm')
     ok(!/\/home\/|\/Users\/|192\.168\.|10\.\d+\.\d+\.\d+/.test(code), lab + '/' + x + ' lộ thông tin máy')
-    for (const line of code.replaceAll('\\\n', ' ').split('\n')) {
+    for (const line of code.replace(/<<'(TXT|DOCKER)'\n[^]*?\n\1\n/g, '\n').replaceAll('\\\n', ' ').replace(/fail "[^"]*" "[^"]*"/g, 'fail').split('\n')) {
       if (/^\s*#/.test(line)) continue
-      if (/docker run\b/.test(line) && !/echo|--rm dkp-/.test(line)) ok(line.includes('--name ' + name) && line.includes('--label ' + label), lab + '/' + x + ' thiếu tên hoặc nhãn: ' + line)
-      for (const p of line.matchAll(/ -p (\S+)/g)) ok(/^127\.0\.0\.1:28\d{3}:\d+$/.test(p[1]), lab + ' cổng lạ ' + p[1])
+      if (/docker build\b/.test(line) && !/^\s*echo|docker build --check \S+/.test(line)) for (const [lenh] of line.matchAll(/docker build\b[^;&]*/g)) {
+        ok(lenh.includes(' --label ' + label + ' '), lab + '/' + x + ' dựng ảnh thiếu nhãn: ' + line)
+        const tags = [...lenh.matchAll(/ -t (\S+)/g)].map(m => m[1])
+        ok(tags.length && tags.every(t => t.startsWith(name + ':')) && !/--(push|network|allow|build-context)\b/.test(lenh), lab + '/' + x + ' dựng ảnh sai tên: ' + line)
+      }
+      // Ảnh của chính lab chạy với --rm thì tự biến mất. Còn lại phải mang tên và nhãn của lab.
+      if (/docker run\b/.test(line) && !/^\s*echo/.test(line) && !tuBien(line, name)) ok(line.includes('--name ' + name) && line.includes('--label ' + label), lab + '/' + x + ' thiếu tên hoặc nhãn: ' + line)
+      if (/docker (volume|network) create\b/.test(line) && !/^\s*echo/.test(line)) ok(line.includes(label) && line.includes(name + '-'), lab + '/' + x + ' thiếu tên hoặc nhãn: ' + line)
+      if (/docker compose\b/.test(line)) {
+        ok(chuong >= 9, lab + '/' + x + ' dùng Compose trước Chương 9')
+        // -p đứng trước lệnh con của Compose là tên dự án, không phải cổng.
+        const p = /docker compose\b.*? -p (\S+)/.exec(line)
+        if (p) ok(p[1].startsWith(name + '-'), lab + '/' + x + ' dự án Compose lạ ' + p[1])
+      } else if (/docker (run|create)\b/.test(line)) {
+        // Từ tên ảnh trở đi là lệnh chạy trong container, -p ở đó thuộc về chương trình (nc -lk -p 5432).
+        const flags = line.split(/ (?:alpine|nginx):/)[0]
+        for (const p of flags.matchAll(/ -p (\S+)/g)) ok(/^127\.0\.0\.1:28\d{3}:\d+$/.test(p[1]), lab + ' cổng lạ ' + p[1])
+      }
     }
   }
+  for (const [x, code] of Object.entries({ setup, solution })) for (const [, yaml] of code.matchAll(/<<'YAML'\n([^]*?)\nYAML\n/g)) composeFile(lab, x, yaml)
   for (const image of images(lab)) ok(setup.includes('docker pull $anh') && setup.includes(image), lab + ' setup phải báo lệnh docker pull khi thiếu ảnh')
   ok(cleanup.includes('--yes'), lab + ' cleanup phải cho xem trước')
   // Container nhận ra bằng nhãn. Tag thì không mang nhãn riêng được, nên nhận ra bằng tên có tiền tố của lab.
@@ -102,6 +138,31 @@ function scripts(lab) {
   for (const x of (/^for anh in (.+); do$/m.exec(cleanup)?.[1] ?? '').split(' ').filter(Boolean)) ok(x.startsWith(name + ':') || x.startsWith(name + '-') || x.startsWith(name + '.'), lab + ' cleanup đụng ảnh lạ ' + x)
   ok(cleanup.indexOf('exit 0') < cleanup.search(/docker (rm|image rm)/), lab + ' cleanup xoá trước khi hỏi')
   ok(check.includes('CHƯA ĐẠT') && /echo ĐẠT/.test(check), lab + ' check thiếu lời báo')
+}
+const tuBien = (line, name) => [...line.matchAll(/docker run\b([^|;)]*)/g)].every(([, sau]) => {
+  const chu = sau.trim().split(/\s+/), anh = chu.findIndex(c => c.replace(/^"/, '').startsWith(name + ':') || c === name)
+  return anh > 0 && chu.slice(0, anh).includes('--rm') && !/ -[a-z]*d /.test(' ' + chu.slice(0, anh).join(' ') + ' ')
+})
+function dockerFile(lab, x, text) {
+  const at = lab + '/' + x + ' Dockerfile: ', stages = []
+  ok(/^(#.*\n|ARG .*\n|\n)*FROM /i.test(text), at + 'phải mở bằng FROM')
+  for (const [, nen, ten] of text.matchAll(/^FROM (\S+)(?: as (\S+))?/gim)) {
+    ok(nenAnh.includes(nen) || stages.includes(nen), at + 'ảnh nền lạ ' + nen)
+    if (ten) stages.push(ten)
+  }
+  for (const [, tu] of text.matchAll(/--from=(\S+)/g)) ok(stages.includes(tu), at + '--from trỏ tới chỗ lạ ' + tu)
+  ok(!/\b(apk|apt-get|curl)\b|^ADD https?|wget(?!.*(localhost|127\.0\.0\.1))/m.test(text), at + 'tải từ mạng, máy người học có thể không có mạng')
+}
+/** Tệp Compose trong setup.sh và solution.sh: ảnh đã có, cổng chỉ mở ở máy, thứ tạo ra đều mang nhãn của lab. */
+function composeFile(lab, x, yaml) {
+  const at = lab + '/' + x + ' compose: '
+  const name = /^name: (.+)$/m.exec(yaml)?.[1]
+  if (name) ok(name === 'dkp-' + lab || name.startsWith('dkp-' + lab + '-'), at + 'tên dự án lạ ' + name)
+  for (const [, image] of yaml.matchAll(/^\s+image: (.+)$/gm)) ok(composeImages.includes(image), at + 'ảnh lạ ' + image)
+  const made = (yaml.match(/^\s+image: /gm) ?? []).length + ['volumes', 'networks'].filter(k => new RegExp('^' + k + ':', 'm').test(yaml)).length
+  same((yaml.match(/labels: \[dkp\.lab=(\w+)\]/g) ?? []).filter(s => s.includes('=' + lab + ']')).length, made, at + 'dịch vụ, volume, mạng đều phải có nhãn')
+  for (const [, host] of yaml.matchAll(/"([\d.:]*):\d+"/g)) ok(/^127\.0\.0\.1:28\d{3}$/.test(host), at + 'cổng lạ ' + host)
+  ok(!/privileged|network_mode|docker\.sock|cap_add|build:/.test(yaml) && !/^\s+- ["']?[./~]/m.test(yaml), at + 'có khoá bị cấm hoặc gắn thư mục máy')
 }
 function published(m, d, n, payload) {
   const de = build(m, d)
@@ -114,7 +175,7 @@ function published(m, d, n, payload) {
   }
   for (const lang of ['en', 'vi']) {
     ok(de.moTa[lang].length >= 300, 'đề ngắn (' + lang + ')')
-    ok(!de.moTa[lang].includes('|||') && !/undefined|\[object/.test(de.moTa[lang] + de.giaiThich[lang]), 'chữ lạ trong đề')
+    ok(!de.moTa[lang].includes('|||') && !/undefined(?! variable|-var)|\[object/.test(de.moTa[lang] + de.giaiThich[lang]), 'chữ lạ trong đề')
   }
   if (d.kind === 'manual') same(Object.keys(de.khoiDau), ['setup.sh', 'check.sh', 'cleanup.sh'], 'thiếu tệp khởi đầu')
   const e = payload?.exercises[n]
@@ -128,13 +189,19 @@ const track = load('_track.json')
 same(track.modules.map(m => [m.slug, m.name]), lessons.map(m => [m.slug, m.ten]), '_track.json cũ, chạy lại _dung.mjs')
 for (const m of lessons) {
   id = m.number
-  ok(m.tasks.length >= 7 && m.tasks.length <= 8, 'mỗi bài 7–8 đề')
-  same(m.tasks.filter(t => t.kind === 'manual').length, 2, 'mỗi bài đúng 2 bài máy')
-  same([m.tasks[0].kind, m.tasks.at(-1).kind], ['read', 'interview'], 'mở bằng đề đọc output, khép bằng phỏng vấn')
+  const kinds = m.tasks.map(t => t.kind)
+  if (m.tongHop) same(kinds, ['manual', 'manual'], 'bài tổng hợp gồm đúng 2 bài máy')
+  else {
+    ok(m.tasks.length >= 7 && m.tasks.length <= 8, 'mỗi bài 7–8 đề')
+    same(kinds.filter(k => k === 'manual').length, 2, 'mỗi bài đúng 2 bài máy')
+    same(kinds.filter(k => k === 'read').length + kinds.filter(k => k === 'interview').length, 2, 'mỗi bài một đề đọc output và một phỏng vấn')
+    ok(kinds.includes('predict') && kinds.includes('incident'), 'mỗi bài có ít nhất một dự đoán và một sự cố')
+    same([kinds[0], kinds.at(-1)], ['read', 'interview'], 'mở bằng đề đọc output, khép bằng phỏng vấn')
+  }
   const json = track.slug + '__' + m.slug + '.json'
   const payload = existsSync(file(json)) ? load(json) : null
   if (payload) same([payload.trackSlug, payload.moduleSlug, payload.lesson, payload.exercises.length],
-    [track.slug, m.slug, { course: 'docker', slug: m.slug }, m.tasks.length], 'JSON sai phần đầu')
+    [track.slug, m.slug, { course: 'docker', slug: m.baiHoc }, m.tasks.length], 'JSON sai phần đầu')
   else ok(false, 'chưa xuất JSON')
   for (const [n, d] of m.tasks.entries()) {
     id = m.number + '/' + (n + 1) + ' ' + d.kind
@@ -146,7 +213,14 @@ for (const m of lessons) {
   }
 }
 id = 'cả bộ'
-same(totals, COUNT, 'số đề mỗi dạng đổi: ' + JSON.stringify(totals))
+for (const { ten, co, so } of APPROVED) {
+  const dem = {}
+  for (const t of lessons.filter(m => co(chapter(m.number))).flatMap(m => m.tasks)) dem[t.kind] = (dem[t.kind] ?? 0) + 1
+  for (const k in so) same(dem[k], so[k], 'số đề ' + k + ' của ' + ten + ' bị đổi')
+}
+same([...new Set(lessons.map(m => chapter(m.number)))], [1, 2, 3, 4, 5, 6, 7, 8, 9], 'thứ tự chương sai')
+const thuong = lessons.filter(m => !m.tongHop).length
+same([totals.read, totals.manual, totals.interview], [thuong, 2 * lessons.length, thuong], 'số đề cố định theo bài bị lệch: ' + JSON.stringify(totals))
 ok(!coMauLap(questions), 'vị trí đáp án có mẫu lặp')
 const places = [...'abcd'].map(x => questions.filter(q => q.dapAn[0] === x).length)
 ok(Math.max(...places) - Math.min(...places) <= 1, 'vị trí đáp án lệch: ' + places.join('/'))

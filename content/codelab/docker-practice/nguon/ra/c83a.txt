@@ -1,0 +1,18 @@
+### doc
+$ docker inspect dkp-c83a-blue dkp-c83a-green -f '{{.Name}} {{range .NetworkSettings.Networks}}{{.Aliases}}{{end}}'
+/dkp-c83a-blue [menu]
+/dkp-c83a-green [menu]
+$ docker exec dkp-c83a-desk sh -c 'for i in 1 2 3 4 5 6 7 8; do nc -w 2 menu 4000; done' | sort | uniq -c
+      3 blue
+      5 green
+### doan
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28231
+200
+$ docker run --rm --name dkp-c83a-near --network dkp-c83a-lab nginx:1.27-alpine curl -sS -m 3 http://dkp-c83a-shop:28231
+curl: (7) Failed to connect to dkp-c83a-shop port 28231 after 0 ms: Could not connect to server
+$ docker run --rm --name dkp-c83a-near --network dkp-c83a-lab nginx:1.27-alpine curl -s -o /dev/null -w '%{http_code}\n' http://dkp-c83a-shop:80
+200
+### kiem
+$ bash check.sh
+version 2
+ĐẠT

@@ -1,0 +1,24 @@
+### doc
+$ ls
+compose.override.yaml
+compose.yaml
+port.yaml
+$ docker compose config | grep -E 'MODE|LOG_LEVEL'
+      LOG_LEVEL: info
+      MODE: development
+$ docker compose -f compose.yaml config | grep -E 'MODE|LOG_LEVEL'
+      LOG_LEVEL: info
+      MODE: production
+### doan
+$ docker compose -f compose.yaml -f port.yaml config | grep published
+        published: "28355"
+        published: "28356"
+$ docker compose -f compose.yaml -f port.yaml config | grep -A 2 command
+    command:
+      - serve
+      - --fast
+### kiem
+$ bash check.sh
+MODE=production
+<title>Welcome to nginx!</title>
+ĐẠT

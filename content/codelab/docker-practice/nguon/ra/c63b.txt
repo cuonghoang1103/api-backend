@@ -1,0 +1,14 @@
+### doan
+$ docker images dkp-c63b:heavy
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c63b:heavy   879982b3a19a       25.1MB         9.64MB        
+$ docker image inspect dkp-c63b:heavy --format '{{.Size}}'
+9634906
+### kiem
+$ bash check.sh
+light, limit in the middle  -> 0
+heavy, limit in the middle  -> 1
+heavy, limit = its size     -> 0
+heavy, limit one byte less  -> 1
+missing image               -> 2
+ĐẠT

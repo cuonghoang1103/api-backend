@@ -1,0 +1,19 @@
+### doc
+$ cat ticket/Dockerfile
+FROM alpine:3.20
+ENV QUEUE=A
+CMD ["echo", "queue $QUEUE"]
+$ docker run --rm -e QUEUE=B dkp-c43a:ticket
+queue $QUEUE
+$ docker run --rm -e QUEUE=B dkp-c43a:ticket env | grep QUEUE
+QUEUE=B
+### doan
+$ docker run --rm dkp-c43a:meter monthly
+daily
+$ docker image inspect dkp-c43a:meter --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}}'
+["/bin/sh","-c","echo daily"] ["weekly"]
+### kiem
+$ bash check.sh
+default           -> shift: day
+-e SHIFT=night    -> shift: night
+ĐẠT

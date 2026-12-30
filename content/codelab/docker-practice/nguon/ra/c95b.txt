@@ -1,0 +1,18 @@
+### loi
+$ docker compose -f compose.yaml config | sed -n '/environment:/,/MODE/p'
+    environment:
+      DB_HOST: db
+      LOG_LEVEL: info
+      MODE: production
+$ cat staging.yaml
+services:
+  api:
+    environment: !override
+      MODE: staging
+$ docker compose -f compose.yaml -f staging.yaml config | sed -n '/environment:/,/MODE/p'
+    environment:
+      MODE: staging
+### kiem
+$ bash check.sh
+0 67108864 unless-stopped · LOG_LEVEL=info
+ĐẠT

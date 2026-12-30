@@ -1,0 +1,6 @@
+### kiem
+$ bash check.sh
+new JOB             -> install step not run
+readme.txt changed  -> install step not run
+one package added   -> downloaded: 1, from cache: 3
+ĐẠT

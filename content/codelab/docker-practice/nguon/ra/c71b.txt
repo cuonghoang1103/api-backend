@@ -1,0 +1,12 @@
+### loi
+$ ls -F
+tax.conf
+$ docker run --rm --name dkp-c71b-tax -v "$PWD/tax.ini:/tax.ini" nginx:1.27-alpine cat /tax.ini
+cat: read error: Is a directory
+$ ls -F
+tax.conf
+tax.ini/
+### kiem
+$ bash check.sh
+spring
+ĐẠT

@@ -1,0 +1,29 @@
+### doc
+$ cat shop/Dockerfile
+FROM alpine:3.20 AS build
+RUN echo "shop 1.0" > /app.txt
+
+FROM build AS test
+RUN echo "1 test failed" && exit 1
+
+FROM alpine:3.20
+COPY --from=build /app.txt /app.txt
+$ docker build --progress=plain -t dkp-c61a:shop shop 2>&1 | grep -E '^#[0-9]+ (\[[a-z]|DONE|ERROR)'; echo "exit ${PIPESTATUS[0]}"
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/alpine:3.20
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [build 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#5 [build 2/2] RUN echo "shop 1.0" > /app.txt
+#5 DONE 0.3s
+#6 [stage-2 2/2] COPY --from=build /app.txt /app.txt
+#6 DONE 0.1s
+#7 DONE 0.3s
+exit 0
+### kiem
+$ bash check.sh
+2 9 10
+wrong result -> default build stops at cmp
+ĐẠT

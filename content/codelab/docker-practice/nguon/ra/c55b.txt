@@ -1,0 +1,19 @@
+### doan
+$ time docker build --no-cache -q -t dkp-c55b:two two
+sha256:a4c365ee324ca8fe6342ea9e5289a40fc214ef8d8872b31122a75456252ba89c
+
+real	0m8.415s
+user	0m0.096s
+sys	0m0.050s
+### truoc
+$ time docker build --no-cache -q -t dkp-c55b:ok pair
+sha256:d8d655f7bab94077eaf6b29379e36e28a8a779157d704dfd4d9305c365c8bf94
+
+real	0m10.909s
+user	0m0.097s
+sys	0m0.058s
+### kiem
+$ bash check.sh
+stage right alone: does not build left
+both labels, no cache: about 4 s for two waits of 3 s
+ĐẠT

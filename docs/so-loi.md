@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 31/12/2026 — Web — Khoá Docker: các chỗ sai ở Chương 4, 5, 6 và tên máy thật lọt vào output (WEB-101)
+- **Triệu chứng:** Lệnh cache cho apk ở bài 5.3 có `--no-cache` nên kho luôn trống; `npm ci` với bind mount vào `/src` báo `EUSAGE`. Chương 4 bảo file xoá trong cùng một `RUN` vẫn nằm trong tầng. Chương 6 bảo người dùng thường không mở được cổng 80 trong container, và Alpine luôn phải biên dịch gói Python. Bài 1.1 và 8.4 in tên máy thật.
+- **Nguyên nhân:** `content/courses/docker/s04-dockerfile.mjs`, `s05-cache.mjs`, `s06-anh-nho-an-toan.mjs`: viết theo hiểu biết cũ, không chạy lại từng lệnh. `s01-mo-hinh.mjs`, `s08-mang.mjs`: dán nguyên output `hostname`.
+- **Cách sửa (commit cùng mục này):** Chạy lại trên Docker 29.6.2 rồi viết theo kết quả: apk cất gói ở `/etc/apk/cache`; gắn đúng hai file vào `WORKDIR`; Docker đặt `ip_unprivileged_port_start=0`; nhiều gói Python nay có wheel `musllinux`. Tên máy đổi thành `my-server`. Sửa cả hai thứ tiếng.
+- **Ảnh hưởng:** Các bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video chưa dựng lại.
+- **Bài học:** Lệnh trong bài mà không kèm output đo thật là chỗ dễ sai nhất; soạn tới đâu chạy tới đó.
+
+### 31/12/2026 — Web — Khoá Docker: bốn chỗ sai ở bài 7.2, 8.4, 9.2 và 9.4 (WEB-100)
+- **Triệu chứng:** 7.2 bảo đọc danh sách mà `docker volume prune` in ra trước khi xác nhận, nhưng lệnh chỉ in tên sau khi đã xoá. 8.4 nói host networking trên Mac không dùng được. 9.2 nói Compose biến `22:22` thành số. 9.4 không nói `environment` và `env_file` bên nào thắng.
+- **Nguyên nhân:** `content/courses/docker/s07-du-lieu.mjs`, `s08-mang.mjs`, `s09-compose.mjs`: viết theo hiểu biết cũ, phần đo ngay bên dưới nói khác mà không ai đối chiếu.
+- **Cách sửa (commit cùng mục này):** Xem trước bằng `docker volume ls --filter dangling=true`; ghi rõ công tắc của Docker Desktop từ 4.34; thay ví dụ bằng `1.10` thành `1.1` và `0755` thành `493`; thêm quy tắc `environment` luôn thắng. Sửa cả hai thứ tiếng.
+- **Ảnh hưởng:** Bốn bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video chưa dựng lại.
+- **Bài học:** Soạn bài tập từ bài giảng thì chạy lại từng câu khẳng định của bài giảng, vì đó là lúc rẻ nhất để bắt lỗi.
+
 ### 31/12/2026 — Web — GitHub CI — kiểm thử cổng lọc link đỏ lúc có lúc không (WEB-102)
 - **Triệu chứng:** GitHub báo đỏ 4 bài "trạm…" và "máy GPU…" với `ENOENT … cong-loc-…`; trên máy nhà và lúc deploy lại xanh.
 - **Nguyên nhân:** `tools/long-tieng-tram/congLoc.test.ts:199` có `await import(...)` ở giữa tệp. Các bài khai phía trên chạy xong trong lúc chờ nạp thì `test.after` chạy ngay và xoá thư mục tạm mà các bài sau còn dùng.

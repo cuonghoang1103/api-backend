@@ -40,10 +40,30 @@ export function images(lab) {
   return found
 }
 
+/** Các chương đang có, dạng "1–3 và 7–9", tự đổi khi ghép thêm chương. */
+const chapters = [...new Set(lessons.map(m => Number(m.number.split('.')[0])))].sort((a, b) => a - b)
+  .reduce((runs, n) => (runs.at(-1)?.at(-1) === n - 1 ? runs.at(-1).push(n) : runs.push([n]), runs), [])
+  .map(r => r.length > 1 ? r[0] + '–' + r.at(-1) : String(r[0])).join(' và ')
 const choices = lessons.flatMap(m => m.tasks.filter(t => t.options))
 function positionsForTrack() {
+  // Chương 1–3 rồi 7–9 đã duyệt trước, thứ tự lựa chọn của chúng phải giữ nguyên khi chèn Chương 4–6 vào giữa.
+  const count = test => lessons.filter(m => test(Number(m.number[0]))).flatMap(m => m.tasks.filter(t => t.options)).length
+  const n13 = count(c => c <= 3), n46 = count(c => c >= 4 && c <= 6), n79 = count(c => c >= 7)
+  const first = mix(n13, []), last = mix(n79, first).slice(n13)
+  if (!n46) return [...first, ...last]
+  // Số lượt a/b/c/d của phần chèn bù cho phần đã có, để cả bộ vẫn chia đều.
+  const used = [0, 1, 2, 3].map(x => [...first, ...last].filter(y => y === x).length)
+  const fill = Array.from({ length: n46 }, () => { const x = used.indexOf(Math.min(...used)); used[x]++; return x })
   for (let salt = 0; salt < 1024; salt++) {
-    const list = xaoTheoKhoa(choices.map((_, i) => i % 4), 'docker-practice-' + salt)
+    const list = [...first, ...xaoTheoKhoa(fill, 'docker-practice-46-' + salt), ...last]
+    if (!coMauLap(list.map(n => ({ dapAn: ['abcd'[n]], luaChon: [1, 2, 3, 4] })))) return list
+  }
+  throw Error('Không xáo được')
+}
+function mix(count, prefix) {
+  if (!count) return prefix
+  for (let salt = 0; salt < 1024; salt++) {
+    const list = prefix.concat(xaoTheoKhoa(Array.from({ length: count }, (_, i) => i % 4), 'docker-practice-' + salt))
     if (!coMauLap(list.map(n => ({ dapAn: ['abcd'[n]], luaChon: [1, 2, 3, 4] })))) return list
   }
   throw Error('Không xáo được')
@@ -52,6 +72,8 @@ const positions = positionsForTrack()
 export const answerSlot = d => 'abcd'[positions[choices.indexOf(d)]]
 /** Lựa chọn: [EN, VI] là lời, chuỗi trơn là lệnh hoặc giá trị. */
 export const option = o => typeof o === 'string' ? '<code>' + esc(o) + '</code>' : o.map(md).join('|||')
+/** Bước xếp: chuỗi trơn là lệnh, cặp [EN, VI] là sự kiện hoặc lời mô tả. */
+const stepText = (x, i) => typeof x === 'string' ? x : plain(x[i])
 /** Từ mới chỉ giải thích ở đề đầu tiên của bài có dùng nó. */
 const fresh = (m, d) => {
   const before = new Set(m.tasks.slice(0, m.tasks.indexOf(d)).flatMap(t => t.terms))
@@ -109,13 +131,13 @@ export function build(m, d) {
       ;[from.noiDung, to.noiDung] = [to.noiDung, from.noiDung]
       item.dapAn = [to.ma]
     }
-    const right = i => kind === 'order' ? pre(d.steps)
+    const right = i => kind === 'order' ? pre(d.steps.map(x => stepText(x, i)))
       : '<p><b>' + (typeof d.options[0] === 'string' ? option(d.options[0]) : md(d.options[0][i])) + '</b></p>'
     de.moTa = both(i => heading(i) + intro(i) + para(d.ask[i])
       + (kind === 'order' ? para(i ? 'Kéo từng mục vào đúng chỗ.' : 'Drag every item into its place.') : ''))
     de.giaiThich = both(i => right(i) + after(i) + answer(i))
     de.khoiDau = { 'answers.md': 'Vì sao bạn chọn như vậy? Viết một câu trước khi bấm Nộp.\nWhy did you choose this? Write one sentence before you submit.\n' }
-    const key = kind === 'order' ? d.steps.join('\n') : typeof d.options[0] === 'string' ? d.options[0] : d.options[0].map(plain).join('\n')
+    const key = kind === 'order' ? d.steps.map(x => stepText(x, 1)).join('\n') : typeof d.options[0] === 'string' ? d.options[0] : d.options[0].map(plain).join('\n')
     de.loiGiai = { 'answers.md': key + '\n' }
     return de
   }
@@ -146,13 +168,13 @@ export function build(m, d) {
 export function lesson(url) {
   const slug = url.split('/').at(-1).slice(0, -4)
   const m = lessons.find(l => l.slug === slug)
-  return { slug, ten: m.ten, khoa: 'docker', baiHoc: slug, gonTruong: true, de: m.tasks.map(d => build(m, d)) }
+  return { slug, ten: m.ten, khoa: 'docker', baiHoc: m.baiHoc, gonTruong: true, de: m.tasks.map(d => build(m, d)) }
 }
 if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug: 'cuongthai', slug: 'docker-practice', name: 'Docker · Luyện tập', language: 'text', color: '#2496ED',
     status: 'PUBLISHED', capNhatMoTa: true, level: 'BEGINNER',
-    description: 'Chương 1–3. Theo dõi vòng đời container, đọc log, kiểm tra giới hạn và xác định bản ảnh đang chạy.',
+    description: 'Chương ' + chapters + '. Theo dõi container, xác định bản ảnh, viết Dockerfile, dựng nhanh nhờ cache, làm ảnh nhỏ và an toàn, lưu và phục hồi dữ liệu, kiểm tra mạng và chạy nhiều dịch vụ với Docker Compose.',
     modules: lessons.map(m => ({ slug: m.slug, name: m.ten, level: 'BEGINNER', description: m.tasks.length + ' đề · ' + m.tasks.map(t => t.title[1]).join(' · ') })),
   }
   for (const m of lessons) writeFileSync(file('nguon/' + m.slug + '.mjs'),

@@ -1,0 +1,6 @@
+### kiem
+$ bash check.sh
+user: 10001
+loader: ld-musl-x86_64.so.1
+inventory.txt matches the image
+ĐẠT

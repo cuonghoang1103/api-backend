@@ -14,6 +14,7 @@ import { CHU_KIEM_BAI } from './chu';
 import css from './kiem-bai.module.css';
 import type { NapVaoKhung } from './KhungMo';
 import { layMau } from './mauKetQua';
+import { laTuKiem } from './soKetQua';
 
 const cho = () => <p className={css.nho} style={{ minHeight: 60 }} aria-hidden />; const KhungDan = dynamic(() => import('./KhungDan'), { ssr: false, loading: cho }); const KhungMo = dynamic(() => import('./KhungMo'), { ssr: false, loading: cho });
 type Cach = 'viet' | 'mo' | 'dan'; const NHO_HON = { vui: 'vua', vua: 'yen', yen: 'vui' } as const;
@@ -28,10 +29,10 @@ function KiemBaiGoc({ ex, lang, coMayCham, isAuthed, runOut, nap }: { ex: CodeEx
       <div className={css.dau}>
         <h2 className={css.ten}>{t.tieuDe}</h2>
         <div className={css.cach} role="tablist" aria-label={t.cach} onKeyDown={(e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const i = (CACH.findIndex(([c]) => c === cach) + d + CACH.length) % CACH.length; chon(CACH[i][0]); (e.currentTarget.children[i] as HTMLElement).focus(); }}>{CACH.map(([c, ten]) => <button key={c} type="button" role="tab" id={`cl-kb-${c}`} aria-selected={cach === c} aria-controls="cl-kb-phan" tabIndex={cach === c ? 0 : -1} onClick={() => chon(c)}>{ten}</button>)}</div>
-        {troLy && <button type="button" className={css.yen} title={t.mucNay[muc]} onClick={() => datMuc(NHO_HON[muc])}>{muc === 'yen' ? t.goi : t.bot}</button>}
+        {troLy && <button type="button" className={css.yen} title={t.mucNay[muc]} onClick={() => datMuc(NHO_HON[muc])}>{muc === 'yen' ? t.goi : muc === 'vua' ? t.bot2 : t.bot}</button>}
       </div>
       <div id="cl-kb-phan" role="tabpanel" aria-labelledby={`cl-kb-${cach}`}>
-        {cach === 'viet' && <p className={css.nho}>{coMayCham ? t.vietMay : coMau ? t.vietTay : t.vietKhongMau}</p>}
+        {cach === 'viet' && <p className={css.nho}>{coMayCham ? t.vietMay : coMau ? (laTuKiem(mau[0].ra) ? t.tkViet : t.vietTay) : t.vietKhongMau}</p>}
         {daMo.mo && <div hidden={cach !== 'mo'}><KhungMo tha={tha} daNhan={daNhan} nap={nap} coMayCham={coMayCham} coMau={coMau} t={t} /></div>}
         {coMau && (daMo.dan || luonHien) && <div hidden={!hienDan}><KhungDan mau={mau} nhapLieu={cach === 'dan'} runOut={runOut} exId={ex.id} tuDoiChieu={!coMayCham} isAuthed={isAuthed} t={t} en={nn === 'en'} /></div>}
       </div>

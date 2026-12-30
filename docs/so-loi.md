@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web Code Lab — Bong bóng CuongMini đè lên khung code, chữ `->` hiện thành mũi tên (KIEMBAI3012)
+- **Triệu chứng:** mở bài trên máy tính, bong bóng chào che ba dòng cuối của khung code; trong bảng so kết quả, `->` hiện thành một mũi tên nên khó đối chiếu từng ký tự.
+- **Nguyên nhân:** `PhanUngLon.tsx` chỉ thử một chỗ bên trái robot, vướng khung code là đặt thẳng lên đầu. Phông JetBrains Mono tự nối ký tự, còn `font:` rút gọn trả `font-variant-ligatures` về mặc định.
+- **Cách sửa:** (commit cùng mục này) thử thêm chỗ sát đáy bên trái, né ô nhập và chỗ có `data-cm-tranh` (kết luận, dòng lệch); tắt nối ký tự ở cuối `kiem-bai.module.css`.
+- **Ảnh hưởng:** trang làm bài Code Lab. Trên điện thoại hết chỗ thì bong bóng vẫn có thể đè ô nhập vài giây, chạm là thu về.
+- **Bài học:** chỗ dùng để so từng ký tự thì tắt nối ký tự của phông, và xem trang ghép đủ với robot chứ không chỉ khung lẻ.
+
 ### 30/12/2026 — Web khu ngoại ngữ — Ba mẹo đọc sai trong Bảng chữ cái tiếng Anh (BANGCHUEN3012)
 - **Triệu chứng:** /ʃ/ ghi giống "s" giọng Bắc; "economy" viết hoa thành ECOnomy dù ghi nhấn âm 2; "application" lẫn một bản sai chính tả "apliCAtion".
 - **Nguyên nhân:** nội dung soạn trong `prisma/seed.en-extra.ts` chưa ai đọc soát; seed bỏ qua dòng đã có nên sửa nguồn cũng không đổi được bản đang chạy.

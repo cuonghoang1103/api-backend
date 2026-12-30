@@ -76,3 +76,5 @@
   .o textarea { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) { .nut, .cach button { transition: background .15s ease, color .15s ease; } }
+/* so từng ký tự: đừng để phông nối "->" thành mũi tên. Đặt cuối tệp vì `font:` rút gọn ở trên trả hai thuộc tính này về mặc định. */
+.khung :is(code, pre, textarea), .khung .hang { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }

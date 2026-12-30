@@ -87,12 +87,26 @@ function soDong(mong: string[], thay: string[]): Pick<KetQuaSo, 'khop' | 'hang' 
   return { khop: false, hang, lech, soLech: hang.filter((x) => !x.giong).length };
 }
 
-export function soKetQua(mongChu: string, thayChu: string, { nhap }: { /** dữ liệu đề cho gõ vào */ nhap?: string | null } = {}): KetQuaSo {
+/** Cùng một giá trị, mỗi nơi in một kiểu: JSON `["a",1]`, Node `[ 'a', 1 ]`, Python `True`. Bỏ nháy và khoảng trắng quanh dấu câu. */
+const gonGiaTri = (s: string): string => s.trim().replace(/["'`]/g, '').replace(/\s*([[\]{},:])\s*/g, '$1').replace(/^True$/, 'true').replace(/^False$/, 'false').replace(/^None$/, 'null');
+export function soKetQua(mongChu: string, thayChu: string, { nhap, giaTri }: { /** dữ liệu đề cho gõ vào */ nhap?: string | null; /** mẫu là giá trị hàm trả về, không phải chữ in ra */ giaTri?: boolean } = {}): KetQuaSo {
   const mong = tachDong(mongChu); const { dong, bo } = boDongLenh(chuan(thayChu).split('\n'), mong); /* còn nguyên khoảng trắng cuối dòng: lời nhắc "ID: " rồi gõ trống cần nó */ const tho = dong.join('\n'); const goc = tachDong(tho); while (goc.length && !goc[0] && mong[0]) goc.shift();
   if (!goc.length) return { khop: false, trong: true, hang: mong.map((m, i) => ({ mong: m, thay: null, soMong: i + 1, soThay: null, giong: false })), lech: null, soLech: mong.length, boLenh: bo, boGo: 0 };
+  if (giaTri && goc.length === mong.length) goc.forEach((x, i) => { if (gonGiaTri(x) === gonGiaTri(mong[i])) goc[i] = mong[i]; });
   let tot = soDong(mong, goc); let boGo = 0;
   if (!tot.khop && nhap?.trim()) { const g = boPhanGo(tho, chuan(mongChu), nhap); if (g.bo) { const r = soDong(mong, tachDong(g.chu)); if (r.khop || r.soLech <= tot.soLech) { tot = r; boGo = g.bo; } } }
   return { ...tot, trong: false, boLenh: bo, boGo };
+}
+
+/* BÀI TỰ KIỂM (bộ Linux): khối kiểm chạy trên máy người học, dòng cuối in ĐẠT hoặc "CHƯA ĐẠT. …". Đề có kết quả mẫu đúng một chữ ĐẠT. */
+/** Đúng chữ khối kiểm in ra, là dữ liệu nên bản tiếng Anh cũng giữ nguyên. */
+export const DAT_VI = 'ĐẠT'; export const CHUA_DAT_VI = 'CHƯA ĐẠT';
+export const laTuKiem = (mau: string): boolean => mau.normalize('NFC').trim() === DAT_VI;
+const DONG_KIEM = /^(CHƯA )?ĐẠT(?:\.(?:\s.*)?)?$/; const DONG_LENH = /^(?:[$%#>]\s|\w*>\s|(?:if|then|else|elif|fi|for|do|done)\b|Lab: )|base64 -d|printf '/;
+/** Dòng kết luận CUỐI CÙNG trong phần dán vào (dán nhiều lần chạy thì lần sau mới tính), và mấy dòng khối kiểm báo ngay trước nó. null = chưa có dòng nào. */
+export function docTuKiem(chu: string): { dat: boolean | null; truoc: string[] } {
+  const ds = tachDong(chu).map((x) => x.trim()); let i = ds.length - 1; while (i >= 0 && !DONG_KIEM.test(ds[i])) i -= 1; if (i < 0) return { dat: null, truoc: [] };
+  const truoc: string[] = []; for (let k = i - 1; k >= 0 && truoc.length < 6; k -= 1) { if (laNhac(ds[k]) || DONG_LENH.test(ds[k]) || DONG_KIEM.test(ds[k])) break; if (ds[k]) truoc.unshift(ds[k]); } return { dat: !ds[i].startsWith(CHUA_DAT_VI), truoc };
 }
 
 /** Cặp [Việt, Anh]. */

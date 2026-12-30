@@ -4,10 +4,10 @@ import type { CodeExercise } from '@/types/code-lab';
 import { extractExamples, looksLikeHtml } from '../problemParse';
 import { soKetQua, tachDong } from './soKetQua';
 
-export interface Mau { /** chữ gõ vào, rỗng = không có */ nhap: string; ra: string }
+export interface Mau { /** chữ gõ vào, rỗng = không có */ nhap: string; ra: string; /** giá trị hàm trả về, không phải chữ in ra màn hình */ giaTri?: true }
 const TRAN = 12; const RUT_GON = /… \([^()\n]*(tests\/[\w./-]+\.out)\)\s*$/; const KHONG_NHAP = /^\s*\((?:no input|không nhập gì)\)\s*$/i;
 export function layMau(ex: Pick<CodeExercise, 'examplesJson' | 'starterCodeJson' | 'problemHtml' | 'problemHtmlVi' | 'testsJson'>, lang: 'vi' | 'en'): Mau[] {
-  const ra: Mau[] = []; const co = new Set<string>(); const them = (nhap: string, x: string) => { const k = tachDong(x).join('\n'); if (!k || co.has(`${tachDong(nhap).join('\n')}\u0000${k}`) || ra.length >= TRAN) return; co.add(`${tachDong(nhap).join('\n')}\u0000${k}`); ra.push({ nhap, ra: x }); };
+  const tj = ex.testsJson; const giaTri = !!tj && ['js', 'module', 'ts', 'py'].includes(tj.loai) && !tj.kiem?.some((k) => k.kiem === 'chay'); const ra: Mau[] = []; const co = new Set<string>(); const them = (nhap: string, x: string) => { const k = tachDong(x).join('\n'); if (!k || co.has(`${tachDong(nhap).join('\n')}\u0000${k}`) || ra.length >= TRAN) return; co.add(`${tachDong(nhap).join('\n')}\u0000${k}`); ra.push({ nhap, ra: x, ...(giaTri ? { giaTri } : {}) }); };
   const tep = new Map((ex.starterCodeJson ?? []).map((f) => [f.name, f.code]));
   for (const e of ex.examplesJson ?? []) {
     const vao = pickLang(e.input ?? '', lang); const r = pickLang(e.output ?? '', lang); const rut = RUT_GON.exec(r)?.[1]; const nhap = KHONG_NHAP.test(vao) ? '' : vao;
@@ -18,5 +18,7 @@ export function layMau(ex: Pick<CodeExercise, 'examplesJson' | 'starterCodeJson'
   if (!ra.length) { const than = (lang === 'vi' && ex.problemHtmlVi) || pickLang(ex.problemHtml ?? '', lang) || ''; for (const e of extractExamples(than, looksLikeHtml(than) ? 'html' : 'md').examples) them(e.input ?? '', e.output ?? ''); }
   return ra;
 }
+/** So một phần dán vào với một mẫu. */
+export const soMau = (m: Mau, chu: string) => soKetQua(m.ra, chu, { nhap: m.nhap, giaTri: m.giaTri });
 /** Người học dán kết quả của ca khác: trả số ca khớp, không ca nào khớp thì giữ ca đang mở. */
-export function timCa(mau: readonly Mau[], chu: string, dang: number): number { const khop = (i: number) => !!mau[i] && soKetQua(mau[i].ra, chu, { nhap: mau[i].nhap }).khop; if (khop(dang)) return dang; const i = mau.findIndex((_, j) => khop(j)); return i < 0 ? dang : i; }
+export function timCa(mau: readonly Mau[], chu: string, dang: number): number { const khop = (i: number) => !!mau[i] && soMau(mau[i], chu).khop; if (khop(dang)) return dang; const i = mau.findIndex((_, j) => khop(j)); return i < 0 ? dang : i; }

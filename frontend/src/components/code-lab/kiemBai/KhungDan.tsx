@@ -8,9 +8,9 @@ import { codeLabApi } from '@/lib/code-lab-api';
 import { baoTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
 import type { ChuKiemBai } from './chu';
 import css from './kiem-bai.module.css';
-import { timCa, type Mau } from './mauKetQua';
+import { soMau, timCa, type Mau } from './mauKetQua';
 import SoHaiBen from './SoHaiBen';
-import { goiY, soKetQua } from './soKetQua';
+import { DAT_VI, dm, docTuKiem, goiY, laTuKiem } from './soKetQua';
 
 export interface DaDoiChieu { dat: number; tong: number }
 const khoa = (id: number) => `codelab.doiChieu.${id}`;
@@ -24,13 +24,15 @@ export default function KhungDan({ mau, nhapLieu, runOut, exId, tuDoiChieu, isAu
 }) {
   const [ca, setCa] = useState(0); const [chu, setChu] = useState<Record<number, string>>({}); const [daSo, setDaSo] = useState<Record<number, string>>({}); const [khop, setKhop] = useState<ReadonlySet<number>>(new Set());
   const [bao, setBao] = useState(''); const [docAnh, setDocAnh] = useState(false); const [ghi, setGhi] = useState<DaDoiChieu | null>(null); const [chep, setChep] = useState(false); const oDan = useRef<HTMLTextAreaElement>(null); const oAnh = useRef<HTMLInputElement>(null); const song = useRef(true); useEffect(() => { song.current = true; return () => { song.current = false; }; }, []);
-  const m = mau[Math.min(ca, mau.length - 1)]; const cua = daSo[ca] ?? (runOut || ''); const kq = useMemo(() => soKetQua(m.ra, cua, { nhap: m.nhap }), [m, cua]);
+  const m = mau[Math.min(ca, mau.length - 1)]; const cua = daSo[ca] ?? (runOut || ''); const kq = useMemo(() => soMau(m, cua), [m, cua]);
 
   useEffect(() => { if (!tuDoiChieu) return undefined; let con = true; if (isAuthed) codeLabApi.getDoiChieu(exId).then((r) => { if (con) setGhi(r.data.data); }).catch(() => {}); else try { const x = JSON.parse(localStorage.getItem(khoa(exId)) ?? 'null') as DaDoiChieu | null; if (x && Number.isInteger(x.dat) && Number.isInteger(x.tong)) setGhi(x); } catch { /* chế độ riêng tư */ } return () => { con = false; }; }, [exId, isAuthed, tuDoiChieu]);
 
+  const tuKiem = tuDoiChieu && laTuKiem(m.ra); const tk = useMemo(() => (tuKiem && daSo[ca] !== undefined ? docTuKiem(daSo[ca]) : null), [tuKiem, daSo, ca]);
   const soVoi = (s: string, tuNhay = true) => {
+    if (tuKiem) { const r = docTuKiem(s); setDaSo((x) => ({ ...x, [ca]: s })); setBao(r.dat === null ? t.tkKhong : ''); setKhop(new Set(r.dat ? [ca] : [])); if (r.dat !== null) baoTinhHuong(r.dat ? 'codelab.khopMau' : 'codelab.lechMau', r.dat ? {} : { keo: r.truoc[0] ? dm(`Khối kiểm nói: ${r.truoc[0].slice(0, 90)}`, `The check said: ${r.truoc[0].slice(0, 90)}`) : dm('Chạy lại khối kiểm, đọc dòng báo đầu tiên.', 'Run the check again and read its first message.') }); return; }
     const i = tuNhay ? timCa(mau, s, ca) : ca; setBao(i !== ca ? t.sangCa(i + 1) : ''); if (i !== ca) { setCa(i); setChu((x) => ({ ...x, [ca]: '', [i]: s })); } setDaSo((x) => ({ ...x, [i]: s }));
-    const r = soKetQua(mau[i].ra, s, { nhap: mau[i].nhap }); if (r.trong) { setBao(t.trong); return; } setKhop((k) => { const n = new Set(k); if (r.khop) n.add(i); else n.delete(i); return n; });
+    const r = soMau(mau[i], s); if (r.trong) { setBao(t.trong); return; } setKhop((k) => { const n = new Set(k); if (r.khop) n.add(i); else n.delete(i); return n; });
     if (r.lech) baoTinhHuong('codelab.lechMau', { keo: goiY(r.lech) }); else baoTinhHuong('codelab.khopMau');
   };
   /* Chữ trong ô đã khác lần so trước: bỏ kết luận cũ, đừng để "giống mẫu" đứng cạnh chữ chưa so. */
@@ -46,10 +48,10 @@ export default function KhungDan({ mau, nhapLieu, runOut, exId, tuDoiChieu, isAu
   return (
     <div className={css.phan}>
       {mau.length > 1 && <div className={css.ca}>{mau.map((_, i) => <button key={i} type="button" aria-pressed={i === ca} data-khop={khop.has(i) || undefined} onClick={() => { setCa(i); setBao(''); }}>{t.ca(i + 1)}</button>)}</div>}
-      {!!m.nhap.trim() && <details className={css.nhap} open={m.nhap.length < 200 || undefined} key={ca}><summary>{t.goVao}</summary><pre>{m.nhap.replace(/\n$/, '')}</pre><button type="button" className={css.chu} onClick={() => { void navigator.clipboard?.writeText(m.nhap).then(() => { setChep(true); window.setTimeout(() => { if (song.current) setChep(false); }, 1500); }).catch(() => {}); }}>{chep ? t.daChep : t.chep}</button></details>}
+      {!tuKiem && !!m.nhap.trim() && <details className={css.nhap} open={m.nhap.length < 200 || undefined} key={ca}><summary>{m.giaTri ? t.dauVao : t.goVao}</summary><pre>{m.nhap.replace(/\n$/, '')}</pre><button type="button" className={css.chu} onClick={() => { void navigator.clipboard?.writeText(m.nhap).then(() => { setChep(true); window.setTimeout(() => { if (song.current) setChep(false); }, 1500); }).catch(() => {}); }}>{chep ? t.daChep : t.chep}</button></details>}
       {nhapLieu && <div className={css.o}>
         <label htmlFor="cl-kb-dan">{t.oDan}</label>
-        <textarea id="cl-kb-dan" ref={oDan} value={chu[ca] ?? ''} placeholder={t.oDanGoi} spellCheck={false} autoCapitalize="off" autoCorrect="off" onChange={(e) => { const v = e.target.value; setChu((x) => ({ ...x, [ca]: v })); if (v !== daSo[ca]) boSo(ca); }}
+        <textarea id="cl-kb-dan" ref={oDan} value={chu[ca] ?? ''} placeholder={tuKiem ? t.tkDan : t.oDanGoi} spellCheck={false} autoCapitalize="off" autoCorrect="off" onChange={(e) => { const v = e.target.value; setChu((x) => ({ ...x, [ca]: v })); if (v !== daSo[ca]) boSo(ca); }}
           onPaste={(e) => { const anh = [...e.clipboardData.files].find((f) => f.type.startsWith('image/')); if (anh && !e.clipboardData.getData('text/plain')) { e.preventDefault(); void nhanAnh(anh); return; } /* đợi ô nhận chữ xong rồi so cả ô, không chỉ đoạn vừa dán */ const o = e.currentTarget; window.setTimeout(() => { if (song.current && o.value.trim()) soVoi(o.value); }, 0); }} />
         <div className={css.hangNut}>
           <button type="button" className={css.nut} data-chinh onClick={() => soVoi(chu[ca] ?? '')} disabled={docAnh || !(chu[ca] ?? '').trim()}>{t.so}</button>
@@ -60,15 +62,18 @@ export default function KhungDan({ mau, nhapLieu, runOut, exId, tuDoiChieu, isAu
         <p className={css.nho}>{t.anhGhi}</p>
       </div>}
       {bao && <p role="status">{bao}</p>}
-      {!kq.trong && <div className={css.kq} data-khop={kq.khop} role="status">
+      {tuKiem && (tk && tk.dat !== null ? <div className={css.kq} data-khop={tk.dat} data-cm-tranh role="status">
+        <p><b>{tk.dat ? t.tkDat : t.tkChua}</b></p>{!tk.dat && tk.truoc.length > 0 && <><p>{t.tkVi}</p><ul className={css.ds}>{tk.truoc.map((x, i) => <li key={i}><code>{x}</code></li>)}</ul></>}<p className={css.nho}>{tk.dat ? t.tkDatGhi : t.tkBuoc}</p>
+      </div> : <p>{t.tkDung} <code>{DAT_VI}</code>.</p>)}
+      {!tuKiem && !kq.trong && <div className={css.kq} data-khop={kq.khop} data-cm-tranh role="status">
         {l ? <><p><b>{t.lech(l.dong, l.kieu)}</b> {kq.soLech > 1 && t.conLech(kq.soLech - 1)}</p><p>{goiY(l)[en ? 1 : 0]}</p></> : <><p><b>{t.khop(soDongMau)}</b></p><p className={css.nho}>{t.khopGhi}</p></>}
         {kq.boGo > 0 && <p className={css.nho}>{t.boGo}</p>}
       </div>}
-      <SoHaiBen kq={kq} t={t} />
-      {kq.trong && <p className={css.nho}>{t.choDan}</p>}
+      {!tuKiem && <SoHaiBen kq={kq} t={t} />}
+      {!tuKiem && kq.trong && <p className={css.nho}>{t.choDan}</p>}
       {tuDoiChieu && (ghi || khop.size > 0) && <div className={css.hangNut}>
-        {khop.size > (ghi && ghi.tong === mau.length ? ghi.dat : 0) && <button type="button" className={css.nut} onClick={() => void ghiLai()}>{t.ghi}</button>}
-        {ghi && <p className={css.nho}>{t.daGhi(ghi.dat, ghi.tong)} {t.daGhiRo}</p>}
+        {khop.size > (ghi && ghi.tong === mau.length ? ghi.dat : 0) && <button type="button" className={css.nut} onClick={() => void ghiLai()}>{tuKiem ? t.tkLuu : t.ghi}</button>}
+        {ghi && <p className={css.nho}>{tuKiem ? t.tkDaLuu : `${t.daGhi(ghi.dat, ghi.tong)} ${t.daGhiRo}`}</p>}
       </div>}
     </div>
   );

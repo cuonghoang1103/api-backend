@@ -22,7 +22,7 @@ export default function SoHaiBen({ kq, t }: { /** kết quả so; `trong` = chư
       <div className={css.dauSo} role="row"><span aria-hidden /><span role="columnheader" data-ben="mau">{t.mau}</span>{co && <span role="columnheader" data-ben="cua">{t.cua}</span>}</div>
       <div className={css.than} ref={khung} role="rowgroup" tabIndex={0}>
         {hien.map((h, i) => { const lech = co && !h.giong; return (
-          <div key={i} className={css.hang} role="row" data-lech={lech || undefined}>
+          <div key={i} className={css.hang} role="row" data-lech={lech || undefined} data-cm-tranh={lech || undefined}>
             <span className={css.dong} aria-hidden>{lech ? '≠' : h.soMong ?? h.soThay}</span>
             <code role="cell" data-ben="mau"><O ben="mau" chu={h.mong} doan={lech ? h.doan?.mong : undefined} t={t} lech={lech} /></code>
             {co && <code role="cell" data-ben="cua"><O ben="cua" chu={h.thay} doan={lech ? h.doan?.thay : undefined} t={t} lech={lech} /></code>}

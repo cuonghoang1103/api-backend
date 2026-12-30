@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { boDongLenh, boPhanGo, goiY, doanLech, khacNhauTrongDong, soKetQua, tachDong } from './soKetQua';
+import { boDongLenh, boPhanGo, goiY, docTuKiem, doanLech, laTuKiem, khacNhauTrongDong, soKetQua, tachDong } from './soKetQua';
 
 const MAU = 'Deposited 500\nWithdrew 100\nLan Anh: 650\nTransactions: 3\n';
 
@@ -109,4 +109,15 @@ describe('so kết quả console', () => {
 
   it('tách dòng: bỏ dòng trống cuối, giữ dòng trống đầu của mẫu', () => { assert.deepEqual(tachDong('\na \r\n\n'), ['', 'a']); });
   it('tô chỗ lệch ở kiểm mẫu: chỉ khi hai giá trị còn phần giống nhau', () => { assert.deepEqual(doanLech('[1, 2, 3]', '[1, 5, 3]'), { mong: [4, 5], thay: [4, 5] }); for (const [a, b] of [['abc', 'xyz'], ['"a"', ''], ['x', 'x'], ['[1,2]', 'TypeError: Cannot read properties of undefined']]) assert.equal(doanLech(a, b), null, b); });
+  it('bài Linux tự kiểm: đọc dòng ĐẠT hay CHƯA ĐẠT cuối cùng, giữ mấy dòng báo ngay trước nó', () => {
+    assert.ok(laTuKiem('ĐẠT') && laTuKiem('ĐẠT\n')); assert.ok(!laTuKiem('Balance') && !laTuKiem('Kết quả: ĐẠT') && !laTuKiem(''));
+    assert.deepEqual(docTuKiem('an@may:~/lab$ bash check.sh\nĐẠT\nan@may:~/lab$ '), { dat: true, truoc: [] });
+    assert.deepEqual(docTuKiem('an@may:~$ bash check.sh\nChưa có tệp so-luong.txt.\nCHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (1)\n$ '), { dat: false, truoc: ['Chưa có tệp so-luong.txt.'] });
+    assert.equal(docTuKiem('CHƯA ĐẠT. Check failed\n$ mkdir a\n$ bash check.sh\nĐẠT').dat, true); assert.equal(docTuKiem('ĐẠT\n$ rm a\n$ bash check.sh\nThiếu a\nCHƯA ĐẠT. x').dat, false); assert.deepEqual(docTuKiem('ĐẠT\n$ bash check.sh\nThiếu a\nCHƯA ĐẠT. x').truoc, ['Thiếu a']);
+    assert.equal(docTuKiem("  printf '%s\\n' 'ĐẠT'\nelse").dat, null); assert.equal(docTuKiem('Lab: /tmp/linux-01').dat, null); assert.equal(docTuKiem('ĐẠT'.normalize('NFD')).dat, true); assert.equal(docTuKiem('chưa ĐẠT đâu').dat, null);
+  });
+  it('bài viết hàm: mẫu là GIÁ TRỊ trả về, cách console in giá trị đó không tính là lệch', () => {
+    const k = (m: string, t: string) => soKetQua(m, t, { giaTri: true }).khop; for (const [m, t] of [['"J4"', 'J4'], ['[1,2]', '[ 1, 2 ]'], ['{"a":[1,"x"]}', "{ a: [ 1, 'x' ] }"], ['true', 'True'], ['null', 'None']]) assert.ok(k(m, t), `${m} ${t}`);
+    for (const [m, t] of [['"J4"', 'J3'], ['[1,2]', '[1,2,3]'], ['"a b"', 'ab'], ['12', '1 2'], ['"True story"', 'true story']]) assert.ok(!k(m, t), `${m} ${t}`); assert.ok(!soKetQua('"J4"', 'J4').khop); assert.equal(soKetQua('"J4"', 'J5', { giaTri: true }).lech?.thay, 'J5');
+  });
 });

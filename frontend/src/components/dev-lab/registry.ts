@@ -94,7 +94,7 @@ export const DEV_LABS: Record<string, LabDef> = {
     en: 'The agent did this. What would you do?', vi: 'Agent làm thế này. Bạn xử lý sao?', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'Short situations taken from real sessions with coding agents. Choose what to do and see what it leads to.',
     descVi: 'Những tình huống ngắn lấy từ các buổi làm việc thật với agent viết code. Chọn cách xử lý và xem nó dẫn tới đâu.',
-    presets: ['plan', 'memory', 'skill', 'hook'],
+    presets: ['plan', 'memory', 'skill', 'hook', 'mcp', 'ci'],
     load: () => import('./DecideSim'),
   },
   context: {
@@ -103,6 +103,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     descVi: 'Sáu việc nhỏ, việc nào cũng có cách nặng và cách nhẹ. Nhìn cái túi được gửi lại theo từng tin nhắn, và xem /compact với /clear làm gì câu dặn bạn chỉ nói trong chat.',
     presets: ['play', 'lazy'],
     load: () => import('./ContextSim'),
+  },
+  parallel: {
+    en: 'Two agents, two tasks', vi: 'Hai agent, hai việc', chapterEn: 'AI', chapterVi: 'AI',
+    descEn: 'Pick two tasks and decide where the agents work: one after the other, together in one folder, or a git worktree each. See the time, and the files they fight over.',
+    descVi: 'Chọn hai việc rồi quyết cho agent làm ở đâu: lần lượt, chung một thư mục, hay mỗi việc một worktree. Xem mất bao lâu và chúng giành nhau những tệp nào.',
+    presets: ['same', 'apart'],
+    load: () => import('./ParallelSim'),
   },
   rag: {
     en: 'Search first, then answer (RAG)', vi: 'Tìm trước, trả lời sau (RAG)', chapterEn: 'AI', chapterVi: 'AI',

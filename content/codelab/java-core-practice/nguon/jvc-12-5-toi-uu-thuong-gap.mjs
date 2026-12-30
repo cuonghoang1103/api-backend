@@ -1,0 +1,30 @@
+import { moduleOf } from './_chung.mjs';
+import { exercise as ex, quiz, check } from './_mau.mjs';
+
+export default moduleOf(import.meta.url, '12.5 Ghi log và cấp phát', 'Ghi log và cấp phát', [
+  ex("f",
+    18,
+    "Chi phí tạo log~Logging overhead",
+    "Nhân viên tắt nhật ký chi tiết nhưng dịch vụ vẫn dựng nội dung mỗi lần. Việc tải dữ liệu phụ khiến thao tác lưu của khách chậm đi.~Staff disable detailed logs but the service still builds each message. Extra data loading slows customer saves.",
+    "Bạn nhập 0 hoặc 1 và mã phiếu trên một dòng. Trưởng nhóm xác nhận 0 phải trả OFF và không gọi hàm tạo nội dung. Với 1, hãy giữ chuỗi cũ và gọi hàm đúng một lần. Main in nội dung và số lượt dựng.~Enter 0 or 1 and a ticket ID on one line. The lead confirms that 0 must return OFF without evaluating the supplier. For 1, preserve the old text and call it exactly once. Main prints the text and call count.",
+    ["0 X","1 C","1 ABC"],
+    {"Audit":"thực hiện record cho dữ liệu đã nhập~implements record for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        int[] calls = {0};\n        boolean enabled = in.nextInt() == 1;\n        String id = in.next();\n        String result = Audit.record(enabled, () -> {\n            calls[0]++;\n            return \"SAVE \" + id;\n        });\n        System.out.println(result + \" \" + calls[0]);\n    }\n}","Audit.java":"final class Audit {\n    static String record(boolean enabled, java.util.function.Supplier<String> detail) throws Exception {\n        //>> String text = detail.get(); ⏎ return enabled ? text : \"OFF\";\n        if (!enabled) {\n            return \"OFF\";\n        }\n        return detail.get();\n        //<<\n    }\n}"},
+    ["Audit","return detail.get();","return \"OFF\";"],
+    "Cờ 0 tắt log của phiếu X. Main in OFF và số lượt dựng bằng 0.~Flag 0 disables logging for X. Main prints OFF and zero evaluations.",
+    ["Tìm nơi gọi hàm cung cấp nội dung.~Locate supplier evaluation.","Đặt kiểm tra cờ trước thao tác tốn phí.~Check the flag before expensive work.","Giữ một lần gọi khi bật.~Keep one evaluation when enabled.","Ở ca X, calls vẫn bằng 0.~For X, calls remains zero."],
+    "Luôn trả OFF làm mất nội dung SAVE C.~Always returning OFF loses SAVE C.",
+    "Đặt điều kiện ở bên gọi nếu toàn bộ khâu tạo log cần bỏ qua.~Guard at the call site if the whole logging setup should be skipped.",
+    "Không gọi detail chỉ để kiểm tra xem nó có rỗng hay không.~Do not evaluate detail just to check whether it is empty.",
+    {extra:["Dời kiểm tra cờ lên trước.~Moved the flag check earlier.","Giữ định dạng SAVE.~Kept the SAVE format.","Bỏ lượt dựng khi tắt.~Skipped evaluation when disabled.","Kiểm số lần gọi ở hai nhánh.~Checked call counts for both branches."]}),
+  quiz("Lời gọi dựng thông báo~Message construction",
+    "Nhóm kiểm tra số lần dựng log khi tắt chế độ chi tiết.~A team checks how often disabled logging builds messages.",
+    "int[] calls = {0};\njava.util.function.Supplier<String> text = () -> String.valueOf(++calls[0]);\nboolean enabled = false;\nString line = enabled ? text.get() : \"OFF\";\nSystem.out.println(line + \" \" + calls[0]);",
+    ["OFF 1","1 1","1 0"],
+    "int[] calls = {0};\njava.util.function.Supplier<String> text = () -> String.valueOf(++calls[0]);\nSystem.out.println(text.get() + \" \" + calls[0]);",
+    "Biểu thức điều kiện chỉ chạy nhánh được chọn.~Only the selected branch runs.",
+    "Không gọi get nên số lượt vẫn là 0.~Without get the count stays zero.",
+    "Tạo hàm cung cấp không thực thi thân hàm.~Creating a supplier does not execute its body.",
+    "Dùng if nếu cần thêm nhiều thao tác bên trong nhánh.~Use if for a branch with several actions.",
+    ""),
+]);

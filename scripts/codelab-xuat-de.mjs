@@ -82,6 +82,7 @@ const khoiCode = (map) => Object.entries(map || {}).map(([name, c]) => ({
 }));
 
 function dungDeNho(moTa, yeuCau, lang) {
+  if (!yeuCau.length) return String(moTa).trim();
   const h = lang === 'vi' ? 'Yêu cầu' : 'Requirements';
   return `${String(moTa).trim()}\n<h4>${h}</h4>\n<ul>\n${yeuCau.map((y) => `  <li>${y}</li>`).join('\n')}\n</ul>`;
 }

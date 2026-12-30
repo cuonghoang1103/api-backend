@@ -1,0 +1,36 @@
+import { incidents } from './_su-co.mjs';
+import { moduleOf } from './_chung.mjs';
+import { exercise as ex, quiz, check } from './_mau.mjs';
+
+export default moduleOf(import.meta.url, '10.1 Thứ tự khóa', 'Thứ tự khóa', [
+  ex("r",
+    17,
+    "Hai chiều chuyển kho~Opposite transfers",
+    "Hai kho chuyển hàng cho nhau cùng lúc. Mỗi nhân viên giữ khóa kho mình và chờ khóa bên kia, khiến cả hai phiếu đứng yên.~Two warehouses exchange stock at once. Each clerk holds one warehouse lock and waits for the other, freezing both transfers.",
+    "Bạn nhập hai mã kho nguyên trên một dòng. Hãy trả thứ tự lấy khóa thống nhất cho cả hai chiều. Nếu hai mã bằng nhau, chỉ lấy một khóa. Main in hai thứ tự.~Enter two integer warehouse IDs on one line. Return a consistent lock order for both directions. Use one lock for equal IDs. Main prints both orders.",
+    ["8 3","2 2","-1 5"],
+    {"Transfer":"thực hiện order cho dữ liệu đã nhập~implements order for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        System.out.println(java.util.Arrays.toString(Transfer.order(a, b)));\n        System.out.println(java.util.Arrays.toString(Transfer.order(b, a)));\n    }\n}","Transfer.java":"final class Transfer {\n    static int[] order(int a, int b) throws Exception {\n        //>> return new int[]{a, b};\n        if (a == b) {\n            return new int[]{a};\n        }\n        return new int[]{Math.min(a, b), Math.max(a, b)};\n        //<<\n    }\n}"},
+    ["Transfer","Math.min(a, b), Math.max(a, b)","a, b"],
+    "Cả hai chiều đều phải lấy khóa 3 rồi khóa 8. Chỉ một bên có thể giữ khóa 3.~Both directions acquire 3 before 8. Only one caller can hold lock 3.",
+    ["Viết thứ tự cũ cho hai chiều.~List the old orders for both directions.","Tìm điểm tạo vòng chờ.~Identify the circular wait.","Dùng cùng một thứ tự toàn cục.~Use a global ordering.","Mã 8 và 3 cho cùng mảng với 3 và 8.~IDs 8 and 3 produce the same array as 3 and 8."],
+    "Giữ thứ tự tham số cho phép hai bên giữ hai khóa khác nhau.~Argument order allows both parties to hold different locks.",
+    "Dùng một khóa chung khi lưu lượng thấp và cần đơn giản.~Use a single shared lock at low traffic for simplicity.",
+    "Đây là bước lập kế hoạch lấy khóa. Main không tạo kẹt thật.~This exercise plans acquisition order. Main does not create an actual deadlock."),
+  ex("c",
+    20,
+    "Lượt chuyển bị từ chối~Failed lock acquisition",
+    "Khi kho đích đang bận, nhân viên nhận phản hồi thử lại. Tuy nhiên, kho nguồn cũng bị khóa sau lần thất bại, làm các phiếu tiếp theo đứng chờ.~When a destination is busy, a clerk receives a retry response. The source remains locked after failure, blocking later transfers.",
+    "Bạn nhập cờ bận 0 hoặc 1 và số lượng từ 1 đến 10. Main giữ khóa đích trên luồng khác khi cờ là 1. Hãy thử lấy hai khóa ngay, chuyển từ số dư 10 sang số dư 0 khi thành công và trả lại mọi khóa đã lấy. Main in trạng thái chuyển, hai số dư và số lượt giữ khóa nguồn.~Enter a busy flag 0 or 1 and an amount from 1 to 10. Main holds the destination on a different thread for flag 1. Try both locks immediately, transfer from 10 to 0 on success and release every acquired lock. Main prints success, both balances and the source hold count.",
+    ["1 3","0 4","0 10"],
+    {"Planner":"thực hiện transfer cho dữ liệu đã nhập~implements transfer for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        int busy = in.nextInt();\n        int amount = in.nextInt();\n        var first = new java.util.concurrent.locks.ReentrantLock();\n        var second = new java.util.concurrent.locks.ReentrantLock();\n        var ready = new java.util.concurrent.CountDownLatch(1);\n        var done = new java.util.concurrent.CountDownLatch(1);\n        Thread worker = Thread.ofVirtual().start(() -> {\n            if (busy == 1) {\n                second.lock();\n            }\n            ready.countDown();\n            try {\n                done.await();\n            } catch (InterruptedException e) {\n                Thread.currentThread().interrupt();\n            } finally {\n                if (busy == 1) {\n                    second.unlock();\n                }\n            }\n        });\n        ready.await();\n        int[] balance = {10, 0};\n        try {\n            boolean ok = Planner.transfer(first, second, balance, amount);\n            System.out.println(ok + \" \" + balance[0] + \" \" + balance[1] + \" \" + first.getHoldCount());\n        } finally {\n            done.countDown();\n            worker.join();\n        }\n    }\n}","Planner.java":"final class Planner {\n    static boolean transfer(java.util.concurrent.locks.ReentrantLock first, java.util.concurrent.locks.ReentrantLock second, int[] balance, int amount) throws Exception {\n        //>> if (!first.tryLock() || !second.tryLock()) return false; ⏎ balance[0] -= amount; ⏎ balance[1] += amount; ⏎ second.unlock(); ⏎ first.unlock(); ⏎ return true;\n        if (!first.tryLock()) {\n            return false;\n        }\n        try {\n            if (!second.tryLock()) {\n                return false;\n            }\n            try {\n                balance[0] -= amount;\n                balance[1] += amount;\n                return true;\n            } finally {\n                second.unlock();\n            }\n        } finally {\n            first.unlock();\n        }\n        //<<\n    }\n}"},
+    ["Planner","first.unlock();","if (balance[0] != 10) first.unlock();"],
+    "Cờ 1 khiến đích bận. Không chuyển 3 đơn vị nên hai số dư vẫn là 10 và 0. Số lượt giữ khóa nguồn phải về 0.~Flag 1 makes the destination busy. No three-unit transfer occurs, so balances stay at 10 and 0. The source hold count must return to zero.",
+    ["Xem chốt ready để biết chắc khóa đích đang bận.~Use ready to confirm destination ownership.","Theo dõi hai lần tryLock độc lập.~Track the two acquisitions separately.","Đặt mỗi lần trả khóa sau lần lấy thành công tương ứng.~Pair each release with its successful acquisition.","Ở ca đầu, nhánh trả false vẫn đi qua finally ngoài.~In the first case the false return still passes through the outer finally."],
+    "Chỉ nhả khóa khi số dư đổi để lại một lượt giữ ở ca đầu.~Unlocking only after a balance change leaves a hold in the first case.",
+    "Dùng thứ tự khóa cố định khi người gọi có thể chờ thay vì thử lại.~Use a fixed lock order when callers can wait instead of retrying.",
+    "Không gọi lock để chờ đích. Main chỉ mở chốt done sau khi hàm trả về.~Do not wait for the destination with lock. Main releases done only after the method returns.",
+    {probe:"output"}),
+  incidents['10-1'],
+]);

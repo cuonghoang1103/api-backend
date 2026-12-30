@@ -1,0 +1,33 @@
+import { moduleOf } from './_chung.mjs';
+import { exercise as ex, quiz, check } from './_mau.mjs';
+
+export default moduleOf(import.meta.url, '12.1 Phân vị độ trễ', 'Phân vị độ trễ', [
+  ex("c",
+    18,
+    "Khách chờ lâu nhất~Slow requests in the tail",
+    "Đội trực nhìn số trung bình rồi đóng phiếu. Khách ở cuối hàng vẫn chờ lâu và liên tục gửi khiếu nại.~Operators close a ticket based on the mean. Customers in the tail still wait and keep complaining.",
+    "Dòng đầu cho số lượt từ 1 đến 1000. Dòng sau có độ trễ nguyên tính bằng mili giây. Hãy trả p95 theo hạng làm tròn lên, tức phần tử thứ ceil(95n/100) sau khi sắp tăng. Giữ nguyên mảng gốc.~Line one gives 1–1000 observations. Line two lists integer latencies in milliseconds. Return nearest-rank p95, the ceil(95n/100)th value in ascending order. Preserve the input array.",
+    ["5\n3 1 2 9 85","20\n99 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19","1\n7"],
+    {"Latency":"thực hiện p95 cho dữ liệu đã nhập~implements p95 for the submitted data"},
+    {"Main.java":"import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner in = new Scanner(System.in);\n        int[] times = new int[in.nextInt()];\n        for (int i = 0; i < times.length; i++) {\n            times[i] = in.nextInt();\n        }\n        System.out.println(Latency.p95(times));\n        System.out.println(times[0]);\n    }\n}","Latency.java":"final class Latency {\n    static int p95(int[] times) throws Exception {\n        //>> return (int) java.util.Arrays.stream(times).average().orElseThrow();\n        int[] sorted = times.clone();\n        java.util.Arrays.sort(sorted);\n        int rank = (95 * sorted.length + 99) / 100;\n        return sorted[rank - 1];\n        //<<\n    }\n}"},
+    ["Latency","rank - 1","rank - 2"],
+    "Năm lượt cho hạng 5, tức 85 ms. Main in thêm 3 để xác nhận mẫu đầu vẫn giữ nguyên.~Five observations give rank 5, or 85 ms. Main also prints 3 to confirm the first sample is unchanged.",
+    ["Kiểm xem mã đang dùng trung bình hay hạng.~Check whether the code uses a mean or a rank.","Sắp xếp bản sao để giữ thứ tự gốc.~Sort a copy to preserve input order.","Đổi hạng từ 1 sang chỉ số từ 0.~Convert one-based rank to a zero-based index.","rank bằng 5 nên chỉ số là 4.~rank is 5, so the index is 4."],
+    "Trừ hai lần chọn 9 thay vì 85.~Subtracting twice selects 9 instead of 85.",
+    "Dùng thùng đếm khi có nhiều mẫu và chấp nhận xấp xỉ.~Use buckets for large samples when an approximation is acceptable.",
+    "Mỗi số là một quan sát đầu vào của bài tập, không phải kết quả đo hệ thống.~These are exercise inputs, not production measurements.",
+    {probe:"output"}),
+  check("Kiểm phân vị ở ranh giới~Percentile boundary tests",
+    "Nhóm phân tích đổi thư viện tính độ trễ. Chỉ số p95 thay đổi ở lô nhỏ khiến đội trực nhận cảnh báo sai.~A team switches latency libraries. Changed p95 values on small batches trigger false alerts.",
+    "Bạn nhập độ trễ nhỏ nhất. Hãy kiểm p95 theo hạng làm tròn lên trên một mẫu và trên 20 mẫu khác nhau. Hàm không được sửa mảng. Main in PASS cho bản đúng và FAIL cho từng bản lỗi.~Enter the minimum latency. Check nearest-rank p95 for one observation and 20 distinct samples. The method must preserve the array. Main prints PASS for the correct version and FAIL for each faulty version.",
+    ["2","0","12"],
+    "Measure",
+    "int p95(int[] sample)",
+    "    static int good(int[] sample) {\n        int[] copy = sample.clone();\n        java.util.Arrays.sort(copy);\n        return copy[(95 * copy.length + 99) / 100 - 1];\n    }\n\n    static int first(int[] sample) {\n        return java.util.Arrays.stream(sample).max().orElseThrow();\n    }\n\n    static int second(int[] sample) {\n        return java.util.Arrays.stream(sample).min().orElseThrow();\n    }\n\n    static int third(int[] sample) {\n        java.util.Arrays.sort(sample);\n        return good(sample);\n    }",
+    "        int[] samples = new int[20];\n        for (int i = 0; i < samples.length; i++) {\n            samples[i] = seed + 19 - i;\n        }\n        int[] original = samples.clone();\n        return candidate.p95(new int[]{seed}) == seed\n                && candidate.p95(samples) == seed + 18\n                && java.util.Arrays.equals(samples, original);",
+    ["java.util.Arrays.equals(samples, original)","true"],
+    "Với mẫu từ 2 đến 21, hạng 19 là 20. Mảng phải giữ thứ tự giảm sau khi kiểm.~For values 2 through 21, rank 19 is 20. The array must remain descending.",
+    ["Chọn 20 mẫu để hạng 19 khác giá trị lớn nhất.~Choose 20 samples so rank 19 differs from the maximum.","Dùng dữ liệu đảo thứ tự.~Use reverse-ordered data.","So mảng với bản chụp sau lời gọi.~Check the array against a snapshot after invocation.","Bản ba trả 20 nhưng đổi phần tử đầu thành 2.~The third mutant returns 20 but moves 2 to the front."],
+    "Bỏ so mảng làm bản ba vượt qua.~Skipping array comparison lets the third mutant pass.",
+    "Thử thêm mẫu có giá trị lặp để kiểm thuật toán đếm.~Add repeated values when testing a frequency-based algorithm.",
+    "Tránh dùng chính hàm được kiểm để tạo kết quả mong đợi.~Avoid using the candidate to calculate the expected value."),]);

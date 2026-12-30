@@ -1150,7 +1150,7 @@ reltuples (uoc luong)   → 1199848 · 0.5 ms · lech 0.01 %
 take: 21 (con trang sau?) → co · 1.0 ms</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Exact count, whole table</span><span class="v">Always a full scan, linear in rows. A person reading "1.2 million" cannot tell it from the estimate.</span></div>
-  <div class="kv"><span class="k">reltuples</span><span class="v">Kept by ANALYZE and autovacuum — within a hundredth of a percent here; it lags after a bulk load.</span></div>
+  <div class="kv"><span class="k">reltuples</span><span class="v">Kept by ANALYZE and autovacuum — within a hundredth of a percent here; it lags after a bulk load, and it is <code>-1</code> on a table that has never been analysed — treat a negative value as "unknown".</span></div>
   <div class="kv"><span class="k">"Has more pages" without counting</span><span class="v">Ask for take: 21, show 20. If 21 came back, there is a next page.</span></div>
 </div>
 
@@ -1272,7 +1272,7 @@ reltuples (uoc luong)   → 1199848 · 0.5 ms · lech 0.01 %
 take: 21 (con trang sau?) → co · 1.0 ms</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Đếm chính xác, cả bảng</span><span class="v">Luôn là quét cả bảng, tăng tuyến tính theo số hàng. Người đọc "1,2 triệu" không phân biệt được với số ước lượng.</span></div>
-  <div class="kv"><span class="k">reltuples</span><span class="v">Được ANALYZE và autovacuum cập nhật — ở đây lệch chưa tới một phần trăm của một phần trăm; nó trễ sau khi nạp hàng loạt.</span></div>
+  <div class="kv"><span class="k">reltuples</span><span class="v">Được ANALYZE và autovacuum cập nhật — ở đây lệch chưa tới một phần trăm của một phần trăm; nó trễ sau khi nạp hàng loạt, và là <code>-1</code> trên bảng chưa từng được ANALYZE — gặp số âm thì coi như "chưa biết".</span></div>
   <div class="kv"><span class="k">"Còn trang sau" mà không đếm</span><span class="v">Xin take: 21, hiện 20. Về đủ 21 thì còn trang sau.</span></div>
 </div>
 

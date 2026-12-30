@@ -541,7 +541,7 @@ WHERE cardinality(pg_blocking_pids(bi.pid)) &gt; 0;</code></pre>
 ---------+---------------------------+---------+-----------------------+-------------
    41302 | ALTER TABLE "SocialPost"… |   41287 | SELECT … FROM "User"  | 00:00:31
 
--- Bai 11.3: mot ALTER dang waitMs, va MOI truy van moi xep hang sau no.</div>
+-- Bai 11.3: mot ALTER dang cho, va MOI truy van moi xep hang sau no.</div>
 <pre><code class="language-sql"><span class="tok-comment">-- 3. Which tables are being scanned instead of indexed? (Lesson 9.3)</span>
 SELECT relname, seq_scan, seq_tup_read, idx_scan, n_live_tup, n_dead_tup
 FROM pg_stat_user_tables
@@ -681,7 +681,7 @@ WHERE cardinality(pg_blocking_pids(bi.pid)) &gt; 0;</code></pre>
 ---------+---------------------------+---------+-----------------------+-------------
    41302 | ALTER TABLE "SocialPost"… |   41287 | SELECT … FROM "User"  | 00:00:31
 
--- Bai 11.3: mot ALTER dang waitMs, va MOI truy van moi xep hang sau no.</div>
+-- Bai 11.3: mot ALTER dang cho, va MOI truy van moi xep hang sau no.</div>
 <pre><code class="language-sql"><span class="tok-comment">-- 3. Bảng nào đang bị quét thay vì dùng chỉ mục? (Bài 9.3)</span>
 SELECT relname, seq_scan, seq_tup_read, idx_scan, n_live_tup, n_dead_tup
 FROM pg_stat_user_tables
@@ -787,7 +787,7 @@ groups:
     expr: prisma_client_queries_wait &gt; 0
     for: 5m
     annotations:
-      summary: "Truy van dang xep hang waitMs ket noi ({{ \\$value }} dang doi)"
+      summary: "Truy van dang xep hang cho ket noi ({{ \\$value }} dang doi)"
       runbook: "Bai 9.4 · kiem idle in transaction truoc khi nang connection_limit"
 
   - alert: KetNoiGanTran
@@ -896,7 +896,7 @@ groups:
     expr: prisma_client_queries_wait &gt; 0
     for: 5m
     annotations:
-      summary: "Truy van dang xep hang waitMs ket noi ({{ \\$value }} dang doi)"
+      summary: "Truy van dang xep hang cho ket noi ({{ \\$value }} dang doi)"
       runbook: "Bai 9.4 · kiem idle in transaction truoc khi nang connection_limit"
 
   - alert: KetNoiGanTran

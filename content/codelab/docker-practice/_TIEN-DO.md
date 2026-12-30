@@ -1,6 +1,6 @@
 # Docker thực hành: tiến độ và cách viết chương sau
 
-Chương 1–3 có 109 đề song ngữ ở 15 bài. Đây là bản mẫu, chương sau làm y như vậy. Chương 4–6 có 111 đề ở 18 bài, Chương 7–9 có 105 đề ở 15 bài, làm theo mẫu đó. Cả bộ 325 đề.
+Chương 1–3 có 109 đề song ngữ ở 15 bài. Đây là bản mẫu, chương sau làm y như vậy. Chương 4–6 có 111 đề ở 18 bài, Chương 7–9 có 105 đề ở 15 bài, Chương 10–12 có 102 đề ở 15 bài, làm theo mẫu đó. Cả bộ 427 đề.
 
 | Bài | Đọc | Dự đoán | Sắp | Máy | Sự cố | Phỏng vấn | Tổng |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -55,10 +55,28 @@ Chương 1–3 có 109 đề song ngữ ở 15 bài. Đây là bản mẫu, chư
 | 9.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
 | 9.5 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
 | Cộng Chương 7–9 | 15 | 15 | 15 | 30 | 15 | 15 | 105 |
+| 10.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 10.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 10.3 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 10.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 10.5 | 0 | 0 | 0 | 3 | 0 | 0 | 3 |
+| 11.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.4 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 11.5 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 12.1 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 12.2 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 12.3 | 1 | 1 | 1 | 2 | 1 | 1 | 7 |
+| 12.4 | 1 | 1 | 1 | 2 | 2 | 1 | 8 |
+| 12.5 | 0 | 0 | 0 | 4 | 0 | 0 | 4 |
+| Cộng Chương 10–12 | 13 | 13 | 13 | 33 | 17 | 13 | 102 |
 
-`_soat.mjs` tính tổng theo danh sách bài, nên ghép thêm chương không phải sửa con số nào. Riêng số đề đã duyệt của từng nhóm Chương 1–3, 4–6, 7–9 thì được khoá cứng.
+`_soat.mjs` tính tổng theo danh sách bài, nên ghép thêm chương không phải sửa con số nào. Riêng số đề đã duyệt của từng nhóm Chương 1–3, 4–6, 7–9, 10–12 thì được khoá cứng.
 
 Bài .7 của Chương 4, 5, 6 là hai bài máy ghép kiến thức cả chương, gắn vào slide .0 vì khoá không có bài giảng .7.
+
+Bài 10.5 (3 đề) và 12.5 (4 đề) chỉ có bài máy: 10.5 dựng và sửa cả hệ thống, 12.5 là bốn ca trực.
 
 ## Một bài gồm những gì
 
@@ -121,6 +139,7 @@ Mỗi lab ở `nguon/lab/<tên>/`. Lab của bài máy có `setup.sh`, `check.sh
 - Lab về cache: cache mount do `setup.sh` hay lời giải viết sẵn thì có `id` bắt đầu bằng `dkp-<lab>`. `check.sh` xét chữ CACHED hoặc kết quả in ra, không bấm giờ, vì máy bận thì giờ nào cũng sai.
 - `RUN --mount` dùng được từ Chương 4. `docker run --mount` và `-v` vẫn phải đợi Chương 7.
 - Lab Compose: dịch vụ, volume và mạng `default` trong `compose.yaml` đều ghi `labels: [dkp.lab=<lab>]`, vì `cleanup.sh` tìm đồ để xoá theo nhãn. Tên dự án là `dkp-<lab>` hoặc bắt đầu bằng `dkp-<lab>-`.
+- Từ Chương 10 lab dùng thêm node:22-alpine, postgres:17-alpine, redis:8-alpine và tự dựng ảnh của mình. Compose chỉ gắn tệp trong thư mục lab ở chế độ chỉ đọc (`./x:/đích:ro`). Vị trí đáp án của từng nhóm chương được chia riêng, nên thêm chương mới không làm đổi JSON chương cũ.
 - Lab trước Chương 7 mà dùng `-v`, `--mount`, hay trước Chương 9 mà dùng Compose thì `_soat.mjs` báo lỗi.
 - Thêm ảnh mới thì đo cột CONTENT SIZE rồi khai trong `pullSize` của `_dung.mjs`.
 

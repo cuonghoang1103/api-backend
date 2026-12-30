@@ -1,0 +1,13 @@
+### symptom
+$ docker logs dkp-c122b-old
+cat: read error: Is a directory
+$ docker inspect dkp-c122b-old -f '{{.State.Status}} {{.State.ExitCode}}'
+exited 1
+$ ls -dF rate*
+rate.txt/
+rates.txt
+### kiem
+$ bash check.sh
+/rates.txt is read-only and holds:
+box 260
+ĐẠT

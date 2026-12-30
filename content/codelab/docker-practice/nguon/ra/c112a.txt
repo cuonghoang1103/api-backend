@@ -1,0 +1,8 @@
+### limit
+$ docker inspect dkp-c112a-sim -f 'Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}}'
+Memory=67108864 MemorySwap=134217728
+### kiem
+$ bash check.sh
+old  last line: part 4
+new  last line: report done
+ĐẠT

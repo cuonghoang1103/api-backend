@@ -18,11 +18,17 @@ const chapter = number => Number(number.split('.')[0])
 const APPROVED = [
   { ten: 'Chương 1–3', co: n => n <= 3, so: { read: 15, predict: 16, order: 12, manual: 30, incident: 21, interview: 15 } },
   { ten: 'Chương 4–6', co: n => n >= 4 && n <= 6, so: { read: 15, predict: 15, order: 15, manual: 36, incident: 15, interview: 15 } },
-  { ten: 'Chương 7–9', co: n => n >= 7, so: { read: 15, predict: 15, order: 15, manual: 30, incident: 15, interview: 15 } },
+  { ten: 'Chương 7–9', co: n => n >= 7 && n <= 9, so: { read: 15, predict: 15, order: 15, manual: 30, incident: 15, interview: 15 } },
+  { ten: 'Chương 10–12', co: n => n >= 10, so: { read: 13, predict: 13, order: 13, manual: 33, incident: 17, interview: 13 } },
 ]
+/** Hai bài khép lại toàn bằng việc trên máy: 10.5 ráp cả hệ thống, 12.5 bốn ca trực. */
+const TOAN_MAY = { '10.5': 3, '12.5': 4 }
 /** Dockerfile trong lab chỉ dùng ảnh nền có sẵn, ảnh trống hoặc một stage khai ở trên. */
+// Chương 10–12 ráp hệ thống thật nên có thêm Node, Postgres và Redis.
+const anhThat = ['node:22-alpine', 'postgres:17-alpine', 'redis:8-alpine']
 const nenAnh = ['alpine:3.20', 'nginx:1.27-alpine', 'scratch']
 const composeImages = ['alpine:3.20', 'nginx:1.27-alpine']
+const chuongLab = lab => Number(/^c1[012]\d[abcd]$/.test(lab) ? lab.slice(1, 3) : lab[1])
 
 ok(!tronTu('tag', 'staged') && tronTu('tag', 'tag:stable') && !tronTu('PID 1', 'PID 10'), 'biên từ của tronTu sai')
 
@@ -94,7 +100,7 @@ function shape(d) {
 /** Tệp Bash đưa cho người học: báo rõ khi thiếu ảnh, chỉ đụng thứ của lab, xem trước rồi mới xoá. */
 function scripts(lab) {
   // Volume có từ Chương 7, Compose có từ Chương 9. Lab chương trước dùng tới là viết nhầm chỗ.
-  const chuong = Number(lab[1]), banned = chuong < 7 ? /--volume|docker (?:run|create)\b[^\n|]* -v / : /\s--volume[ =]|\/var\/lib\/docker/
+  const chuong = chuongLab(lab), banned = chuong < 7 ? /--volume|docker (?:run|create)\b[^\n|]* -v / : /\s--volume[ =]|\/var\/lib\/docker/
   const label = 'dkp.lab=' + lab, name = 'dkp-' + lab
   const [setup, check, cleanup, solution] = ['setup', 'check', 'cleanup', 'solution'].map(x => script(lab, x))
   for (const [x, code] of Object.entries({ setup, check, cleanup, solution })) {
@@ -125,7 +131,7 @@ function scripts(lab) {
         if (p) ok(p[1].startsWith(name + '-'), lab + '/' + x + ' dự án Compose lạ ' + p[1])
       } else if (/docker (run|create)\b/.test(line)) {
         // Từ tên ảnh trở đi là lệnh chạy trong container, -p ở đó thuộc về chương trình (nc -lk -p 5432).
-        const flags = line.split(/ (?:alpine|nginx):/)[0]
+        const flags = line.split(/ (?:alpine|nginx|node|postgres|redis):/)[0]
         for (const p of flags.matchAll(/ -p (\S+)/g)) ok(/^127\.0\.0\.1:28\d{3}:\d+$/.test(p[1]), lab + ' cổng lạ ' + p[1])
       }
     }
@@ -147,7 +153,7 @@ function dockerFile(lab, x, text) {
   const at = lab + '/' + x + ' Dockerfile: ', stages = []
   ok(/^(#.*\n|ARG .*\n|\n)*FROM /i.test(text), at + 'phải mở bằng FROM')
   for (const [, nen, ten] of text.matchAll(/^FROM (\S+)(?: as (\S+))?/gim)) {
-    ok(nenAnh.includes(nen) || stages.includes(nen), at + 'ảnh nền lạ ' + nen)
+    ok(nenAnh.includes(nen) || chuongLab(lab) >= 10 && anhThat.includes(nen) || stages.includes(nen), at + 'ảnh nền lạ ' + nen)
     if (ten) stages.push(ten)
   }
   for (const [, tu] of text.matchAll(/--from=(\S+)/g)) ok(stages.includes(tu), at + '--from trỏ tới chỗ lạ ' + tu)
@@ -155,15 +161,20 @@ function dockerFile(lab, x, text) {
 }
 /** Tệp Compose trong setup.sh và solution.sh: ảnh đã có, cổng chỉ mở ở máy, thứ tạo ra đều mang nhãn của lab. */
 function composeFile(lab, x, yaml) {
-  const at = lab + '/' + x + ' compose: '
+  const at = lab + '/' + x + ' compose: ', heThong = chuongLab(lab) >= 10
   const name = /^name: (.+)$/m.exec(yaml)?.[1]
   if (name) ok(name === 'dkp-' + lab || name.startsWith('dkp-' + lab + '-'), at + 'tên dự án lạ ' + name)
-  for (const [, image] of yaml.matchAll(/^\s+image: (.+)$/gm)) ok(composeImages.includes(image), at + 'ảnh lạ ' + image)
-  const made = (yaml.match(/^\s+image: /gm) ?? []).length + ['volumes', 'networks'].filter(k => new RegExp('^' + k + ':', 'm').test(yaml)).length
+  for (const [, image] of yaml.matchAll(/^\s+image: (.+)$/gm)) ok(composeImages.includes(image) || heThong && (anhThat.includes(image) || image.startsWith('dkp-' + lab + ':')), at + 'ảnh lạ ' + image)
+  const made = (yaml.match(/^\s+image: /gm) ?? []).length + (heThong ? khai(yaml)
+    : ['volumes', 'networks'].filter(k => new RegExp('^' + k + ':', 'm').test(yaml)).length)
   same((yaml.match(/labels: \[dkp\.lab=(\w+)\]/g) ?? []).filter(s => s.includes('=' + lab + ']')).length, made, at + 'dịch vụ, volume, mạng đều phải có nhãn')
   for (const [, host] of yaml.matchAll(/"([\d.:]*):\d+"/g)) ok(/^127\.0\.0\.1:28\d{3}$/.test(host), at + 'cổng lạ ' + host)
-  ok(!/privileged|network_mode|docker\.sock|cap_add|build:/.test(yaml) && !/^\s+- ["']?[./~]/m.test(yaml), at + 'có khoá bị cấm hoặc gắn thư mục máy')
+  // Từ Chương 10 được gắn tệp nằm ngay trong thư mục bài, và chỉ để đọc.
+  const gan = heThong ? yaml.replace(/\.\/[\w./-]+:\/[\w./-]+:ro\b/g, 'x') : yaml
+  ok(!/privileged|network_mode|docker\.sock|cap_add|build:/.test(yaml) && !/^\s+- ["']?[./~]/m.test(gan) && !(heThong && /volumes: \[[^\]]*["']?[.~]\//.test(gan)), at + 'có khoá bị cấm hoặc gắn thư mục máy')
 }
+/** Số volume và mạng khai ở cuối tệp Compose. */
+const khai = yaml => [...yaml.matchAll(/^(?:volumes|networks):\n((?: +.*\n?|\n)*)/gm)].flatMap(([, x]) => x.match(/^ {2}[\w-]+:/gm) ?? []).length
 function published(m, d, n, payload) {
   const de = build(m, d)
   const item = de.tests.cauHoi?.[0]
@@ -191,6 +202,7 @@ for (const m of lessons) {
   id = m.number
   const kinds = m.tasks.map(t => t.kind)
   if (m.tongHop) same(kinds, ['manual', 'manual'], 'bài tổng hợp gồm đúng 2 bài máy')
+  else if (TOAN_MAY[m.number]) same(kinds, Array(TOAN_MAY[m.number]).fill('manual'), 'bài này chỉ gồm bài máy')
   else {
     ok(m.tasks.length >= 7 && m.tasks.length <= 8, 'mỗi bài 7–8 đề')
     same(kinds.filter(k => k === 'manual').length, 2, 'mỗi bài đúng 2 bài máy')
@@ -218,9 +230,10 @@ for (const { ten, co, so } of APPROVED) {
   for (const t of lessons.filter(m => co(chapter(m.number))).flatMap(m => m.tasks)) dem[t.kind] = (dem[t.kind] ?? 0) + 1
   for (const k in so) same(dem[k], so[k], 'số đề ' + k + ' của ' + ten + ' bị đổi')
 }
-same([...new Set(lessons.map(m => chapter(m.number)))], [1, 2, 3, 4, 5, 6, 7, 8, 9], 'thứ tự chương sai')
-const thuong = lessons.filter(m => !m.tongHop).length
-same([totals.read, totals.manual, totals.interview], [thuong, 2 * lessons.length, thuong], 'số đề cố định theo bài bị lệch: ' + JSON.stringify(totals))
+same([...new Set(lessons.map(m => chapter(m.number)))], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'thứ tự chương sai')
+const thuong = lessons.filter(m => !m.tongHop && !TOAN_MAY[m.number]).length
+const soMay = lessons.reduce((n, m) => n + (TOAN_MAY[m.number] ?? 2), 0)
+same([totals.read, totals.manual, totals.interview], [thuong, soMay, thuong], 'số đề cố định theo bài bị lệch: ' + JSON.stringify(totals))
 ok(!coMauLap(questions), 'vị trí đáp án có mẫu lặp')
 const places = [...'abcd'].map(x => questions.filter(q => q.dapAn[0] === x).length)
 ok(Math.max(...places) - Math.min(...places) <= 1, 'vị trí đáp án lệch: ' + places.join('/'))

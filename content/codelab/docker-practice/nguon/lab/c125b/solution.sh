@@ -1,20 +1,18 @@
 #!/usr/bin/env bash
 set -eu
-docker compose --project-name dkp-c125b ps -a
-docker inspect dkp-c125b-api-1 -f '{{.State.ExitCode}} {{.State.OOMKilled}} {{.Config.Image}}'
-docker logs dkp-c125b-api-1 --tail 5
-docker compose --project-name dkp-c125b exec -T api wget -qO- http://127.0.0.1:3000/api/story
-sed 's|3000/;|3000;|g' conf/site.conf > edited
-cat edited > conf/site.conf
-cat > gate.sh <<'END_FILE'
+docker compose ps -a
+docker compose exec -T api wget -qO- http://127.0.0.1:3000/api/story
+docker compose logs --tail 5 api
+docker compose logs --tail 5 nginx
+sed 's|location = /api/|location /api/|' conf/site.conf > site.new && cat site.new > conf/site.conf
+docker compose exec -T nginx nginx -t
+docker compose exec -T nginx nginx -s reload
+sleep 1
+cat > gate.sh <<'TXT'
+# bash gate.sh <url>
 set -eu
-base=http://127.0.0.1:28126
-[ "$(curl -fsS "$base/")" = home ]
-[ "$(curl -fsS "$base/api/story")" = story ]
-END_FILE
-docker compose --project-name dkp-c125b exec -T nginx nginx -t
-docker compose --project-name dkp-c125b exec -T nginx nginx -s reload
-for i in {1..20}; do
-  if bash gate.sh 2>/dev/null; then break; fi
-  sleep 1
-done
+curl -fsS "$1/" | grep -q 'Welcome to nginx'
+curl -fsS "$1/api/story" | grep -q river
+TXT
+bash gate.sh http://127.0.0.1:28126
+echo 'location = /api/ matched only that exact path, so nginx looked for a file. gate.sh now asks for a story.' > incident.txt

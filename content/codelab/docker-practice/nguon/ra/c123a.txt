@@ -1,0 +1,15 @@
+### probe
+$ docker compose exec -T web wget -qO- http://127.0.0.1:3000/status
+all pumps running
+$ docker inspect dkp-c123a-web-1 -f '{{(index .State.Health.Log 0).ExitCode}} {{(index .State.Health.Log 0).Output}}'
+1 wget: can't connect to remote host: Connection refused
+
+$ docker compose exec -T web grep localhost /etc/hosts
+127.0.0.1	localhost
+::1	localhost ip6-localhost ip6-loopback
+### kiem
+$ bash check.sh
+["CMD","wget","-qO-","http://127.0.0.1:3000/status"]
+SERVICE   STATUS
+web       Up 2 seconds (healthy)
+ĐẠT

@@ -1,0 +1,15 @@
+### cap
+$ docker inspect dkp-c111a-sync -f 'RestartCount={{.RestartCount}} Status={{.State.Status}} ExitCode={{.State.ExitCode}}'
+RestartCount=3 Status=exited ExitCode=7
+### time
+$ docker logs -t dkp-c111a-loop | cut -c 12-23,31-
+21:11:28.724 no config file
+21:11:28.995 no config file
+21:11:29.356 no config file
+21:11:29.934 no config file
+21:11:30.913 no config file
+21:11:32.694 no config file
+### kiem
+$ bash check.sh
+status exited, exit code 7, runs in the log 4
+ĐẠT

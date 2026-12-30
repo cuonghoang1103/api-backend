@@ -1,15 +1,31 @@
 #!/usr/bin/env bash
 set -eu
-sed 's|32mb|32mb, --appendonly, yes, --maxmemory-policy, noeviction|g' compose.yaml > edited
-cat edited > compose.yaml
-docker compose --project-name dkp-c102b up -d --pull never --no-build
-for i in {1..20}; do
-  if docker compose --project-name dkp-c102b exec -T cache redis-cli ping | grep -qx PONG; then break; fi
-  sleep 1
-done
-docker compose --project-name dkp-c102b exec -T cache redis-cli RPUSH jobs 17
-docker compose --project-name dkp-c102b up -d --pull never --no-build --force-recreate
-for i in {1..20}; do
-  if docker compose --project-name dkp-c102b exec -T cache redis-cli ping | grep -qx PONG; then break; fi
-  sleep 1
-done
+cat > compose.yaml <<'YAML'
+name: dkp-c102b
+
+services:
+  queue:
+    image: redis:8-alpine
+    labels: [dkp.lab=c102b]
+    command: redis-server --maxmemory 32mb --maxmemory-policy noeviction --appendonly yes
+    mem_limit: 128m
+    volumes: ["data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 1s
+      retries: 20
+
+volumes:
+  data:
+    labels: [dkp.lab=c102b]
+
+networks:
+  default:
+    labels: [dkp.lab=c102b]
+YAML
+docker compose down
+docker compose up -d --wait
+docker compose exec -T queue redis-cli rpush jobs ticket-17
+docker compose down
+docker compose up -d --wait
+docker compose exec -T queue redis-cli lrange jobs 0 -1

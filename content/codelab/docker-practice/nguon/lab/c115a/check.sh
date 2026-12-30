@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-set -eu
-fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet · $2"; exit 1; }
-if docker volume inspect dkp-c115a-scratch >/dev/null 2>&1; then fail "Còn bản tạm" "Scratch still exists"; fi
-docker volume inspect dkp-c115a-archive -f '{{index .Labels "dkp.lab"}}' | grep -x c115a || fail "Thiếu kho lưu trữ" "Archive missing"
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+nhan() { docker volume inspect "$1" --format '{{.Labels.team}}' 2>/dev/null; }
+[ "$(nhan dkp-c115a-one)" = finance ] || fail "Volume của phòng tài chính không còn" "The volume of the finance team is gone"
+[ "$(docker run --rm --name dkp-c115a-look --label dkp.lab=c115a -v dkp-c115a-one:/v:ro alpine:3.20 cat /v/ledger.csv)" = 'invoices 2026' ] || fail "Sổ ledger.csv đã đổi" "ledger.csv has changed"
+[ -z "$(nhan dkp-c115a-two)" ] || fail "Volume nháp của nhóm lab vẫn còn" "The scratch volume of the lab team is still there"
+docker volume ls --filter label=dkp.lab=c115a --format '{{.Name}}  team={{.Label "team"}}'
 echo ĐẠT

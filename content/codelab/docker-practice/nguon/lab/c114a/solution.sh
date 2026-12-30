@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 set -eu
-cat > deploy.sh <<'END_FILE'
-set -eu
+cat > deploy.sh <<'TXT'
+#!/usr/bin/env bash
+# bash deploy.sh <tag>. deployed.txt giữ tag tốt gần nhất / deployed.txt holds the last good tag
+set -u
 old=$(cat deployed.txt)
-case $1 in good|bad) ;; *) exit 2 ;; esac
-if TAG=$1 docker compose --project-name dkp-c114a up -d --pull never --no-build --wait; then
+if TAG=$1 docker compose up -d --wait; then
   echo "$1" > deployed.txt
   exit 0
 fi
-TAG=$old docker compose --project-name dkp-c114a up -d --pull never --no-build --wait
-echo restored > result.txt
+echo "$1 is not healthy, going back to $old"
+TAG=$old docker compose up -d --wait
 exit 1
-END_FILE
-if bash deploy.sh bad; then exit 1; fi
+TXT
+bash deploy.sh bad || echo "exit code $?"
+curl -s http://127.0.0.1:28114
+cat deployed.txt

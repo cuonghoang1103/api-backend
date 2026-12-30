@@ -1,67 +1,57 @@
 #!/usr/bin/env bash
 set -eu
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
 for anh in node:22-alpine nginx:1.27-alpine; do
   docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
+    echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+    echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
     exit 1
   }
 done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c125b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c125b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c125b:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
+if [ -n "$(docker ps -aq --filter name=dkp-c125b)$(docker network ls -q --filter name=dkp-c125b)" ]; then
+  echo "Đã có thứ mang tên dkp-c125b từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c125b is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Trang báo có trang chủ tĩnh và một api phía sau nginx / A news site with a static home page and an api behind nginx
 mkdir -p conf
-cat > conf/site.conf <<'END_FILE'
+cat > server.js <<'TXT'
+require('http').createServer((req, res) => {
+  console.log(req.method + ' ' + req.url)
+  if (req.url === '/api/story') return res.end('the river is falling\n')
+  res.statusCode = 404
+  res.end('no such story\n')
+}).listen(3000)
+TXT
+cat > conf/site.conf <<'TXT'
 server {
   listen 80;
-  location / { return 200 "home"; }
-  location /api/ { proxy_pass http://api:3000/; }
+  root /usr/share/nginx/html;
+  # sáng nay: khớp chính xác cho nhanh / this morning: exact match, to be faster
+  location = /api/ { proxy_pass http://api:3000; }
 }
-END_FILE
-cat > server.js <<'END_FILE'
-require('http').createServer((q,r)=>{
-  console.log(q.url)
-  if(q.url==='/health') return r.end('v2')
-  if(q.url==='/api/story')return r.end('story')
-  r.statusCode=404
-  r.end()
-}).listen(3000)
-END_FILE
-cat > compose.yaml <<'END_FILE'
+TXT
+cat > compose.yaml <<'YAML'
 name: dkp-c125b
+
 services:
   api:
     image: node:22-alpine
-    labels: {dkp.lab: c125b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [node, /server.js]
+    labels: [dkp.lab=c125b]
+    command: node /server.js
     volumes: ["./server.js:/server.js:ro"]
-    networks: [front]
+
   nginx:
     image: nginx:1.27-alpine
-    labels: {dkp.lab: c125b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
+    labels: [dkp.lab=c125b]
     ports: ["127.0.0.1:28126:80"]
     volumes: ["./conf:/etc/nginx/conf.d:ro"]
-    networks: [front]
+    depends_on: [api]
+
 networks:
-  front:
-    name: dkp-c125b-front
-    labels: {dkp.lab: c125b}
-END_FILE
-docker compose --project-name dkp-c125b up -d --pull never --no-build
-for i in {1..20}; do
-  if docker compose --project-name dkp-c125b exec -T api wget -qO- http://127.0.0.1:3000/api/story >/dev/null 2>&1; then break; fi
-  sleep 1
-done
-for i in {1..15}; do
-  if curl -fsS http://127.0.0.1:28126/ 2>/dev/null | grep -qx home; then break; fi
-  sleep 1
-done
-curl -sS -o /dev/null http://127.0.0.1:28126/api/story
+  default:
+    labels: [dkp.lab=c125b]
+YAML
+docker compose up -d
+for i in {1..20}; do curl -fsS http://127.0.0.1:28126/ >/dev/null 2>&1 && docker compose exec -T api nc -z 127.0.0.1 3000 && break; sleep 1; done
+curl -s -o /dev/null http://127.0.0.1:28126/api/story

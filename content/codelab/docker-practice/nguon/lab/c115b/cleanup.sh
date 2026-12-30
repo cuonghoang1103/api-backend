@@ -1,26 +1,13 @@
 #!/usr/bin/env bash
+# bash cleanup.sh        chỉ xem những gì sẽ xoá / preview only
+# bash cleanup.sh --yes  xoá thật / delete
 set -eu
 docker ps -a --filter label=dkp.lab=c115b
-docker network ls --filter label=dkp.lab=c115b
-docker volume ls --filter label=dkp.lab=c115b
-docker images --filter label=dkp.lab=c115b
 if [ "${1:-}" != --yes ]; then
-  echo "Xem lại danh sách rồi chạy bash cleanup.sh --yes / Review the list then run bash cleanup.sh --yes"
+  echo "Chưa xoá gì. Đọc lại danh sách, đúng rồi thì chạy: bash cleanup.sh --yes"
+  echo "Nothing deleted yet. Check the list, then run: bash cleanup.sh --yes"
   exit 0
 fi
-for type in container network volume; do
-  case $type in
-    container) names=$(docker ps -a --filter label=dkp.lab=c115b --format '{{.Names}}') ;;
-    *) names=$(docker "$type" ls --filter label=dkp.lab=c115b --format '{{.Name}}') ;;
-  esac
-  for name in $names; do
-    case "$name" in dkp-c115b|dkp-c115b-*) ;; *) continue ;; esac
-    field='{{index .Labels "dkp.lab"}}'
-    if [ "$type" = container ]; then field='{{index .Config.Labels "dkp.lab"}}'; fi
-    [ "$(docker "$type" inspect "$name" -f "$field")" = c115b ] || continue
-    case $type in
-      container) docker rm -f "$name" ;;
-      *) docker "$type" rm "$name" ;;
-    esac
-  done
-done
+for ten in $(docker ps -a --filter label=dkp.lab=c115b --format '{{.Names}}'); do docker rm -f "$ten"; done
+con=$(docker ps -a --filter name=dkp-c115b --format '{{.Names}}')
+[ -z "$con" ] || printf '%s\n' "Các container dưới đây thiếu nhãn dkp.lab=c115b nên được giữ lại. Của bạn thì tự xoá bằng docker rm -f:" "These have no lab label and stay. If they are yours, remove them with docker rm -f:" "$con"

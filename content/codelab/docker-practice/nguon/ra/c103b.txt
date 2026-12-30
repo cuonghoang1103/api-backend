@@ -1,0 +1,5 @@
+### kiem
+$ bash check.sh
+status 200  probe passes
+status 503  probe fails
+ĐẠT

@@ -1,51 +1,43 @@
 #!/usr/bin/env bash
 set -eu
-for anh in alpine:3.20; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c101b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c101b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c101b:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > compose.yaml <<'END_FILE'
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=alpine:3.20
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c101b)$(docker network ls -q --filter name=dkp-c101b)" ]; then
+  echo "Đã có thứ mang tên dkp-c101b từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c101b is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Ba dịch vụ của nhóm kho đang chung một mạng / Three services of the stock team share one network
+cat > compose.yaml <<'YAML'
 name: dkp-c101b
+
 services:
-  api:
-    image: alpine:3.20
-    labels: {dkp.lab: c101b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [sleep, 1d]
-    networks: [front]
   web:
     image: alpine:3.20
-    labels: {dkp.lab: c101b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [sleep, 1d]
+    labels: [dkp.lab=c101b]
+    command: sleep 1d
+    networks: [front]
+  api:
+    image: alpine:3.20
+    labels: [dkp.lab=c101b]
+    command: sleep 1d
     networks: [front]
   store:
     image: alpine:3.20
-    labels: {dkp.lab: c101b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [sleep, 1d]
+    labels: [dkp.lab=c101b]
+    command: sleep 1d
     networks: [front]
+
 networks:
   front:
-    name: dkp-c101b-front
-    labels: {dkp.lab: c101b}
+    labels: [dkp.lab=c101b]
   back:
-    name: dkp-c101b-back
-    labels: {dkp.lab: c101b}
     internal: true
-END_FILE
-docker compose --project-name dkp-c101b up -d --pull never --no-build
+    labels: [dkp.lab=c101b]
+YAML
+docker compose up -d

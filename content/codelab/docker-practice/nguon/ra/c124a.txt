@@ -1,0 +1,27 @@
+### build
+$ tail -10 failed.txt
+------
+Dockerfile:6
+--------------------
+   4 |     
+   5 |     FROM src AS build
+   6 | >>> RUN node build.js
+   7 |     
+   8 |     FROM node:22-alpine
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c node build.js" did not complete successfully: exit code: 1
+### cause
+$ grep 'Error:' failed.txt
+#8 0.247 Error: Cannot find module './Totals.js'
+### target
+$ docker build --label dkp.lab=c124a -q --target build -t dkp-c124a:build report > /dev/null 2>&1; echo "exit code $?"
+exit code 1
+$ docker build --label dkp.lab=c124a -q --target src -t dkp-c124a:src report > /dev/null 2>&1; echo "exit code $?"
+exit code 0
+$ docker run --rm --name dkp-c124a-look --label dkp.lab=c124a dkp-c124a:src ls /app
+build.js
+totals.js
+### kiem
+$ bash check.sh
+dkp-c124a:final prints: sum 42
+ĐẠT

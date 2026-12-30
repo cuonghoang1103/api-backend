@@ -1,39 +1,37 @@
 #!/usr/bin/env bash
 set -eu
-for anh in node:22-alpine; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c124a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c124a)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c124a:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > Dockerfile <<'END_FILE'
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=node:22-alpine
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c124a)$(docker images -q --filter 'reference=dkp-c124a:*')" ]; then
+  echo "Đã có thứ mang tên dkp-c124a từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c124a is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Bản dựng báo cáo chạy được trên máy bạn, hỏng trong ảnh Linux / The report builds on your laptop, not in the Linux image
+mkdir -p report
+cat > report/build.js <<'TXT'
+const sum = require('./Totals.js')
+require('fs').writeFileSync('report.txt', 'sum ' + sum([20, 22]) + '\n')
+TXT
+cat > report/totals.js <<'TXT'
+module.exports = (list) => list.reduce((a, b) => a + b, 0)
+TXT
+cat > report/Dockerfile <<'DOCKER'
 FROM node:22-alpine AS src
 WORKDIR /app
-COPY *.js ./
+COPY build.js totals.js ./
+
 FROM src AS build
-docker run --label dkp.lab=c124a --pull=never --memory 128m --cpus 0.5 --name dkp-c124a- node index.js
-CMD ["node","index.js"]
-END_FILE
-cat > index.js <<'END_FILE'
-require('./Totals.js')
-END_FILE
-cat > totals.js <<'END_FILE'
-console.log('sum 42')
-END_FILE
-cat > build.sh <<'END_FILE'
-set -eu
-docker build --network=none --pull=false --label dkp.lab=c124a -t dkp-c124a:final --progress plain .
-docker run --label dkp.lab=c124a --pull=never --memory 128m --cpus 0.5 --name dkp-c124a-test --rm dkp-c124a:final
-END_FILE
-cat > inspect.sh <<'END_FILE'
-set -eu
-docker build --network=none --pull=false --label dkp.lab=c124a -t dkp-c124a:src --target src .
-docker run --label dkp.lab=c124a --pull=never --memory 128m --cpus 0.5 --name dkp-c124a-inspect --rm dkp-c124a:src ls /app
-END_FILE
-if bash build.sh > failed.txt 2>&1; then exit 1; fi
+RUN node build.js
+
+FROM node:22-alpine
+COPY --from=build /app/report.txt /report.txt
+USER node
+CMD ["cat", "/report.txt"]
+DOCKER
+docker build --label dkp.lab=c124a --progress=plain -t dkp-c124a:final report > failed.txt 2>&1 || echo "The build failed, its log is in failed.txt"

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -eu
-echo '!rates.csv' >> .dockerignore
-bash build.sh
-docker run --label dkp.lab=c124b --pull=never --memory 128m --cpus 0.5 --name dkp-c124b-list --rm dkp-c124b:final ls /input
+tail -5 failed.txt
+cat rates/.dockerignore
+echo '!rates.csv' >> rates/.dockerignore
+docker build --label dkp.lab=c124b -q -t dkp-c124b:final rates
+docker run --rm --name dkp-c124b-look --label dkp.lab=c124b dkp-c124b:final ls /input

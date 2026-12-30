@@ -1,0 +1,6 @@
+### kiem
+$ bash check.sh
+good backup, good page   exit 0, pulse ok
+empty backup             exit 1, pulse none
+page answers 404         exit 22, pulse none
+ĐẠT

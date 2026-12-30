@@ -1,35 +1,28 @@
 #!/usr/bin/env bash
 set -eu
-for anh in node:22-alpine; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c125d)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c125d)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c125d:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > export.js <<'END_FILE'
-const buffers=[]
-for(let i=1;i<=10;i++){
-  const data=Buffer.alloc(12*1024*1024,i)
-  buffers.push(data)
-  console.log('done '+data[0])
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=node:22-alpine
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
 }
-console.log('complete')
-END_FILE
-cat > retry.sh <<'END_FILE'
-set -eu
-docker create --name dkp-c125d-new --label dkp.lab=c125d --pull=never --memory 64m --memory-swap 64m --cpus 0.5 node:22-alpine node -e "$(cat export.js)"
-[ "$(docker inspect dkp-c125d-new -f '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}}')" = '67108864 67108864' ]
-docker start dkp-c125d-new
-docker wait dkp-c125d-new
-END_FILE
-set -eu
-docker create --name dkp-c125d-old --label dkp.lab=c125d --pull=never --memory 64m --memory-swap 64m --cpus 0.5 node:22-alpine node -e "$(cat export.js)"
-[ "$(docker inspect dkp-c125d-old -f '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}}')" = '67108864 67108864' ]
-docker start dkp-c125d-old
-docker wait dkp-c125d-old
+if [ -n "$(docker ps -aq --filter name=dkp-c125d)" ]; then
+  echo "Đã có thứ mang tên dkp-c125d từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c125d is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Bộ xuất dữ liệu chạy ban đêm với trần 64 MiB RAM / The nightly export runs under a limit of 64 MiB
+cat > export.js <<'TXT'
+const done = []
+for (let i = 1; i <= 10; i++) {
+  const batch = Buffer.alloc(8 * 1024 * 1024, i)   // đọc một lô 8 MiB / read one batch of 8 MiB
+  done.push(batch)
+  console.log('batch ' + batch[0] + ' written')
+}
+console.log('export complete')
+TXT
+cat > run.sh <<'TXT'
+docker run --name "dkp-c125d-$1" --label dkp.lab=c125d --memory 64m --memory-swap 64m -v "$PWD/export.js:/export.js:ro" node:22-alpine node /export.js
+TXT
+bash run.sh old || true

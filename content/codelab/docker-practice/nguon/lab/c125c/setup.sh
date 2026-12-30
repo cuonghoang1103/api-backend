@@ -1,54 +1,51 @@
 #!/usr/bin/env bash
 set -eu
-for anh in alpine:3.20; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c125c)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c125c)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c125c:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > handover.txt <<'END_FILE'
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=alpine:3.20
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c125c)$(docker volume ls -q --filter name=dkp-c125c)$(docker network ls -q --filter name=dkp-c125c)" ]; then
+  echo "Đã có thứ mang tên dkp-c125c từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c125c is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Sổ giao ca nằm ở /book/day trong container / The handover book is /book/day in the container
+cat > handover.txt <<'TXT'
+shift 7: 11 orders, printer out of paper
 shift 8: 14 orders
-END_FILE
-cat > compose.yaml <<'END_FILE'
+TXT
+cat > ledger.sh <<'TXT'
+mkdir -p /book
+touch /book/day
+echo "the book has $(wc -l < /book/day) lines"
+exec sleep 1d
+TXT
+cat > compose.yaml <<'YAML'
 name: dkp-c125c
+
 services:
-  restore:
-    image: alpine:3.20
-    labels: {dkp.lab: c125c}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    profiles: [manual]
-    command: [sh, -c, 'cat > /book/day']
-    volumes: ["data:/book"]
-    networks: [front]
   ledger:
     image: alpine:3.20
-    labels: {dkp.lab: c125c}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [sh, -c, 'test -d /book || mkdir /book; touch /book/day; cat /book/day; exec sleep 1d']
-    networks: [front]
-networks:
-  front:
-    name: dkp-c125c-front
-    labels: {dkp.lab: c125c}
+    labels: [dkp.lab=c125c]
+    command: sh /ledger.sh
+    init: true
+    volumes:
+      - ./ledger.sh:/ledger.sh:ro
+      - data:/books
+
 volumes:
   data:
-    name: dkp-c125c-data
-    labels: {dkp.lab: c125c}
-END_FILE
-docker compose --project-name dkp-c125c up -d --pull never --no-build ledger
-for i in {1..15}; do
-  if docker compose --project-name dkp-c125c exec -T ledger test -f /book/day; then break; fi
-  sleep 1
-done
-docker compose --project-name dkp-c125c exec -T ledger sh -c 'cat > /book/day' < handover.txt
-docker compose --project-name dkp-c125c up -d --pull never --no-build --force-recreate ledger
+    labels: [dkp.lab=c125c]
+
+networks:
+  default:
+    labels: [dkp.lab=c125c]
+YAML
+docker compose up -d
+sleep 1
+docker compose exec -T ledger sh -c 'cat > /book/day' < handover.txt
+# Ca trước đổi máy in rồi tạo lại container / The last shift changed the printer and created the container again
+docker compose up -d --force-recreate

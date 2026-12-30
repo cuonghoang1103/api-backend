@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -eu
-docker inspect dkp-c122b-old -f '{{.State.Status}} {{.State.ExitCode}}'
 docker logs dkp-c122b-old
-sed 's|/empty:|/rates.txt:|g' retry.sh > edited
-cat edited > retry.sh
-bash retry.sh
+ls -ld rate.txt rates.txt
+sed 's|/rate.txt|/rates.txt|' run.sh > run.new && cat run.new > run.sh
+docker rm dkp-c122b-old
+rmdir rate.txt
+bash run.sh fixed

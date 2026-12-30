@@ -1,0 +1,11 @@
+### size
+$ docker ps -a --size --filter name=dkp-c113a --format 'table {{.Names}}\t{{.Size}}'
+NAMES           SIZE
+dkp-c113a-old   0B (virtual 9.45MB)
+$ docker logs dkp-c113a-old | wc -c
+3630000
+### kiem
+$ bash check.sh
+old  lines 00001 to 30000
+new  lines 20957 to 30000
+ĐẠT

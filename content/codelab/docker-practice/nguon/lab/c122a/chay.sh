@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-if bash check.sh >/dev/null 2>&1; then echo "Đạt khi chưa làm" >&2; exit 1; fi
+im 'bash setup.sh'
 khoi bytes
+chay 'cat launch.txt'
+chay 'ls -l send.sh | cut -c 1-10'
 chay 'head -1 send.sh | od -c'
-chay 'ls -l send.sh'
-bash solution.sh >&2 || exit 1
-khoi kiem
-chay 'bash check.sh'
-[ "$_ma" = 0 ] || exit 1
+im 'bash cleanup.sh --yes; rm send.sh launch.txt'
+hoc

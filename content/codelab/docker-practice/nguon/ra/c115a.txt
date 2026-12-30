@@ -1,0 +1,9 @@
+### data
+$ docker volume ls --filter dangling=true --filter label=dkp.lab=c115a
+DRIVER    VOLUME NAME
+local     dkp-c115a-one
+local     dkp-c115a-two
+### kiem
+$ bash check.sh
+dkp-c115a-one  team=finance
+ĐẠT

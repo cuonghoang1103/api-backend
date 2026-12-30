@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-if bash check.sh >/dev/null 2>&1; then echo "Đạt khi chưa làm" >&2; exit 1; fi
+im 'bash setup.sh'
 khoi build
-chay 'grep -E '\''Cannot find module|MODULE_NOT_FOUND|^ERROR:'\'' failed.txt'
-bash solution.sh >&2 || exit 1
-khoi kiem
-chay 'bash check.sh'
-[ "$_ma" = 0 ] || exit 1
+chay 'tail -10 failed.txt'
+khoi cause
+chay "grep 'Error:' failed.txt"
+khoi target
+chay 'docker build --label dkp.lab=c124a -q --target build -t dkp-c124a:build report > /dev/null 2>&1; echo "exit code $?"'
+chay 'docker build --label dkp.lab=c124a -q --target src -t dkp-c124a:src report > /dev/null 2>&1; echo "exit code $?"'
+chay 'docker run --rm --name dkp-c124a-look --label dkp.lab=c124a dkp-c124a:src ls /app'
+im 'bash cleanup.sh --yes'
+hoc

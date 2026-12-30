@@ -1,0 +1,11 @@
+### symptom
+$ docker compose logs --no-log-prefix ledger
+the book has 0 lines
+$ wc -l handover.txt
+2 handover.txt
+### kiem
+$ bash check.sh
+after a new container, /book/day says:
+shift 7: 11 orders, printer out of paper
+shift 8: 14 orders
+ĐẠT

@@ -1,30 +1,30 @@
 #!/usr/bin/env bash
 set -eu
-for anh in alpine:3.20; do
-  docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
-    exit 1
-  }
-done
-for type in network volume; do
-  [ -z "$(docker "$type" ls -q --filter name=dkp-c112b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-done
-[ -z "$(docker ps -aq --filter name=dkp-c112b)" ] || { echo "Tên đã dùng / Name in use"; exit 1; }
-[ -z "$(docker images -q --filter 'reference=dkp-c112b:*')" ] || { echo "Ảnh đã có / Image exists"; exit 1; }
-cat > compose.yaml <<'END_FILE'
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+anh=alpine:3.20
+docker image inspect "$anh" >/dev/null 2>&1 || {
+  echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+  echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
+  exit 1
+}
+if [ -n "$(docker ps -aq --filter name=dkp-c112b)$(docker network ls -q --filter name=dkp-c112b)" ]; then
+  echo "Đã có thứ mang tên dkp-c112b từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c112b is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Dịch vụ tính mã kiểm tra, chưa có hạn mức nào. Đừng bật trước khi đặt trần
+#    The checksum service has no limits yet. Do not start it before you set them
+cat > compose.yaml <<'YAML'
 name: dkp-c112b
+
 services:
   calc:
     image: alpine:3.20
-    labels: {dkp.lab: c112b}
-    pull_policy: never
-    cpus: 0.5
-    mem_limit: 128m
-    command: [sh, -c, 'while :; do :; done']
-    networks: [front]
+    labels: [dkp.lab=c112b]
+    command: ["sh", "-c", "while :; do :; done"]
+
 networks:
-  front:
-    name: dkp-c112b-front
-    labels: {dkp.lab: c112b}
-END_FILE
+  default:
+    labels: [dkp.lab=c112b]
+YAML
+echo "compose.yaml is ready"

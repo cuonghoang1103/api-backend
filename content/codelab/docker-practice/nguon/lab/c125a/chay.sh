@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-bash setup.sh >&2 || exit 1
-if bash check.sh >/dev/null 2>&1; then echo "Đạt khi chưa làm" >&2; exit 1; fi
+im 'bash setup.sh'
 khoi symptom
-chay 'curl -sS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:28125/report'
-
-bash solution.sh >&2 || exit 1
-khoi kiem
-chay 'bash check.sh'
-[ "$_ma" = 0 ] || exit 1
+chay "curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28125/report"
+chay 'cat release.txt'
+im 'bash cleanup.sh --yes'
+hoc

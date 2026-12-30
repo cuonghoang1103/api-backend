@@ -1,0 +1,5 @@
+### kiem
+$ bash check.sh
+evidence.txt: ExitCode=143 OOMKilled=false
+dkp-c121b-camera  Up Less than a second
+ĐẠT

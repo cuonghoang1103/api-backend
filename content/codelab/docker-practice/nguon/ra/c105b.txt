@@ -1,0 +1,6 @@
+### kiem
+$ bash check.sh
+<a href="/api/info">api answered 200</a>
+/api/info   host, protocol and caller arrive
+/_next/     cached for a year, the page is not
+ĐẠT

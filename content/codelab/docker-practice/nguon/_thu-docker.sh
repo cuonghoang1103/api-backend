@@ -15,12 +15,14 @@ chuan_hoa() { # chỉ dùng để so hai lượt thu, không đụng tới tệp
 if [[ ${1:-} == --so ]]; then diff <(chuan_hoa "$2") <(chuan_hoa "$3") && echo "Giống nhau sau khi bỏ mã, giờ, PID"; exit; fi
 
 mkdir -p ra
-labs=("$@"); [[ $# -gt 0 ]] || labs=($(cd lab && ls -d c[1-9][1-57]*))
+labs=("$@"); [[ $# -gt 0 ]] || labs=($(cd lab && ls -d c[1-9]*))
 hong=0
 for id in "${labs[@]}"; do
   [[ $id =~ ^c[0-9]{2,3}[a-z]?$ && -f lab/$id/chay.sh ]] || { echo "Không có lab $id" >&2; exit 2; }
   tam=ra/.$id.tam
-  if ! timeout --kill-after=15s 60s bash "lab/$id/chay.sh" > "$tam" 2> "$tam.log"; then
+  # Chương 10–12 dựng cả hệ có Postgres và chờ khoẻ, máy bận thì một lab mất hơn một phút.
+  han=60s; [[ $id =~ ^c1[012][1-5][abcd]$ ]] && han=240s
+  if ! timeout --kill-after=60s "$han" bash "lab/$id/chay.sh" > "$tam" 2> "$tam.log"; then
     echo "HỎNG $id" >&2; tail -15 "$tam.log" >&2; tail -5 "$tam" >&2; hong=1; rm "$tam" "$tam.log"; continue
   fi
   if ! python3 - "$tam" <<'PY'

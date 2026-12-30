@@ -17,7 +17,7 @@ const h = (i, en, vi) => '<h4>' + (i ? vi : en) + '</h4>'
 export const script = (lab, name) => readFileSync(file('nguon/lab/' + lab + '/' + name + '.sh'), 'utf8')
 
 /** 'c11a#doc' ⇒ khối output thật trong nguon/ra/c11a.txt */
-export const isBlock = s => /^c\d\d[abc]?#[a-z]+$/.test(s ?? '')
+export const isBlock = s => /^c\d{2,3}[abcd]?#[a-z]+$/.test(s ?? '')
 export function block(ref) {
   const [lab, key] = ref.split('#')
   const record = readFileSync(file('nguon/ra/' + lab + '.txt'), 'utf8')
@@ -31,7 +31,7 @@ export function block(ref) {
 }
 
 // Dung lượng tải về, đo bằng cột CONTENT SIZE của `docker images` (bản cho máy Intel/AMD).
-const pullSize = { 'alpine:3.20': 4, 'nginx:1.27-alpine': 22 }
+const pullSize = { 'alpine:3.20': 4, 'nginx:1.27-alpine': 22, 'node:22-alpine': 62, 'postgres:17-alpine': 121, 'redis:8-alpine': 46 }
 /** Ảnh một lab cần, đọc từ chính setup.sh để hướng dẫn không lệch với script. */
 export function images(lab) {
   const code = script(lab, 'setup')
@@ -47,15 +47,19 @@ const chapters = [...new Set(lessons.map(m => Number(m.number.split('.')[0])))].
 const choices = lessons.flatMap(m => m.tasks.filter(t => t.options))
 function positionsForTrack() {
   // Chương 1–3 rồi 7–9 đã duyệt trước, thứ tự lựa chọn của chúng phải giữ nguyên khi chèn Chương 4–6 vào giữa.
-  const count = test => lessons.filter(m => test(Number(m.number[0]))).flatMap(m => m.tasks.filter(t => t.options)).length
-  const n13 = count(c => c <= 3), n46 = count(c => c >= 4 && c <= 6), n79 = count(c => c >= 7)
+  // Chương 10–12 viết sau cùng nên nối vào cuối.
+  const count = test => lessons.filter(m => test(Number(m.number.split('.')[0]))).flatMap(m => m.tasks.filter(t => t.options)).length
+  const n13 = count(c => c <= 3), n46 = count(c => c >= 4 && c <= 6), n79 = count(c => c >= 7 && c <= 9), n1012 = count(c => c >= 10)
   const first = mix(n13, []), last = mix(n79, first).slice(n13)
-  if (!n46) return [...first, ...last]
-  // Số lượt a/b/c/d của phần chèn bù cho phần đã có, để cả bộ vẫn chia đều.
-  const used = [0, 1, 2, 3].map(x => [...first, ...last].filter(y => y === x).length)
-  const fill = Array.from({ length: n46 }, () => { const x = used.indexOf(Math.min(...used)); used[x]++; return x })
+  return insert(insert(first, n46, last, '46'), n1012, [], '1012')
+}
+/** Chèn thêm câu giữa hai phần đã có: số lượt a/b/c/d bù cho phần đã có, để cả bộ vẫn chia đều. */
+function insert(before, count, after, key) {
+  if (!count) return [...before, ...after]
+  const used = [0, 1, 2, 3].map(x => [...before, ...after].filter(y => y === x).length)
+  const fill = Array.from({ length: count }, () => { const x = used.indexOf(Math.min(...used)); used[x]++; return x })
   for (let salt = 0; salt < 1024; salt++) {
-    const list = [...first, ...xaoTheoKhoa(fill, 'docker-practice-46-' + salt), ...last]
+    const list = [...before, ...xaoTheoKhoa(fill, 'docker-practice-' + key + '-' + salt), ...after]
     if (!coMauLap(list.map(n => ({ dapAn: ['abcd'[n]], luaChon: [1, 2, 3, 4] })))) return list
   }
   throw Error('Không xáo được')
@@ -113,8 +117,8 @@ export function build(m, d) {
   const after = i => d.after ? para(i ? 'Chạy thật thì thấy:' : 'This is what a real run shows:') + pre(block(d.after)) : ''
   const meta = {
     tieuDe: m.number + ' · ' + title[0], ngonNgu: 'text', dangBai: 'practice',
-    doKho: { read: 'EASY', predict: 'EASY', order: 'MEDIUM', manual: 'MEDIUM', incident: 'HARD', interview: 'HARD' }[kind],
-    phut: { read: 4, predict: 5, order: 5, manual: 15, incident: 8, interview: 8 }[kind],
+    doKho: d.difficulty ?? { read: 'EASY', predict: 'EASY', order: 'MEDIUM', manual: 'MEDIUM', incident: 'HARD', interview: 'HARD' }[kind],
+    phut: d.phut ?? { read: 4, predict: 5, order: 5, manual: 15, incident: 8, interview: 8 }[kind],
     khaiNiem: [m.topic, title[0], 'Docker'], tienQuyet: ['Bash'], the: ['docker', kind, levels[kind]],
     goiY: d.hints.map(x => bi(...x)), loiHayGap: d.mistakes.map(x => bi(...x.map(md))), yeuCau: [], viDu: [{ input: '', output: '', explanation: '' }],
   }
@@ -174,7 +178,7 @@ if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug: 'cuongthai', slug: 'docker-practice', name: 'Docker · Luyện tập', language: 'text', color: '#2496ED',
     status: 'PUBLISHED', capNhatMoTa: true, level: 'BEGINNER',
-    description: 'Chương ' + chapters + '. Theo dõi container, xác định bản ảnh, viết Dockerfile, dựng nhanh nhờ cache, làm ảnh nhỏ và an toàn, lưu và phục hồi dữ liệu, kiểm tra mạng và chạy nhiều dịch vụ với Docker Compose.',
+    description: 'Chương ' + chapters + '. Theo dõi container, xác định bản ảnh, viết Dockerfile, dựng nhanh nhờ cache, làm ảnh nhỏ và an toàn, lưu và phục hồi dữ liệu, kiểm tra mạng, chạy nhiều dịch vụ với Docker Compose, ráp một hệ thống thật, vận hành và tìm lỗi khi đi làm.',
     modules: lessons.map(m => ({ slug: m.slug, name: m.ten, level: 'BEGINNER', description: m.tasks.length + ' đề · ' + m.tasks.map(t => t.title[1]).join(' · ') })),
   }
   for (const m of lessons) writeFileSync(file('nguon/' + m.slug + '.mjs'),

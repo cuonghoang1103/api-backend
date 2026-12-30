@@ -35,7 +35,7 @@ const CSS_TWC = `<style>.pg pre.vs .hljs-tag{color:#808080}.pg pre.vs .hljs-name
   `.pg .br .bt{height:30px;background:#dfe3ea;display:flex;align-items:center;gap:7px;padding:0 12px}.pg .br .bt i{width:11px;height:11px;border-radius:6px;display:inline-block}` +
   `.pg .br .bu{flex:1;margin-left:10px;height:22px;border-radius:11px;background:#fff;font:15px/22px Consolas,monospace;color:#0f172a;padding:0 12px;white-space:nowrap;overflow:hidden}` +
   `.pg .br .bv{position:relative;overflow:hidden}.pg .br .bv img{display:block;width:100%}.pg .br .mk{position:absolute;border:3px solid #e0590b;border-radius:8px;box-shadow:0 0 0 4px rgba(224,89,11,.18)}` +
-  `.pg .br .mk b{position:absolute;left:-3px;top:-30px;background:#e0590b;color:#fff;font:700 15px/24px Arial;padding:0 8px;border-radius:6px;white-space:nowrap}` +
+  `.pg .br .mk b{position:absolute;left:-3px;top:-30px;background:#e0590b;color:#fff;font:700 15px/24px Arial;padding:0 8px;border-radius:6px;white-space:nowrap}.pg .br.mki .mk b{left:auto;right:6px;top:50%;transform:translateY(-50%)}` +
   `.pg .tree{font:20px/1.5 Consolas,monospace;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 18px;color:#1e293b}.pg .tree .d{display:block;white-space:pre}.pg .tree .d.on{background:#fff4c2;border-radius:6px}.pg .tree .c{color:#6a9955;font-style:italic}</style>`;
 
 /** Mã TS/TSX/JSX (Dark+). opts như sql(): { sm, hl: [dòng 1-based] } */
@@ -52,12 +52,12 @@ export const meter = (rows, opts = {}) => bars(rows.map(([t, v, m, g]) => [t, v,
 const ANH = new URL('./_twc-anh/', import.meta.url).pathname;
 /** Ảnh trình duyệt THẬT (Playwright) trong khung trình duyệt. h = chiều cao CẮT (px CSS của viewport), w = bề rộng hiển thị (px slide). */
 export function br(deck, ten, opts = {}) {
-  const { url = 'localhost:3000', vp = 1280, h = 560, w = 1110, mark = [] } = opts;
+  const { url = 'localhost:3000', vp = 1280, h = 560, w = 1110, mark = [], markIn = false } = opts;
   const p = `${ANH}${deck}/${ten}.webp`;
   if (!fs.existsSync(p)) throw new Error(`thiếu ảnh trình duyệt ${p} (chạy scratchpad/twc/anh.mjs)`);
   const k = w / vp;
   const src = `data:image/webp;base64,${fs.readFileSync(p).toString('base64')}`;
-  return CSS_TWC + `<div class="br" style="width:${w}px"><div class="bt"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="bu">${esc(url)}</span></div>` +
+  return CSS_TWC + `<div class="br${markIn ? ' mki' : ''}" style="width:${w}px"><div class="bt"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="bu">${esc(url)}</span></div>` +
     `<div class="bv" style="height:${Math.round(h * k)}px"><img src="${src}">` +
     mark.map(([x, y, mw, mh, t]) => `<div class="mk" style="left:${Math.round(x * k) - 4}px;top:${Math.round(y * k) - 4}px;width:${Math.round(mw * k) + 8}px;height:${Math.round(mh * k) + 8}px">${t ? `<b>${esc(t)}</b>` : ''}</div>`).join('') + `</div></div>`;
 }

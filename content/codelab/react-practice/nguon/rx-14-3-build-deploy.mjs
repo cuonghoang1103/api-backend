@@ -19,7 +19,7 @@ export default create('14-3-build-deploy','4 5 19','M',[
 "g",
 "Exclude development mocks from a Vite build~Loại dữ liệu giả khỏi bản dựng Vite",
 "The release team finds a mock worker marker in the production output. The entry file imports the mock unconditionally.~Nhóm phát hành thấy dấu hiệu worker giả trong bản dựng production. Tệp đầu vào import bản giả vô điều kiện.",
-["Load the local mock only in Vite development mode.~Chỉ tải bản giả cục bộ ở chế độ phát triển Vite.","Run the build check for the marker and the 200 KiB budget.~Chạy kiểm bản dựng để dò dấu hiệu và ngưỡng 200 KiB."],
+["Load the local mock only in Vite development mode.~Chỉ tải bản giả cục bộ ở chế độ phát triển Vite.","Run the build check for the marker and the 240 KiB budget. React DOM alone takes most of it.~Chạy kiểm bản dựng để dò dấu hiệu và ngưỡng 240 KiB. Riêng React DOM đã chiếm phần lớn."],
 ["The team runs npm test.~Nhóm chạy npm test.","The build check finds no mock marker and stays within budget.~Bộ kiểm không thấy dấu hiệu giả và dung lượng trong giới hạn."],
 "Start with the import in main.jsx. A top-level side effect can execute before the application checks its mode.~Bạn xem import trong main.jsx trước. Tác dụng phụ ở đầu tệp có thể chạy trước khi ứng dụng kiểm chế độ.",
 "Vite replaces import.meta.env.DEV during the build. The production value is false, so a guarded dynamic import can be removed.~Vite thay import.meta.env.DEV khi dựng. Giá trị production là false nên import động có điều kiện có thể được loại bỏ.",
@@ -28,7 +28,7 @@ export default create('14-3-build-deploy','4 5 19','M',[
 "Guarding only a render call leaves the unconditional mock import in the bundle. The marker check catches this.~Chỉ đặt điều kiện cho render vẫn để import giả trong gói. Kiểm dấu hiệu phát hiện lỗi này.",
 "Use a separate entry point if development tooling requires a different startup sequence.~Bạn dùng điểm vào riêng nếu công cụ phát triển cần trình tự khởi động khác.",
 "import React from 'react';\nexport default function App(){\n  return <h1>Kho</h1>;\n}",
-"import {readFileSync,readdirSync} from 'node:fs';\ntest('production assets',()=>{\n  const files=readdirSync('dist/assets').filter(x=>x.endsWith('.js'));\n  const chunks=files.map(x=>readFileSync('dist/assets/'+x));\n  expect(chunks.length).toBeGreaterThan(0);\n  expect(chunks.map(x=>x.toString()).join('')).not.toContain('MOCK_WORKER_ACTIVE');\n  expect(chunks.reduce((n,x)=>n+x.length,0)).toBeLessThanOrEqual(200*1024);\n});",
+"import {readFileSync,readdirSync} from 'node:fs';\ntest('production assets',()=>{\n  const files=readdirSync('dist/assets').filter(x=>x.endsWith('.js'));\n  const chunks=files.map(x=>readFileSync('dist/assets/'+x));\n  expect(chunks.length).toBeGreaterThan(0);\n  expect(chunks.map(x=>x.toString()).join('')).not.toContain('MOCK_WORKER_ACTIVE');\n  expect(chunks.reduce((n,x)=>n+x.length,0)).toBeLessThanOrEqual(240*1024);\n});",
 ["if(import.meta.env.DEV) import('./mock.js');","import './mock.js';","if(import.meta.env.PROD) import('./mock.js');"],
 {target:'src/main.jsx',deps:{vite:'6.3.5'},scripts:{test:'vite build && vitest run --environment jsdom'},files:{
 'index.html':'<!doctype html><html lang="vi"><title>Kho</title><div id="root"></div><script type="module" src="/src/main.jsx"></script></html>',

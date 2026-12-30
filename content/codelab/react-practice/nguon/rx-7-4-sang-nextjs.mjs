@@ -34,7 +34,8 @@ import Filter from '../app/items/[slug]/Filter.jsx';
 export default function App() {
   return <Filter slug="muc" />;
 }`,
-`test('switch twice',async()=>{
+`import {readFileSync} from 'node:fs';
+test('switch twice',async()=>{
   render(<App />);
   const u=user();
   await u.click(button('Lọc'));
@@ -42,6 +43,10 @@ export default function App() {
   await u.click(button('Lọc'));
   expect(screen.getByText('Tất cả')).toBeTruthy();
   expect(screen.getByRole('heading').textContent).toBe('muc');
+});
+test('Filter is a client module',()=>{
+  const source=readFileSync('app/items/[slug]/Filter.jsx','utf8').trimStart();
+  expect(/^(['"])use client\\1/.test(source)).toBe(true);
 });`,
 ['app/items/[slug]/Filter.jsx',"'use client';","// client directive","'use server';"],
 {deps:{next:'15.5.9'},scripts:{test:'vitest run --environment jsdom && next build'},files:{

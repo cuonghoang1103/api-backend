@@ -10,7 +10,7 @@ Gói phình lên 220 KB mà báo cáo vẫn "Đạt". `result` viết cứng, kh
 
 **Sửa nhầm:** viết cứng "Vượt": bản dựng nhỏ cũng bị chặn. Còn dùng `<` thay `<=` thì đúng 200 bị loại; hãy tự thử số ở ranh giới.
 
-Ngân sách dung lượng chỉ có giá trị khi máy kiểm tự **làm đỏ** bản dựng, không phải in một dòng chữ để người đọc. Cũng phải chốt đang đo gì: byte thô hay đã nén, tính một tệp hay tổng, KB (1000) hay KiB (1024). Đổi cách đo giữa hai lần thì con số không so được. Bài thứ ba đo tổng byte thô của các tệp JavaScript, ngưỡng `200*1024`.
+Ngân sách dung lượng chỉ có giá trị khi máy kiểm tự **làm đỏ** bản dựng, không phải in một dòng chữ để người đọc. Cũng phải chốt đang đo gì: byte thô hay đã nén, tính một tệp hay tổng, KB (1000) hay KiB (1024). Đổi cách đo giữa hai lần thì con số không so được. Bài thứ ba đo tổng byte thô của các tệp JavaScript, ngưỡng `240*1024`, vì React 19 dựng xong đã khoảng 218 KiB.
 [en]
 The bundle grew to 220 KB and the report still says "Đạt". `result` is hardcoded and compared with no limit.
 
@@ -22,7 +22,7 @@ The bundle grew to 220 KB and the report still says "Đạt". `result` is hardco
 
 **Wrong fix:** hardcoding "Vượt": small builds are blocked too. And `<` instead of `<=` rejects exactly 200; try the boundary value yourself.
 
-A size budget is worth something only when a check **fails** the build by itself, not when it prints a line for someone to read. Also fix what you measure: raw or compressed bytes, one file or the total, KB (1000) or KiB (1024). Change the method between two runs and the numbers cannot be compared. The third exercise measures total raw bytes of the JavaScript files against `200*1024`.
+A size budget is worth something only when a check **fails** the build by itself, not when it prints a line for someone to read. Also fix what you measure: raw or compressed bytes, one file or the total, KB (1000) or KiB (1024). Change the method between two runs and the numbers cannot be compared. The third exercise measures total raw bytes of the JavaScript files against `240*1024`, because a React 19 build is already about 218 KiB.
 === 2
 [vi]
 Câu 1: `dev` false nên chọn `'real'`.

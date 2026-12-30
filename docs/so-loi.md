@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khoá Java Core — bài 11 nói sai lúc nào List.copyOf không sao chép (JVC-COPYOF)
+- **Triệu chứng:** bài viết danh sách ListN không chứa null là đủ để List.copyOf trả lại chính nó. Chạy thật với Stream.toList() thì ra bản sao mới.
+- **Nguyên nhân:** content/courses/java-core-chuyen-sau/s11-design-patterns-inside-the-jdk.mjs, hai dòng tóm tắt nhìn vào phần tử, còn JDK nhìn cờ allowNulls của danh sách.
+- **Cách sửa:** viết lại hai dòng tiếng Anh và tiếng Việt theo cờ allowNulls, đã chạy lại trên JDK 21 (commit cùng mục này).
+- **Ảnh hưởng:** người học hiểu sai một chi tiết, không ảnh hưởng dữ liệu.
+- **Bài học:** câu tóm tắt cũng phải thử bằng mã thật, nhất là khi đoạn mã nguồn ngay phía trên nói khác.
+
 ### 30/12/2026 — Web Code Lab — Máy chấm Java tắt thì trang báo "Internal Server Error" (MAYCHAMTAT3012)
 - **Triệu chứng:** máy chấm Java ở máy nhà tắt, bận hoặc đang khởi động lại, người học bấm Nộp thấy "Internal Server Error" (hoặc câu chung chung) thay vì "Máy chấm Java đang tắt".
 - **Nguyên nhân:** `src/services/codeLab.mayChu.ts` ném lỗi 502, 503 kèm câu tiếng Việt, nhưng `src/middleware/errorHandler.ts` thay mọi câu của lỗi 5xx bằng câu chung để không lộ lỗi nội bộ. Test cũ gọi thẳng hàm nên không thấy.

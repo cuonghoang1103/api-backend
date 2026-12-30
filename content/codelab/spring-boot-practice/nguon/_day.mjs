@@ -15,7 +15,13 @@ for (const file of fs.readdirSync(thuMuc).filter(f=>f.endsWith('.txt')).sort()) 
     giaiTay.set(tag,{vi:vi.trim(),en:en.trim()});
   }
 }
-const dam = s => esc(s).split(/(`[^`]+`)/).map((x,n)=>n%2 ? '<code>'+x.slice(1,-1)+'</code>' : x.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(\S[^*]*?)\*/g,'<em>$1</em>')).join('');
+// Cất mã ra trước rồi mới xét **đậm**, để chữ đậm bọc được quanh mã và dấu * trong mã giữ nguyên.
+const dam = s => {
+  const ma=[];
+  return esc(s).replace(/`([^`]+)`/g,(_,x)=>'\u0001'+(ma.push(x)-1)+'\u0002')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(\S[^*\u0001]*?)\*/g,'<em>$1</em>')
+    .replace(/\u0001(\d+)\u0002/g,(_,n)=>'<code>'+ma[n]+'</code>');
+};
 // Đoạn cách nhau bằng dòng trống; dòng "- " là gạch đầu dòng; "[code]" là chỗ chèn mã đáp án.
 const dung = (text,code) => text.split(/^\[code\]$/m).map(part=>part.trim().split(/\n{2,}/).filter(Boolean).map(block=>{
   const lines=block.split('\n');

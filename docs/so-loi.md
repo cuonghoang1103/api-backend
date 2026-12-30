@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web — Bài Git giải nghĩa từ không có trong đề, ô dán kết quả trùng mã định danh (WEB-95)
+- Triệu chứng: đề Git 1.1 mở đầu bằng nghĩa của "Lease" dù bài nói về vùng chờ; bấm nhãn ô "Dán kết quả" thì con trỏ nhảy vào nút thẻ.
+- Nguyên nhân: `nguon/_tu.mjs` dò thuật ngữ bằng regex không có ranh giới từ ("release" chứa "lease", "ahead" chứa "HEAD"); `KhungDan.tsx` đặt `id="cl-kb-dan"` trùng id của nút thẻ trong `KiemBai.tsx`.
+- Cách sửa: chỉ nhận trọn từ, xuất lại bộ đề; đổi id ô nhập thành `cl-kb-o-dan` (commit cùng mục này).
+- Ảnh hưởng: chưa lên web, bắt được lúc bấm thử trên đúng ảnh sắp phát hành.
+- Bài học: chữ do máy tự chèn phải đọc trên trang thật vài bài mỗi chương; kiểm máy chỉ biết đủ hay thiếu, không biết có liên quan hay không.
+
 ### 30/12/2026 — Web — 21 video đã sửa từ 26/12 mà bài học vẫn phát bản cũ (WEB-94)
 - Triệu chứng: 21 bài (CKA, Kubernetes, Java Core, AWS, React Native, tiếng Anh) phát bản video dựng trước 26/12.
 - Nguyên nhân: việc tự gắn video ghi vào `content/course-videos/*.mjs` ở cây chính, còn bản lên web lấy từ nhánh gộp theo ngày; bộ kiểm chỉ hỏi "bài có video chưa", không hỏi "có phải bản mới nhất không".

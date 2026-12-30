@@ -51,8 +51,8 @@ export default function KhungDan({ mau, nhapLieu, runOut, exId, tuDoiChieu, isAu
       {mau.length > 1 && <div className={css.ca}>{mau.map((_, i) => <button key={i} type="button" aria-pressed={i === ca} data-khop={khop.has(i) || undefined} onClick={() => { setCa(i); setBao(''); }}>{t.ca(i + 1)}</button>)}</div>}
       {!tuKiem && !!m.nhap.trim() && <details className={css.nhap} open={m.nhap.length < 200 || undefined} key={ca}><summary>{m.giaTri ? t.dauVao : t.goVao}</summary><pre>{m.nhap.replace(/\n$/, '')}</pre><button type="button" className={css.chu} onClick={() => { void navigator.clipboard?.writeText(m.nhap).then(() => { setChep(true); window.setTimeout(() => { if (song.current) setChep(false); }, 1500); }).catch(() => {}); }}>{chep ? t.daChep : t.chep}</button></details>}
       {nhapLieu && <div className={css.o}>
-        <label htmlFor="cl-kb-dan">{t.oDan}</label>
-        <textarea id="cl-kb-dan" ref={oDan} value={chu[ca] ?? ''} placeholder={tuKiem ? t.tkDan : t.oDanGoi} spellCheck={false} autoCapitalize="off" autoCorrect="off" onChange={(e) => { const v = e.target.value; setChu((x) => ({ ...x, [ca]: v })); if (v !== daSo[ca]) boSo(ca); }}
+        <label htmlFor="cl-kb-o-dan">{t.oDan}</label>
+        <textarea id="cl-kb-o-dan" ref={oDan} value={chu[ca] ?? ''} placeholder={tuKiem ? t.tkDan : t.oDanGoi} spellCheck={false} autoCapitalize="off" autoCorrect="off" onChange={(e) => { const v = e.target.value; setChu((x) => ({ ...x, [ca]: v })); if (v !== daSo[ca]) boSo(ca); }}
           onPaste={(e) => { const anh = [...e.clipboardData.files].find((f) => f.type.startsWith('image/')); if (anh && !e.clipboardData.getData('text/plain')) { e.preventDefault(); void nhanAnh(anh); return; } /* đợi ô nhận chữ xong rồi so cả ô, không chỉ đoạn vừa dán */ const o = e.currentTarget; window.setTimeout(() => { if (song.current && o.value.trim()) soVoi(o.value); }, 0); }} />
         <div className={css.hangNut}>
           <button type="button" className={css.nut} data-chinh onClick={() => soVoi(chu[ca] ?? '')} disabled={docAnh || !(chu[ca] ?? '').trim()}>{t.so}</button>

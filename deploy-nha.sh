@@ -91,6 +91,7 @@ KHONG_DAY=false
 KHONG_HOI=false
 CHO_LUI=false
 BUILD_GITHUB=false
+ANH_CO_SAN=false
 # Trần thời gian chờ GitHub Actions dựng ảnh (giây). Dựng nguội trên runner
 # 4 nhân: ~15–25 phút; job tự có timeout 60 phút.
 TRAN_GITHUB=${TRAN_GITHUB:-3600}
@@ -101,6 +102,9 @@ for a in "$@"; do
     case "$a" in
         # Máy nhà chết: GitHub Actions dựng ảnh thay — xem đầu file.
         --build-github) BUILD_GITHUB=true ;;
+        # Cùng --build-github: ảnh :<sha> đã được chính workflow dựng + kiểm từ lượt
+        # --chi-build trước (và đã thử) ⇒ tráo đúng ảnh ấy, không dựng lại ~28 phút.
+        --anh-co-san) ANH_CO_SAN=true; BUILD_GITHUB=true ;;
         --khong-lui) TU_LUI=false ;;
         # Cho phép deploy một commit KHÔNG chứa commit production đang chạy.
         # Chỉ dùng khi CỐ Ý lùi (rollback). Xem chốt 0a.
@@ -406,6 +410,24 @@ dung_anh_tren_github() {
     fi
     if [ -n "$MAY_NHA" ]; then info "Máy nhà vẫn với tới được (${MAY_NHA}) — chỉ dùng để báo tin + ghi mốc."
     else info "Máy nhà không với tới — bỏ qua báo tin Telegram + ghi mốc 'đã lên production'."; fi
+
+    # Dùng lại ảnh: đòi ĐỦ hai thứ — một run của workflow cho đúng sha này đã xanh,
+    # và VPS thấy cả hai tag. Thiếu một thứ là dừng, không âm thầm dựng lại.
+    if [ "$ANH_CO_SAN" = true ]; then
+        local da_xanh
+        da_xanh=$(gh run list --workflow "$WF_DUNG_ANH" --status success --limit 30 --json displayTitle,headSha \
+            --jq "[.[] | select(.headSha == \"${SHA_DU}\" and .displayTitle == \"Dựng ảnh deploy ${SHA}\")] | length" 2>/dev/null)
+        if ! [ "${da_xanh:-0}" -ge 1 ] 2>/dev/null; then
+            fail "--anh-co-san: không có run ${WF_DUNG_ANH} nào xanh cho commit ${SHA} — bỏ cờ này để dựng ảnh."
+            exit 1
+        fi
+        if ! sshvps "docker manifest inspect ${GHCR_BE}:${SHA} >/dev/null && docker manifest inspect ${GHCR_FE}:${SHA} >/dev/null"; then
+            fail "--anh-co-san: VPS không thấy đủ hai ảnh :${SHA} trên GHCR — bỏ cờ này để dựng ảnh."
+            exit 1
+        fi
+        ok "Dùng lại ảnh :${SHA} đã dựng + kiểm trên GitHub (--anh-co-san)"
+        return 0
+    fi
 
     local day=true
     [ "$KHONG_DAY" = true ] && day=false

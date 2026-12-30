@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { render } from './nguon/_giai.mjs'
+import { render, plain } from './nguon/_giai.mjs'
 import { definitions } from './nguon/_tu.mjs'
 import { lessons } from './nguon/_ds.mjs'
 import { setup, lines } from './nguon/_kho.mjs'
@@ -50,7 +50,10 @@ function build(m, d, n) {
   })
   const prose=d.prose({initial,seen,result})
   const report = both(i => para(text(prose,i)))
-  const revised=both(i=>render(m.number+'/'+(n+1),d,i))
+  const key=m.number+'/'+(n+1)
+  const revised=both(i=>render(key,d,i))
+  // Câu hiện ngay sau khi nộp và tệp đáp án dùng chung lời giải đã soạn tay.
+  const note2=plain(key,0) ? plain(key,0)+'|||'+plain(key,1) : prose
   const sample = both(i => para(i ? 'Đối chiếu trên kho mẫu' : 'Check against the sample repository') + pre(lines(check,result)))
   const meta = {
     tieuDe: m.number+' · '+pair(title)[0], ngonNgu:'text', dangBai:m.lab?'lab':'practice',
@@ -63,7 +66,7 @@ function build(m, d, n) {
     viDu:[{input:d.initial ?? 'git status -sb', output:initial, explanation:'Starting state before the commands in the question.|||Trạng thái ban đầu trước các lệnh trong câu hỏi.'}]
   }
   if (options || steps) {
-    const explain = both(i => text(report,i) + text(sample,i))
+    const explain = both(i => (text(revised,i) || text(report,i)) + text(sample,i))
     const words = options?.map(s => s.includes('|||') ? pair(s).map(esc).join('|||') : c(s))
     const question = steps ? ord('q1',pair(ask),steps.map(s=>s.includes('\n') ? pre(s) : c(s)),[explain.en,explain.vi])
       : q('q1',pair(ask),words,[explain.en,explain.vi])
@@ -83,7 +86,7 @@ function build(m, d, n) {
     const answer = steps ? solve : options[0]
     de.moTa = both(i=>text(prompt,i)+para(text(ask,i)))
     de.giaiThich = both(i => text(revised,i) ? (steps ? '' : pre(text(answer,i))) + text(revised,i) + text(sample,i) : pre(text(answer,i)) + text(explain,i))
-    de.loiGiai = {'answers.md':lines(answer, prose, check, result)}
+    de.loiGiai = {'answers.md':lines(answer, note2, check, result)}
     de.khoiDau = {'answers.md':lines(story, d.excerpt, show, seen, ask)}
     return de
   }
@@ -91,7 +94,7 @@ function build(m, d, n) {
     const scale = both(i=>rubric(d,i))
     const follow = both(i=>para(text(d.follow,i)))
     return {...meta, tests:{loai:'manual'},
-      khoiDau:{'answer.md':lines(ask,...d.rubric,d.follow)}, loiGiai:{'answer.md':lines(prose,...d.rubric,d.follow)},
+      khoiDau:{'answer.md':lines(ask,...d.rubric,d.follow)}, loiGiai:{'answer.md':lines(note2,...d.rubric,d.follow)},
       giaiThich:both(i => (text(revised,i) || text(report,i))+text(scale,i)+text(follow,i)),
       moTa:both(i => text(prompt,i)+para(text(ask,i))+para(i?'Tự chấm · Mỗi tiêu chí đạt được tính một điểm.':'Self-check · Give yourself one point per criterion.')+
         text(scale,i)+para(i?'Câu hỏi vặn thêm':'Follow-up')+text(follow,i))}

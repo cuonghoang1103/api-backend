@@ -1,7 +1,7 @@
 import {Q,M,O,lines,put,add,team,a,files} from './_nhom.mjs'
 import {base,branch,server} from './_ca.mjs'
 const profile=add('README.md','# Lio','Profile')
-const portfolio=lines(profile,put('vite.config.js',"export default { base: '/' }"))
+const portfolio=lines(profile,put('vite.config.js','export default { base: "/" }'))
 const fork=lines(server,'git remote rename origin upstream','git init -q --bare -b main fork.git','git remote add origin fork.git','git push -qu origin main')
 const signed='git commit -s -m "Explain port"'
 const doc=put('README.md','# Harbor','')
@@ -12,7 +12,7 @@ export default [[
  'The root README.md contains the introduction.|README.md ở gốc chứa lời giới thiệu.~The committed version includes the demo name.|Bản đã commit có tên demo.',
  ['git add README.md~it would publish the draft|lệnh sẽ công bố bản nháp~the edit was only staged|thay đổi chỉ vào vùng chờ','git show HEAD:README.md~it would show unsaved work|lệnh sẽ hiện việc chưa lưu~it read the last commit|lệnh đọc commit cuối'])
 ],[
- M(portfolio,[put('vite.config.js',"export default { base: '/harbor/' }"),'git add vite.config.js','git commit -m Base'],'git show HEAD:vite.config.js',
+ M(portfolio,[put('vite.config.js','export default { base: "/harbor/" }'),'git add vite.config.js','git commit -m Base'],'git show HEAD:vite.config.js',
  'The missing prefix|Thiếu tiền tố','Mia checked her local Vite configuration after a preview requested assets at the root. She wants a project site under /harbor/ and needs the next build to use that prefix.|Mia kiểm tra cấu hình Vite trên máy sau khi bản xem thử tìm tài nguyên ở gốc. Bạn ấy muốn trang dự án ở /harbor/ và cần bản dựng sau dùng tiền tố đó.',
  'Set base to /harbor/ in vite.config.js. Stage the configuration. Commit the correction.|Đặt base thành /harbor/ trong vite.config.js. Chọn tệp cấu hình. Commit bản sửa.',
  'The configured prefix includes the repository name.|Tiền tố cấu hình có tên kho.~Vite uses it at build time.|Vite dùng giá trị này lúc dựng.',

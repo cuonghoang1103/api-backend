@@ -19,7 +19,7 @@
 "git-14-4-windows-crlf/4": {"initial":"## main\n","seen":"","result":"100755 blob 2eb8d5518beb75d92d1c1a6bfb95f30b8d64445e\trun.sh"},
 "git-moc-15/1": {"initial":"## main\n","seen":"","result":"i/lf    w/lf    attr/                 \t.gitattributes\ni/lf    w/lf    attr/                 \tbook.java\ni/lf    w/crlf  attr/text eol=lf      \tcolors.txt\n.gitattributes\nbook.java\ncolors.txt"},
 "git-15-1-ho-so-github/1": {"initial":"## main\n","seen":"","result":"# Lio\nI build small APIs.\nDemo: Harbor"},
-"git-15-2-github-pages/1": {"initial":"## main\n?? vite.config.js\n","seen":"","result":"export default { base: /harbor/ }"},
+"git-15-2-github-pages/1": {"initial":"## main\n?? vite.config.js\n","seen":"","result":"export default { base: \"/harbor/\" }"},
 "git-15-3-student-pack-codespaces/1": {"initial":"## main\n","seen":"","result":"{\"name\":\"Harbor\",\"image\":\"mcr.microsoft.com/devcontainers/base:ubuntu\"}"},
 "git-15-4-dong-gop-ma-nguon-mo/1": {"initial":"## main...origin/main\n?? fork.git/\n?? hub.git/\n","seen":"origin\tfork.git (fetch)\norigin\tfork.git (push)\nupstream\thub.git (fetch)\nupstream\thub.git (push)","result":"fork.git"},
 "git-15-4-dong-gop-ma-nguon-mo/2": {"initial":"## docs\n?? fork.git/\n?? hub.git/\n","seen":"Explain port\n\nSigned-off-by: Mira Vell <mira@vell.example>\n","result":"Mira Vell"},

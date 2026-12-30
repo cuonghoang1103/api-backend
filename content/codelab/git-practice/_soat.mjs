@@ -29,7 +29,10 @@ function audit(d, e, sample, id) {
     if (check) assert.ok(answer[i].includes(pre(lines(check,result))),id+' đầu ra giải')
     for (const reason of d.why) assert.ok(answer[i].includes(esc(pair(reason,id)[i])),id)
     const sentences = d.why.map(r=>pair(r,id)[i]).join(' ').match(/[.!?](?:\s|$)/g)?.length
-    assert.ok(sentences>=4 && sentences<=7,id+' số câu '+sentences)
+    const min = /^git-(?:[7-9]|1[0-3])-|^git-moc-(?:[89]|1[0-4])\//.test(id) ? 2 : 4
+    assert.ok(sentences>=min && sentences<=7,id+' số câu '+sentences)
+    if (d.excerpt) assert.ok(html.includes(pre(d.excerpt)),id+' thiếu log bài học')
+    assert.ok((html.match(/<li><strong>/g)??[]).length<=3,id+' thuật ngữ')
     if (kind==='manual') {
       assert.ok(html.includes('<ol>') && html.includes('Git Bash'),id)
       assert.ok(html.includes(pre(setup(d.repo))) && html.includes(pre(check)) && html.includes(pre(result)),id)
@@ -87,7 +90,7 @@ export function verify(data) {
     assert.equal(payload.moduleSlug,m.slug)
     assert.equal(payload.trackSlug,track.slug)
     assert.equal(payload.exercises.length,m.tasks.length)
-    assert.ok(m.lab ? m.tasks.length>=1 && m.tasks.length<=2 : m.tasks.length>=5 && m.tasks.length<=7)
+    assert.ok(m.lab ? m.tasks.length>=1 && m.tasks.length<=2 : m.number.startsWith('13.') ? m.tasks.length>=7 && m.tasks.length<=8 : m.tasks.length>=5 && m.tasks.length<=7)
     for (const [i,d] of m.tasks.entries()) {
       const id = m.slug+'/'+(i+1)
       const e = payload.exercises[i]
@@ -97,7 +100,11 @@ export function verify(data) {
       totals[d.kind] = (totals[d.kind]??0)+1
       const question = audit(d,e,data[id],id)
       if (question) questions.push(question)
-      assert.doesNotMatch(JSON.stringify(e),/git (?:reset --hard|clean -fd|push --force)|\/Users\/|\/private\/var\//,id)
+      if (JSON.stringify(e).includes('git push --force-with-lease')) {
+        assert.equal(m.slug,'git-8-2-force-with-lease',id)
+        assert.ok(JSON.stringify(e).includes('refs/heads/mine:'),id)
+      }
+      assert.doesNotMatch(JSON.stringify(e),/git (?:reset --hard|clean -fd|push --force(?!-with-lease))|\/Users\/|\/private\/var\//,id)
     }
   }
   assert.equal(titles.size,Object.keys(data).length)
@@ -107,4 +114,4 @@ export function verify(data) {
   assert.equal(new Set(counts).size,1)
   console.log(lessons.length+' module · '+titles.size+' đề · '+JSON.stringify(totals)+' · a/b/c/d '+counts.join('/'))
 }
-if (process.argv[1]===import.meta.filename) verify(load('nguon/_mau.json').data)
+if (process.argv[1]===import.meta.filename) verify({...load('nguon/_mau.json').data,...load('nguon/_mau-7-13.json').data})

@@ -58,6 +58,13 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 4() { return dich('Hoàn tác: lưới an toàn', 'Undo: the safety net'); },
     get 5() { return dich('Remote & GitHub', 'Remotes & GitHub'); },
     get 6() { return dich('Pull request & code review', 'Pull requests & code review'); },
+    get 7() { return dich('Quy trình nhóm, tag & phát hành', 'Team workflows, tags & releases'); },
+    get 8() { return dich('Viết lại lịch sử an toàn', 'Rewriting history safely'); },
+    get 9() { return dich('Bên dưới nắp capo: kho đối tượng', 'Under the hood: the object database'); },
+    get 10() { return dich('Kho mã lớn & quy trình nâng cao', 'Big repositories & advanced workflows'); },
+    get 11() { return dich('Nền tảng GitHub', 'The GitHub platform'); },
+    get 12() { return dich('Hook, ký commit & tự động hoá', 'Hooks, signing & automation'); },
+    get 13() { return dich('Cứu hộ & Git trong quy trình thật', 'Disaster recovery & Git in a real workflow'); },
   },
   'spring-boot-practice': {
     get 3() { return dich('Lõi Spring, nhìn từ bên trong', 'Spring core, from the inside'); },

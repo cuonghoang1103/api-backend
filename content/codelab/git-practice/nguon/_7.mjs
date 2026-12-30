@@ -1,0 +1,73 @@
+import {C,R,P,O,M,I,lines,base,branch,main,add,edit,log,status,graph,tag,list,files,title,commit,put,server,remote} from './_ca.mjs'
+const team=lines(base,branch('develop'),add('plan','next','Plan v2'),main,edit('api.txt','port=81','Fix port'))
+const back='git merge -qm "Bring fix forward" main'
+const release=lines(base,tag,add('next','draft','Preview'))
+const hot='git switch -q -c hotfix v1.0.0'
+const fix=edit('api.txt','port=81','Fix port')
+const tagged=lines(base,'git tag scratch',tag,add('guide','read','Add guide'),'git tag v1.1.0-rc1')
+const desc='git describe --tags'
+const version='git tag -a v1.1.0 -m "Guide"'
+const a=[
+R(team,graph,log+' develop..main','A missing fix|Bản sửa bị thiếu~The next release comes from develop.|Bản tiếp theo lấy từ develop.~Which work is missing there?|Việc gì còn thiếu ở đó?~Follow develop.|Lần theo develop.~Compare main.|So với main.',
+'Fix port~Plan v2~Set port~Both new commits|Cả hai commit mới',
+'Only main reaches Fix port.|Chỉ main tới Fix port.~Plan v2 is already on develop.|Plan v2 đã ở develop.~Set port is shared.|Set port dùng chung.~The two tips differ in opposite directions.|Hai đầu khác nhau ở hai chiều.',
+'You reversed the range and reported Plan v2.|Bạn đảo khoảng nên báo Plan v2.~You counted the base and overstated the gap.|Bạn tính gốc nên báo dư.'),
+C(team,graph,lines('git switch develop',back,graph),'A shared release branch|Nhánh phát hành chung~Both branches are shared and the fix must reach develop.|Cả hai nhánh dùng chung và cần đưa bản sửa tới develop.~Which plan preserves both histories?|Kế hoạch nào giữ cả hai lịch sử?~Check the receiver.|Kiểm nhánh nhận.~Keep existing IDs.|Giữ mã hiện có.',
+'Merge main into develop|Nhập main vào develop~Merge develop into main|Nhập develop vào main~Rebase shared develop|Rebase develop chung~Tag develop as fixed|Gắn thẻ đã sửa cho develop',
+'Merge adds the fix while retaining both tips.|Merge thêm bản sửa và giữ hai đầu.~The opposite direction ships Plan v2 early.|Chiều ngược phát hành Plan v2 sớm.~Rebase rewrites shared commits.|Rebase viết lại commit chung.~A tag cannot change files.|Thẻ không đổi tệp.',
+'You merged in reverse and shipped unfinished work.|Bạn nhập ngược nên gửi việc dở.~You rewrote develop and disrupted teammates.|Bạn viết lại develop nên ảnh hưởng đồng đội.'),
+O(team,graph,['git switch develop',log+' HEAD..main',back,'git show HEAD:api.txt'],graph,
+'Backport check|Kiểm bản sửa chuyển về~The shared next release lacks a fix.|Bản kế tiếp dùng chung thiếu bản sửa.~Switch to develop, inspect incoming work, merge main and check the port.|Sang develop, xem việc sắp nhận, nhập main rồi kiểm cổng.~Read from the receiver.|Đọc từ nhánh nhận.~Check after integration.|Kiểm sau khi nhập.',
+'The range shows Fix port before merging. The two-parent result keeps Plan v2 and port 81.|Khoảng hiện Fix port trước merge. Kết quả hai cha giữ Plan v2 và cổng 81.',
+'You checked the port before merging and saw 80.|Bạn kiểm cổng trước nhập nên thấy 80.~You merged first and lost the incoming preview.|Bạn nhập trước nên mất bản xem trước.'),
+M(team,['git switch develop',back,branch('feature/docs'),add('guide','start','Add guide')],lines(graph,'git show HEAD:api.txt',files),
+'A short feature branch|Nhánh tính năng ngắn~The next release needs the fix before documentation starts.|Bản kế tiếp cần bản sửa trước khi viết hướng dẫn.~Merge main into develop. Start feature/docs there and commit guide containing start as Add guide.|Nhập main vào develop. Tạo feature/docs từ đó rồi commit guide chứa start với tên Add guide.~Keep both shared histories.|Giữ hai lịch sử chung.~Branch after the merge.|Tách sau nhập.',
+'The merge includes the fix. Only feature/docs gains guide.|Merge có bản sửa. Chỉ feature/docs nhận guide.',
+'You branched from main and missed Plan v2.|Bạn tách từ main nên thiếu Plan v2.~You committed on develop and exposed the draft.|Bạn commit trên develop nên đưa bản nháp lên nhánh chung.'),
+I(team,graph,'A branching decision|Chọn quy trình~The team supports two releases simultaneously.|Nhóm hỗ trợ hai bản cùng lúc.~Why keep separate release branches?|Vì sao giữ nhánh phát hành riêng?~Consider patching old releases.|Xét vá bản cũ.~Keep shared IDs stable.|Giữ mã chung ổn định.',
+'I would keep a branch for each supported release so a patch for the older version can ship without unfinished features. Here main already has Fix port while develop has Plan v2. I would bring the fix forward through review, then test the next version as well. I would preserve the shared history so every teammate can continue from their existing commits.|Tôi giữ một nhánh cho từng bản còn hỗ trợ để vá bản cũ mà không đưa tính năng dở lên. Ở đây main có Fix port còn develop có Plan v2. Tôi sẽ đưa bản sửa về nhánh mới qua lượt duyệt rồi kiểm thử bản kế tiếp. Tôi giữ lịch sử chung để mọi người tiếp tục từ commit đang có.',
+'Separate versions.|Tách phiên bản.~Carry the fix forward.|Đưa bản sửa về nhánh mới.~Preserve shared history.|Giữ lịch sử chung.','What changes with one live version?|Nếu chỉ có một bản đang chạy thì sao?',
+'You patched one version and left the next vulnerable.|Bạn vá một bản nên bản kế tiếp vẫn lỗi.~You rewrote shared history and broke team references.|Bạn viết lại lịch sử chung nên làm lệch tham chiếu nhóm.')]
+const b=[
+R(tagged,'git for-each-ref --format="%(refname:short) %(objecttype)" refs/tags','git cat-file -t v1.0.0','Release evidence|Bằng chứng phát hành~A release label must have its own message.|Nhãn phát hành cần lời nhắn riêng.~Which tag qualifies?|Thẻ nào đạt?~Inspect object types.|Xem kiểu đối tượng.~Find tag rather than commit.|Tìm kiểu tag thay vì commit.',
+'v1.0.0~scratch~v1.1.0-rc1~All three|Cả ba','Only v1.0.0 has a tag object.|Chỉ v1.0.0 có đối tượng tag.~scratch points directly to a commit.|scratch trỏ thẳng commit.~The candidate is lightweight too.|Bản ứng viên cũng là thẻ nhẹ.~The list shows two commit entries.|Danh sách có hai mục commit.',
+'You chose scratch and lost the release message.|Bạn chọn scratch nên thiếu lời nhắn phát hành.~You judged by name and missed the lightweight candidate.|Bạn xét tên nên bỏ sót thẻ ứng viên dạng nhẹ.'),
+P(tagged,'git describe --abbrev=0','git describe --abbrev=0','Nearest release|Bản phát hành gần nhất~The current commit has a lightweight candidate tag. Its parent has annotated v1.0.0 and lightweight scratch.|Commit hiện tại có thẻ ứng viên nhẹ. Cha có v1.0.0 chú thích và scratch nhẹ.~Which name appears by default?|Tên nào hiện mặc định?~Check the tag kind.|Kiểm loại thẻ.~Observe the missing --tags flag.|Xem cờ --tags vắng mặt.',
+'v1.0.0~v1.1.0-rc1~scratch~Add guide','Describe defaults to annotated tags.|Describe mặc định dùng thẻ chú thích.~The candidate needs --tags.|Ứng viên cần --tags.~scratch is lightweight.|scratch là thẻ nhẹ.~Add guide is a subject.|Add guide là tiêu đề.',
+'You chose the nearest name and overlooked the tag type.|Bạn chọn tên gần nhất nên bỏ qua loại thẻ.~You read the subject instead of the tag.|Bạn đọc tiêu đề thay vì thẻ.'),
+O(tagged,graph,[list,version,'git cat-file -t v1.1.0','git describe --abbrev=0'],lines(list,desc),
+'Promote a candidate|Đưa ứng viên thành bản chính~The new guide is backwards compatible.|Hướng dẫn mới tương thích ngược.~List existing tags, create annotated v1.1.0, verify its type then describe the tip.|Liệt kê thẻ cũ, tạo v1.1.0 chú thích, xác minh kiểu rồi mô tả đầu nhánh.~Check available names.|Kiểm tên hiện có.~Inspect the tag object.|Xem đối tượng thẻ.',
+'The compatible addition increments MINOR. The annotated tag now identifies the tip.|Tính năng tương thích tăng MINOR. Thẻ chú thích giờ chỉ đầu nhánh.',
+'You created a lightweight tag and describe skipped it.|Bạn tạo thẻ nhẹ nên describe bỏ qua.~You verified before tagging and found no object.|Bạn xác minh trước khi gắn thẻ nên thiếu đối tượng.'),
+M(tagged,['git config versionsort.suffix -',version],lines(list,'git cat-file -t v1.1.0'),
+'Sort candidates|Xếp bản ứng viên~The candidate should precede the final tag.|Ứng viên cần đứng trước bản chính.~Set the local suffix to a hyphen. Create annotated v1.1.0 and list tags in version order.|Đặt hậu tố cục bộ là dấu gạch nối. Tạo v1.1.0 chú thích rồi liệt kê thẻ theo phiên bản.~Use versionsort.suffix.|Dùng versionsort.suffix.~Sort by version:refname.|Xếp theo version:refname.',
+'The suffix puts rc1 before the final release. Both tags still point to the guide commit.|Hậu tố đưa rc1 trước bản chính. Hai thẻ vẫn trỏ tới commit hướng dẫn.',
+'You sorted lexically and misplaced the candidate.|Bạn xếp theo chữ nên đặt sai ứng viên.~You changed global settings and affected other projects.|Bạn đổi cấu hình toàn cục nên ảnh hưởng dự án khác.'),
+C(tagged,graph,list,'A breaking change|Thay đổi phá tương thích~Version 1.0.0 is live. A proposed release removes a supported route.|Bản 1.0.0 đang chạy. Bản đề xuất bỏ tuyến được hỗ trợ.~Which stable version signals the break?|Bản ổn định nào báo thay đổi phá tương thích?~Check compatibility.|Kiểm tương thích.~Use the major field.|Dùng trường chính.',
+'2.0.0~1.1.0~1.0.1~1.0.0','Removing the route breaks clients, requiring a major bump.|Bỏ tuyến làm hỏng máy khách nên cần tăng số chính.~Minor denotes compatible additions.|Số phụ chỉ tính năng tương thích.~Patch denotes compatible fixes.|Số vá chỉ sửa lỗi tương thích.~Reusing a released version hides the break.|Dùng lại bản đã phát hành che thay đổi.',
+'You bumped patch and hid the incompatibility.|Bạn tăng số vá nên che việc mất tương thích.~You reused a label and confused deployment records.|Bạn dùng lại nhãn nên làm rối hồ sơ triển khai.')]
+const c=[
+R(release,graph,log+' v1.0.0..main','A production base|Gốc đang vận hành~The live version is v1.0.0 and Preview is unfinished.|Bản đang chạy là v1.0.0 và Preview chưa xong.~Where should a hotfix start?|Bản vá nóng nên bắt đầu từ đâu?~Locate the live tag.|Tìm thẻ đang chạy.~Exclude Preview.|Loại Preview.',
+'v1.0.0~main~HEAD~Preview','The tag identifies the shipped tree.|Thẻ xác định cây đã phát hành.~Main includes Preview.|main có Preview.~HEAD follows main.|HEAD theo main.~Preview itself adds the pending file.|Preview thêm tệp đang chờ.',
+'You branched from main and shipped a draft.|Bạn tách từ main nên gửi bản nháp.~You used HEAD and included unreleased work.|Bạn dùng HEAD nên kèm việc chưa phát hành.'),
+C(lines(release,hot,fix,main),graph,lines('git cherry-pick -x hotfix',log),'Carry a fix back|Đưa bản sửa về~Only the hotfix tip should enter shared main with its source noted.|Chỉ đầu hotfix cần vào main chung kèm nguồn.~Which command fits?|Lệnh nào phù hợp?~Keep main history.|Giữ lịch sử main.~Record the source.|Ghi nguồn.',
+'git cherry-pick -x hotfix~git merge --no-ff hotfix~git rebase hotfix~git tag hotfix2','Cherry-pick copies one patch with a source trailer.|Cherry-pick chép một bản vá kèm dòng nguồn.~Merge joins histories.|Merge nhập lịch sử.~Rebase rewrites main.|Rebase viết lại main.~Tagging changes no files.|Gắn thẻ không đổi tệp.',
+'You rebased shared main and replaced published IDs.|Bạn rebase main chung nên thay mã đã công bố.~You omitted -x and lost the source note.|Bạn bỏ -x nên thiếu ghi chú nguồn.'),
+O(release,graph,[hot,fix,'git tag -a v1.0.1 -m "Port fix"',main,'git cherry-pick -x hotfix'],graph,
+'A patch release|Bản vá phát hành~Preview must stay off the patch release.|Preview phải nằm ngoài bản vá.~Branch from the live tag, fix the port, tag the patch, return to main and copy the fix.|Tách từ thẻ đang chạy, sửa cổng, gắn thẻ bản vá, về main rồi chép bản sửa.~Start at the tag.|Bắt đầu từ thẻ.~Bring back the fix last.|Đưa bản sửa về cuối.',
+'The patch tag excludes Preview. Main gains the fix as a new commit.|Thẻ vá loại Preview. main nhận bản sửa dưới dạng commit mới.',
+'You tagged main and shipped Preview.|Bạn gắn thẻ main nên gửi Preview.~You skipped the return and left main unfixed.|Bạn bỏ bước về nên main chưa sửa.'),
+M(release,[hot,fix,'git tag -a v1.0.1 -m "Port fix"',main,'git cherry-pick -x hotfix'],lines('git ls-tree --name-only v1.0.1','git show v1.0.1:api.txt','git log -1 --format=%B',files),
+'Two release trees|Hai cây phát hành~The deployed port needs changing to 81.|Cổng triển khai cần đổi thành 81.~Create hotfix at v1.0.0 and commit Fix port. Tag v1.0.1 with a message. Apply the fix to main with its source recorded.|Tạo hotfix tại v1.0.0 và commit Fix port. Gắn thẻ v1.0.1 có lời nhắn. Áp dụng bản sửa lên main kèm nguồn.',
+'The patch release has only api.txt. Main also keeps next and the source ID.|Bản vá chỉ có api.txt. main còn giữ next và mã nguồn commit.',
+'You merged the draft into the patch and exposed next.|Bạn nhập bản nháp vào bản vá nên lộ next.~You skipped the source trailer and lost traceability.|Bạn bỏ dòng nguồn nên khó truy vết.'),
+M(release,[log+' v1.0.0..HEAD',put('VERSION','1.1.0'),put('CHANGELOG','Preview available'), 'git add VERSION CHANGELOG',commit('Release 1.1.0'),'git tag -a v1.1.0 -m "Preview"'],lines('git show v1.1.0:VERSION','git show v1.1.0:CHANGELOG',log),
+'Release notes|Ghi chú phát hành~Preview is now approved for release.|Preview đã được duyệt phát hành.~Inspect the range since v1.0.0. Commit VERSION with 1.1.0 and CHANGELOG with Preview available together as Release 1.1.0. Tag the result with an annotated v1.1.0.|Xem khoảng từ v1.0.0. Commit VERSION chứa 1.1.0 và CHANGELOG chứa Preview available cùng nhau với tên Release 1.1.0. Gắn thẻ chú thích v1.1.0 cho kết quả.',
+'The range identifies Preview. The tag contains both the release number and the notes.|Khoảng xác định Preview. Thẻ chứa cả số phiên bản và ghi chú.',
+'You tagged too early and shipped no notes.|Bạn gắn thẻ sớm nên bản phát hành thiếu ghi chú.~You split the release commit and risked a mismatched version.|Bạn tách commit phát hành nên có thể lệch phiên bản.')]
+a.splice(2,0,C(team,graph,lines('git log --oneline main..develop','git log --oneline develop..main'),
+'A release includes an unfinished feature|Bản phát hành lẫn tính năng dở~A teammate wants the port fix on the live branch today. Plan v2 is still a draft.|Đồng đội cần bản sửa cổng trên nhánh đang chạy hôm nay. Plan v2 còn là bản nháp.~Which tip should supply the release?|Đầu nào nên cấp bản phát hành?~Inspect the two ranges.|Xem hai khoảng.~Exclude the draft.|Loại bản nháp.',
+'main~develop~Set port~Plan v2',
+'Main already contains the fix.|main đã có bản sửa.~Develop includes the draft.|develop chứa bản nháp.~Set port predates the fix.|Set port có trước bản sửa.~Plan v2 is unfinished.|Plan v2 chưa xong.',
+'You released develop and included a draft.|Bạn phát hành develop nên kèm bản nháp.~You used the base and omitted the fix.|Bạn dùng gốc nên thiếu bản sửa.'))
+export default [a,b,c]

@@ -7,6 +7,7 @@ import { bi, esc, pre, c, q, ord, tinh } from '../authentication-practice/nguon/
 import { xaoTheoKhoa } from '../_chung/tracNghiem.mjs'
 
 const { data, version } = JSON.parse(readFileSync(new URL('nguon/_mau.json', import.meta.url)))
+const extraData = JSON.parse(readFileSync(new URL('nguon/_mau-7-13.json',import.meta.url))).data
 const pair = s => s.split('|||')
 const local = (s,i) => pair(s)[i] ?? s
 const both = fn => bi(fn(0), fn(1))
@@ -17,7 +18,8 @@ const label = {
 }
 const level = ['Warm-up|||Làm quen','Fluent|||Vững','On the job|||Như đi làm','Interview|||Phỏng vấn']
 const choices = lessons.flatMap(m => m.tasks.filter(t => t.options))
-const positions = xaoTheoKhoa(choices.map((_, i) => i % 4), 'git-practice-v112')
+const positions = [...xaoTheoKhoa(choices.slice(0,84).map((_,i)=>i%4),'git-practice-v112'),
+  ...xaoTheoKhoa(choices.slice(84).map((_,i)=>i%4),'git-practice-v4')]
 const rubric = (d,i) => '<ol>'+d.rubric.map(r => '<li>'+esc(local(r,i))+'</li>').join('')+'</ol>'
 const stepsHtml = (ask,i) => {
   const parts = local(ask,i).split(/(?<=\.) (?=[A-ZÀ-Ỹ])/u)
@@ -27,13 +29,22 @@ const stepsHtml = (ask,i) => {
 
 function build(m, d, n) {
   const {kind, title, story, ask, show, check, solve, options, steps, why, hints} = d
-  const {initial, seen, result} = data[m.slug + '/' + (n+1)]
+  const {initial, seen, result} = (data[m.slug + '/' + (n+1)] ?? extraData[m.slug + '/' + (n+1)])
   const rank = {read:0,predict:0,order:1,manual:m.lab?2:1,incident:2,interview:3}[kind]
   const text = (s,i) => typeof s==='string' ? local(s,i) : s[i?'vi':'en']
   const prompt = both(i => {
-    const glossary = definitions(d,i)
+    const glossary = definitions(d,i,Number(m.number.split('.')[0])).map(item=>{
+      const [term, meaning] = item.split(' · ')
+      const [name, english] = term.split(' (')
+      return '<li><strong>'+esc(i && !/^[A-Z]{2,}/.test(name)?name.toLowerCase():name)+'</strong>'+(english?' ('+esc(english):'')+': '+esc(meaning)+'</li>'
+    })
     const extra = context[m.number+'/'+(n+1)]
-    return (glossary.length?para(glossary.join(' · ')):'') + para(text(story,i)) + (extra?para(text(extra,i)):'') + (show ? pre(lines(show, seen)) : '')
+    const newer = Number(m.number.split('.')[0])>=7
+    const start = newer && !show?.includes('git status -sb') && !d.excerpt && kind!=='manual'
+      ? pre(lines('git status -sb',initial.trimEnd())) : ''
+    const taskTitle = newer ? '<h4>'+esc(text(title,i))+'</h4>' : ''
+    const source = d.excerpt ? para(i?'Log đã ghi trong bài học · Mốc 12':'Recorded lesson log · Milestone 12')+pre(d.excerpt) : ''
+    return taskTitle + (glossary.length?'<h4>'+(i?'Từ dùng trong bài':'Terms in this exercise')+'</h4><ul>\n'+glossary.join('\n')+'\n</ul>':'') + para(text(story,i)) + (extra?para(text(extra,i)):'') + source + start + (show ? pre(lines(show, seen)) : '')
   })
   const report = both(i => para(why.map(w => text(w,i)).join(' ')))
   const sample = both(i => para(i ? 'Đối chiếu trên kho mẫu' : 'Check against the sample repository') + pre(lines(check,result)))
@@ -69,7 +80,7 @@ function build(m, d, n) {
     de.moTa = both(i=>text(prompt,i)+para(text(ask,i)))
     de.giaiThich = both(i => pre(text(answer,i)) + text(explain,i))
     de.loiGiai = {'answers.md':lines(answer, ...why, check, result)}
-    de.khoiDau = {'answers.md':lines(story, show, seen, ask)}
+    de.khoiDau = {'answers.md':lines(story, d.excerpt, show, seen, ask)}
     return de
   }
   if (kind==='interview') {
@@ -103,13 +114,14 @@ if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug:'cuongthai',slug:'git-practice',name:'Git & GitHub · Luyện tập',language:'text',color:'#E65331',
     status:'PUBLISHED',capNhatMoTa:true,level:'BEGINNER',
-    description:'Chương 1–6. Đọc trạng thái, xem lịch sử, tách nhánh, hoàn tác, đồng bộ kho và duyệt pull request. Tự làm trên máy và tập trả lời phỏng vấn.',
+    description:'Chương 1–13. Từ commit đầu tiên đến quy trình nhóm, phát hành, kho lớn, tự động hoá và cứu hộ. Thực hành cục bộ và đọc log bài học.',
     modules:lessons.map(m => ({slug:m.slug,name:m.ten,level:'BEGINNER',description:m.tasks.length+' đề · '+m.tasks.map(t=>pair(t.title)[1]).join(' · ')}))
   }
   for (const m of lessons) {
     writeFileSync(new URL('nguon/'+m.slug+'.mjs',import.meta.url),
       "import { lesson } from '../_dung.mjs'\nexport default lesson(import.meta.url)\n")
   }
-  writeFileSync(new URL('_track.json',import.meta.url),JSON.stringify(track,null,2)+'\n')
+  const rows = track.modules.map(m=>'    '+JSON.stringify(m))
+  writeFileSync(new URL('_track.json',import.meta.url),JSON.stringify(track,null,2).replace(/"modules": \[[^]*?\n  \]/,'"modules": [\n'+rows.join(',\n')+'\n  ]')+'\n')
   console.log(track.modules.length+' module · '+choices.length+' câu chọn')
 }

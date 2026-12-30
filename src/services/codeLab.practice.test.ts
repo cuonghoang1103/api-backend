@@ -24,6 +24,13 @@ import {
 } from './codeLab.practice.js';
 
 describe('practiceTrackSlugFor / isPracticeCourse', () => {
+  it('FastAPI có bộ luyện riêng theo bài học', () => {
+    assert.equal(isPracticeCourse('fastapi'), true);
+    assert.equal(practiceTrackSlugFor('fastapi'), 'fastapi-practice');
+    assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === 'fastapi'), [
+      { loai: 'course', ten: 'FastAPI', courseSlug: 'fastapi', trackSlug: 'fastapi-practice' },
+    ]);
+  });
   it('Git có bộ riêng trong danh mục khoá học', () => {
     assert.equal(isPracticeCourse('git'), true);
     assert.equal(practiceTrackSlugFor('git'), 'git-practice');

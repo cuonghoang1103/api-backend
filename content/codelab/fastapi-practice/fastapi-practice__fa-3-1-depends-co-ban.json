@@ -1,0 +1,462 @@
+{
+  "trackSlug": "fastapi-practice",
+  "moduleSlug": "fa-3-1-depends-co-ban",
+  "lesson": {
+    "course": "fastapi",
+    "slug": "fa-3-1-depends-co-ban"
+  },
+  "exercises": [
+    {
+      "title": "Two stamps",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>A clerk numbers each check. Predict the two numbers on each receipt.</p><pre><code>client.get(\"/same\").json()\nclient.get(\"/new\").json()\nclient.get(\"/same\")\nclient.get(\"/same\").json()</code></pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Leave the API as it is. In <code>predict()</code> return a list of 3 values, in this order. Each call starts with a fresh app.</li>\n  <li>The grader shows your answer and the real result side by side.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhân viên đánh số từng lần kiểm. Đoán hai số trên mỗi biên nhận.</p><pre><code>client.get(\"/same\").json()\nclient.get(\"/new\").json()\nclient.get(\"/same\")\nclient.get(\"/same\").json()</code></pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ nguyên API. Trong <code>predict()</code>, trả về danh sách gồm 3 giá trị theo thứ tự dưới đây. Mỗi lần gọi bắt đầu với ứng dụng mới.</li>\n  <li>Máy chấm hiện lần lượt dự đoán của bạn và kết quả gọi API thật.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "predict() → [200, 404]",
+          "output": "200, 404",
+          "explanation": "Example format for two status codes.|||Ví dụ cách ghi hai mã HTTP."
+        }
+      ],
+      "hintsJson": [
+        "Look for use_cache on the second parameter.|||Tìm use_cache ở tham số thứ hai.",
+        "Read the last part of each call to see what to record.|||Đọc phần cuối mỗi lời gọi để biết cần ghi mã HTTP hay một giá trị trong câu trả lời."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef stamp():\n    return next(numbers)\n\n@app.get(\"/same\")\ndef same(a=Depends(stamp), b=Depends(stamp)):\n    return [a, b]\n\n@app.get(\"/new\")\ndef new(a=Depends(stamp), b=Depends(stamp, use_cache=False)):\n    return [a, b]\n\n\ndef predict():\n    return []\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef stamp():\n    return next(numbers)\n\n@app.get(\"/same\")\ndef same(a=Depends(stamp), b=Depends(stamp)):\n    return [a, b]\n\n@app.get(\"/new\")\ndef new(a=Depends(stamp), b=Depends(stamp, use_cache=False)):\n    return [a, b]\n\n\ndef predict():\n    return [[1, 1], [1, 2], [2, 2]]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second call in new bypasses the cache. A new request gets a new stamp.</p>",
+      "solutionExplanationHtmlVi": "<p>Tham số thứ hai trong new bỏ qua cache. Yêu cầu mới nhận số mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Chạy bằng python try_api.py trong thư mục chứa main.py.\nDùng TestClient thông thường của FastAPI với httpx. Cần fastapi[standard] và httpx.\nRun python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.get(\"/same\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/same\").json()",
+              "vi": "client.get(\"/same\").json()"
+            },
+            "goi": "[predict()[0], actual]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nactual = client.get(\"/same\").json()",
+            "mongDoi": "[[1, 1], [1, 1]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/new\").json()",
+              "vi": "client.get(\"/new\").json()"
+            },
+            "goi": "[predict()[1], actual]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nactual = client.get(\"/new\").json()",
+            "mongDoi": "[[1, 2], [1, 2]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/same\")\nclient.get(\"/same\").json()",
+              "vi": "client.get(\"/same\")\nclient.get(\"/same\").json()"
+            },
+            "goi": "[predict()[2], actual]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nclient.get(\"/same\")\nactual = client.get(\"/same\").json()",
+            "mongDoi": "[[2, 2], [2, 2]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Shared dependencies run once per request.|||Dependency dùng chung chạy một lần mỗi yêu cầu."
+        },
+        {
+          "loi": "The cache ends with the request.|||Cache hết hiệu lực sau mỗi yêu cầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Find a frame",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>A frame shop has two screens for the same stock. Both need the same lookup.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>find(code)</code> with Depends in <code>size</code> at <code>GET /frames/{code}</code> and <code>cost</code> at <code>GET /frames/{code}/cost</code>. Return 200 <code>{\"size\":…}</code> or <code>{\"cost\":…}</code> from stock. Missing codes get 404 <code>{\"detail\":\"missing\"}</code> on both.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /frames/A</code> and expect 200 with <code>{\"size\":20}</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm đóng khung có hai màn hình xem cùng một kho. Cả hai cần dùng chung phép tra cứu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>find(code)</code> qua Depends trong <code>size</code> ở <code>GET /frames/{code}</code> và <code>cost</code> ở <code>GET /frames/{code}/cost</code>. Trả 200 <code>{\"size\":…}</code> hoặc <code>{\"cost\":…}</code> từ stock. Thiếu mã trả 404 <code>{\"detail\":\"missing\"}</code> ở cả hai.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /frames/A</code> và xem mã 200 cùng nội dung <code>{\"size\":20}</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.get(\"/frames/A\")",
+          "output": "[200, {'size': 20}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "FastAPI passes the path code to find.|||FastAPI truyền mã trên đường dẫn vào find.",
+        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\nstock = {\"A\": {\"size\": 20, \"cost\": 9}, \"B\": {\"size\": 30, \"cost\": 15}}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\n\nstock = {\"A\": {\"size\": 20, \"cost\": 9}, \"B\": {\"size\": 30, \"cost\": 15}}\n\ndef find(code: str):\n    if code not in stock:\n        raise HTTPException(404, \"missing\")\n    return stock[code]\n\n@app.get(\"/frames/{code}\")\ndef size(row=Depends(find)):\n    return {\"size\": row[\"size\"]}\n\n@app.get(\"/frames/{code}/cost\")\ndef cost(row=Depends(find)):\n    return {\"cost\": row[\"cost\"]}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A single lookup handles both refusals. The test can replace that lookup.</p>",
+      "solutionExplanationHtmlVi": "<p>Một phép tra cứu xử lý cả hai trường hợp từ chối. Bài kiểm có thể thay hàm tra cứu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Chạy bằng python try_api.py trong thư mục chứa main.py.\nDùng TestClient thông thường của FastAPI với httpx. Cần fastapi[standard] và httpx.\nRun python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.get(\"/frames/A\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/frames/A\")",
+              "vi": "client.get(\"/frames/A\")"
+            },
+            "goi": "show(client.get(\"/frames/A\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'size': 20}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/frames/B/cost\")",
+              "vi": "client.get(\"/frames/B/cost\")"
+            },
+            "goi": "show(client.get(\"/frames/B/cost\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'cost': 15}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/frames/C\")",
+              "vi": "client.get(\"/frames/C\")"
+            },
+            "goi": "show(client.get(\"/frames/C\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[404, {'detail': 'missing'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/frames/C/cost\")",
+              "vi": "client.get(\"/frames/C/cost\")"
+            },
+            "goi": "show(client.get(\"/frames/C/cost\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[404, {'detail': 'missing'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "app.dependency_overrides[find] = lambda: {\"size\":25}\nclient.get(\"/frames/A\")",
+              "vi": "app.dependency_overrides[find] = lambda: {\"size\":25}\nclient.get(\"/frames/A\")"
+            },
+            "goi": "show(client.get(\"/frames/A\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\napp.dependency_overrides[find] = lambda: {\"size\":25}",
+            "mongDoi": "[200, {'size': 25}]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Pass the function itself.|||Truyền chính hàm đó."
+        },
+        {
+          "loi": "Use the requested code.|||Dùng mã khách hỏi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The bakery batch",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>The oven and the packing desk must print the same batch number on one order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use <code>batch()</code> as a dependency of <code>oven</code> and <code>box</code>. Inject both into <code>ticket</code> for <code>GET /ticket</code>. Return 200 <code>{\"oven\":n,\"box\":n}</code>. Use the supplied counter exactly once per request, beginning at 1.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /ticket</code> and expect 200 with <code>{\"oven\":1,\"box\":1}</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lò nướng và quầy đóng gói phải in cùng số mẻ cho một đơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng <code>batch()</code> làm dependency của <code>oven</code> và <code>box</code>. Nhận cả hai qua Depends trong <code>ticket</code> cho <code>GET /ticket</code>. Trả 200 <code>{\"oven\":n,\"box\":n}</code>. Dùng bộ đếm cho sẵn đúng một lần mỗi yêu cầu, bắt đầu từ 1.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /ticket</code> và xem mã 200 cùng nội dung <code>{\"oven\":1,\"box\":1}</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.get(\"/ticket\")",
+          "output": "[200, {'oven': 1, 'box': 1}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Both branches should depend on the same callable.|||Hai nhánh cần dùng cùng một hàm.",
+        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\nnumbers = count(1)\n\ndef batch():\n    return next(numbers)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import Depends\nfrom itertools import count\n\nnumbers = count(1)\n\ndef batch():\n    return next(numbers)\n\ndef oven(n=Depends(batch)):\n    return n\n\ndef box(n=Depends(batch)):\n    return n\n\n@app.get(\"/ticket\")\ndef ticket(a=Depends(oven), b=Depends(box)):\n    return {\"oven\": a, \"box\": b}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>FastAPI resolves the tree once per request and shares the result at the leaf.</p>",
+      "solutionExplanationHtmlVi": "<p>FastAPI giải cây phụ thuộc theo từng yêu cầu và chia sẻ kết quả ở nút lá.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Chạy bằng python try_api.py trong thư mục chứa main.py.\nDùng TestClient thông thường của FastAPI với httpx. Cần fastapi[standard] và httpx.\nRun python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.get(\"/ticket\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/ticket\")",
+              "vi": "client.get(\"/ticket\")"
+            },
+            "goi": "show(client.get(\"/ticket\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'oven': 1, 'box': 1}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/ticket\")\nclient.get(\"/ticket\")",
+              "vi": "client.get(\"/ticket\")\nclient.get(\"/ticket\")"
+            },
+            "goi": "show(client.get(\"/ticket\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nclient.get(\"/ticket\")",
+            "mongDoi": "[200, {'oven': 2, 'box': 2}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "app.dependency_overrides[batch] = lambda: 42\nclient.get(\"/ticket\")",
+              "vi": "app.dependency_overrides[batch] = lambda: 42\nclient.get(\"/ticket\")"
+            },
+            "goi": "show(client.get(\"/ticket\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\napp.dependency_overrides[batch] = lambda: 42",
+            "mongDoi": "[200, {'oven': 42, 'box': 42}]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling batch directly bypasses the cache.|||Gọi batch trực tiếp sẽ bỏ qua cache."
+        },
+        {
+          "loi": "Do not disable caching.|||Đừng tắt cache."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An open side door",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>A workshop adds a second staff route and forgets the badge check. Protect the whole router.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep <code>tools</code> and <code>parts</code> at <code>GET /staff/tools</code> and <code>GET /staff/parts</code>. Require header <code>X-Badge: blue</code> on both through router dependencies. Missing or wrong gets 401 <code>{\"detail\":\"badge\"}</code>. Success returns 200 <code>{\"count\":4}</code> or <code>{\"count\":9}</code>. Leave <code>/docs</code> open.</li>\n  <li>Expose the FastAPI app as <code>app</code> in <code>main.py</code>. Use JSON for the data. The grader shows the status and body, or the field paths for a standard 422.</li>\n  <li>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</li>\n  <li>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /staff/tools</code> with <code>X-Badge: blue</code> and expect 200 <code>{\"count\":4}</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xưởng thêm đường thứ hai cho nhân viên rồi quên kiểm thẻ. Khóa cả router.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ <code>tools</code> và <code>parts</code> ở <code>GET /staff/tools</code> và <code>GET /staff/parts</code>. Dùng dependency của router để đòi header <code>X-Badge: blue</code> ở cả hai. Thiếu hoặc sai nhận 401 <code>{\"detail\":\"badge\"}</code>. Thành công trả 200 <code>{\"count\":4}</code> hoặc <code>{\"count\":9}</code>. Giữ <code>/docs</code> mở.</li>\n  <li>Trong <code>main.py</code>, đặt tên ứng dụng FastAPI là <code>app</code>. Dữ liệu dùng JSON. Máy chấm hiện mã HTTP và phần thân. Với lỗi 422 mặc định, bạn sẽ thấy danh sách vị trí sai.</li>\n  <li>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</li>\n  <li>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /staff/tools</code> với <code>X-Badge: blue</code> để thấy 200 <code>{\"count\":4}</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.get(\"/staff/tools\", headers={\"X-Badge\":\"blue\"})",
+          "output": "[200, {'count': 4}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "The router can run a check without passing its result to a route.|||Router có thể chạy phép kiểm mà không truyền kết quả cho hàm xử lý.",
+        "Try the first call, then change one input at a time.|||Thử lời gọi đầu tiên rồi thay từng giá trị đầu vào để xem kết quả đổi ở đâu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter, Depends, Header, HTTPException\n\ndef check(x_badge: str | None = Header(None)):\n    if x_badge != \"blue\":\n        raise HTTPException(401, \"badge\")\n\nstaff = APIRouter(prefix=\"/staff\")\n\n@staff.get(\"/tools\")\ndef tools():\n    return {\"count\": 4}\n\n@staff.get(\"/parts\")\ndef parts():\n    return {\"count\": 9}\n\napp.include_router(staff)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nfrom fastapi import APIRouter, Depends, Header, HTTPException\n\ndef check(x_badge: str | None = Header(None)):\n    if x_badge != \"blue\":\n        raise HTTPException(401, \"badge\")\n\nstaff = APIRouter(prefix=\"/staff\", dependencies=[Depends(check)])\n\n@staff.get(\"/tools\")\ndef tools():\n    return {\"count\": 4}\n\n@staff.get(\"/parts\")\ndef parts():\n    return {\"count\": 9}\n\napp.include_router(staff)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A router dependency applies to every attached operation. The docs are outside that router.</p>",
+      "solutionExplanationHtmlVi": "<p>Dependency của router áp dụng cho mọi thao tác trong nhóm. Trang tài liệu nằm ngoài nhóm này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Chạy bằng python try_api.py trong thư mục chứa main.py.\nDùng TestClient thông thường của FastAPI với httpx. Cần fastapi[standard] và httpx.\nRun python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.get(\"/staff/tools\", headers={\"X-Badge\":\"blue\"})\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/staff/tools\", headers={\"X-Badge\":\"blue\"})",
+              "vi": "client.get(\"/staff/tools\", headers={\"X-Badge\":\"blue\"})"
+            },
+            "goi": "show(client.get(\"/staff/tools\", headers={\"X-Badge\":\"blue\"}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'count': 4}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/staff/parts\", headers={\"X-Badge\":\"blue\"})",
+              "vi": "client.get(\"/staff/parts\", headers={\"X-Badge\":\"blue\"})"
+            },
+            "goi": "show(client.get(\"/staff/parts\", headers={\"X-Badge\":\"blue\"}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'count': 9}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/staff/tools\")",
+              "vi": "client.get(\"/staff/tools\")"
+            },
+            "goi": "show(client.get(\"/staff/tools\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[401, {'detail': 'badge'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/staff/parts\", headers={\"X-Badge\":\"red\"})",
+              "vi": "client.get(\"/staff/parts\", headers={\"X-Badge\":\"red\"})"
+            },
+            "goi": "show(client.get(\"/staff/parts\", headers={\"X-Badge\":\"red\"}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[401, {'detail': 'badge'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/docs\").status_code",
+              "vi": "client.get(\"/docs\").status_code"
+            },
+            "goi": "client.get(\"/docs\").status_code",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "200"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Protect both routes.|||Bảo vệ cả hai đường."
+        },
+        {
+          "loi": "A missing header should reach the check.|||Thiếu header vẫn phải vào hàm kiểm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

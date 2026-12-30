@@ -1,0 +1,139 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "fastapi-practice",
+  "name": "FastAPI: bài luyện chấm thật",
+  "language": "python",
+  "color": "#009688",
+  "docsUrl": "https://fastapi.tiangolo.com",
+  "status": "PUBLISHED",
+  "level": "BEGINNER",
+  "description": "Luyện cùng khoá FastAPI từ Mục 0 đến Chương 3. Đọc mã, đoán câu trả lời, viết API và sửa lỗi. Máy chấm gọi ứng dụng ngay trong trình duyệt bằng Python. Bạn có thể tải mã về để chạy lại trong VS Code.",
+  "modules": [
+    {
+      "slug": "fa-0-8-bat-dau-tai-day",
+      "name": "0.8 Why FastAPI",
+      "level": "BEGINNER",
+      "description": "Bảng giờ phà · Biển báo ở sân băng"
+    },
+    {
+      "slug": "fa-0-9-bat-dau-khi-khong-co",
+      "name": "0.9 Checking input",
+      "level": "BEGINNER",
+      "description": "Hóa đơn ở tiệm may · Sơn cho sân khấu"
+    },
+    {
+      "slug": "fa-0-1-cai-dat",
+      "name": "0.1 First server",
+      "level": "BEGINNER",
+      "description": "Gõ nhầm cửa · Màn hình lò gốm · Thử liên lạc với đài · Nhầm công tắc"
+    },
+    {
+      "slug": "fa-0-2-cau-truc-du-an",
+      "name": "0.2 Project layout",
+      "level": "BEGINNER",
+      "description": "Hai lần thêm tiền tố · Quầy bánh mì · Thuê xuồng · Công tắc ở xưởng mộc"
+    },
+    {
+      "slug": "fa-1-1-path-query",
+      "name": "1.1 Path and query",
+      "level": "BEGINNER",
+      "description": "Ghế tên free · Chìa khóa tủ đồ · Phiếu trực ca · Kệ sách trống"
+    },
+    {
+      "slug": "fa-1-2-pydantic-model",
+      "name": "1.2 Request bodies",
+      "level": "BEGINNER",
+      "description": "Máy tính bảng ở tiệm hoa · Báo giá vé · Phiếu sửa máy · Chuông báo im lặng"
+    },
+    {
+      "slug": "fa-1-3-response-model",
+      "name": "1.3 Response models",
+      "level": "BEGINNER",
+      "description": "Danh sách tập dượt · Mục lục công khai · Bảng cây giống · Điểm bị thiếu"
+    },
+    {
+      "slug": "fa-1-4-http-status",
+      "name": "1.4 HTTP status",
+      "level": "BEGINNER",
+      "description": "Cổng xoay bị hỏng · Tủ đồ mới · Hủy buổi tập · Một dạng báo lỗi"
+    },
+    {
+      "slug": "fa-1-5-openapi-versioning",
+      "name": "1.5 OpenAPI and versions",
+      "level": "BEGINNER",
+      "description": "Lỗi vắng trong tài liệu · Ứng dụng xem gió · Hai đời máy đọc điện · Hải đồ thất lạc"
+    },
+    {
+      "slug": "fa-1-6-def-hay-async",
+      "name": "1.6 def or async def",
+      "level": "BEGINNER",
+      "description": "Trạm nghe · Tín hiệu đến chậm · Hai cảm biến · Máy quét làm chậm cả quầy"
+    },
+    {
+      "slug": "fa-1-7-lab",
+      "name": "1.7 Lab: HTTP contracts",
+      "level": "INTERMEDIATE",
+      "description": "Kho nhạc cụ · Thẻ lên tàu"
+    },
+    {
+      "slug": "fa-2-1-validator",
+      "name": "2.1 Validators",
+      "level": "BEGINNER",
+      "description": "Tấm biển đồng · Mã tủ hồ sơ · Khung giờ tập · Dòng chú thích rỗng"
+    },
+    {
+      "slug": "fa-2-2-kieu-nang-cao",
+      "name": "2.2 Advanced types",
+      "level": "BEGINNER",
+      "description": "Cân ở chợ · Liên kết phòng tranh · Sổ kính thiên văn · Nhầm quầy nhận hàng"
+    },
+    {
+      "slug": "fa-2-3-settings",
+      "name": "2.3 Settings",
+      "level": "BEGINNER",
+      "description": "Đổi cỡ trang · Giới hạn lò nung · Ba nguồn cấu hình · Khóa lọt vào nhật ký"
+    },
+    {
+      "slug": "fa-2-4-serialize-json",
+      "name": "2.4 Serialization",
+      "level": "BEGINNER",
+      "description": "Ghi chú trống · Biên lai có phần lẻ · Mã cuộn phim dài · Số phòng biến mất"
+    },
+    {
+      "slug": "fa-2-5-lab",
+      "name": "2.5 Lab: safe updates",
+      "level": "INTERMEDIATE",
+      "description": "Phiếu may đo · Hóa đơn thuê máy"
+    },
+    {
+      "slug": "fa-3-1-depends-co-ban",
+      "name": "3.1 Dependencies",
+      "level": "BEGINNER",
+      "description": "Hai con dấu · Tìm khung tranh · Mẻ bánh mới · Cửa phụ bỏ ngỏ"
+    },
+    {
+      "slug": "fa-3-2-db-session-dep",
+      "name": "3.2 Session lifetime",
+      "level": "BEGINNER",
+      "description": "Chìa khóa chưa trả · Kính hiển vi dùng chung · Chuông đóng cửa · Biên nhận sai"
+    },
+    {
+      "slug": "fa-3-3-auth-dep",
+      "name": "3.3 Access checks",
+      "level": "BEGINNER",
+      "description": "Thẻ vào phòng thu · Thẻ nhân viên · Lịch trực bếp · Bản thu riêng"
+    },
+    {
+      "slug": "fa-3-4-dep-nang-cao",
+      "name": "3.4 Callable dependencies",
+      "level": "BEGINNER",
+      "description": "Cân ở quầy tái chế · Cổng có giới hạn · Mở cửa đài quan sát · Đồng hồ không nghe bài kiểm"
+    },
+    {
+      "slug": "fa-3-5-lab",
+      "name": "3.5 Lab: session and access",
+      "level": "INTERMEDIATE",
+      "description": "Quầy phục trang · Chuyển sách giữa kệ"
+    }
+  ]
+}

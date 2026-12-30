@@ -30,6 +30,28 @@ const WF: ModuleToc[] = [
 ];
 
 describe('soChuongCuaModule', () => {
+  it('FastAPI nối cả bài mở đầu và ba chương đầu với khoá học', () => {
+    const track = 'fastapi-practice';
+    const ml = dungMucLuc(track, [
+      mod(0, 'fa-0-8-bat-dau-tai-day', '0.8 Why FastAPI'),
+      mod(1, 'fa-0-1-cai-dat', '0.1 First server'),
+      mod(2, 'fa-1-1-path-query', '1.1 Path and query'),
+      mod(3, 'fa-2-1-validator', '2.1 Validators'),
+      mod(4, 'fa-3-1-depends-co-ban', '3.1 Dependencies'),
+    ]);
+    assert.equal(duongBaiHoc(track, 'fa-0-1-cai-dat'), '/code-lab/fastapi-practice?bai=fa-0-1-cai-dat&khoa=fastapi');
+    assert.deepEqual(ml.nhom.map(g => g.ten), [
+      'Mục 0 — Vì sao FastAPI', 'Chương 1 — Routing và Pydantic căn bản',
+      'Chương 2 — Pydantic v2 đào sâu', 'Chương 3 — Dependency Injection',
+    ]);
+    datNgonDich('en');
+    try {
+      assert.equal(tenChuong(track, 0), 'Section 0 — Why FastAPI');
+      assert.equal(tenChuong(track, 3), 'Chapter 3 — Dependency injection');
+    } finally {
+      datNgonDich('vi');
+    }
+  });
   it('Docker nối bài học và nhóm theo ba chương', () => {
     assert.equal(KHOA_CUA_TRACK['docker-practice'], 'docker');
     const ml = dungMucLuc('docker-practice', [

@@ -33,6 +33,7 @@ import { codeLabApi } from '@/lib/code-lab-api';
 import type { CodeBlock } from '@/types/code-lab';
 import { useDich } from '@/lib/useDich';
 import { chuMayChu } from '@/lib/dich';
+import { taoZip, taiVe } from './zipNho';
 
 export interface WorkspaceFlavor {
   /** NetBeans wording: "class" and "package" instead of "file" and "folder". */
@@ -88,6 +89,8 @@ const baseOf = (path: string) => path.slice(path.lastIndexOf('/') + 1);
 
 interface Props {
   files: CodeBlock[];
+  /** Tệp đi kèm khi tải bài FastAPI về chạy với TestClient thông thường. */
+  tepDe?: Record<string, string>;
   onChange: (files: CodeBlock[]) => void;
   exerciseId: number;
   trackSlug: string;
@@ -99,7 +102,7 @@ interface Props {
   compact?: boolean;
 }
 
-export function Workspace({ files, onChange, exerciseId, trackSlug, language, projectName, editorHeight = 320, compact = false }: Props) {
+export function Workspace({ files, tepDe, onChange, exerciseId, trackSlug, language, projectName, editorHeight = 320, compact = false }: Props) {
   const tr = useDich();
   const flavor = useMemo(() => flavorFor(trackSlug, language), [trackSlug, language]);
   const [active, setActive] = useState(0);
@@ -167,6 +170,13 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
   const exportZip = async () => {
     setBusy('zip');
     try {
+      if (trackSlug === 'fastapi-practice' && tepDe) {
+        const supplied = Object.entries(tepDe)
+          .filter(([name]) => name !== 'caller.py' && name !== 'probe.py' && !files.some(f => f.name === name))
+          .map(([name, code]) => ({ name, code }));
+        taiVe(taoZip([...files, ...supplied]), `${projectName}.zip`);
+        return;
+      }
       const res = await codeLabApi.exportWorkspace(exerciseId, files, projectName);
       const url = URL.createObjectURL(new Blob([res.data as BlobPart], { type: 'application/zip' }));
       const a = document.createElement('a');

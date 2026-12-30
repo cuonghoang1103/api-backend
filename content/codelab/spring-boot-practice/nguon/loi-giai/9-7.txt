@@ -1,0 +1,45 @@
+=== 97-1
+[vi]
+Chỉ test `guest` đỏ: khách gọi `/catalogue` nhận 401 thay vì 200. Bốn ca về phiếu đã xanh, nên đừng đụng tới chúng. Trong chuỗi filter, dòng của `/catalogue` đang là `authenticated()`.
+
+Đổi thành `permitAll()`. `anyRequest().authenticated()` giữ nguyên ở cuối để mọi đường khác, kể cả đường bạn thêm sau này, mặc định đóng.
+[code]
+**Chạy tay** năm yêu cầu: `/catalogue` không token khớp quy tắc đầu, 200 `Mic`. `/loans/1` không token: 401. Token `bad`: decoder ném `BadJwtException`, 401. Token `demo` là U1: phiếu 1 trả 200, phiếu 2 của U2 trả 403.
+
+**Sửa nhầm:** đổi `anyRequest()` sang `permitAll()`. `guest` xanh, nhưng khách gọi phiếu sẽ lọt tới controller với `user` là `null`, nổ lỗi thay vì nhận 401. Mở đúng đường cần mở, không mở cả nhà.
+
+Hai tầng kiểm ở đây khác nhau: filter hỏi "bạn đã đăng nhập chưa", `Api` hỏi "phiếu này của bạn không". Decoder trong bài chỉ so chuỗi `demo` để test chạy được; ứng dụng thật phải xác minh chữ ký.
+
+[en]
+Only the `guest` test is red: a guest calling `/catalogue` gets 401 instead of 200. The four ticket cases are already green, so leave them alone. In the filter chain the `/catalogue` line says `authenticated()`.
+
+Change it to `permitAll()`. Keep `anyRequest().authenticated()` at the end so every other path, including ones you add later, is closed by default.
+[code]
+**Trace** the five requests: `/catalogue` without a token matches the first rule, 200 `Mic`. `/loans/1` without a token: 401. Token `bad`: the decoder throws `BadJwtException`, 401. Token `demo` is U1: ticket 1 returns 200, ticket 2 owned by U2 returns 403.
+
+**Wrong fix:** changing `anyRequest()` to `permitAll()`. `guest` turns green, but an anonymous ticket request then reaches the controller with a `null` user and blows up instead of getting 401. Open the one path that needs it, not the whole house.
+
+Two layers check different things: the filter asks "are you signed in", `Api` asks "is this ticket yours". The decoder here only compares the string `demo` so tests can run; a real application must verify signatures.
+
+=== m10-1
+[vi]
+Test `other` mong 403 mà nhận 200: U1 đọc được phiếu 2 của U2. Đăng nhập vẫn làm đúng việc của nó (thiếu token là 401). Lỗ hổng ở bước sau, nơi điều kiện từ chối viết là `if (false)` nên không bao giờ chạy.
+
+So chủ phiếu với người gọi: `if (!owner.equals(user.getName()))` thì trả 403.
+[code]
+**Chạy tay:** token `demo` cho danh tính U1. `/loans/1`: chủ là U1, khớp, 200 `Mic`. `/loans/2`: chủ là U2, khác, 403. Không token thì filter chặn trước, controller không chạy, 401. `/catalogue` vẫn công khai.
+
+**Sửa nhầm:** `if (id != 1)`. Cả năm test xanh, nhưng U2 không đọc được phiếu của chính mình và quyền bị buộc vào con số chứ không vào con người. Test chỉ có một người dùng nên không bắt được; muốn bắt phải thêm ca U2 đọc phiếu 2.
+
+Lỗi này có tên IDOR: đổi số trên URL là xem được dữ liệu người khác. Phép so phải lấy người gọi từ `Principal`, đừng nhận từ tham số hay header tự khai. Với dữ liệu thật, truy vấn kiểu `findByIdAndOwner` khiến việc quên kiểm khó xảy ra hơn.
+
+[en]
+The `other` test expects 403 and gets 200: U1 reads U2's ticket 2. Authentication still does its job (no token gives 401). The hole comes after, where the refusal is written as `if (false)` and never runs.
+
+Compare the owner with the caller: `if (!owner.equals(user.getName()))` return 403.
+[code]
+**Trace:** token `demo` yields identity U1. `/loans/1`: owned by U1, match, 200 `Mic`. `/loans/2`: owned by U2, mismatch, 403. Without a token the filter stops the request before the controller, 401. `/catalogue` stays public.
+
+**Wrong fix:** `if (id != 1)`. All five tests pass, but U2 cannot read their own ticket and permission is tied to a number rather than a person. The tests use one user and miss it; add a case where U2 reads ticket 2.
+
+This flaw is called IDOR: change the number in the URL and see someone else's data. Take the caller from `Principal`, never from a self-declared parameter or header. With real data a query such as `findByIdAndOwner` makes forgetting the check much harder.

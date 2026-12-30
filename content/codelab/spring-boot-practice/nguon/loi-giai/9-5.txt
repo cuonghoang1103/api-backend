@@ -1,0 +1,94 @@
+=== 95-1
+[vi]
+R1 đã đổi lấy R2 thì R1 không nên xuất hiện lần nữa. Nó xuất hiện lại nghĩa là có **hai** nơi đang giữ cùng một thẻ: hoặc máy gửi lặp, hoặc ai đó đã chép được. Quầy không phân biệt được bên nào là thật, nên theo chính sách huỷ cả họ. R2 cũng mất hiệu lực: **Không**.
+
+- **Có**: chỉ từ chối R1 thì nếu kẻ trộm đã đổi trước và đang giữ R2, hắn tiếp tục dùng thoải mái.
+- **Chỉ khi hết hạn**: thu hồi có tác dụng ngay, không đợi hạn.
+- **Tự tạo R3**: phát thẻ mới cho một yêu cầu đáng ngờ là trao thêm quyền.
+
+Cái giá: người dùng thật phải đăng nhập lại, kể cả khi chỉ do mạng chập chờn làm yêu cầu bị gửi đôi. Vì vậy phía client nên bảo đảm mỗi lúc chỉ một lệnh đổi token đang chạy.
+
+[en]
+Once R1 has been exchanged for R2, R1 should never appear again. If it does, **two** places hold the same token: either a client sent twice or someone copied it. The desk cannot tell which is genuine, so by policy it revokes the whole family. R2 dies too: **No**.
+
+- **Yes**: rejecting R1 alone lets a thief who exchanged it first carry on happily with R2.
+- **Only when expired**: revocation takes effect at once, without waiting.
+- **Issue R3**: handing a new token to a suspicious request grants even more.
+
+The cost: the genuine user has to sign in again, even when a flaky network merely duplicated a request. So a client should keep only one refresh call in flight at a time.
+
+=== 95-2
+[vi]
+Giữ một biến: số token đang có hiệu lực, bắt đầu là 1. Mỗi số đọc vào rơi vào một trong ba trường hợp: **đúng** số hiện tại thì đổi (tăng 1); **nhỏ hơn** thì là thẻ cũ dùng lại, thu hồi và dừng ngay; **lớn hơn** thì chưa từng phát, mô hình bỏ qua.
+[code]
+**Chạy tay** `1 2 1`: 1 khớp, lên 2; 2 khớp, lên 3; 1 < 3, `REVOKED`. `1 2` in 3. `9 1`: 9 bị bỏ qua, 1 khớp, in 2. `1 1` in `REVOKED`.
+
+Điểm then chốt là `break`. Nếu chỉ đặt cờ mà vẫn chạy tiếp, hoặc ghi đè `state` ở cuối vòng, một họ đã huỷ lại "sống lại". Bỏ qua số cũ thay vì thu hồi thì ca đầu in `3`, đúng thứ kẻ dùng thẻ trộm mong muốn.
+
+Trong hệ thống thật, "so số hiện tại rồi tăng" phải là một thao tác nguyên tử ở CSDL, ví dụ `UPDATE ... WHERE used = false` rồi xem số dòng. Đọc rồi mới ghi thì hai yêu cầu cùng gửi R1 có thể đều được cấp R2.
+
+[en]
+Keep one variable: the number of the currently valid token, starting at 1. Each number read falls into one of three cases: **equal** to current, rotate (add 1); **smaller**, an old token reused, revoke and stop at once; **larger**, never issued, which this model ignores.
+[code]
+**Trace** `1 2 1`: 1 matches, now 2; 2 matches, now 3; 1 < 3, `REVOKED`. `1 2` prints 3. `9 1`: 9 is ignored, 1 matches, print 2. `1 1` prints `REVOKED`.
+
+The key is the `break`. Merely setting a flag and continuing, or overwriting `state` after the loop, brings a revoked family back to life. Ignoring old numbers instead of revoking prints `3` for the first input, just what a thief would like.
+
+In a real system "compare then advance" must be one atomic database operation, for example `UPDATE ... WHERE used = false` followed by checking the row count. Reading first and writing later lets two requests carrying R1 both receive an R2.
+
+=== 95-3
+[vi]
+Câu đánh dấu thu hồi đã chạy, nhưng chưa commit. Cùng giao dịch đó ném `RuntimeException`, Spring mặc định rollback, và lệnh thu hồi bị hoàn tác cùng mọi thứ khác. Cờ **không** còn.
+
+- **Có**: đúng khi giao dịch commit, như trường hợp đối chiếu. "Đã chạy câu UPDATE" chưa phải "đã lưu".
+- **Tự gia hạn**: rollback không phát sinh hành động mới nào.
+- **Tuỳ tên**: tên phương thức hay tên lớp không đổi luật rollback.
+
+Đây là lỗi an ninh rất dễ lọt: phát hiện thẻ bị dùng lại, thu hồi cả họ, rồi ném ngoại lệ để trả 401. Người dùng thấy 401 nên mọi thứ trông đúng, còn thẻ trộm vẫn sống. Sửa bằng cách commit việc thu hồi ở giao dịch riêng (một bean khác với `REQUIRES_NEW`), khai `noRollbackFor`, hoặc trả kết quả rồi ném ở bên ngoài. Test phải đọc lại CSDL sau lời từ chối.
+
+[en]
+The revoking statement ran, but it was not committed. The same transaction then throws a `RuntimeException`, Spring rolls back by default, and the revocation is undone along with everything else. The flag is **gone**: No.
+
+- **Yes** holds when the transaction commits, as in the comparison case. "The UPDATE ran" is not "it was saved".
+- **Renews itself**: a rollback starts no new action.
+- **Depends on the name**: method or class names do not change rollback rules.
+
+This security bug slips through easily: detect a reused token, revoke the family, then throw to answer 401. The caller sees 401 so all looks well, while the stolen token survives. Fix it by committing the revocation separately (another bean with `REQUIRES_NEW`), declaring `noRollbackFor`, or returning a result and throwing outside. The test must reread the database after the refusal.
+
+=== 95-4
+[vi]
+Đề hỏi số token **cần đổi**, không phải số token của họ đó. Token đã `R` thì không còn gì để đổi. Vậy điều kiện là đúng họ **và** đang `A`, gộp lại thành một phép so chuỗi: phần tử bằng `họ:A`.
+[code]
+**Chạy tay** `X X:A X:R Y:A`: cần tìm `X:A`, chỉ có một, in 1. `X:R` đã thu hồi, `Y:A` thuộc phiên khác. `A A:A A:A` in 2. `Z` không có cặp nào, in 0.
+
+Đếm mọi token của họ X thì ca đầu in 2. Đếm mọi token `A` cũng in 2, nhưng vì lý do khác và nặng hơn: đăng xuất một máy làm rơi luôn phiên trên máy khác. So bằng `equals` trọn chuỗi cũng tránh việc họ `X` khớp nhầm họ `XY`, điều mà `startsWith(p[0])` không tránh được.
+
+Trong SQL, đây là `UPDATE ... SET revoked = true WHERE family_id = ? AND revoked = false`, số dòng trả về chính là con số bài này. Nhớ rằng access token đã phát vẫn dùng được đến khi hết hạn, lý do nên để hạn ngắn.
+
+[en]
+The task asks how many tokens **need changing**, not how many belong to the family. A token already `R` has nothing left to change. So the condition is the right family **and** still `A`, which collapses into one string comparison: the entry equals `family:A`.
+[code]
+**Trace** `X X:A X:R Y:A`: look for `X:A`, there is one, print 1. `X:R` is already revoked, `Y:A` belongs to another session. `A A:A A:A` prints 2. `Z` has no pairs, print 0.
+
+Counting every token of family X prints 2 for the first input. Counting every `A` token also prints 2, for a different and worse reason: logging out on one device would drop sessions on others. Whole-string `equals` also stops family `X` matching family `XY`, which `startsWith(p[0])` would not.
+
+In SQL this is `UPDATE ... SET revoked = true WHERE family_id = ? AND revoked = false`, and the affected row count is this very number. Access tokens already issued remain usable until they expire, one reason to keep them short.
+
+=== 95-5
+[vi]
+Kho chỉ cần trả lời "chuỗi khách vừa đưa có phải chuỗi đã phát không". Để làm việc đó không cần giữ chuỗi gốc: lưu **bản băm**, khi khách đưa token thì băm rồi tra. Ai đọc trộm được bảng cũng không lấy được thứ dùng để đăng nhập.
+
+- **Token gốc**: lộ bảng là lộ mọi phiên đang sống.
+- **Mật khẩu**: không liên quan tới token, và không bao giờ được lưu thô.
+- **Email**: định danh người, không chứng minh người đó đang giữ thẻ nào.
+
+Token gia hạn là chuỗi ngẫu nhiên dài nên băm nhanh như SHA-256 là đủ và tra thẳng được bằng chỉ mục. Mật khẩu thì khác: người chọn thường đoán được, cần BCrypt chậm và có muối, mà muối ngẫu nhiên lại khiến không tra theo giá trị băm được. Lưu kèm hạn dùng, mã họ và trạng thái thu hồi.
+
+[en]
+The store only has to answer "is the string the client presented one we issued". That does not require keeping the original: store a **hash**, and hash the presented token to look it up. Someone who reads the table gets nothing usable for signing in.
+
+- **The raw token**: a leaked table leaks every live session.
+- **The password** has nothing to do with the token and must never be stored raw.
+- **The email** identifies a person but proves nothing about which token they hold.
+
+A refresh token is a long random string, so a fast hash such as SHA-256 is enough and can be looked up through an index. Passwords differ: people pick guessable ones, needing slow salted BCrypt, and random salt makes lookup by hash impossible. Store expiry, family ID and revocation status alongside.

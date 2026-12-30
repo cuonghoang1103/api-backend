@@ -1,0 +1,92 @@
+=== 94-1
+[vi]
+`exp` là thời điểm **từ đó** token không còn được nhận. Đúng giây `exp` thì đã tới mốc, nên `now=50, exp=50` là **hết hạn**. Khoảng hợp lệ là `now < exp`.
+
+- **Hợp lệ**: là cách đọc `<=`, kéo dài token thêm một giây ngoài hạn đã ghi. Giây 49 ở trường hợp đối chiếu mới còn dùng được.
+- **403**: nói về thiếu quyền. Token hết hạn là chuyện chưa xác thực được, thường trả 401.
+- **Tự gia hạn**: access token không tự sống thêm; muốn tiếp tục phải xin mới, thường bằng refresh token.
+
+Đề ghi rõ "không có dung sai đồng hồ". Ngoài đời máy phát và máy kiểm lệch nhau vài giây, nên thư viện thường cho dung sai; bộ kiểm thời gian mặc định của Spring Security cho 60 giây. Thấy token vừa hết hạn vẫn được nhận thì đừng vội cho là lỗi.
+
+[en]
+`exp` is the instant **from which** the token is no longer accepted. At the second `exp` that instant has arrived, so `now=50, exp=50` is **expired**. The valid range is `now < exp`.
+
+- **Valid** reads it as `<=`, stretching the token one second past what it says. Second 49 in the comparison case is still usable.
+- **403** speaks of missing permission. An expired token means authentication failed, usually a 401.
+- **Renews itself**: an access token does not live longer by itself; you obtain a new one, typically with a refresh token.
+
+The question rules out clock tolerance. In reality issuer and verifier clocks differ by a few seconds, so libraries usually allow some skew; Spring Security's default timestamp validator allows 60 seconds. A just-expired token being accepted is therefore not automatically a bug.
+
+=== 94-2
+[vi]
+Token có hai cửa: `nbf` (chưa đến giờ thì không nhận) và `exp` (tới giờ thì hết). Phải qua cả hai. Luật đề viết sẵn: `nbf ≤ now < exp`. Chú ý hai đầu **không giống nhau**: đầu bắt đầu tính cả, đầu kết thúc thì không.
+[code]
+**Chạy tay** trên cửa sổ 10 đến 20: `now=9` sớm, `DENY`. `now=10` vừa mở, `OK`. `now=15` `OK`. `now=20` đã đóng, `DENY`.
+
+Viết `now <= end` thì ca `10 20 20` in `OK`. Viết `now > start` thì ca `10 20 10` in `DENY`. Chỉ kiểm `exp` mà quên `nbf` thì `10 20 9` lọt. Đọc nhầm thứ tự ba số (nbf, exp, now) cũng là lỗi dễ mắc, đặt tên biến `start`, `end`, `now` giúp tránh.
+
+Khoảng nửa mở như vậy xuất hiện khắp nơi: lịch đặt phòng, khuyến mãi, phiên làm việc. Nó cho phép hai khoảng nối nhau mà không chồng lên nhau ở điểm giáp. Khi viết test cho khoảng thời gian, luôn đặt ca đúng tại hai mốc.
+
+[en]
+The token has two gates: `nbf` (not accepted before its time) and `exp` (finished once reached). It must pass both. The rule is given: `nbf ≤ now < exp`. Note that the two ends are **not alike**: the start is included, the end is not.
+[code]
+**Trace** on the window 10 to 20: `now=9` is early, `DENY`. `now=10` has just opened, `OK`. `now=15` is `OK`. `now=20` has closed, `DENY`.
+
+Writing `now <= end` makes `10 20 20` print `OK`. Writing `now > start` makes `10 20 10` print `DENY`. Checking `exp` and forgetting `nbf` lets `10 20 9` through. Misreading the order of the three numbers (nbf, exp, now) is another easy slip, and naming variables `start`, `end`, `now` prevents it.
+
+Half-open ranges like this appear everywhere: room bookings, promotions, work sessions. They let two ranges touch without overlapping at the joint. When testing a time window, always place cases exactly on both marks.
+
+=== 94-3
+[vi]
+Giải mã chỉ là đọc base64url. Ai cũng tự viết được một thân token ghi `sub=U1`. Chừng nào chữ ký chưa được kiểm, cái tên đó chỉ là lời tự khai: **Chưa** dùng để cấp quyền được.
+
+- **Chỉ khi có exp**: kẻ giả mạo ghi `exp` năm sau cũng được.
+- **Chỉ khi có sub**: có tên không làm tên đó thành thật.
+- **Có**: đây chính là lỗ hổng cho phép mạo danh bất kỳ ai.
+
+Thứ tự đúng: kiểm chữ ký bằng khoá tin cậy, kiểm hạn, bên phát hành, nơi nhận, rồi mới đến quyền của thao tác. Trong Spring, hãy để `JwtDecoder` của resource server làm việc này; đừng tự cắt chuỗi theo dấu chấm rồi đọc JSON trong controller. Và như trường hợp đối chiếu cho thấy, danh tính đã xác minh vẫn có thể bị từ chối vì thiếu quyền.
+
+[en]
+Decoding is just reading base64url. Anyone can write a payload saying `sub=U1`. Until the signature is verified, that name is only a claim: **Not yet** usable for granting access.
+
+- **Only with exp**: a forger can write an `exp` next year just as easily.
+- **Only with sub**: having a name does not make it true.
+- **Yes** is precisely the flaw that allows impersonating anyone.
+
+The right order: verify the signature with a trusted key, check time, issuer and audience, and only then the permission for the operation. In Spring let the resource server's `JwtDecoder` do this; do not split the string on dots and parse JSON in a controller. And as the comparison case shows, a verified identity can still be refused for lacking permission.
+
+=== 94-4
+[vi]
+Ba cờ theo thứ tự chữ ký, nơi phát, nơi nhận; đề muốn **lỗi đầu tiên**. Một chuỗi điều kiện nối tiếp làm đúng việc đó: gặp cờ `0` nào thì trả ngay tên nó, qua hết mới `OK`.
+[code]
+**Chạy tay** `0 0 1`: cờ đầu đã hỏng, `SIGN`, không xét tiếp. `1 0 1`: chữ ký đạt, nơi phát hỏng, `ISS`. `1 1 0`: `AUD`. `1 1 1`: `OK`.
+
+Xét nơi phát trước thì ca đầu in `ISS`. Thứ tự này không tuỳ tiện: khi chữ ký sai, mọi claim trong token, kể cả `iss`, đều có thể do kẻ giả viết ra, nên báo lỗi dựa trên chúng là dẫn người điều tra đi lạc. Ghép cả ba lỗi vào một chuỗi cũng không đúng yêu cầu.
+
+Khi ghi log, ghi mã lý do và một định danh yêu cầu, **không** ghi token: token còn hạn nằm trong log là chìa khoá cho bất kỳ ai đọc log. Phản hồi ra ngoài chỉ cần 401, không cần kể chi tiết kiểm nào trượt.
+
+[en]
+Three flags in the order signature, issuer, audience, and the task wants the **first failure**. A chain of conditions does exactly that: return the name of the first `0`, and `OK` only after all pass.
+[code]
+**Trace** `0 0 1`: the first flag fails, `SIGN`, nothing further is examined. `1 0 1`: signature fine, issuer wrong, `ISS`. `1 1 0`: `AUD`. `1 1 1`: `OK`.
+
+Testing the issuer first prints `ISS` for the first input. The order is not arbitrary: with a bad signature every claim, `iss` included, may have been written by a forger, so a diagnosis based on them misleads the investigator. Joining all failures into one string also misses the requirement.
+
+In logs record the reason code and a request ID, **never** the token: a still-valid token in a log is a key for anyone who reads the log. The outside response only needs a 401, without saying which check failed.
+
+=== 94-5
+[vi]
+Token hợp lệ nghĩa là đã qua xác thực, quầy biết người gọi. Vấn đề là token chỉ được cấp `read` còn thao tác cần `write`. Biết là ai mà không đủ quyền: **403**.
+
+- **401**: bảo đăng nhập lại, nhưng token này không hỏng. Đăng nhập lại mà vẫn xin phạm vi cũ thì kết quả y nguyên.
+- **201** và **200**: cho tạo phiếu bằng quyền đọc, scope thành vật trang trí.
+
+Scope là giới hạn đặt lên chính token: người dùng có thể được phép mượn, nhưng ứng dụng này chỉ được uỷ quyền đọc. Spring Security chuyển scope `write` thành authority `SCOPE_write`, nên quy tắc viết là `hasAuthority("SCOPE_write")`. Viết `hasRole("write")` sẽ tìm `ROLE_write` và từ chối cả token đúng. Như trường hợp đối chiếu, có `write` vẫn còn phải qua các kiểm tra khác, ví dụ phiếu đó thuộc ai.
+
+[en]
+A valid token means authentication succeeded and the desk knows the caller. The trouble is that the token grants `read` while the operation needs `write`. Known caller, not enough permission: **403**.
+
+- **401** asks to sign in again, but this token is not broken. Signing in with the same scope changes nothing.
+- **201** and **200** would let a read permission create loans, turning scopes into decoration.
+
+A scope limits the token itself: the user may be allowed to borrow, yet this app was delegated reading only. Spring Security turns the scope `write` into the authority `SCOPE_write`, so the rule reads `hasAuthority("SCOPE_write")`. Writing `hasRole("write")` looks for `ROLE_write` and rejects even a correct token. As the comparison case shows, having `write` still leaves other checks, such as whose loan it is.

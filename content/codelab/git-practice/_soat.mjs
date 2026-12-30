@@ -27,10 +27,11 @@ function audit(d, e, sample, id) {
     assert.ok(html.includes(esc(pair(story,id)[i])) && thuanChu(html).includes(thuanChu(esc(pair(ask,id)[i]))),id)
     if (show) assert.ok(html.includes(pre(lines(show,seen))),id+' đầu ra đề')
     if (check) assert.ok(answer[i].includes(pre(lines(check,result))),id+' đầu ra giải')
-    for (const reason of d.why) assert.ok(answer[i].includes(esc(pair(reason,id)[i])),id)
-    const sentences = d.why.map(r=>pair(r,id)[i]).join(' ').match(/[.!?](?:\s|$)/g)?.length
-    const min = /^git-(?:1[4568]-|kd-|moc-(?:1|1[5-8])\/)/.test(id) ? 2 : /^git-(?:[7-9]|1[0-3])-|^git-moc-(?:[89]|1[0-4])\//.test(id) ? 2 : 4
-    assert.ok(sentences>=min && sentences<=7,id+' số câu '+sentences)
+    const explanation=pair(d.prose(sample),id)[i]
+    assert.ok(answer[i].includes(esc(explanation)),id+' lời giải')
+    const words=explanation.trim().split(/\s+/).length
+    assert.ok(words>=60 && words<=130,id+' số từ '+words)
+    assert.ok(pair(story,id)[i].split(/(?<=[.!?])\s+/).length>=2,id+' mở đề')
     if (d.excerpt) assert.ok(html.includes(pre(d.excerpt)),id+' thiếu log bài học')
     assert.ok((html.match(/<li><strong>/g)??[]).length<=3,id+' thuật ngữ')
     if (kind==='manual') {

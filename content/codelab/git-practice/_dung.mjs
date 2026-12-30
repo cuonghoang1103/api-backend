@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { context } from './nguon/_boi-canh.mjs'
 import { definitions } from './nguon/_tu.mjs'
 import { lessons } from './nguon/_ds.mjs'
 import { setup, lines } from './nguon/_kho.mjs'
@@ -40,16 +39,16 @@ function build(m, d, n) {
       const [name, english] = term.split(' (')
       return '<li><strong>'+esc(i && !/^[A-Z]{2,}/.test(name)?name.toLowerCase():name)+'</strong>'+(english?' ('+esc(english):'')+': '+esc(meaning)+'</li>'
     })
-    const extra = context[m.number+'/'+(n+1)]
     const newer = Number(m.number.split('.')[0])>=7
     const start = newer && !show?.includes('git status -sb') && !d.excerpt && kind!=='manual'
       ? pre(lines(d.initial ?? 'git status -sb',initial.trimEnd())) : ''
     const clones = d.initial ? para(i?'Rin làm trong bản sao a, Teo làm trong bản sao b. Cả hai dùng kho chung cục bộ hub.git.':'Rin works in clone a and Teo works in clone b. Both use the local shared repository hub.git.') : ''
     const taskTitle = newer ? '<h4>'+esc(text(title,i))+'</h4>' : ''
     const source = d.excerpt ? para(d.logSource ? text(d.logSource,i) : i?'Log đã ghi trong bài học · Mốc 12':'Recorded lesson log · Milestone 12')+pre(d.excerpt) : ''
-    return taskTitle + (glossary.length?'<h4>'+(i?'Từ dùng trong bài':'Terms in this exercise')+'</h4><ul>\n'+glossary.join('\n')+'\n</ul>':'') + para(text(story,i)) + (extra?para(text(extra,i)):'') + clones + source + start + (show ? pre(lines(show, seen)) : '')
+    return taskTitle + (glossary.length?'<h4>'+(i?'Từ dùng trong bài':'Terms in this exercise')+'</h4><ul>\n'+glossary.join('\n')+'\n</ul>':'') + para(text(story,i)) + clones + source + start + (show ? pre(lines(show, seen)) : '')
   })
-  const report = both(i => para(why.map(w => text(w,i)).join(' ')))
+  const prose=d.prose({initial,seen,result})
+  const report = both(i => para(text(prose,i)))
   const sample = both(i => para(i ? 'Đối chiếu trên kho mẫu' : 'Check against the sample repository') + pre(lines(check,result)))
   const meta = {
     tieuDe: m.number+' · '+pair(title)[0], ngonNgu:'text', dangBai:m.lab?'lab':'practice',
@@ -82,7 +81,7 @@ function build(m, d, n) {
     const answer = steps ? solve : options[0]
     de.moTa = both(i=>text(prompt,i)+para(text(ask,i)))
     de.giaiThich = both(i => pre(text(answer,i)) + text(explain,i))
-    de.loiGiai = {'answers.md':lines(answer, ...why, check, result)}
+    de.loiGiai = {'answers.md':lines(answer, prose, check, result)}
     de.khoiDau = {'answers.md':lines(story, d.excerpt, show, seen, ask)}
     return de
   }
@@ -90,7 +89,7 @@ function build(m, d, n) {
     const scale = both(i=>rubric(d,i))
     const follow = both(i=>para(text(d.follow,i)))
     return {...meta, tests:{loai:'manual'},
-      khoiDau:{'answer.md':lines(ask,...d.rubric,d.follow)}, loiGiai:{'answer.md':lines(d.answer,...d.rubric,d.follow)},
+      khoiDau:{'answer.md':lines(ask,...d.rubric,d.follow)}, loiGiai:{'answer.md':lines(prose,...d.rubric,d.follow)},
       giaiThich:both(i => text(report,i)+text(scale,i)+text(follow,i)),
       moTa:both(i => text(prompt,i)+para(text(ask,i))+para(i?'Tự chấm · Mỗi tiêu chí đạt được tính một điểm.':'Self-check · Give yourself one point per criterion.')+
         text(scale,i)+para(i?'Câu hỏi vặn thêm':'Follow-up')+text(follow,i))}

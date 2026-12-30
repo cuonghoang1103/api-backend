@@ -7,6 +7,7 @@ import next from './_tiep.mjs'
 import { polish } from './_chu.mjs'
 import advanced from './_nang-cao.mjs'
 
+import {rewrite} from './_van.mjs'
 import {last} from './_cuoi.mjs'
 
 const earlier = course.sections.slice(2,15).flatMap((s, i) =>
@@ -21,3 +22,4 @@ const earlier = course.sections.slice(2,15).flatMap((s, i) =>
   }))
 
 export const lessons = [...earlier,...last]
+for(const m of lessons) m.tasks.forEach((d,i)=>rewrite(m,d,i))

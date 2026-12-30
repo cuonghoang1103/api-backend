@@ -46,11 +46,14 @@ function positionsForTrack() {
   const old = lessons.filter(m => Number(m.number.split('.')[0]) <= 3)
     .flatMap(m => m.tasks.filter(t => t.options))
   const first = mix(old.length, [])
-  return mix(choices.length - first.length, first)
+  const through12 = lessons.filter(m => Number(m.number.split('.')[0]) <= 12)
+    .flatMap(m => m.tasks.filter(t => t.options)).length
+  const previous = mix(through12 - first.length, first)
+  return mix(choices.length - previous.length, previous)
 }
 function mix(count, prefix) {
   if (!count) return prefix
-  for (let salt = 0; salt < 1024; salt++) {
+  for (let salt = 0; salt < 4096; salt++) {
     const list = prefix.concat(xaoTheoKhoa(Array.from({ length: count }, (_, i) => i % 4), 'docker-practice-' + salt))
     if (!coMauLap(list.map(n => ({ dapAn: ['abcd'[n]], luaChon: [1, 2, 3, 4] })))) return list
   }
@@ -160,7 +163,7 @@ if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug: 'cuongthai', slug: 'docker-practice', name: 'Docker · Luyện tập', language: 'text', color: '#2496ED',
     status: 'PUBLISHED', capNhatMoTa: true, level: 'BEGINNER',
-    description: 'Chương 1–3 và 7–12. Theo dõi container, quản lý ảnh, dữ liệu và mạng, dựng hệ thống bằng Compose, vận hành và chẩn đoán sự cố.',
+    description: 'Chương 1–3 và 7–16. Theo dõi container, quản lý ảnh, dữ liệu và mạng, dựng hệ thống bằng Compose, phát triển, phát hành và trực ca cho ứng dụng đặt lịch.',
     modules: lessons.map(m => ({ slug: m.slug, name: m.ten, level: 'BEGINNER', description: m.tasks.length + ' đề · ' + m.tasks.map(t => t.title[1]).join(' · ') })),
   }
   for (const m of lessons) writeFileSync(file('nguon/' + m.slug + '.mjs'),

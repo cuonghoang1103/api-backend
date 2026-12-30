@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 # Lớp an toàn đứng trước lệnh docker khi thu output (máy chạy còn container của việc khác).
-# _chay.sh đặt tệp này vào PATH với tên "docker". Lệnh hiện trong đề vẫn đúng như người học gõ;
-# lớp này chỉ thêm giới hạn RAM, CPU, nhãn, --pull=never và từ chối mọi thứ ngoài phạm vi lab.
+# _chay.sh đặt tệp này vào PATH và thêm giới hạn RAM, CPU, nhãn, --pull=never.
 set -eu
 real=${DKP_DOCKER:?} lab=${DKP_LAB:?}
 no() { echo "LỚP AN TOÀN TỪ CHỐI: $1" >&2; exit 97; }
 mine="dkp-$lab"
-new=false
-later=false
+new=false; later=false
 case $lab in
   c[789][1-5][ab]) new=true ;;
   c1[012][1-5][abcd]) new=true; later=true ;;
+  c1[3456][1-4][ab]) new=true; later=true ;;
 esac
 named() {
   [[ $1 =~ ^[a-z0-9-]+$ ]] || no "tên $1"
@@ -38,12 +37,14 @@ mount_ok() {
 }
 for a in "$@"; do
   if $later && [ "$1" = build ] && [ "$a" = --network=none ]; then continue; fi
+  if [[ $lab = c1[3456][1-4][ab] && $1 = run && $a = --network=none ]]; then continue; fi
   if $later && [[ $1 = run || $1 = create ]] && [ "$a" = --pull=never ]; then continue; fi
   case $a in
     prune|--privileged|--network=*|--net|--net=*|-v=*|--volume*|--mount=*|--pid*|*docker.sock*|swarm|login|push|pull|--publish*|-P|--cap-add*|--device*) no "$a" ;;
     --network|-v|--mount|--tmpfs) $new && [ "$1" = run ] || no "$a" ;;
   esac
 done
+if [[ $lab = c1[3456][1-4][ab] ]]; then source "$(dirname "$0")/_kiem-c13.sh"; fi
 own() { for a in "$@"; do case $a in "$mine"|"$mine"[-:.]*) return 0 ;; esac; done; no "thiếu tên $mine"; }
 case ${1:-} in
   run|create)
@@ -73,7 +74,7 @@ case ${1:-} in
             [[ $a =~ ^type=volume,src=([a-z0-9-]+),dst=/[a-z0-9/]+,volume-nocopy$ ]] || no "$a"
             owned volume "${BASH_REMATCH[1]}" ;;
           -p) [[ $a =~ ^127\.0\.0\.1:28[0-9]{3}:[0-9]+(/udp)?$ ]] || no "$a" ;;
-          --tmpfs) [[ $a =~ ^/[a-z]+:size=[0-9]+m(,mode=[0-7]+)?$ ]] || no "$a" ;;
+          --tmpfs) [[ $lab = c1[3456][1-4][ab] && $a = /var/lib/postgresql/data:size=96m ]] || [[ $a =~ ^/[a-z]+:size=[0-9]+m(,mode=[0-7]+)?$ ]] || no "$a" ;;
         esac
         if [ "$a" != --pull=never ]; then
           case $a in -v?*|-p?*|--name=*|--label=*|--label-file*|--volumes-from*|--env-file*|--pull*|--add-host=*|--network-alias=*) no "$a" ;; esac
@@ -202,7 +203,7 @@ for service in model["services"].values():
       if grep -Ei 'docker.sock|--mount|^#.*syntax=|^ADD |^ONBUILD ' Dockerfile; then no Dockerfile; fi
       while read -r verb base rest; do
         if [ "$verb" = FROM ]; then
-          case $base in alpine:3.20|node:22-alpine|postgres:17-alpine|src|build) ;; *) no "$base" ;; esac
+          case $base in alpine:3.20|node:22-alpine|postgres:17-alpine|src|build) ;; deps) [ "$lab" = c161a ] || no "$base" ;; *) no "$base" ;; esac
         fi
       done < Dockerfile
     else

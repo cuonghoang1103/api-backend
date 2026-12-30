@@ -6,6 +6,7 @@ forward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 
 import asyncio
 from contextvars import ContextVar
 import json as _json
+from starlette.websockets import WebSocketDisconnect
 
 import anyio.to_thread
 import fastapi.testclient
@@ -136,6 +137,8 @@ class TestClient:
                     got.append((round(_loop.time() - start, 3), message["body"].decode()))
                     if leave_after and len(got) >= leave_after:
                         gone.set()
+            if leave_after:
+                scope["asgi"]["spec_version"] = "2.3"
             try:
                 await self.app(scope, receive, send)
             except (OSError, Exception) as error:
@@ -174,3 +177,72 @@ class TestClient:
 for _verb in ("get", "post", "put", "patch", "delete", "options", "head"):
     setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))
 fastapi.testclient.TestClient = TestClient
+
+# WebSocket
+class _Socket:
+    def __init__(self, client, url, headers, subprotocols):
+        self.app = client.app
+        address = client._http._merge_url(url)
+        request = client._http.build_request("GET", address, headers=headers)
+        self.scope = {
+            "type": "websocket", "asgi": {"version": "3.0", "spec_version": "2.5"},
+            "http_version": "1.1", "scheme": "wss" if address.scheme in ("https", "wss") else "ws",
+            "path": address.path, "raw_path": address.raw_path.split(b"?")[0],
+            "query_string": address.query, "root_path": "", "headers": [(k.lower(), v) for k, v in request.headers.raw],
+            "client": ("testclient", 50000), "server": (address.host, address.port or 80),
+            "subprotocols": list(subprotocols or []), "state": {},
+        }
+        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()
+        self.closed = False
+    async def _serve(self):
+        try:
+            await self.app(self.scope, self.inbox.get, self.outbox.put)
+        except Exception as error:
+            self.outbox.put_nowait(error)
+        finally:
+            self.outbox.put_nowait({"type": "websocket.close", "code": 1006})
+    def __enter__(self):
+        self.inbox.put_nowait({"type": "websocket.connect"})
+        self.task = _loop.create_task(self._serve())
+        try:
+            answer = self._receive()
+            self.accepted_subprotocol = answer.get("subprotocol")
+            return self
+        except BaseException:
+            self.__exit__()
+            raise
+
+    def _receive(self):
+        msg = run(self.outbox.get())
+        if isinstance(msg, Exception):
+            raise msg
+        if msg["type"] == "websocket.close":
+            raise WebSocketDisconnect(msg.get("code", 1000), msg.get("reason", ""))
+        return msg
+
+    def send_text(self, data):
+        self.inbox.put_nowait({"type": "websocket.receive", "text": data})
+
+    def send_json(self, data):
+        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+
+    def receive_text(self):
+        return self._receive()["text"]
+
+    def receive_json(self):
+        return _json.loads(self.receive_text())
+
+    def close(self, code=1000, reason=None):
+        if not self.closed:
+            self.closed = True
+            self.inbox.put_nowait({"type": "websocket.disconnect", "code": code, "reason": reason or ""})
+
+    def __exit__(self, *_):
+        self.close()
+        run(self.task)
+
+def _connect(self, url, subprotocols=None, **options):
+    return _Socket(self, url, options.get("headers"), subprotocols)
+
+
+TestClient.websocket_connect = _connect

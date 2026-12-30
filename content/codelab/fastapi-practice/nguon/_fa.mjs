@@ -2,7 +2,10 @@ import fs from 'node:fs';
 import { ham } from '../../python-practice/nguon/_py.mjs';
 import { vietLai } from './_loi.mjs';
 
-const caller = fs.readFileSync(new URL('./caller.py', import.meta.url), 'utf8');
+// Giữ nguyên bản máy chấm nhúng trong các đề đã xuất của Chương 0–3.
+const caller = fs.readFileSync(new URL('./caller.py', import.meta.url), 'utf8').split('\n# WebSocket')[0]
+  .replace('from starlette.websockets import WebSocketDisconnect\n','')
+  .replace('            if leave_after:\n                scope["asgi"]["spec_version"] = "2.3"\n','');
 export const modun = (slug, ten, de) => ({ slug, ten, khoa: 'fastapi', baiHoc: slug, de });
 export const app = 'from fastapi import FastAPI\n\napp = FastAPI()\n';
 const py = v => {

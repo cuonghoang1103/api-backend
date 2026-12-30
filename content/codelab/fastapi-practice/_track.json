@@ -7,7 +7,7 @@
   "docsUrl": "https://fastapi.tiangolo.com",
   "status": "PUBLISHED",
   "level": "BEGINNER",
-  "description": "Luyện cùng khoá FastAPI từ Mục 0 đến Chương 3. Đọc mã, đoán câu trả lời, viết API và sửa lỗi. Máy chấm gọi ứng dụng ngay trong trình duyệt bằng Python. Bạn có thể tải mã về để chạy lại trong VS Code.",
+  "description": "Luyện cùng khoá FastAPI từ Mục 0 đến Chương 7. Đọc mã, đoán câu trả lời, viết API và sửa lỗi. Máy chấm gọi ứng dụng ngay trong trình duyệt bằng Python. Bạn có thể tải mã về để chạy lại trong VS Code.",
   "modules": [
     {
       "slug": "fa-0-8-bat-dau-tai-day",
@@ -134,6 +134,144 @@
       "name": "3.5 Lab: session and access",
       "level": "INTERMEDIATE",
       "description": "Quầy phục trang · Chuyển sách giữa kệ"
+    },
+    {
+      "slug": "fa-4-1-sqlmodel-co-ban",
+      "name": "4.1 Tables and API models",
+      "level": "BEGINNER",
+      "description": "Sổ đàn · Mã hộp · Tủ trưng bày · Hai nhãn giống nhau"
+    },
+    {
+      "slug": "fa-4-2-sqlalchemy-async",
+      "name": "4.2 Sessions and queries",
+      "level": "BEGINNER",
+      "description": "Lượt ghi thử · Thẻ đọc · Trang tiếp theo · Sổ mượn"
+    },
+    {
+      "slug": "fa-4-3-quan-he",
+      "name": "4.3 Relationships",
+      "level": "BEGINNER",
+      "description": "Chuyến đi lấy sách · Số bản in · Sổ kiểm kê · Kệ bỏ trống"
+    },
+    {
+      "slug": "fa-4-4-alembic",
+      "name": "4.4 Migrations",
+      "level": "BEGINNER",
+      "description": "Cột tên bị mất · Thẻ hội viên · Thẻ chưa xếp nhóm · Hai lần nâng cấp"
+    },
+    {
+      "slug": "fa-4-5-hai-nguoi-cung-bam",
+      "name": "4.5 Conditional writes",
+      "level": "BEGINNER",
+      "description": "Chỗ cuối · Vé lên đài · Phiếu đặt trước · Hai nút bấm"
+    },
+    {
+      "slug": "fa-4-6-lab",
+      "name": "4.6 Lab: stock",
+      "level": "INTERMEDIATE",
+      "description": "Kho dụng cụ · Đổi người giữ vé"
+    },
+    {
+      "slug": "fa-5-1-oauth2-form",
+      "name": "5.1 Login",
+      "level": "BEGINNER",
+      "description": "Ba lượt ở quầy · Dấu vân tay vé · Cửa kho trà · Quầy vé đêm"
+    },
+    {
+      "slug": "fa-5-2-jwt-tao-doc",
+      "name": "5.2 Expiry and verification",
+      "level": "BEGINNER",
+      "description": "Vé vào bể · Hạn thẻ xe · Vé một buổi · Thẻ thu hồi"
+    },
+    {
+      "slug": "fa-5-3-phan-quyen",
+      "name": "5.3 Scopes",
+      "level": "BEGINNER",
+      "description": "Bảng lịch · Thẻ sửa lịch · Quyền xin thêm · Vai trò vừa đổi"
+    },
+    {
+      "slug": "fa-5-4-refresh-token",
+      "name": "5.4 Refresh and logout",
+      "level": "BEGINNER",
+      "description": "Lúc rời quầy · Đóng phiên · Đổi phiếu · Phiếu đã dùng"
+    },
+    {
+      "slug": "fa-5-5-bola-idor",
+      "name": "5.5 Object and field access",
+      "level": "BEGINNER",
+      "description": "Sổ riêng · Ghi chú họp · Sửa tiêu đề · Nội dung nội bộ"
+    },
+    {
+      "slug": "fa-5-6-lab",
+      "name": "5.6 Lab: permissions",
+      "level": "INTERMEDIATE",
+      "description": "Quầy cho thuê · Kho tranh riêng"
+    },
+    {
+      "slug": "fa-6-1-background-tasks",
+      "name": "6.1 Background tasks",
+      "level": "BEGINNER",
+      "description": "Thư hẹn · Lời nhắc lấy đồ · Hai việc sau quầy · Việc thứ hai"
+    },
+    {
+      "slug": "fa-6-2-khi-can-queue",
+      "name": "6.2 Queue",
+      "level": "BEGINNER",
+      "description": "Rút phích · Việc chờ in · Nhận việc · Máy in bận"
+    },
+    {
+      "slug": "fa-6-3-scheduled-job",
+      "name": "6.3 Scheduling",
+      "level": "BEGINNER",
+      "description": "Ba đồng hồ · Lời nhắc mỗi ngày · Đèn bật đúng giờ · Chạy bù"
+    },
+    {
+      "slug": "fa-6-4-xu-ly-loi-job",
+      "name": "6.4 Retries",
+      "level": "BEGINNER",
+      "description": "Ba lượt gọi · Lỗi địa chỉ · Máy nhận bận · Lần nghỉ thừa"
+    },
+    {
+      "slug": "fa-6-5-lab",
+      "name": "6.5 Lab: outbox",
+      "level": "INTERMEDIATE",
+      "description": "Sổ bán và hộp thư · Bản tin thất lạc"
+    },
+    {
+      "slug": "fa-7-1-streamingresponse",
+      "name": "7.1 Streaming responses",
+      "level": "BEGINNER",
+      "description": "Tệp điểm danh · Bảng số vé · Dừng đọc · Bản xuất bị gom"
+    },
+    {
+      "slug": "fa-7-2-sse-format",
+      "name": "7.2 SSE frames",
+      "level": "BEGINNER",
+      "description": "Bảng màu · Bảng chuyển màu · Nhịp trực · Mất dấu kết"
+    },
+    {
+      "slug": "fa-7-3-stream-llm",
+      "name": "7.3 Model streams",
+      "level": "BEGINNER",
+      "description": "Ba chữ đầu · Truyền từng chữ · Nguồn bị lỗi · Phòng nghe trống"
+    },
+    {
+      "slug": "fa-7-4-frontend-sse",
+      "name": "7.4 Reconnecting",
+      "level": "BEGINNER",
+      "description": "Bảng tin trở lại · Quầy khám · Tách gói tin · Tin phát lại"
+    },
+    {
+      "slug": "fa-7-5-websocket",
+      "name": "7.5 WebSocket",
+      "level": "BEGINNER",
+      "description": "Bộ đàm · Quầy đối đáp · Bộ đếm vé · Khách rời phòng"
+    },
+    {
+      "slug": "fa-7-6-lab",
+      "name": "7.6 Lab: replay and shutdown",
+      "level": "INTERMEDIATE",
+      "description": "Bản tin nhà ga · Buổi đọc thơ"
     }
   ]
 }

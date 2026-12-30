@@ -58,6 +58,10 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 1() { return dich('Routing và Pydantic căn bản', 'Routing and Pydantic basics'); },
     get 2() { return dich('Pydantic v2 đào sâu', 'Pydantic v2 in depth'); },
     get 3() { return dich('Dependency Injection', 'Dependency injection'); },
+    get 4() { return dich('Cơ sở dữ liệu với SQLModel/SQLAlchemy', 'Database with SQLModel/SQLAlchemy'); },
+    get 5() { return dich('Xác thực', 'Authentication'); },
+    get 6() { return dich('Tác vụ nền', 'Background tasks and jobs'); },
+    get 7() { return dich('Streaming cho phản hồi AI', 'Streaming for AI responses'); },
   },
   'docker-practice': {
     get 1() { return dich('Container & image: mô hình tư duy', 'Containers & images: the mental model'); },

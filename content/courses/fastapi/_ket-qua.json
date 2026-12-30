@@ -572,5 +572,887 @@
    "$ uv run check_lab3.py\n  5  health needs nobody and no desk\n  5  /v1/me for everybody\n  5  401 without a tag, with a wrong one, before all else\n  5  the card\n  5  everybody sees his own parcels, nothing betrays the others\n  5  403 for the wrong role, before the form is read\n  5  lost: status, event, time, name\n  5  a round of deliveries\n  5  forms that make no sense\n  5  all or nothing\n  5  one commit, and only when something was done\n  5  the stamp is missing, the pencil breaks\n  5  no desk free: 503; a crowd at two desks\n65 of 65 points",
    "$ uv run check_lab3.py\n  5  health needs nobody and no desk\n  5  /v1/me for everybody\n  5  401 without a tag, with a wrong one, before all else\n  5  the card\n  5  everybody sees his own parcels, nothing betrays the others\n  5  403 for the wrong role, before the form is read\n  5  lost: status, event, time, name\n  5  a round of deliveries\n  5  forms that make no sense\n  5  all or nothing\n  5  one commit, and only when something was done\n  5  the stamp is missing, the pencil breaks\n  5  no desk free: 503; a crowd at two desks\n65 of 65 points"
   ]
+ },
+ "4-3-n1": {
+  "bam": "b35e3f81cb5e87",
+  "ra": [
+   "$ uv run naive.py\nafter the list:    1\nwith last event:   121\nwith shop:         131\nSM-2120 delivered True\nWHERE %(param_1)s::VARCHAR = events.parcel ORDER BY events.at, events.id",
+   "$ uv run naive.py\nafter the list:    1\nwith last event:   121\nwith shop:         131\nSM-2120 delivered True\nWHERE %(param_1)s::VARCHAR = events.parcel ORDER BY events.at, events.id"
+  ]
+ },
+ "4-3-eager": {
+  "bam": "b2f92fbe872ef7",
+  "ra": [
+   "$ uv run eager.py\nlist, shop, events: 2\nraiseload: 'Parcel.events' is not available due to lazy='raise'\n{'delivered': 76, 'on_truck': 20, 'waiting': 13, 'returned': 8, 'lost': 3}\n[('Khung tranh Số 9', 16), ('Đồ da Thợ Hai', 14)]\ntwo reports: 2",
+   "$ uv run eager.py\nlist, shop, events: 2\nraiseload: 'Parcel.events' is not available due to lazy='raise'\n{'delivered': 76, 'on_truck': 20, 'waiting': 13, 'returned': 8, 'lost': 3}\n[('Khung tranh Số 9', 16), ('Đồ da Thợ Hai', 14)]\ntwo reports: 2"
+  ]
+ },
+ "4-3-hai-dau": {
+  "bam": "4748dd5c214d9b",
+  "ra": [
+   "$ uv run stamps.py\ntwo_stamps -> events_by_fkey\n    returned | history ends with on_truck\none_stamp -> events_by_fkey\n    on_truck | history ends with on_truck",
+   "$ uv run stamps.py\ntwo_stamps -> events_by_fkey\n    returned | history ends with on_truck\none_stamp -> events_by_fkey\n    on_truck | history ends with on_truck"
+  ]
+ },
+ "4-3-khong": {
+  "bam": "62021441c79527",
+  "ra": [
+   "$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D03\n201 Created\n{\n  \"number\": 335\n}\n$ uv run ask.py POST /parcels/SM-9999/events kind=on_truck by=D03\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D99\n422 Unprocessable Content\n{\n  \"detail\": \"no such person\"\n}\n$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"code\": \"SM-2078\",\n  \"status\": \"on_truck\",\n  \"shop\": {\n    \"name\": \"Mứt gừng Bà Tư\"\n  }\n}",
+   "$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D03\n201 Created\n{\n  \"number\": 335\n}\n$ uv run ask.py POST /parcels/SM-9999/events kind=on_truck by=D03\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run ask.py POST /parcels/SM-2078/events kind=on_truck by=D99\n422 Unprocessable Content\n{\n  \"detail\": \"no such person\"\n}\n$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"code\": \"SM-2078\",\n  \"status\": \"on_truck\",\n  \"shop\": {\n    \"name\": \"Mứt gừng Bà Tư\"\n  }\n}"
+  ]
+ },
+ "4-3-ro": {
+  "bam": "1b18b2f2774376",
+  "ra": [
+   "$ uv run ask.py /careless/SM-2078\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\"\n}\n$ uv run ask.py /careless/SM-2078 verbose==true\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\",\n  \"shop\": {\n    \"role\": \"customer\",\n    \"name\": \"Mứt gừng Bà Tư\",\n    \"email\": \"c05@tradon.example\",\n    \"id\": \"C05\"\n  }\n}",
+   "$ uv run ask.py /careless/SM-2078\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\"\n}\n$ uv run ask.py /careless/SM-2078 verbose==true\n200 OK\n{\n  \"sender\": \"C05\",\n  \"receiver\": \"Đặng Thanh Dung\",\n  \"status\": \"on_truck\",\n  \"code\": \"SM-2078\",\n  \"depot\": \"SG\",\n  \"driver\": \"D03\",\n  \"shop\": {\n    \"role\": \"customer\",\n    \"name\": \"Mứt gừng Bà Tư\",\n    \"email\": \"c05@tradon.example\",\n    \"id\": \"C05\"\n  }\n}"
+  ]
+ },
+ "4-3-lab": {
+  "bam": "217e93bac2b7a8",
+  "ra": [
+   "$ uv run try_run.py\nĐặng Ngọc Dung 5 parcels\n{'code': 'SM-2014', 'shop': 'Đồ da Thợ Hai', 'last': 'on_truck'}\nquestions: 3 ok\nD04/run/SM-2014 201\nD04/run/SM-2014 409\nD04/run/SM-2078 409\n4 left\n[404, 404]",
+   "$ uv run try_run.py\nĐặng Ngọc Dung 5 parcels\n{'code': 'SM-2014', 'shop': 'Đồ da Thợ Hai', 'last': 'on_truck'}\nquestions: 3 ok\nD04/run/SM-2014 201\nD04/run/SM-2014 409\nD04/run/SM-2078 409\n4 left\n[404, 404]"
+  ]
+ },
+ "4-4-im": {
+  "bam": "58ff8be47ae675",
+  "ra": [
+   "$ uv run silent.py\nno error; ['code', 'receiver']\ncolumn parcels.district does not exist",
+   "$ uv run silent.py\nno error; ['code', 'receiver']\ncolumn parcels.district does not exist"
+  ]
+ },
+ "4-4-khoi-dau": {
+  "bam": "a1144f2b0e4a75",
+  "ra": [
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-4-alembic/alembic.ini before proceeding.",
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-4-alembic/alembic.ini before proceeding."
+  ]
+ },
+ "4-4-dau-tien": {
+  "bam": "f7dcc607293840",
+  "ra": [
+   "$ uv run alembic revision --autogenerate -m parcels --rev-id 0001\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0001_parcels.py ...  done\n$ uv run look.py 0001\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.create_table('parcels',\n    sa.Column('code', sa.String(), nullable=False),\n    sa.Column('receiver', sa.String(), nullable=False),\n    sa.Column('fee', sa.Integer(), nullable=False),\n    sa.PrimaryKeyConstraint('code')\n    )\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.drop_table('parcels')\n    # ### end Alembic commands ###\n$ uv run alembic upgrade head\n$ uv run alembic current\n0001 (head)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3001', 'Lan', 15000), ('SM-3002', 'Minh', 0)\"\ndone",
+   "$ uv run alembic revision --autogenerate -m parcels --rev-id 0001\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0001_parcels.py ...  done\n$ uv run look.py 0001\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.create_table('parcels',\n    sa.Column('code', sa.String(), nullable=False),\n    sa.Column('receiver', sa.String(), nullable=False),\n    sa.Column('fee', sa.Integer(), nullable=False),\n    sa.PrimaryKeyConstraint('code')\n    )\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.drop_table('parcels')\n    # ### end Alembic commands ###\n$ uv run alembic upgrade head\n$ uv run alembic current\n0001 (head)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3001', 'Lan', 15000), ('SM-3002', 'Minh', 0)\"\ndone"
+  ]
+ },
+ "4-4-doi-ten": {
+  "bam": "67e6ab3901fe2e",
+  "ra": [
+   "$ uv run alembic revision --autogenerate -m recipient --rev-id 0002\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0002_recipient.py ...  done\n$ uv run look.py 0002\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('recipient', sa.String(), nullable=False))\n    op.drop_column('parcels', 'receiver')\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('receiver', sa.VARCHAR(), autoincrement=False, nullable=False))\n    op.drop_column('parcels', 'recipient')\n    # ### end Alembic commands ###",
+   "$ uv run alembic revision --autogenerate -m recipient --rev-id 0002\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0002_recipient.py ...  done\n$ uv run look.py 0002\ndef upgrade() -> None:\n    \"\"\"Upgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('recipient', sa.String(), nullable=False))\n    op.drop_column('parcels', 'receiver')\n    # ### end Alembic commands ###\n\n\ndef downgrade() -> None:\n    \"\"\"Downgrade schema.\"\"\"\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('parcels', sa.Column('receiver', sa.VARCHAR(), autoincrement=False, nullable=False))\n    op.drop_column('parcels', 'recipient')\n    # ### end Alembic commands ###"
+  ]
+ },
+ "4-4-sua": {
+  "bam": "924c902eafb895",
+  "ra": [
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee\n-------  ---------  -----\nSM-3001  Lan        15000\nSM-3002  Minh       0\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected.",
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee\n-------  ---------  -----\nSM-3001  Lan        15000\nSM-3002  Minh       0\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected."
+  ]
+ },
+ "4-4-bat-buoc": {
+  "bam": "db4764de8eb2cf",
+  "ra": [
+   "$ uv run alembic revision --autogenerate -m district --rev-id 0003\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0003_district.py ...  done\n$ uv run alembic upgrade head\n…\nsqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) column \"district\" of relation \"parcels\" contains null values\n[SQL: ALTER TABLE parcels ADD COLUMN district VARCHAR NOT NULL]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)\n$ uv run alembic current\n0002",
+   "$ uv run alembic revision --autogenerate -m district --rev-id 0003\nGenerating /home/an/tra-don/lessons/4-4-alembic/migrations/versions/0003_district.py ...  done\n$ uv run alembic upgrade head\n…\nsqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) column \"district\" of relation \"parcels\" contains null values\n[SQL: ALTER TABLE parcels ADD COLUMN district VARCHAR NOT NULL]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)\n$ uv run alembic current\n0002"
+  ]
+ },
+ "4-4-ba-buoc": {
+  "bam": "ea32ccfb4ee164",
+  "ra": [
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district\n-------  ---------  -----  --------\nSM-3001  Lan        15000  unknown\nSM-3002  Minh       0      unknown\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0002\n$ uv run alembic current\n0002\n$ uv run alembic upgrade head",
+   "$ uv run alembic upgrade head\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district\n-------  ---------  -----  --------\nSM-3001  Lan        15000  unknown\nSM-3002  Minh       0      unknown\n(2 rows)\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0002\n$ uv run alembic current\n0002\n$ uv run alembic upgrade head"
+  ]
+ },
+ "4-4-bo-sot": {
+  "bam": "83ce4e25f42269",
+  "ra": [
+   "$ uv run blind.py\nadd_index ix_parcels_receiver",
+   "$ uv run blind.py\nadd_index ix_parcels_receiver"
+  ]
+ },
+ "4-4-quyen": {
+  "bam": "2739ca44129a4b",
+  "ra": [
+   "$ uv run roles.py\nok    INSERT INTO parcels VALUES ('SM-3001', 'Lan')\nok    UPDATE parcels SET receiver = 'Minh'\nno    DELETE FROM parcels -> permission denied for table parcels\nno    ALTER TABLE parcels DROP COLUMN receiver -> must be owner of table parcels\nno    DROP TABLE parcels -> must be owner of table parcels",
+   "$ uv run roles.py\nok    INSERT INTO parcels VALUES ('SM-3001', 'Lan')\nok    UPDATE parcels SET receiver = 'Minh'\nno    DELETE FROM parcels -> permission denied for table parcels\nno    ALTER TABLE parcels DROP COLUMN receiver -> must be owner of table parcels\nno    DROP TABLE parcels -> must be owner of table parcels"
+  ]
+ },
+ "4-4-lab": {
+  "bam": "7ba27ddd2d6c31",
+  "ra": [
+   "$ uv run alembic upgrade head\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0003\n$ uv run alembic upgrade head\n$ uv run alembic current\n0004 (head)\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district  cod\n-------  ---------  -----  --------  ---\nSM-3001  Lan        15000  unknown   0\nSM-3002  Minh       0      unknown   0\n(2 rows)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3003', 'An', 0, 'Hue', -5)\"\nCheckViolation: new row for relation \"parcels\" violates check constraint \"cod_not_negative\"\nDETAIL:  Failing row contains (SM-3003, An, 0, Hue, -5).",
+   "$ uv run alembic upgrade head\n$ uv run alembic check\nNo new upgrade operations detected.\n$ uv run alembic downgrade 0003\n$ uv run alembic upgrade head\n$ uv run alembic current\n0004 (head)\n$ uv run pg.py \"SELECT * FROM parcels\"\ncode     recipient  fee    district  cod\n-------  ---------  -----  --------  ---\nSM-3001  Lan        15000  unknown   0\nSM-3002  Minh       0      unknown   0\n(2 rows)\n$ uv run pg.py \"INSERT INTO parcels VALUES ('SM-3003', 'An', 0, 'Hue', -5)\"\nCheckViolation: new row for relation \"parcels\" violates check constraint \"cod_not_negative\"\nDETAIL:  Failing row contains (SM-3003, An, 0, Hue, -5)."
+  ]
+ },
+ "4-5-dua": {
+  "bam": "6238ee41a88bc9",
+  "ra": [
+   "$ uv run ask_first.py\nask_first    booked: 20   places left: 0",
+   "$ uv run ask_first.py\nask_first    booked: 20   places left: 0"
+  ]
+ },
+ "4-5-sua": {
+  "bam": "45a87b14b1fa79",
+  "ra": [
+   "$ uv run safe.py\nin_one_go    booked:  1   places left: 0\nwith_lock    booked:  1   places left: 0",
+   "$ uv run safe.py\nin_one_go    booked:  1   places left: 0\nwith_lock    booked:  1   places left: 0"
+  ]
+ },
+ "4-5-phien-ban": {
+  "bam": "8035813be05b98",
+  "ra": [
+   "$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"address\": \"11 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 1\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=17 Bến Nước\" note= version:=1\n200 OK\n{\n  \"address\": \"17 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 2\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=11 Bến Nước\" \"note=has a dog\" version:=1\n409 Conflict\n{\n  \"detail\": \"somebody was faster; load it again\"\n}",
+   "$ uv run ask.py /parcels/SM-2078\n200 OK\n{\n  \"address\": \"11 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 1\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=17 Bến Nước\" note= version:=1\n200 OK\n{\n  \"address\": \"17 Bến Nước\",\n  \"note\": \"\",\n  \"version\": 2\n}\n$ uv run ask.py PUT /parcels/SM-2078 \"address=11 Bến Nước\" \"note=has a dog\" version:=1\n409 Conflict\n{\n  \"detail\": \"somebody was faster; load it again\"\n}"
+  ]
+ },
+ "4-5-khoa-cheo": {
+  "bam": "428e5b98a9ad87",
+  "ra": [
+   "$ uv run crossed.py\ncrossed: ['DeadlockDetected', 'ok']\nsorted:  ['ok', 'ok']",
+   "$ uv run crossed.py\ncrossed: ['DeadlockDetected', 'ok']\nsorted:  ['ok', 'ok']"
+  ]
+ },
+ "4-5-lab": {
+  "bam": "6a8fecad01f9d0",
+  "ra": [
+   "$ uv run try_wallet.py\ndifferent keys: {(201, None): 3, (409, 'not enough money'): 17}\nthe same key:   {(201, None): 1, (409, 'already paid'): 19}\nunknown shop:   (409, 'not enough money') (409, 'not enough money')\nmoney left:     {'C01': 10, 'C02': 70}\npayments:       4",
+   "$ uv run try_wallet.py\ndifferent keys: {(201, None): 3, (409, 'not enough money'): 17}\nthe same key:   {(201, None): 1, (409, 'already paid'): 19}\nunknown shop:   (409, 'not enough money') (409, 'not enough money')\nmoney left:     {'C01': 10, 'C02': 70}\npayments:       4"
+  ]
+ },
+ "4-6-mo": {
+  "bam": "b1491e4a673f00",
+  "ra": [
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-6-lab/alembic.ini before proceeding.",
+   "$ uv run alembic init migrations\n…\nPlease edit configuration/connection/logging settings in /home/an/tra-don/lessons/4-6-lab/alembic.ini before proceeding."
+  ]
+ },
+ "4-6-cham": {
+  "bam": "d5c4c72a7a5517",
+  "ra": [
+   "$ uv run check_lab4.py\n  5  the migration builds everything, main.py nothing\n  5  alembic check, down to nothing and up again\n  5  the tables themselves refuse nonsense\n  5  the card\n  5  the list: filters, pages\n  5  at most 3 questions, however long the list\n  5  the numbers of a depot\n  5  a new parcel\n  5  the same code twelve times at once\n  5  a pickup\n  5  nine drivers, one parcel; a full truck\n  5  a round: all or nothing\n  5  crossed rounds, no transaction left open\n65 of 65 points",
+   "$ uv run check_lab4.py\n  5  the migration builds everything, main.py nothing\n  5  alembic check, down to nothing and up again\n  5  the tables themselves refuse nonsense\n  5  the card\n  5  the list: filters, pages\n  5  at most 3 questions, however long the list\n  5  the numbers of a depot\n  5  a new parcel\n  5  the same code twelve times at once\n  5  a pickup\n  5  nine drivers, one parcel; a full truck\n  5  a round: all or nothing\n  5  crossed rounds, no transaction left open\n65 of 65 points"
+  ]
+ },
+ "4-1-nho": {
+  "bam": "307a2bec45aafa",
+  "ra": [
+   "$ uv run pg.py --empty\nlesson_4_1_memory is empty now\n$ uv run visits.py\nlist: 1   table: 1\n$ uv run visits.py\nlist: 1   table: 2\n$ uv run visits.py\nlist: 1   table: 3",
+   "$ uv run pg.py --empty\nlesson_4_1_memory is empty now\n$ uv run visits.py\nlist: 1   table: 1\n$ uv run visits.py\nlist: 1   table: 2\n$ uv run visits.py\nlist: 1   table: 3"
+  ]
+ },
+ "4-1-nghe-len": {
+  "bam": "8a68693ace450e",
+  "ra": [
+   "$ uv run listen.py\ncreate_all\n    CREATE TABLE parcels ( code VARCHAR NOT NULL, receiver VARCHAR NOT NULL, fee INTEGER NOT NULL, promised DATE, PRIMARY KEY (code) ) \nadd\ncommit\n    INSERT INTO parcels (code, receiver, fee, promised) VALUES (%(code)s::VARCHAR, %(receiver)s::VARCHAR, %(fee)s::INTEGER, %(promised)s::DATE) {'code': 'SM-3001', 'receiver': 'Lan', 'fee': 15000, 'promised': None}\nlan.fee\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.code = %(pk_1)s::VARCHAR {'pk_1': 'SM-3001'}\n  = 15000\nselect\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.fee < %(fee_1)s::INTEGER ORDER BY parcels.code {'fee_1': 20000}\n  = ['Lan']",
+   "$ uv run listen.py\ncreate_all\n    CREATE TABLE parcels ( code VARCHAR NOT NULL, receiver VARCHAR NOT NULL, fee INTEGER NOT NULL, promised DATE, PRIMARY KEY (code) ) \nadd\ncommit\n    INSERT INTO parcels (code, receiver, fee, promised) VALUES (%(code)s::VARCHAR, %(receiver)s::VARCHAR, %(fee)s::INTEGER, %(promised)s::DATE) {'code': 'SM-3001', 'receiver': 'Lan', 'fee': 15000, 'promised': None}\nlan.fee\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.code = %(pk_1)s::VARCHAR {'pk_1': 'SM-3001'}\n  = 15000\nselect\n    SELECT parcels.code, parcels.receiver, parcels.fee, parcels.promised FROM parcels WHERE parcels.fee < %(fee_1)s::INTEGER ORDER BY parcels.code {'fee_1': 20000}\n  = ['Lan']"
+  ]
+ },
+ "4-1-mot-lop": {
+  "bam": "c41066af63393b",
+  "ra": [
+   "$ uv run one_class.py\n200 \"saved\" {'code': 'SM-3001', 'receiver': 'Lan', 'weight_kg': 2.5}\n200 \"saved\" {'code': 'SM-3002', 'receiver': 'Minh', 'weight_kg': -2.5}\n200 \"saved\" {'code': 'XX-1', 'receiver': 'Ngọc', 'weight_kg': 9000}\n200 \"saved\" {'code': 'SM-3004', 'receiver': 'Sơn', 'weight_kg': 4, 'fee': 0, 'status': 'delivered'}\n500 Internal Server Error {'code': 'SM-3005', 'weight_kg': 1}\n$ uv run pg.py \"select * from parcels order by code\"\ncode     receiver  weight_kg  fee    status\n-------  --------  ---------  -----  ---------\nSM-3001  Lan       2.5        15000  waiting\nSM-3002  Minh      -2.5       15000  waiting\nSM-3004  Sơn       4.0        0      delivered\nXX-1     Ngọc      9000.0     15000  waiting\n(4 rows)",
+   "$ uv run one_class.py\n200 \"saved\" {'code': 'SM-3001', 'receiver': 'Lan', 'weight_kg': 2.5}\n200 \"saved\" {'code': 'SM-3002', 'receiver': 'Minh', 'weight_kg': -2.5}\n200 \"saved\" {'code': 'XX-1', 'receiver': 'Ngọc', 'weight_kg': 9000}\n200 \"saved\" {'code': 'SM-3004', 'receiver': 'Sơn', 'weight_kg': 4, 'fee': 0, 'status': 'delivered'}\n500 Internal Server Error {'code': 'SM-3005', 'weight_kg': 1}\n$ uv run pg.py \"select * from parcels order by code\"\ncode     receiver  weight_kg  fee    status\n-------  --------  ---------  -----  ---------\nSM-3001  Lan       2.5        15000  waiting\nSM-3002  Minh      -2.5       15000  waiting\nSM-3004  Sơn       4.0        0      delivered\nXX-1     Ngọc      9000.0     15000  waiting\n(4 rows)"
+  ]
+ },
+ "4-1-mot-nha": {
+  "bam": "2f4ab78e580462",
+  "ra": [
+   "$ uv run ask.py POST /parcels code=SM-3001 receiver=Lan weight_kg:=2.5\n201 Created\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}\n$ uv run ask.py POST /parcels code=SM-3001 receiver=Minh weight_kg:=1\n409 Conflict\n{\n  \"detail\": \"SM-3001 is taken\"\n}\n$ uv run ask.py POST /parcels code=SM-3002 receiver=Minh weight_kg:=-2.5\n…\n      ],\n      \"msg\": \"Input should be greater than 0\",\n      \"input\": -2.5,\n      \"ctx\": {\n        \"gt\": 0.0\n      }\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=SM-3004 receiver=Sơn weight_kg:=4 fee:=0\n…\n      \"loc\": [\n        \"body\",\n        \"fee\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": 0\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=XX-1 receiver=An weight_kg:=1\n…\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"XX-1\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}\n$ uv run ask.py /parcels/SM-3001\n200 OK\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}",
+   "$ uv run ask.py POST /parcels code=SM-3001 receiver=Lan weight_kg:=2.5\n201 Created\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}\n$ uv run ask.py POST /parcels code=SM-3001 receiver=Minh weight_kg:=1\n409 Conflict\n{\n  \"detail\": \"SM-3001 is taken\"\n}\n$ uv run ask.py POST /parcels code=SM-3002 receiver=Minh weight_kg:=-2.5\n…\n      ],\n      \"msg\": \"Input should be greater than 0\",\n      \"input\": -2.5,\n      \"ctx\": {\n        \"gt\": 0.0\n      }\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=SM-3004 receiver=Sơn weight_kg:=4 fee:=0\n…\n      \"loc\": [\n        \"body\",\n        \"fee\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": 0\n    }\n  ]\n}\n$ uv run ask.py POST /parcels code=XX-1 receiver=An weight_kg:=1\n…\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"XX-1\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}\n$ uv run ask.py /parcels/SM-3001\n200 OK\n{\n  \"code\": \"SM-3001\",\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"status\": \"waiting\"\n}"
+  ]
+ },
+ "4-1-nhat-ky": {
+  "bam": "b62597d9fc7cde",
+  "ra": [
+   "$ uv run log.py\nhide_parameters = False\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n   LEAK [parameters: {'receiver': 'Lan', 'phone': '0000 123 456'}]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code\nhide_parameters = True\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n        [SQL parameters hidden due to hide_parameters=True]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code",
+   "$ uv run log.py\nhide_parameters = False\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n   LEAK [parameters: {'receiver': 'Lan', 'phone': '0000 123 456'}]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code\nhide_parameters = True\n        (psycopg.errors.NotNullViolation) null value in column \"code\" of r\n   LEAK DETAIL:  Failing row contains (null, Lan, 0000 123 456).\n        [SQL: INSERT INTO parcels (receiver, phone) VALUES (%(receiver)s, \n        [SQL parameters hidden due to hide_parameters=True]\n        (Background on this error at: https://sqlalche.me/e/21/gkpj)\n   safe: NotNullViolation parcels code"
+  ]
+ },
+ "4-1-lab": {
+  "bam": "04b308c7eec2af",
+  "ra": [
+   "$ uv run try_garage.py\n201 {'plate': '29H-10001', 'depot': 'HN', 'load_kg': 900, 'mileage': 0}\n201 {'plate': '29H-10002', 'depot': 'HN', 'load_kg': 2500, 'mileage': 0}\n201 {'plate': '51C-30001', 'depot': 'SG', 'load_kg': 1500, 'mileage': 0}\n409 {'detail': '51C-30001 is taken'}\n422 ['depot']\n422 ['load_kg', 'mileage']\n422 ['plate']\n['29H-10002', '29H-10001']\n[2500, 1500, 900]\nstill lent out: 0",
+   "$ uv run try_garage.py\n201 {'plate': '29H-10001', 'depot': 'HN', 'load_kg': 900, 'mileage': 0}\n201 {'plate': '29H-10002', 'depot': 'HN', 'load_kg': 2500, 'mileage': 0}\n201 {'plate': '51C-30001', 'depot': 'SG', 'load_kg': 1500, 'mileage': 0}\n409 {'detail': '51C-30001 is taken'}\n422 ['depot']\n422 ['load_kg', 'mileage']\n422 ['plate']\n['29H-10002', '29H-10001']\n[2500, 1500, 900]\nstill lent out: 0"
+  ]
+ },
+ "4-2-hoi": {
+  "bam": "fcdc012b8d7113",
+  "ra": [
+   "$ uv run questions.py\nget         SM-2001 delivered 2026-12-25\nscalars     ['SM-2018', 'SM-2073', 'SM-2077', 'SM-2086', 'SM-2115']\nscalar      3\nexecute     [('SM-2005', 51000), ('SM-2006', 51000)]\nthe trap    Row 1 SM-2001\nnone        None",
+   "$ uv run questions.py\nget         SM-2001 delivered 2026-12-25\nscalars     ['SM-2018', 'SM-2073', 'SM-2077', 'SM-2086', 'SM-2115']\nscalar      3\nexecute     [('SM-2005', 51000), ('SM-2006', 51000)]\nthe trap    Row 1 SM-2001\nnone        None"
+  ]
+ },
+ "4-2-async": {
+  "bam": "0e751ae3bbb78e",
+  "ra": [
+   "$ uv run ask.py /depots/HN/waiting\n200 OK\n2\n$ uv run ask.py POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py POST /parcels/SM-2014/lost\n409 Conflict\n{\n  \"detail\": \"SM-2014 is lost\"\n}",
+   "$ uv run ask.py /depots/HN/waiting\n200 OK\n2\n$ uv run ask.py POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py POST /parcels/SM-2014/lost\n409 Conflict\n{\n  \"detail\": \"SM-2014 is lost\"\n}"
+  ]
+ },
+ "4-2-do": {
+  "bam": "edbf763a70aa3e",
+  "ra": [
+   "$ uv run many.py /def /await /await-wide\n/def                100 requests    0.80 s  {200: 100}\n/await              100 requests    0.75 s  {200: 100}\n/await-wide         100 requests    0.25 s  {200: 100}\n$ uv run many.py /def /await /await-wide\n/def                100 requests    0.79 s  {200: 100}\n/await              100 requests    0.74 s  {200: 100}\n/await-wide         100 requests    0.23 s  {200: 100}",
+   "$ uv run many.py /def /await /await-wide\n/def                100 requests    0.80 s  {200: 100}\n/await              100 requests    0.75 s  {200: 100}\n/await-wide         100 requests    0.25 s  {200: 100}\n$ uv run many.py /def /await /await-wide\n/def                100 requests    0.79 s  {200: 100}\n/await              100 requests    0.74 s  {200: 100}\n/await-wide         100 requests    0.23 s  {200: 100}"
+  ]
+ },
+ "4-2-tron": {
+  "bam": "608e535ceaba82",
+  "ra": [
+   "$ uv run many.py -n 20 /mixed\n/mixed               20 requests   11.70 s  {200: 15, 500: 5}\n$ uv run many.py -n 20 /mixed\n/mixed               20 requests    2.11 s  {200: 20}",
+   "$ uv run many.py -n 20 /mixed\n/mixed               20 requests   11.70 s  {200: 15, 500: 5}\n$ uv run many.py -n 20 /mixed\n/mixed               20 requests    2.11 s  {200: 20}"
+  ]
+ },
+ "4-2-vap": {
+  "bam": "9dbedd261e35c7",
+  "ra": [
+   "$ uv run stumble.py\n1. one session, three questions at the same time\n   120\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n2. reading after the commit\n   (sqlalchemy.exc.MissingGreenlet) greenlet_spawn has not been called; can't call await_() here. Was IO attempted in an unexpected place?\n3. the forgotten await\n   coroutine\n   120",
+   "$ uv run stumble.py\n1. one session, three questions at the same time\n   120\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n   This session is provisioning a new connection; concurrent operations are not permitted (Background on this error at: https://sqlalche.me/e/21/isce)\n2. reading after the commit\n   (sqlalchemy.exc.MissingGreenlet) greenlet_spawn has not been called; can't call await_() here. Was IO attempted in an unexpected place?\n3. the forgotten await\n   coroutine\n   120"
+  ]
+ },
+ "4-2-tran": {
+  "bam": "a35025e1398cb7",
+  "ra": [
+   "$ uv run ask.py /report seconds==0.1\n200 OK\n\"here it is\"\n$ uv run ask.py /report seconds==20\n503 Service Unavailable\nretry-after: 2\n{\n  \"detail\": \"this question takes too long\"\n}\n$ uv run many.py -n 12 \"/report?seconds=0.4\"\n/report?seconds=0.4   12 requests    0.83 s  {200: 6, 503: 6}",
+   "$ uv run ask.py /report seconds==0.1\n200 OK\n\"here it is\"\n$ uv run ask.py /report seconds==20\n503 Service Unavailable\nretry-after: 2\n{\n  \"detail\": \"this question takes too long\"\n}\n$ uv run many.py -n 12 \"/report?seconds=0.4\"\n/report?seconds=0.4   12 requests    0.83 s  {200: 6, 503: 6}"
+  ]
+ },
+ "4-2-lab": {
+  "bam": "9526369abb5fb2",
+  "ra": [
+   "$ uv run try_board.py\n/drivers/D03/parcels?status=on_truck ['SM-2078', 'SM-2087']\n/drivers/D99/parcels []\n/depots/HUE/takings {'parcels': 12, 'fees': 324000}\n/depots/DN/takings {'parcels': 0, 'fees': 0}\n200 {'code': 'SM-2006', 'driver': 'D03', 'status': 'on_truck'}\n409 {'detail': 'SM-2006 is on_truck'}\n404 {'detail': 'no parcel SM-0001'}\n['SM-2006', 'SM-2078', 'SM-2087']\nstill lent out: 0",
+   "$ uv run try_board.py\n/drivers/D03/parcels?status=on_truck ['SM-2078', 'SM-2087']\n/drivers/D99/parcels []\n/depots/HUE/takings {'parcels': 12, 'fees': 324000}\n/depots/DN/takings {'parcels': 0, 'fees': 0}\n200 {'code': 'SM-2006', 'driver': 'D03', 'status': 'on_truck'}\n409 {'detail': 'SM-2006 is on_truck'}\n404 {'detail': 'no parcel SM-0001'}\n['SM-2006', 'SM-2078', 'SM-2087']\nstill lent out: 0"
+  ]
+ },
+ "5-1-doan": {
+  "bam": "4a8f05a1aeec17",
+  "ra": [
+   "$ uv run guess.py\ntwo people, one password, SHA-256:  True\ntwo people, one password, Argon2id: False\nSHA-256:     1,991,870 guesses per second\nArgon2id:           39 guesses per second\nwhat is kept: $argon2id$v=19$m=65536,t=3,p=4$…",
+   "$ uv run guess.py\ntwo people, one password, SHA-256:  True\ntwo people, one password, Argon2id: False\nSHA-256:     1,991,870 guesses per second\nArgon2id:           39 guesses per second\nwhat is kept: $argon2id$v=19$m=65536,t=3,p=4$…"
+  ]
+ },
+ "5-1-cua": {
+  "bam": "f490de823bb49b",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run ask.py /me\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py C01\n200 OK\n{\n  \"access_token\": \"(43 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 28800\n}\n$ uv run login.py C01 /me\n200 OK\n{\n  \"id\": \"C01\",\n  \"name\": \"Tiệm gốm Lửa Nhỏ\",\n  \"role\": \"customer\"\n}\n$ uv run login.py C01 --password 123456\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run login.py X99\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run ask.py /me \"Authorization:Bearer abc\"\n401 Unauthorized\n{\n  \"detail\": \"please log in\"\n}\n$ uv run pg.py \"SELECT person, length(key), until > now() AS valid FROM logins\"\nperson  length  valid\n------  ------  -----\nC01     64      True\nC01     64      True\n(2 rows)",
+   "$ uv run start.py\neverybody has a password now\n$ uv run ask.py /me\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py C01\n200 OK\n{\n  \"access_token\": \"(43 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 28800\n}\n$ uv run login.py C01 /me\n200 OK\n{\n  \"id\": \"C01\",\n  \"name\": \"Tiệm gốm Lửa Nhỏ\",\n  \"role\": \"customer\"\n}\n$ uv run login.py C01 --password 123456\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run login.py X99\n401 Unauthorized\nwww-authenticate: Bearer\n{\n  \"detail\": \"wrong name or password\"\n}\n$ uv run ask.py /me \"Authorization:Bearer abc\"\n401 Unauthorized\n{\n  \"detail\": \"please log in\"\n}\n$ uv run pg.py \"SELECT person, length(key), until > now() AS valid FROM logins\"\nperson  length  valid\n------  ------  -----\nC01     64      True\nC01     64      True\n(2 rows)"
+  ]
+ },
+ "5-1-dong-ho": {
+  "bam": "2e93ece80577bb",
+  "ra": [
+   "$ uv run stopwatch.py\nnaive: C01  25.5 ms   X99   0.0 ms\nright: C01  25.0 ms   X99  25.7 ms",
+   "$ uv run stopwatch.py\nnaive: C01  25.5 ms   X99   0.0 ms\nright: C01  25.0 ms   X99  25.7 ms"
+  ]
+ },
+ "5-1-lab": {
+  "bam": "f1432d48354d3a",
+  "ra": [
+   "$ uv run try_change.py\neverybody has a password now\n   log in: 200\n   log in: 200\n   log in: 200\n401 {\"detail\":\"Not authenticated\"}\n403 {\"detail\":\"the old password is wrong\"}\n422 {\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\n422 {\"detail\":\"your id must not be part of the password\"\n204 \nphone 200\nlaptop 401\nC02 200\n   log in: 401\n   log in: 200",
+   "$ uv run try_change.py\neverybody has a password now\n   log in: 200\n   log in: 200\n   log in: 200\n401 {\"detail\":\"Not authenticated\"}\n403 {\"detail\":\"the old password is wrong\"}\n422 {\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\n422 {\"detail\":\"your id must not be part of the password\"\n204 \nphone 200\nlaptop 401\nC02 200\n   log in: 401\n   log in: 200"
+  ]
+ },
+ "5-2-mo": {
+  "bam": "f1a3716ef260c2",
+  "ra": [
+   "$ uv run open_it.py\nhead: {'alg': 'HS256', 'typ': 'JWT'}\nbody: {'sub': 'C01', 'aud': 'api', 'iat': 1798630508, 'exp': 1798631408}\nseal: 43 characters, from the first two parts and the key",
+   "$ uv run open_it.py\nhead: {'alg': 'HS256', 'typ': 'JWT'}\nbody: {'sub': 'C01', 'aud': 'api', 'iat': 1798630508, 'exp': 1798631408}\nseal: 43 characters, from the first two parts and the key"
+  ]
+ },
+ "5-2-gia": {
+  "bam": "05fff8e931b49c",
+  "ra": [
+   "$ uv run forgeries.py\n                          trusting                ours\na good one                IN as C01               IN as C01\nsomebody else's name      InvalidSignatureError   InvalidSignatureError\nseal cut off              InvalidSignatureError   InvalidSignatureError\nhead says: no seal        InvalidAlgorithmError   InvalidAlgorithmError\nsealed with another key   InvalidSignatureError   InvalidSignatureError\nexpired a minute ago      ExpiredSignatureError   ExpiredSignatureError\nnever expires             IN as C01               MissingRequiredClaimError\nonly for a tracking link  IN as C01               InvalidAudienceError\ndoes not say what for     IN as C01               MissingRequiredClaimError\nnot a ticket at all       DecodeError             DecodeError",
+   "$ uv run forgeries.py\n                          trusting                ours\na good one                IN as C01               IN as C01\nsomebody else's name      InvalidSignatureError   InvalidSignatureError\nseal cut off              InvalidSignatureError   InvalidSignatureError\nhead says: no seal        InvalidAlgorithmError   InvalidAlgorithmError\nsealed with another key   InvalidSignatureError   InvalidSignatureError\nexpired a minute ago      ExpiredSignatureError   ExpiredSignatureError\nnever expires             IN as C01               MissingRequiredClaimError\nonly for a tracking link  IN as C01               InvalidAudienceError\ndoes not say what for     IN as C01               MissingRequiredClaimError\nnot a ticket at all       DecodeError             DecodeError"
+  ]
+ },
+ "5-2-cua": {
+  "bam": "9e5b67a6bdc954",
+  "ra": [
+   "$ uv run count.py\neverybody has a password now\nD04 at work:\n   /me   200   questions: 1\n   /door 200   questions: 0\nD04 has left the company:\n   /me   401   questions: 1\n   /door 200   questions: 0",
+   "$ uv run count.py\neverybody has a password now\nD04 at work:\n   /me   200   questions: 1\n   /door 200   questions: 0\nD04 has left the company:\n   /me   401   questions: 1\n   /door 200   questions: 0"
+  ]
+ },
+ "5-2-doan-khoa": {
+  "bam": "218c908bba3595",
+  "ra": [
+   "$ uv run weak.py\nthe key is 'tradon2026!': 32,105 tries in 0.049 s\nand now I am Q01",
+   "$ uv run weak.py\nthe key is 'tradon2026!': 32,105 tries in 0.049 s\nand now I am Q01"
+  ]
+ },
+ "5-2-lab": {
+  "bam": "50e02b033c447b",
+  "ra": [
+   "$ uv run try_track.py\neverybody has a password now\n401 without login\n422 a strange code\n201 days: 7\n200 the link {'code': 'SM-2020'}\n404 the first letter changed {'detail': 'this link does not work'}\n404 a login ticket {'detail': 'this link does not work'}\n404 last week's link {'detail': 'this link does not work'}\n401 /me with the link",
+   "$ uv run try_track.py\neverybody has a password now\n401 without login\n422 a strange code\n201 days: 7\n200 the link {'code': 'SM-2020'}\n404 the first letter changed {'detail': 'this link does not work'}\n404 a login ticket {'detail': 'this link does not work'}\n404 last week's link {'detail': 'this link does not work'}\n401 /me with the link"
+  ]
+ },
+ "5-3-tham": {
+  "bam": "36e84249dd05ea",
+  "ra": [
+   "$ uv run grant.py\ndriver asks for ['parcels:read']\n   naive: ['parcels:read']\n   ours:  ['parcels:read']\ndriver asks for []\n   naive: []\n   ours:  ['parcels:move', 'parcels:read']\ncustomer asks for ['parcels:read', 'takings:read']\n   naive: ['parcels:read', 'takings:read']\n   ours:  ['parcels:read']\ncustomer asks for ['takings:read']\n   naive: ['takings:read']\n   ours:  []",
+   "$ uv run grant.py\ndriver asks for ['parcels:read']\n   naive: ['parcels:read']\n   ours:  ['parcels:read']\ndriver asks for []\n   naive: []\n   ours:  ['parcels:move', 'parcels:read']\ncustomer asks for ['parcels:read', 'takings:read']\n   naive: ['parcels:read', 'takings:read']\n   ours:  ['parcels:read']\ncustomer asks for ['takings:read']\n   naive: ['takings:read']\n   ours:  []"
+  ]
+ },
+ "5-3-cua": {
+  "bam": "1d857ad81b47a4",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C01 --scope \"parcels:read takings:read\"\n200 OK\n{\n  \"access_token\": \"(191 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 900,\n  \"scope\": \"parcels:read\"\n}\n$ uv run login.py C01 --scope takings:read /takings\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks takings:read\"\n}\n$ uv run login.py D04 --scope parcels:read /me\n200 OK\n{\n  \"id\": \"D04\",\n  \"role\": \"driver\",\n  \"rights\": [\n    \"parcels:read\"\n  ]\n}\n$ uv run login.py D04 --scope parcels:read POST /parcels/SM-2014/lost\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks parcels:move\"\n}\n$ uv run login.py D04 POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py /takings\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py Q01 /takings\n200 OK\n2091000",
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C01 --scope \"parcels:read takings:read\"\n200 OK\n{\n  \"access_token\": \"(191 characters)\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 900,\n  \"scope\": \"parcels:read\"\n}\n$ uv run login.py C01 --scope takings:read /takings\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks takings:read\"\n}\n$ uv run login.py D04 --scope parcels:read /me\n200 OK\n{\n  \"id\": \"D04\",\n  \"role\": \"driver\",\n  \"rights\": [\n    \"parcels:read\"\n  ]\n}\n$ uv run login.py D04 --scope parcels:read POST /parcels/SM-2014/lost\n403 Forbidden\n{\n  \"detail\": \"this ticket lacks parcels:move\"\n}\n$ uv run login.py D04 POST /parcels/SM-2014/lost\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"lost\"\n}\n$ uv run ask.py /takings\n401 Unauthorized\n{\n  \"detail\": \"Not authenticated\"\n}\n$ uv run login.py Q01 /takings\n200 OK\n2091000"
+  ]
+ },
+ "5-3-quen": {
+  "bam": "e01bc80aa58d48",
+  "ra": [
+   "$ uv run doors.py\nPOST /token                 OPEN\nGET /me                     any ticket\nGET /parcels/{code}         parcels:read\nPOST /parcels/{code}/lost   parcels:move\nGET /takings                takings:read\nGET /drivers                OPEN\nforgotten: ['GET /drivers']",
+   "$ uv run doors.py\nPOST /token                 OPEN\nGET /me                     any ticket\nGET /parcels/{code}         parcels:read\nPOST /parcels/{code}/lost   parcels:move\nGET /takings                takings:read\nGET /drivers                OPEN\nforgotten: ['GET /drivers']"
+  ]
+ },
+ "5-3-lab": {
+  "bam": "e67d9cce125649",
+  "ra": [
+   "$ uv run try_machines.py\neverybody has a password now\n401 no ticket - Not authenticated\n422 too long - form\n422 nothing at all - form\n201 the tablet - parcels:read\n403 a shop wants more - not yours to give: parcels:move\n201 a driver's phone - parcels:move\ntablet reads: {'code': 'SM-2020', 'status': 'on_truck'}\ntablet wants a new ticket: 403",
+   "$ uv run try_machines.py\neverybody has a password now\n401 no ticket - Not authenticated\n422 too long - form\n422 nothing at all - form\n201 the tablet - parcels:read\n403 a shop wants more - not yours to give: parcels:move\n201 a driver's phone - parcels:move\ntablet reads: {'code': 'SM-2020', 'status': 'on_truck'}\ntablet wants a new ticket: 403"
+  ]
+ },
+ "5-4-chuyen": {
+  "bam": "cfe72c03b1dd21",
+  "ra": [
+   "$ uv run theft.py\neverybody has a password now\nthe shop first\n   24.12. 08:14 shop : 200\na used slip came back, family closed\n   24.12. 08:28 thief: 401\n   24.12. 08:42 shop : 401\n   24.12. 08:56 thief: 401\nthe thief first\n   24.12. 09:10 thief: 200\na used slip came back, family closed\n   24.12. 09:24 shop : 401\n   24.12. 09:38 thief: 401\n   24.12. 09:52 shop : 401\nslip=…; HttpOnly; Max-Age=2592000; Path=/token; SameSite=strict; Secure\n   22.01. 09:52 shop, after 29 days: 200\n   22.02. 09:52 shop, after 31 days: 401",
+   "$ uv run theft.py\neverybody has a password now\nthe shop first\n   24.12. 08:14 shop : 200\na used slip came back, family closed\n   24.12. 08:28 thief: 401\n   24.12. 08:42 shop : 401\n   24.12. 08:56 thief: 401\nthe thief first\n   24.12. 09:10 thief: 200\na used slip came back, family closed\n   24.12. 09:24 shop : 401\n   24.12. 09:38 thief: 401\n   24.12. 09:52 shop : 401\nslip=…; HttpOnly; Max-Age=2592000; Path=/token; SameSite=strict; Secure\n   22.01. 09:52 shop, after 29 days: 200\n   22.02. 09:52 shop, after 31 days: 401"
+  ]
+ },
+ "5-4-tab": {
+  "bam": "a8e49de82492c4",
+  "ra": [
+   "$ uv run tabs.py\neverybody has a password now\na used slip came back, family closed\nwithout grace: [(200, 1), (401, 7)], then the winner: 401\nwith ten seconds of grace: [(200, 1), (409, 7)], then the winner: 200",
+   "$ uv run tabs.py\neverybody has a password now\na used slip came back, family closed\nwithout grace: [(200, 1), (401, 7)], then the winner: 401\nwith ten seconds of grace: [(200, 1), (409, 7)], then the winner: 200"
+  ]
+ },
+ "5-4-lab": {
+  "bam": "95c8bc4e453383",
+  "ra": [
+   "$ uv run try_devices.py\neverybody has a password now\nC01 looks from the tablet:\n   12:00 phone\n   11:00 laptop\n-> 10:00 tablet\nsomebody else's: 404\nthe laptop: 204\nthe laptop again: 404\nlaptop wants a new letter: 401\nall others: {'ended': 2}\n-> 10:00 tablet\nC02 is still in: 1",
+   "$ uv run try_devices.py\neverybody has a password now\nC01 looks from the tablet:\n   12:00 phone\n   11:00 laptop\n-> 10:00 tablet\nsomebody else's: 404\nthe laptop: 204\nthe laptop again: 404\nlaptop wants a new letter: 401\nall others: {'ended': 2}\n-> 10:00 tablet\nC02 is still in: 1"
+  ]
+ },
+ "5-5-lo": {
+  "bam": "4a8a4c1ea97a70",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"fee\": 18000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\",\n  \"depot\": \"HN\",\n  \"sender\": \"C09\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"driver\": \"D07\",\n  \"cod\": 120000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"status\": \"on_truck\",\n  \"cod\": 0\n}",
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"fee\": 18000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\",\n  \"depot\": \"HN\",\n  \"sender\": \"C09\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"driver\": \"D07\",\n  \"cod\": 120000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"status\": \"on_truck\",\n  \"cod\": 0\n}"
+  ]
+ },
+ "5-5-va": {
+  "bam": "16a8c77dcb004a",
+  "ra": [
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py C09 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"cod\": 120000,\n  \"fee\": 18000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 cod=0\n403 Forbidden\n{\n  \"detail\": \"not yours to change: cod\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 status=delivered\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"delivered\",\n  \"cod\": 120000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\"\n}",
+   "$ uv run start.py\neverybody has a password now\n$ uv run login.py C10 /parcels/SM-2052\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py C09 /parcels/SM-2052\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"on_truck\",\n  \"cod\": 120000,\n  \"fee\": 18000\n}\n$ uv run login.py D02 PATCH /parcels/SM-2052 cod=0\n404 Not Found\n{\n  \"detail\": \"no such parcel\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 cod=0\n403 Forbidden\n{\n  \"detail\": \"not yours to change: cod\"\n}\n$ uv run login.py D07 PATCH /parcels/SM-2052 status=delivered\n200 OK\n{\n  \"code\": \"SM-2052\",\n  \"receiver\": \"Phạm Ngọc Hà\",\n  \"address\": \"29 phố Bến Nước\",\n  \"status\": \"delivered\",\n  \"cod\": 120000,\n  \"internal_note\": \"Shop đang nợ cước tháng trước.\"\n}"
+  ]
+ },
+ "5-5-ma-tran": {
+  "bam": "7c91bb61578e57",
+  "ra": [
+   "$ uv run matrix.py holey\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     200!    200     200!    200     200!    200     401     \nPATCH /parcels/{code}   200     200!    200     200!    200     200!    200     401     \nholes: 6\n$ uv run matrix.py main\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     404     200     404     200     404     200     401     \nPATCH /parcels/{code}   200     404     200     404     200     404     200     401     \nholes: 0",
+   "$ uv run matrix.py holey\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     200!    200     200!    200     200!    200     401     \nPATCH /parcels/{code}   200     200!    200     200!    200     200!    200     401     \nholes: 6\n$ uv run matrix.py main\neverybody has a password now\n                        C09     C10     D07     D02     P01     P02     Q01     nobody  \nGET /parcels/{code}     200     404     200     404     200     404     200     401     \nPATCH /parcels/{code}   200     404     200     404     200     404     200     401     \nholes: 0"
+  ]
+ },
+ "5-5-tep": {
+  "bam": "b51d02300f1f4d",
+  "ra": [
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nWRONG C09 GET /people/C02/parcels: 200   a neighbour\nWRONG D01 GET /people/C02/parcels: 200   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nWRONG P01 GET /takings?depot=SG: 200   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nWRONG P01 PUT /parcels/SM-2052/driver/D03: 200   a driver from SG\nWRONG P01 PUT /parcels/SM-2052/driver/C09: 200   not a driver\nWRONG P02 PUT /parcels/SM-2052/driver/D02: 403   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nWRONG D06 DELETE /parcels/SM-2006: 204   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nWRONG C10 DELETE /parcels/SM-2006: 404   one's own\nwrong: 8",
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nWRONG C09 GET /people/C02/parcels: 200   a neighbour\nWRONG D01 GET /people/C02/parcels: 200   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nWRONG P01 GET /takings?depot=SG: 200   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nWRONG P01 PUT /parcels/SM-2052/driver/D03: 200   a driver from SG\nWRONG P01 PUT /parcels/SM-2052/driver/C09: 200   not a driver\nWRONG P02 PUT /parcels/SM-2052/driver/D02: 403   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nWRONG D06 DELETE /parcels/SM-2006: 204   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nWRONG C10 DELETE /parcels/SM-2006: 404   one's own\nwrong: 8"
+  ]
+ },
+ "5-5-lab": {
+  "bam": "096792c661ff07",
+  "ra": [
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nok    C09 GET /people/C02/parcels: 404   a neighbour\nok    D01 GET /people/C02/parcels: 404   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nok    P01 GET /takings?depot=SG: 403   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nok    P01 PUT /parcels/SM-2052/driver/D03: 422   a driver from SG\nok    P01 PUT /parcels/SM-2052/driver/C09: 422   not a driver\nok    P02 PUT /parcels/SM-2052/driver/D02: 404   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nok    D06 DELETE /parcels/SM-2006: 404   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nok    C10 DELETE /parcels/SM-2006: 204   one's own\nwrong: 0",
+   "$ uv run try_holes.py\neverybody has a password now\nok    C02 GET /people/C02/parcels: 200   one's own\nok    Q01 GET /people/C02/parcels: 200   the manager\nok    C09 GET /people/C02/parcels: 404   a neighbour\nok    D01 GET /people/C02/parcels: 404   a driver\nok    P01 GET /takings?depot=HN: 200   one's own depot\nok    P01 GET /takings?depot=SG: 403   another depot\nok    Q01 GET /takings?depot=SG: 200   the manager\nok    P01 PUT /parcels/SM-2052/driver/D04: 200   both from HN\nok    P01 PUT /parcels/SM-2052/driver/D03: 422   a driver from SG\nok    P01 PUT /parcels/SM-2052/driver/C09: 422   not a driver\nok    P02 PUT /parcels/SM-2052/driver/D02: 404   a parcel from HN\nok    C10 PUT /parcels/SM-2006/driver/D04: 403   own parcel, wrong role\nok    D06 DELETE /parcels/SM-2006: 404   a driver without it\nok    P01 DELETE /parcels/SM-2006: 404   a parcel from SG\nok    C09 DELETE /parcels/SM-2006: 404   a neighbour\nok    C10 DELETE /parcels/SM-2006: 204   one's own\nwrong: 0"
+  ]
+ },
+ "5-6-cham": {
+  "bam": "26f68b6e6c6dd0",
+  "ra": [
+   "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points",
+   "$ uv run check_lab5.py\n  5  logging in, and six ways of failing\n  5  nobody can tell from the time who has an account\n  5  forged tickets\n  5  a ticket never says more than the role\n  5  no door stands open\n  5  eight people, and what each of them sees\n  5  the fields: notes stay inside\n  5  a new parcel, by whom and for whom\n  5  giving a parcel to a driver\n  5  delivered, the money, the takings\n  5  slips: once, families, eight at once\n  5  a new password throws everybody else out\n  5  what counts is the role of today\n65 of 65 points"
+  ]
+ },
+ "6-3-dong-ho": {
+  "bam": "66317ccae7971c",
+  "ra": [
+   "$ uv run count.py\nworkers: 1, letters per ring: 1\nworkers: 3, letters per ring: 3",
+   "$ uv run count.py\nworkers: 1, letters per ring: 1\nworkers: 3, letters per ring: 3"
+  ]
+ },
+ "6-3-lenh": {
+  "bam": "eb1d22fedc56dd",
+  "ra": [
+   "$ uv run start.py\n$ uv run morning.py 2026-12-24\n2026-12-24: 7 letters\n$ uv run morning.py 2026-12-24\n2026-12-24: already done\n$ uv run thrice.py\n2026-12-25: 7 letters\n2026-12-25: already done\n2026-12-25: already done",
+   "$ uv run start.py\n$ uv run morning.py 2026-12-24\n2026-12-24: 7 letters\n$ uv run morning.py 2026-12-24\n2026-12-24: already done\n$ uv run thrice.py\n2026-12-25: 7 letters\n2026-12-25: already done\n2026-12-25: already done"
+  ]
+ },
+ "6-3-gio": {
+  "bam": "2b7f34b8ca5b6a",
+  "ra": [
+   "$ uv run zone.py\nin Hue 24.12. 06:00   on the server 23.12. 23:00\nin Hue 24.12. 07:00   on the server 24.12. 00:00",
+   "$ uv run zone.py\nin Hue 24.12. 06:00   on the server 23.12. 23:00\nin Hue 24.12. 07:00   on the server 24.12. 00:00"
+  ]
+ },
+ "6-3-lab": {
+  "bam": "4ef82aa4486826",
+  "ra": [
+   "$ uv run try_catch.py\n10 December: [10], jobs in the table: 1 | the very first time\n10 December: [], jobs in the table: 1 | again\n12 December: [11, 12], jobs in the table: 3 | one day was missing\n20 December: [18, 19, 20], jobs in the table: 6 | a week was missing\n23 December: no paper on 2026-12-22, jobs in the table: 7 | 21 works, 22 does not\n23 December: [22, 23], jobs in the table: 9 | the printer has paper again",
+   "$ uv run try_catch.py\n10 December: [10], jobs in the table: 1 | the very first time\n10 December: [], jobs in the table: 1 | again\n12 December: [11, 12], jobs in the table: 3 | one day was missing\n20 December: [18, 19, 20], jobs in the table: 6 | a week was missing\n23 December: no paper on 2026-12-22, jobs in the table: 7 | 21 works, 22 does not\n23 December: [22, 23], jobs in the table: 9 | the printer has paper again"
+  ]
+ },
+ "6-4-ngay-tho": {
+  "bam": "d580fb1ff4a26f",
+  "ra": [
+   "$ uv run naive.py\nstart 1: NoSuchAddress: nobody by that name\nstart 2: NoSuchAddress: nobody by that name\nstart 3: NoSuchAddress: nobody by that name\nstart 4: NoSuchAddress: nobody by that name\n1 lan done\n2 moved-away waiting\n3 minh waiting",
+   "$ uv run naive.py\nstart 1: NoSuchAddress: nobody by that name\nstart 2: NoSuchAddress: nobody by that name\nstart 3: NoSuchAddress: nobody by that name\nstart 4: NoSuchAddress: nobody by that name\n1 lan done\n2 moved-away waiting\n3 minh waiting"
+  ]
+ },
+ "6-4-dem": {
+  "bam": "89ce7270058f32",
+  "ra": [
+   "$ uv run night.py\n22:00  1 try 1: nobody by that name -> dead\n22:00  2 try 1: try again later -> waiting\n22:00  *** the worker has died ***\n22:00  4 try 1: try again later -> waiting\n22:00  5 try 1: sent -> done\n22:01  2 try 2: try again later -> waiting\n22:01  4 try 2: try again later -> waiting\n22:02  *** the worker has died ***\n22:03  2 try 3: sent -> done\n22:03  4 try 3: try again later -> waiting\n22:04  *** the worker has died ***\n22:06  *** the worker has died ***\n22:07  4 try 4: try again later -> waiting\n22:08  *** the worker has died ***\n22:10  3 dead: the worker died with it\n22:15  4 try 5: try again later -> dead",
+   "$ uv run night.py\n22:00  1 try 1: nobody by that name -> dead\n22:00  2 try 1: try again later -> waiting\n22:00  *** the worker has died ***\n22:00  4 try 1: try again later -> waiting\n22:00  5 try 1: sent -> done\n22:01  2 try 2: try again later -> waiting\n22:01  4 try 2: try again later -> waiting\n22:02  *** the worker has died ***\n22:03  2 try 3: sent -> done\n22:03  4 try 3: try again later -> waiting\n22:04  *** the worker has died ***\n22:06  *** the worker has died ***\n22:07  4 try 4: try again later -> waiting\n22:08  *** the worker has died ***\n22:10  3 dead: the worker died with it\n22:15  4 try 5: try again later -> dead"
+  ]
+ },
+ "6-4-khoe": {
+  "bam": "9e4bbe9c7f28a7",
+  "ra": [
+   "$ uv run health.py\ndead jobs: 3\nthe oldest has been waiting for 0:12:00",
+   "$ uv run health.py\ndead jobs: 3\nthe oldest has been waiting for 0:12:00"
+  ]
+ },
+ "6-4-lab": {
+  "bam": "d309485815776d",
+  "ra": [
+   "$ uv run try_better.py\nbusy, bug:    0:busy 1:KeyError 3:sent -> done\nplease wait:  0:busy 10:sent -> done\nnever:        0:busy 1:busy 3:busy 7:busy 15:busy -> dead\nagain:        True False False\nthen:         0:busy 1:sent -> done\nmoved:        0:moved -> dead\nonly today:   0:busy 1:busy 3:busy 7:too late -> dead",
+   "$ uv run try_better.py\nbusy, bug:    0:busy 1:KeyError 3:sent -> done\nplease wait:  0:busy 10:sent -> done\nnever:        0:busy 1:busy 3:busy 7:busy 15:busy -> dead\nagain:        True False False\nthen:         0:busy 1:sent -> done\nmoved:        0:moved -> dead\nonly today:   0:busy 1:busy 3:busy 7:too late -> dead"
+  ]
+ },
+ "6-5-cham": {
+  "bam": "40735d0b1b8a69",
+  "ra": [
+   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 73 calls, lost 0, doubled 0\n65 of 65 points",
+   "$ uv run check_lab6.py\n  5  two buttons, 404 and 409\n  5  pressed eight times, one event\n  5  status and event: both or neither\n  5  the message: four fields and a key\n  5  twenty events, each of them once\n  5  the partner stumbles: growing pauses, same key\n  5  what can never work is given up at once\n  5  five attempts, then dead, then again by hand\n  5  the partner asks for quiet\n  5  the partner says nothing at all\n  5  the worker dies in the middle of a call\n  5  two workers do not step on each other's toes\n  5  the big night: somebody pulls plugs\n       60 parcels, 73 calls, lost 0, doubled 0\n65 of 65 points"
+  ]
+ },
+ "6-1-giay": {
+  "bam": "ce724f19800347",
+  "ra": [
+   "$ uv run watch.py\n/now/SM-2052: 200 after 1.07 s, letters so far: 1\n/later/SM-2052: 200 after 0.00 s, letters so far: 0\na moment later: 2 letters in all",
+   "$ uv run watch.py\n/now/SM-2052: 200 after 1.07 s, letters so far: 1\n/later/SM-2052: 200 after 0.00 s, letters so far: 0\na moment later: 2 letters in all"
+  ]
+ },
+ "6-1-thu-tu": {
+  "bam": "dbe3f383a4825e",
+  "ra": [
+   "$ uv run order.py 2> errors.txt\n/usual 200 · open > route > first > second > CLOSE\n/early 200 · open > route > CLOSE > first > second",
+   "$ uv run order.py 2> errors.txt\n/usual 200 · open > route > first > second > CLOSE\n/early 200 · open > route > CLOSE > first > second"
+  ]
+ },
+ "6-1-dong": {
+  "bam": "ebe10f2e17e62d",
+  "ra": [
+   "$ uv run rush.py\nhello, before:  0.00 s\n80 deliveries:  0.04 s\nhello, after:   1.98 s",
+   "$ uv run rush.py\nhello, before:  0.00 s\n80 deliveries:  0.04 s\nhello, after:   1.98 s"
+  ]
+ },
+ "6-1-lab": {
+  "bam": "884d231ca2c0d0",
+  "ra": [
+   "$ uv run try_later.py\nok\ndone: ['letter, in the loop: False', 'message']\nERROR letter failed: ValueError\nERROR message failed: TimeoutError\naddress in the log: False",
+   "$ uv run try_later.py\nok\ndone: ['letter, in the loop: False', 'message']\nERROR letter failed: ValueError\nERROR message failed: TimeoutError\naddress in the log: False"
+  ]
+ },
+ "6-2-mat": {
+  "bam": "ea8535c3ac31e2",
+  "ra": [
+   "$ uv run crash.py\nstopped politely: 20 times 200, 20 letters\nstopped with a blow: 20 times 200, 11 letters",
+   "$ uv run crash.py\nstopped politely: 20 times 200, 20 letters\nstopped with a blow: 20 times 200, 11 letters"
+  ]
+ },
+ "6-2-bang": {
+  "bam": "c934bf9948d251",
+  "ra": [
+   "$ uv run crash.py\nboth killed: 20 times 200, 10 letters\nfour seconds after the restart: 20 letters, 20 different ones",
+   "$ uv run crash.py\nboth killed: 20 times 200, 10 letters\nfour seconds after the restart: 20 letters, 20 different ones"
+  ]
+ },
+ "6-2-lab": {
+  "bam": "2ad1a78b7fbc3f",
+  "ra": [
+   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404",
+   "$ uv run try_reports.py\n202 {'job': 1} /jobs/1\n202 {'job': 2} /jobs/2\n202 {'job': 1} /jobs/1\n422 {'detail': [{'type': 'literal_error', 'loc': ['body', 'depot'], 'msg': \"Input should be 'HN', 'HUE' or 'SG'\", 'input': 'DN', 'ctx': {'expected': \"'HN', 'HUE' or 'SG'\"}}]} None\nTrue {'state': 'waiting'}\ndone: True {'state': 'done', 'result': {'lost': 1, 'waiting': 2, 'on_truck': 12, 'returned': 1, 'delivered': 29}}\ndone: True done\ndone: False\n202 {'job': 3} /jobs/3\na new one now: True\n404"
+  ]
+ },
+ "7-3-chuyen": {
+  "bam": "2eaefd8060d0a9",
+  "ra": [
+   "$ uv run listen.py POST /whole text=where\n 1.62 s  200 application/json\n 1.62 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.62 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.40 s  \n 1.50 s  event: word\n 1.50 s  data: \"six \"\n 1.50 s  \n 1.60 s  event: word\n 1.60 s  data: \". \"\n 1.60 s  \n 1.60 s  event: done\n 1.60 s  data: {\"tokens\": 15}\n 1.60 s  \n 1.60 s  (the end)",
+   "$ uv run listen.py POST /whole text=where\n 1.62 s  200 application/json\n 1.62 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.62 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.40 s  \n 1.50 s  event: word\n 1.50 s  data: \"six \"\n 1.50 s  \n 1.60 s  event: word\n 1.60 s  data: \". \"\n 1.60 s  \n 1.60 s  event: done\n 1.60 s  data: {\"tokens\": 15}\n 1.60 s  \n 1.60 s  (the end)"
+  ]
+ },
+ "7-3-bo-di": {
+  "bam": "1a0f019dbaf056",
+  "ra": [
+   "$ uv run leave.py\n/chat: 10 words when the reader left, 10 two seconds later; still open: 0\n/plain: 10 words when the reader left, 29 two seconds later; still open: 1",
+   "$ uv run leave.py\n/chat: 10 words when the reader left, 10 two seconds later; still open: 0\n/plain: 10 words when the reader left, 29 two seconds later; still open: 1"
+  ]
+ },
+ "7-3-hong": {
+  "bam": "517f9e6ae637b7",
+  "ra": [
+   "$ uv run four.py\nbusy     0 words, 0.1 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}",
+   "$ uv run four.py\nbusy     0 words, 0.1 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}"
+  ]
+ },
+ "7-3-lab": {
+  "bam": "cb3c051c74e266",
+  "ra": [
+   "$ uv run try_relay.py\nwhere    done {'words': 15, 'stop': 'end'}  open: 0\nlong     done {'words': 20, 'stop': 'length'}  open: 0\nlong     done {'words': 3, 'stop': 'length'}  open: 0\nlong     failed {'reason': 'too_long', 'words': 12}  open: 0\nfreeze   failed {'reason': 'silent', 'words': 5}  open: 0\ncut      failed {'reason': 'cut_off', 'words': 5}  open: 0\nbusy     failed {'reason': 'busy', 'words': 0}  open: 0\nnervous  done {'words': 15, 'stop': 'end'}  open: 0\nclosed early, open: 0",
+   "$ uv run try_relay.py\nwhere    done {'words': 15, 'stop': 'end'}  open: 0\nlong     done {'words': 20, 'stop': 'length'}  open: 0\nlong     done {'words': 3, 'stop': 'length'}  open: 0\nlong     failed {'reason': 'too_long', 'words': 12}  open: 0\nfreeze   failed {'reason': 'silent', 'words': 5}  open: 0\ncut      failed {'reason': 'cut_off', 'words': 5}  open: 0\nbusy     failed {'reason': 'busy', 'words': 0}  open: 0\nnervous  done {'words': 15, 'stop': 'end'}  open: 0\nclosed early, open: 0"
+  ]
+ },
+ "7-4-radio": {
+  "bam": "c71907f1790a3f",
+  "ra": [
+   "▸ open the page /\n1 received\n2 packed\n(line broke, I come back)\n3 on_truck\n4 at_the_door\n(line broke, I come back)\n5 delivered\nthat was all\n▸ open /diary\n[\"somebody listens, already has 0\",\"somebody listens, already has 2\",\"somebody listens, already has 4\"]",
+   "▸ mở trang /\n1 received\n2 packed\n(đứt dây, tôi quay lại)\n3 on_truck\n4 at_the_door\n(đứt dây, tôi quay lại)\n5 delivered\nhết rồi\n▸ mở /diary\n[\"somebody listens, already has 0\",\"somebody listens, already has 2\",\"somebody listens, already has 4\"]"
+  ]
+ },
+ "7-4-chat": {
+  "bam": "0a8fd08e657272",
+  "ra": [
+   "▸ open the page, press Ask, look after 0.45 seconds\nSM-2052 is on the\n▸ look again at the end\nSM-2052 is on the truck and will be with you today before six.\n▸ press Ask again, after 0.45 seconds press Stop\nSM-2052 is on the (stopped)\n▸ words the server has spoken in total, 1.5 seconds later\n17",
+   "▸ open the page, press Ask, look after 0.45 seconds\nSM-2052 is on the\n▸ look again at the end\nSM-2052 is on the truck and will be with you today before six.\n▸ press Ask again, after 0.45 seconds press Stop\nSM-2052 is on the (stopped)\n▸ words the server has spoken in total, 1.5 seconds later\n17"
+  ]
+ },
+ "7-4-lab": {
+  "bam": "2542a8f97d5812",
+  "ra": [
+   "▸ open the page /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all",
+   "▸ mở trang /\nnormal: done, \"Đơn đang tới Huế.\", open 0\nfail: failed, \"Đơn đang tới Huế.\", open 0\ncut: broken, \"Đơn đang tới Huế.\", open 0\nempty question: refused, \"\", open 0\nstop after 2: stopped, \"Đơn đang \", open 0\nno network: broken, \"\", open 0\nthat was all"
+  ]
+ },
+ "7-5-day": {
+  "bam": "6d024c95816a58",
+  "ra": [
+   "$ uv run drive.py\n{\"lat\": 16.0, \"lon\": 108.2}  -> {\"nearest\":\"HUE\"}\n{\"lat\": 11.9, \"lon\": 108.4}  -> {\"nearest\":\"SG\"}\n{\"lat\": 48.9, \"lon\": 2.4}    -> {\"error\":\"Input should be less than or equal to 24\"}\nI am here                    -> {\"error\":\"Invalid JSON: expected ident at line 1 column 2\"}\n{\"lat\": 20.4, \"lon\": 106.2}  -> {\"nearest\":\"HN\"}\n['D05: 3 reports, hung up with code 1000']",
+   "$ uv run drive.py\n{\"lat\": 16.0, \"lon\": 108.2}  -> {\"nearest\":\"HUE\"}\n{\"lat\": 11.9, \"lon\": 108.4}  -> {\"nearest\":\"SG\"}\n{\"lat\": 48.9, \"lon\": 2.4}    -> {\"error\":\"Input should be less than or equal to 24\"}\nI am here                    -> {\"error\":\"Invalid JSON: expected ident at line 1 column 2\"}\n{\"lat\": 20.4, \"lon\": 106.2}  -> {\"nearest\":\"HN\"}\n['D05: 3 reports, hung up with code 1000']"
+  ]
+ },
+ "7-5-phong": {
+  "bam": "7756b2c1348ede",
+  "ra": [
+   "$ uv run jam.py\n/naive: 200 messages spoken, the listener heard 30\n/room: 200 messages spoken, the listener heard 200\n{'naive': 3, 'room': 2}",
+   "$ uv run jam.py\n/naive: 200 messages spoken, the listener heard 30\n/room: 200 messages spoken, the listener heard 200\n{'naive': 3, 'room': 2}"
+  ]
+ },
+ "7-5-worker": {
+  "bam": "268af6dd78a5a8",
+  "ra": [
+   "$ uv run ten.py\nof 10 people, so many heard it: [1, 3, 10, 10, 10, 5, 10, 7, 10, 10]",
+   "$ uv run ten.py\nof 10 people, so many heard it: [1, 3, 10, 10, 10, 5, 10, 7, 10, 10]"
+  ]
+ },
+ "7-5-goc": {
+  "bam": "2716b0f8632828",
+  "ra": [
+   "$ uv run foreign.py\n/open     from http://127.0.0.1:8000  good morning P02, what shall I do?\n/open     from http://prizes.example  good morning P02, what shall I do?\n/checked  from http://127.0.0.1:8000  good morning P02, what shall I do?\n/checked  from http://prizes.example  403",
+   "$ uv run foreign.py\n/open     from http://127.0.0.1:8000  good morning P02, what shall I do?\n/open     from http://prizes.example  good morning P02, what shall I do?\n/checked  from http://127.0.0.1:8000  good morning P02, what shall I do?\n/checked  from http://prizes.example  403"
+  ]
+ },
+ "7-5-lab": {
+  "bam": "c56374ed2110c4",
+  "ra": [
+   "$ uv run try_live.py\nforeign page: 403\nno name: closed with 1008\nname too long: closed with 1008\nAn hears {\"came\": \"An\"}\nAn hears {\"came\": \"Bình\"} | Bình hears {\"came\": \"Bình\"}\nChi hears {\"came\": \"Chi\"} | {'HUE': 2, 'SG': 1}\nAn hears {\"from\": \"An\", \"text\": \"where are you?\"} | Bình hears {\"from\": \"An\", \"text\": \"where are you?\"}\nBình hears {\"error\": \"Invalid JSON: e\nAn hears {\"from\": \"Bình\", \"text\": \"at the bridge\"}\nAn hears {\"left\": \"Bình\"}\nall gone: {}\nwith a sleeper in the room Em heard 20 thousand\n{'HN': 2}",
+   "$ uv run try_live.py\nforeign page: 403\nno name: closed with 1008\nname too long: closed with 1008\nAn hears {\"came\": \"An\"}\nAn hears {\"came\": \"Bình\"} | Bình hears {\"came\": \"Bình\"}\nChi hears {\"came\": \"Chi\"} | {'HUE': 2, 'SG': 1}\nAn hears {\"from\": \"An\", \"text\": \"where are you?\"} | Bình hears {\"from\": \"An\", \"text\": \"where are you?\"}\nBình hears {\"error\": \"Invalid JSON: e\nAn hears {\"from\": \"Bình\", \"text\": \"at the bridge\"}\nAn hears {\"left\": \"Bình\"}\nall gone: {}\nwith a sleeper in the room Em heard 20 thousand\n{'HN': 2}"
+  ]
+ },
+ "7-6-cham": {
+  "bam": "27fed9e11da260",
+  "ra": [
+   "$ uv run check_lab7.py\n  5  ask, listen, look\n  5  each word when it is spoken, not at the end\n  5  404 and 422 are real status codes\n  5  the tunnel: gone after word 4, back again\n  5  one tunnel after the other\n  5  much too late, and 204 when there is nothing left\n  5  three screens and a sleeper, one model\n  5  nobody listens: the model stops\n  5  back in time: the model goes on\n  5  the stop button\n  5  busy, silent, cut off\n  5  the model that never ends\n  5  spring cleaning\n       40 left alone, 0 still speaking, 0 remembered\n65 of 65 points",
+   "$ uv run check_lab7.py\n  5  ask, listen, look\n  5  each word when it is spoken, not at the end\n  5  404 and 422 are real status codes\n  5  the tunnel: gone after word 4, back again\n  5  one tunnel after the other\n  5  much too late, and 204 when there is nothing left\n  5  three screens and a sleeper, one model\n  5  nobody listens: the model stops\n  5  back in time: the model goes on\n  5  the stop button\n  5  busy, silent, cut off\n  5  the model that never ends\n  5  spring cleaning\n       40 left alone, 0 still speaking, 0 remembered\n65 of 65 points"
+  ]
+ },
+ "7-1-do": {
+  "bam": "f7217b7ff2c57c",
+  "ra": [
+   "$ uv run measure.py\n/wall     first byte  0.29 s, last  0.29 s, 3.5 MB sent, memory 16.8 MB\n/bricks   first byte  0.00 s, last 14.04 s, 3.5 MB sent, memory 5.0 MB\n/pallets  first byte  0.00 s, last  0.31 s, 3.5 MB sent, memory 5.2 MB",
+   "$ uv run measure.py\n/wall     first byte  0.29 s, last  0.29 s, 3.5 MB sent, memory 16.8 MB\n/bricks   first byte  0.00 s, last 14.04 s, 3.5 MB sent, memory 5.0 MB\n/pallets  first byte  0.00 s, last  0.31 s, 3.5 MB sent, memory 5.2 MB"
+  ]
+ },
+ "7-1-muon": {
+  "bam": "a4d0539bf4e9bb",
+  "ra": [
+   "$ uv run listen.py /late/DN\n 0.04 s  200 \n 0.05 s  (the line went dead)\n$ uv run listen.py /broken\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  (the line went dead)\n$ uv run listen.py /checked/DN\n 0.04 s  404 application/json\n 0.04 s  {\"detail\":\"no such depot\"}\n 0.04 s  (the end)\n$ uv run listen.py /checked/HUE\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  parcel 2\n 0.03 s  # complete\n 0.03 s  (the end)",
+   "$ uv run listen.py /late/DN\n 0.04 s  200 \n 0.05 s  (the line went dead)\n$ uv run listen.py /broken\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  (the line went dead)\n$ uv run listen.py /checked/DN\n 0.04 s  404 application/json\n 0.04 s  {\"detail\":\"no such depot\"}\n 0.04 s  (the end)\n$ uv run listen.py /checked/HUE\n 0.03 s  200 \n 0.03 s  parcel 0\n 0.03 s  parcel 1\n 0.03 s  parcel 2\n 0.03 s  # complete\n 0.03 s  (the end)"
+  ]
+ },
+ "7-1-bo": {
+  "bam": "4da409e3209cb8",
+  "ra": [
+   "$ uv run leave.py\nasync def: cleaned up after 5",
+   "$ uv run leave.py\nasync def: cleaned up after 5"
+  ]
+ },
+ "7-1-lab": {
+  "bam": "76366f43f37907",
+  "ra": [
+   "$ uv run try_export.py\ncode,note\nSM-1,\"a \"\"small\"\", red box\"\nSM-2,'=1+1\nSM-3,\n# complete: 3 rows\npieces: 6 small ones: 1\nlines: 1002\n# broken off after 3 rows\n# broken off after 3 rows\nclosed: [1000, 9, 9, 50]",
+   "$ uv run try_export.py\ncode,note\nSM-1,\"a \"\"small\"\", red box\"\nSM-2,'=1+1\nSM-3,\n# complete: 3 rows\npieces: 6 small ones: 1\nlines: 1002\n# broken off after 3 rows\n# broken off after 3 rows\nclosed: [1000, 9, 9, 50]"
+  ]
+ },
+ "7-2-dang": {
+  "bam": "3d4836276b68e6",
+  "ra": [
+   "$ uv run ask.py /simple\n200 OK\ndata: {\"code\":\"SM-2052\",\"status\":\"waiting\"}\n\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\n$ uv run ask.py /full\n200 OK\n: hello, line is open\nretry: 2000\n\nevent: step\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\nid: 17\n\nevent: note\ndata: \"two\\nlines\"\n\nevent: note\ndata: two\ndata: lines\n\nevent: done\ndata: [DONE]",
+   "$ uv run ask.py /simple\n200 OK\ndata: {\"code\":\"SM-2052\",\"status\":\"waiting\"}\n\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\n$ uv run ask.py /full\n200 OK\n: hello, line is open\nretry: 2000\n\nevent: step\ndata: {\"code\":\"SM-2052\",\"status\":\"on_truck\"}\nid: 17\n\nevent: note\ndata: \"two\\nlines\"\n\nevent: note\ndata: two\ndata: lines\n\nevent: done\ndata: [DONE]"
+  ]
+ },
+ "7-2-im": {
+  "bam": "43b1e806e5de10",
+  "ra": [
+   "$ uv run listen.py /depot\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"arrived\": \"SM-2001\"}\n 0.04 s  \n 1.05 s  : ping\n 1.05 s  \n 2.05 s  : ping\n 2.05 s  \n 2.54 s  data: {\"arrived\": \"SM-2002\"}\n 2.54 s  \n 2.54 s  (the end)",
+   "$ uv run listen.py /depot\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"arrived\": \"SM-2001\"}\n 0.04 s  \n 1.05 s  : ping\n 1.05 s  \n 2.05 s  : ping\n 2.05 s  \n 2.54 s  data: {\"arrived\": \"SM-2002\"}\n 2.54 s  \n 2.54 s  (the end)"
+  ]
+ },
+ "7-2-ket": {
+  "bam": "003d5caedef7ab",
+  "ra": [
+   "$ uv run listen.py /careless\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"found\": \"SM-2001\"}\n 0.04 s  \n 0.05 s  (the line went dead)\n$ uv run listen.py /careful\n 0.03 s  200 text/event-stream\n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2001\"}\n 0.03 s  \n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2002\"}\n 0.03 s  \n 0.03 s  event: failed\n 0.03 s  data: {\"code\": \"scanner_gone\", \"again\": true}\n 0.03 s  \n 0.03 s  (the end)",
+   "$ uv run listen.py /careless\n 0.04 s  200 text/event-stream\n 0.04 s  data: {\"found\": \"SM-2001\"}\n 0.04 s  \n 0.05 s  (the line went dead)\n$ uv run listen.py /careful\n 0.03 s  200 text/event-stream\n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2001\"}\n 0.03 s  \n 0.03 s  event: found\n 0.03 s  data: {\"found\": \"SM-2002\"}\n 0.03 s  \n 0.03 s  event: failed\n 0.03 s  data: {\"code\": \"scanner_gone\", \"again\": true}\n 0.03 s  \n 0.03 s  (the end)"
+  ]
+ },
+ "7-2-lab": {
+  "bam": "5814a0861578c8",
+  "ra": [
+   "$ uv run try_reader.py\nEvent(kind='step', data='đã tới Huế', id='7')\nEvent(kind='message', data='one\\n two', id='7')\nEvent(kind='message', data='last', id='8')\ncut into 1: True\ncut into 2: True\ncut into 3: True\ncut into 7: True\nat once: 1 | still waiting: 1\nby hand: ['note', 'done']\njson:    ['note']\nraw:     ['note']\nevent with a line break: refused",
+   "$ uv run try_reader.py\nEvent(kind='step', data='đã tới Huế', id='7')\nEvent(kind='message', data='one\\n two', id='7')\nEvent(kind='message', data='last', id='8')\ncut into 1: True\ncut into 2: True\ncut into 3: True\ncut into 7: True\nat once: 1 | still waiting: 1\nby hand: ['note', 'done']\njson:    ['note']\nraw:     ['note']\nevent with a line break: refused"
+  ]
+ },
+ "8-3-tuong": {
+  "bam": "87c00af9f9cde6",
+  "ra": [
+   "▸ open the page from its own house http://127.0.0.1:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 Internal Server Error\ndone\n▸ open the same page as http://localhost:8000/\nread: TypeError: Failed to fetch\nwrite JSON: TypeError: Failed to fetch\npress a button: TypeError: Failed to fetch\ncrash: TypeError: Failed to fetch\ndone\n▸ the diary of the server, /diary\nPOST /notes from http://127.0.0.1:8000\nPOST /parcels/SM-2020/cancel from http://127.0.0.1:8000\nGET /parcels/SM-2001 from http://localhost:8000\nOPTIONS /notes from http://localhost:8000\nPOST /parcels/SM-2020/cancel from http://localhost:8000\nGET /boom from http://localhost:8000",
+   "▸ mở trang từ đúng nhà của nó http://127.0.0.1:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 Internal Server Error\ndone\n▸ mở đúng trang đó, nhưng gõ http://localhost:8000/\nread: TypeError: Failed to fetch\nwrite JSON: TypeError: Failed to fetch\npress a button: TypeError: Failed to fetch\ncrash: TypeError: Failed to fetch\ndone\n▸ nhật ký của máy chủ, /diary\nPOST /notes from http://127.0.0.1:8000\nPOST /parcels/SM-2020/cancel from http://127.0.0.1:8000\nGET /parcels/SM-2001 from http://localhost:8000\nOPTIONS /notes from http://localhost:8000\nPOST /parcels/SM-2020/cancel from http://localhost:8000\nGET /boom from http://localhost:8000"
+  ]
+ },
+ "8-3-ban": {
+  "bam": "6621d72f227113",
+  "ra": [
+   "▸ open the same page as http://localhost:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 {\"detail\":\"our fault\"}\ndone\n$ uv run sayings.py\nOPTIONS /notes from http://localhost:8000: 200\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\n    access-control-allow-origin = http://localhost:8000\nGET /boom from http://localhost:8000: 500\n    access-control-allow-origin = http://localhost:8000\nOPTIONS /notes from http://prizes.example: 400\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\nGET /boom from http://prizes.example: 500",
+   "▸ mở đúng trang đó, nhưng gõ http://localhost:8000/\nread: 200 \"delivered\"\nwrite JSON: 200 \"noted: leave it with the neighbour\"\npress a button: 200 \"cancelled\"\ncrash: 500 {\"detail\":\"our fault\"}\ndone\n$ uv run sayings.py\nOPTIONS /notes from http://localhost:8000: 200\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\n    access-control-allow-origin = http://localhost:8000\nGET /boom from http://localhost:8000: 500\n    access-control-allow-origin = http://localhost:8000\nOPTIONS /notes from http://prizes.example: 400\n    access-control-allow-methods = GET, POST\n    access-control-max-age = 600\n    access-control-allow-headers = Accept, Accept-Language, Content-Language, Content-Type, authorization\nGET /boom from http://prizes.example: 500"
+  ]
+ },
+ "8-3-sao": {
+  "bam": "264dcde5fe5868",
+  "ra": [
+   "▸ An logs in at http://127.0.0.1:8000/login\n\"welcome, An\"\n▸ then opens the foreign page http://localhost:8000/\nI have won: {\"name\":\"An\",\"address\":\"143 phố Cây Bàng\"}",
+   "▸ An đăng nhập ở http://127.0.0.1:8000/login\n\"welcome, An\"\n▸ rồi mở trang lạ http://localhost:8000/\nI have won: {\"name\":\"An\",\"address\":\"143 phố Cây Bàng\"}"
+  ]
+ },
+ "8-3-lab": {
+  "bam": "de6330d54ee790",
+  "ra": [
+   "$ uv run try_origins.py\n['https://tradon.example', 'http://localhost:5173'] []\nno: '*': must be like https://tradon.example\nno: 'https://*.tradon.example': name each page, no star\nno: 'https://tradon.example/': only scheme, name and port, no slash\nno: 'tradon.example': must be like https://tradon.example\nno: 'https://TraDon.example': browsers say it in small letters\nno: 'https://tradon.example:443': browsers leave out port 443\nno: 'http://tradon.example': https, except on your own machine\nno: 'ftp://tradon.example': must be like https://tradon.example\nhttps://tradon.example     /hello may read\nhttps://tradon.example     /busy  may read, come back in 7 s\nhttps://tradon.example     /boom  may read\nhttps://eviltradon.example /hello blocked\nhttps://eviltradon.example /busy  blocked\nhttps://eviltradon.example /boom  blocked",
+   "$ uv run try_origins.py\n['https://tradon.example', 'http://localhost:5173'] []\nno: '*': must be like https://tradon.example\nno: 'https://*.tradon.example': name each page, no star\nno: 'https://tradon.example/': only scheme, name and port, no slash\nno: 'tradon.example': must be like https://tradon.example\nno: 'https://TraDon.example': browsers say it in small letters\nno: 'https://tradon.example:443': browsers leave out port 443\nno: 'http://tradon.example': https, except on your own machine\nno: 'ftp://tradon.example': must be like https://tradon.example\nhttps://tradon.example     /hello may read\nhttps://tradon.example     /busy  may read, come back in 7 s\nhttps://tradon.example     /boom  may read\nhttps://eviltradon.example /hello blocked\nhttps://eviltradon.example /busy  blocked\nhttps://eviltradon.example /boom  blocked"
+  ]
+ },
+ "8-4-dem": {
+  "bam": "f948568af900ed",
+  "ra": [
+   "$ uv run impatient.py\n1 200 \n2 200 \n3 200 \n4 200 \n5 200 \n6 429 wait 10 s\n7 429 wait 10 s\nafter the break: 200",
+   "$ uv run impatient.py\n1 200 \n2 200 \n3 200 \n4 200 \n5 200 \n6 429 wait 10 s\n7 429 wait 10 s\nafter the break: 200"
+  ]
+ },
+ "8-4-mep": {
+  "bam": "3599d58bcbe999",
+  "ra": [
+   "$ uv run edge.py\nat             0.0   9.6   9.7   9.8   9.9  10.0  10.1  10.2  10.3  10.4\nWindow          ok    ok    ok    ok    ok    ok    ok    ok    ok    ok\nBucket          ok    ok    ok    ok    ok    ok   no    no    no    no ",
+   "$ uv run edge.py\nat             0.0   9.6   9.7   9.8   9.9  10.0  10.1  10.2  10.3  10.4\nWindow          ok    ok    ok    ok    ok    ok    ok    ok    ok    ok\nBucket          ok    ok    ok    ok    ok    ok   no    no    no    no "
+  ]
+ },
+ "8-4-tin": {
+  "bam": "4e09b07100bb98",
+  "ra": [
+   "$ uv run believe.py\n127.0.0.1  {'client': '10.0.0.1', 'naive': '9.9.9.9'}\n10.0.0.1   {'client': '203.0.113.7', 'naive': '9.9.9.9'}\n*          {'client': '9.9.9.9', 'naive': '9.9.9.9'}",
+   "$ uv run believe.py\n127.0.0.1  {'client': '10.0.0.1', 'naive': '9.9.9.9'}\n10.0.0.1   {'client': '203.0.113.7', 'naive': '9.9.9.9'}\n*          {'client': '9.9.9.9', 'naive': '9.9.9.9'}"
+  ]
+ },
+ "8-4-ba": {
+  "bam": "8f718571639cbd",
+  "ra": [
+   "$ uv run hits.py\nthe table hits is ready\n$ uv run crowd.py\n/memory {200: 15, 429: 85}\n/shared {200: 5, 429: 95}",
+   "$ uv run hits.py\nthe table hits is ready\n$ uv run crowd.py\n/memory {200: 15, 429: 85}\n/shared {200: 5, 429: 95}"
+  ]
+ },
+ "8-4-lab": {
+  "bam": "dc31d8b17158b1",
+  "ra": [
+   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n0 1 pages, the full ones are gone",
+   "$ uv run guess.py\n30 at once:   {'401': 5, '429 wait 60': 25}\nlooked at:    5 passwords\nAn, at home:  200\n50 logins:    {'200': 50}\na minute on:  ['401', '429 wait 60']\n30 names:     {'401': 20, '429 wait 6': 10}\n[0, 0, 0, 0, 0, 0, 10.0, 10.0] 4 pages\n[9.0, 0] for those in the book\n0 1 pages, the full ones are gone"
+  ]
+ },
+ "8-5-can": {
+  "bam": "1b88849b019643",
+  "ra": [
+   "$ uv run weigh.py\n/bytes   200  0.36 s  208 MB of memory\n/read    200  0.35 s  208 MB of memory\n/pieces  200  0.75 s    7 MB of memory\n/ceiling 413  0.09 s    6 MB of memory",
+   "$ uv run weigh.py\n/bytes   200  0.36 s  208 MB of memory\n/read    200  0.35 s  208 MB of memory\n/pieces  200  0.75 s    7 MB of memory\n/ceiling 413  0.09 s    6 MB of memory"
+  ]
+ },
+ "8-5-gac": {
+  "bam": "2cdeb1360f88f8",
+  "ra": [
+   "$ uv run stranger.py\n/form 401 0.27 s\n/stream 401 0.08 s",
+   "$ uv run stranger.py\n/form 401 0.27 s\n/stream 401 0.08 s"
+  ]
+ },
+ "8-5-loai": {
+  "bam": "98ef57cc097075",
+  "ra": [
+   "$ uv run three.py\nit says   ['door.png', 'image/png']\nit is     png\nour name  20 characters\nit says   ['../../main.py', 'text/x-python']\nit is     png\nour name  20 characters\nit says   ['door.jpg', 'image/jpeg']\nit is     None\nour name  None",
+   "$ uv run three.py\nit says   ['door.png', 'image/png']\nit is     png\nour name  20 characters\nit says   ['../../main.py', 'text/x-python']\nit is     png\nour name  20 characters\nit says   ['door.jpg', 'image/jpeg']\nit is     None\nour name  None"
+  ]
+ },
+ "8-5-du": {
+  "bam": "d3db8b72ed5142",
+  "ra": [
+   "$ uv run hills.py\nwe send    3072000 4b946083e472\nit has     3072000 4b946083e472\non the way ['1.scan', '2.part']\nline dead  ['1.scan']\ntoo large  413\nat the end ['1.scan']",
+   "$ uv run hills.py\nwe send    3072000 4b946083e472\nit has     3072000 4b946083e472\non the way ['1.scan', '2.part']\nline dead  ['1.scan']\ntoo large  413\nat the end ['1.scan']"
+  ]
+ },
+ "8-5-ve": {
+  "bam": "7b13c40deeaa99",
+  "ra": [
+   "$ uv run errand.py\ninto the store  201\napi looks       {'kind': 'jpeg', 'bytes': 3000003}\nanother name    403\na higher limit  403\n6 MB            413\n5 minutes later 403",
+   "$ uv run errand.py\ninto the store  201\napi looks       {'kind': 'jpeg', 'bytes': 3000003}\nanother name    403\na higher limit  403\n6 MB            413\n5 minutes later 403"
+  ]
+ },
+ "8-5-lab": {
+  "bam": "6881b6e41aa33f",
+  "ra": [
+   "$ uv run cheat.py\nthe ticket itself      let in, most 5000\nfields in other order  let in, most 5000\nthe last second        let in, most 5000\ntoo late               no: expired\nanother photo          no: signature\nlooking instead        no: signature\nanother key            no: signature\na year longer          no: signature\nforged and too late    no: signature\nmore megabytes         no: signature\nmoved digit            no: signature\nmost twice             no: form\nno signature           no: form\nempty signature        no: form\nArabic digits          no: form\nminus                  no: form\nsignature with é       no: form\nused twice: True False\nremembered after 1000 more: 10",
+   "$ uv run cheat.py\nthe ticket itself      let in, most 5000\nfields in other order  let in, most 5000\nthe last second        let in, most 5000\ntoo late               no: expired\nanother photo          no: signature\nlooking instead        no: signature\nanother key            no: signature\na year longer          no: signature\nforged and too late    no: signature\nmore megabytes         no: signature\nmoved digit            no: signature\nmost twice             no: form\nno signature           no: form\nempty signature        no: form\nArabic digits          no: form\nminus                  no: form\nsignature with é       no: form\nused twice: True False\nremembered after 1000 more: 10"
+  ]
+ },
+ "8-6-dung": {
+  "bam": "284e7a03f257d2",
+  "ra": [
+   "$ uv run look.py\nmiss 510.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.2 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nmiss 503.4 ms {'delivered': 29, 'lost': 1, 'on_truck': 12, 'returned': 1, 'waiting': 2}",
+   "$ uv run look.py\nmiss 510.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.3 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nhit 0.2 ms {'delivered': 12, 'on_truck': 3, 'returned': 4, 'waiting': 2}\nmiss 503.4 ms {'delivered': 29, 'lost': 1, 'on_truck': 12, 'returned': 1, 'waiting': 2}"
+  ]
+ },
+ "8-6-dua": {
+  "bam": "ae3bb6c5ad98fb",
+  "ra": [
+   "$ uv run race.py\nthrown away:   really 8 note 7\nnew edition:   really 9 note None\nnext reader:   really 9 note 9",
+   "$ uv run race.py\nthrown away:   really 8 note 7\nnew edition:   really 9 note None\nnext reader:   really 9 note 9"
+  ]
+ },
+ "8-6-dam": {
+  "bam": "400ee6b305c155",
+  "ra": [
+   "$ uv run herd.py\nplain        50 times counted, answers {7}\nwith_pencil   1 times counted, answers {7}",
+   "$ uv run herd.py\nplain        50 times counted, answers {7}\nwith_pencil   1 times counted, answers {7}"
+  ]
+ },
+ "8-6-llm": {
+  "bam": "cd1ac9eb0a79e0",
+  "ra": [
+   "$ uv run answers.py\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: An, SM-2001 goes to 12 Lime Lane.\n-- careless: 4 questions, 2 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- exact: 4 questions, 3 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- tidy: 4 questions, 2 paid for",
+   "$ uv run answers.py\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: An, SM-2001 goes to 12 Lime Lane.\n-- careless: 4 questions, 2 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- exact: 4 questions, 3 paid for\nAn reads: An, SM-2001 goes to 12 Lime Lane.\nBo reads: Bo, SM-2052 goes to 7 Rose Road.\n-- tidy: 4 questions, 2 paid for"
+  ]
+ },
+ "8-6-lab": {
+  "bam": "98fa2e5a886a65",
+  "ra": [
+   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'",
+   "$ uv run try_it.py\nfifty at once      made 1, answers {'on_truck': 7}\nand afterwards     made 0, answers {'on_truck': 7}\nlasts 60 s, keys ['tradon:board']\nnoted: None        made 0, answers None\nnoted: 0           made 0, answers 0\nnoted: []          made 0, answers []\nnoted: False       made 0, answers False\nNone lasts 5 s\nmake fails         made 1, answers ValueError('database down')\nthe next one       made 1, answers 'fine'\nslow, 2.5 s        made 3, answers 'late'\nRedis is away      made 1, answers {'on_truck': 7}\ngoes meanwhile     made 1, answers 'made anyway'"
+  ]
+ },
+ "8-7-cham": {
+  "bam": "19b598fe84abb7",
+  "ra": [
+   "$ uv run check_lab8.py\n  5  a photo goes up and comes back the same\n  5  eight times the same photo, at once\n  5  five are enough, even in a crowd\n  5  who are you, and is it yours\n  5  what it really is, and what it is called\n  5  two megabytes and not a byte more\n  5  a flood without an announced size\n  5  the line breaks in the middle\n  5  not too often\n  5  one form and one number for all refusals\n  5  thirty at once, and nobody's number is mixed up\n  5  your page may read it, a foreign one not\n  5  the disk breaks, and comes back\n65 of 65 points",
+   "$ uv run check_lab8.py\n  5  a photo goes up and comes back the same\n  5  eight times the same photo, at once\n  5  five are enough, even in a crowd\n  5  who are you, and is it yours\n  5  what it really is, and what it is called\n  5  two megabytes and not a byte more\n  5  a flood without an announced size\n  5  the line breaks in the middle\n  5  not too often\n  5  one form and one number for all refusals\n  5  thirty at once, and nobody's number is mixed up\n  5  your page may read it, a foreign one not\n  5  the disk breaks, and comes back\n65 of 65 points"
+  ]
+ },
+ "8-1-loi": {
+  "bam": "cd6deb2d36dcd0",
+  "ra": [
+   "$ uv run night.py\nrefused wrong_step | SM-2011 is delivered, cannot become delivered\nrefused wrong_step | SM-2001 is delivered, cannot become waiting\nrefused no_parcel | there is no parcel SM-9999",
+   "$ uv run night.py\nrefused wrong_step | SM-2011 is delivered, cannot become delivered\nrefused wrong_step | SM-2001 is delivered, cannot become waiting\nrefused no_parcel | there is no parcel SM-9999"
+  ]
+ },
+ "8-1-ban": {
+  "bam": "00812e76935ac8",
+  "ra": [
+   "$ uv run ask.py POST /parcels/SM-2001/status to=waiting\n409 Conflict\n{\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"code\": \"wrong_step\",\n  \"detail\": \"SM-2001 is delivered, cannot become waiting\",\n  \"parcel\": \"SM-2001\",\n  \"now\": \"delivered\",\n  \"wanted\": \"waiting\"\n}\n$ uv run ask.py POST /parcels/SM-9999/status to=lost\n404 Not Found\n{\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"code\": \"no_parcel\",\n  \"detail\": \"there is no parcel SM-9999\",\n  \"parcel\": \"SM-9999\"\n}\n$ uv run ask.py POST /parcels/SM-2018/status to=returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"title\": \"Service Unavailable\",\n  \"status\": 503,\n  \"code\": \"depot_full\",\n  \"detail\": \"depot HUE takes no more parcels today\"\n}\n$ uv run ask.py POST /parcels/SM-2014/status to=returned\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"returned\"\n}",
+   "$ uv run ask.py POST /parcels/SM-2001/status to=waiting\n409 Conflict\n{\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"code\": \"wrong_step\",\n  \"detail\": \"SM-2001 is delivered, cannot become waiting\",\n  \"parcel\": \"SM-2001\",\n  \"now\": \"delivered\",\n  \"wanted\": \"waiting\"\n}\n$ uv run ask.py POST /parcels/SM-9999/status to=lost\n404 Not Found\n{\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"code\": \"no_parcel\",\n  \"detail\": \"there is no parcel SM-9999\",\n  \"parcel\": \"SM-9999\"\n}\n$ uv run ask.py POST /parcels/SM-2018/status to=returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"title\": \"Service Unavailable\",\n  \"status\": 503,\n  \"code\": \"depot_full\",\n  \"detail\": \"depot HUE takes no more parcels today\"\n}\n$ uv run ask.py POST /parcels/SM-2014/status to=returned\n200 OK\n{\n  \"code\": \"SM-2014\",\n  \"status\": \"returned\"\n}"
+  ]
+ },
+ "8-1-so": {
+  "bam": "21c62c01fd02e8",
+  "ra": [
+   "$ uv run phone.py\nHUE 200 4.15\nDN 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"0006bc\"}\nHN 200 4.42\nCT 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"682beb\"}\n\n“Hello, it says 682beb.” One moment …\n682beb at GET /depots/CT/average\nreturn round(sum(weights) / len(weights), 2)\nZeroDivisionError: division by zero",
+   "$ uv run phone.py\nHUE 200 4.15\nDN 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"0006bc\"}\nHN 200 4.42\nCT 500 {\"code\":\"internal\",\"detail\":\"our fault\",\"number\":\"682beb\"}\n\n“Hello, it says 682beb.” One moment …\n682beb at GET /depots/CT/average\nreturn round(sum(weights) / len(weights), 2)\nZeroDivisionError: division by zero"
+  ]
+ },
+ "8-1-gia": {
+  "bam": "0c7418b12871b6",
+  "ra": [
+   "$ uv run write.py\nWARNING no depot DN\nWARNING Q01 changed all prices\nWARNING no depot 'DN\\nWARNING Q01 changed all prices'",
+   "$ uv run write.py\nWARNING no depot DN\nWARNING Q01 changed all prices\nWARNING no depot 'DN\\nWARNING Q01 changed all prices'"
+  ]
+ },
+ "8-1-lab": {
+  "bam": "5772acc5781ee5",
+  "ra": [
+   "$ uv run knock.py\n409 vi wrong_step | SM-2001 đang delivered, không thể thành waiting\n409 en wrong_step | SM-2001 is delivered, cannot become waiting\n404 vi no_parcel | không có đơn SM-9999\n404 en no_parcel | there is no parcel SM-9999\n503 vi depot_full | depot_full\n422 vi bad_values | có giá trị không hợp lệ\n404 vi not_found | ở đây không có gì\n405 vi method_not_allowed | không làm cách đó\n500 vi internal | phía chúng tôi có trục trặc\n$ uv run missing.py\ndepot_full: no words in en\ndepot_full: no words in vi",
+   "$ uv run knock.py\n409 vi wrong_step | SM-2001 đang delivered, không thể thành waiting\n409 en wrong_step | SM-2001 is delivered, cannot become waiting\n404 vi no_parcel | không có đơn SM-9999\n404 en no_parcel | there is no parcel SM-9999\n503 vi depot_full | depot_full\n422 vi bad_values | có giá trị không hợp lệ\n404 vi not_found | ở đây không có gì\n405 vi method_not_allowed | không làm cách đó\n500 vi internal | phía chúng tôi có trục trặc\n$ uv run missing.py\ndepot_full: no words in en\ndepot_full: no words in vi"
+  ]
+ },
+ "8-2-thu-tu": {
+  "bam": "2bb5e6a0add0de",
+  "ra": [
+   "$ uv run ask.py /hello\n200 OK\n\"hello\"\n$ uv run ask.py /nothing-here\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /diary\n200 OK\n[\n  \"written last: in, /hello\",\n  \"written first: in\",\n  \"    the dependency\",\n  \"    the route\",\n  \"written first: out, 200\",\n  \"written last: out\",\n  \"written last: in, /nothing-here\",\n  \"written first: in\",\n  \"written first: out, 404\",\n  \"written last: out\",\n  \"written last: in, /diary\",\n  \"written first: in\"\n]",
+   "$ uv run ask.py /hello\n200 OK\n\"hello\"\n$ uv run ask.py /nothing-here\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /diary\n200 OK\n[\n  \"written last: in, /hello\",\n  \"written first: in\",\n  \"    the dependency\",\n  \"    the route\",\n  \"written first: out, 200\",\n  \"written last: out\",\n  \"written last: in, /nothing-here\",\n  \"written first: in\",\n  \"written first: out, 404\",\n  \"written last: out\",\n  \"written last: in, /diary\",\n  \"written first: in\"\n]"
+  ]
+ },
+ "8-2-nem": {
+  "bam": "d9c91557cdd599",
+  "ra": [
+   "$ uv run ask.py /raised\n500 Internal Server Error\nInternal Server Error\n$ uv run ask.py /returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"code\": \"closed\",\n  \"detail\": \"we are moving house until 6\"\n}",
+   "$ uv run ask.py /raised\n500 Internal Server Error\nInternal Server Error\n$ uv run ask.py /returned\n503 Service Unavailable\nretry-after: 3600\n{\n  \"code\": \"closed\",\n  \"detail\": \"we are moving house until 6\"\n}"
+  ]
+ },
+ "8-2-dong-ho": {
+  "bam": "838a4db9d18194",
+  "ra": [
+   "$ uv run many.py -n 1 /slow\n/slow                 1 requests    1.04 s  {200: 1}\n$ uv run ask.py /diary\n200 OK\n[\n  \"easy  /slow 0.0 s\",\n  \"exact /slow 1.0 s, 200, 80 bytes\"\n]",
+   "$ uv run many.py -n 1 /slow\n/slow                 1 requests    1.04 s  {200: 1}\n$ uv run ask.py /diary\n200 OK\n[\n  \"easy  /slow 0.0 s\",\n  \"exact /slow 1.0 s, 200, 80 bytes\"\n]"
+  ]
+ },
+ "8-2-khoa": {
+  "bam": "8c9e4b028c2daf",
+  "ra": [
+   "$ uv run ask.py /admin/prices\n403 Forbidden\n{\n  \"detail\": \"dispatchers only\"\n}\n$ uv run ask.py /v1/admin/prices\n200 OK\n{\n  \"what we pay the drivers\": 8000\n}",
+   "$ uv run ask.py /admin/prices\n403 Forbidden\n{\n  \"detail\": \"dispatchers only\"\n}\n$ uv run ask.py /v1/admin/prices\n200 OK\n{\n  \"what we pay the drivers\": 8000\n}"
+  ]
+ },
+ "8-2-lab": {
+  "bam": "db9f8fa65570e4",
+  "ra": [
+   "$ uv run walk.py\n200 /parcels/SM-2001 | number: kept\n{'code': 'SM-2001', 'seen as': 'phone-call-17'}\n404 /parcels/SM-9999 | number: 16 characters\n404 /nothing-here | number: 16 characters\n500 /boom | number: 0 characters\n200 /slow | number: 16 characters\n\nGET /parcels/{code} 200 44 | phone-call-17\nGET /parcels/{code} 404 27 | \nGET - 404 22 | \nGET /boom 500 0 | \nGET /slow 200 80 | over 0.9 s\nGET /slow 499 8 | ",
+   "$ uv run walk.py\n200 /parcels/SM-2001 | number: kept\n{'code': 'SM-2001', 'seen as': 'phone-call-17'}\n404 /parcels/SM-9999 | number: 16 characters\n404 /nothing-here | number: 16 characters\n500 /boom | number: 0 characters\n200 /slow | number: 16 characters\n\nGET /parcels/{code} 200 44 | phone-call-17\nGET /parcels/{code} 404 27 | \nGET - 404 22 | \nGET /boom 500 0 | \nGET /slow 200 80 | over 0.9 s\nGET /slow 499 8 | "
+  ]
  }
 }

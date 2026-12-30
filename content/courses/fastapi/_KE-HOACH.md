@@ -7,11 +7,14 @@
 | 1 | xong, đã sửa theo bản soát 24/12. Bộ chấm Lab 1: bộ lỗi của người soát, lần đầu 11/16; sau khi sửa 112/112 lỗi TỰ CÀI (`_du-lieu/thu-lab.py 1 <data>`), bộ của người soát không dùng để đo lại |
 | 2 | xong, đã sửa theo bản soát 24/12. Bộ chấm Lab 2: bộ lỗi của người soát, lần đầu 22/33 (9 lọt thật, 1 lỗi cài hỏng, 1 do hợp đồng mâu thuẫn); sau khi sửa 126/126 lỗi TỰ CÀI (`_du-lieu/thu-lab.py 2 <data>`). Đo lại bằng bộ khoá đó sau khi sửa: 29/32, chỉ để tham khảo vì đã sửa theo bản soát; trong bài giữ con số lần đầu 22/33. Bộ khoá người soạn không mở |
 | 3 | xong 25/12/2026, chưa ai soát. Kho giả `_ma/desk.py` (phòng lưu trữ ba bàn) đóng vai cơ sở dữ liệu tới Chương 4. Bộ chấm Lab 3 nạp thẳng `main.py`, thay kho qua `dependency_overrides`; hai lời giải trọn 65, 70/70 lỗi TỰ CÀI bị bắt, chưa có bộ lỗi của người khác |
-| 4 tới 14 | chưa soạn, đề cương đủ 88 bài đã vào khung. Khoá tự khai đang soạn ở `content/courses/_dang-soan.json`: gộp chương nào thì sửa dòng đó, xong hết thì xoá |
+| 4 | xong 30/12/2026, chờ soát. PostgreSQL 18 thật từ gói `pixeltable-pgserver` (nhóm `db` trong pyproject; đã chạy trên Mac, CHƯA thử Windows và Linux). Tệp sẵn mới: `pg.py` (địa chỉ, câu lệnh SQL, `--empty`, `--stop`), `stock.py` (đổ dữ liệu). Bộ chấm Lab 4 chạy migration, gửi SQL thô vào bảng, đếm câu hỏi, cho nhiều bên gọi cùng lúc; hai lời giải trọn 65, 75/75 lỗi TỰ CÀI bị bắt, chưa có bộ lỗi của người khác. `regex=` trong `Field` của SQLModel 0.0.51 không làm gì (bài 4.1 có nói), dùng `StringConstraints` |
+| 5 | xong 30/12/2026, chờ soát. Nhóm gói mới trong pyproject: `login`, `jobs`, `cache` (bài 5.1 bảo `uv sync --all-groups` một lần). Tệp sẵn mới: `login.py` (đăng nhập rồi hỏi, che token), `check_lab5.py`. Bài 5.1 tới 5.5 dùng CHUNG một thư mục `5-gate`; `start.py` bỏ hẳn cơ sở dữ liệu cũ. Bộ chấm Lab 5: hai lời giải trọn 65 (JWT + `def`; vé số trong bảng + `async def`), 82/82 lỗi TỰ CÀI bị bắt, chưa có bộ lỗi của người ngoài |
+| 6 | xong 30/12/2026, chờ soát. Tệp sẵn mới: `check_lab6.py`. Hàng đợi việc bằng bảng PostgreSQL (`FOR UPDATE SKIP LOCKED`), hộp thư đi, hẹn giờ. Bộ chấm Lab 6 giết worker giữa chừng và rút phích ngẫu nhiên; hai lời giải trọn 65, 60/60 lỗi TỰ CÀI bị bắt, chưa có bộ lỗi của người ngoài |
+| 7 | xong 30/12/2026, chờ soát. Tệp sẵn mới: `listen.py` (nghe một dòng chảy, đo giờ từng mẩu), `model.py` (mô hình giả có đồng hồ token), `check_lab7.py`. Khối có `web:` chạy trong Chromium thật qua `_trinh-duyet.mjs`. Bộ chấm Lab 7 đóng cả vai mô hình lẫn chiếc điện thoại mất sóng; hai lời giải trọn 65, 60/60 lỗi TỰ CÀI bị bắt, chưa có bộ lỗi của người ngoài |
+| 8 | xong 30/12/2026, chờ soát. Tệp sẵn mới: `shelf.py` (Redis giả bằng `fakeredis` ở cổng 6380, đặt `REDIS_URL` thì dùng Redis thật), `check_lab8.py`. 200 MB: đọc hết một lúc tốn 208 MB bộ nhớ, đọc từng khúc 7 MB, có trần thì 413 ngay. Câu 413 của `max_body_size` là chữ trơn và thay mọi câu trả lời của ứng dụng; bài 8.7 dạy cách chặn trước. Bộ chấm Lab 8: hai lời giải trọn 65, 73/73 lỗi TỰ CÀI bị bắt, chưa có bộ lỗi của người ngoài. Chưa chạy với Redis thật, S3 thật (bài nói rõ) |
+| 9 tới 14 | chưa soạn, đề cương đủ 88 bài đã vào khung. Khoá tự khai đang soạn ở `content/courses/_dang-soan.json`: gộp chương nào thì sửa dòng đó, xong hết thì xoá |
 
-Chạy lại output: `FA_BO=<thư mục có data/ và pyproject.toml> node content/courses/fastapi/_chay.mjs --py <python 3.14 có đủ gói>` (thêm `--het` để chạy lại tất cả). Kiểm: `node content/courses/fastapi/_kiem.mjs --py <python> --link`. Dựng gói tải: `_du-lieu/dong-goi.sh`. **Làm theo đúng trang** (bắt trang thiếu tệp): `node content/courses/fastapi/_trang.mjs --goi <tra-don đã giải nén và uv sync> [--vi] [--bai 1.6]`, chừng 6 phút, chạy trước mỗi commit nội dung.
-
-**Nhớ khi soạn Chương 4 (4.1):** PostgreSQL cài bằng gói không khởi động được nếu đường dẫn thư mục dữ liệu có DẤU CÁCH (người soát đã thử; dấu tiếng Việt thì được). Phải dặn trước khi cài.
+Chạy lại output: `FA_BO=<thư mục có data/ và pyproject.toml> node content/courses/fastapi/_chay.mjs --py <python 3.14 có đủ gói>` (thêm `--het` để chạy lại tất cả). Từ Chương 4 cần thêm `PG_SERVER=postgresql://…` trỏ vào một cụm PostgreSQL RIÊNG để thử (khối nào có `pg.py` thì cơ sở dữ liệu `lesson_…` của khối đó bị xoá sạch trước khi chạy); `thu-lab.py 4` cũng vậy. Kiểm: `node content/courses/fastapi/_kiem.mjs --py <python> --link`. Dựng gói tải: `_du-lieu/dong-goi.sh`. **Làm theo đúng trang** (bắt trang thiếu tệp): `node content/courses/fastapi/_trang.mjs --goi <tra-don đã giải nén và uv sync> [--vi] [--bai 1.6]`, chừng 10 phút, chạy trước mỗi commit nội dung; mỗi lượt (EN, VI) một gói mới giải nén và `uv sync --group db`, vì từ Chương 4 thư mục ví dụ nhớ dữ liệu của lượt trước.
 
 Làm theo cách của khoá RAG và AI Agents: output nào cũng chạy thật, không viết tay; mỗi phần một commit; người khác soát từng chương. Khoá này không gọi mô hình trả tiền ở bất cứ đâu.
 
@@ -96,7 +99,7 @@ FastAPI ra hơn 30 bản số giữa trong năm 2026: ghim phiên bản trong `u
 
 | Câu hỏi | Kết quả |
 |---|---|
-| PostgreSQL thật mà không cần Docker? | Được trên máy này. Gói `pixeltable-pgserver` 0.7.2 mang sẵn PostgreSQL 16.15, khởi động 2,7 s, tải 21 tới 30 MB. Có bản cho Mac, Linux, Windows (x64, ARM); **Windows và Linux chưa chạy thử** |
+| PostgreSQL thật mà không cần Docker? | Được trên máy này. Gói `pixeltable-pgserver` 0.7.2 mang sẵn PostgreSQL 16 và 18; `pg.py` chọn bản 18 (đo bằng `SELECT version()`: 18.6), khởi động 2,7 s, tải 21 tới 30 MB. Có bản cho Mac, Linux, Windows (x64, ARM); **Windows và Linux chưa chạy thử** (30/12/2026: máy Ubuntu định thử không có uv lẫn pip) |
 | `async def` mà bên trong chờ kiểu cũ thì sao? | 100 yêu cầu cùng lúc, mỗi cái chờ 0,1 s: 10,79 s. Viết `def`: 0,33 s. `await` đúng cách: 0,13 s. Một lần đo, một tiến trình |
 | Quên `finally` sau `yield` | gặp `HTTPException` là phần đóng không chạy |
 | `max_body_size` | gửi quá trần: 413 |
@@ -135,7 +138,7 @@ Phân vân đã gặp: LLM Apps 9.1 đang dạy `StreamingResponse` khá sâu. C
 
 ## 10. Chỗ chưa chắc
 
-1. `pixeltable-pgserver` do một công ty nhỏ giữ. Nếu nó ngừng thì đường lùi là PostgreSQL cài thẳng, hoặc Docker. Bản 16.15, không phải 18 như khoá PostgreSQL: chỉ dùng thứ chạy giống nhau ở cả hai.
+1. `pixeltable-pgserver` do một công ty nhỏ giữ. Nếu nó ngừng thì đường lùi là PostgreSQL cài thẳng, hoặc Docker. Bài 4.1 đã chỉ đường lùi đó (biến `PG_SERVER`). Mặc định của gói là bản 16, nên `pg.py` phải ghi rõ `postgres_version=18`.
 2. Không ép được "mỗi lần chạy ra cùng con số" cho bài đo giờ: bài ghi khoảng và tỉ lệ, phép tự chấm so tỉ lệ với biên rộng.
 3. Windows chưa kiểm được: Uvicorn nhiều worker, `uvloop` và gói PostgreSQL là ba chỗ dễ khác.
 4. FastAPI đổi nhanh; bài viết hôm nay có thể lệch sau vài tháng. Có tệp kiểm chạy lại toàn bộ khối khi nâng phiên bản.

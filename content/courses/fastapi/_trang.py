@@ -16,6 +16,11 @@ def gon(s: str) -> str:
     s = s.replace(str(GOI), "/home/an/tra-don").replace("/private/home", "/home"); return re.sub(r"[ \t]+", " ", s).strip()
 
 
+def doi_cho(s: str):
+    """Trả thẳng dòng dữ liệu của SQLAlchemy thì thứ tự trường mỗi lần một khác (trang 4.3 có nói): cùng những dòng ấy, khác chỗ, thì coi là giống."""
+    return sorted(x.strip().rstrip(",") for x in s.splitlines()) if "\n{\n" in s else s
+
+
 def cong_mo(): 
     with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", 8000), 1): return True
     return False
@@ -32,7 +37,9 @@ def tat(p):
 
 
 loi, dem = [], 0
-for b in json.load(sys.stdin):
+if next(GOI.glob("lessons/*"), None): print("⚠️ lessons/ của gói này không trống: từ Chương 4 bài học nhớ dữ liệu, mỗi lượt (EN, VI) hãy dùng một gói mới giải nén")
+VAO = json.load(sys.stdin); DO_GIO = set(VAO["doGio"]); so_thoi = lambda s: re.sub(r"\d[\d.,]*", "N", re.sub(r" +", " ", s))
+for b in VAO["bai"]:
     h = b["html"]
     for m in BO: h = re.sub(m, "", h)
     tm = lenh_may = None
@@ -57,7 +64,8 @@ for b in json.load(sys.stdin):
                 for x in re.split(r"(?m)^\$ ", chu)[1:]:
                     lenh, _, mong = x.partition("\n"); that = subprocess.run(["bash", "-c", lenh], cwd=tm, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=300).stdout
                     m, th = gon(mong), gon(that); duoi = m.startswith("…"); m = m.lstrip("…").strip()
-                    if not (th.endswith(m) if duoi else th == m): loi.append(f"{b['slug']} · {tm.name} · $ {lenh}\n--- trang ghi\n{m[-700:]}\n--- làm theo thì ra\n{th[-700:]}")
+                    if lenh.strip() in DO_GIO: m, th = so_thoi(m), so_thoi(th)
+                    if not (th.endswith(m) if duoi else th == m or doi_cho(m) == doi_cho(th)): loi.append(f"{b['slug']} · {tm.name} · $ {lenh}\n--- trang ghi\n{m[-700:]}\n--- làm theo thì ra\n{th[-700:]}")
             finally:
                 tat(may); lenh_may = None
 shutil.rmtree(ENV["HOME"], ignore_errors=True)

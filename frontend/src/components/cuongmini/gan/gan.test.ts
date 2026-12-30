@@ -43,7 +43,7 @@ describe('gắn máy diễn mới vào web', () => {
     const vui = doiDich(DAU, D('dung'), 'vui', 0); const t = doiDich(vui, D(null), 'thuong', 950); assert.deepEqual([t.dang, t.cho], [D('dung'), D(null)]); assert.deepEqual(xongDien(t, 1900).dang, D(null)); assert.deepEqual(doiDich(vui, D('goNguc'), 'nghi', 950).dang, D('goNguc')); assert.deepEqual(doiDich(doiDich(DAU, D('noi'), 'noi', 0), D(null), 'thuong', 500).dang, D(null));
   });
   it('tình huống nào cũng có động tác thật; chuyện tự hết thì diễn đủ dài; chuyện không hạn chỉ dành cho lúc đang chờ', () => {
-    for (const [ma, t0] of Object.entries(TINH_HUONG)) { const t: TinhHuong = t0; const d = dt(t.dongTac); assert.ok(d, ma); if (!t.toiDa) assert.ok(['codelab.cham', 'mang.mat'].includes(ma), ma); else if (!d.lap) assert.ok(t.toiDa >= d.dai * 1000 - 1, `${ma}: ${t.toiDa} < ${d.dai}`); if (t.net) assert.ok(doc('../dien/netMat.json').includes(`"${t.net}"`), ma); }
+    for (const [ma, t0] of Object.entries(TINH_HUONG)) { const t: TinhHuong = t0; const d = dt(t.dongTac); assert.ok(d, ma); if (!t.toiDa) assert.ok(['codelab.cham', 'codelab.hoiHop', 'mang.mat'].includes(ma), ma); else if (!d.lap) assert.ok(t.toiDa >= d.dai * 1000 - 1, `${ma}: ${t.toiDa} < ${d.dai}`); if (t.net) assert.ok(doc('../dien/netMat.json').includes(`"${t.net}"`), ma); }
   });
   it('phòng thi, thanh toán: im hẳn; kết quả ngắt được lúc chờ, gõ phím không ngắt được gì; đang nghỉ thì không lặp lại', () => {
     for (const p of ['/exam/prj301/lam-bai', '/checkout', '/payment/abc', '/cart']) { assert.ok(imLang(p), p); for (const m of Object.keys(TINH_HUONG) as MaTinhHuong[]) assert.equal(duocDien(m, null, undefined, 0, p), false); } for (const p of ['/exam', '/code-lab/java/hello', '/', '/cartoon']) assert.ok(!imLang(p), p);

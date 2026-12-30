@@ -327,3 +327,10 @@ Mẫu đề: `python-practice/nguon/_py.mjs` (`ham` · `ct` · `doan`).
 - `mongDoi` KHÔNG viết tay: `CODELAB_PY=<python 3.13+> node scripts/codelab-xuat-de.mjs --track python-practice` chạy lời giải bằng CPython thật. Ghi thêm `mong` ở vài ca để có phép kiểm độc lập với lời giải.
 - `py: { sai, dung }` của đề: bài sai mẫu phải trượt, bài đúng viết kiểu khác phải đạt hết; không ghi vào JSON.
 - `tests.goi: ['pydantic']`: gói có sẵn trong Pyodide. App chỉ có những wheel nằm trong `desktop/src/renderer/public/pyodide/` ⇒ thêm gói mới thì chạy `node scripts/tai-goi-python.mjs <gói>` trong `desktop/`.
+
+## 3g. Đề Java nhiều tệp, đọc bàn phím, so chữ in ra (`loai: 'java'`, 30/12/2026)
+
+- Vẫn soạn `manual` theo khuôn `cham.mjs` của `pro192-practice`, `csd201-practice`. Bộ nào có `_thu-cong.json` thì `codelab-xuat-de.mjs` tự gắn phần chấm máy cho đề đủ điều kiện
+  (một phiên chạy, không captcha, không in ngày hôm nay, `src/` chỉ có `.java`, có ít nhất một ca mẫu); đề còn lại phải ghi id và lý do vào tệp đó.
+- Bộ mới: `node scripts/kiem-java-vao-ra.mjs --bo <tên bộ>` để đo, thêm `--ghi` để bật. Code khởi đầu đã qua hết thì lệnh báo đỏ: thêm ca ẩn hoặc giữ tự chạy.
+- Chi tiết, giới hạn, cách phát hành: `docs/may-cham-java.md` mục 1b.

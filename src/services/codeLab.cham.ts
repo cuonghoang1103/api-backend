@@ -30,7 +30,9 @@
  *                                         như JS); Java = máy chấm ở MÁY NHÀ (may-cham/, container docker không mạng) qua
  *                                         POST /cham-may-chu (codeLab.mayChu.ts) — kết quả có chữ ký HMAC, KHÔNG chạy trên VPS.
  *   python                              ⇒ đề loại riêng 'python' (đợt sau)
- *   java · tsql · bash                  ⇒ đề loại riêng (đợt sau) — "sắp có"
+ *   java (30/12/2026)                   ⇒ đề Java nhiều tệp, đọc bàn phím, so chữ in ra + soát luật mã nguồn (PRO192, CSD201): máy chấm MÁY NHÀ
+ *                                         qua POST /cham-may-chu (codeLab.mayChu.ts › chamJavaVaoRa). Kiểm ẩn không bao giờ rời máy chủ.
+ *   tsql · bash                         ⇒ đề loại riêng (đợt sau) — "sắp có"
  *   text-ai                             ⇒ AI chấm theo rubric (đợt sau)
  *   manual                              ⇒ người học tự đánh dấu
  *
@@ -65,9 +67,16 @@ export const BROWSER_GRADE_KINDS: ReadonlySet<string> = new Set(['dom', 'js', 'c
 export const STATIC_GRADE_KINDS: ReadonlySet<string> = new Set(['choice', 'order', 'table']);
 /**
  * Loại chấm có máy chấm chạy được HÔM NAY — nguồn duy nhất cho con số "đề có máy chấm" (trang chủ, /code-lab, /ct-courses).
- * 'manual' (tự đánh dấu) và các loại "đợt sau" (python/java/tsql/bash/text-ai) không tính.
+ * 'java' (30/12/2026: PRO192, CSD201, nhiều tệp, đọc bàn phím, so chữ in ra) chấm ở máy chấm máy nhà qua POST /cham-may-chu.
+ * 'manual' (tự đánh dấu) và các loại "đợt sau" (python/tsql/bash/text-ai) không tính.
  */
-export const LOAI_CO_MAY_CHAM: string[] = [...BROWSER_GRADE_KINDS];
+export const LOAI_CO_MAY_CHAM: string[] = [...BROWSER_GRADE_KINDS, 'java'];
+
+/**
+ * `code_submissions.mode` của dòng "đã đối chiếu kết quả" (30/12/2026): người học tự dán kết quả console của bài thủ công và nó
+ * khớp mẫu. KHÔNG phải lượt nộp: không tính đạt, không tính đã giải, mọi chỗ đếm lượt nộp phải loại nó ra.
+ */
+export const MODE_DOI_CHIEU = 'doi-chieu';
 
 export const EXERCISE_KINDS = ['practice', 'lab', 'deep-lab', 'pe', 'project'] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
@@ -171,10 +180,15 @@ export function testsCongKhai(testsJson: unknown, exerciseId: number): Obj | nul
   const loai = String(testsJson.loai ?? '');
   if (STATIC_GRADE_KINDS.has(loai)) return { ...baoDapAn(testsJson, exerciseId), soKiem: tong, soAn: 0 };
   const kiem = (Array.isArray(testsJson.kiem) ? testsJson.kiem : []).filter(isObj);
+  if (loai === 'java') return { ...testsJson, ...boChung(testsJson), kiem: kiemMauJava(kiem), soKiem: tong, soAn: an };
   // giữ chỉ số GỐC (`i`) để kết quả Chạy thử khớp với kết quả Nộp
   const mau = kiem.map((k, i): Obj => ({ ...k, i })).filter((k) => k.an !== true);
   return { ...testsJson, kiem: mau, soKiem: tong, soAn: an };
 }
+
+/** Đề 'java': kiểm mẫu cho trang bài. Luật mã nguồn chỉ gửi tên luật, tệp dữ liệu dùng chung không gửi. */
+const kiemMauJava = (kiem: Obj[]): Obj[] => kiem.map((k, i): Obj => ({ ...k, i, ...(k.luat ? { luat: true } : {}) })).filter((k) => k.an !== true);
+const boChung = (tj: Obj): Obj => (isObj(tj.javaVao) ? { javaVao: { main: tj.javaVao.main } } : {});
 
 /** Bộ kiểm ĐỦ cho lúc Nộp (loại code). Loại tĩnh: như công khai (đáp án vẫn chỉ là băm). */
 export function testsDayDu(testsJson: unknown, exerciseId: number): Obj | null {
@@ -183,6 +197,8 @@ export function testsDayDu(testsJson: unknown, exerciseId: number): Obj | null {
   const loai = String(testsJson.loai ?? '');
   if (STATIC_GRADE_KINDS.has(loai)) return { ...baoDapAn(testsJson, exerciseId), soKiem: tong, soAn: 0 };
   const kiem = (Array.isArray(testsJson.kiem) ? testsJson.kiem : []).filter(isObj).map((k, i) => ({ ...k, i }));
+  // java: máy chấm máy nhà chấm, trình duyệt không cần kiểm ẩn ⇒ không gửi ra
+  if (loai === 'java') return { ...testsJson, ...boChung(testsJson), kiem: kiemMauJava(kiem), soKiem: tong, soAn: an };
   return { ...testsJson, kiem, soKiem: tong, soAn: an };
 }
 
@@ -219,6 +235,8 @@ export interface KetQuaKiem {
   nhom?: string | null;
   moTa?: string;
   thay?: string;
+  /** Vì sao trượt, khi không phải do chữ in ra khác (quá giờ, sập, phạm luật mã nguồn). Chỉ kiểm mẫu, máy chấm Java. */
+  loi?: string;
   /** Giá trị mong đợi (kiểm mẫu — máy chấm Java, 07/12/2026). */
   mong?: string;
   ms?: number;

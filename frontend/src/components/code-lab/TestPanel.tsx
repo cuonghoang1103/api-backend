@@ -8,7 +8,7 @@
  *    Nộp) CHỈ báo đạt/trượt + gợi ý chung, không lộ đáp án. Đề có thang điểm ⇒ bảng điểm theo chức
  *    năng như bảng điểm PE ("2. Search 1.5/1.5").
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, XCircle, Loader2, Lock, MinusCircle, ChevronRight, Trophy, Timer, FlaskConical, ListChecks } from 'lucide-react';
 import { loiGoiDep } from './cham/loiGoi';
 import type { Diem, Kiem, KetQuaKiem, TestsJson } from './cham/kieu';
@@ -19,6 +19,12 @@ import { pickLang } from '@/lib/utils';
 import { useDich } from '@/lib/useDich';
 import { dichThongBao } from './cham/dichThongBao';
 import { dich, ngonDich } from '@/lib/dich';
+import { CHU_KIEM_BAI } from './kiemBai/chu';
+import SoHaiBen, { ChuDanh } from './kiemBai/SoHaiBen';
+import { doanLech, soKetQua } from './kiemBai/soKetQua';
+import { keoCham } from './kiemBai/banHoc';
+import LoiCuongMini, { RobotLoi } from './kiemBai/LoiCuongMini';
+import { layGiam } from '@/components/cuongmini/kichBan';
 
 export type CheDoCham = 'chay' | 'nop';
 
@@ -32,6 +38,8 @@ export interface TrangThaiCham {
   ms: number;
   /** Lỗi chung (không lấy được bộ kiểm, máy chủ từ chối lượt nộp…). */
   loi: string | null;
+  /** Máy chấm máy chủ đang tắt, bận hoặc bản cũ: không phải lỗi của bài. */
+  mayTat?: boolean;
   /** Lượt nộp đã lưu (đăng nhập) — số thứ tự để hiện "Lượt #12 đã lưu". */
   daLuu: boolean | null;
   /** Java (máy chấm máy chủ, 07/12/2026): thông báo LỖI BIÊN DỊCH của javac (null = biên dịch được). */
@@ -93,14 +101,16 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
   useEffect(() => { if (st.dang || st.loi) setTab('kq'); }, [st.dang, st.loi]);
 
   // mutation (01/11/2026): "đạt" = bộ test xanh với code đúng + diệt ≥ ngưỡng đột biến; loại khác: mọi kiểm đạt
-  const laPy = tj?.loai === 'py';
+  const laPy = tj?.loai === 'py'; const laJava = tj?.loai === 'java'; const chuSo = CHU_KIEM_BAI[ngonDich() === 'en' ? 'en' : 'vi'];
   const laMut = tj?.loai === 'mutation';
   const mut = laMut && st.ketQua ? demDotBien(tj, st.ketQua) : null;
   const tatCaDat = !!st.ketQua && st.tong > 0 && (laMut ? chapNhan(tj, st.ketQua) : st.dat === st.tong);
+  /* lời CuongMini nằm trong khung: một câu chỉ chỗ, hiện ngay ở dòng kết luận */ const keo = st.dang || tatCaDat ? null : keoCham(st, laJava); const goc = useRef<HTMLElement>(null);
+  useEffect(() => { if (!st.ketQua || st.dang) return; goc.current?.querySelector('.cl-tp-verdict')?.scrollIntoView({ block: 'nearest', behavior: layGiam() ? 'auto' : 'smooth' }); }, [st.ketQua, st.dang]);
   const rubric = st.diem && st.diem.nhom.length > 0 ? st.diem : null;
 
   return (
-    <section className="cl-tp" aria-label={tr('Kiểm thử', 'Tests')}>
+    <section ref={goc} className="cl-tp" aria-label={tr('Kiểm thử', 'Tests')}>
       <div className="cl-tp-head" role="tablist">
         {!chiKetQua && (
           <button type="button" role="tab" aria-selected={tabNow === 'mau'} onClick={() => setTab('mau')}>
@@ -121,7 +131,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
           {mau.length === 0 && <p className="cl-tp-empty">{tr('Đề này không có kiểm mẫu — mọi kiểm chạy khi Nộp.', 'This problem has no sample tests. Every test runs when you Submit.')}</p>}
           <ol className="cl-tp-list">
             {mau.map((k, idx) => {
-              const loiGoi = laDuLieu ? null : laPy ? (typeof k.goi === 'string' ? [k.truoc, k.goi].filter(Boolean).join('\n') : null) : loiGoiDep(k, (tj?.daNgon as { ham?: string } | undefined)?.ham);
+              const loiGoi = laDuLieu || laJava ? null : laPy ? (typeof k.goi === 'string' ? [k.truoc, k.goi].filter(Boolean).join('\n') : null) : loiGoiDep(k, (tj?.daNgon as { ham?: string } | undefined)?.ham);
               const duLieu = laDuLieu ? moTaDuLieu(k, tenThamSo) : null;
               const du = k.du as { mong?: unknown; sinh?: unknown } | undefined;
               return (
@@ -135,7 +145,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                     </dl>
                   )}
                   {/* py: kiểm chạy cả chương trình ⇒ chữ gõ vào + đối số + chữ phải in ra */}
-                  {laPy && k.kiem === 'chay' && (
+                  {(laPy || laJava) && k.kiem === 'chay' && (
                     <dl className="cl-tp-io">
                       {typeof k.nhap === 'string' && k.nhap !== '' && <div><dt>{tr('Gõ vào', 'Typed in')}</dt><dd><code>{k.nhap}</code></dd></div>}
                       {Array.isArray(k.doiSo) && k.doiSo.length > 0 && <div><dt>{tr('Đối số', 'Arguments')}</dt><dd><code>{k.doiSo.map(String).join(' ')}</code></dd></div>}
@@ -167,13 +177,14 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
         <div className="cl-tp-body" aria-live="polite">
           {st.dang && (
             <p className="cl-tp-run">
-              <Loader2 size={15} className="animate-spin" /> {st.dang === 'nop' ? tr('Đang chấm toàn bộ kiểm…', 'Running every test…') : tr('Đang chạy kiểm mẫu…', 'Running the sample tests…')}
+              <RobotLoi trang="cho" /> <Loader2 size={15} className="animate-spin" /> {st.dang === 'nop' ? tr('Đang chấm toàn bộ kiểm…', 'Running every test…') : tr('Đang chạy kiểm mẫu…', 'Running the sample tests…')}
               {st.tienDo && st.tienDo.tong > 0 && <span className="tabular-nums"> {Math.min(st.tienDo.xong, st.tienDo.tong)}/{st.tienDo.tong}</span>}
             </p>
           )}
           {st.loi && <p className="cl-tp-loi">{dichThongBao(st.loi)}</p>}
           {st.bienDich && !st.dang && (
             <>
+              {keo && <LoiCuongMini trang="sai" lan={st.bienDich}><p>{tr(keo[0], keo[1])}</p></LoiCuongMini>}
               <p className="cl-tp-loi"><b>Compile Error</b> {tr('— javac từ chối code, chưa chạy kiểm nào.', '— javac rejected the code, so no test has run.')}</p>
               <pre className="cl-tp-biendich">{st.bienDich}</pre>
             </>
@@ -188,7 +199,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
           )}
           {st.ketQua && !st.dang && !st.bienDich && (
             <div className={`cl-tp-verdict ${tatCaDat ? 'is-ok' : 'is-bad'}`}>
-              {tatCaDat ? <CheckCircle2 size={20} /> : <XCircle size={20} />}
+              <RobotLoi trang={tatCaDat ? 'dat' : 'sai'} lan={st.ketQua} thay={tatCaDat ? <CheckCircle2 size={20} /> : <XCircle size={20} />} />
               <div className="min-w-0">
                 <div className="cl-tp-verdict-t">
                   {mut ? (
@@ -206,6 +217,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                   {st.cheDo === 'nop' && st.daLuu === true && tr(' · đã lưu vào Lượt nộp', ' · saved to Submissions')}
                   {st.cheDo === 'nop' && st.daLuu === false && tr(' · đăng nhập để lưu kết quả & tiến độ', ' · log in to save your results and progress')}
                 </div>
+                {keo && <p className="cl-tp-keo">{tr(keo[0], keo[1])}</p>}
                 {!tatCaDat && videoHref && (
                   <a href={videoHref} className="cl-tp-video">{tr('📺 Xem lại đoạn bài giảng của phần này', '📺 Watch this part of the lecture again')}</a>
                 )}
@@ -238,11 +250,12 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                 const an = !!r.an;
                 // lỗi biên dịch/nạp chung đã in ở trên ⇒ không lặp lại ở từng kiểm
                 const loiChung = !!st.loiNap && !r.dat && r.thay === st.loiNap;
-                const coChiTiet = !an && !r.dat && !loiChung && !!(r.thay || r.mong);
+                const coChu = !!(r.thay || r.mong || r.loi); const coChiTiet = !an && !r.dat && !loiChung && coChu;
                 const mo1 = mo[idx] ?? coChiTiet;
+                const mongHien = r.mong ? dichThongBao(r.mong) : ''; const thayHien = r.thay ? dichThongBao(r.thay) : ''; const khac = r.dat ? null : doanLech(mongHien, thayHien); // chỗ lệch được tô
                 return (
                   <li key={idx} className="cl-tp-case" data-ok={r.boQua ? 'skip' : r.dat ? 'true' : 'false'}>
-                    <button type="button" className="cl-tp-row" onClick={() => setMo((m) => ({ ...m, [idx]: !mo1 }))} disabled={an || loiChung || (!r.thay && !r.mong)}>
+                    <button type="button" className="cl-tp-row" onClick={() => setMo((m) => ({ ...m, [idx]: !mo1 }))} disabled={an || loiChung || !coChu}>
                       {r.boQua ? <MinusCircle size={15} className="cl-tp-ic skip" /> : r.dat ? <CheckCircle2 size={15} className="cl-tp-ic ok" /> : <XCircle size={15} className="cl-tp-ic bad" />}
                       <span className="min-w-0 flex-1 text-left">
                         {an ? <><Lock size={11} className="mr-1 inline" />{laMut ? tr('Đột biến ẩn', 'Hidden mutant') : tr('Kiểm ẩn', 'Hidden test')} #{r.i + 1}</> : chuMoTa(r.moTa)}
@@ -250,7 +263,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                       </span>
                       {loiChung && <span className="cl-tp-ms">{tr('chưa chạy — lỗi ở trên', 'not run — see the error above')}</span>}
                       {typeof r.ms === 'number' && !loiChung && <span className="cl-tp-ms">{r.ms} ms</span>}
-                      {!an && !loiChung && (r.thay || r.mong) && <ChevronRight size={14} className={`cl-tp-car ${mo1 ? 'is-open' : ''}`} />}
+                      {!an && !loiChung && coChu && <ChevronRight size={14} className={`cl-tp-car ${mo1 ? 'is-open' : ''}`} />}
                     </button>
                     {an && !r.dat && laMut && mut?.xanh && (
                       <p className="cl-tp-hint">{tr('Đột biến ẩn còn sống — xem lại biên (=, ±1), nhánh chưa test (vai trò, giá trị không hợp lệ) và loại lỗi được ném.', 'A hidden mutant is still alive. Check the boundaries (=, ±1), branches you have not tested (roles, invalid values) and the type of error thrown.')}</p>
@@ -259,10 +272,13 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                       <p className="cl-tp-hint">{tr('Kiểm ẩn trượt — xem lại các trường hợp chưa có trong kiểm mẫu: giá trị rỗng/biên, thứ tự, yêu cầu “lưu/nhớ” và các mục trong Requirements.', "A hidden test failed. Check cases the samples don't cover: empty and boundary values, ordering, anything that must be saved or remembered, and every item in Requirements.")}</p>
                     )}
                     {r.boQua && <p className="cl-tp-hint">{dichThongBao(r.boQua)}</p>}
-                    {!an && mo1 && !loiChung && (r.thay || r.mong) && (
+                    {!an && mo1 && r.loi && <pre className="cl-tp-biendich">{dichThongBao(r.loi)}</pre>}
+                    {/* Java so chữ in ra: hai cột, dòng thẳng dòng */}
+                    {!an && mo1 && laJava && !r.dat && r.mong && <div className="cl-tp-so"><SoHaiBen kq={soKetQua(r.mong, r.thay ?? '')} t={chuSo} /></div>}
+                    {!an && mo1 && !loiChung && !(laJava && !r.dat) && (r.thay || r.mong) && (
                       <dl className="cl-tp-io">
-                        {r.mong && <div><dt>{tr('Mong đợi', 'Expected')}</dt><dd><code>{dichThongBao(r.mong)}</code></dd></div>}
-                        {r.thay && <div><dt>{r.dat ? tr('Nhận', 'Got') : tr('Nhận được', 'Got')}</dt><dd><code>{dichThongBao(r.thay)}</code></dd></div>}
+                        {r.mong && <div><dt>{tr('Mong đợi', 'Expected')}</dt><dd><code><ChuDanh chu={mongHien} doan={khac?.mong} ben="mau" /></code></dd></div>}
+                        {r.thay && <div><dt>{r.dat ? tr('Nhận', 'Got') : tr('Nhận được', 'Got')}</dt><dd><code><ChuDanh chu={thayHien} doan={khac?.thay} ben="cua" /></code></dd></div>}
                       </dl>
                     )}
                     {!an && mo1 && r.bangSql && <BangSqlSo d={r.bangSql} />}

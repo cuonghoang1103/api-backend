@@ -12,6 +12,8 @@ import { BadRequestError, NotFoundError } from '../middleware/errorHandler.js';
 import {
   STATIC_GRADE_KINDS,
   BROWSER_GRADE_KINDS,
+  MODE_DOI_CHIEU,
+  coMayChamTrinhDuyet,
   chamTinh,
   chapNhan,
   chuanHoaKetQuaClient,
@@ -21,7 +23,7 @@ import {
   type KetQuaKiem,
 } from './codeLab.cham.js';
 import { normalizeCodeBlocks, upsertProgress } from './codeLab.service.js';
-import { chamJavaMayNha, coDaNgon, tinhLuotNgay } from './codeLab.mayChu.js';
+import { chamJavaMayNha, chamJavaVaoRa, coDaNgon, laJavaVaoRa, tinhLuotNgay } from './codeLab.mayChu.js';
 
 const DE_SELECT = {
   id: true,
@@ -29,6 +31,7 @@ const DE_SELECT = {
   testsJson: true,
   gradeKind: true,
   language: true,
+  starterCodeJson: true, // máy chấm Java lấy lớp kiểm (cham/) từ bản của đề
   track: { select: { status: true } },
 } satisfies Prisma.CodeExerciseSelect;
 
@@ -121,13 +124,16 @@ export async function chamMayChu(userId: number, exerciseId: number, input: { co
   const blocks = normalizeCodeBlocks(input.code, 'java');
   if (JSON.stringify(blocks).length > TRAN_CODE_BYTES) throw new BadRequestError('Bài làm quá lớn (tối đa ~400 KB).');
   tinhLuotNgay(userId);
-  const r = await chamJavaMayNha(ex.testsJson, blocks, cheDo);
+  const vaoRa = laJavaVaoRa(ex.testsJson);
+  const r = vaoRa ? await chamJavaVaoRa(ex.testsJson, ex.starterCodeJson, blocks, cheDo) : await chamJavaMayNha(ex.testsJson, blocks, cheDo);
   const tinh = r.ketQua;
   const diemChay = tinhDiem(ex.testsJson, tinh);
   if (cheDo === 'chay') {
     return { cheDo, bienDich: r.bienDich, ketQua: tinh, diem: diemChay, ms: r.ms, luu: null };
   }
-  const luu = await ghiLuot(userId, ex, 'java', tinh, blocks as unknown as Prisma.InputJsonValue, input.code, r.ms);
+  // so chữ in ra: lưu gọn, chữ mẫu đã có trong đề
+  const deLuu = vaoRa ? tinh.map(({ mong: _mong, thay, ...k }) => ({ ...k, ...(thay ? { thay: thay.slice(0, 1000) } : {}) })) : tinh;
+  const luu = await ghiLuot(userId, ex, 'java', deLuu, blocks as unknown as Prisma.InputJsonValue, input.code, r.ms);
   return { cheDo, bienDich: r.bienDich, ketQua: tinh, diem: luu.diem, ms: r.ms, luu };
 }
 
@@ -210,11 +216,30 @@ function hienLuot(s: SubRow) {
 /** Lịch sử nộp của CHÍNH người dùng cho một bài (mới nhất trước). */
 export async function listMySubmissions(userId: number, exerciseId: number, limit = 30) {
   const rows = await prisma.codeSubmission.findMany({
-    where: { userId, exerciseId },
+    where: { userId, exerciseId, mode: { not: MODE_DOI_CHIEU } },
     orderBy: { createdAt: 'desc' },
     take: Math.min(100, Math.max(1, limit)),
   });
   return rows.map(hienLuot);
+}
+
+/**
+ * "Đã đối chiếu kết quả" (30/12/2026) cho bài KHÔNG có máy chấm: kết quả console người học dán vào khớp kết quả mẫu. Trình duyệt tự
+ * so nên con số này chỉ là ghi chú cho chính họ: mỗi bài một dòng, `accepted` luôn false, không đụng `code_progress`.
+ */
+export async function ghiDoiChieu(userId: number, exerciseId: number, input: { dat?: unknown; tong?: unknown }) {
+  const ex = await layDe(exerciseId);
+  if (coMayChamTrinhDuyet(ex.testsJson, ex.gradeKind)) throw new BadRequestError('Bài này có máy chấm, hãy bấm Nộp để chấm.');
+  const dat = Number(input.dat); const tong = Number(input.tong);
+  if (!Number.isInteger(dat) || !Number.isInteger(tong) || tong < 1 || tong > 100 || dat < 0 || dat > tong) throw new BadRequestError('Số ví dụ đã khớp không hợp lệ.');
+  const o = { passed: dat, total: tong, accepted: false, gradeKind: MODE_DOI_CHIEU, createdAt: new Date() };
+  const cu = await prisma.codeSubmission.findFirst({ where: { userId, exerciseId, mode: MODE_DOI_CHIEU }, select: { id: true } });
+  const s = cu ? await prisma.codeSubmission.update({ where: { id: cu.id }, data: o }) : await prisma.codeSubmission.create({ data: { ...o, userId, exerciseId, mode: MODE_DOI_CHIEU } });
+  return { dat: s.passed, tong: s.total, luc: s.createdAt };
+}
+export async function layDoiChieu(userId: number, exerciseId: number) {
+  const s = await prisma.codeSubmission.findFirst({ where: { userId, exerciseId, mode: MODE_DOI_CHIEU }, orderBy: { createdAt: 'desc' } });
+  return s ? { dat: s.passed, tong: s.total, luc: s.createdAt } : null;
 }
 
 /** Tóm tắt tiến độ theo track cho trang chủ Code Lab: { trackId: { solved, inProgress } }. */

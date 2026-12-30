@@ -1,0 +1,83 @@
+/* Khung "Kiểm bài của bạn": ít hộp, nét mảnh, chữ nhẹ. Dùng biến màu của web nên sáng, tối đều chạy. */
+.khung { container: kiemBai / inline-size; margin-top: 12px; border-top: 1px solid var(--border-color); padding-top: 4px; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); }
+.khung[data-keo] { outline: 2px dashed var(--border-color); outline-offset: 4px; border-radius: 6px; }
+.dau { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.ten { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+.cach { display: flex; gap: 2px; min-width: 0; }
+.cach button { position: relative; min-height: 38px; padding: 0 9px; font-size: 13.5px; font-weight: 500; color: var(--text-secondary); background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.cach button:hover { color: var(--text-primary); }
+.cach button[aria-selected='true'] { color: var(--text-primary); font-weight: 600; }
+.cach button[aria-selected='true']::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 4px; height: 2px; border-radius: 2px; background: currentColor; }
+.yen { margin-left: auto; min-height: 38px; padding: 0 2px; font-size: 12.5px; color: var(--text-muted); background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.yen:hover { color: var(--text-primary); text-decoration-color: currentColor; }
+.khung button:focus-visible, .khung textarea:focus-visible, .than:focus-visible, .khung summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 6px; }
+.phan { padding: 4px 0 8px; display: grid; gap: 10px; min-width: 0; }
+.phan p { margin: 0; }
+.nho { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+.hangNut { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.nut { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 13px; border: 1px solid var(--border-color); border-radius: 9px; background: var(--bg-card); color: var(--text-primary); font-size: 13.5px; font-weight: 500; cursor: pointer; }
+.nut:hover:not(:disabled) { background: var(--bg-surface); }
+.nut:disabled { opacity: .55; cursor: not-allowed; }
+.nut[data-chinh] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-card); }
+.nut[data-chinh]:hover:not(:disabled) { background: var(--text-primary); opacity: .88; }
+.chu { min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--text-secondary); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.chu:hover { color: var(--text-primary); }
+.tha { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; padding: 16px 12px; border: 1px dashed var(--border-color); border-radius: 10px; }
+.ds { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; }
+.ds code, .phan p code { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 12.5px; color: var(--text-primary); overflow-wrap: anywhere; }
+.ca { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.ca button { min-height: 34px; padding: 0 9px; border: 0; border-radius: 8px; background: none; color: var(--text-secondary); font-size: 13px; cursor: pointer; }
+.ca button[aria-pressed='true'] { background: var(--bg-surface); color: var(--text-primary); font-weight: 600; }
+.ca button[data-khop]::after { content: ' ✓'; color: #15803d; }
+.nhap summary { padding: 4px 0; cursor: pointer; font-size: 13px; color: var(--text-secondary); }
+.nhap pre { margin: 2px 0 0; max-height: 150px; overflow: auto; padding: 6px 0 6px 10px; border-left: 2px solid var(--border-color); font: 12.5px/1.55 var(--font-jetbrains-mono), ui-monospace, monospace; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.o { display: grid; gap: 7px; }
+.o label { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+.o textarea { width: 100%; min-height: 96px; max-height: 260px; resize: vertical; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 9px; background: var(--bg-card); color: var(--text-primary); font: 12.5px/1.55 var(--font-jetbrains-mono), ui-monospace, monospace; }
+.o textarea::placeholder { color: var(--text-muted); font-family: inherit; }
+.kq { display: grid; gap: 2px; padding-left: 10px; border-left: 2px solid var(--border-color); }
+.kq[data-khop='true'] { border-color: #16a34a; }
+.kq[data-khop='false'] { border-color: #dc2626; }
+.kq b { font-weight: 600; color: var(--text-primary); }
+.loi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; } .loi > .kq { grid-column: 2; padding-block: 3px; } .loi p { margin: 0; }
+/* chỗ riêng của CuongMini: giữ nguyên bề ngang dù nó đang diễn gì, nên chữ không xê dịch */
+.mini { position: relative; flex: none; display: grid; place-items: center; width: 50px; height: 50px; } /* pháo giấy chỉ bay trong cột của robot (khung vẽ rộng 2,7 lần robot), không tới được chữ bên cạnh */ .mini canvas[data-cm-phao] { pointer-events: none; clip-path: inset(0 30%); }
+.so { min-width: 0; }
+.dauSo, .hang { display: grid; grid-template-columns: 30px minmax(0, 1fr); }
+.so[data-co] .dauSo, .so[data-co] .hang { grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr); }
+.dauSo { padding: 2px 0 5px; border-bottom: 1px solid var(--border-color); font-size: 12.5px; color: var(--text-muted); }
+.so[data-co] .dauSo [data-ben]::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: color-mix(in srgb, #16a34a 45%, transparent); }
+.so[data-co] .dauSo [data-ben='cua']::before { background: color-mix(in srgb, #dc2626 42%, transparent); }
+.than { position: relative; max-height: 280px; overflow: auto; overscroll-behavior: contain; padding: 4px 0; }
+.hang { font: 12.5px/1.6 var(--font-jetbrains-mono), ui-monospace, monospace; color: var(--text-primary); }
+.hang code { min-width: 0; padding: 0 8px 0 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: none; color: inherit; }
+.dong { color: var(--text-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; user-select: none; }
+.hang[data-lech] { background: color-mix(in srgb, #dc2626 7%, transparent); }
+.hang[data-lech] .dong { color: #b91c1c; font-weight: 700; }
+.khac { background: color-mix(in srgb, #dc2626 22%, transparent); color: inherit; border-radius: 2px; box-shadow: 0 1px 0 #dc2626; }
+.khac[data-ben='mau'] { background: color-mix(in srgb, #16a34a 24%, transparent); box-shadow: 0 1px 0 #16a34a; }
+.khac[data-rong] { padding-left: 3px; }
+.vang { font-family: inherit; font-size: 11.5px; font-style: italic; color: var(--text-muted); }
+:global(html.theme-dark) .hang[data-lech] .dong { color: #fca5a5; }
+:global(html.theme-dark) .ca button[data-khop]::after { color: #4ade80; }
+/* khung hẹp: dòng giống nhau hiện một lần, dòng lệch hiện hai tầng */
+@container kiemBai (max-width: 560px) {
+  .so[data-co] .dauSo, .so[data-co] .hang { grid-template-columns: 30px minmax(0, 1fr); }
+  .so[data-co] .dauSo { display: flex; gap: 14px; padding-left: 30px; }
+  .so[data-co] .dauSo > :first-child { display: none; }
+  .so[data-co] .hang:not([data-lech]) code[data-ben='cua'] { display: none; }
+  .so[data-co] .hang[data-lech] code[data-ben='cua'] { grid-column: 2; }
+  .hang[data-lech] { padding: 3px 0; }
+  .cach { order: 1; width: 100%; }
+}
+/* ngón tay: nút đủ to */
+@media (pointer: coarse), (max-width: 640px) {
+  .cach { width: 100%; }
+  .cach button { flex: 1; min-height: 44px; padding: 0 4px; }
+  .nut, .chu, .yen, .ca button { min-height: 44px; }
+  .nhap summary { padding: 11px 0; }
+  .o textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { .nut, .cach button { transition: background .15s ease, color .15s ease; } }
+/* so từng ký tự: đừng để phông nối "->" thành mũi tên. Đặt cuối tệp vì `font:` rút gọn ở trên trả hai thuộc tính này về mặc định. */
+.khung :is(code, pre, textarea), .khung .hang { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }

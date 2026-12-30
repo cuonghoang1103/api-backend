@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web Code Lab — Máy chấm Java tắt thì trang báo "Internal Server Error" (MAYCHAMTAT3012)
+- **Triệu chứng:** máy chấm Java ở máy nhà tắt, bận hoặc đang khởi động lại, người học bấm Nộp thấy "Internal Server Error" (hoặc câu chung chung) thay vì "Máy chấm Java đang tắt".
+- **Nguyên nhân:** `src/services/codeLab.mayChu.ts` ném lỗi 502, 503 kèm câu tiếng Việt, nhưng `src/middleware/errorHandler.ts` thay mọi câu của lỗi 5xx bằng câu chung để không lộ lỗi nội bộ. Test cũ gọi thẳng hàm nên không thấy.
+- **Cách sửa:** (commit cùng mục này) giữ nguyên `errorHandler`; trang bài chọn câu theo `code` (`frontend/src/components/code-lab/cham/loiMayCham.ts`), có hai thứ tiếng, test đọc mọi mã trong `codeLab.mayChu.ts`.
+- **Ảnh hưởng:** mọi đề chấm Java trên web từ 07/12/2026. Kết quả chấm không sai, chỉ sai câu báo.
+- **Bài học:** câu của lỗi 5xx không tới được trình duyệt, chỉ `code` tới được. Lỗi nào người dùng cần đọc thì phải thử qua HTTP thật, không chỉ gọi hàm.
+
+### 30/12/2026 — Web Code Lab — Hai CuongMini cùng lúc, con to đè bảng so, cười bay tim lúc bài sai, tô khác nhau nửa chữ (LOITRONGKHUNG3012)
+- **Triệu chứng:** vừa so xong, robot to và bong bóng đứng trên bảng so, nói lại y dòng đỏ đã có; bài sai mà mắt cười, ngực có tim; "false" với "true" chỉ tô "fals" với "tru"; lúc đạt có hai con, pháo giấy bay qua chữ "Accepted".
+- **Nguyên nhân:** mọi kết quả đi qua `baoTinhHuong` kiểu nhảy ra to, bài đạt còn gọi thêm `baoHoc('xong')`. Kho động tác "sai" có `votCuoi`, `aiUi`. `khacNhauTrongDong` cắt theo ký tự. Khung vẽ pháo giấy rộng 2,7 lần robot.
+- **Cách sửa:** (commit cùng mục này) `kiemBai/LoiCuongMini.tsx`: robot nhỏ có chỗ riêng ở đầu dòng nhận xét, thấy nó thì con ở góc ẩn (lớp `co-mini-khung`); cờ `trongKhung` bỏ cú nhảy ra to và dùng kho `SUY_NGHI`; bỏ `baoHoc('xong')`; so theo từ hoặc số trọn vẹn; cắt pháo giấy trong cột robot; `--cl-cho-robot` chừa chiều cao robot.
+- **Ảnh hưởng:** trang làm bài Code Lab, máy tính và điện thoại. Trang khác giữ nguyên bong bóng.
+- **Bài học:** một sự kiện chỉ báo cho CuongMini ở một chỗ. Kết quả đang hiện thì trợ lý đứng trong khung kết quả, không nổi lên trên.
+
+### 30/12/2026 — Web Code Lab — Bong bóng CuongMini đè lên khung code, chữ `->` hiện thành mũi tên (KIEMBAI3012)
+- **Triệu chứng:** mở bài trên máy tính, bong bóng chào che ba dòng cuối của khung code; trong bảng so kết quả, `->` hiện thành một mũi tên nên khó đối chiếu từng ký tự.
+- **Nguyên nhân:** `PhanUngLon.tsx` chỉ thử một chỗ bên trái robot, vướng khung code là đặt thẳng lên đầu. Phông JetBrains Mono tự nối ký tự, còn `font:` rút gọn trả `font-variant-ligatures` về mặc định.
+- **Cách sửa:** (commit cùng mục này) thử thêm chỗ sát đáy bên trái, né ô nhập và chỗ có `data-cm-tranh` (kết luận, dòng lệch); tắt nối ký tự ở cuối `kiem-bai.module.css`.
+- **Ảnh hưởng:** trang làm bài Code Lab. Trên điện thoại hết chỗ thì bong bóng vẫn có thể đè ô nhập vài giây, chạm là thu về.
+- **Bài học:** chỗ dùng để so từng ký tự thì tắt nối ký tự của phông, và xem trang ghép đủ với robot chứ không chỉ khung lẻ.
+
 ### 30/12/2026 — Web khu ngoại ngữ — Ba mẹo đọc sai trong Bảng chữ cái tiếng Anh (BANGCHUEN3012)
 - **Triệu chứng:** /ʃ/ ghi giống "s" giọng Bắc; "economy" viết hoa thành ECOnomy dù ghi nhấn âm 2; "application" lẫn một bản sai chính tả "apliCAtion".
 - **Nguyên nhân:** nội dung soạn trong `prisma/seed.en-extra.ts` chưa ai đọc soát; seed bỏ qua dòng đã có nên sửa nguồn cũng không đổi được bản đang chạy.

@@ -20,6 +20,8 @@
  *  - GET  /exercises/:id/solution       — lời giải chính thức (tách khỏi payload đề)
  *  - POST /exercises/:id/progress       — save attempt / mark solved
  *  - POST /exercises/:id/cham-may-chu   — chấm Java ở máy chấm máy nhà (07/12/2026; codeLab.mayChu.ts)
+ *  - GET|PUT /exercises/:id/doi-chieu   — bài thủ công: ghi chú "đã đối chiếu kết quả" (không phải đã giải)
+ *  - POST /doc-anh-console              — chép chữ trong ảnh chụp console để người học sửa (trần lượt/ngày)
  *  - GET  /progress/mine ? trackId=
  *  - /lab-rooms/…                       — Phòng Lab: chọn bài theo mục tiêu LOC,
  *                                         gia sư AI kèm, nộp .zip cho AI chấm
@@ -42,6 +44,7 @@ import rateLimit from 'express-rate-limit';
 import * as codeLab from '../services/codeLab.service.js';
 import * as luotNop from '../services/codeLab.submission.service.js';
 import * as phongVan from '../services/codeLab.phongVan.service.js';
+import { docAnhConsole, TRAN_ANH } from '../services/codeLab.anhConsole.js';
 import { isSafeSlug } from '../services/codeLab.practice.js';
 import * as explainService from '../services/codeLab.explain.service.js';
 import * as coachService from '../services/codeLab.coach.service.js';
@@ -300,6 +303,38 @@ router.get('/exercises/:id(\\d+)/submissions', authenticate, async (req, res: Re
     const data = await luotNop.listMySubmissions(req.user!.userId, Number(req.params.id), Number(req.query.limit) || 30);
     res.set('Cache-Control', 'private, no-store');
     res.json({ success: true, data });
+  } catch (e) { next(e); }
+});
+
+// ─── Tự đối chiếu kết quả console (30/12/2026) ───
+router.get('/exercises/:id(\\d+)/doi-chieu', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ success: true, data: await luotNop.layDoiChieu(req.user!.userId, Number(req.params.id)) });
+  } catch (e) { next(e); }
+});
+router.put('/exercises/:id(\\d+)/doi-chieu', authenticate, nopLimiter, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    res.json({ success: true, data: await luotNop.ghiDoiChieu(req.user!.userId, Number(req.params.id), req.body ?? {}) });
+  } catch (e) { next(e); }
+});
+
+// Ảnh chỉ nằm trong bộ nhớ của một lượt gọi. Trần lượt/ngày ở service; ở đây chỉ chặn bấm dồn dập.
+const anhConsoleUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: TRAN_ANH, files: 1, fields: 0 } });
+const anhConsoleLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 6,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request): string => `codelab-anh:${req.user?.userId ?? req.ip ?? 'anon'}`,
+  message: { success: false, message: 'Bạn gửi ảnh hơi nhanh, chờ một phút rồi thử lại nhé.', code: 'CODELAB_ANH_NHANH' },
+});
+router.post('/doc-anh-console', authenticate, anhConsoleLimiter, (req, res, next) => {
+  anhConsoleUpload.single('anh')(req, res, (e: unknown) => next((e as { code?: string } | undefined)?.code === 'LIMIT_FILE_SIZE' ? new AppError('Ảnh lớn quá 5 MB. Bạn cắt bớt hoặc chụp riêng vùng console nhé.', 413, 'CODELAB_ANH_QUA_LON') : e));
+}, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    if (!req.file?.buffer?.length) throw new BadRequestError('Hãy chọn một ảnh.');
+    res.json({ success: true, data: await docAnhConsole({ userId: req.user!.userId, anh: req.file.buffer }) });
   } catch (e) { next(e); }
 });
 

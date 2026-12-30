@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react';
 import type { TenDongTac, TenNet } from '../dien/kho';
 import type { Chuyen } from '../phanUng/bang';
 import { lenDuoc } from './chuoiHoc';
-import { chonDong, DAI_DONG, KHO_DIEN } from './khoDien';
+import { chonDong, DAI_DONG, KHO_DIEN, SUY_NGHI } from './khoDien';
 import { layMucVui, type MucVui } from './mucVui';
 
 export interface TinhHuong {
@@ -26,6 +26,13 @@ export const TINH_HUONG = {
   'codelab.loi': { so: 93, dongTac: 'loiDo', toiDa: 6600, nghi: 20_000, hang: 3, tieng: true, lon: 'sai' },
   'codelab.do': { so: 35, dongTac: 'batBo', toiDa: 5800, nghi: 20_000, hang: 3, tieng: true, lon: 'sai' },
   'codelab.keLoi': { so: 96, dongTac: 'vitCaoSu', toiDa: 13_000, nghi: 120_000, hang: 3, tieng: true, lon: 'sai3' },
+  // Học cùng ở Code Lab (30/12/2026): chào theo dạng bài, hồi hộp lúc nộp, đón tệp và ảnh, so kết quả dán vào. Dòng chỉ chỗ là `keo` (components/code-lab/kiemBai/banHoc.ts).
+  'codelab.mo': { so: 14, dongTac: 'chao', toiDa: 3000, nghi: 3 * 60_000, hang: 2, tieng: true, lon: 'moBai' },
+  'codelab.hoiHop': { so: 91, dongTac: 'lo', hang: 2 },
+  'codelab.nhanTep': { so: 89, dongTac: 'toMo', toiDa: 4200, hang: 3, tieng: true },
+  'codelab.nhanAnh': { so: 89, dongTac: 'chupAnh', toiDa: 5400, hang: 3, tieng: true },
+  'codelab.khopMau': { so: 92, dongTac: 'dung', toiDa: 1900, hang: 3, tieng: true, lon: 'dung' },
+  'codelab.lechMau': { so: 35, dongTac: 'toMo', toiDa: 4200, nghi: 12_000, hang: 3, tieng: true, lon: 'sai' },
   // Bài học
   'bai.dung': { so: 17, dongTac: 'dung', toiDa: 1900, hang: 3, tieng: true, lon: 'dung' },
   'bai.dung3': { so: 18, dongTac: 'coVu', toiDa: 3800, hang: 3, tieng: true, lon: 'dung3' },
@@ -56,12 +63,14 @@ const laThi = (d: string): boolean => /^\/exam\/.+/.test(d) || /^\/language\/[^/
 export const imLang = (duong: string): boolean => laThi(duong) || laTien(duong);
 /** Mức người dùng chọn có cho nhảy ra to không. */
 export const lonDuoc = (ma: MaTinhHuong, muc: MucVui): boolean => { const t: TinhHuong = TINH_HUONG[ma]; return !!t.lon && (muc === 'vui' || (muc === 'vua' && !!t.moc)); };
-export interface ThemChuyen { /** đã nộp bài, đang xem kết quả: trang thi cũng được diễn */ sauNop?: boolean; /** chỗ này có tiếng đúng, sai riêng: không kêu chồng */ im?: boolean; /** điểm 0..1 của bài vừa xong, để chọn câu vừa sức */ diem?: number; /** dòng chỉ dẫn dưới câu nói, [Việt, Anh]: học gì tiếp */ keo?: readonly [vi: string, en: string] }
+export interface ThemChuyen { /** đã nộp bài, đang xem kết quả: trang thi cũng được diễn */ sauNop?: boolean; /** chỗ này có tiếng đúng, sai riêng: không kêu chồng */ im?: boolean; /** điểm 0..1 của bài vừa xong, để chọn câu vừa sức */ diem?: number; /** dòng chỉ dẫn dưới câu nói, [Việt, Anh]: học gì tiếp */ keo?: readonly [vi: string, en: string]; /** trang đã in lời nhận xét ngay trong khung, có robot nhỏ đứng cạnh (kiemBai/LoiCuongMini.tsx): không nhảy ra to, không mở bong bóng, con ở góc chỉ ra cử chỉ */ trongKhung?: boolean }
 /** Đếm đúng, sai liền nhau trong Code Lab để chọn chuyện: ba bài đúng ngay lần đầu là "vào guồng", sai ba lần cùng một bài là "kể cho vịt nghe". */
 export function chuyenChamXong({ dat, tong, loi, saiLien }: { dat: number; tong: number; loi: boolean; /** kể cả lần này */ saiLien: number }): MaTinhHuong { if (tong > 0 && dat === tong) return 'codelab.xanh'; if (saiLien >= 3 && saiLien % 3 === 0) return 'codelab.keLoi'; return loi || dat === 0 ? 'codelab.loi' : 'codelab.do'; }
 
 /** Con ở góc diễn được những gì cho chuyện này: động tác riêng trước, rồi kho chung. */
 export const khoCua = (ma: MaTinhHuong): TenDongTac[] => { const { dongTac, lon } = TINH_HUONG[ma] as TinhHuong; return [...new Set([dongTac, ...(lon ? KHO_DIEN[lon as keyof typeof KHO_DIEN] : [])])]; };
+/** Cử chỉ của con ở góc khi lời đã nằm trong khung. */
+export const khoTrongKhung = (ma: MaTinhHuong): readonly TenDongTac[] => { const { lon } = TINH_HUONG[ma] as TinhHuong; return lon === 'sai' || lon === 'sai3' ? SUY_NGHI : khoCua(ma); };
 export interface DangCo { ma: MaTinhHuong; lan: number; dongTac: TenDongTac; im?: boolean }
 let dang: DangCo | null = null; let het = 0; let lan = 0; let bat = 0; const cuoi = new Map<MaTinhHuong, number>(); const nghe = new Set<() => void>(); const bao = () => nghe.forEach((f) => f());
 /** Luật thuần: chuyện mới có được diễn không. */
@@ -73,8 +82,8 @@ export const coTheDien = (ma: MaTinhHuong, sauNop = false): boolean => typeof wi
 /** Trả true khi robot sẽ diễn VÀ tự kêu đúng nhịp động tác; false thì nơi gọi tự kêu như cũ: `if (!baoTinhHuong('bai.dung')) phatTieng('dung')`. */
 export function baoTinhHuong(ma: MaTinhHuong, them: ThemChuyen = {}): boolean {
   if ((!bat && !san) || typeof window === 'undefined') return false; const nay = Date.now(); if (!coTheDien(ma, them.sauNop)) { /* chuyện cũ thuộc cùng nhóm đã hết thời thì thôi, đừng để thanh chờ chạy mãi */ if (dang && TINH_HUONG[dang.ma].hang === 2 && (TINH_HUONG[ma] as TinhHuong).hang === 3) thoiTinhHuong(); return false; }
-  const { dongTac: rieng, toiDa, tieng, lon } = TINH_HUONG[ma] as TinhHuong; const ai = lenDuoc({ lon: !!lon && lonDuoc(ma, layMucVui()) && !!san?.(ma, lon, them), nho: bat > 0 }); if (!ai) return false; cuoi.set(ma, nay); if (ai === 'lon') { thoiTinhHuong(); return true; }
-  const dongTac = chonDong(ma, khoCua(ma)); const dai = dongTac === rieng ? toiDa : DAI_DONG[dongTac] ?? toiDa; lan += 1; dang = { ma, lan, dongTac, im: them.im }; window.clearTimeout(het); if (dai) het = window.setTimeout(() => thoiTinhHuong(ma), dai); bao(); return !!tieng || !!them.im;
+  const { dongTac: rieng, toiDa, tieng, lon } = TINH_HUONG[ma] as TinhHuong; const ai = lenDuoc({ lon: !!lon && !them.trongKhung && lonDuoc(ma, layMucVui()) && !!san?.(ma, lon, them), nho: bat > 0 }); if (!ai) return false; cuoi.set(ma, nay); if (ai === 'lon') { thoiTinhHuong(); return true; }
+  const dongTac = chonDong(ma, them.trongKhung ? khoTrongKhung(ma) : khoCua(ma)); const dai = dongTac === rieng ? toiDa : DAI_DONG[dongTac] ?? toiDa; lan += 1; dang = { ma, lan, dongTac, im: them.im }; window.clearTimeout(het); if (dai) het = window.setTimeout(() => thoiTinhHuong(ma), dai); bao(); return !!tieng || !!them.im;
 }
 /** Chuyện đã qua. Bỏ trống `ma` là dừng bất cứ chuyện gì đang diễn. */
 export function thoiTinhHuong(ma?: MaTinhHuong): void { if (!dang || (ma && dang.ma !== ma)) return; window.clearTimeout(het); dang = null; bao(); }

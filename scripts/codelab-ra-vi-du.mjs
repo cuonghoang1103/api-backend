@@ -138,7 +138,7 @@ async function mayChay(de) {
   if (l === 'js' || l === 'console') return (vd, truocDo) => chayJs(de, vd, truocDo);
   if (l === 'py') return chayPyDe(de);
   if (['sql', 'sql-pg', 'sql-pgvector'].includes(l)) return (vd) => chayVd(de, vd);
-  if (l === 'manual' && de.testsJson.chayTaiMay?.runner === 'javac+java') return chayJava(de);
+  if ((l === 'manual' || l === 'java') && de.testsJson.chayTaiMay?.runner === 'javac+java') return chayJava(de);
   if (!l && de.solutionCodeJson) return chayChuongTrinh(de);
   const vi = !l ? 'CSDL giữ lời giải, API công khai không trả' : VI_SAO[l] || `cần ${de.testsJson.chayTaiMay?.runner || 'máy riêng'}`; return () => ({ boQua: vi });
 }

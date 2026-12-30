@@ -7,7 +7,7 @@ import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { chamJavaMayNha, coDaNgon, kyHmac, layMaJava, tinhLuotNgay } from './codeLab.mayChu.js';
+import { chamJavaMayNha, chamJavaVaoRa, coDaNgon, kyHmac, laJavaVaoRa, layMaJava, layTepJava, tinhLuotNgay } from './codeLab.mayChu.js';
 
 const KHOA = 'k'.repeat(64);
 const TJ = {
@@ -22,6 +22,9 @@ const TJ = {
 
 type CheDoGia = 'ok' | 'ky-sai' | 'ban' | 'khoi-dong';
 let cheDo: CheDoGia = 'ok';
+/** Kiểu máy chấm giả khai ở /suc-khoe. undefined = máy chấm bản cũ (chưa biết khai). */
+let kieuMay: string[] | undefined = ['java', 'java-vao-ra'];
+let traLoiVaoRa: { ma?: number; than: Record<string, unknown> } | null = null;
 let yeuCauCuoi: Record<string, unknown> | null = null;
 let server: http.Server;
 
@@ -34,7 +37,7 @@ function traKy(res: http.ServerResponse, ma: number, obj: unknown, khoa = KHOA) 
 
 before(async () => {
   server = http.createServer((req, res) => {
-    if (req.url === '/suc-khoe') return traKy(res, 200, { ok: cheDo !== 'khoi-dong' });
+    if (req.url === '/suc-khoe') return traKy(res, 200, { ok: cheDo !== 'khoi-dong', ...(kieuMay ? { kieu: kieuMay } : {}) });
     let b = '';
     req.on('data', (d) => { b += d; });
     req.on('end', () => {
@@ -42,6 +45,7 @@ before(async () => {
       assert.equal(req.headers['x-ct-chu-ky'], ck, 'backend phải ký yêu cầu');
       yeuCauCuoi = JSON.parse(b);
       if (cheDo === 'ban') return traKy(res, 503, { ok: false, ma: 'BAN' });
+      if (yeuCauCuoi!.ngon === 'java-vao-ra' && traLoiVaoRa) return traKy(res, traLoiVaoRa.ma ?? 200, traLoiVaoRa.than);
       const kiem = (yeuCauCuoi!.kiem as Array<{ i: number }>);
       const kq = { ok: true, bienDich: { ok: true }, ms: 1234, ketQua: kiem.map((k) => ({ i: k.i, dat: k.i !== 1, thay: 'nhận X', mong: 'mong Y', ms: 1.5 })) };
       traKy(res, 200, kq, cheDo === 'ky-sai' ? 'khoá-khác'.padEnd(64, 'x') : KHOA);
@@ -120,5 +124,65 @@ describe('codeLab.mayChu', () => {
     for (let i = 0; i < 300; i++) tinhLuotNgay(987654);
     assert.throws(() => tinhLuotNgay(987654), /300 lượt/);
     tinhLuotNgay(987655);
+  });
+});
+
+describe('chamJavaVaoRa: nhiều tệp, đọc bàn phím, so chữ in ra', () => {
+  const TJ2 = {
+    loai: 'java', javaVao: { main: 'Main', chung: { f1: { 'data.txt': 'x' } } },
+    kiem: [
+      { kiem: 'chay', moTa: 'mẫu', nhap: '1\n', mongDoi: 'một\n', tep: 'f1' },
+      { kiem: 'chay', moTa: 'ẩn', an: true, nhap: '2\n', mongDoi: 'BÍ MẬT\n' },
+      { kiem: 'luat', moTa: 'luật', luat: { re: 'x', id: 'R1' } },
+    ],
+  };
+  const DE = [{ name: 'src/Main.java', code: 'khởi đầu' }, { name: 'cham/Kiem.java', code: 'class Kiem { /* của đề */ }' }, { name: 'cham.mjs', code: 'node' }];
+  const BAI = [{ name: 'src/Main.java', code: 'class Main {}' }, { name: 'src/bank/Account.java', code: 'package bank;' }, { name: 'cham/Kiem.java', code: 'class Kiem { /* sửa để ăn gian */ }' }, { name: 'data.txt', code: 'y' }];
+  const kq = (ketQua: unknown[], bienDich: unknown = { ok: true }) => ({ than: { ok: true, bienDich, ms: 900, ketQua } });
+  type Loi = { statusCode?: number; code?: string; message: string };
+
+  it('chỉ nhận tệp trong src/, lấy lớp kiểm của ĐỀ, gửi đủ ca khi nộp và chỉ ca mẫu khi chạy thử', async () => {
+    assert.equal(laJavaVaoRa(TJ2), true); assert.equal(laJavaVaoRa({ ...TJ2, loai: 'manual' }), false); assert.equal(laJavaVaoRa({ ...TJ2, javaVao: true }), false); assert.equal(laJavaVaoRa(TJ), false);
+    traLoiVaoRa = kq([{ i: 0, dat: true, thay: 'một\n', ms: 12.4 }, { i: 1, dat: false, thay: 'BÍ MẬT lộ', tle: true, loi: 'QUA_GIO' }, { i: 2, dat: false, loi: 'Main.java:3' }]);
+    const r = await chamJavaVaoRa(TJ2, DE, BAI, 'nop');
+    assert.deepEqual(yeuCauCuoi!.tep, { 'src/Main.java': 'class Main {}', 'src/bank/Account.java': 'package bank;' });
+    assert.deepEqual(yeuCauCuoi!.cham, { 'cham/Kiem.java': 'class Kiem { /* của đề */ }' });
+    assert.equal((yeuCauCuoi!.kiem as unknown[]).length, 3);
+    assert.deepEqual(r.ketQua[0], { i: 0, dat: true, an: undefined, nhom: null, thay: 'một\n', mong: 'một\n', ms: 12 });
+    assert.ok(!JSON.stringify(r).includes('BÍ MẬT'), 'kiểm ẩn không lộ chữ mong đợi lẫn chữ in ra');
+    assert.equal(r.ketQua[1].thay, 'quá giờ'); assert.equal(r.ketQua[1].loi, undefined); assert.equal(r.ketQua[2].loi, 'Tại: Main.java:3');
+    traLoiVaoRa = kq([{ i: 0, dat: false, thay: 'hai\n', loi: 'SAP\njava.lang.ArithmeticException' }, { i: 2, dat: true }]);
+    const c = await chamJavaVaoRa(TJ2, DE, BAI, 'chay');
+    assert.deepEqual((yeuCauCuoi!.kiem as Array<{ i: number }>).map((k) => k.i), [0, 2]);
+    assert.equal(c.ketQua[0].loi, 'Chương trình dừng vì lỗi:\njava.lang.ArithmeticException');
+  });
+
+  it('máy chấm bản cũ ⇒ "chưa chấm được", KHÔNG báo bài sai', async () => {
+    const laMayCu = (e: Loi) => e.statusCode === 503 && e.code === 'CODELAB_MAY_CHAM_CU' && /^Chưa chấm được bài này/.test(e.message) && /không phải lỗi bài/.test(e.message);
+    kieuMay = undefined; yeuCauCuoi = null;
+    await assert.rejects(chamJavaVaoRa(TJ2, DE, BAI, 'nop'), laMayCu);
+    assert.equal(yeuCauCuoi, null, 'không gửi bài sang máy chấm không hiểu');
+    assert.equal((await chamJavaMayNha(TJ, ma, 'chay')).ketQua.length, 1, 'kiểu gọi hàm vẫn chạy với máy chấm cũ');
+    kieuMay = ['java', 'java-vao-ra'];
+    traLoiVaoRa = { ma: 400, than: { ok: false, ma: 'YEU_CAU_SAI', loi: 'chỉ chấm java' } };
+    await assert.rejects(chamJavaVaoRa(TJ2, DE, BAI, 'nop'), laMayCu);
+  });
+
+  it('máy chấm trả thiếu ca ⇒ 502, không phải trượt; lỗi biên dịch ⇒ mọi ca trượt kèm lời javac', async () => {
+    traLoiVaoRa = kq([{ i: 0, dat: true, thay: 'một\n' }]);
+    await assert.rejects(chamJavaVaoRa(TJ2, DE, BAI, 'nop'), (e: Loi) => e.statusCode === 502 && e.code === 'CODELAB_MAY_CHAM_HONG');
+    traLoiVaoRa = kq([], { ok: false, loi: 'src/Main.java:1: error' });
+    const r = await chamJavaVaoRa(TJ2, DE, BAI, 'nop');
+    assert.equal(r.bienDich.loi, 'src/Main.java:1: error'); assert.ok(r.ketQua.every((k) => !k.dat && k.thay === 'lỗi biên dịch'));
+    traLoiVaoRa = null;
+  });
+
+  it('tên tệp lạ, trùng, quá nhiều, quá dài ⇒ từ chối trước khi gửi đi', () => {
+    assert.deepEqual(layTepJava([{ name: 'Main.java', code: 'm' }, { name: 'notes.md', code: '#' }]), { 'src/Main.java': 'm' });
+    for (const name of ['../Main.java', 'src/../../etc/A.java', '/tmp/A.java', 'src/a b.java', 'src/A.java/../B.java', 'lib/A.java', 'src\\..\\A.java']) assert.throws(() => layTepJava([{ name, code: 'x' }]), /không dùng được/, name);
+    assert.throws(() => layTepJava([{ name: 'Main.java', code: 'a' }, { name: 'src/Main.java', code: 'b' }]), /cùng tên/);
+    assert.throws(() => layTepJava(Array.from({ length: 81 }, (_, i) => ({ name: `src/A${i}.java`, code: 'x' }))), /Quá nhiều tệp/);
+    assert.throws(() => layTepJava([{ name: 'src/Main.java', code: 'x'.repeat(200 * 1024 + 1) }]), /quá dài/);
+    assert.throws(() => layTepJava([{ name: 'cham/Kiem.java', code: 'x' }]), /Thiếu code Java/);
   });
 });

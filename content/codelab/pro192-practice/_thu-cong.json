@@ -1,0 +1,19 @@
+{
+  "pro192-3-1-packages": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-9-1-count-file": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-9-1-csv-broken": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-9-1-append-log": "Nhiều phiên chạy nối tiếp trên cùng một thư mục.",
+  "pro192-bk-account-tu-bao-ve": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-bk-luu-file-an-toan": "Nhiều phiên chạy nối tiếp trên cùng một thư mục.",
+  "pro192-da": "Nhiều phiên chạy nối tiếp trên cùng một thư mục.",
+  "pro192-lab9": "Nhiều phiên chạy nối tiếp trên cùng một thư mục.",
+  "pro192-l211-p0056": "In ngày hôm nay nên mỗi ngày ra khác.",
+  "pro192-l211-p0070": "Captcha ngẫu nhiên, và có tệp .properties trong src.",
+  "pro192-l211-p0073": "Nhiều phiên chạy nối tiếp trên cùng một thư mục.",
+  "pro192-n2-so-co-ky-han": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-on-ch6-inputter": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-on-ch9-pe-q1-file": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-on-ch9-students-csv": "Nhiều phiên chạy nối tiếp trên cùng một thư mục.",
+  "pro192-on-ch9-family-names": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs.",
+  "pro192-on-ch9-random-access": "Mẫu trong đề là bản rút gọn, không trùng nguyên văn chữ chương trình in ra. Bộ kiểm của đề vẫn đạt trên máy chấm (đo 30/12/2026): muốn bật thì bỏ dòng này rồi chạy lại scripts/kiem-java-vao-ra.mjs."
+}

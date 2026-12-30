@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loiChuCuaDe } from './lib/codelab-so-vi-du.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { docThuCong, ganJavaVaoRa } from './lib/java-vao-ra.mjs';
 import { dungBanIn, dungDemoReact, thangDiemTu } from '../content/codelab/_chung/deLon.mjs';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,6 +32,8 @@ if (!TRACK) { console.error('cần --track <slug>'); process.exit(2); }
 
 const THU_MUC = path.join(GOC, 'content/codelab', TRACK);
 const NGUON = path.join(THU_MUC, 'nguon');
+// Bộ đã xác nhận bằng scripts/kiem-java-vao-ra.mjs: đề Java nhiều tệp được máy chấm của web chấm
+const JAVA_MAY = docThuCong(THU_MUC);
 if (!fs.existsSync(NGUON)) { console.error(`không có ${path.relative(GOC, NGUON)}`); process.exit(2); }
 
 const DIEM = { EASY: 10, MEDIUM: 20, HARD: 30 };
@@ -163,7 +166,7 @@ function kiemTruong(ex) {
   if (!tj?.loai) loi.push('thiếu bộ kiểm (tests.loai)');
   const n = tj ? (tj.kiem?.length ?? tj.cauHoi?.length ?? (tj.bang ? tj.bang.length : 0)) : 0;
   // 'manual' (01/11/2026, Testing — đề chạy trên máy người học: PostgreSQL/Playwright/HTTP thật) ⇒ web không chấm, không có kiểm
-  if (tj && n < 3 && !['choice', 'order', 'table', 'manual'].includes(tj.loai)) loi.push('bộ kiểm cần ≥ 3 kiểm');
+  if (tj && n < 3 && !tj.javaVao && !['choice', 'order', 'table', 'manual'].includes(tj.loai)) loi.push('bộ kiểm cần ≥ 3 kiểm');
   if (tj?.thangDiem) {
     const ma = new Set(tj.thangDiem.map((t) => t.ma));
     for (const t of tj.thangDiem) if (!tj.kiem.some((k) => k.nhom === t.ma)) loi.push(`chức năng ${t.ma} không có kiểm nào`);
@@ -184,7 +187,7 @@ for (const f of tepNguon) {
     trackSlug: TRACK,
     moduleSlug: m.slug,
     lesson: { course: m.khoa, slug: m.baiHoc || m.slug },
-    exercises: m.de.map((d) => xuat(d, m)),
+    exercises: m.de.map((d) => (JAVA_MAY ? ganJavaVaoRa(xuat(d, m), JAVA_MAY) : xuat(d, m))),
   };
   // SQL (29/10/2026): `mongDoi` của mọi kiểm dựng bằng cách chạy LỜI GIẢI qua đúng máy chấm SQL (PGlite trong
   // Node — scripts/codelab-sql-node.mjs) + ví dụ trong đề lấy từ bảng mong đợi của kiểm mẫu đầu tiên.

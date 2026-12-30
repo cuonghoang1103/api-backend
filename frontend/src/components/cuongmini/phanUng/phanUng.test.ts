@@ -5,7 +5,7 @@ import { describe, it } from 'node:test';
 import { DAI_TRO, DAI_MOI, TU_HET } from '../gan/anhXa';
 import { chonDong, DAI_DONG, KHI_TRO, KHO_DIEN } from '../gan/khoDien';
 import { GIU_CHUOI, SO_DAU, chonLoiHoc, ghiKetQua, lenDuoc, type SoHoc } from '../gan/chuoiHoc';
-import { duocDien, imLang, khoCua, lonDuoc, TINH_HUONG, type MaTinhHuong, type TinhHuong } from '../gan/tinhHuong';
+import { duocDien, imLang, khoCua, khoTrongKhung, lonDuoc, TINH_HUONG, type MaTinhHuong, type TinhHuong } from '../gan/tinhHuong';
 import { chonTro, coTiengRanh, KHO_EM, KHO_VUI, nghiTro, NHO_TRO, phanUngBam, type TroRanh } from '../ranh';
 import { KICH_BAN } from '../dang';
 import { CAC_MUC, docMucVui } from '../gan/mucVui';
@@ -74,6 +74,21 @@ describe('bảng phản ứng và câu nói', () => {
   it('mỗi câu có tệp tiếng Nhật, Việt, Anh, Trung, nhỏ và không rỗng', () => {
     const C = new URL('../../../../public/sounds/cuongmini/song/', import.meta.url); if (!existsSync(C)) return; let tong = 0;
     for (const c of CAC) LOI[c].forEach((_, i) => { for (const nn of ['ja', 'vi', 'en', 'zh']) { const n = statSync(new URL(`${nn}/${c}-${i + 1}.mp3`, C)).size; assert.ok(n > 3000 && n < 24_000, `${nn}/${c}-${i + 1} ${n}`); tong += n; } }); assert.ok(tong < 4_500_000, `${tong}`);
+  });
+});
+
+describe('lời đã nằm trong khung (Code Lab)', () => {
+  it('chưa đúng thì nghĩ cùng, soi cùng: không cười tít mắt, ngực không có tim; đạt thì mới vui', () => {
+    for (const ma of ['codelab.lechMau', 'codelab.do', 'codelab.loi', 'codelab.keLoi'] as const) for (const t of khoTrongKhung(ma)) { const d = JSON.parse(doc(`../dien/dongTac/${t}.json`)) as DongTac & { nguc?: Array<[number, string]> }; assert.ok(!(d.nguc ?? []).some(([, x]) => x === 'tim'), t); assert.doesNotMatch(JSON.stringify(d), /"mat":"cuoi"/, t); }
+    assert.deepEqual(khoTrongKhung('codelab.khopMau'), khoCua('codelab.khopMau'));
+  });
+  it('trang làm bài báo kết quả với `trongKhung`: không nhảy ra to, không mở bong bóng; câu chỉ chỗ có ở khung so và ở dòng kết luận của máy chấm', () => {
+    assert.match(doc('../gan/tinhHuong.ts'), /lon: !!lon && !them\.trongKhung &&/); const dan = doc('../../code-lab/kiemBai/KhungDan.tsx'); assert.match(dan, /'codelab\.lechMau' : 'codelab\.khopMau', \{ trongKhung: true \}/); assert.match(dan, /<LoiCuongMini trang=\{kq\.khop/);
+    assert.match(doc('../../../app/code-lab/[trackSlug]/[exerciseSlug]/TrangBaiClient.tsx'), /chuyenChamXong\(.*\{ trongKhung: true \}\)/); assert.match(doc('../../code-lab/TestPanel.tsx'), /keo && <p className="cl-tp-keo">/);
+  });
+  it('cả trang một con: con trong khung đang thấy thì con ở góc ẩn, bài đạt không gọi thêm con lớn, pháo giấy không ra khỏi cột robot', () => {
+    const loi = doc('../../code-lab/kiemBai/LoiCuongMini.tsx'); assert.match(loi, /useLopHtml\('co-mini-khung', trongTam\)/); assert.match(loi, /if \(!co \|\| !laChu\) return/); assert.match(doc('../../../app/ui-v2.css'), /html\.co-mini-khung body \.ai-robot-fab[^{]*\{ display: none !important; \}/);
+    assert.doesNotMatch(doc('../../../app/code-lab/[trackSlug]/[exerciseSlug]/TrangBaiClient.tsx'), /baoHoc\(/); assert.match(doc('../../code-lab/kiemBai/kiem-bai.module.css'), /canvas\[data-cm-phao\] \{[^}]*clip-path/);
   });
 });
 

@@ -7,7 +7,8 @@
  *
  *   POST /cham        (ký HMAC) { ngon: 'java', ma, daNgon: { ham, kieu }, kiem: [{ i, an, goi, mongDoi, saiSo, du }], tranMs }
  *                     ⇒ { ok, bienDich: { ok, loi? }, ketQua: [{ i, dat, thay?, mong?, ms?, tle?, loi? }], ms, mayMs }
- *   GET  /suc-khoe    ⇒ { ok, khe: [...], cho }   (không lộ gì ngoài số khe/hàng)
+ *                     { ngon: 'java-vao-ra', … }  nhiều tệp, đọc bàn phím, so chữ in ra (30/12/2026, xem vaoRa.mjs)
+ *   GET  /suc-khoe    ⇒ { ok, khe: [...], cho, kieu: ['java', 'java-vao-ra'] }   (`kieu` để web biết máy chấm này làm được gì)
  *
  * Ký: header `x-ct-thoi-gian` (ms) + `x-ct-chu-ky` = hex HMAC-SHA256(khoá, `${thoiGian}.${thân}`); lệch > 60 s hoặc chữ
  * ký đã dùng ⇒ 401. Phản hồi ký y hệt (backend kiểm ⇒ kết quả lưu là kết quả của máy chấm thật). Khoá: CT_CHAM_KHOA
@@ -24,6 +25,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { Ho } from './hop.mjs';
+import { NGON as NGON_VAO_RA, chamVaoRa, kiemYeuCau as kiemVaoRa } from './vaoRa.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 // daNgon.mjs: cạnh tệp này khi cài ở máy nhà; trong repo thì lấy bản của frontend
@@ -169,8 +171,15 @@ async function chamJava(yc) {
   }
 }
 
+/** Kiểu so chữ in ra: mượn khe, chạy, trả khe. */
+async function chamJavaVaoRa(yc) {
+  const t0 = Date.now(); const khe = await ho.muon(CHO_MS, TRAN_HANG); const cho = Date.now() - t0; let hong = true;
+  try { const { oom, ...kq } = await chamVaoRa(yc, khe); hong = !!oom; return { ...kq, mayMs: { ...kq.mayMs, cho } }; } finally { ho.tra(khe, hong); }
+}
+
 function kiemYeuCau(yc) {
   if (!yc || typeof yc !== 'object') return 'yêu cầu rỗng';
+  if (yc.ngon === NGON_VAO_RA) return kiemVaoRa(yc);
   if (yc.ngon !== 'java') return 'chỉ chấm java';
   if (typeof yc.ma !== 'string' || !yc.ma.trim()) return 'thiếu code';
   if (yc.ma.length > TRAN_MA) return 'code quá dài';
@@ -182,7 +191,7 @@ function kiemYeuCau(yc) {
 const server = http.createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/suc-khoe') {
     const tt = ho.tinhTrang();
-    return tra(res, 200, { ok: tt.khe.some((k) => k.trangThai === 'san' || k.trangThai === 'ban'), ...tt });
+    return tra(res, 200, { ok: tt.khe.some((k) => k.trangThai === 'san' || k.trangThai === 'ban'), ...tt, kieu: ['java', NGON_VAO_RA] });
   }
   if (req.method !== 'POST' || req.url !== '/cham') return tra(res, 404, { ok: false, loi: 'không có' });
   const manh = []; let dai = 0;
@@ -196,8 +205,8 @@ const server = http.createServer((req, res) => {
     const sai = kiemYeuCau(yc);
     if (sai) return tra(res, 400, { ok: false, loi: sai });
     try {
-      const kq = await chamJava(yc);
-      console.log(`[cham] ${yc.daNgon.ham} · ${kq.bienDich.ok ? `${kq.ketQua.filter((r) => r.dat).length}/${kq.ketQua.length}` : 'lỗi biên dịch'} · ${kq.ms} ms (chờ ${kq.mayMs.cho}, javac ${kq.mayMs.bienDich}, chạy ${kq.mayMs.chay}×${kq.mayMs.lanChay})`);
+      const kq = yc.ngon === NGON_VAO_RA ? await chamJavaVaoRa(yc) : await chamJava(yc);
+      console.log(`[cham] ${yc.ngon === NGON_VAO_RA ? `${yc.main} (${Object.keys(yc.tep).length} tệp)` : yc.daNgon.ham} · ${kq.bienDich.ok ? `${kq.ketQua.filter((r) => r.dat).length}/${kq.ketQua.length}` : 'lỗi biên dịch'} · ${kq.ms} ms (chờ ${kq.mayMs.cho}, javac ${kq.mayMs.bienDich}, chạy ${kq.mayMs.chay}×${kq.mayMs.lanChay})`);
       tra(res, 200, kq);
     } catch (e) {
       const ma = e && e.ma;

@@ -79,7 +79,8 @@ for (const f of tepDe.sort()) {
   for (const ex of p.exercises) {
     if (!ex.testsJson) continue;
     // 'manual' (Testing 01/11/2026): đề chạy TRÊN MÁY người học (PostgreSQL/Playwright/HTTP thật) — web không chấm, đếm riêng
-    if (ex.testsJson.loai === 'manual') { taiMay.push(`${p.moduleSlug} · ${ex.title}`); continue; }
+    // 'java' nhiều tệp (30/12/2026): máy chấm ở máy chủ, kiểm bằng scripts/kiem-java-vao-ra.mjs
+    if (ex.testsJson.loai === 'manual' || ex.testsJson.javaVao) { taiMay.push(`${p.moduleSlug} · ${ex.title}`); continue; }
     const id = soId++;
     const tj = testsDayDu(ex.testsJson, id);
     const tep = (b) => Object.fromEntries((b || []).map((x) => [x.name, x.code]));

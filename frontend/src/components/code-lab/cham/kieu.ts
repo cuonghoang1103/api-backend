@@ -40,6 +40,8 @@ export interface KetQuaKiem {
   moTa?: string;
   /** "Thấy gì" — giá trị nhận được / lý do trượt. Kiểm ẩn: để trống khi hiện. */
   thay?: string;
+  /** Vì sao trượt khi không phải do chữ in ra khác: quá giờ, sập, phạm luật mã nguồn (máy chấm Java, kiểm mẫu). */
+  loi?: string;
   /** Giá trị mong đợi (chỉ kiểm mẫu, loại js/console) — để hiện "mong đợi vs nhận". */
   mong?: string;
   ms?: number;
@@ -67,6 +69,9 @@ export const LOAI_TINH = new Set(['choice', 'order', 'table']);
  */
 export const LOAI_MAY_CHU = new Set(['java', 'tsql', 'bash', 'python', 'text-ai']);
 
+/** Đề Java nhiều tệp, đọc bàn phím, so chữ in ra (30/12/2026): máy chấm máy chủ đã làm được, không còn "sắp có". Bản gửi kèm trang chỉ có cờ `javaVao: true`. */
+export const laJavaVaoRa = (tj: TestsJson | null | undefined): boolean => tj?.loai === 'java' && !!tj.javaVao;
+
 export const TEN_LOAI: Record<string, string> = {
   get dom() { return dich('HTML/CSS · chấm DOM', 'HTML/CSS · DOM checks'); },
   get js() { return dich('JavaScript · gọi hàm', 'JavaScript · function calls'); },
@@ -79,7 +84,7 @@ export const TEN_LOAI: Record<string, string> = {
   get sql() { return dich('SQL · PostgreSQL WASM (chế độ SQL Server)', 'SQL · PostgreSQL WASM (SQL Server mode)'); },
   python: 'Python',
   get py() { return dich('Python · chạy trong trình duyệt', 'Python · runs in the browser'); },
-  java: 'Java',
+  get java() { return dich('Java · so chữ in ra', 'Java · compares the output'); },
   tsql: 'T-SQL',
   'sql-pg': 'SQL · PostgreSQL 18 (WASM)',
   'sql-pgvector': 'SQL · PostgreSQL 18 + pgvector (WASM)',

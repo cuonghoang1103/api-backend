@@ -138,6 +138,15 @@ export const codeLabApi = {
       `${BASE}/exercises/${exerciseId}/workspace/import`, fd, { timeout: 120_000 });
   },
 
+  // ─── Kiểm bài: đối chiếu kết quả console, đọc chữ trong ảnh ───
+  getDoiChieu: (exerciseId: number) => api.get<Ok<{ dat: number; tong: number } | null>>(`${BASE}/exercises/${exerciseId}/doi-chieu`),
+  putDoiChieu: (exerciseId: number, body: { dat: number; tong: number }) => api.put<Ok<unknown>>(`${BASE}/exercises/${exerciseId}/doi-chieu`, body),
+  docAnhConsole: (anh: Blob) => {
+    const fd = new FormData();
+    fd.append('anh', anh, 'console');
+    return api.post<Ok<{ chu: string; con: number }>>(`${BASE}/doc-anh-console`, fd, { timeout: 120_000 });
+  },
+
   // ─── Phòng Lab ────────────────────────────────────────────────
   // Mọi lời gọi AI ở đây chạy Opus 5 qua cổng riêng, nên timeout rộng: một
   // lượt chấm .zip đọc cả project rồi soạn 6-10 câu hỏi vặn, và 30s mặc định

@@ -1,0 +1,33 @@
+=== 1
+[vi]
+Ba chỗ hỏng: tìm mới mà vẫn ở trang cũ, ô tìm không theo URL khi Quay lại, và `pageOf` trả cả nghìn dòng.
+
+URL là nguồn sự thật: `q`, `page` đọc từ `useSearchParams`, nên liên kết chia sẻ mở đúng màn đó và mỗi lần ghi là một mục lịch sử.
+
+- Tìm mới: chép `params` (giữ `sort`), đặt `q` và `page=1`.
+- Ô nhập không điều khiển chỉ đọc `defaultValue` lúc gắn; `key={q}` gắn lại khi `q` đổi.
+- Cắt đúng trang: `rows.slice(start, start+25)`.
+
+[code]
+
+**Chạy tay:** `?q=Đỏ&page=2`: kiện đỏ là mã lẻ, trang 2 bắt đầu ở "Đỏ 51". Tìm "xanh": "Xanh 2", `page=1`, còn `sort=id`. Quay lại: URL cũ, ô hiện "Đỏ", "Đỏ 51". `page=-5` kẹp về 1.
+
+**Lỗi hay mắc:** `slice(0,25)` thì trang nào cũng giống trang một.
+
+`toLowerCase` giữ dấu nên "do" không khớp "Đỏ", đúng đề. `Number(null)` là 0, được kẹp thành 1. `useMemo` tránh lọc lại 5.000 hồ sơ khi chỉ đổi trang. Phân trang phía trình duyệt vẫn phải tải hết dữ liệu; dữ liệu thật nên lọc ở máy chủ. Đề chạy trên máy bạn.
+[en]
+Three faults: a new search stays on the old page, the search box does not follow the URL on going back, and `pageOf` returns thousands of rows.
+
+The URL is the source of truth: `q` and `page` come from `useSearchParams`, so a shared link opens the same view and each write is a history entry.
+
+- New search: copy `params` (keeping `sort`), set `q` and `page=1`.
+- An uncontrolled input reads `defaultValue` only at mount; `key={q}` remounts it when `q` changes.
+- Cut the right page: `rows.slice(start, start+25)`.
+
+[code]
+
+**Trace it:** `?q=Đỏ&page=2`: red parcels have odd ids, page 2 starts at "Đỏ 51". Search "xanh": "Xanh 2", `page=1`, `sort=id` kept. Go back: old URL, the box shows "Đỏ", "Đỏ 51". `page=-5` clamps to 1.
+
+**Common mistake:** `slice(0,25)` makes every page look like page one.
+
+`toLowerCase` keeps diacritics, so "do" does not match "Đỏ", as required. `Number(null)` is 0, clamped to 1. `useMemo` avoids refiltering 5,000 records when only the page changes. Client-side paging still downloads everything; real data should be filtered on the server. This runs on your machine.

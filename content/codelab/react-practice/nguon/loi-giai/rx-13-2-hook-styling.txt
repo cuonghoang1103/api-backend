@@ -1,0 +1,77 @@
+=== 1
+[vi]
+Đã bấm "Chọn" mà thẻ vẫn mang kiểu `idle`. `result` viết cứng, không nhìn `selected`.
+
+Tên kiểu là giá trị suy ra từ lựa chọn: `selected ? 'active' : 'idle'`.
+
+[code]
+
+**Chạy tay:** false → "idle". "Chọn": true → "active".
+
+**Sửa nhầm:** viết cứng "active". Mọi thẻ trông như đang mở, người đọc càng không biết thẻ nào.
+
+Bài in tên kiểu ra chữ để kiểm được; trong giao diện thật nó đi vào `className`. Đừng cất thêm một state `className` rồi sửa theo `selected`: hai thứ luôn có nguy cơ lệch. Và màu sắc một mình không đủ: người mù màu hay dùng trình đọc cần một dấu hiệu khác, như chữ đậm kèm `aria-selected` cho tab, `aria-expanded` cho khối mở rộng.
+[en]
+"Chọn" was pressed and the tab still has the `idle` style. `result` is hardcoded and ignores `selected`.
+
+The style name is derived from the selection: `selected ? 'active' : 'idle'`.
+
+[code]
+
+**Trace it:** false → "idle". "Chọn": true → "active".
+
+**Wrong fix:** hardcoding "active". Every tab looks open and the reader is even less sure which one is.
+
+The exercise prints the style name so it can be checked; in a real UI it goes into `className`. Do not keep a second `className` state updated to follow `selected`: the two can always drift. And colour alone is not enough: colour-blind users and screen-reader users need another cue, such as bold text with `aria-selected` on tabs or `aria-expanded` on disclosures.
+=== 2
+[vi]
+Câu 1: `a` và `b` là hai object riêng. Tăng `a.n` không đụng `b`: `0`.
+
+- "1" tưởng dùng chung số đếm.
+- "2" cộng cả hai.
+- "undefined" tưởng `b` chưa có `n`.
+
+Câu 2: `styles.active` là `'tab_a7'`, chuỗi phải đưa vào `className`.
+
+- "active" là tên bạn viết trong tệp CSS; CSS Module đã đổi nó.
+- "styles" là tên biến, "undefined" khi gõ sai tên khoá.
+
+Hai bài học về "riêng". Gọi cùng một hook ở hai nơi cho **hai state**: hook chia sẻ cách làm, không chia sẻ dữ liệu; muốn chung dữ liệu phải nâng state hoặc dùng context. CSS Module đổi tên class thành tên có phạm vi để hai tệp cùng viết `.active` không đè nhau, nên phải đọc qua `styles`.
+[en]
+Question 1: `a` and `b` are separate objects. Incrementing `a.n` leaves `b` alone: `0`.
+
+- "1" assumes a shared counter.
+- "2" adds both.
+- "undefined" assumes `b` has no `n`.
+
+Question 2: `styles.active` is `'tab_a7'`, the string that must reach `className`.
+
+- "active" is the name you wrote in the CSS file; the CSS Module renamed it.
+- "styles" is the variable name, "undefined" is what a misspelt key gives.
+
+Two lessons about being separate. Calling one hook in two places gives **two states**: a hook shares behaviour, not data; to share data, lift the state or use context. CSS Modules rename classes into scoped names so two files writing `.active` do not override each other, which is why you read through `styles`.
+=== 3
+[vi]
+Bấm "Địa chỉ" thì "Liên hệ" cũng mở. `useToggle()` được gọi **một lần** ở `App`, rồi đưa cùng object `shared` cho cả hai thẻ.
+
+Dời lời gọi vào trong `Card`. Mỗi thẻ là một chỗ gọi riêng nên có `useState` riêng; prop `shared` không còn cần.
+
+[code]
+
+**Chạy tay:** hai thẻ, hai state `false`. Bấm "Địa chỉ": chỉ thẻ đó thành `true`: `aria-expanded="true"` và có class từ `styles.active`. "Liên hệ" vẫn `"false"`.
+
+**Sửa nhầm:** `const open=false` sau khi lấy `toggle`. State vẫn đảo nhưng không ai đọc, thẻ không bao giờ trông như mở.
+
+Dấu hiệu nhận biết: state nằm ở đâu do **nơi gọi hook** quyết định, không do tệp chứa hook. Muốn chỉ một thẻ mở tại một thời điểm thì lại nên nâng state lên, cất **mã** thẻ đang mở. Test đọc mã nguồn để chắc dùng `styles.active` chứ không viết chuỗi "active". Đề chạy trên máy bạn.
+[en]
+Press "Địa chỉ" and "Liên hệ" opens too. `useToggle()` is called **once** in `App` and the same `shared` object goes to both cards.
+
+Move the call inside `Card`. Each card is its own call site with its own `useState`; the `shared` prop is no longer needed.
+
+[code]
+
+**Trace it:** two cards, two `false` states. Press "Địa chỉ": only that one becomes `true`: `aria-expanded="true"` plus the class from `styles.active`. "Liên hệ" stays `"false"`.
+
+**Wrong fix:** `const open=false` after taking `toggle`. The state still flips but nobody reads it, so the card never looks open.
+
+The clue: where state lives is decided by **where the hook is called**, not by the file holding it. If only one card may be open at a time, lift the state again and store the open card's **id**. The test reads the source to confirm `styles.active` is used rather than the string "active". This runs on your machine.

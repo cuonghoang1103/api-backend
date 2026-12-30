@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Đã đăng nhập mà mở báo cáo cấm lại bị bảo đăng nhập, làm xong vẫn không xem được. Nhãn viết cứng cho mọi mã lỗi.
+
+**401** nghĩa là máy chủ chưa biết bạn là ai; **403** là biết rồi nhưng không cho. Hai mã, hai câu.
+
+[code]
+
+**Chạy tay:** `code` 401 → "Đăng nhập". "Xem lỗi 403": 403 → "Thiếu quyền".
+
+**Sửa nhầm:** luôn "Thiếu quyền". Người hết phiên không biết rằng đăng nhập lại là xong.
+
+Phân biệt này quyết định hành vi của cả app: 401 thì thử làm mới phiên hoặc đưa về trang đăng nhập; 403 thì giữ nguyên chỗ, giải thích thiếu quyền gì và hỏi ai. Đưa người bị 403 về đăng nhập thường thành vòng lặp. Bài này chỉ có hai mã nên phép chọn hai nhánh là đủ; thật ra còn 500, mất mạng, đừng gộp chúng vào "Thiếu quyền". Ẩn nút ở giao diện không thay được việc máy chủ kiểm quyền.
+[en]
+Already signed in, opening a forbidden report asks you to sign in, and doing so changes nothing. The label is fixed for every error code.
+
+**401** means the server does not know who you are; **403** means it knows and refuses. Two codes, two messages.
+
+[code]
+
+**Trace it:** `code` 401 → "Đăng nhập". "Xem lỗi 403": 403 → "Thiếu quyền".
+
+**Wrong fix:** always "Thiếu quyền". Someone whose session expired does not learn that signing in again fixes it.
+
+The distinction drives the whole app's behaviour: on 401 try refreshing the session or go to sign-in; on 403 stay put, say which permission is missing and whom to ask. Sending a 403 user to sign-in often loops. Only two codes exist here, so two branches suffice; in reality there are also 500 and offline, which must not be lumped into "Thiếu quyền". Hiding a button never replaces the server's permission check.
+=== 2
+[vi]
+Câu 1: mã 401 đầu: `flight` chưa có nên `??=` chạy `++calls`, `flight` = 1. Mã sau: `flight` đã có nên vế phải **không chạy**. `calls` là 1.
+
+- "2" tưởng mỗi 401 làm mới một lần.
+- "0" tưởng không nhánh nào chạy, "401" là mã lỗi.
+
+Câu 2: `retried` true nên `!retried` false, cả biểu thức `false`.
+
+- "true" chỉ nhìn mã 401.
+- "401", "0" không phải giá trị của phép `&&` ở đây.
+
+Hai cái chốt của việc làm mới phiên. Nhiều yêu cầu cùng hết hạn thì dùng **chung** một lượt làm mới, vì nhiều máy chủ đổi refresh token mỗi lần dùng và lượt thứ hai sẽ bị từ chối. Và mỗi yêu cầu chỉ được thử lại **một** lần, không thì một máy chủ luôn trả 401 sẽ kéo app vào vòng lặp.
+[en]
+Question 1: first 401: `flight` is unset so `??=` runs `++calls`, `flight` = 1. The next: `flight` exists so the right side **does not run**. `calls` is 1.
+
+- "2" assumes each 401 refreshes.
+- "0" assumes no branch runs, "401" is the error code.
+
+Question 2: `retried` is true so `!retried` is false, and the whole expression `false`.
+
+- "true" looks only at the 401.
+- "401", "0" are not what this `&&` yields.
+
+Two safety catches for session refresh. When several requests expire together they share **one** refresh, because many servers rotate the refresh token on use and a second attempt would be rejected. And each request is retried only **once**, otherwise a server that always answers 401 drags the app into a loop.
+=== 3
+[vi]
+Hai khung cùng nhận 401 và cùng gọi `refresh`. Mã gán `flight=refresh()` đè lên lượt đang chạy.
+
+`??=` chỉ khởi động khi chưa có lượt nào; `finally` xoá `flight` khi xong, dù thành hay bại, để lần hết hạn sau làm mới được.
+
+```
+flight ??= refresh().finally(()=>{flight=null;});
+```
+
+[code]
+
+**Chạy tay:** A nhận 401, tạo `flight`. B nhận 401, thấy sẵn, cùng `await`. Một lần refresh, hai lần `send` lại: 200, 200. Vòng sau `flight` đã `null`: refresh lần hai. Riêng A luôn 401: thử lại một lần rồi trả 401. B nhận 403: không refresh.
+
+**Sửa nhầm:** `flight ??= refresh()` không xoá. Lần sau chờ một promise đã xong và gửi lại bằng phiên cũ.
+
+`flight` nằm trong closure của từng client, nên `useMemo` trong `App` giữ client ổn định. `refresh` bị từ chối thì cả hai yêu cầu cùng ném, `App` hiện "Đăng nhập". Một 401 về muộn sau khi `flight` đã xoá sẽ làm mới thêm lượt nữa; chấp nhận được, hoặc so phiên bản token. Đề chạy trên máy bạn.
+[en]
+Two panels both get 401 and both call `refresh`. The code assigns `flight=refresh()`, overwriting the one in progress.
+
+`??=` starts one only when none exists; `finally` clears `flight` on completion, success or failure, so a later expiry can refresh again.
+
+```
+flight ??= refresh().finally(()=>{flight=null;});
+```
+
+[code]
+
+**Trace it:** A gets 401 and creates `flight`. B gets 401, finds it, awaits the same one. One refresh, two resends: 200, 200. Next round `flight` is `null`: a second refresh. With A always 401: one retry, then 401 is returned. B's 403 refreshes nothing.
+
+**Wrong fix:** `flight ??= refresh()` without clearing. Next time you await a finished promise and resend with the old session.
+
+`flight` lives in each client's closure, so `useMemo` in `App` keeps the client stable. If `refresh` rejects, both requests throw and `App` shows "Đăng nhập". A 401 arriving late, after `flight` was cleared, refreshes once more; acceptable, or compare token versions. This runs on your machine.

@@ -1,0 +1,83 @@
+=== 1
+[vi]
+23 000 kiện hiện là "23000", đếm số 0 bằng mắt rất dễ nhầm. `result` in thẳng con số.
+
+`Intl.NumberFormat('vi-VN').format(amount)` tách hàng nghìn bằng dấu chấm, đúng thói quen người Việt.
+
+[code]
+
+**Chạy tay:** 1234 → "1.234". Gõ 23000 → "23.000".
+
+**Sửa nhầm:** viết cứng "1.234". Đúng lúc mở, sai với mọi số khác.
+
+Chỉ định dạng ở bước **hiển thị**; state giữ số. Cất chuỗi "1.234" rồi đem tính, `Number('1.234')` ra 1,234: sai một nghìn lần mà không báo gì. Đừng tự chèn dấu bằng biểu thức chính quy, số âm và số lẻ sẽ lộ lỗi; `Intl` còn đổi theo ngôn ngữ được. Nên ghi rõ locale, không thì kết quả tuỳ máy người xem. Ô nhập ở đây vẫn hiện số thô, điều đó chấp nhận được khi đang gõ.
+[en]
+23,000 parcels show as "23000", and counting zeros by eye invites mistakes. `result` prints the raw number.
+
+`Intl.NumberFormat('vi-VN').format(amount)` groups thousands with a dot, as Vietnamese readers expect.
+
+[code]
+
+**Trace it:** 1234 → "1.234". Type 23000 → "23.000".
+
+**Wrong fix:** hardcoding "1.234". Right on load, wrong for every other number.
+
+Format only at **display** time; state keeps the number. Store the string "1.234" and compute with it, and `Number('1.234')` gives 1.234: off by a thousand with no warning. Do not insert separators with a regular expression; negatives and decimals expose it, and `Intl` can switch by language. State the locale, or the output depends on the viewer's machine. The input still shows the raw number, which is acceptable while typing.
+=== 2
+[vi]
+Câu 1: chuỗi `<b>Kho</b>` có `<b>` 3 ký tự, `Kho` 3, `</b>` 4: tổng **10**.
+
+- "3" đếm chữ sau khi trình duyệt hiểu thẻ, nhưng đây chỉ là chuỗi.
+- "7", "11" đếm thiếu hoặc thừa dấu.
+
+Câu 2: `en-US` tách nghìn bằng dấu phẩy: `1,234`.
+
+- "1.234" là kiểu `vi-VN`.
+- "12.34" là số khác, "1234" là chưa định dạng.
+
+Hai ý an toàn và ngôn ngữ. Đặt chuỗi vào `{note}` thì React in đúng mười ký tự đó ra màn hình, không biến thành thẻ, nên mặc định bạn được bảo vệ khỏi chèn mã. Chỉ `dangerouslySetInnerHTML` mới bảo trình duyệt đọc chuỗi như HTML, và lúc đó bạn chịu trách nhiệm lọc. Còn cùng một số viết khác nhau theo ngôn ngữ, nên đừng phân tích ngược chuỗi đã định dạng.
+[en]
+Question 1: in `<b>Kho</b>`, `<b>` is 3 characters, `Kho` 3 and `</b>` 4: **10**.
+
+- "3" counts the text after the browser interprets tags, but this is just a string.
+- "7", "11" miss or add a character.
+
+Question 2: `en-US` groups thousands with a comma: `1,234`.
+
+- "1.234" is the `vi-VN` style.
+- "12.34" is a different number, "1234" is unformatted.
+
+One point on safety, one on language. Put the string in `{note}` and React shows those ten characters on screen without making them tags, so by default you are protected from injection. Only `dangerouslySetInnerHTML` tells the browser to read the string as HTML, and then filtering is your job. And one number is written differently per language, so never parse a formatted string back.
+=== 3
+[vi]
+Ghi chú đi thẳng vào `dangerouslySetInnerHTML` với `safe = note`. Ảnh, thuộc tính `onerror`, gì cũng vào trang.
+
+Không xoá hết thẻ vì `b`, `em` được phép. Dùng DOMPurify với **danh sách cho phép**:
+
+```
+DOMPurify.sanitize(note,{ALLOWED_TAGS:['b','em'],ALLOWED_ATTR:[]})
+```
+
+[code]
+
+**Chạy tay:** vào `<b title="x">Hàng</b><img ...>`. `b` giữ, `title` bỏ, `img` bỏ. Màn hình: "Hàng" đậm và "1.234" (hoặc "1,234" với `en-US`).
+
+**Sửa nhầm:** `sanitize(note)` mặc định. Nó chặn mã chạy nhưng vẫn giữ ảnh và `title`; ảnh ngoài có thể dùng để theo dõi người đọc.
+
+Khi review, nêu ca tái hiện cụ thể: ghi chú `<img src=x onerror=alert(1)>` chèn thô sẽ chạy mã. Lọc ngay sát chỗ chèn, và đừng sửa chuỗi sau khi lọc. Đề chạy trên máy bạn.
+[en]
+The note goes straight into `dangerouslySetInnerHTML` with `safe = note`. Images, `onerror` attributes, anything reaches the page.
+
+Do not strip every tag, since `b` and `em` are allowed. Use DOMPurify with an **allowlist**:
+
+```
+DOMPurify.sanitize(note,{ALLOWED_TAGS:['b','em'],ALLOWED_ATTR:[]})
+```
+
+[code]
+
+**Trace it:** in `<b title="x">Hàng</b><img ...>`. `b` kept, `title` removed, `img` removed. On screen: bold "Hàng" and "1.234" (or "1,234" for `en-US`).
+
+**Wrong fix:** plain `sanitize(note)`. It blocks script execution but keeps images and `title`; an external image can track readers.
+
+In review, give a concrete reproduction: the note `<img src=x onerror=alert(1)>` inserted raw would run code. Sanitize right where you insert, and do not edit the string afterwards. This runs on your machine.

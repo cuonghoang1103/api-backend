@@ -48,13 +48,13 @@
  ],
  "cau": [
   {
-   "HOI_VI": "Cả `VISUAL` lẫn `EDITOR` đều được đặt, và Git chưa có cấu hình `core.editor`. Git định mở chương trình nào?",
-   "HOI_EN": "Both `VISUAL` and `EDITOR` are set, and Git has no `core.editor` configured. Which program will Git open?",
-   "LENH": "env -u GIT_EDITOR VISUAL=vim EDITOR=nano git var GIT_EDITOR",
+   "HOI_VI": "Giả sử TERM=xterm, Git không có cấu hình core.editor ở bất kỳ cấp nào và không có biến GIT_EDITOR. Git chọn trình soạn thảo nào?",
+   "HOI_EN": "Assume TERM=xterm, no core.editor setting at any level and no GIT_EDITOR. Which editor does Git choose?",
+   "LENH": "env -u GIT_EDITOR TERM=xterm GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null VISUAL=vim EDITOR=nano git var GIT_EDITOR",
    "SAI1": "nano",
    "SAI2": "vi",
    "SAI3": "vim nano",
-   "GIAI_THICH": "Git hỏi lần lượt `GIT_EDITOR`, `core.editor`, `VISUAL`, rồi mới tới `EDITOR`. `VISUAL` đứng trước nên `vim` thắng. Vì vậy có người đặt `EDITOR=nano` mà Git vẫn mở `vim`.",
+   "GIAI_THICH": "Git hỏi lần lượt `GIT_EDITOR`, `core.editor`, `VISUAL`, rồi mới tới `EDITOR`. `VISUAL` đứng trước nên `vim` thắng. Vì vậy có người đặt `EDITOR=nano` mà Git vẫn mở `vim`. Với TERM=dumb hoặc khi thiếu TERM, Git có thể bỏ qua VISUAL và chọn EDITOR.",
    "DUNG": "vim"
   },
   {

@@ -12,6 +12,10 @@ const track = JSON.parse(fs.readFileSync(path.join(bo, '_track.json'), 'utf8'));
 
 function locChuong() {
   const args = process.argv.slice(2).filter((a) => a !== '--khong-git-khoa');
+  if (args.length === 1 && args[0] === '--da-doi') {
+    const ds = fs.readFileSync(path.join(import.meta.dirname, '_da-doi-3012.txt'), 'utf8').trim().split(/\r?\n/);
+    return (_, slug) => ds.includes(slug);
+  }
   if (!args.length) return () => true;
   const khoang = args[1]?.match(/^(\d+)(?:-(\d+))?$/);
   if (args.length !== 2 || args[0] !== '--chuong' || !khoang) throw new Error('Dùng --chuong 0-3 hoặc --chuong 1');
@@ -84,7 +88,7 @@ async function main() {
   const goc = path.join(import.meta.dirname, 'luyen');
   for (const f of fs.readdirSync(goc).filter((f) => f.endsWith('.json'))) {
     const { slug, bai } = JSON.parse(fs.readFileSync(path.join(goc, f), 'utf8'));
-    if (!loc(Number(slug.split('-')[1]))) continue;
+    if (!loc(Number(slug.split('-')[1]), slug)) continue;
     if (!bai.length) continue;
     const tep = path.join(bo, track.slug + '__' + slug + '.json');
     if (!fs.existsSync(tep)) {
@@ -98,7 +102,7 @@ async function main() {
       // KIEM có thể chứa lệnh mẫu trong dữ liệu văn bản, chẳng hạn bài phân loại lệnh AI.
       const lenh = [d.CHUAN_BI, d.LOI_GIAI, d.SAI].join('\n');
       if (process.argv.includes('--khong-git-khoa') &&
-          /\bgit\s+(?:-[Cc]\s+\S+\s+)*commit(?:\s|$)|\bssh-keygen\b/.test(lenh)) {
+          /\bgit\s+(?:-[Cc]\s+\S+\s+)*commit(?:\s|$)|^\s*ssh-keygen\s+(?:-q\s+)?-t\s/m.test(lenh)) {
         console.log('Bỏ qua tạo commit hoặc khoá: ' + slug + ' · ' + ten);
         boQua++;
         continue;

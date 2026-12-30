@@ -28,7 +28,7 @@
    "KIEM": "if [ ! -f Brewfile ]; then\n  echo \"Chưa có tệp Brewfile.\"\n  exit 1\nfi\nif [ ! -s Brewfile ]; then\n  echo \"Tệp Brewfile đang rỗng.\"\n  exit 1\nfi\nif grep -Eq 'oniguruma|gmp|pcre2|ca-certificates' Brewfile; then\n  echo \"Brewfile đang chứa các gói phụ thuộc; chỉ nên lấy từ danh sách gói lá.\"\n  exit 1\nfi\nexpected=$(printf 'brew \"bash\"\\nbrew \"coreutils\"\\nbrew \"gnu-sed\"\\nbrew \"jq\"\\nbrew \"ripgrep\"\\n')\nactual=$(cat Brewfile)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc cú pháp từng dòng trong Brewfile chưa đúng.\"\n  exit 1\nfi\nexit 0",
    "LOI_GIAI": "# Chỉ lấy các gói chủ động cài từ leaves.txt và bọc theo cú pháp Brewfile\nawk '{ printf \"brew \\\"%s\\\"\\n\", $0 }' leaves.txt > Brewfile",
    "SAI": "# Lỗi hay gặp: xuất từ all-formulae.txt nên đưa cả thư viện phụ thuộc vào Brewfile\nawk '{ printf \"brew \\\"%s\\\"\\n\", $0 }' all-formulae.txt > Brewfile",
-   "GIAI_THICH": "`brew leaves` chỉ liệt kê các gói bạn thực sự cần cài, còn Homebrew sẽ tự quản lý thư viện phụ thuộc. Dùng `leaves.txt` giúp `Brewfile` gọn, sạch và không khoá cứng những gói trung gian không cần thiết."
+   "GIAI_THICH": "`brew leaves` chỉ liệt kê các gói bạn thực sự cần cài, còn Homebrew sẽ tự quản lý thư viện phụ thuộc. Dùng `leaves.txt` giúp `Brewfile` gọn, sạch và không khoá cứng những gói trung gian không cần thiết. Danh sách gói lá có thể khác danh sách công cụ nhóm thực sự muốn giữ."
   },
   {
    "TEN_VI": "Chuyển cấu hình từ Cellar sang liên kết ổn định opt của Homebrew",

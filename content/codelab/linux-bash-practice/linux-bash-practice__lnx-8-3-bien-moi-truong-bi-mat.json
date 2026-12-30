@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-8-3-bien-moi-truong-bi-mat",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-8-3-bien-moi-truong-bi-mat"
+  },
+  "exercises": [
+    {
+      "title": "Linux 8.3 Removing the export attribute",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "export",
+        "bash",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>MAU=xanh\nexport MAU\nbash -c 'echo \"1:$MAU\"'\nexport -n MAU\nbash -c 'echo \"2:${MAU-rong}\"'; echo \"3:$MAU\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>MAU=xanh\nexport MAU\nbash -c 'echo \"1:$MAU\"'\nexport -n MAU\nbash -c 'echo \"2:${MAU-rong}\"'; echo \"3:$MAU\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.3 Removing the export attribute\n\nAnswer in the answer panel (no code needed).\n\n1. What lines will the following commands print?Đoạn lệnh sau sẽ in ra những dòng nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n1:xanh\n2:rong\n3:xanh\n\nRemoving the export attribute keeps the shell variable but prevents later child processes from inheriting it.\n\n`export MAU` đánh dấu `MAU` để tiến trình con kế thừa nên dòng 1 in `1:xanh` (nháy đơn giữ `$MAU` để shell con tự mở rộng). `export -n MAU` chỉ gỡ cờ export chứ không xoá biến trong shell cha, nên tiến trình con ở dòng 2 không còn thấy `MAU` (in `2:rong`), còn shell cha ở dòng 3 vẫn giữ giá trị `xanh` (in `3:xanh`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1:xanh\n2:rong\n3:xanh</pre><p>Removing the export attribute keeps the shell variable but prevents later child processes from inheriting it.</p>",
+      "solutionExplanationHtmlVi": "<pre>1:xanh\n2:rong\n3:xanh</pre><p><code>export MAU</code> đánh dấu <code>MAU</code> để tiến trình con kế thừa nên dòng 1 in <code>1:xanh</code> (nháy đơn giữ <code>$MAU</code> để shell con tự mở rộng). <code>export -n MAU</code> chỉ gỡ cờ export chứ không xoá biến trong shell cha, nên tiến trình con ở dòng 2 không còn thấy <code>MAU</code> (in <code>2:rong</code>), còn shell cha ở dòng 3 vẫn giữ giá trị <code>xanh</code> (in <code>3:xanh</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What lines will the following commands print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau sẽ in ra những dòng nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1:xanh\n2:rong\n3:</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1:\n2:rong\n3:xanh</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1:xanh\n2:rong\n3:xanh</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1:xanh\n2:xanh\n3:xanh</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Removing the export attribute keeps the shell variable but prevents later child processes from inheriting it.</p><p><i>VI: <code>export MAU</code> đánh dấu <code>MAU</code> để tiến trình con kế thừa nên dòng 1 in <code>1:xanh</code> (nháy đơn giữ <code>$MAU</code> để shell con tự mở rộng). <code>export -n MAU</code> chỉ gỡ cờ export chứ không xoá biến trong shell cha, nên tiến trình con ở dòng 2 không còn thấy <code>MAU</code> (in <code>2:rong</code>), còn shell cha ở dòng 3 vẫn giữ giá trị <code>xanh</code> (in <code>3:xanh</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.3 Run a command with one-off environment variables",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "redirection",
+        "variables",
+        "environment variables",
+        "shell execution"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> project, <code>./bao-cao.sh</code> reads two environment variables, <code>APP_ENV</code> and <code>TZ</code>, and prints them.</p><p>Run <code>./bao-cao.sh</code> in <b>one command</b> so that only this child process receives <code>APP_ENV=production</code> and <code>TZ=UTC</code> (without leaking into your current shell), and redirect the output to <code>ket-qua.txt</code>.</p><p>Expected format of <code>ket-qua.txt</code>:</p><pre>APP_ENV=production\nTZ=UTC</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án <b>LabFlow</b>, script <code>./bao-cao.sh</code> đọc hai biến môi trường <code>APP_ENV</code> và <code>TZ</code> rồi in chúng ra màn hình.</p><p>Hãy chạy <code>./bao-cao.sh</code> bằng <b>một lệnh</b> sao cho chỉ tiến trình con này nhận được <code>APP_ENV=production</code> và <code>TZ=UTC</code> (không lưu lại trong shell hiện tại), rồi ghi kết quả vào tệp <code>ket-qua.txt</code>.</p><p>Định dạng mong đợi của <code>ket-qua.txt</code>:</p><pre>APP_ENV=production\nTZ=UTC</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Place assignments immediately before the command, separated by spaces.|||Đặt các cặp `TEN=gia_tri` ngay phía trước tên lệnh trên cùng một dòng (ngăn cách bằng dấu cách, không dùng dấu `;`).",
+        "Set APP_ENV and TZ for the report script and redirect its output.|||Bạn có thể gõ `APP_ENV=production TZ=UTC ./bao-cao.sh > ket-qua.txt` hoặc dùng `env` ở đầu dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-83-run-a-command-with-one-off-environme.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > bao-cao.sh\n#!/usr/bin/env bash\nprintf 'APP_ENV=%s\\nTZ=%s\\n' \"${APP_ENV-unset}\" \"${TZ-unset}\"\nEOF\nchmod +x bao-cao.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-83-run-a-command-with-one-off-environme.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\ndong1=$(sed -n '1p' ket-qua.txt)\ndong2=$(sed -n '2p' ket-qua.txt)\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 2 dòng, hiện có $so_dong dòng.\"\n  loi=1\nfi\nif [ \"$dong1\" != \"APP_ENV=production\" ]; then\n  echo \"Dòng 1 chưa đúng giá trị APP_ENV mà tiến trình con cần nhận.\"\n  loi=1\nfi\nif [ \"$dong2\" != \"TZ=UTC\" ]; then\n  echo \"Dòng 2 chưa đúng giá trị TZ mà tiến trình con cần nhận.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đặt tiền tố KEY=value ngay trước lệnh để biến chỉ có hiệu lực trong tiến trình con này\nAPP_ENV=production TZ=UTC ./bao-cao.sh > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The assignments affect this invocation only. The parent retains its original environment.</p><pre>APP_ENV=production TZ=UTC ./bao-cao.sh &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Cú pháp <code>KEY=value lenh</code> (hoặc <code>env KEY=value lenh</code>) đưa các biến vào môi trường của riêng tiến trình con đó mà không làm thay đổi shell cha. Nếu bạn thêm dấu <code>;</code> ở giữa, <code>APP_ENV</code> và <code>TZ</code> chỉ trở thành biến shell (shell variable) chưa được <code>export</code>, nên tiến trình con <code>./bao-cao.sh</code> sẽ thấy chúng là <code>unset</code>.</p><pre># Đặt tiền tố KEY=value ngay trước lệnh để biến chỉ có hiệu lực trong tiến trình con này\nAPP_ENV=production TZ=UTC ./bao-cao.sh &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.3 Parent and child assignments",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "export",
+        "bash",
+        "echo",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>export SO=10\nbash -c 'SO=20; export SO'\n( SO=30 )\nSO=40 bash -c 'echo \"tam:$SO\"'\necho \"cha:$SO\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>export SO=10\nbash -c 'SO=20; export SO'\n( SO=30 )\nSO=40 bash -c 'echo \"tam:$SO\"'\necho \"cha:$SO\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.3 Parent and child assignments\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print?Đoạn lệnh sau sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ntam:40\ncha:10\n\nAssignments in the child and subshell do not change the parent. The temporary assignment applies only to its invocation.\n\nBiến môi trường chỉ chảy một chiều từ cha xuống con: cả tiến trình con `bash -c` lẫn subshell `( ... )` đều chỉ sửa bản sao của riêng chúng, không thể đổi giá trị trong shell cha. Tiền tố `SO=40` chỉ áp dụng cho đúng lệnh `bash -c` đó (nên in `tam:40`) rồi không lưu lại, vì vậy shell cha vẫn giữ nguyên `cha:10`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>tam:40\ncha:10</pre><p>Assignments in the child and subshell do not change the parent. The temporary assignment applies only to its invocation.</p>",
+      "solutionExplanationHtmlVi": "<pre>tam:40\ncha:10</pre><p>Biến môi trường chỉ chảy một chiều từ cha xuống con: cả tiến trình con <code>bash -c</code> lẫn subshell <code>( ... )</code> đều chỉ sửa bản sao của riêng chúng, không thể đổi giá trị trong shell cha. Tiền tố <code>SO=40</code> chỉ áp dụng cho đúng lệnh <code>bash -c</code> đó (nên in <code>tam:40</code>) rồi không lưu lại, vì vậy shell cha vẫn giữ nguyên <code>cha:10</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>tam:40\ncha:10</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>tam:40\ncha:30</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>tam:40\ncha:20</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>tam:40\ncha:40</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Assignments in the child and subshell do not change the parent. The temporary assignment applies only to its invocation.</p><p><i>VI: Biến môi trường chỉ chảy một chiều từ cha xuống con: cả tiến trình con <code>bash -c</code> lẫn subshell <code>( ... )</code> đều chỉ sửa bản sao của riêng chúng, không thể đổi giá trị trong shell cha. Tiền tố <code>SO=40</code> chỉ áp dụng cho đúng lệnh <code>bash -c</code> đó (nên in <code>tam:40</code>) rồi không lưu lại, vì vậy shell cha vẫn giữ nguyên <code>cha:10</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.3 Read a NUL-separated process environment snapshot",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "tr",
+        "sort",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a Linux web server, <code>/proc/&lt;pid&gt;/environ</code> stores the exact environment variables a running process inherited at startup, separated by NUL bytes (<code>\\0</code>) instead of newlines. A simulated snapshot file <code>proc-api-environ</code> is provided in the current directory.</p><p>Convert all NUL bytes in <code>proc-api-environ</code> to newlines, sort the lines in standard ASCII byte order (<code>LC_ALL=C sort</code>), and write the result to <code>bien-tien-trinh.txt</code>.</p><p>Example format for each line in <code>bien-tien-trinh.txt</code>:</p><pre>KEY=value</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web Linux, tệp <code>/proc/&lt;pid&gt;/environ</code> lưu toàn bộ biến môi trường mà tiến trình thật sự thừa kế lúc khởi động, ngăn cách nhau bằng byte NUL (<code>\\0</code>) thay vì dấu xuống dòng. Trong thư mục hiện tại có tệp mô phỏng <code>proc-api-environ</code>.</p><p>Hãy chuyển mọi byte NUL trong <code>proc-api-environ</code> thành dấu xuống dòng, sắp xếp các dòng theo thứ tự mã ASCII chuẩn (<code>LC_ALL=C sort</code>), và ghi kết quả vào tệp <code>bien-tien-trinh.txt</code>.</p><p>Ví dụ định dạng mỗi dòng trong <code>bien-tien-trinh.txt</code>:</p><pre>KEY=value</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Replace NUL bytes with newlines before sorting.|||Dùng `tr '\\0' '\\n'` để đổi byte NUL sang ký tự xuống dòng rồi nối ống (pipe) sang lệnh sắp xếp.",
+        "Use the C locale for consistent bytewise ordering.|||Kết hợp `tr '\\0' '\\n' < proc-api-environ | LC_ALL=C sort > bien-tien-trinh.txt` để đảm bảo chữ hoa luôn xếp trước chữ thường trên cả Mac và Linux."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-83-read-a-nul-separated-process-environ.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'PORT=3000\\0NODE_ENV=production\\0HOME=/srv/api\\0db_pool=10\\0APP_NAME=labflow\\0' > proc-api-environ\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-83-read-a-nul-separated-process-environ.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bien-tien-trinh.txt ]; then\n  echo \"Chưa có tệp bien-tien-trinh.txt.\"\n  exit 1\nfi\nif [ ! -s bien-tien-trinh.txt ]; then\n  echo \"Tệp bien-tien-trinh.txt đang rỗng.\"\n  exit 1\nfi\nso_dong=$(wc -l < bien-tien-trinh.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 5 ]; then\n  echo \"Chưa tách đủ 5 biến thành 5 dòng riêng biệt (hiện có $so_dong dòng).\"\n  exit 1\nfi\nkiem_exp=\"./.kiem_b2_exp.txt\"\nkiem_sorted=\"./.kiem_b2_sorted.txt\"\ntrap 'rm -f \"$kiem_exp\" \"$kiem_sorted\"' EXIT\nprintf 'APP_NAME=labflow\\nHOME=/srv/api\\nNODE_ENV=production\\nPORT=3000\\ndb_pool=10\\n' > \"$kiem_exp\"\nif ! cmp -s bien-tien-trinh.txt \"$kiem_exp\"; then\n  LC_ALL=C sort bien-tien-trinh.txt > \"$kiem_sorted\"\n  if cmp -s \"$kiem_sorted\" \"$kiem_exp\"; then\n    echo \"Đã tách đủ các biến nhưng thứ tự sắp xếp chưa đúng chuẩn LC_ALL=C.\"\n  else\n    echo \"Nội dung tệp bien-tien-trinh.txt chưa khớp dữ liệu đã tách từ proc-api-environ.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi byte NUL thành xuống dòng và ép locale C để thứ tự sắp xếp đồng nhất giữa Mac và Linux\ntr '\\0' '\\n' < proc-api-environ | LC_ALL=C sort > bien-tien-trinh.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A process environment uses NUL separators because values can contain newlines. The sample becomes a sorted list of assignments.</p><pre>tr '\\0' '\\n' &lt; proc-api-environ | LC_ALL=C sort &gt; bien-tien-trinh.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Các tệp <code>environ</code> trong <code>/proc</code> ngăn cách từng cặp <code>KEY=value</code> bằng byte <code>\\0</code> vì bản thân giá trị biến có thể chứa dấu xuống dòng. Lệnh <code>tr '\\0' '\\n'</code> tách chúng thành từng dòng đọc được, còn <code>LC_ALL=C sort</code> đảm bảo thứ tự sắp xếp theo mã byte nhất quán (chữ hoa trước chữ thường), không phụ thuộc cài đặt ngôn ngữ của máy.</p><pre># Đổi byte NUL thành xuống dòng và ép locale C để thứ tự sắp xếp đồng nhất giữa Mac và Linux\ntr '\\0' '\\n' &lt; proc-api-environ | LC_ALL=C sort &gt; bien-tien-trinh.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.3 Automatic export and selective removal",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "bash",
+        "set",
+        "env"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'LF_PORT=3000\\nLF_MODE=dev\\n' &gt; demo.env\n. ./demo.env; bash -c 'echo \"A:${LF_PORT-unset}\"'\nset -a; . ./demo.env; set +a\nenv -u LF_PORT bash -c 'echo \"B:${LF_PORT-unset}:${LF_MODE-unset}\"'\necho \"C:$LF_PORT\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'LF_PORT=3000\\nLF_MODE=dev\\n' &gt; demo.env\n. ./demo.env; bash -c 'echo \"A:${LF_PORT-unset}\"'\nset -a; . ./demo.env; set +a\nenv -u LF_PORT bash -c 'echo \"B:${LF_PORT-unset}:${LF_MODE-unset}\"'\necho \"C:$LF_PORT\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.3 Automatic export and selective removal\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print?Đoạn lệnh sau sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nA:unset\nB:unset:dev\nC:3000\n\nThe first source sets local variables. Automatic export makes both available to children, and env -u removes only the port from that invocation.\n\nLần nạp đầu tiên không bật `set -a` nên `LF_PORT` chỉ là biến shell, tiến trình con không thấy và in `A:unset`. Lần thứ hai có `set -a` nên cả `LF_PORT` và `LF_MODE` đều được export (`set +a` chỉ tắt chế độ tự export cho các phép gán sau, không gỡ cờ đã export). `env -u LF_PORT` chỉ gỡ `LF_PORT` khỏi tiến trình con đó (in `B:unset:dev`), còn shell cha vẫn giữ `C:3000`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A:unset\nB:unset:dev\nC:3000</pre><p>The first source sets local variables. Automatic export makes both available to children, and env -u removes only the port from that invocation.</p>",
+      "solutionExplanationHtmlVi": "<pre>A:unset\nB:unset:dev\nC:3000</pre><p>Lần nạp đầu tiên không bật <code>set -a</code> nên <code>LF_PORT</code> chỉ là biến shell, tiến trình con không thấy và in <code>A:unset</code>. Lần thứ hai có <code>set -a</code> nên cả <code>LF_PORT</code> và <code>LF_MODE</code> đều được export (<code>set +a</code> chỉ tắt chế độ tự export cho các phép gán sau, không gỡ cờ đã export). <code>env -u LF_PORT</code> chỉ gỡ <code>LF_PORT</code> khỏi tiến trình con đó (in <code>B:unset:dev</code>), còn shell cha vẫn giữ <code>C:3000</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>A:unset\nB:unset:unset\nC:3000</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>A:unset\nB:unset:dev\nC:3000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A:unset\nB:unset:dev\nC:</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A:3000\nB:unset:dev\nC:3000</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first source sets local variables. Automatic export makes both available to children, and env -u removes only the port from that invocation.</p><p><i>VI: Lần nạp đầu tiên không bật <code>set -a</code> nên <code>LF_PORT</code> chỉ là biến shell, tiến trình con không thấy và in <code>A:unset</code>. Lần thứ hai có <code>set -a</code> nên cả <code>LF_PORT</code> và <code>LF_MODE</code> đều được export (<code>set +a</code> chỉ tắt chế độ tự export cho các phép gán sau, không gỡ cờ đã export). <code>env -u LF_PORT</code> chỉ gỡ <code>LF_PORT</code> khỏi tiến trình con đó (in <code>B:unset:dev</code>), còn shell cha vẫn giữ <code>C:3000</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.3 Fix a .env file with spaces and load it with set -a",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "mv",
+        "set",
+        "export"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> configuration file <code>app.env</code> has two issues: values containing spaces are unquoted, and its permissions are <code>644</code> (world-readable).</p><p>Complete these steps:</p><ol><li>Edit <code>app.env</code> to quote the values that contain spaces (keep plain <code>KEY=value</code> lines without adding <code>export</code> inside the file, and keep the exact values of <code>DB_URL</code>, <code>APP_PORT</code>, and <code>APP_NAME</code>).</li><li>Restrict <code>app.env</code> permissions to <code>600</code> (<code>-rw-------</code>).</li><li>Load <code>app.env</code> using <code>set -a</code>, <code>. ./app.env</code>, <code>set +a</code> so child processes inherit the variables, then run <code>./kiem-tra-ket-noi.sh &gt; ket-qua.txt</code>.</li></ol><p>Expected format of <code>ket-qua.txt</code>:</p><pre>DB_URL=postgres://nguoi-gia:GIA DE TAP@localhost:5432/labflow\nAPP_PORT=4000\nAPP_NAME=LabFlow API</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp cấu hình <code>app.env</code> của đồ án <b>LabFlow</b> đang có hai lỗi: giá trị chứa dấu cách nhưng không bọc dấu nháy, và quyền tệp đang là <code>644</code> (người dùng khác đọc được mật khẩu).</p><p>Hãy thực hiện lần lượt:</p><ol><li>Sửa tệp <code>app.env</code> để bọc dấu nháy quanh các giá trị có dấu cách (giữ nguyên định dạng <code>KEY=value</code>, không thêm từ khoá <code>export</code> vào trong tệp, và giữ nguyên giá trị của <code>DB_URL</code>, <code>APP_PORT</code>, <code>APP_NAME</code>).</li><li>Đổi quyền tệp <code>app.env</code> thành <code>600</code> (<code>-rw-------</code>).</li><li>Nạp <code>app.env</code> bằng <code>set -a</code>, <code>. ./app.env</code>, <code>set +a</code> để tiến trình con thừa kế được các biến, rồi chạy <code>./kiem-tra-ket-noi.sh &gt; ket-qua.txt</code>.</li></ol><p>Định dạng mong đợi của <code>ket-qua.txt</code>:</p><pre>DB_URL=postgres://nguoi-gia:GIA DE TAP@localhost:5432/labflow\nAPP_PORT=4000\nAPP_NAME=LabFlow API</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Quote values containing spaces in the configuration file.|||Nếu giá trị trong `.env` có dấu cách mà không bọc `\"...\"` hay `'...'`, bash sẽ coi phần sau dấu cách là tên một lệnh cần chạy.",
+        "Enable automatic export before sourcing, then disable it before starting the child.|||Chỉ gõ `. ./app.env` mới tạo biến shell; cần bật `set -a` trước khi `. ./app.env` và tắt bằng `set +a` ngay sau đó rồi mới chạy `./kiem-tra-ket-noi.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-83-fix-a-env-file-with-spaces-and-load-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > app.env\n# Cau hinh ket noi LabFlow\nDB_URL=postgres://nguoi-gia:GIA DE TAP@localhost:5432/labflow\nAPP_PORT=4000\nAPP_NAME=LabFlow API\nEOF\nchmod 644 app.env\n\ncat <<'EOF' > kiem-tra-ket-noi.sh\n#!/usr/bin/env bash\nprintf 'DB_URL=%s\\nAPP_PORT=%s\\nAPP_NAME=%s\\n' \"${DB_URL-unset}\" \"${APP_PORT-unset}\" \"${APP_NAME-unset}\"\nEOF\nchmod +x kiem-tra-ket-noi.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-83-fix-a-env-file-with-spaces-and-load-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f app.env ]; then\n  echo \"Không tìm thấy tệp app.env.\"\n  exit 1\nfi\nperm=$(ls -l app.env | awk '{print substr($1, 1, 10)}')\nif [ \"$perm\" != \"-rw-------\" ]; then\n  echo \"Quyền tệp app.env chưa đúng 600 (hiện là $perm).\"\n  loi=1\nfi\nif grep -Eq '^[[:space:]]*export[[:space:]]+' app.env; then\n  echo \"Không nên thêm từ khoá export vào trong tệp app.env; hãy giữ định dạng KEY=value.\"\n  loi=1\nfi\n\nkiem_err=\"./.kiem_b3_err.txt\"\nkiem_sub=\"./.kiem_b3_sub.txt\"\nkiem_exp=\"./.kiem_b3_exp.txt\"\ntrap 'rm -f \"$kiem_err\" \"$kiem_sub\" \"$kiem_exp\"' EXIT\n\nprintf 'DB_URL=postgres://nguoi-gia:GIA DE TAP@localhost:5432/labflow\\nAPP_PORT=4000\\nAPP_NAME=LabFlow API\\n' > \"$kiem_exp\"\n\nif ! env -u DB_URL -u APP_PORT -u APP_NAME bash -c 'set -a; . ./app.env; set +a; ./kiem-tra-ket-noi.sh' > \"$kiem_sub\" 2> \"$kiem_err\"; then\n  echo \"Nạp tệp app.env bị lỗi khi chạy với set -a.\"\n  loi=1\nelif [ -s \"$kiem_err\" ]; then\n  echo \"Tệp app.env vẫn sinh lỗi cú pháp khi nạp (kiểm tra lại dấu nháy quanh giá trị có dấu cách).\"\n  loi=1\nelif ! cmp -s \"$kiem_sub\" \"$kiem_exp\"; then\n  echo \"Giá trị các biến trong app.env chưa khớp yêu cầu.\"\n  loi=1\nfi\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  loi=1\nelif ! cmp -s ket-qua.txt \"$kiem_exp\"; then\n  echo \"Tệp ket-qua.txt chưa chứa đúng các giá trị mà tiến trình con cần nhận (kiểm tra đã bật set -a trước khi nạp chưa).\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo tệp tạm quyền 600 ngay từ đầu để tránh khoảng hở quyền đọc rồi thay thế app.env\ninstall -m 600 /dev/null app.env.moi\ncat <<'EOF' > app.env.moi\n# Cau hinh ket noi LabFlow\nDB_URL=\"postgres://nguoi-gia:GIA DE TAP@localhost:5432/labflow\"\nAPP_PORT=4000\nAPP_NAME=\"LabFlow API\"\nEOF\nmv app.env.moi app.env\n\n# Bật allexport (set -a) để các biến trong app.env tự được export sang tiến trình con, rồi tắt bằng set +a\nset -a\n. ./app.env\nset +a\n./kiem-tra-ket-noi.sh > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Sourcing alone sets shell variables. Automatic export makes them visible to the child. Quoting preserves spaces and restrictive permissions protect the file.</p><pre>install -m 600 /dev/null app.env.moi\ncat &lt;&lt;'EOF' &gt; app.env.moi\nDB_URL=\"postgres://nguoi-gia:GIA DE TAP@localhost:5432/labflow\"\nAPP_PORT=4000\nAPP_NAME=\"LabFlow API\"\nEOF\nmv app.env.moi app.env\n\nset -a\n. ./app.env\nset +a\n./kiem-tra-ket-noi.sh &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>.</code> (<code>source</code>) chạy nội dung tệp <code>.env</code> như mã bash trong shell hiện tại. Khi giá trị có dấu cách không bọc nháy, bash tách chữ đứng sau thành một lệnh và báo lỗi. Kể cả khi đã bọc nháy đúng, nếu thiếu <code>set -a</code>, các phép gán chỉ tạo biến shell chứ không export nên tiến trình con <code>./kiem-tra-ket-noi.sh</code> không nhận được. Dùng <code>install -m 600</code> (hoặc <code>chmod 600</code>) đảm bảo chỉ chủ sở hữu mới đọc được tệp chứa mật khẩu.</p><pre># Tạo tệp tạm quyền 600 ngay từ đầu để tránh khoảng hở quyền đọc rồi thay thế app.env\ninstall -m 600 /dev/null app.env.moi\ncat &lt;&lt;'EOF' &gt; app.env.moi\n# Cau hinh ket noi LabFlow\nDB_URL=\"postgres://nguoi-gia:GIA DE TAP@localhost:5432/labflow\"\nAPP_PORT=4000\nAPP_NAME=\"LabFlow API\"\nEOF\nmv app.env.moi app.env\n\n# Bật allexport (set -a) để các biến trong app.env tự được export sang tiến trình con, rồi tắt bằng set +a\nset -a\n. ./app.env\nset +a\n./kiem-tra-ket-noi.sh &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.3 Write a clean-environment runner script",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "env",
+        "cat",
+        "bash",
+        "set"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>When running the photo-processing tool <code>./xu-ly-anh.sh</code> from a workstation, every exported secret in your shell (<code>SECRET_TOKEN</code>, <code>DEBUG</code>, <code>AWS_SECRET_ACCESS_KEY</code>) is inherited by the child process.</p><p>Write a script <code>bai.sh</code> (with <code>#!/usr/bin/env bash</code> and executable permission <code>chmod +x bai.sh</code>) as a clean-environment runner:</p><pre>./bai.sh &lt;command&gt; [args...]</pre><p>Requirements:</p><ol><li>If no arguments are passed (<code>$# -lt 1</code>), print an error message to <code>stderr</code> and exit non-zero.</li><li>Use <code>env -i</code> to run <code>&lt;command&gt;</code> with all <code>[args...]</code> (preserving spaces and empty arguments) in an empty environment, passing <b>only these 3 variables</b>:<ul><li><code>PATH</code>: the current shell's <code>PATH</code>.</li><li><code>LC_ALL=C</code></li><li><code>APP_ENV</code>: the current <code>APP_ENV</code> if set and non-empty; otherwise default to <code>production</code>.</li></ul></li><li>No other environment variable from the parent shell may leak into the child process.</li></ol><p>Example test run:</p><pre>SECRET_TOKEN=GIA-DE-TAP APP_ENV=staging ./bai.sh ./xu-ly-anh.sh \"anh ky yeu.jpg\"</pre><p>Expected output:</p><pre>APP_ENV=staging\nLC_ALL=C\nSECRET_TOKEN=unset\nDEBUG=unset\nARG1=anh ky yeu.jpg</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi chạy công cụ xử lý thư mục ảnh <code>./xu-ly-anh.sh</code> từ máy cá nhân, mọi biến nhạy cảm đang export trong shell (như <code>SECRET_TOKEN</code>, <code>DEBUG</code>, <code>AWS_SECRET_ACCESS_KEY</code>) đều bị tiến trình con thừa kế.</p><p>Hãy viết script <code>bai.sh</code> (có <code>#!/usr/bin/env bash</code> và quyền thực thi <code>chmod +x bai.sh</code>) làm bộ bọc chạy lệnh trong môi trường sạch:</p><pre>./bai.sh &lt;lenh&gt; [tham-so...]</pre><p>Yêu cầu:</p><ol><li>Nếu không truyền tham số nào (<code>$# -lt 1</code>), in thông báo lỗi ra <code>stderr</code> và thoát mã khác <code>0</code>.</li><li>Dùng <code>env -i</code> để chạy <code>&lt;lenh&gt;</code> cùng toàn bộ <code>[tham-so...]</code> (giữ nguyên dấu cách và tham số rỗng) trong một môi trường trống, <b>chỉ truyền đúng 3 biến</b>:<ul><li><code>PATH</code>: giữ giá trị <code>PATH</code> hiện tại của shell.</li><li><code>LC_ALL=C</code></li><li><code>APP_ENV</code>: giữ giá trị <code>APP_ENV</code> hiện tại nếu đã đặt và khác rỗng; nếu chưa đặt hoặc rỗng thì dùng mặc định <code>production</code>.</li></ul></li><li>Mọi biến môi trường khác từ shell cha không được lọt sang tiến trình con.</li></ol><p>Ví dụ chạy thử:</p><pre>SECRET_TOKEN=GIA-DE-TAP APP_ENV=staging ./bai.sh ./xu-ly-anh.sh \"anh ky yeu.jpg\"</pre><p>Kết quả mong đợi:</p><pre>APP_ENV=staging\nLC_ALL=C\nSECRET_TOKEN=unset\nDEBUG=unset\nARG1=anh ky yeu.jpg</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Start with env -i and supply only the required settings.|||Dùng `env -i` để xoá sạch môi trường cũ thay vì gỡ lẻ từng biến bằng `env -u`, và dùng khai triển tham số `${APP_ENV:-production}` cho giá trị mặc định.",
+        "Pass the command and its arguments using quoted @.|||Cuối lệnh `env -i`, truyền `\"$@\"` (có dấu nháy kép) để giữ nguyên tên lệnh và mọi tham số kể cả tham số chứa dấu cách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-83-write-a-clean-environment-runner-scr.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > xu-ly-anh.sh\n#!/usr/bin/env bash\nprintf 'APP_ENV=%s\\n' \"${APP_ENV-unset}\"\nprintf 'LC_ALL=%s\\n' \"${LC_ALL-unset}\"\nprintf 'SECRET_TOKEN=%s\\n' \"${SECRET_TOKEN-unset}\"\nprintf 'DEBUG=%s\\n' \"${DEBUG-unset}\"\nprintf 'ARG1=%s\\n' \"${1-}\"\nEOF\nchmod +x xu-ly-anh.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-83-write-a-clean-environment-runner-scr.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x).\"\n  exit 1\nfi\n\nkiem_dir=\"./.kiem_b4_tmp\"\ntrap 'rm -rf \"$kiem_dir\"' EXIT\nmkdir -p \"$kiem_dir\"\n\ncat <<'EOF' > \"$kiem_dir/probe.sh\"\n#!/usr/bin/env bash\ntr 'a' 'a' </dev/null >/dev/null 2>&1 || exit 99\nprintf 'APP_ENV=%s\\n' \"${APP_ENV-unset}\"\nprintf 'LC_ALL=%s\\n' \"${LC_ALL-unset}\"\nprintf 'SECRET_TOKEN=%s\\n' \"${SECRET_TOKEN-unset}\"\nprintf 'EXTRA_LEAK=%s\\n' \"${EXTRA_LEAK-unset}\"\nprintf 'ARGC=%s\\n' \"$#\"\nprintf 'ARG1=%s\\n' \"${1-}\"\nprintf 'ARG2=%s\\n' \"${2-}\"\nEOF\nchmod +x \"$kiem_dir/probe.sh\"\n\nloi=0\n\nif ./bai.sh > \"$kiem_dir/out0\" 2> \"$kiem_dir/err0\"; then\n  echo \"Khi không truyền tham số, bai.sh phải thoát mã khác 0.\"\n  loi=1\nelif [ ! -s \"$kiem_dir/err0\" ]; then\n  echo \"Khi thiếu tham số, bai.sh cần in thông báo lỗi ra stderr.\"\n  loi=1\nfi\n\nif ! SECRET_TOKEN=\"KHOA-GIA-DE-TAP\" EXTRA_LEAK=\"lo-roi\" DEBUG=\"1\" APP_ENV=\"staging\" \\\n    ./bai.sh \"$kiem_dir/probe.sh\" \"anh du lich 01.jpg\" \"thu muc/goc\" > \"$kiem_dir/out1\" 2> \"$kiem_dir/err1\"; then\n  echo \"bai.sh chạy thất bại với bộ dữ liệu hợp lệ có dấu cách trong tham số.\"\n  loi=1\nelse\n  printf 'APP_ENV=staging\\nLC_ALL=C\\nSECRET_TOKEN=unset\\nEXTRA_LEAK=unset\\nARGC=2\\nARG1=anh du lich 01.jpg\\nARG2=thu muc/goc\\n' > \"$kiem_dir/exp1\"\n  if ! cmp -s \"$kiem_dir/out1\" \"$kiem_dir/exp1\"; then\n    if grep -q 'SECRET_TOKEN=KHOA-GIA-DE-TAP' \"$kiem_dir/out1\" || grep -q 'EXTRA_LEAK=lo-roi' \"$kiem_dir/out1\"; then\n      echo \"Biến môi trường từ shell cha vẫn bị rò rỉ sang tiến trình con (cần dùng env -i).\"\n    elif ! grep -q '^ARGC=2$' \"$kiem_dir/out1\"; then\n      echo \"Tham số có dấu cách bị tách sai (cần bọc \\\"\\$@\\\").\"\n    else\n      echo \"Kết quả ca kiểm tra có APP_ENV=staging chưa đúng yêu cầu.\"\n    fi\n    loi=1\n  fi\nfi\n\nif ! env -u APP_ENV SECRET_TOKEN=\"GIA-DE-TAP\" ./bai.sh \"$kiem_dir/probe.sh\" \"\" > \"$kiem_dir/out2\" 2> \"$kiem_dir/err2\"; then\n  echo \"bai.sh chạy thất bại khi APP_ENV chưa được đặt.\"\n  loi=1\nelse\n  printf 'APP_ENV=production\\nLC_ALL=C\\nSECRET_TOKEN=unset\\nEXTRA_LEAK=unset\\nARGC=1\\nARG1=\\nARG2=\\n' > \"$kiem_dir/exp2\"\n  if ! cmp -s \"$kiem_dir/out2\" \"$kiem_dir/exp2\"; then\n    echo \"Khi APP_ENV chưa đặt hoặc rỗng, tiến trình con phải nhận APP_ENV=production và giữ nguyên tham số rỗng.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo script bai.sh dùng env -i để xoá sạch môi trường cũ rồi chỉ cấp 3 biến được phép\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ]; then\n  echo \"Cach dung: $0 <lenh> [tham-so...]\" >&2\n  exit 1\nfi\n\nenv -i \\\n  PATH=\"$PATH\" \\\n  LC_ALL=\"C\" \\\n  APP_ENV=\"${APP_ENV:-production}\" \\\n  \"$@\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Removing selected variables can leave unexpected secrets behind. An explicit environment limits inheritance and preserves arguments containing spaces.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ]; then\n  echo \"Cach dung: $0 &lt;lenh&gt; [tham-so...]\" &gt;&amp;2\n  exit 1\nfi\n\nenv -i \\\n  PATH=\"$PATH\" \\\n  LC_ALL=\"C\" \\\n  APP_ENV=\"${APP_ENV:-production}\" \\\n  \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>env -u</code> chỉ gỡ từng biến được liệt kê (danh sách chặn), nên bất kỳ biến nhạy cảm nào khác trong shell vẫn bị tiến trình con thừa kế. <code>env -i</code> bắt đầu từ môi trường rỗng hoàn toàn và chỉ cho phép đúng những biến bạn truyền vào (danh sách cho phép). Bọc <code>\"$@\"</code> trong dấu nháy kép giúp giữ nguyên tham số chứa dấu cách và tham số rỗng.</p><pre># Tạo script bai.sh dùng env -i để xoá sạch môi trường cũ rồi chỉ cấp 3 biến được phép\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ]; then\n  echo \"Cach dung: $0 &lt;lenh&gt; [tham-so...]\" &gt;&amp;2\n  exit 1\nfi\n\nenv -i \\\n  PATH=\"$PATH\" \\\n  LC_ALL=\"C\" \\\n  APP_ENV=\"${APP_ENV:-production}\" \\\n  \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.3 Audit a leaked secret in git history and isolate it in .secrets",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "git",
+        "grep",
+        "head",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A teammate once put <code>OPENAI_API_KEY</code> into <code>dotfiles/bashrc</code> and committed it to git. Even though a later commit deleted that line from <code>bashrc</code>, the old key still lives in git history.</p><p>Complete the remediation workflow:</p><ol><li>Search the git history of <code>dotfiles</code> (<code>git -C dotfiles log -p</code>) to find the leaked <code>KHOA-GIA-CU-…</code> key value, and write <b>only that key value</b> (a single line, without <code>OPENAI_API_KEY=</code>) to <code>khoa-da-lo.txt</code> in the current directory so it can be rotated.</li><li>Create <code>dotfiles/.secrets</code> with mode <code>600</code> (<code>-rw-------</code>, preferably via <code>install -m 600 /dev/null dotfiles/.secrets</code>) containing this single line for the rotated key:<pre>   export OPENAI_API_KEY=KHOA-GIA-MOI-02</pre></li><li>Add <code>.secrets</code> to <code>dotfiles/.gitignore</code> so git ignores the secrets file.</li><li>Append the safe sourcing line to <code>dotfiles/bashrc</code> (relative to the <code>dotfiles</code> directory):<pre>   [ -r ./.secrets ] &amp;&amp; . ./.secrets</pre></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một thành viên từng đưa <code>OPENAI_API_KEY</code> vào <code>dotfiles/bashrc</code> rồi commit lên git. Dù commit sau đã xoá dòng đó khỏi <code>bashrc</code>, khoá cũ vẫn còn nguyên trong lịch sử git.</p><p>Hãy xử lý trọn quy trình phòng chống rò rỉ bí mật:</p><ol><li>Tìm trong lịch sử git của thư mục <code>dotfiles</code> (<code>git -C dotfiles log -p</code>) giá trị khoá <code>KHOA-GIA-CU-…</code> đã bị lộ, và ghi <b>đúng giá trị khoá đó</b> (một dòng duy nhất, không kèm <code>OPENAI_API_KEY=</code>) vào tệp <code>khoa-da-lo.txt</code> ở thư mục hiện tại để đối chiếu trong thư mục tập.</li><li>Tạo tệp <code>dotfiles/.secrets</code> với quyền <code>600</code> (<code>-rw-------</code>, khuyên dùng <code>install -m 600 /dev/null dotfiles/.secrets</code>) chứa đúng một dòng cho khoá mới đã xoay:<pre>   export OPENAI_API_KEY=KHOA-GIA-MOI-02</pre></li><li>Thêm dòng <code>.secrets</code> vào tệp <code>dotfiles/.gitignore</code> để git không bao giờ theo dõi tệp bí mật này.</li><li>Thêm vào cuối tệp <code>dotfiles/bashrc</code> dòng nạp tệp <code>.secrets</code> khi tệp đó đọc được (tính từ thư mục <code>dotfiles</code>):<pre>   [ -r ./.secrets ] &amp;&amp; . ./.secrets</pre></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the patch history for the old training key.|||Dùng `git -C dotfiles log -p | grep -Eo 'KHOA-GIA-CU-[0-9]+'` để lọc đúng chuỗi khoá từ lịch sử commit (vì `dotfiles/bashrc` hiện tại không còn chứa nó).",
+        "Create the private file with mode 600 first, then append the ignore rule and conditional loader.|||Tạo `dotfiles/.secrets` bằng `install -m 600 /dev/null dotfiles/.secrets`, ghi dòng `export OPENAI_API_KEY=...` vào đó, rồi dùng `>>` để nối thêm vào `dotfiles/.gitignore` và `dotfiles/bashrc`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-83-audit-a-leaked-secret-in-git-history.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p dotfiles\ngit -C dotfiles init -q\ngit -C dotfiles config user.name \"An\"\ngit -C dotfiles config user.email \"an@labflow.local\"\n\ncat <<'EOF' > dotfiles/bashrc\nexport EDITOR=nano\nexport OPENAI_API_KEY=KHOA-GIA-CU-01\nEOF\ngit -C dotfiles add bashrc\ngit -C dotfiles commit -q -m \"Them cau hinh shell ban dau\"\n\ncat <<'EOF' > dotfiles/bashrc\nexport EDITOR=nano\nEOF\ngit -C dotfiles add bashrc\ngit -C dotfiles commit -q -m \"Xoa khoa API khoi bashrc\"\n\ncat <<'EOF' > dotfiles/.gitignore\n*.swp\nEOF\ngit -C dotfiles add .gitignore\ngit -C dotfiles commit -q -m \"Them gitignore\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-83-audit-a-leaked-secret-in-git-history.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\n\nif [ ! -f khoa-da-lo.txt ]; then\n  echo \"Chưa có tệp khoa-da-lo.txt.\"\n  loi=1\nelse\n  so_dong=$(wc -l < khoa-da-lo.txt | tr -d ' ')\n  gia_tri=$(head -n 1 khoa-da-lo.txt | tr -d '\\r')\n  if [ \"$so_dong\" -ne 1 ] || [ \"$gia_tri\" != \"KHOA-GIA-CU-01\" ]; then\n    echo \"Tệp khoa-da-lo.txt chưa chứa đúng một dòng là giá trị khoá bị lộ trong lịch sử git.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f dotfiles/.secrets ]; then\n  echo \"Chưa tạo tệp dotfiles/.secrets.\"\n  loi=1\nelse\n  perm=$(ls -l dotfiles/.secrets | awk '{print substr($1, 1, 10)}')\n  if [ \"$perm\" != \"-rw-------\" ]; then\n    echo \"Quyền tệp dotfiles/.secrets phải là 600 (hiện là $perm).\"\n    loi=1\n  fi\nfi\n\nif ! git -C dotfiles check-ignore -q .secrets; then\n  echo \"Tệp .secrets chưa bị bỏ qua bởi dotfiles/.gitignore.\"\n  loi=1\nfi\n\nif [ ! -f dotfiles/bashrc ]; then\n  echo \"Không tìm thấy tệp dotfiles/bashrc.\"\n  loi=1\nelse\n  kq=$(env -u OPENAI_API_KEY bash -c 'cd dotfiles && . ./bashrc && printenv OPENAI_API_KEY' 2>/dev/null || true)\n  if [ \"$kq\" != \"KHOA-GIA-MOI-02\" ]; then\n    echo \"Nạp dotfiles/bashrc chưa xuất được giá trị OPENAI_API_KEY mới từ dotfiles/.secrets.\"\n    loi=1\n  fi\n  if grep -q 'KHOA-GIA-MOI-02' dotfiles/bashrc; then\n    echo \"Không được viết trực tiếp khoá bí mật vào dotfiles/bashrc; hãy để trong dotfiles/.secrets.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Truy vết khoá đã lộ trong lịch sử commit (dù bản hiện tại đã xoá)\ngit -C dotfiles log -p | grep -Eo 'KHOA-GIA-CU-[0-9]+' | head -n 1 > khoa-da-lo.txt\n\n# 2. Tạo tệp .secrets với quyền 600 ngay từ đầu và ghi khoá mới đã xoay\ninstall -m 600 /dev/null dotfiles/.secrets\necho 'export OPENAI_API_KEY=KHOA-GIA-MOI-02' >> dotfiles/.secrets\n\n# 3. Đảm bảo git bỏ qua .secrets\necho '.secrets' >> dotfiles/.gitignore\n\n# 4. Nạp an toàn từ bashrc nếu tệp .secrets tồn tại và đọc được\necho '[ -r ./.secrets ] && . ./.secrets' >> dotfiles/bashrc\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Removing a line from the latest revision leaves older copies in history. The exercise isolates the replacement value. A real leaked credential must also be revoked.</p><pre>git -C dotfiles log -p | grep -Eo 'KHOA-GIA-CU-[0-9]+' | head -n 1 &gt; khoa-da-lo.txt\n\ninstall -m 600 /dev/null dotfiles/.secrets\necho 'export OPENAI_API_KEY=KHOA-GIA-MOI-02' &gt;&gt; dotfiles/.secrets\n\necho '.secrets' &gt;&gt; dotfiles/.gitignore\n\necho '[ -r ./.secrets ] &amp;&amp; . ./.secrets' &gt;&gt; dotfiles/bashrc</pre>",
+      "solutionExplanationHtmlVi": "<p>Xoá một dòng ở commit sau không xoá bí mật khỏi lịch sử git; <code>git log -p</code> vẫn hiện nguyên giá trị cũ, vì vậy thứ tự đúng khi lộ khoá là xoay khoá (rotate) trước. Để phòng ngừa, tách bí mật sang tệp <code>.secrets</code> tạo sẵn bằng <code>install -m 600</code>, thêm <code>.secrets</code> vào <code>.gitignore</code>, và nạp lại từ <code>bashrc</code> khi tệp đọc được.</p><pre># 1. Truy vết khoá đã lộ trong lịch sử commit (dù bản hiện tại đã xoá)\ngit -C dotfiles log -p | grep -Eo 'KHOA-GIA-CU-[0-9]+' | head -n 1 &gt; khoa-da-lo.txt\n\n# 2. Tạo tệp .secrets với quyền 600 ngay từ đầu và ghi khoá mới đã xoay\ninstall -m 600 /dev/null dotfiles/.secrets\necho 'export OPENAI_API_KEY=KHOA-GIA-MOI-02' &gt;&gt; dotfiles/.secrets\n\n# 3. Đảm bảo git bỏ qua .secrets\necho '.secrets' &gt;&gt; dotfiles/.gitignore\n\n# 4. Nạp an toàn từ bashrc nếu tệp .secrets tồn tại và đọc được\necho '[ -r ./.secrets ] &amp;&amp; . ./.secrets' &gt;&gt; dotfiles/bashrc</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 8.3 An unquoted assignment in a sourced file",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "echo",
+        "parameter expansion",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'LF_PASS=GIA DE-TAP\\nLF_PORT=8080\\n' &gt; app.env\n. ./app.env 2&gt;/dev/null\necho \"exit=$?\"\necho \"PASS=[${LF_PASS-unset}] PORT=[${LF_PORT-unset}]\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'LF_PASS=GIA DE-TAP\\nLF_PORT=8080\\n' &gt; app.env\n. ./app.env 2&gt;/dev/null\necho \"exit=$?\"\necho \"PASS=[${LF_PASS-unset}] PORT=[${LF_PORT-unset}]\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 8.3 An unquoted assignment in a sourced file\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print (when line 1 of app.env has an unquoted space)?Đoạn lệnh sau sẽ in ra gì (khi dòng 1 trong app.env có dấu cách mà không bọc dấu nháy)?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nexit=0\nPASS=[unset] PORT=[8080]\n\nThe space turns the first line into a temporary assignment followed by a command. That missing command fails, but the successful port assignment determines the final status.\n\nKhi đọc dòng `LF_PASS=GIA DE-TAP`, bash hiểu là đặt tiền tố tạm `LF_PASS=GIA` để chạy lệnh tên `DE-TAP`; lệnh này không tồn tại nên thất bại và `LF_PASS` không hề được gán vào shell cha (`unset`). Sau đó bash vẫn chạy tiếp dòng `LF_PORT=8080` thành công, và lệnh `.` trả về mã thoát của dòng cuối cùng (`exit=0`), che khuất lỗi ở dòng đầu.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>exit=0\nPASS=[unset] PORT=[8080]</pre><p>The space turns the first line into a temporary assignment followed by a command. That missing command fails, but the successful port assignment determines the final status.</p>",
+      "solutionExplanationHtmlVi": "<pre>exit=0\nPASS=[unset] PORT=[8080]</pre><p>Khi đọc dòng <code>LF_PASS=GIA DE-TAP</code>, bash hiểu là đặt tiền tố tạm <code>LF_PASS=GIA</code> để chạy lệnh tên <code>DE-TAP</code>; lệnh này không tồn tại nên thất bại và <code>LF_PASS</code> không hề được gán vào shell cha (<code>unset</code>). Sau đó bash vẫn chạy tiếp dòng <code>LF_PORT=8080</code> thành công, và lệnh <code>.</code> trả về mã thoát của dòng cuối cùng (<code>exit=0</code>), che khuất lỗi ở dòng đầu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print (when line 1 of <code>app.env</code> has an unquoted space)?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau sẽ in ra gì (khi dòng 1 trong <code>app.env</code> có dấu cách mà không bọc dấu nháy)?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>exit=0\nPASS=[GIA] PORT=[8080]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>exit=127\nPASS=[unset] PORT=[unset]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>exit=0\nPASS=[GIA DE-TAP] PORT=[8080]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>exit=0\nPASS=[unset] PORT=[8080]</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The space turns the first line into a temporary assignment followed by a command. That missing command fails, but the successful port assignment determines the final status.</p><p><i>VI: Khi đọc dòng <code>LF_PASS=GIA DE-TAP</code>, bash hiểu là đặt tiền tố tạm <code>LF_PASS=GIA</code> để chạy lệnh tên <code>DE-TAP</code>; lệnh này không tồn tại nên thất bại và <code>LF_PASS</code> không hề được gán vào shell cha (<code>unset</code>). Sau đó bash vẫn chạy tiếp dòng <code>LF_PORT=8080</code> thành công, và lệnh <code>.</code> trả về mã thoát của dòng cuối cùng (<code>exit=0</code>), che khuất lỗi ở dòng đầu.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 8.3 Write a safe .env deployment launcher for the orders service",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "set",
+        "cat",
+        "bash",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-8-3-bien-moi-truong-bi-mat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>orders</b> service operations team hit three deployment incidents in a row: a <code>.env</code> file left at <code>644</code> exposed credentials; an unquoted space on line 1 made <code>. ./.env</code> still exit <code>0</code> while leaving <code>DB_URL</code> empty; and <code>DEBUG=1</code> from the deployer's shell leaked into production.</p><p>Write a script <code>bai.sh</code> (with <code>#!/usr/bin/env bash</code> and executable permission <code>chmod +x bai.sh</code>) as a safe service launcher:</p><pre>./bai.sh &lt;env-file&gt; &lt;service-cmd&gt; [args...]</pre><p>Requirements:</p><ol><li>Check that at least 2 arguments are provided (<code>$# -lt 2</code>) and <code>&lt;env-file&gt;</code> is a readable regular file (<code>-f</code> and <code>-r</code>). Otherwise print an error to <code>stderr</code> and exit non-zero.</li><li>Check that <code>&lt;env-file&gt;</code> has exact mode <code>600</code> (<code>-rw-------</code>). Otherwise print an error to <code>stderr</code> and exit non-zero without starting the service.</li><li>Load <code>&lt;env-file&gt;</code> with <code>set -a</code>, <code>.</code>, <code>set +a</code> (handling both bare filenames like <code>mau.env</code> with no <code>/</code> and paths containing spaces).</li><li>After loading, verify that <code>DB_URL</code>, <code>API_KEY</code>, and <code>PORT</code> are all set and non-empty, and that <code>PORT</code> contains digits (<code>0-9</code>) only. Otherwise print an error to <code>stderr</code> and exit non-zero without starting the service.</li><li>Run <code>&lt;service-cmd&gt;</code> with any optional <code>[args...]</code> using the loaded variables while stripping <code>DEBUG</code> via <code>env -u DEBUG</code>. Do not enable <code>set -x</code> (never leak <code>API_KEY</code> to <code>stdout</code> or <code>stderr</code>).</li></ol><p>Example test run using the provided fixtures (<code>mau.env</code> and <code>./dich-vu.sh</code>):</p><pre>DEBUG=1 ./bai.sh mau.env ./dich-vu.sh</pre><p>Expected output:</p><pre>DB_URL=postgres://nguoi-gia:GIA DE TAP@db.local:5432/orders\nPORT=8080\nAPI_KEY_SET=yes\nDEBUG=unset</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đội vận hành dịch vụ <b>đơn hàng</b> gặp ba sự cố liên tiếp khi triển khai: tệp <code>.env</code> bị đặt quyền <code>644</code> làm lộ mật khẩu; một dòng có dấu cách quên bọc nháy khiến <code>. ./.env</code> vẫn trả về mã thoát <code>0</code> dù <code>DB_URL</code> bị rỗng; và biến <code>DEBUG=1</code> từ shell của kỹ sư triển khai bị lọt vào dịch vụ sản xuất.</p><p>Hãy viết script <code>bai.sh</code> (có <code>#!/usr/bin/env bash</code> và quyền thực thi <code>chmod +x bai.sh</code>) làm trình khởi chạy an toàn:</p><pre>./bai.sh &lt;tep-env&gt; &lt;lenh-dich-vu&gt; [tham-so...]</pre><p>Yêu cầu:</p><ol><li>Kiểm tra có ít nhất 2 tham số (<code>$# -lt 2</code>) và <code>&lt;tep-env&gt;</code> là tệp thường đọc được (<code>-f</code> và <code>-r</code>). Nếu sai, in lỗi ra <code>stderr</code> và thoát mã khác <code>0</code>.</li><li>Kiểm tra quyền của <code>&lt;tep-env&gt;</code> phải là đúng <code>600</code> (<code>-rw-------</code>). Nếu khác, in lỗi ra <code>stderr</code> và thoát mã khác <code>0</code> (không chạy dịch vụ).</li><li>Nạp <code>&lt;tep-env&gt;</code> bằng <code>set -a</code>, <code>.</code>, <code>set +a</code> (chạy đúng với cả tên tệp không chứa dấu <code>/</code> như <code>mau.env</code> lẫn đường dẫn có dấu cách).</li><li>Sau khi nạp, kiểm tra cả 3 biến bắt buộc <code>DB_URL</code>, <code>API_KEY</code>, <code>PORT</code> đều đã có giá trị khác rỗng, và <code>PORT</code> chỉ gồm chữ số (<code>0-9</code>). Nếu thiếu hoặc sai, in lỗi ra <code>stderr</code> và thoát mã khác <code>0</code> (không chạy dịch vụ).</li><li>Chạy <code>&lt;lenh-dich-vu&gt;</code> cùng các <code>[tham-so...]</code> (nếu có) với các biến vừa nạp, đồng thời gỡ bỏ biến <code>DEBUG</code> bằng <code>env -u DEBUG</code>. Không bật <code>set -x</code> (không được để lộ giá trị <code>API_KEY</code> ra <code>stdout</code> hay <code>stderr</code>).</li></ol><p>Ví dụ chạy thử với dữ liệu mẫu có sẵn (<code>mau.env</code> và <code>./dich-vu.sh</code>):</p><pre>DEBUG=1 ./bai.sh mau.env ./dich-vu.sh</pre><p>Kết quả mong đợi:</p><pre>DB_URL=postgres://nguoi-gia:GIA DE TAP@db.local:5432/orders\nPORT=8080\nAPI_KEY_SET=yes\nDEBUG=unset</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check file access and permissions before sourcing.|||Lấy chuỗi quyền di động trên cả Mac và Linux bằng `ls -l \"$env_file\" | awk '{print substr($1, 1, 10)}'`. Nếu tên tệp không chứa dấu `/`, hãy thêm `./` ở trước khi gọi lệnh `.` để bash không tìm trong `PATH`.",
+        "Validate required values and the numeric port. Pass the remaining arguments without DEBUG.|||Sau khi `set -a; . \"$duong_dan\"; set +a`, dùng `: \"${DB_URL:?Thieu DB_URL}\"` (tương tự cho `API_KEY`, `PORT`) và `case \"$PORT\" in *[!0-9]*) ...` để kiểm tra. Chú ý kiểm tra `[ \"$#\" -gt 0 ]` trước khi truyền `\"$@\"` cho `env -u DEBUG` để chạy an toàn trên bash 3.2 với `set -u`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-83-write-a-safe-env-deployment-launcher.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ninstall -m 600 /dev/null mau.env\ncat <<'EOF' > mau.env\n# Cau hinh dich vu don hang\nDB_URL=\"postgres://nguoi-gia:GIA DE TAP@db.local:5432/orders\"\nAPI_KEY=\"KHOA-GIA-DE-TAP-01\"\nPORT=8080\nEOF\n\ncat <<'EOF' > dich-vu.sh\n#!/usr/bin/env bash\nprintf 'DB_URL=%s\\nPORT=%s\\nAPI_KEY_SET=%s\\nDEBUG=%s\\n' \\\n  \"${DB_URL-unset}\" \"${PORT-unset}\" \"${API_KEY:+yes}\" \"${DEBUG-unset}\"\nEOF\nchmod +x dich-vu.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-83-write-a-safe-env-deployment-launcher.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x).\"\n  exit 1\nfi\n\nkiem_dir=\"./.kiem_b6_tmp\"\ntrap 'rm -rf \"$kiem_dir\"' EXIT\nmkdir -p \"$kiem_dir/cau hinh moi\"\n\ncat <<EOF > \"$kiem_dir/probe.sh\"\n#!/usr/bin/env bash\nprintf 'RAN=1\\nDB_URL=%s\\nAPI_KEY=%s\\nPORT=%s\\nDEBUG=%s\\nARG1=%s\\n' \"\\${DB_URL-unset}\" \"\\${API_KEY-unset}\" \"\\${PORT-unset}\" \"\\${DEBUG-unset}\" \"\\${1-}\" > \"$kiem_dir/probe.out\"\nEOF\nchmod +x \"$kiem_dir/probe.sh\"\n\nloi=0\n\n# Ca 1: Thiếu tham số\nif ./bai.sh > \"$kiem_dir/o1\" 2> \"$kiem_dir/e1\"; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát mã khác 0.\"\n  loi=1\nfi\nif ./bai.sh mau.env > \"$kiem_dir/o1b\" 2> \"$kiem_dir/e1b\"; then\n  echo \"Khi chỉ truyền 1 tham số, bai.sh phải thoát mã khác 0.\"\n  loi=1\nfi\n\n# Ca 2: Đường dẫn có dấu cách, giá trị có dấu cách, gỡ DEBUG, không lộ API_KEY\nenv_ok=\"$kiem_dir/cau hinh moi/prod.env\"\ninstall -m 600 /dev/null \"$env_ok\"\ncat <<'EOF' > \"$env_ok\"\nDB_URL=\"postgres://nguoi-gia:GIA DE TAP@db.local:5432/orders\"\nAPI_KEY=\"KHOA-GIA-DE-TAP-99\"\nPORT=9090\nEOF\n\nrm -f \"$kiem_dir/probe.out\"\nif ! env -u DB_URL -u API_KEY -u PORT DEBUG=1 \\\n    ./bai.sh \"$env_ok\" \"$kiem_dir/probe.sh\" \"don hang 01\" > \"$kiem_dir/o2\" 2> \"$kiem_dir/e2\"; then\n  echo \"bai.sh chạy thất bại với tệp .env hợp lệ nằm trong đường dẫn có dấu cách.\"\n  loi=1\nelse\n  printf 'RAN=1\\nDB_URL=postgres://nguoi-gia:GIA DE TAP@db.local:5432/orders\\nAPI_KEY=KHOA-GIA-DE-TAP-99\\nPORT=9090\\nDEBUG=unset\\nARG1=don hang 01\\n' > \"$kiem_dir/exp2.txt\"\n  if [ ! -f \"$kiem_dir/probe.out\" ] || ! cmp -s \"$kiem_dir/probe.out\" \"$kiem_dir/exp2.txt\"; then\n    if [ -f \"$kiem_dir/probe.out\" ] && grep -q '^DEBUG=1$' \"$kiem_dir/probe.out\"; then\n      echo \"Biến DEBUG vẫn bị lọt sang dịch vụ con (cần dùng env -u DEBUG).\"\n    elif [ -f \"$kiem_dir/probe.out\" ] && grep -q '^DB_URL=unset$' \"$kiem_dir/probe.out\"; then\n      echo \"Các biến trong tệp .env chưa được export sang dịch vụ con (cần set -a).\"\n    else\n      echo \"Dịch vụ con chưa nhận đủ giá trị cấu hình hoặc tham số có dấu cách bị tách sai.\"\n    fi\n    loi=1\n  fi\n  if grep -q 'KHOA-GIA-DE-TAP-99' \"$kiem_dir/e2\" || grep -q 'KHOA-GIA-DE-TAP-99' \"$kiem_dir/o2\"; then\n    echo \"Giá trị API_KEY bị lộ ra đầu ra hoặc stderr (không được bật set -x).\"\n    loi=1\n  fi\nfi\n\n# Ca 3: Tệp .env quyền 644 phải bị từ chối\nenv_644=\"$kiem_dir/loose.env\"\ncp \"$env_ok\" \"$env_644\"\nchmod 644 \"$env_644\"\nrm -f \"$kiem_dir/probe.out\"\nif env -u DB_URL -u API_KEY -u PORT \\\n    ./bai.sh \"$env_644\" \"$kiem_dir/probe.sh\" > \"$kiem_dir/o3\" 2> \"$kiem_dir/e3\"; then\n  echo \"bai.sh phải từ chối tệp .env có quyền 644 (không phải 600).\"\n  loi=1\nelif [ -f \"$kiem_dir/probe.out\" ]; then\n  echo \"Tệp .env sai quyền nhưng dịch vụ vẫn bị khởi chạy.\"\n  loi=1\nfi\n\n# Ca 4: Tệp .env rỗng quyền 600 phải bị từ chối\nenv_empty=\"$kiem_dir/empty.env\"\ninstall -m 600 /dev/null \"$env_empty\"\nrm -f \"$kiem_dir/probe.out\"\nif env -u DB_URL -u API_KEY -u PORT \\\n    ./bai.sh \"$env_empty\" \"$kiem_dir/probe.sh\" > \"$kiem_dir/o4\" 2> \"$kiem_dir/e4\"; then\n  echo \"bai.sh phải thoát khác 0 khi tệp .env rỗng (thiếu biến bắt buộc).\"\n  loi=1\nelif [ -f \"$kiem_dir/probe.out\" ]; then\n  echo \"Tệp .env rỗng nhưng dịch vụ vẫn bị khởi chạy.\"\n  loi=1\nfi\n\n# Ca 5: Tệp .env có dòng đầu hỏng do dấu cách không bọc nháy, dòng cuối hợp lệ (bẫy exit=0)\nenv_bad=\"$kiem_dir/broken.env\"\ninstall -m 600 /dev/null \"$env_bad\"\ncat <<'EOF' > \"$env_bad\"\nDB_URL=postgres://nguoi-gia:GIA DE TAP@db.local/orders\nAPI_KEY=\"KHOA-GIA-DE-TAP\"\nPORT=8080\nEOF\nrm -f \"$kiem_dir/probe.out\"\nif env -u DB_URL -u API_KEY -u PORT \\\n    ./bai.sh \"$env_bad\" \"$kiem_dir/probe.sh\" > \"$kiem_dir/o5\" 2> \"$kiem_dir/e5\"; then\n  echo \"bai.sh chưa bắt được lỗi biến bắt buộc bị thiếu khi dòng đầu tệp .env gặp lỗi cú pháp.\"\n  loi=1\nelif [ -f \"$kiem_dir/probe.out\" ]; then\n  echo \"Tệp .env bị lỗi biến DB_URL nhưng dịch vụ vẫn bị khởi chạy.\"\n  loi=1\nfi\n\n# Ca 6: PORT không chỉ gồm chữ số\nenv_badport=\"$kiem_dir/badport.env\"\ninstall -m 600 /dev/null \"$env_badport\"\ncat <<'EOF' > \"$env_badport\"\nDB_URL=\"postgres://nguoi-gia:GIA-DE-TAP@db.local/orders\"\nAPI_KEY=\"KHOA-GIA-DE-TAP\"\nPORT=tam-muoi\nEOF\nrm -f \"$kiem_dir/probe.out\"\nif env -u DB_URL -u API_KEY -u PORT \\\n    ./bai.sh \"$env_badport\" \"$kiem_dir/probe.sh\" > \"$kiem_dir/o6\" 2> \"$kiem_dir/e6\"; then\n  echo \"bai.sh phải từ chối khi PORT không chỉ gồm chữ số.\"\n  loi=1\nelif [ -f \"$kiem_dir/probe.out\" ]; then\n  echo \"PORT không hợp lệ nhưng dịch vụ vẫn bị khởi chạy.\"\n  loi=1\nfi\n\n# Ca 7: Tên tệp không chứa dấu / và không truyền tham số phụ\nrm -f \"$kiem_dir/probe.out\"\nif ! env -u DB_URL -u API_KEY -u PORT DEBUG=1 \\\n    ./bai.sh mau.env \"$kiem_dir/probe.sh\" > \"$kiem_dir/o7\" 2> \"$kiem_dir/e7\"; then\n  echo \"bai.sh chạy thất bại khi tên tệp .env không có dấu / (ví dụ mau.env) hoặc không có tham số phụ.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo script bai.sh kiểm tra quyền 600, nạp .env bằng set -a, kiểm tra biến bắt buộc và gỡ DEBUG\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ]; then\n  echo \"Cach dung: $0 <tep-env> <lenh-dich-vu> [tham-so...]\" >&2\n  exit 1\nfi\n\nenv_file=$1\ncmd=$2\nshift 2\n\nif [ ! -f \"$env_file\" ] || [ ! -r \"$env_file\" ]; then\n  echo \"Khong doc duoc tep cau hinh: $env_file\" >&2\n  exit 1\nfi\n\n# Kiểm tra quyền 600 di động trên cả BSD (macOS) và GNU (Linux)\nperm=$(ls -l \"$env_file\" | awk '{print substr($1, 1, 10)}')\nif [ \"$perm\" != \"-rw-------\" ]; then\n  echo \"Quyen tep cau hinh phai la 600, hien la: $perm\" >&2\n  exit 1\nfi\n\n# Thêm ./ nếu đường dẫn không chứa dấu / để lệnh '.' không tìm trong PATH\ncase \"$env_file\" in\n  */*) source_path=$env_file ;;\n  *)   source_path=\"./$env_file\" ;;\nesac\n\nset -a\n. \"$source_path\"\nset +a\n\n# Kiểm tra tường minh các biến bắt buộc để không bị lừa bởi mã thoát 0 của lệnh '.'\n: \"${DB_URL:?Thieu bien DB_URL}\"\n: \"${API_KEY:?Thieu bien API_KEY}\"\n: \"${PORT:?Thieu bien PORT}\"\n\ncase \"$PORT\" in\n  *[!0-9]*)\n    echo \"PORT chi duoc gom chu so\" >&2\n    exit 1\n    ;;\nesac\n\n# Kiểm tra $# > 0 để tránh lỗi unbound variable của \"$@\" rỗng trên bash 3.2 khi bật set -u\nif [ \"$#\" -gt 0 ]; then\n  env -u DEBUG \"$cmd\" \"$@\"\nelse\n  env -u DEBUG \"$cmd\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The launcher checks the configuration before execution. The final status of a sourced file can hide earlier failures, so explicit validation remains necessary.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ]; then\n  echo \"Cach dung: $0 &lt;tep-env&gt; &lt;lenh-dich-vu&gt; [tham-so...]\" &gt;&amp;2\n  exit 1\nfi\n\nenv_file=$1\ncmd=$2\nshift 2\n\nif [ ! -f \"$env_file\" ] || [ ! -r \"$env_file\" ]; then\n  echo \"Khong doc duoc tep cau hinh: $env_file\" &gt;&amp;2\n  exit 1\nfi\n\nperm=$(ls -l \"$env_file\" | awk '{print substr($1, 1, 10)}')\nif [ \"$perm\" != \"-rw-------\" ]; then\n  echo \"Quyen tep cau hinh phai la 600, hien la: $perm\" &gt;&amp;2\n  exit 1\nfi\n\ncase \"$env_file\" in\n  */*) source_path=$env_file ;;\n  *)   source_path=\"./$env_file\" ;;\nesac\n\nset -a\n. \"$source_path\"\nset +a\n\n: \"${DB_URL:?Thieu bien DB_URL}\"\n: \"${API_KEY:?Thieu bien API_KEY}\"\n: \"${PORT:?Thieu bien PORT}\"\n\ncase \"$PORT\" in\n  *[!0-9]*)\n    echo \"PORT chi duoc gom chu so\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\nif [ \"$#\" -gt 0 ]; then\n  env -u DEBUG \"$cmd\" \"$@\"\nelse\n  env -u DEBUG \"$cmd\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Trình khởi chạy sản xuất cần khoá chặt bốn điểm: kiểm tra quyền tệp <code>600</code> trước khi đọc; nạp <code>.env</code> bằng <code>set -a; . \"$source_path\"; set +a</code> thay vì mẹo <code>xargs</code> vốn làm vỡ mọi giá trị chứa dấu cách; kiểm tra lại từng biến bắt buộc sau khi nạp (vì <code>.</code> chỉ trả về mã thoát của dòng cuối); và gỡ biến thừa bằng <code>env -u DEBUG</code> mà không bật <code>set -x</code> để tránh in bí mật ra log.</p><pre># Tạo script bai.sh kiểm tra quyền 600, nạp .env bằng set -a, kiểm tra biến bắt buộc và gỡ DEBUG\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ]; then\n  echo \"Cach dung: $0 &lt;tep-env&gt; &lt;lenh-dich-vu&gt; [tham-so...]\" &gt;&amp;2\n  exit 1\nfi\n\nenv_file=$1\ncmd=$2\nshift 2\n\nif [ ! -f \"$env_file\" ] || [ ! -r \"$env_file\" ]; then\n  echo \"Khong doc duoc tep cau hinh: $env_file\" &gt;&amp;2\n  exit 1\nfi\n\n# Kiểm tra quyền 600 di động trên cả BSD (macOS) và GNU (Linux)\nperm=$(ls -l \"$env_file\" | awk '{print substr($1, 1, 10)}')\nif [ \"$perm\" != \"-rw-------\" ]; then\n  echo \"Quyen tep cau hinh phai la 600, hien la: $perm\" &gt;&amp;2\n  exit 1\nfi\n\n# Thêm ./ nếu đường dẫn không chứa dấu / để lệnh '.' không tìm trong PATH\ncase \"$env_file\" in\n  */*) source_path=$env_file ;;\n  *)   source_path=\"./$env_file\" ;;\nesac\n\nset -a\n. \"$source_path\"\nset +a\n\n# Kiểm tra tường minh các biến bắt buộc để không bị lừa bởi mã thoát 0 của lệnh '.'\n: \"${DB_URL:?Thieu bien DB_URL}\"\n: \"${API_KEY:?Thieu bien API_KEY}\"\n: \"${PORT:?Thieu bien PORT}\"\n\ncase \"$PORT\" in\n  *[!0-9]*)\n    echo \"PORT chi duoc gom chu so\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\n# Kiểm tra $# &gt; 0 để tránh lỗi unbound variable của \"$@\" rỗng trên bash 3.2 khi bật set -u\nif [ \"$#\" -gt 0 ]; then\n  env -u DEBUG \"$cmd\" \"$@\"\nelse\n  env -u DEBUG \"$cmd\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

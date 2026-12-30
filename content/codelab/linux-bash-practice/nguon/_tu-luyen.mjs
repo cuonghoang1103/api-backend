@@ -85,11 +85,55 @@ function deTap(d, lang, text) {
 }
 
 function khoiDe(s) {
-  return s.split(/\x60{3}[^\n]*\n([\s\S]*?)\n[ \t]*\x60{3}/g).map((phan, i) => {
-    if (i % 2) return pre(phan);
-    const html = chu(phan.trim());
-    return html.trim() ? '<p>' + html + '</p>' : '';
-  }).join('');
+  const html = [];
+  const stack = [];
+  let doan = [];
+  function ketDoan() {
+    if (doan.length) html.push('<p>' + chu(doan.join('\n')) + '</p>');
+    doan = [];
+  }
+  function dongDanhSach() {
+    html.push('</li></' + stack.pop().tag + '>');
+  }
+  function dongHet() {
+    ketDoan();
+    while (stack.length) dongDanhSach();
+  }
+  const dong = s.split('\n');
+  for (let i = 0; i < dong.length; i++) {
+    const line = dong[i];
+    const text = line.trim();
+    if (/^\x60{3}/.test(text)) {
+      ketDoan();
+      const ma = [];
+      while (++i < dong.length && !/^\s*\x60{3}\s*$/.test(dong[i])) ma.push(dong[i]);
+      html.push(pre(ma.join('\n')));
+      continue;
+    }
+    const muc = line.match(/^(\s*)([-*]|\d+\.)\s+(.+)$/);
+    if (muc) {
+      ketDoan();
+      const cap = muc[1].length;
+      const tag = muc[2].endsWith('.') ? 'ol' : 'ul';
+      while (stack.length && stack.at(-1).cap > cap) dongDanhSach();
+      if (stack.at(-1)?.cap === cap && stack.at(-1).tag !== tag) dongDanhSach();
+      if (stack.at(-1)?.cap === cap) html.push('</li>');
+      else {
+        stack.push({ cap, tag });
+        html.push('<' + tag + '>');
+      }
+      html.push('<li>' + chu(muc[3]));
+    } else if (!text) {
+      dongHet();
+    } else if (stack.length && /^\s/.test(line)) {
+      html.push('<br>' + chu(text));
+    } else {
+      if (stack.length) dongHet();
+      doan.push(text);
+    }
+  }
+  dongHet();
+  return html.join('');
 }
 
 function chuanHoa(d, i, ds, loai, lesson) {
@@ -257,14 +301,14 @@ function baoCao(ds) {
     const sinh = nhom.filter((b) => b.du).length;
     console.log('Chương ' + chuong + ': ' + de.length + ' đề, đã dịch ' + du + ', thiếu ' +
       (de.length - du) + ', đủ ' + sinh + '/' + nhom.length + ' module');
-    for (const b of nhom.filter((b) => !b.du && chuong <= 3)) {
+    for (const b of nhom.filter((b) => !b.du)) {
       const thieu = b.danhSach.filter((e) => !e.du).map((e) => e.chung.tieuDe);
       console.log('  Bỏ qua ' + b.lesson.slug + ': ' + thieu.join(', '));
     }
   }
   const daDich = tong.filter((e) => e.du).length;
   console.log(ds.length + ' bài học, ' + tong.length + ' đề, đã dịch ' + daDich + ', còn thiếu ' + (tong.length - daDich));
-  console.log('Chờ nguồn: lnx-4-2, lnx-8-3, lnx-9-3, lnx-22-7.');
+
 }
 
 async function sinh() {
@@ -309,7 +353,7 @@ async function sinh() {
     const r = spawnSync(process.execPath, [xuat, '--track', track.slug], { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('Xuất JSON thất bại.');
   }
-  if (ds.some((b) => b.lesson.chuong <= 3 && !b.du)) process.exitCode = 1;
+  if (ds.some((b) => !b.du)) process.exitCode = 1;
 }
 
 if (process.argv[1] === import.meta.filename) {

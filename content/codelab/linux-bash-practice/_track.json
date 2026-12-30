@@ -136,6 +136,12 @@
       "description": "Luyện: 4.1 — Mô hình quyền, và rwx nghĩa là gì trên một thư mục · 10 đề"
     },
     {
+      "slug": "lnx-4-2-chmod-chown-umask",
+      "name": "4.2 — chmod, chown and umask: changing what you found",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 4.2 — chmod, chown và umask: đổi thứ bạn vừa đọc ra · 10 đề"
+    },
+    {
       "slug": "lnx-4-3-bit-dac-biet",
       "name": "4.3 — setuid, setgid and the sticky bit",
       "level": "INTERMEDIATE",
@@ -250,6 +256,12 @@
       "description": "Luyện: 8.2 — File khởi động: rốt cuộc file nào được đọc · 10 đề"
     },
     {
+      "slug": "lnx-8-3-bien-moi-truong-bi-mat",
+      "name": "8.3 — Environment variables in practice, and where secrets go",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu · 10 đề"
+    },
+    {
       "slug": "lnx-8-4-tuy-bien-shell",
       "name": "8.4 — Customising the shell: aliases, functions, prompt, history",
       "level": "INTERMEDIATE",
@@ -266,6 +278,12 @@
       "name": "9.2 — curl: the flags that matter",
       "level": "INTERMEDIATE",
       "description": "Luyện: 9.2 — curl: những cờ thật sự quan trọng · 10 đề"
+    },
+    {
+      "slug": "lnx-9-3-ssh",
+      "name": "9.3 — SSH: keys, config and tunnels",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 9.3 — SSH: khoá, file cấu hình và đường hầm · 10 đề"
     },
     {
       "slug": "lnx-9-4-scp-rsync",
@@ -602,6 +620,12 @@
       "name": "22.6 — Server logs: from error 500 to the exact line",
       "level": "INTERMEDIATE",
       "description": "Luyện: 22.6 — Log máy chủ: từ lỗi 500 về đúng dòng log · 5 đề"
+    },
+    {
+      "slug": "lnx-22-7-devtools",
+      "name": "22.7 — DevTools: is it the browser or the server?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: 22.7 — DevTools: lỗi nằm ở trình duyệt hay ở máy chủ? · 5 đề"
     }
   ]
 }

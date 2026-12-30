@@ -61,8 +61,8 @@
    "GIAI_THICH": "Trong `--itemize-changes`, vị trí 1 cho biết chiều truyền: `<` là gửi sang đầu xa, `.` là không truyền nội dung (chỉ cập nhật siêu dữ liệu như quyền `p` hay thời gian `t`), `c` là tạo cục bộ/thư mục mới, `*` là thông báo như `*deleting`. Vị trí 2 là loại đối tượng (`f` là tệp thường, `d` là thư mục). Do đó mẫu `^<f` lọc đúng cả tệp mới (`<f+++++++++`) lẫn tệp sửa nội dung (`<f.st......`, `<fc........`)."
   },
   {
-   "TEN_VI": "Sửa các lệnh `scp` và `rsync` đẩy bản phát hành qua SSH cổng 2222",
-   "TEN_EN": "Fix `scp` and `rsync` commands for deploying over SSH port 2222",
+   "TEN_VI": "Sửa lệnh scp và rsync cho hai cổng SSH",
+   "TEN_EN": "Fix scp and rsync commands for custom and default SSH ports",
    "KHO": "MEDIUM",
    "MAC": "co",
    "DE_VI": "Tệp `chuyen.sh` chứa 3 lệnh đẩy bản phát hành lên máy chủ `vps`, nhưng cả 3 lệnh đều đang viết sai cờ hoặc cú pháp. Vì bài tập chạy cục bộ không có mạng tới `vps`, bạn chỉ cần **sửa đúng tệp `chuyen.sh`** (không cần chạy nối tới máy chủ thật).\n\nYêu cầu cho từng lệnh trong `chuyen.sh`:\n1. Dùng `scp` đẩy tệp `bao-cao.txt` lên `vps` qua **cổng SSH `2222`** vào thư mục có dấu cách `/srv/my reports/`.\n2. Dùng `scp` đẩy cả thư mục `./dist` (đệ quy) lên `vps:/srv/backup/`.\n3. Dùng `rsync` với chế độ lưu trữ (`-a`) và nén (`-z`), kết nối qua **cổng SSH `2222`**, loại trừ các tệp `.env*`, để đồng bộ **nội dung** thư mục `./dist/` vào `vps:/srv/app/`.",

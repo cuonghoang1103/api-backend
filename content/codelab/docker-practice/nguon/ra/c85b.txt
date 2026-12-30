@@ -1,0 +1,12 @@
+### loi
+$ docker exec dkp-c85b-till curl -sS http://dkp-c85b-db:5432
+curl: (6) Could not resolve host: dkp-c85b-db
+$ docker ps -a --filter name=dkp-c85b --format '{{.Names}} · {{.Networks}} · {{.Status}}'
+dkp-c85b-till · dkp-c85b-lab · Up 4 seconds
+dkp-c85b-db · dkp-c85b-lab · Exited (1) 4 seconds ago
+$ docker logs dkp-c85b-db
+no space left for data
+### kiem
+$ bash check.sh
+0.0.0.0:8090 · app ready · 28252 ready
+ĐẠT

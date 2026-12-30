@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker run --label dkp.lab=c85a --name dkp-c85a-view -d --network container:dkp-c85a-svc alpine:3.20 sleep 1d
-docker exec dkp-c85a-view netstat -lnt | grep ':8123 ' > socket.txt
-cat socket.txt
+docker exec dkp-c85a-app curl -sS -m 3 "$(cat url.txt)" || true
+docker network connect dkp-c85a-shop dkp-c85a-api
+docker exec dkp-c85a-app curl -sS -m 3 "$(cat url.txt)" || true
+docker exec dkp-c85a-api netstat -lnt
+echo http://dkp-c85a-api:8090 > url.txt
+docker exec dkp-c85a-app curl -sS -m 3 "$(cat url.txt)"

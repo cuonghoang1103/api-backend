@@ -236,7 +236,7 @@ docker run --rm --net=host alpine ip -o addr | wc -l</code></pre>
 vps-1
 4
 18</div>
-<p>Reading it: without flags the hostname is the container's short ID and the container sees only its own few interfaces (loopback and one <code>eth0</code>). One flag later it reports the host's name and every interface the host has. On the course's Linux machine the same four commands printed <code>15636845bee3</code>, <code>CuongThai</code>, <code>3</code> and <code>23</code> — the numbers depend on the machine, the pattern does not. The clock is the fourth thin spot, and it is easy to see:</p>
+<p>Reading it: without flags the hostname is the container's short ID and the container sees only its own few interfaces (loopback and one <code>eth0</code>). One flag later it reports the host's name and every interface the host has. On the course's Linux machine the same four commands printed <code>15636845bee3</code>, <code>my-server</code>, <code>3</code> and <code>23</code> — the numbers depend on the machine, the pattern does not. The clock is the fourth thin spot, and it is easy to see:</p>
 <pre><code class="language-bash">docker run --rm alpine date +%H:%M:%S ; date +%H:%M:%S</code></pre>
 <div class="out">13:17:09
 20:17:09</div>
@@ -472,7 +472,7 @@ docker run --rm --net=host alpine ip -o addr | wc -l</code></pre>
 vps-1
 4
 18</div>
-<p>Đọc nó thế này: không có cờ thì tên máy là ID ngắn của container và container chỉ thấy vài giao diện mạng của riêng nó (loopback và một <code>eth0</code>). Thêm một cờ là nó báo tên của máy chủ và MỌI giao diện mạng máy chủ có. Trên máy Linux của khoá, bốn lệnh đó in <code>15636845bee3</code>, <code>CuongThai</code>, <code>3</code> và <code>23</code> — con số tuỳ máy, còn quy luật thì không đổi. Đồng hồ là chỗ mỏng thứ tư, và nhìn thấy rất dễ:</p>
+<p>Đọc nó thế này: không có cờ thì tên máy là ID ngắn của container và container chỉ thấy vài giao diện mạng của riêng nó (loopback và một <code>eth0</code>). Thêm một cờ là nó báo tên của máy chủ và MỌI giao diện mạng máy chủ có. Trên máy Linux của khoá, bốn lệnh đó in <code>15636845bee3</code>, <code>my-server</code>, <code>3</code> và <code>23</code> — con số tuỳ máy, còn quy luật thì không đổi. Đồng hồ là chỗ mỏng thứ tư, và nhìn thấy rất dễ:</p>
 <pre><code class="language-bash">docker run --rm alpine date +%H:%M:%S ; date +%H:%M:%S</code></pre>
 <div class="out">13:17:09
 20:17:09</div>

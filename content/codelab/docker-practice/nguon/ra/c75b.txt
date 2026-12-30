@@ -1,0 +1,14 @@
+### loi
+$ docker exec dkp-c75b-shop cat /data/order.csv | gzip > night.gz; echo "exit=$?"
+cat: can't open '/data/order.csv': No such file or directory
+exit=0
+$ gzip -dc night.gz | wc -c
+0
+### pipefail
+$ set -o pipefail; docker exec dkp-c75b-shop cat /data/order.csv | gzip > night.gz; echo "exit=$?"
+cat: can't open '/data/order.csv': No such file or directory
+exit=1
+### kiem
+$ bash check.sh
+3
+ĐẠT

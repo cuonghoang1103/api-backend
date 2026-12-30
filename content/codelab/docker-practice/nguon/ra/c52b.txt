@@ -1,0 +1,16 @@
+### loi
+$ cat dict/Dockerfile
+FROM alpine:3.20
+RUN --mount=type=bind,source=words.txt,target=/dict/words.txt \
+    sort /dict/words.txt > /index.txt
+CMD ["cat", "/index.txt", "/dict/words.txt"]
+$ docker run --rm dkp-c52b:dict
+bee
+moon
+cat: can't open '/dict/words.txt': No such file or directory
+### kiem
+$ bash check.sh
+ok  13.1MB
+old  16.6MB
+summary: 163804
+ĐẠT

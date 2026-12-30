@@ -1,0 +1,20 @@
+### doan
+$ docker build --progress=plain --build-arg STAMP=t2529 -t dkp-c51b:report report 2>&1 | grep -E '^#[0-9]+ (\[[0-9]|CACHED|DONE)'
+#1 DONE 0.0s
+#2 DONE 0.1s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 [1/4] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#5 DONE 0.0s
+#6 [2/4] COPY list.txt /list.txt
+#6 CACHED
+#7 [3/4] RUN sort /list.txt > /sorted.txt
+#7 DONE 0.3s
+#8 [4/4] COPY footer.txt /footer.txt
+#8 DONE 0.2s
+#9 DONE 1.5s
+### kiem
+$ bash check.sh
+rev=3 · chair lamp table
+new REV -> sort step: CACHED
+ĐẠT

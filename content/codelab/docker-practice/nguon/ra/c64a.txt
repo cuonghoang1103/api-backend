@@ -1,0 +1,18 @@
+### doc
+$ docker run --rm dkp-c64a:old
+Uid:	0	0	0	0
+CapEff:	00000000a80425fb
+NoNewPrivs:	0
+Seccomp:	2
+$ docker run --rm --cap-drop=ALL dkp-c64a:old
+Uid:	0	0	0	0
+CapEff:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+### kiem
+$ bash check.sh
+Uid:	10001	10001	10001	10001
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+ĐẠT

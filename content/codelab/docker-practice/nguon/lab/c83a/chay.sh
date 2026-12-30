@@ -1,22 +1,20 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-docker image inspect nginx:1.27-alpine >/dev/null
-docker network create --label dkp.lab=c83a dkp-c83a-net
-docker run --label dkp.lab=c83a --name dkp-c83a-client -d --network dkp-c83a-net alpine:3.20 sleep 1d
-docker run --label dkp.lab=c83a --name dkp-c83a-one -d --network dkp-c83a-net --network-alias dkp-c83a-pool alpine:3.20 sleep 1d
-docker run --label dkp.lab=c83a --name dkp-c83a-two -d --network dkp-c83a-net --network-alias dkp-c83a-pool alpine:3.20 sleep 1d
-docker run --label dkp.lab=c83a --name dkp-c83a-web -d --network dkp-c83a-net -p 127.0.0.1:28301:80 nginx:1.27-alpine
-docker exec dkp-c83a-web sh -c 'echo ready > /usr/share/nginx/html/index.html'
-for attempt in 1 2 3 4 5; do
-  if docker exec dkp-c83a-client wget -qO- -T 2 http://dkp-c83a-web:80/ >/dev/null 2>&1; then break; fi
-  sleep 1
-done
+{
+docker network create --label dkp.lab=c83a dkp-c83a-lab
+docker run -d --name dkp-c83a-blue --network dkp-c83a-lab --network-alias menu alpine:3.20 nc -lk -p 4000 -e echo blue
+docker run -d --name dkp-c83a-green --network dkp-c83a-lab --network-alias menu alpine:3.20 nc -lk -p 4000 -e echo green
+docker run -d --name dkp-c83a-desk --network dkp-c83a-lab alpine:3.20 sleep 1d
+docker run -d --name dkp-c83a-shop --network dkp-c83a-lab -p 127.0.0.1:28231:80 nginx:1.27-alpine
+sleep 1
+} >&2
 khoi doc
-chay 'docker exec dkp-c83a-client grep -c '\''nameserver 127.0.0.11'\'' /etc/resolv.conf'
-chay 'docker exec dkp-c83a-client sh -c '\''getent hosts dkp-c83a-pool | wc -l'\'''
+chay "docker inspect dkp-c83a-blue dkp-c83a-green -f '{{.Name}} {{range .NetworkSettings.Networks}}{{.Aliases}}{{end}}'"
+chay "docker exec dkp-c83a-desk sh -c 'for i in 1 2 3 4 5 6 7 8; do nc -w 2 menu 4000; done' | sort | uniq -c"
 khoi doan
-chay 'docker exec dkp-c83a-client wget -qO- -T 3 http://dkp-c83a-web:80/'
-im 'docker rm -f dkp-c83a-client dkp-c83a-one dkp-c83a-two dkp-c83a-web'
-im 'docker network rm dkp-c83a-net'
+chay "curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28231"
+chay "docker run --rm --name dkp-c83a-near --network dkp-c83a-lab nginx:1.27-alpine curl -sS -m 3 http://dkp-c83a-shop:28231"
+chay "docker run --rm --name dkp-c83a-near --network dkp-c83a-lab nginx:1.27-alpine curl -s -o /dev/null -w '%{http_code}\n' http://dkp-c83a-shop:80"
+im 'docker rm -f dkp-c83a-blue dkp-c83a-green dkp-c83a-desk dkp-c83a-shop'
+im 'docker network rm dkp-c83a-lab'
 hoc

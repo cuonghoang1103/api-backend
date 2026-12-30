@@ -1,26 +1,25 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
+{
+mkdir try && cd try
 cat > compose.yaml <<'YAML'
 name: dkp-c92b
 services:
-  say:
+  job:
     image: alpine:3.20
-    labels: {dkp.lab: c92b}
-    mem_limit: 64m
-    cpus: 0.5
-    entrypoint: ["echo"]
-    command: ["echo", "ready"]
+    labels: [dkp.lab=c92b]
+    command: sleep 2 && echo done
 networks:
   default:
-    name: dkp-c92b-net
-    labels: {dkp.lab: c92b}
+    labels: [dkp.lab=c92b]
 YAML
-docker compose -p dkp-c92b up -d --pull never --no-build
-docker wait dkp-c92b-say-1
+im 'docker compose up -d'
+sleep 1
+} >&2
 khoi loi
-chay 'docker inspect dkp-c92b-say-1 -f '\''{{.Path}} {{json .Args}}'\'''
-chay 'docker compose -p dkp-c92b logs --no-color say'
-im 'docker rm dkp-c92b-say-1'
-im 'docker network rm dkp-c92b-net'
+chay 'grep command compose.yaml'
+chay 'docker compose logs job'
+chay "docker inspect dkp-c92b-job-1 -f '{{json .Config.Cmd}} {{.State.ExitCode}}'"
+im 'docker compose down -t 1'
+cd ..
 hoc

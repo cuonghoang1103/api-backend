@@ -1,54 +1,42 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
+{
+mkdir try && cd try
 cat > compose.yaml <<'YAML'
 name: dkp-c93a
 services:
-  source:
+  db:
     image: alpine:3.20
-    labels: {dkp.lab: c93a}
-    mem_limit: 64m
-    cpus: 0.5
-    command: ["sh", "-c", "while [ ! -f /go ]; do sleep 1; done; touch /data/ready; sleep 1d"]
-    volumes: ["data:/data"]
+    labels: [dkp.lab=c93a]
+    command: ["sh", "-c", "sleep 3; exec nc -lk -p 5432 -e echo welcome"]
+  api:
+    image: alpine:3.20
+    labels: [dkp.lab=c93a]
+    command: ["sh", "-c", "nc -w 2 db 5432 2>/dev/null || { echo db refused; exit 1; }"]
+    depends_on: [db]
+  cache:
+    image: alpine:3.20
+    labels: [dkp.lab=c93a]
+    command: ["sleep", "1d"]
     healthcheck:
-      test: ["CMD", "test", "-f", "/data/ready"]
-      interval: 1s
-      timeout: 1s
-      retries: 8
-      start_period: 5s
-  read:
-    image: alpine:3.20
-    labels: {dkp.lab: c93a}
-    mem_limit: 64m
-    cpus: 0.5
-    depends_on: [source]
-    volumes: ["data:/data"]
-    command: ["sh", "-c", "if test -f /data/ready; then echo yes; else echo missing; fi"]
+      test: ["CMD", "true"]
+      interval: 5s
 networks:
   default:
-    name: dkp-c93a-net
-    labels: {dkp.lab: c93a}
-volumes:
-  data:
-    name: dkp-c93a-data
-    labels: {dkp.lab: c93a}
+    labels: [dkp.lab=c93a]
 YAML
-docker compose -p dkp-c93a up -d --pull never --no-build
-docker wait dkp-c93a-read-1
-docker exec dkp-c93a-source-1 touch /go
-for try in 1 2 3 4 5 6 7 8; do
-  if [ "$(docker inspect dkp-c93a-source-1 -f '{{.State.Health.Status}}')" = healthy ]; then break; fi
-  sleep 1
-done
+im 'docker compose up -d'
+sleep 2
+chay "docker compose ps --format 'table {{.Service}}\t{{.Status}}' cache" > ../mot.txt
+sleep 4
+} >&2
 khoi doc
-chay 'docker compose -p dkp-c93a config | grep -E '\''condition:|test:'\'''
-chay 'docker compose -p dkp-c93a ps -a --format '\''{{.Service}} {{.State}} {{.Health}}'\'''
-chay 'docker compose -p dkp-c93a logs --no-color read'
+chay "docker compose ps -a --format 'table {{.Service}}\t{{.Status}}' db api"
+chay 'docker compose logs api'
+chay 'docker compose exec db nc -w 2 127.0.0.1 5432'
 khoi doan
-chay 'docker inspect dkp-c93a-source-1 -f '\''{{.State.Health.Status}}'\'''
-chay 'docker inspect dkp-c93a-source-1 -f '\''{{.Config.Healthcheck.Interval}} {{.Config.Healthcheck.StartPeriod}}'\'''
-im 'docker rm -f dkp-c93a-source-1 dkp-c93a-read-1'
-im 'docker network rm dkp-c93a-net'
-im 'docker volume rm dkp-c93a-data'
+cat ../mot.txt
+chay "docker compose ps --format 'table {{.Service}}\t{{.Status}}' cache"
+im 'docker compose down -t 1'
+cd ..
 hoc

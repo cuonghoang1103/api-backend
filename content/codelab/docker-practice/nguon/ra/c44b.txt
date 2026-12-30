@@ -1,0 +1,24 @@
+### loi
+$ cat region/Dockerfile
+FROM alpine:3.20
+ARG REGION
+RUN echo "deploy to: $REGION" > /target.txt
+CMD ["cat", "/target.txt"]
+$ docker build -q --build-arg REGOIN=east -t dkp-c44b:region region
+sha256:977a1f8a459e7f617c4c8d007a7110b43b55d115664f8dca1f09b9fb45f639ef
+$ docker run --rm dkp-c44b:region
+deploy to: 
+### truoc
+$ docker history dkp-c44b:old --no-trunc --format '{{.CreatedBy}}' | head -3
+CMD ["cat" "/status.txt"]
+RUN |1 PERMIT=demo-permit-2718 /bin/sh -c test -n "$PERMIT" && echo "approved" > /status.txt # buildkit
+ARG PERMIT=demo-permit-2718
+### thieu
+$ docker build --no-cache -t dkp-c44b:ok gate 2>&1 | tail -1
+ERROR: failed to build: failed to solve: secret permit: not found
+### kiem
+$ bash check.sh
+history of dkp-c44b:old: 2 lines with the permit
+history of dkp-c44b:ok:  0 lines with the permit
+build without --secret: refused
+ĐẠT

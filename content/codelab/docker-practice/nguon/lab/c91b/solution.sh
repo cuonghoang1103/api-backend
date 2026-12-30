@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker inspect dkp-c91b-book-1 -f '{{.Id}}' > old.txt
-docker compose -p dkp-c91b up -d --pull never --no-build --force-recreate
-docker exec dkp-c91b-book-1 cat /data/state
-docker exec dkp-c91b-book-1 sh -c 'echo closed >> /data/state'
+cd dkp-c91b-copy
+docker compose exec db ls -A /data
+docker volume ls --filter name=dkp-c91b
+docker compose down -v -t 1
+{ echo 'name: dkp-c91b-shop'; echo; cat compose.yaml; } > new.yaml
+mv new.yaml compose.yaml
+docker compose up -d
+docker compose exec db cat /data/orders.txt

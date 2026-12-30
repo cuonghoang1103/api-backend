@@ -1,9 +1,32 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-awk '/^  catalog:/{copy=1} /^networks:/{copy=0; sub(/catalog:/,"reader:",block); printf "%s",block} copy{block=block $0 ORS} {print}' compose.yaml > next.yaml
-mv next.yaml compose.yaml
-docker compose -p dkp-c91a config -q
-docker compose -p dkp-c91a up -d --pull never --no-build
-docker compose -p dkp-c91a ps
-docker exec dkp-c91a-reader-1 getent hosts catalog
+cat > compose.yaml <<'YAML'
+name: dkp-c91a
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    labels: [dkp.lab=c91a]
+    ports:
+      - "127.0.0.1:28311:80"
+    volumes:
+      - menu:/menu
+  helper:
+    image: alpine:3.20
+    labels: [dkp.lab=c91a]
+    command: ["sleep", "1d"]
+    environment:
+      SHOP_URL: http://web
+
+volumes:
+  menu:
+    labels: [dkp.lab=c91a]
+
+networks:
+  default:
+    labels: [dkp.lab=c91a]
+YAML
+docker compose config -q
+docker compose up -d
+docker compose ps -a
+docker compose exec helper sh -c 'wget -qO- "$SHOP_URL"' | grep title

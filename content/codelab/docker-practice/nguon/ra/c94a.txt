@@ -1,0 +1,20 @@
+### doc
+$ cat web.env
+HTTP_PORT=28341
+$ grep -E "env_file|ports" compose.yaml
+    env_file: [./web.env]
+    ports: ["127.0.0.1:${HTTP_PORT}:80"]
+$ docker compose config 2>&1 | grep -oE 'The .*string|HTTP_PORT: .*|published: .*'
+The \"HTTP_PORT\" variable is not set. Defaulting to a blank string
+HTTP_PORT: "28341"
+### doan
+$ COLOR= HTTP_PORT=28341 docker compose config | grep -E ' [AB]: '
+      A: blue
+      B: ""
+$ HTTP_PORT=28341 docker compose config | grep -E ' [AB]: '
+      A: blue
+      B: blue
+### kiem
+$ bash check.sh
+missing password: refused · MODE from shell: ok · container: ok
+ĐẠT

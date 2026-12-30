@@ -1,0 +1,13 @@
+### doan
+$ docker run --rm --name dkp-c64b-port --user 10001 --cap-drop=ALL alpine:3.20 sh -c 'nc -l -p 80 & sleep 1; id -u; netstat -lnt | tail -1'
+10001
+tcp        0      0 :::80                   :::*                    LISTEN      
+### hong
+$ docker run --rm --read-only dkp-c64b:ok
+print.sh: line 3: can't create /tmp/page: Read-only file system
+### kiem
+$ bash check.sh
+printed: page 1
+the program folder is read-only
+/tmp: rw,noexec,nosuid,size=8m
+ĐẠT

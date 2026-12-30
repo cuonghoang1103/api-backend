@@ -13,7 +13,6 @@ export DKP_DOCKER
 work=$(mktemp -d "${TMPDIR:-/tmp}/dkp-$DKP_LAB.XXXXXXXX")
 mkdir "$work/bin" "$work/bai"
 cp "$nguon/../_docker.sh" "$work/bin/docker"
-cp "$nguon/../_compose.py" "$work/bin/_compose.py"
 chmod +x "$work/bin/docker"
 export PATH="$work/bin:$PATH"
 cp "$nguon"/* "$work/bai/"
@@ -21,13 +20,8 @@ cd "$work/bai"
 [ -f setup.sh ] || rm -f cleanup.sh   # lab chỉ để thu output thì dọn bằng DON, DON_ANH
 _ma=0
 case $DKP_LAB in
-  c[789][1-5][ab]|c1[012][1-5][abcd])
+  c[789][1-5][ab])
     unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME COMPOSE_ENV_FILES
-    export COMPOSE_DISABLE_ENV_FILE=1
-    if [[ $DKP_LAB = c1[012]* ]]; then
-      existing=$(docker images -q --filter "reference=dkp-$DKP_LAB*:*") || exit 1
-      [ -z "$existing" ] || exit 1
-    fi
     for type in network volume; do
       existing=$(docker "$type" ls -q --filter "name=dkp-$DKP_LAB") || exit 1
       if [ -n "$existing" ]; then echo "Đã có $type của $DKP_LAB" >&2; exit 1; fi
@@ -50,7 +44,7 @@ don() {
     if docker image inspect "$anh" >/dev/null 2>&1; then docker image rm "$anh" >&2 || _loi=1; fi
   done
   case $DKP_LAB in
-    c[789][1-5][ab]|c1[012][1-5][abcd])
+    c[789][1-5][ab])
       for type in network volume; do
         if [ -n "$(docker "$type" ls -q --filter "label=dkp.lab=$DKP_LAB")" ]; then
           echo "CÒN SÓT $type của $DKP_LAB" >&2
@@ -58,6 +52,11 @@ don() {
         fi
       done ;;
   esac
+  # Dựng lại cùng một tag thì bản cũ còn đó dưới dạng <none>, chỉ nhãn mới nhận ra được.
+  if [[ $DKP_LAB =~ ^c[456] ]]; then
+    for ma in $(docker images -aq --no-trunc --filter "label=dkp.lab=$DKP_LAB" | sort -u); do docker image rm -f "$ma" >&2 || _loi=1; done
+    [ -z "$(docker images -aq --filter "label=dkp.lab=$DKP_LAB")" ] || { echo "CÒN SÓT ảnh mang nhãn $DKP_LAB" >&2; _loi=1; }
+  fi
   if [ -n "$(docker ps -aq --filter "label=dkp.lab=$DKP_LAB")$(docker images -q --filter "reference=dkp-$DKP_LAB*:*")" ]; then
     echo "CÒN SÓT container hoặc ảnh của $DKP_LAB" >&2; _loi=1
   fi
@@ -68,6 +67,13 @@ don() {
 trap don EXIT
 trap 'exit 1' TERM INT
 if [ -n "$(docker ps -aq --filter "name=dkp-$DKP_LAB")" ]; then echo "Đã có container tên dkp-$DKP_LAB" >&2; DON=''; exit 1; fi
+if [[ $DKP_LAB =~ ^c[456] ]] && [ -n "$(docker images -q --filter "reference=dkp-$DKP_LAB:*")" ]; then
+  echo "Đã có ảnh tên dkp-$DKP_LAB" >&2
+  trap - EXIT
+  cd /
+  rm -r "$work"
+  exit 1
+fi
 khoi() { echo "### $1"; }
 im() { eval "$1" >&2; _ma=$?; }
 _dat() { return "$_ma"; }

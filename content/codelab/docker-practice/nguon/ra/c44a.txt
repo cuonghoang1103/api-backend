@@ -1,0 +1,24 @@
+### doc
+$ cat cover/Dockerfile
+FROM alpine:3.20
+ARG VERSION=dev
+ENV COLOR=blue
+CMD ["env"]
+$ docker run --rm -e VERSION=9.9 -e COLOR=red dkp-c44a:cover | grep -E 'VERSION|COLOR'
+VERSION=9.9
+COLOR=red
+$ docker run --rm dkp-c44a:cover | grep -E 'VERSION|COLOR'
+COLOR=blue
+### doan
+$ docker build --no-cache --progress=plain -t dkp-c44a:plan plan 2>&1 | grep -E '^#[0-9]+ [0-9.]+ '
+#5 0.231 draft=blue
+#7 1.367 final=
+### xep
+$ docker run --rm dkp-c44a:base
+version 1.4
+### kiem
+$ bash check.sh
+--build-arg ISSUE=8          -> issue 8 desk front
+same image, -e ISSUE=99      -> issue 8 desk hall
+no --build-arg               -> issue 1 desk front
+ĐẠT

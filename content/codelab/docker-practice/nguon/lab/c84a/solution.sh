@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")"
-docker run --label dkp.lab=c84a --name dkp-c84a-side -d --network container:dkp-c84a-agent alpine:3.20 sleep 1d
-docker exec dkp-c84a-side netstat -lnt
-docker exec dkp-c84a-side wget -qO- http://127.0.0.1:9000/ > metrics.txt
+docker run --rm --name dkp-c84a-probe --label dkp.lab=c84a --network container:dkp-c84a-queue \
+  alpine:3.20 nc -w 2 127.0.0.1 9000 > status.txt
+cat status.txt
+docker run -d --name dkp-c84a-helper --label dkp.lab=c84a --network container:dkp-c84a-queue alpine:3.20 sleep 1d

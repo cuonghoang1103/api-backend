@@ -1,0 +1,13 @@
+### loi
+$ grep -nE '^  [a-z]+:|profiles|BACKUP_KEY' compose.yaml
+3:  app:
+7:  backup:
+10:    profiles: [night]
+12:      BACKUP_KEY: "${BACKUP_KEY:?set BACKUP_KEY in .env}"
+$ docker compose up -d app; echo "exit=$?"
+error while interpolating services.backup.environment.BACKUP_KEY: required variable BACKUP_KEY is missing a value: set BACKUP_KEY in .env
+exit=1
+### kiem
+$ bash check.sh
+default: app · tools: app inspector 
+ĐẠT

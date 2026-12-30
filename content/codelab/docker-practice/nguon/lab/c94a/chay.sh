@@ -1,26 +1,27 @@
 #!/usr/bin/env bash
-set -eu
 source "$(dirname "$0")/../_chay.sh"
-unset COLOR FLAG
-echo COLOR=blue > runtime.txt
+{
+mkdir try && cd try
 cat > compose.yaml <<'YAML'
 name: dkp-c94a
 services:
-  app:
-    image: alpine:3.20
-    labels: {dkp.lab: c94a}
-    mem_limit: 64m
-    cpus: 0.5
-    command: ["sleep", "1d"]
-    env_file: [runtime.txt]
-    environment: {BANNER: "${COLOR:-red}", A: "${FLAG:-yes}", B: "${FLAG-yes}"}
-networks:
-  default:
-    name: dkp-c94a-net
-    labels: {dkp.lab: c94a}
+  web:
+    image: nginx:1.27-alpine
+    labels: [dkp.lab=c94a]
+    env_file: [./web.env]
+    ports: ["127.0.0.1:${HTTP_PORT}:80"]
+    environment:
+      A: "${COLOR:-blue}"
+      B: "${COLOR-blue}"
 YAML
+echo HTTP_PORT=28341 > web.env
+} >&2
 khoi doc
-chay 'docker compose -p dkp-c94a config | grep -E '\''COLOR:|BANNER:'\'''
+chay 'cat web.env'
+chay 'grep -E "env_file|ports" compose.yaml'
+chay "docker compose config 2>&1 | grep -oE 'The .*string|HTTP_PORT: .*|published: .*'"
 khoi doan
-chay 'FLAG= docker compose -p dkp-c94a config | grep -E '\'' A:| B:'\'''
+chay "COLOR= HTTP_PORT=28341 docker compose config | grep -E ' [AB]: '"
+chay "HTTP_PORT=28341 docker compose config | grep -E ' [AB]: '"
+cd ..
 hoc

@@ -1,0 +1,18 @@
+### doc
+$ cat mini/Dockerfile
+FROM alpine:3.20 AS tools
+
+FROM scratch
+COPY --from=tools /bin/busybox /busybox
+CMD ["/busybox", "echo", "hello from an empty image"]
+$ docker run --rm dkp-c62a:old
+exec /busybox: no such file or directory
+$ docker run --rm --name dkp-c62a-ldd alpine:3.20 ldd /bin/busybox
+	/lib/ld-musl-x86_64.so.1 (0x7f4f88d10000)
+	libc.musl-x86_64.so.1 => /lib/ld-musl-x86_64.so.1 (0x7f4f88d10000)
+### kiem
+$ bash check.sh
+hello from an empty image
+files: /busybox /lib/ld-musl-x86_64.so.1
+size: 2.39MB
+ĐẠT

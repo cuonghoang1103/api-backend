@@ -11,6 +11,7 @@ export default {
   courseSlug: 'software-development-project',
   defaultVideoTrack: 'YT',
   lessons: {
+    'swp391-r-5-demo-hoi-dap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-05-demo-hoi-dap-72c959a8.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-r-4-sds-mau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-04-sds-mau-d5407431.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-r-3-mot-chuc-nang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-03-mot-chuc-nang-2a0fe3c6.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-r-2-dung-khung': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/13-nhanh-react-spring-boot/13-02-dung-khung-7aff2423.mp4' }, defaultVideoTrack: 'VI'},

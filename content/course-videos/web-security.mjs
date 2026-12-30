@@ -7,6 +7,8 @@ export default {
   courseSlug: 'web-security',
   defaultVideoTrack: 'VI',
   lessons: {
+    'sec-1-4-phong-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/01-injection/01-04-phong-thu-ed554a72.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-nen-tang/00-08-bat-dau-tai-day-5c831442.mp4' }, defaultVideoTrack: 'VI'},
     'sec-8-4-it-phu-thuoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/08-chuoi-cung-ung/08-04-it-phu-thuoc-f77878a7.mp4' }, defaultVideoTrack: 'VI'},
     'sec-7-3-docker-ci': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/07-bi-mat-va-cau-hinh/07-03-docker-ci-c04acbd0.mp4' }, defaultVideoTrack: 'VI'},
     'sec-0-2-mo-hinh-de-doa': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-nen-tang/00-02-mo-hinh-de-doa-9011c565.mp4' }, defaultVideoTrack: 'VI'},

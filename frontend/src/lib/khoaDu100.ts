@@ -41,6 +41,7 @@
  * 30/12/2026 lên xanh sau khi giải lại đề và soát lời video: rag-vector-search, nginx, deploy-vps, prisma-orm, nextjs (đã có 5 đề Code Lab SEO cho Chương 17).
  * redis xanh từ 30/12 (video 0.3, 4.1, 7.2 đã quay lại đúng số; slide bản v2). tailwind-css xanh từ 30/12 (đã đủ slide Chương 5–11).
  * 30/12/2026 (chiều) TRẢ LẠI xanh năm khoá vừa đủ video: linux-bash (134/134), software-requirements (132/132), front-end-web-development-with-react (45/45), spring-boot (127/127), introduction-to-databases (92/92).
+ * 30/12/2026 (tối) TRẢ LẠI đúng màu cũ: object-oriented-programming (xanh, 94/94), software-development-project (đỏ, 72/72). Ba khoá mới đủ video nhưng CHƯA gắn vì bài chữ chưa có slide: infrastructure-as-code, devsecops, web-security.
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -58,6 +59,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'linux-bash': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '134/134 bài giảng có video giọng mới · Code Lab · quiz từng chương · đề FE/PE/PT' },
   'software-requirements': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '132/132 bài có video giọng mới · SWR302 · Code Lab 131 bài · quiz 13 · 29 đề FE, 33 đề PE' },
   'front-end-web-development-with-react': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '45/45 bài có video giọng mới · FER202 · Code Lab 132 bài · quiz 18 · 11 đề FE, 25 đề PE' },
+  'object-oriented-programming': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '94/94 bài có video giọng mới · PRO192 · Code Lab 52 bài, 155 đề · quiz 22 · 37 đề FE, 28 đề PE' },
   'postgresql': { mau: 'xanh', ngay: '30/11/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 80 module · quiz 17 chương · PE/FE/PT' },
   'authentication': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 77 bài · quiz 13 chương · đề FE/PE/PT' },
   'data-structures-and-algorithms': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '110/110 bài có video giọng mới · CSD201 · Code Lab 66 bài · quiz 19 · 33 đề FE, 55 đề PE' },
@@ -120,6 +122,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'kubernetes': { mau: 'do', ngay: '24/12/2026', ghiChu: '52/52 bài giảng có video giọng mới' },
   'statistics-and-probability': { mau: 'do', ngay: '24/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · MAS291 (bốn bài luyện đề tự quay)' },
   'introduction-to-computer-science': { mau: 'do', ngay: '24/12/2026', ghiChu: '44/44 bài giảng có video giọng mới · CSI104' },
+  'software-development-project': { mau: 'do', ngay: '30/12/2026', ghiChu: '72/72 bài giảng có video giọng mới' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
   'tailwind-css': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '55/55 bài giảng có video giọng mới · slide đủ 11 chương · Code Lab 160 đề · quiz 12 chương · đề FE/PE/PT' },
 });

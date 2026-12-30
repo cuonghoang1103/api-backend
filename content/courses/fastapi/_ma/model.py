@@ -7,7 +7,9 @@ POST /v1/complete  {"prompt": "…"}   ⟦an SSE stream|||một dòng SSE⟧
     data: {"stop": "end", "tokens": 12}
 GET  /meter        {"tokens": 12, "open": 0}     DELETE /meter
 
-⟦Words in the prompt change its mood:|||Vài từ trong câu hỏi làm nó đổi tính:⟧
+GET  /last         {"prompt": "…"}   ⟦what it was sent last|||thứ nó nhận được lần cuối⟧
+
+⟦Words in the last line of the prompt change its mood:|||Vài từ trong dòng cuối của lời nhắc làm nó đổi tính:⟧
     long     ⟦does not stop by itself|||không tự dừng⟧
     busy     ⟦answers 503|||trả 503⟧
     freeze   ⟦falls silent after five words|||im bặt sau năm từ⟧
@@ -31,6 +33,7 @@ ANSWER = "Your parcel is on the truck and will be with you today before six ."
 WORDS = ANSWER.split()
 app = FastAPI()
 meter = {"tokens": 0, "open": 0}
+last = {"prompt": ""}
 
 
 class Question(BaseModel):
@@ -39,6 +42,7 @@ class Question(BaseModel):
 
 async def speak(prompt: str):
     meter["open"] += 1
+    prompt = prompt.rpartition("\n")[2]  # ⟦the newest question|||câu hỏi mới nhất⟧
     try:
         words = cycle(WORDS) if "long" in prompt else WORDS
         for number, word in enumerate(words, 1):
@@ -56,10 +60,16 @@ async def speak(prompt: str):
 
 @app.post("/v1/complete")
 async def complete(question: Question):
-    if "busy" in question.prompt:
+    last["prompt"] = question.prompt
+    if "busy" in question.prompt.rpartition("\n")[2]:
         raise HTTPException(503, "too many questions at the moment")
     answer = speak(question.prompt)
     return StreamingResponse(answer, media_type="text/event-stream")
+
+
+@app.get("/last")
+async def read_last() -> dict:
+    return last
 
 
 @app.get("/meter")

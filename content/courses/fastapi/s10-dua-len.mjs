@@ -110,9 +110,14 @@ for workers in ("1", "4"):
     chay({ id: '10-1-gu', o: '10-1-crew', nen: { lenh: 'python -m gunicorn main:app -k asgi -w 2 -b 127.0.0.1:8000 --log-level warning', cong: 8000 }, cuaSo: 'uv run --group serve gunicorn main:app -k asgi -w 2 -b 127.0.0.1:8000', tep: { 'cooks.py': `
 import httpx2
 
-answers = [httpx2.get("http://127.0.0.1:8000/who") for _ in range(100)]
-print({answer.status_code for answer in answers}, answers[0].headers["server"])
-print(len({answer.json() for answer in answers}), "different processes")
+cooks = set()
+for _ in range(2000):  # ⟦the kernel hands out the guests, not always fairly|||hệ điều hành chia khách, không phải lúc nào cũng đều⟧
+    answer = httpx2.get("http://127.0.0.1:8000/who")
+    cooks.add(answer.json())
+    if len(cooks) == 2:
+        break
+print(answer.status_code, answer.headers["server"])
+print(len(cooks), "different processes")
 ` }, lenh: 'uv run cooks.py' }),
     p('For a new project: Uvicorn alone. (Gunicorn does not run on Windows.)', 'Dự án mới thì: chỉ Uvicorn là đủ. (Gunicorn không chạy trên Windows.)'),
     h('4. How many?', '4. Bao nhiêu là vừa?'),

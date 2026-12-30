@@ -1092,28 +1092,28 @@
   ]
  },
  "7-3-chuyen": {
-  "bam": "2eaefd8060d0a9",
+  "bam": "02649a6a9ab694",
   "ra": [
-   "$ uv run listen.py POST /whole text=where\n 1.62 s  200 application/json\n 1.62 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.62 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.40 s  \n 1.50 s  event: word\n 1.50 s  data: \"six \"\n 1.50 s  \n 1.60 s  event: word\n 1.60 s  data: \". \"\n 1.60 s  \n 1.60 s  event: done\n 1.60 s  data: {\"tokens\": 15}\n 1.60 s  \n 1.60 s  (the end)",
-   "$ uv run listen.py POST /whole text=where\n 1.62 s  200 application/json\n 1.62 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.62 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.40 s  \n 1.50 s  event: word\n 1.50 s  data: \"six \"\n 1.50 s  \n 1.60 s  event: word\n 1.60 s  data: \". \"\n 1.60 s  \n 1.60 s  event: done\n 1.60 s  data: {\"tokens\": 15}\n 1.60 s  \n 1.60 s  (the end)"
+   "$ uv run listen.py POST /whole text=where\n 1.55 s  200 application/json\n 1.55 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.55 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.35 s  \n 1.45 s  event: word\n 1.45 s  data: \"six \"\n 1.45 s  \n 1.55 s  event: word\n 1.55 s  data: \". \"\n 1.55 s  \n 1.55 s  event: done\n 1.55 s  data: {\"tokens\": 15}\n 1.55 s  \n 1.55 s  (the end)",
+   "$ uv run listen.py POST /whole text=where\n 1.55 s  200 application/json\n 1.55 s  {\"text\":\"Your parcel is on the truck and will be with you today before six . \"}\n 1.55 s  (the end)\n$ uv run listen.py POST /chat text=where\n…\n 1.35 s  \n 1.45 s  event: word\n 1.45 s  data: \"six \"\n 1.45 s  \n 1.55 s  event: word\n 1.55 s  data: \". \"\n 1.55 s  \n 1.55 s  event: done\n 1.55 s  data: {\"tokens\": 15}\n 1.55 s  \n 1.55 s  (the end)"
   ]
  },
  "7-3-bo-di": {
-  "bam": "1a0f019dbaf056",
+  "bam": "c378668491637d",
   "ra": [
    "$ uv run leave.py\n/chat: 10 words when the reader left, 10 two seconds later; still open: 0\n/plain: 10 words when the reader left, 29 two seconds later; still open: 1",
    "$ uv run leave.py\n/chat: 10 words when the reader left, 10 two seconds later; still open: 0\n/plain: 10 words when the reader left, 29 two seconds later; still open: 1"
   ]
  },
  "7-3-hong": {
-  "bam": "517f9e6ae637b7",
+  "bam": "5aff9252916f76",
   "ra": [
-   "$ uv run four.py\nbusy     0 words, 0.1 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}",
-   "$ uv run four.py\nbusy     0 words, 0.1 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}"
+   "$ uv run four.py\nbusy     0 words, 0.0 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}",
+   "$ uv run four.py\nbusy     0 words, 0.0 s, {'reason': 'busy'}\nfreeze   5 words, 1.5 s, {'reason': 'silent'}\ncut      5 words, 0.6 s, {'reason': 'cut_off'}\nlong    39 words, 4.0 s, {'reason': 'too_long'}\n{'tokens': 49, 'open': 0}"
   ]
  },
  "7-3-lab": {
-  "bam": "cb3c051c74e266",
+  "bam": "a3d9667c3bed16",
   "ra": [
    "$ uv run try_relay.py\nwhere    done {'words': 15, 'stop': 'end'}  open: 0\nlong     done {'words': 20, 'stop': 'length'}  open: 0\nlong     done {'words': 3, 'stop': 'length'}  open: 0\nlong     failed {'reason': 'too_long', 'words': 12}  open: 0\nfreeze   failed {'reason': 'silent', 'words': 5}  open: 0\ncut      failed {'reason': 'cut_off', 'words': 5}  open: 0\nbusy     failed {'reason': 'busy', 'words': 0}  open: 0\nnervous  done {'words': 15, 'stop': 'end'}  open: 0\nclosed early, open: 0",
    "$ uv run try_relay.py\nwhere    done {'words': 15, 'stop': 'end'}  open: 0\nlong     done {'words': 20, 'stop': 'length'}  open: 0\nlong     done {'words': 3, 'stop': 'length'}  open: 0\nlong     failed {'reason': 'too_long', 'words': 12}  open: 0\nfreeze   failed {'reason': 'silent', 'words': 5}  open: 0\ncut      failed {'reason': 'cut_off', 'words': 5}  open: 0\nbusy     failed {'reason': 'busy', 'words': 0}  open: 0\nnervous  done {'words': 15, 'stop': 'end'}  open: 0\nclosed early, open: 0"
@@ -1694,10 +1694,10 @@
   ]
  },
  "10-1-gu": {
-  "bam": "584fc8b66c6671",
+  "bam": "9dbce1e2637571",
   "ra": [
-   "$ uv run cooks.py\n{200} gunicorn/asgi\n2 different processes",
-   "$ uv run cooks.py\n{200} gunicorn/asgi\n2 different processes"
+   "$ uv run cooks.py\n200 gunicorn/asgi\n2 different processes",
+   "$ uv run cooks.py\n200 gunicorn/asgi\n2 different processes"
   ]
  },
  "10-1-lab": {
@@ -1726,6 +1726,76 @@
   "ra": [
    "$ uv run try_it.py\n['no version', 'as root', 'through a shell', 'not locked', 'packages too late', 'secret inside']\n['secret inside']",
    "$ uv run try_it.py\n['no version', 'as root', 'through a shell', 'not locked', 'packages too late', 'secret inside']\n['secret inside']"
+  ]
+ },
+ "11-3-cham": {
+  "bam": "9bf0be50317200",
+  "ra": [
+   "$ uv run check_lab11.py\n  5   1 starting: no key, no start; and it knows when it is not ready\n  5   2 the door: one kind of no, and nothing stands open\n  5   3 one question, one answer, and both are saved\n  5   4 each word when it is spoken\n  5   5 a stranger learns nothing, not even that it exists\n  5   6 the model gets the last six messages, and one line per message\n  5   7 facts from the table, and only your own\n  5   8 the tunnel: gone, back again, and much later\n  5   9 nobody listens, thirty listen\n  5  10 the stop button\n  5  11 busy, silent, cut off, endless\n  5  12 one answer at a time, and a chat that is thrown away\n  5  13 somebody pulls the plug\n        14 words heard, plug pulled, 12 kept\n  5  14 limits, pages, and the words of a day\n70 of 70 points",
+   "$ uv run check_lab11.py\n  5   1 starting: no key, no start; and it knows when it is not ready\n  5   2 the door: one kind of no, and nothing stands open\n  5   3 one question, one answer, and both are saved\n  5   4 each word when it is spoken\n  5   5 a stranger learns nothing, not even that it exists\n  5   6 the model gets the last six messages, and one line per message\n  5   7 facts from the table, and only your own\n  5   8 the tunnel: gone, back again, and much later\n  5   9 nobody listens, thirty listen\n  5  10 the stop button\n  5  11 busy, silent, cut off, endless\n  5  12 one answer at a time, and a chat that is thrown away\n  5  13 somebody pulls the plug\n        14 words heard, plug pulled, 12 kept\n  5  14 limits, pages, and the words of a day\n70 of 70 points"
+  ]
+ },
+ "11-4-ra": {
+  "bam": "70ef5dcae4e3a6",
+  "ra": [
+   "$ uv run rehearse.py\ninside  /health/ready  200\noutside /health/ready  404\nthe last event         {'words': 15}\nwords arrive           one by one\nsaved                  done 15\ntidied up              204",
+   "$ uv run rehearse.py\ninside  /health/ready  200\noutside /health/ready  404\nthe last event         {'words': 15}\nwords arrive           one by one\nsaved                  done 15\ntidied up              204"
+  ]
+ },
+ "11-3-test": {
+  "bam": "776471ee527e44",
+  "ra": [
+   "$ uv run break_it.py\nthe right version is green\nnoticed  everybody sees every chat\nnoticed  strangers get a 403\nnoticed  the answer is not kept\nnoticed  a break counts as done\nnoticed  the question is not saved\nnoticed  the prompt has no role\n6 of 6",
+   "$ uv run break_it.py\nthe right version is green\nnoticed  everybody sees every chat\nnoticed  strangers get a 403\nnoticed  the answer is not kept\nnoticed  a break counts as done\nnoticed  the question is not saved\nnoticed  the prompt has no role\n6 of 6"
+  ]
+ },
+ "11-1-mot": {
+  "bam": "4315ac00038174",
+  "ra": [
+   "$ uv run eight.py\nlook first      {202: 8}\nwith the index  {202: 1, 409: 7}",
+   "$ uv run eight.py\nlook first      {202: 8}\nwith the index  {202: 1, 409: 7}"
+  ]
+ },
+ "11-1-trang": {
+  "bam": "7f21736150d62c",
+  "ra": [
+   "$ uv run leaf.py\nskip so many   [[7, 6, 5], [5, 4, 3], [3, 2, 1]]\nolder than x   [[7, 6, 5], [4, 3, 2], [1]]",
+   "$ uv run leaf.py\nskip so many   [[7, 6, 5], [5, 4, 3], [3, 2, 1]]\nolder than x   [[7, 6, 5], [4, 3, 2], [1]]"
+  ]
+ },
+ "11-1-lab": {
+  "bam": "391e725de8c89c",
+  "ra": [
+   "$ uv run try_it.py\ncustomer: Where is it?\n---\nfacts: SM-2003 on_truck, SM-2002 unknown\ncustomer: question 3\nassistant: On the truck.\ncustomer: really?\nassistant: Before six.\ncustomer: thanks\ncustomer: hm\ncustomer: Is SM-2003 here? And SM-2002, SM-2003? facts: SM-2002 delivered",
+   "$ uv run try_it.py\ncustomer: Where is it?\n---\nfacts: SM-2003 on_truck, SM-2002 unknown\ncustomer: question 3\nassistant: On the truck.\ncustomer: really?\nassistant: Before six.\ncustomer: thanks\ncustomer: hm\ncustomer: Is SM-2003 here? And SM-2002, SM-2003? facts: SM-2002 delivered"
+  ]
+ },
+ "11-2-luu": {
+  "bam": "e1c30100d960d4",
+  "ra": [
+   "$ uv run plug.py\nsaved              writes   left after the plug\nat the end              1                     0\nevery word            300                   134\ntwice a second          8                   122",
+   "$ uv run plug.py\nsaved              writes   left after the plug\nat the end              1                     0\nevery word            300                   134\ntwice a second          8                   122"
+  ]
+ },
+ "11-2-thutu": {
+  "bam": "fc8c5e91000fae",
+  "ra": [
+   "$ uv run finish.py\ntold first:  the chat says writing\nsaved first: the chat says done",
+   "$ uv run finish.py\ntold first:  the chat says writing\nsaved first: the chat says done"
+  ]
+ },
+ "11-2-pool": {
+  "bam": "48705b90a27340",
+  "ra": [
+   "$ uv run five.py\n/v1/held        [200, 200, 500, 500, 500]\n/v1/given-back  [200, 200, 200, 200, 200]",
+   "$ uv run five.py\n/v1/held        [200, 200, 500, 500, 500]\n/v1/given-back  [200, 200, 200, 200, 200]"
+  ]
+ },
+ "11-2-lab": {
+  "bam": "849f9935027079",
+  "ra": [
+   "$ uv run try_it.py\nten words ('done', None)\n          [(3, 'writing', None), (6, 'writing', None), (9, 'writing', None), (10, 'done', None)]\nsilence   ('failed', 'silent')\n          [(2, 'failed', 'silent')]\ncut       ('failed', 'cut_off')\n          [(1, 'failed', 'cut_off')]\nstopped   ('failed', 'stopped')\n          [(3, 'writing', None), (4, 'failed', 'stopped')]",
+   "$ uv run try_it.py\nten words ('done', None)\n          [(3, 'writing', None), (6, 'writing', None), (9, 'writing', None), (10, 'done', None)]\nsilence   ('failed', 'silent')\n          [(2, 'failed', 'silent')]\ncut       ('failed', 'cut_off')\n          [(1, 'failed', 'cut_off')]\nstopped   ('failed', 'stopped')\n          [(3, 'writing', None), (4, 'failed', 'stopped')]"
   ]
  }
 }

@@ -83,7 +83,7 @@ Bản đầu bỏ bước quay vòng, in luôn `30`.
 [code]
 **Chạy tay** `18 9`: 27, dư 3, in `3`. `8 7`: 15, chưa vượt 24 nên giữ nguyên.
 
-**Sao lại là** `floorMod` **mà không phải** `%`? Độ lệch có thể âm. Lấy 3 giờ UTC, độ lệch -5: tổng là -2. Trong Java `-2 % 24` vẫn là -2, còn `Math.floorMod(-2, 24)` cho 22, đúng 10 giờ đêm hôm trước. Bốn ca chấm ở đây đều có tổng dương, nên `%` cũng qua được. Hãy tự chạy thử `3 -5`, vì đề có hứa nhận độ lệch âm.
+**Sao lại là** `floorMod` **mà không phải** `%`? Độ lệch có thể âm. Lấy 3 giờ UTC, độ lệch -5: tổng là -2. Trong Java `-2 % 24` vẫn là -2, còn `Math.floorMod(-2, 24)` cho 22, đúng 10 giờ đêm hôm trước. Với tổng dương, hai cách cho cùng kết quả, nên muốn thấy khác biệt phải thử một độ lệch âm.
 
 **Chặn bằng** `Math.min(hour, 23)` thì `23 7` in 23. Con số hợp lệ nhưng sai hẳn: chặn trần khác với quay vòng.
 
@@ -96,7 +96,7 @@ The starter skips the wrap and prints `30`.
 [code]
 **Trace** `18 9`: 27, remainder 3, print `3`. `8 7`: 15, still under 24, unchanged.
 
-**Why** `floorMod` **and not** `%`? The offset may be negative. Take 3:00 UTC with offset -5: the sum is -2. In Java `-2 % 24` is still -2, while `Math.floorMod(-2, 24)` gives 22, which is 10 pm the evening before. All four graded inputs have positive sums, so `%` passes them too. Try `3 -5` yourself, since the task promises to accept negative offsets.
+**Why** `floorMod` **and not** `%`? The offset may be negative. Take 3:00 UTC with offset -5: the sum is -2. In Java `-2 % 24` is still -2, while `Math.floorMod(-2, 24)` gives 22, which is 10 pm the evening before. For positive sums the two agree, so it takes a negative offset to see the difference.
 
 **Capping with** `Math.min(hour, 23)` prints 23 for `23 7`. A valid number and plainly wrong: a ceiling is not a wrap.
 

@@ -1457,12 +1457,13 @@
     "expected": "DROP\n"
   },
   "sb-124-4": {
-    "bam": "ae7084908897b44b",
+    "bam": "b88ea1b294e47867",
     "ra": [
       "6\n",
       "15\n",
       "0\n",
-      "3\n"
+      "3\n",
+      "22\n"
     ],
     "starterFailed": 1,
     "wrongFailed": 1,
@@ -1597,12 +1598,13 @@
     "expected": "18\n"
   },
   "sb-142-4": {
-    "bam": "e1b6f16446a7cbb2",
+    "bam": "03302e4967f4c083",
     "ra": [
       "7\n",
       "21\n",
       "3\n",
-      "1\n"
+      "1\n",
+      "18\n"
     ],
     "starterFailed": 2,
     "wrongFailed": 2,
@@ -1681,11 +1683,12 @@
     "expected": "60\n"
   },
   "sb-145-4": {
-    "bam": "66544bcd8b5b1676",
+    "bam": "7d6b485706fe99a2",
     "ra": [
       "DEAD\n",
       "RETRY\n",
       "DEAD\n",
+      "ACK\n",
       "ACK\n"
     ],
     "starterFailed": 1,

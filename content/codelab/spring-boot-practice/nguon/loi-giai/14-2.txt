@@ -73,7 +73,7 @@ The usual cure is for each instance to try to grab a "key" in the database first
 [code]
 **Chạy tay** `23 2`: 21. `7 0`: không lệch, vẫn 7.
 
-`floorMod` **ở đây để làm gì?** Thử `1 7`: 1 giờ sáng ở Việt Nam. Trừ ra -6, mà đồng hồ không có -6. Quay ngược 24 giờ được 18, tức 18 giờ UTC *hôm trước*. Bốn ca chấm không có ca nào âm, nên bỏ `floorMod` vẫn được xanh. Đừng dừng ở đó: đề hứa nhận mọi cặp giờ từ 0 tới 23, hãy tự chạy `1 7` và `0 12`.
+`floorMod` **ở đây để làm gì?** Thử `1 7`: 1 giờ sáng ở Việt Nam. Trừ ra -6, mà đồng hồ không có -6. Quay ngược 24 giờ được 18, tức 18 giờ UTC *hôm trước*. Bỏ `floorMod` thì các ca ban ngày vẫn đúng, chỉ ca vượt nửa đêm như thế này mới in ra số âm. Đề báo trước bằng câu "UTC còn ở hôm trước".
 
 **Dùng nhầm 12 thay cho 24** thì `23 2` ra 9: 9 giờ tối biến thành 9 giờ sáng. Còn viết `%` thì `1 7` cho -6, vì phép dư của Java giữ dấu âm.
 
@@ -84,7 +84,7 @@ The offset is what you *add to* UTC to get local time. Going back, you subtract:
 [code]
 **Trace** `23 2`: 21. `7 0`: no offset, still 7.
 
-**What is** `floorMod` **for?** Try `1 7`: 1 am in Vietnam. Subtracting gives -6, and no clock shows -6. Wrap by 24 and you get 18, that is 18:00 UTC *the previous day*. None of the four graded inputs goes negative, so dropping `floorMod` still turns green. Do not stop there: the task promises any hour from 0 to 23, so run `1 7` and `0 12` yourself.
+**What is** `floorMod` **for?** Try `1 7`: 1 am in Vietnam. Subtracting gives -6, and no clock shows -6. Wrap by 24 and you get 18, that is 18:00 UTC *the previous day*. Drop `floorMod` and daytime inputs still work; only one that crosses midnight, like this, prints a negative number. The task warns you with "UTC is still on the previous one".
 
 **12 instead of 24** makes `23 2` give 9: nine in the evening becomes nine in the morning. And `%` gives -6 for `1 7`, because Java's remainder keeps the minus sign.
 

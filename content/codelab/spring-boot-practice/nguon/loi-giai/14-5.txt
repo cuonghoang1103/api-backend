@@ -58,7 +58,7 @@ Tin thiếu mã phiếu. Thử lại lần hai, mã có tự mọc ra không? Kh
 - `reject(true)`: xếp lại ngay, nhận lại ngay, hỏng lại ngay. Đây chính là vòng lặp đang ngốn CPU trong đề.
 - `retry forever`: cùng kết cục, chỉ khác tên.
 
-Hai điều phải nhớ khi làm thật. Một: nếu *chưa* cấu hình đường chuyển tin lỗi thì `reject(false)` làm tin bị bỏ luôn. Hai: trong Spring AMQP, hàm nghe ném ngoại lệ bất kỳ thì mặc định tin được xếp lại. Muốn đi thẳng sang hàng đợi lỗi, hãy ném `AmqpRejectAndDontRequeueException`.
+Hai điều phải nhớ khi làm thật. Một: nếu *chưa* cấu hình đường chuyển tin lỗi thì `reject(false)` làm tin bị bỏ luôn. Hai: trong Spring AMQP, mã xử lý của bạn ném một ngoại lệ thông thường thì mặc định tin được xếp lại. Muốn đi thẳng sang hàng đợi lỗi, hãy ném `AmqpRejectAndDontRequeueException`.
 
 Và nhớ đặt cảnh báo cho hàng đợi lỗi. Chỗ chứa mà không ai ngó tới thì cũng như vứt đi.
 
@@ -69,7 +69,7 @@ The message has no loan ID. Will one grow on the second attempt? No. This is a *
 - `reject(true)` requeues at once, redelivers at once, fails at once. That is the very loop burning CPU in the story.
 - `retry forever` ends the same way under another name.
 
-Two things to remember in real work. First, with *no* dead-letter routing configured, `reject(false)` simply drops the message. Second, in Spring AMQP any exception thrown by the listener requeues by default. To go straight to the dead-letter queue, throw `AmqpRejectAndDontRequeueException`.
+Two things to remember in real work. First, with *no* dead-letter routing configured, `reject(false)` simply drops the message. Second, in Spring AMQP an ordinary exception from your handling code requeues the message by default. To go straight to the dead-letter queue, throw `AmqpRejectAndDontRequeueException`.
 
 And put an alert on the dead-letter queue. A box nobody looks into is no better than a bin.
 
@@ -84,7 +84,7 @@ Ba kết cục, và thứ tự hỏi quyết định đúng sai:
 
 **Viết** `> 3` thì tin được chạy lượt thứ tư, trái với "tối đa ba lần". Đề đếm *lượt đã chạy*, nên khi số đó bằng 3 là hết.
 
-**Đảo hai dòng** `if` là lỗi khó thấy hơn: hỏi số lượt trước thì `3 OK` thành `DEAD`, một tin xử lý thành công bị đưa vào hàng đợi lỗi. Bốn ca chấm không có `3 OK`; bạn hãy tự thêm vào khi thử.
+**Đảo hai dòng** `if` là lỗi khó thấy hơn: hỏi số lượt trước thì `3 OK` thành `DEAD`, một tin xử lý thành công bị đưa vào hàng đợi lỗi. Các lượt 1 và 2 không lộ lỗi này, chỉ lượt cuối mà thành công mới lộ.
 
 **Mẫu này ở đâu cũng gặp:** gửi thư, gọi cổng thanh toán, đồng bộ dữ liệu. Phần khó không phải ba dòng `if`, mà là quyết định lỗi nào thuộc `TEMP`. Mất kết nối, quá giờ, 503 thì đáng thử lại. JSON hỏng, thiếu trường, 400 thì không. Xếp nhầm lỗi vĩnh viễn vào `TEMP` chỉ tốn ba lượt; xếp nhầm chiều kia là mất cơ hội cứu một tin vẫn còn tốt.
 
@@ -98,7 +98,7 @@ Three outcomes, and the order of the questions decides everything:
 
 **Writing** `> 3` grants a fourth run, against "at most three". The task counts attempts *already made*, so 3 means none left.
 
-**Swapping the two** `if` **lines** is harder to notice: ask about the attempt first and `3 OK` becomes `DEAD`, sending a successful message to the dead-letter queue. The four graded inputs do not include `3 OK`; add it when you test.
+**Swapping the two** `if` **lines** is harder to notice: ask about the attempt first and `3 OK` becomes `DEAD`, sending a successful message to the dead-letter queue. Attempts 1 and 2 hide the bug; only a success on the last attempt shows it.
 
 **You will meet this pattern everywhere:** sending mail, calling a payment gateway, syncing data. The hard part is not three `if` lines but deciding which failures are `TEMP`. Lost connections, timeouts and 503 deserve another try. Broken JSON, missing fields and 400 do not. Filing a permanent fault under `TEMP` wastes three attempts; the opposite mistake throws away a message that could have been saved.
 

@@ -1,0 +1,19 @@
+### doc
+$ docker ps --filter name=dkp-c12b
+CONTAINER ID   IMAGE         COMMAND      CREATED         STATUS         PORTS     NAMES
+d27875127010   alpine:3.20   "sleep 1d"   3 seconds ago   Up 2 seconds             dkp-c12b-an
+630c51141543   alpine:3.20   "sleep 1d"   3 seconds ago   Up 2 seconds             dkp-c12b-binh
+$ docker exec dkp-c12b-binh cat /tmp/retry.conf
+3
+$ docker exec dkp-c12b-an cat /tmp/retry.conf
+cat: can't open '/tmp/retry.conf': No such file or directory
+$ docker diff dkp-c12b-binh
+C /tmp
+A /tmp/retry.conf
+$ docker diff dkp-c12b-an
+### dia
+$ docker ps --size --filter name=dkp-c12b
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS     NAMES        SIZE
+e9dcb3e220f9   node:22-alpine   "docker-entrypoint.s…"   2 seconds ago   Up 2 seconds             dkp-c12b-3   0B (virtual 176MB)
+a8b2af3dff71   node:22-alpine   "docker-entrypoint.s…"   2 seconds ago   Up 2 seconds             dkp-c12b-2   0B (virtual 176MB)
+163952c67c2a   node:22-alpine   "docker-entrypoint.s…"   3 seconds ago   Up 2 seconds             dkp-c12b-1   0B (virtual 176MB)

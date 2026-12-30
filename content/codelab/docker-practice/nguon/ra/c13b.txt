@@ -1,0 +1,29 @@
+### missing
+$ docker run --name dkp-c13b-night alpine:3.20 node report.js
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "node": executable file not found in $PATH
+
+Run 'docker run --help' for more information
+$ echo $?
+127
+### perm
+$ docker run --name dkp-c13b-job alpine:3.20 sh -c 'echo "echo hi" > /job.sh; /job.sh'
+sh: /job.sh: Permission denied
+$ echo $?
+126
+### removed
+$ docker run --rm --name dkp-c13b-tmp alpine:3.20 sh -c 'echo "checking orders"; exit 2'
+checking orders
+$ echo $?
+2
+$ docker ps -a --filter name=dkp-c13b-tmp
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker logs dkp-c13b-tmp
+Error response from daemon: No such container: dkp-c13b-tmp
+### con
+$ docker run -d --name dkp-c13b-bg alpine:3.20 sh -c 'sleep 60 & echo started'
+4579794e4931eadd1368be3948be2ac3b3a2c3341746bcffdb51a58ba03d521a
+$ docker ps -a --filter name=dkp-c13b-bg
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS     NAMES
+4579794e4931   alpine:3.20   "sh -c 'sleep 60 & e…"   4 seconds ago   Exited (0) 3 seconds ago             dkp-c13b-bg
+$ docker logs dkp-c13b-bg
+started

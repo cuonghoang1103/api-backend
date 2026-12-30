@@ -1,0 +1,25 @@
+### ten
+$ docker run -d --name dkp-c21b-shop -p 127.0.0.1:28213:80 nginx:1.27-alpine
+docker: Error response from daemon: Conflict. The container name "/dkp-c21b-shop" is already in use by container "4561d404b0321cf083f6a2875c12f56ffece7bbae906ee81132a992d733259de". You have to remove (or rename) that container to be able to reuse that name.
+
+Run 'docker run --help' for more information
+$ echo $?
+125
+$ docker ps -a --filter name=dkp-c21b
+CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS                     NAMES
+4561d404b032   nginx:1.27-alpine   "/docker-entrypoint.…"   2 seconds ago   Up 2 seconds   127.0.0.1:28212->80/tcp   dkp-c21b-shop
+### cong
+$ docker run -d --name dkp-c21b-shop2 -p 127.0.0.1:28212:80 nginx:1.27-alpine
+ab626e215eacf0e804747b3244c218534b2dc6a5dac1f081335bc0036ed318c2
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dkp-c21b-shop2 (ab39ca1d43cd53e73d47aaa27bff4d346892e337d01e5df400ba274cb5b0c4f4): Bind for 127.0.0.1:28212 failed: port is already allocated
+
+Run 'docker run --help' for more information
+$ docker ps -a --filter name=dkp-c21b
+CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS                     NAMES
+ab626e215eac   nginx:1.27-alpine   "/docker-entrypoint.…"   1 second ago    Created                                  dkp-c21b-shop2
+4561d404b032   nginx:1.27-alpine   "/docker-entrypoint.…"   3 seconds ago   Up 2 seconds   127.0.0.1:28212->80/tcp   dkp-c21b-shop
+### ngau
+$ docker run -d --name dkp-c21b-test -p 127.0.0.1::80 nginx:1.27-alpine
+80d41a5d1a97b20212676fac0f44b6d0cf3dd0b91e5a5ea8c2f23797e0bd0b29
+$ docker port dkp-c21b-test
+80/tcp -> 127.0.0.1:32768

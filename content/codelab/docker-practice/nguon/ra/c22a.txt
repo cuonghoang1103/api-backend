@@ -1,0 +1,19 @@
+### doc
+$ docker ps -a --filter name=dkp-c22a
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                              PORTS     NAMES
+b8e2765b04e1   alpine:3.20   "sh -c 'for i in 1 2…"   2 seconds ago   Exited (1) Less than a second ago             dkp-c22a-import
+$ docker logs dkp-c22a-import
+batch 1 ok
+batch 2 ok
+batch 3 ok
+batch 4 ok
+batch 5 ok
+batch 6 ok
+batch 7 ok
+batch 8: customer_id is empty
+### kiem
+$ bash check.sh
+batch 6 ok
+batch 7 ok
+batch 8: customer_id is empty
+ĐẠT

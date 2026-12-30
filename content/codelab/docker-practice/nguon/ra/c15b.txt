@@ -1,0 +1,13 @@
+### doc
+$ time docker stop dkp-c15b-api
+dkp-c15b-api
+
+real	0m10.190s
+user	0m0.013s
+sys	0m0.007s
+$ docker logs dkp-c15b-api
+listening on 8080
+SIGTERM received, closing
+$ docker ps -a --filter name=dkp-c15b-api
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS                                PORTS     NAMES
+e59b9f8c6499   node:22-alpine   "docker-entrypoint.s…"   13 seconds ago   Exited (137) Less than a second ago             dkp-c15b-api

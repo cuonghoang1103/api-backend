@@ -1,0 +1,10 @@
+### doc
+$ docker images --filter reference=dkp-c31a-app
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c31a-app:1.4      d9e853e87e55       13.2MB         3.71MB        
+dkp-c31a-app:2.0      65645c7bb6a0       75.8MB         21.9MB        
+dkp-c31a-app:stable   d9e853e87e55       13.2MB         3.71MB        
+### kiem
+$ bash check.sh
+ok
+ĐẠT

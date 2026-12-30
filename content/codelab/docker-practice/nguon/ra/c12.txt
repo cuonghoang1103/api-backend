@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+alpine:3.20 layers=1, dkp-c12:motd layers=2
+ĐẠT

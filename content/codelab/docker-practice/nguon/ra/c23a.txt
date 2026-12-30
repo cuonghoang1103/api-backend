@@ -1,0 +1,16 @@
+### kiem
+$ bash check.sh
+id,total
+1,120
+2,85
+ĐẠT
+### doc
+$ docker exec dkp-c23a-batch bash -c "ls /app"
+OCI runtime exec failed: exec failed: unable to start container process: exec: "bash": executable file not found in $PATH
+$ docker exec dkp-c23a-batch sh -c "ls /app"
+orders.csv
+### cwd
+$ docker exec dkp-c23a-batch sh -c 'cd /tmp && pwd'
+/tmp
+$ docker exec dkp-c23a-batch pwd
+/app

@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+Loaded image: dkp-c33:v1
+ĐẠT

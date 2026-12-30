@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+exit code=1
+ĐẠT

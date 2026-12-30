@@ -1,0 +1,23 @@
+### doc
+$ docker ps --filter name=dkp-c14a
+CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS     NAMES
+5ceddeb631a7   nginx:1.27-alpine   "/docker-entrypoint.…"   6 seconds ago   Up 6 seconds   80/tcp    dkp-c14a-web
+$ docker diff dkp-c14a-web
+C /etc
+C /etc/nginx
+C /etc/nginx/conf.d
+C /etc/nginx/conf.d/default.conf
+C /run
+A /run/nginx.pid
+C /var
+C /var/cache
+C /var/cache/nginx
+A /var/cache/nginx/client_temp
+A /var/cache/nginx/fastcgi_temp
+A /var/cache/nginx/proxy_temp
+A /var/cache/nginx/scgi_temp
+A /var/cache/nginx/uwsgi_temp
+### kiem
+$ bash check.sh
+A /tmp/note.txt
+ĐẠT

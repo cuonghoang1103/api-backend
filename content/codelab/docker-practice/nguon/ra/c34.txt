@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+linux/amd64
+ĐẠT

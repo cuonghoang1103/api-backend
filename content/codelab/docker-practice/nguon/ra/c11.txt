@@ -1,0 +1,13 @@
+### kiem
+$ bash check.sh
+hostname=web2 memory=67108864
+ĐẠT
+### nhan
+$ docker exec dkp-c11-web1 hostname
+web1
+$ docker exec dkp-c11-web2 hostname
+web2
+$ docker exec dkp-c11-web1 uname -r > web1.txt
+$ docker exec dkp-c11-web2 uname -r > web2.txt
+$ cmp web1.txt web2.txt && echo same kernel
+same kernel

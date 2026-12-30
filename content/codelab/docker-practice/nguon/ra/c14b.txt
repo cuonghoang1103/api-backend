@@ -1,0 +1,18 @@
+### restart
+$ docker stop -t 1 dkp-c14b-draft
+dkp-c14b-draft
+$ docker start dkp-c14b-draft
+dkp-c14b-draft
+$ docker exec dkp-c14b-draft cat /tmp/draft.txt
+chapter 1
+### mat
+$ docker exec dkp-c14b-notes cat /tmp/notes.txt
+hello
+$ docker container inspect dkp-c14b-notes --format '{{json .Mounts}}'
+[]
+$ docker rm -f dkp-c14b-notes
+dkp-c14b-notes
+$ docker run -d --name dkp-c14b-notes alpine:3.20 sleep 1d
+9e9025b7548740a3c6711d3d6f773360089a677f7e6f6393779d041cb52da0f8
+$ docker exec dkp-c14b-notes cat /tmp/notes.txt
+cat: can't open '/tmp/notes.txt': No such file or directory

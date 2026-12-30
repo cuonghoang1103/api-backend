@@ -1,0 +1,9 @@
+### doc
+$ docker images --filter reference=dkp-c35b
+IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c35b:old   7ec58c124f13       13.1MB         3.63MB   U    
+$ docker image rm dkp-c35b:old
+Error response from daemon: conflict: unable to delete dkp-c35b:old (must be forced) - container 7f8bc08b4ba8 is using its referenced image 7ec58c124f13
+$ docker ps --filter name=dkp-c35b
+CONTAINER ID   IMAGE          COMMAND      CREATED         STATUS         PORTS     NAMES
+7f8bc08b4ba8   dkp-c35b:old   "sleep 1d"   3 seconds ago   Up 2 seconds             dkp-c35b-preview

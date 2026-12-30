@@ -1,0 +1,11 @@
+### kiem
+$ bash check.sh
+dkp-c13a-api: running
+dkp-c13a-worker: running
+ĐẠT
+### doc
+$ docker ps -a --filter name=dkp-c13a
+CONTAINER ID   IMAGE         COMMAND           CREATED         STATUS                     PORTS     NAMES
+aca3182778f3   alpine:3.20   "sleep 1d"        2 seconds ago   Created                              dkp-c13a-worker
+be9eb3099c5f   alpine:3.20   "sleep 1d"        3 seconds ago   Up 2 seconds (Paused)                dkp-c13a-api
+29a052cb3f70   alpine:3.20   "echo migrated"   4 seconds ago   Exited (0) 3 seconds ago             dkp-c13a-migrate

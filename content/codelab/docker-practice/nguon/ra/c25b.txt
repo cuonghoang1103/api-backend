@@ -1,0 +1,9 @@
+### doc
+$ docker ps -a --filter name=dkp-c25b
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS                                PORTS     NAMES
+2889a651f4a7   node:22-alpine   "docker-entrypoint.s…"   2 seconds ago   Exited (137) Less than a second ago             dkp-c25b-report
+$ docker logs dkp-c25b-report
+$ docker container inspect dkp-c25b-report --format '{{json .State}}'
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":true,"Dead":false,"Pid":0,"ExitCode":137,"Error":"","StartedAt":"2026-12-30T18:01:11.420706177Z","FinishedAt":"2026-12-30T18:01:12.257102198Z"}
+$ docker container inspect dkp-c25b-report --format '{{.HostConfig.Memory}}'
+134217728

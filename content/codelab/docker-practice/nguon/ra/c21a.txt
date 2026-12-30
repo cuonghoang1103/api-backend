@@ -1,0 +1,14 @@
+### doc
+$ docker ps --filter name=dkp-c21a
+CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS                               NAMES
+b1850ca0b19f   nginx:1.27-alpine   "/docker-entrypoint.…"   3 seconds ago   Up 3 seconds   80/tcp, 127.0.0.1:28211->8080/tcp   dkp-c21a-shop
+$ curl -sS http://127.0.0.1:28211/
+curl: (56) Recv failure: Connection reset by peer
+$ docker exec dkp-c21a-shop grep "^ *listen" /etc/nginx/conf.d/default.conf
+    listen       80;
+    listen  [::]:80;
+### kiem
+$ bash check.sh
+80/tcp -> 127.0.0.1:28211
+<title>Welcome to nginx!</title>
+ĐẠT

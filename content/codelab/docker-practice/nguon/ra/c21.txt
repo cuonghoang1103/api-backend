@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+<title>Welcome to nginx!</title>
+ĐẠT

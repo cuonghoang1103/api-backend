@@ -1,0 +1,9 @@
+### doc
+$ docker ps --filter name=dkp-c32c
+CONTAINER ID   IMAGE          COMMAND      CREATED         STATUS         PORTS     NAMES
+299f61eae70c   6967c8c70dce   "sleep 1d"   3 seconds ago   Up 3 seconds             dkp-c32c-web
+$ docker images --filter reference=dkp-c32c
+IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c32c:app   fd87df7892e3       13.1MB         3.63MB        
+$ docker exec dkp-c32c-web cat /page.txt
+one

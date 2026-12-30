@@ -36,9 +36,16 @@ describe('practiceTrackSlugFor / isPracticeCourse', () => {
     assert.equal(practiceTrackSlugFor('front-end-web-development-with-react'), 'fer202-practice');
     assert.equal(PRACTICE_TRACK_BY_COURSE.fer202, 'fer202-practice');
   });
-  it('khoá ngoài bảng ⇒ quy ước <khoá>-practice', () => {
+  it('Docker có bộ luyện riêng theo bài học', () => {
+    assert.equal(isPracticeCourse('docker'), true);
     assert.equal(practiceTrackSlugFor('docker'), 'docker-practice');
-    assert.equal(isPracticeCourse('docker'), false);
+    assert.deepEqual(PRACTICE_CATALOG.filter(m => m.courseSlug === 'docker'), [
+      { loai: 'course', ten: 'Docker', courseSlug: 'docker', trackSlug: 'docker-practice' },
+    ]);
+  });
+  it('khoá ngoài bảng ⇒ quy ước <khoá>-practice', () => {
+    assert.equal(practiceTrackSlugFor('course-example'), 'course-example-practice');
+    assert.equal(isPracticeCourse('course-example'), false);
     assert.equal(isPracticeCourse('web-foundations'), true);
     // không bị lừa bởi thuộc tính của Object.prototype
     assert.equal(isPracticeCourse('toString'), false);

@@ -57,6 +57,7 @@ export interface BoLuyenTap {
  * bài giảng"). Nguồn sự thật vẫn là backend (`coBoLuyen`).
  */
 export const KHOA_CO_BO_LUYEN: ReadonlySet<string> = new Set([
+  'docker',
   'web-foundations',
   'front-end-web-development-with-react',
   'fer202',

@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-3-6-awk",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-3-6-awk"
+  },
+  "exercises": [
+    {
+      "title": "Linux 3.6 Shell expansion in awk",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "pipelines",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>col=2\nprintf 'an 10\\nbinh 20\\n' | awk \"{print $col}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>col=2\nprintf 'an 10\\nbinh 20\\n' | awk \"{print $col}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.6 Shell expansion in awk\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra kết quả gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n2\n2\n\nDouble quotes let the shell expand $col before awk sees the program. awk receives {print 2} and prints the constant twice.\n\nVì chương trình `awk` đặt trong dấu nháy kép (`\"...\"`), shell thay `$col` bằng `2` trước khi gọi `awk`. Do đó `awk` nhận chương trình `{print 2}` (in hằng số `2`, không phải cột `$2`), nên mỗi dòng đầu vào đều in ra số `2`. Muốn truyền biến shell vào `awk` đúng cách, luôn dùng nháy đơn và cờ `-v`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2\n2</pre><p>Double quotes let the shell expand $col before awk sees the program. awk receives {print 2} and prints the constant twice.</p>",
+      "solutionExplanationHtmlVi": "<pre>2\n2</pre><p>Vì chương trình <code>awk</code> đặt trong dấu nháy kép (<code>\"...\"</code>), shell thay <code>$col</code> bằng <code>2</code> trước khi gọi <code>awk</code>. Do đó <code>awk</code> nhận chương trình <code>{print 2}</code> (in hằng số <code>2</code>, không phải cột <code>$2</code>), nên mỗi dòng đầu vào đều in ra số <code>2</code>. Muốn truyền biến shell vào <code>awk</code> đúng cách, luôn dùng nháy đơn và cờ <code>-v</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra kết quả gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2\n2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>an 10\nbinh 20</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>$col\n$col</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>10\n20</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Double quotes let the shell expand $col before awk sees the program. awk receives {print 2} and prints the constant twice.</p><p><i>VI: Vì chương trình <code>awk</code> đặt trong dấu nháy kép (<code>\"...\"</code>), shell thay <code>$col</code> bằng <code>2</code> trước khi gọi <code>awk</code>. Do đó <code>awk</code> nhận chương trình <code>{print 2}</code> (in hằng số <code>2</code>, không phải cột <code>$2</code>), nên mỗi dòng đầu vào đều in ra số <code>2</code>. Muốn truyền biến shell vào <code>awk</code> đúng cách, luôn dùng nháy đơn và cờ <code>-v</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.6 Filter error lines and extract fields from a web server log",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains <code>access.log</code> from a web server. Each line has 10 whitespace-separated fields, for example:</p><pre>203.0.113.10 - - [10/Mar/2026:08:01:12 +0700] \"GET /api/v1/posts HTTP/1.1\" 200 4120</pre><p>Field 7 (<code>$7</code>) is the request path and field 9 (<code>$9</code>) is the HTTP status code.</p><p>Use <code>awk</code> to filter all lines with status code <code>400</code> or higher, print the <b>status code</b> followed by the <b>path</b> (separated by a single space), keep the original line order from <code>access.log</code>, and write the output to <code>loi.txt</code>.</p><p>Example line format in <code>loi.txt</code>:</p><pre>500 /api/v1/orders</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp <code>access.log</code> ghi nhật ký truy cập của một máy chủ web. Mỗi dòng gồm 10 trường (field) cách nhau bởi khoảng trắng, ví dụ:</p><pre>203.0.113.10 - - [10/Mar/2026:08:01:12 +0700] \"GET /api/v1/posts HTTP/1.1\" 200 4120</pre><p>Trong đó cột 7 (<code>$7</code>) là đường dẫn và cột 9 (<code>$9</code>) là mã trạng thái HTTP.</p><p>Hãy dùng <code>awk</code> lọc ra tất cả các dòng có mã trạng thái từ <code>400</code> trở lên, in <b>mã trạng thái</b> rồi đến <b>đường dẫn</b> (cách nhau một dấu cách), giữ nguyên thứ tự dòng như trong <code>access.log</code>, và ghi kết quả vào tệp <code>loi.txt</code>.</p><p>Ví dụ định dạng mỗi dòng trong <code>loi.txt</code>:</p><pre>500 /api/v1/orders</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Single-quote the awk program to protect field references from shell expansion.|||Đặt chương trình `awk` trong dấu nháy đơn (`'...'`) theo mẫu `điều_kiện { hành_động }` để shell không mở rộng `$9` và `$7`.",
+        "Use $9 >= 400 with {print $9, $7} and redirect to loi.txt.|||So sánh số trên cột 9 là `$9 >= 400`, hành động là `{print $9, $7}`, rồi chuyển hướng đầu ra bằng `> loi.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-36-filter-error-lines-and-extract-field.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > access.log\n203.0.113.10 - - [10/Mar/2026:08:01:12 +0700] \"GET /api/v1/posts HTTP/1.1\" 200 4120\n198.51.100.7 - - [10/Mar/2026:08:02:05 +0700] \"POST /api/v1/orders HTTP/1.1\" 500 512\n203.0.113.10 - - [10/Mar/2026:08:03:19 +0700] \"GET /api/v1/users HTTP/1.1\" 200 2048\n192.0.2.15 - - [10/Mar/2026:08:04:40 +0700] \"GET /favicon.ico HTTP/1.1\" 404 162\n198.51.100.7 - - [10/Mar/2026:08:05:11 +0700] \"GET /api/v1/auth/me HTTP/1.1\" 401 98\n203.0.113.10 - - [10/Mar/2026:08:06:00 +0700] \"GET /health HTTP/1.1\" 200 16\n192.0.2.15 - - [10/Mar/2026:08:07:22 +0700] \"POST /api/v1/login HTTP/1.1\" 400 124\n203.0.113.10 - - [10/Mar/2026:08:08:30 +0700] \"GET /api/v1/posts HTTP/1.1\" 304 0\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-36-filter-error-lines-and-extract-field.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f loi.txt ]; then\n  echo \"Chưa tìm thấy tệp loi.txt.\"\n  exit 1\nfi\nif [ ! -s loi.txt ]; then\n  echo \"Tệp loi.txt đang rỗng.\"\n  exit 1\nfi\nlines=$(wc -l < loi.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Số dòng trong loi.txt chưa đúng — nhớ lọc cả mã trạng thái bằng 400.\"\n  err=1\nfi\nif ! awk 'NF != 2 {exit 1}' loi.txt; then\n  echo \"Mỗi dòng trong loi.txt phải gồm đúng 2 cột: mã trạng thái và đường dẫn.\"\n  err=1\nfi\nexpected=$(printf '%s\\n' \\\n  '500 /api/v1/orders' \\\n  '404 /favicon.ico' \\\n  '401 /api/v1/auth/me' \\\n  '400 /api/v1/login'; printf x)\nactual=$(cat loi.txt; printf x)\nif [ \"$actual\" != \"$expected\" ]; then\n  if [ \"$err\" -eq 0 ]; then\n    echo \"Nội dung hoặc thứ tự cột/dòng trong loi.txt chưa khớp yêu cầu.\"\n  fi\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc các dòng có mã trạng thái ($9) từ 400 trở lên và in mã trạng thái cùng đường dẫn ($7)\nawk '$9 >= 400 {print $9, $7}' access.log > loi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Default whitespace splitting puts status in field nine and path in field seven. The inclusive comparison retains status 400. Double quotes would let the shell expand the fields.</p><pre>awk '$9 &gt;= 400 {print $9, $7}' access.log &gt; loi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mặc định <code>awk</code> tự tách mỗi dòng theo chuỗi khoảng trắng nên <code>$9</code> là mã trạng thái và <code>$7</code> là đường dẫn. Biểu thức <code>$9 &gt;= 400</code> đóng vai trò mẫu (pattern): chỉ dòng nào đúng mới chạy khối <code>{print $9, $7}</code>. Lỗi hay gặp nhất là dùng <code>&gt;</code> thay vì <code>&gt;=</code> làm sót mã <code>400</code>, hoặc dùng dấu nháy kép làm shell thay <code>$9</code> trước khi <code>awk</code> nhận được.</p><pre># Lọc các dòng có mã trạng thái ($9) từ 400 trở lên và in mã trạng thái cùng đường dẫn ($7)\nawk '$9 &gt;= 400 {print $9, $7}' access.log &gt; loi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.6 Field separators",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a  b\\na,,b\\n' | awk '{print NF}'\nprintf 'a,,b\\n' | awk -F, '{print NF, $3}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a  b\\na,,b\\n' | awk '{print NF}'\nprintf 'a,,b\\n' | awk -F, '{print NF, $3}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.6 Field separators\n\nAnswer in the answer panel (no code needed).\n\n1. What do the following two awk commands print?Hai lệnh awk sau in ra kết quả gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n2\n1\n3 b\n\nThe default separator collapses whitespace, giving two fields on the first line and one on the second. With a comma separator the empty middle field counts, so b is field three.\n\nỞ lệnh đầu tiên dùng dấu phân cách mặc định: `a  b` gộp chuỗi khoảng trắng nên có `2` trường, còn `a,,b` không có khoảng trắng nên chỉ là `1` trường. Ở lệnh thứ hai đặt `-F,`, hai dấu phẩy liền nhau không bị gộp mà tạo ra một trường rỗng ở giữa (`$1=\"a\"`, `$2=\"\"`, `$3=\"b\"`), nên `NF` bằng `3` và `$3` là `b`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2\n1\n3 b</pre><p>The default separator collapses whitespace, giving two fields on the first line and one on the second. With a comma separator the empty middle field counts, so b is field three.</p>",
+      "solutionExplanationHtmlVi": "<pre>2\n1\n3 b</pre><p>Ở lệnh đầu tiên dùng dấu phân cách mặc định: <code>a  b</code> gộp chuỗi khoảng trắng nên có <code>2</code> trường, còn <code>a,,b</code> không có khoảng trắng nên chỉ là <code>1</code> trường. Ở lệnh thứ hai đặt <code>-F,</code>, hai dấu phẩy liền nhau không bị gộp mà tạo ra một trường rỗng ở giữa (<code>$1=\"a\"</code>, <code>$2=\"\"</code>, <code>$3=\"b\"</code>), nên <code>NF</code> bằng <code>3</code> và <code>$3</code> là <code>b</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What do the following two <code>awk</code> commands print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai lệnh <code>awk</code> sau in ra kết quả gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2\n1\n2 b</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2\n1\n3 b</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n3\n3 b</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3\n1\n3 b</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The default separator collapses whitespace, giving two fields on the first line and one on the second. With a comma separator the empty middle field counts, so b is field three.</p><p><i>VI: Ở lệnh đầu tiên dùng dấu phân cách mặc định: <code>a  b</code> gộp chuỗi khoảng trắng nên có <code>2</code> trường, còn <code>a,,b</code> không có khoảng trắng nên chỉ là <code>1</code> trường. Ở lệnh thứ hai đặt <code>-F,</code>, hai dấu phẩy liền nhau không bị gộp mà tạo ra một trường rỗng ở giữa (<code>$1=\"a\"</code>, <code>$2=\"\"</code>, <code>$3=\"b\"</code>), nên <code>NF</code> bằng <code>3</code> và <code>$3</code> là <code>b</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.6 Read a CSV file, skipping the header and blank lines",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow project team tracks weekly hours in <code>thanh-vien.csv</code>. It is comma-separated, starts with a header row (<code>ma,ten,vai_tro,gio_tuan</code>), and contains a few blank lines.</p><p>Use <code>awk</code> to read <code>thanh-vien.csv</code>, <b>skip the header row</b> and <b>skip blank lines</b>, then print the <b>name</b> (column 2) and <b>hours</b> (last column) separated by <code> | </code>, saving the output to <code>gio-lam.txt</code>.</p><p>Example line format in <code>gio-lam.txt</code>:</p><pre>An | 14</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án LabFlow lưu giờ làm việc hàng tuần của thành viên trong tệp <code>thanh-vien.csv</code>. Tệp phân cách bằng dấu phẩy, dòng đầu tiên là tiêu đề (<code>ma,ten,vai_tro,gio_tuan</code>) và xen kẽ vài dòng trống.</p><p>Hãy dùng <code>awk</code> đọc <code>thanh-vien.csv</code>, <b>bỏ dòng tiêu đề</b> và <b>bỏ các dòng trống</b>, rồi in ra <b>tên</b> (cột 2) và <b>số giờ</b> (cột cuối cùng), cách nhau bởi <code> | </code>, ghi vào tệp <code>gio-lam.txt</code>.</p><p>Ví dụ định dạng mỗi dòng trong <code>gio-lam.txt</code>:</p><pre>An | 14</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use -F, and NR > 1 && NF to skip the header and empty records.|||Dùng `-F,` để đặt dấu phân cách đầu vào là dấu phẩy, và kết hợp điều kiện `NR > 1 && NF` để bỏ dòng đầu tiên cùng các dòng trống.",
+        "Set OFS in BEGIN to a spaced vertical bar and print $2, $NF.|||Có thể đặt `BEGIN {OFS=\" | \"}` rồi `{print $2, $NF}` để đổi dấu phân cách đầu ra thành ` | `."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-36-read-a-csv-file-skipping-the-header-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > thanh-vien.csv\nma,ten,vai_tro,gio_tuan\nu01,An,backend,14\n\nu02,Binh,frontend,10\nu03,Chi,devops,16\n\nu04,Dung,qa,8\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-36-read-a-csv-file-skipping-the-header-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f gio-lam.txt ]; then\n  echo \"Chưa tìm thấy tệp gio-lam.txt.\"\n  exit 1\nfi\nif [ ! -s gio-lam.txt ]; then\n  echo \"Tệp gio-lam.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q 'gio_tuan' gio-lam.txt; then\n  echo \"Trong gio-lam.txt vẫn còn dòng tiêu đề.\"\n  err=1\nfi\nif grep -Eq '^[[:space:]]*\\|?[[:space:]]*$' gio-lam.txt; then\n  echo \"Trong gio-lam.txt vẫn còn dòng trống hoặc dòng sinh ra từ dòng trống.\"\n  err=1\nfi\nexpected=$(printf '%s\\n' \\\n  'An | 14' \\\n  'Binh | 10' \\\n  'Chi | 16' \\\n  'Dung | 8'; printf x)\nactual=$(cat gio-lam.txt; printf x)\nif [ \"$actual\" != \"$expected\" ]; then\n  if [ \"$err\" -eq 0 ]; then\n    echo \"Nội dung hoặc dấu phân cách trong gio-lam.txt chưa đúng định dạng '<ten> | <gio>'.\"\n  fi\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -F, tách CSV, đặt OFS=\" | \" trong BEGIN, lọc NR > 1 để bỏ tiêu đề và NF để bỏ dòng trống\nawk -F, 'BEGIN {OFS=\" | \"} NR > 1 && NF {print $2, $NF}' thanh-vien.csv > gio-lam.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The comma separates input fields and OFS controls printed separators. Empty lines have zero fields. Without the NF condition they would produce a separator-only line.</p><pre>awk -F, 'BEGIN {OFS=\" | \"} NR &gt; 1 &amp;&amp; NF {print $2, $NF}' thanh-vien.csv &gt; gio-lam.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>-F,</code> đặt dấu phân cách đầu vào (FS) là dấu phẩy, còn <code>OFS=\" | \"</code> trong khối <code>BEGIN</code> quy định dấu nối giữa các đối số của <code>print</code>. Trên dòng trống <code>NF</code> bằng <code>0</code> (sai), nên điều kiện <code>NR &gt; 1 &amp;&amp; NF</code> loại gọn cả tiêu đề lẫn dòng trống. Nếu quên <code>NF</code>, dòng trống vẫn chạy <code>print $2, $NF</code> và in ra một dòng chỉ có <code> | </code>.</p><pre># Dùng -F, tách CSV, đặt OFS=\" | \" trong BEGIN, lọc NR &gt; 1 để bỏ tiêu đề và NF để bỏ dòng trống\nawk -F, 'BEGIN {OFS=\" | \"} NR &gt; 1 &amp;&amp; NF {print $2, $NF}' thanh-vien.csv &gt; gio-lam.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.6 Record counters across files",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a\\nb\\n' &gt; f1.txt\nprintf 'c\\n' &gt; f2.txt\nawk '{print NR, FNR, $0}' f1.txt f2.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a\\nb\\n' &gt; f1.txt\nprintf 'c\\n' &gt; f2.txt\nawk '{print NR, FNR, $0}' f1.txt f2.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.6 Record counters across files\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command reading two files print?Đoạn lệnh đọc hai tệp sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n1 1 a\n2 2 b\n3 1 c\n\nNR counts records across both files. FNR resets to one when the second file begins, and $0 holds the full line.\n\n`NR` đếm số dòng cộng dồn xuyên suốt mọi tệp đầu vào (`1`, `2`, `3`), còn `FNR` đếm số dòng trong tệp hiện tại nên khi mở `f2.txt` nó đặt lại về `1`. Đây chính là lý do `NR == FNR` chỉ đúng trong lúc `awk` đang đọc tệp đầu tiên.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1 1 a\n2 2 b\n3 1 c</pre><p>NR counts records across both files. FNR resets to one when the second file begins, and $0 holds the full line.</p>",
+      "solutionExplanationHtmlVi": "<pre>1 1 a\n2 2 b\n3 1 c</pre><p><code>NR</code> đếm số dòng cộng dồn xuyên suốt mọi tệp đầu vào (<code>1</code>, <code>2</code>, <code>3</code>), còn <code>FNR</code> đếm số dòng trong tệp hiện tại nên khi mở <code>f2.txt</code> nó đặt lại về <code>1</code>. Đây chính là lý do <code>NR == FNR</code> chỉ đúng trong lúc <code>awk</code> đang đọc tệp đầu tiên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command reading two files print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh đọc hai tệp sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1 1 a\n2 2 b\n1 3 c</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1 1 a\n2 2 b\n3 3 c</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1 1 a\n2 2 b\n3 1 c</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1 1 a\n2 2 b\n1 1 c</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>NR counts records across both files. FNR resets to one when the second file begins, and $0 holds the full line.</p><p><i>VI: <code>NR</code> đếm số dòng cộng dồn xuyên suốt mọi tệp đầu vào (<code>1</code>, <code>2</code>, <code>3</code>), còn <code>FNR</code> đếm số dòng trong tệp hiện tại nên khi mở <code>f2.txt</code> nó đặt lại về <code>1</code>. Đây chính là lý do <code>NR == FNR</code> chỉ đúng trong lúc <code>awk</code> đang đọc tệp đầu tiên.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.6 Summarize paid orders using an END block and printf",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The file <code>don-hang.csv</code> stores an order log in CSV format with 4 columns (<code>ma_don,khach,trang_thai,so_tien</code>), starting with a header row. Status values can be <code>PAID</code>, <code>CANCEL</code>, <code>PENDING</code>, or <code>FAIL</code>.</p><p>Use <code>awk</code> to process only <code>PAID</code> orders and compute:</p><ul><li>Number of <code>PAID</code> orders (<code>so_don</code>)</li><li>Total amount (<code>tong</code>, integer)</li><li>Average amount per <code>PAID</code> order (<code>trung_binh</code>, formatted to exactly 2 decimal places using <code>printf</code>)</li></ul><p>Write the 3-line summary to <code>thong-ke.txt</code> using this exact format:</p><pre>so_don: 2\ntong: 350000\ntrung_binh: 175000.00</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>don-hang.csv</code> lưu log đơn hàng theo định dạng CSV gồm 4 cột (<code>ma_don,khach,trang_thai,so_tien</code>), dòng đầu là tiêu đề. Trạng thái có thể là <code>PAID</code>, <code>CANCEL</code>, <code>PENDING</code> hoặc <code>FAIL</code>.</p><p>Hãy dùng <code>awk</code> chỉ xét các đơn có trạng thái <code>PAID</code> để tính:</p><ul><li>Số đơn <code>PAID</code> (<code>so_don</code>)</li><li>Tổng số tiền (<code>tong</code>, số nguyên)</li><li>Giá trị trung bình mỗi đơn <code>PAID</code> (<code>trung_binh</code>, làm tròn đúng 2 chữ số thập phân bằng <code>printf</code>)</li></ul><p>Ghi kết quả gồm đúng 3 dòng vào tệp <code>thong-ke.txt</code> theo định dạng mẫu sau:</p><pre>so_don: 2\ntong: 350000\ntrung_binh: 175000.00</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Filter NR > 1 && $3 == \"PAID\", increment n and add $4 to sum.|||Lọc dòng bằng `NR > 1 && $3 == \"PAID\"`, bên trong tăng biến đếm `n++` và cộng dồn `sum += $4`.",
+        "In END, handle zero orders and format the average with printf \"%.2f\\n\", avg.|||Trong khối `END`, dùng `printf \"%.2f\\n\", avg` để luôn có đúng 2 chữ số sau dấu chấm thập phân (và nhớ chốt chặn khi `n == 0`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-36-summarize-paid-orders-using-an-end-b.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang.csv\nma_don,khach,trang_thai,so_tien\nORD-101,an,PAID,250000\nORD-102,binh,CANCEL,400000\nORD-103,chi,PAID,180000\nORD-104,dung,PENDING,300000\nORD-105,an,PAID,320000\nORD-106,em,PAID,150000\nORD-107,binh,FAIL,220000\nORD-108,chi,PAID,200000\nORD-109,dung,PAID,300000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-36-summarize-paid-orders-using-an-end-b.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f thong-ke.txt ]; then\n  echo \"Chưa tìm thấy tệp thong-ke.txt.\"\n  exit 1\nfi\nif [ ! -s thong-ke.txt ]; then\n  echo \"Tệp thong-ke.txt đang rỗng.\"\n  exit 1\nfi\nlines=$(wc -l < thong-ke.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Tệp thong-ke.txt phải có đúng 3 dòng: so_don, tong và trung_binh.\"\n  exit 1\nfi\nl1=$(sed -n '1p' thong-ke.txt)\nl2=$(sed -n '2p' thong-ke.txt)\nl3=$(sed -n '3p' thong-ke.txt)\nif [ \"$l1\" != \"so_don: 6\" ]; then\n  echo \"Dòng so_don chưa đúng — kiểm tra lại điều kiện lọc đơn PAID và định dạng.\"\n  err=1\nfi\nif [ \"$l2\" != \"tong: 1400000\" ]; then\n  echo \"Dòng tong chưa đúng — kiểm tra lại cột số tiền và điều kiện lọc đơn PAID.\"\n  err=1\nfi\nif [ \"$l3\" != \"trung_binh: 233333.33\" ]; then\n  echo \"Dòng trung_binh chưa đúng giá trị hoặc chưa định dạng 2 chữ số thập phân.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cộng dồn số đơn và số tiền cho các đơn PAID, sau đó in báo cáo ở khối END với printf\nawk -F, '\n  NR > 1 && $3 == \"PAID\" { n++; sum += $4 }\n  END {\n    avg = 0\n    if (n > 0) avg = sum / n\n    printf \"so_don: %d\\n\", n + 0\n    printf \"tong: %d\\n\", sum + 0\n    printf \"trung_binh: %.2f\\n\", avg\n  }\n' don-hang.csv > thong-ke.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The counters persist across records, so one pass suffices. Adding zero forces a numeric count even with no matches. printf gives exactly two decimal places.</p><pre>awk -F, '\n  NR &gt; 1 &amp;&amp; $3 == \"PAID\" { n++; sum += $4 }\n  END {\n    avg = 0\n    if (n &gt; 0) avg = sum / n\n    printf \"so_don: %d\\n\", n + 0\n    printf \"tong: %d\\n\", sum + 0\n    printf \"trung_binh: %.2f\\n\", avg\n  }\n' don-hang.csv &gt; thong-ke.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Biến <code>n</code> và <code>sum</code> sống sót xuyên suốt mọi dòng nên bạn chỉ cần duyệt tệp đúng một lượt rồi tổng kết ở khối <code>END</code>. Cách viết <code>n + 0</code> ép giá trị thành số <code>0</code> kể cả khi không có dòng nào khớp, còn <code>printf \"%.2f\\n\"</code> đảm bảo luôn in đúng 2 chữ số thập phân thay vì bị <code>print</code> làm tròn mặc định. Lỗi hay gặp là quên lọc <code>$3 == \"PAID\"</code> hoặc dùng <code>print</code> thay vì <code>printf</code>.</p><pre># Cộng dồn số đơn và số tiền cho các đơn PAID, sau đó in báo cáo ở khối END với printf\nawk -F, '\n  NR &gt; 1 &amp;&amp; $3 == \"PAID\" { n++; sum += $4 }\n  END {\n    avg = 0\n    if (n &gt; 0) avg = sum / n\n    printf \"so_don: %d\\n\", n + 0\n    printf \"tong: %d\\n\", sum + 0\n    printf \"trung_binh: %.2f\\n\", avg\n  }\n' don-hang.csv &gt; thong-ke.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.6 Group total size and photo count per album with associative arrays",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The file <code>anh.log</code> lists photos from a photo directory. Each line has 3 whitespace-separated fields: <code>&lt;album&gt; &lt;filename&gt; &lt;size_kb&gt;</code>, for example:</p><pre>da-lat IMG_001.jpg 2400</pre><p>Use associative arrays in <code>awk</code> to compute the <b>photo count</b> and <b>total size (KB)</b> for each album, then sort the results in <b>descending order of total size</b> and save to <code>dung-luong-album.txt</code>.</p><p>Each line in <code>dung-luong-album.txt</code> must have 3 space-separated fields:</p><pre>&lt;album&gt; &lt;photo_count&gt; &lt;total_kb&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>anh.log</code> liệt kê danh sách ảnh trong một thư mục ảnh. Mỗi dòng gồm 3 cột cách nhau bởi khoảng trắng: <code>&lt;album&gt; &lt;ten_anh&gt; &lt;kich_thuoc_kb&gt;</code>, ví dụ:</p><pre>da-lat IMG_001.jpg 2400</pre><p>Hãy dùng mảng liên kết (associative array) trong <code>awk</code> để tính <b>số lượng ảnh</b> và <b>tổng dung lượng (KB)</b> của từng album, sau đó sắp xếp kết quả <b>giảm dần theo tổng dung lượng</b> và ghi vào tệp <code>dung-luong-album.txt</code>.</p><p>Mỗi dòng trong <code>dung-luong-album.txt</code> gồm 3 cột cách nhau một dấu cách:</p><pre>&lt;album&gt; &lt;so_anh&gt; &lt;tong_kb&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use arrays indexed by album name to count photos and accumulate sizes.|||Dùng hai mảng liên kết đánh chỉ số bằng tên album `$1`: một mảng đếm `cnt[$1]++` và một mảng cộng dồn `kb[$1] += $3`.",
+        "Print each album, count and size in END, then use sort -k3,3nr.|||Trong khối `END`, duyệt `for (a in kb) print a, cnt[a], kb[a]` rồi đưa qua ống dẫn `sort -k3,3nr` để sắp xếp giảm dần theo giá trị số ở cột 3."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-36-group-total-size-and-photo-count-per.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > anh.log\nda-lat IMG_001.jpg 2400\nha-giang IMG_010.jpg 4200\nda-lat IMG_002.jpg 1850\nphu-quoc IMG_020.jpg 4100\nha-giang IMG_011.jpg 3900\nda-lat IMG_003.jpg 2150\nsai-gon IMG_030.jpg 1500\nphu-quoc IMG_021.jpg 3800\nha-giang IMG_012.jpg 2600\nsai-gon IMG_031.jpg 1700\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-36-group-total-size-and-photo-count-per.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f dung-luong-album.txt ]; then\n  echo \"Chưa tìm thấy tệp dung-luong-album.txt.\"\n  exit 1\nfi\nif [ ! -s dung-luong-album.txt ]; then\n  echo \"Tệp dung-luong-album.txt đang rỗng.\"\n  exit 1\nfi\nlines=$(wc -l < dung-luong-album.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Số dòng trong dung-luong-album.txt chưa khớp số album trong anh.log.\"\n  err=1\nfi\nif ! awk 'NF != 3 {exit 1}' dung-luong-album.txt; then\n  echo \"Mỗi dòng trong dung-luong-album.txt phải có đúng 3 cột: album, số ảnh và tổng KB.\"\n  err=1\nfi\nexpected=$(printf '%s\\n' \\\n  'ha-giang 3 10700' \\\n  'phu-quoc 2 7900' \\\n  'da-lat 3 6400' \\\n  'sai-gon 2 3200'; printf x)\nactual=$(cat dung-luong-album.txt; printf x)\nif [ \"$actual\" != \"$expected\" ]; then\n  actual_sorted=$(LC_ALL=C sort dung-luong-album.txt)\n  expected_sorted=$(printf '%s\\n' \\\n    'ha-giang 3 10700' \\\n    'phu-quoc 2 7900' \\\n    'da-lat 3 6400' \\\n    'sai-gon 2 3200' | LC_ALL=C sort)\n  if [ \"$actual_sorted\" = \"$expected_sorted\" ]; then\n    echo \"Số liệu từng album đã đúng nhưng thứ tự sắp xếp giảm dần theo cột tổng KB chưa đúng (nhớ sắp xếp theo số).\"\n  elif [ \"$err\" -eq 0 ]; then\n    echo \"Số ảnh hoặc tổng dung lượng của các album chưa chính xác.\"\n  fi\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Gom số ảnh và tổng KB theo tên album ($1) bằng mảng liên kết, rồi sắp xếp giảm dần theo số ở cột 3\nawk '{cnt[$1]++; kb[$1] += $3} END {for (a in kb) print a, cnt[a], kb[a]}' anh.log | sort -k3,3nr > dung-luong-album.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Associative arrays group records without sorting the input. Iteration order is arbitrary. Numeric sorting correctly ranks 10700 above 3200.</p><pre>awk '{cnt[$1]++; kb[$1] += $3} END {for (a in kb) print a, cnt[a], kb[a]}' anh.log | sort -k3,3nr &gt; dung-luong-album.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mảng liên kết <code>cnt[$1]</code> và <code>kb[$1]</code> cho phép nhóm và cộng dồn ngay trong một lượt đọc tệp mà không cần sắp xếp đầu vào trước. Vì thứ tự duyệt <code>for (a in kb)</code> không cố định, ta đưa kết quả qua <code>sort -k3,3nr</code>. Nếu quên <code>-n</code>, <code>sort</code> so sánh theo chuỗi nên <code>\"10700\"</code> bị xếp nhỏ hơn <code>\"3200\"</code>.</p><pre># Gom số ảnh và tổng KB theo tên album ($1) bằng mảng liên kết, rồi sắp xếp giảm dần theo số ở cột 3\nawk '{cnt[$1]++; kb[$1] += $3} END {for (a in kb) print a, cnt[a], kb[a]}' anh.log | sort -k3,3nr &gt; dung-luong-album.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.6 Normalize API paths and deduplicate while preserving order",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "conditions",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>LabFlow's <code>truy-cap.log</code> records recent API calls in 4 whitespace-separated columns: <code>&lt;time&gt; &lt;method&gt; &lt;path&gt; &lt;status&gt;</code>, for example:</p><pre>09:00:01 GET /API/v1/Orders?status=open 200</pre><p>The path in column 3 (<code>$3</code>) has inconsistent letter casing and optional query strings starting with <code>?</code>.</p><p>Use <code>awk</code> to:</p><ol><li>Convert column 3 to <b>lowercase</b> and <b>strip everything from <code>?</code> onward</b> (if present).</li><li>Remove duplicate paths while <b>preserving first-seen order</b> (do not sort alphabetically).</li><li>Write the normalized unique paths to <code>endpoints.txt</code> (one path per line).</li></ol><p>Example line format in <code>endpoints.txt</code>:</p><pre>/api/v1/orders</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>truy-cap.log</code> của hệ thống LabFlow ghi các yêu cầu API gần nhất, gồm 4 cột cách nhau bởi khoảng trắng: <code>&lt;gio&gt; &lt;phuong_thuc&gt; &lt;duong_dan&gt; &lt;ma_trang_thai&gt;</code>, ví dụ:</p><pre>09:00:01 GET /API/v1/Orders?status=open 200</pre><p>Đường dẫn ở cột 3 (<code>$3</code>) bị viết hoa/thường không đồng nhất và có kèm chuỗi truy vấn (query string) phía sau dấu <code>?</code>.</p><p>Hãy dùng <code>awk</code> để:</p><ol><li>Chuẩn hoá cột 3 về <b>chữ thường</b> và <b>cắt bỏ phần từ dấu <code>?</code> trở về sau</b> (nếu có).</li><li>Loại bỏ các đường dẫn trùng nhau nhưng <b>giữ đúng thứ tự xuất hiện đầu tiên</b> (không sắp xếp lại theo bảng chữ cái).</li><li>Ghi danh sách đường dẫn đã chuẩn hoá vào tệp <code>endpoints.txt</code> (mỗi dòng một đường dẫn).</li></ol><p>Ví dụ định dạng mỗi dòng trong <code>endpoints.txt</code>:</p><pre>/api/v1/orders</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use tolower($3) and remove the query string with sub(/\\?.*/, \"\", p).|||Dùng hàm chuỗi `tolower($3)` để đổi về chữ thường và `sub(/\\?.*/, \"\", p)` (hoặc `split`) để bỏ phần từ dấu `?` trở đi.",
+        "Use if (!seen[p]++) print p to preserve order.|||Để khử trùng mà vẫn giữ nguyên thứ tự gốc, dùng mẫu `if (!seen[p]++) print p` thay vì `sort -u`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-36-normalize-api-paths-and-deduplicate-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > truy-cap.log\n09:00:01 GET /API/v1/Orders?status=open 200\n09:00:05 POST /api/v1/users?role=admin 201\n09:00:12 GET /api/v1/orders?page=2 200\n09:00:18 GET /Api/V1/Health 200\n09:00:25 GET /api/v1/Users?active=true 200\n09:00:31 DELETE /API/v1/Orders 204\n09:00:40 GET /api/v1/reports?month=03&year=2026 200\n09:00:45 GET /api/v1/health?verbose=1 200\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-36-normalize-api-paths-and-deduplicate-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f endpoints.txt ]; then\n  echo \"Chưa tìm thấy tệp endpoints.txt.\"\n  exit 1\nfi\nif [ ! -s endpoints.txt ]; then\n  echo \"Tệp endpoints.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '?' endpoints.txt; then\n  echo \"Trong endpoints.txt vẫn còn phần tham số truy vấn sau dấu ?.\"\n  err=1\nfi\nif grep -q '[A-Z]' endpoints.txt; then\n  echo \"Trong endpoints.txt vẫn còn chữ in hoa, chưa chuẩn hoá về chữ thường.\"\n  err=1\nfi\nlines=$(wc -l < endpoints.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Số dòng trong endpoints.txt chưa đúng — kiểm tra lại bước chuẩn hoá và khử trùng.\"\n  err=1\nfi\nexpected=$(printf '%s\\n' \\\n  '/api/v1/orders' \\\n  '/api/v1/users' \\\n  '/api/v1/health' \\\n  '/api/v1/reports'; printf x)\nactual=$(cat endpoints.txt; printf x)\nif [ \"$actual\" != \"$expected\" ]; then\n  actual_sorted=$(LC_ALL=C sort endpoints.txt)\n  expected_sorted=$(printf '%s\\n' \\\n    '/api/v1/orders' \\\n    '/api/v1/users' \\\n    '/api/v1/health' \\\n    '/api/v1/reports' | LC_ALL=C sort)\n  if [ \"$actual_sorted\" = \"$expected_sorted\" ]; then\n    echo \"Danh sách đường dẫn đã đúng nhưng thứ tự xuất hiện đầu tiên bị thay đổi (đừng dùng sort -u).\"\n  elif [ \"$err\" -eq 0 ]; then\n    echo \"Nội dung tệp endpoints.txt chưa khớp yêu cầu.\"\n  fi\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi cột 3 sang chữ thường, cắt phần ? trở đi bằng sub(), rồi khử trùng giữ thứ tự bằng !seen[p]++\nawk '{p = tolower($3); sub(/\\?.*/, \"\", p); if (!seen[p]++) print p}' truy-cap.log > endpoints.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first occurrence has a previous count of zero and passes the test. Later occurrences fail. This preserves input order, unlike sort -u.</p><pre>awk '{p = tolower($3); sub(/\\?.*/, \"\", p); if (!seen[p]++) print p}' truy-cap.log &gt; endpoints.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tolower($3)</code> và <code>sub(/\\?.*/, \"\", p)</code> đều là hàm chuẩn POSIX chạy được trên mọi bản <code>awk</code>. Biểu thức <code>!seen[p]++</code> trả về đúng ở lần đầu <code>p</code> xuất hiện (vì <code>seen[p]</code> lúc đó bằng <code>0</code>), còn mọi lần sau trả về sai — giúp khử trùng trong một lượt đọc mà vẫn bảo toàn thứ tự gốc, khác với <code>sort -u</code> vốn sắp xếp lại theo bảng chữ cái.</p><pre># Đổi cột 3 sang chữ thường, cắt phần ? trở đi bằng sub(), rồi khử trùng giữ thứ tự bằng !seen[p]++\nawk '{p = tolower($3); sub(/\\?.*/, \"\", p); if (!seen[p]++) print p}' truy-cap.log &gt; endpoints.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.6 Tracking repeated records",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'cam\\ntao\\ncam\\nle\\ntao\\n' | awk '!seen[$0]++'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'cam\\ntao\\ncam\\nle\\ntao\\n' | awk '!seen[$0]++'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.6 Tracking repeated records\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following associative-array one-liner print?Đoạn lệnh dùng mảng liên kết sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\ncam\ntao\nle\n\nThe post-increment tests the old count for each line. Only the first occurrence has a zero count, so the default print action preserves first appearances.\n\nToán tử hậu tố `seen[$0]++` trả về giá trị cũ rồi mới tăng lên `1`. Lần đầu gặp một dòng, `seen[$0]` là `0` nên `!0` thành đúng và hành động mặc định của `awk` in dòng đó ra; mọi lần lặp lại sau đó `seen[$0] >= 1` nên `!seen[$0]++` thành sai. Kết quả là các dòng không trùng nhau theo đúng thứ tự xuất hiện đầu tiên, không bị sắp xếp lại.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>cam\ntao\nle</pre><p>The post-increment tests the old count for each line. Only the first occurrence has a zero count, so the default print action preserves first appearances.</p>",
+      "solutionExplanationHtmlVi": "<pre>cam\ntao\nle</pre><p>Toán tử hậu tố <code>seen[$0]++</code> trả về giá trị cũ rồi mới tăng lên <code>1</code>. Lần đầu gặp một dòng, <code>seen[$0]</code> là <code>0</code> nên <code>!0</code> thành đúng và hành động mặc định của <code>awk</code> in dòng đó ra; mọi lần lặp lại sau đó <code>seen[$0] &gt;= 1</code> nên <code>!seen[$0]++</code> thành sai. Kết quả là các dòng không trùng nhau theo đúng thứ tự xuất hiện đầu tiên, không bị sắp xếp lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following associative-array one-liner print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dùng mảng liên kết sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>le</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>cam\ntao\nle</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>cam\ntao</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>cam\nle\ntao</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The post-increment tests the old count for each line. Only the first occurrence has a zero count, so the default print action preserves first appearances.</p><p><i>VI: Toán tử hậu tố <code>seen[$0]++</code> trả về giá trị cũ rồi mới tăng lên <code>1</code>. Lần đầu gặp một dòng, <code>seen[$0]</code> là <code>0</code> nên <code>!0</code> thành đúng và hành động mặc định của <code>awk</code> in dòng đó ra; mọi lần lặp lại sau đó <code>seen[$0] &gt;= 1</code> nên <code>!seen[$0]++</code> thành sai. Kết quả là các dòng không trùng nhau theo đúng thứ tự xuất hiện đầu tiên, không bị sắp xếp lại.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.6 Join two files to build a high-spending customer report",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "awk",
+        "id",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-3-6-awk"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>At the end of the day, your team lead asks for a report of customers whose successful spending is at least <code>500000</code>, using two files in the current directory:</p><ol><li><code>khach-hang.txt</code> — customer directory (<code>&lt;customer_id&gt; &lt;name&gt; &lt;tier&gt;</code>), including <code>#</code> comment lines.</li><li><code>giao-dich.log</code> — transaction log (<code>&lt;date&gt; &lt;time&gt; &lt;customer_id&gt; &lt;status&gt; &lt;amount&gt;</code>), including <code>#</code> comment lines and blank lines.</li></ol><p>Run a command pipeline with <code>awk</code> (and <code>sort</code>) to:</p><ul><li>Ignore <code>#</code> comment lines and blank lines in both files.</li><li>Read <code>khach-hang.txt</code> first to look up each customer's name and tier.</li><li>Count and sum only <code>OK</code> transactions in <code>giao-dich.log</code>.</li><li>Keep customers whose total <code>OK</code> spending is <b><code>500000</code> or higher</b> (passing the threshold with <code>-v</code> is recommended).</li><li>Sort the report in <b>descending order of total amount</b> and write it to <code>bao-cao-khach.txt</code>.</li></ul><p>Each line in <code>bao-cao-khach.txt</code> must have 5 space-separated fields:</p><pre>&lt;customer_id&gt; &lt;name&gt; &lt;tier&gt; &lt;ok_order_count&gt; &lt;total_amount&gt;</pre><p>Example:</p><pre>C04 Trang STD 2 1200000</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Cuối ngày, trưởng nhóm nhờ bạn tổng hợp danh sách khách hàng có tổng chi tiêu thành công từ <code>500000</code> trở lên từ hai tệp trong thư mục hiện tại:</p><ol><li><code>khach-hang.txt</code> — danh mục khách hàng (<code>&lt;ma_khach&gt; &lt;ten&gt; &lt;nhom&gt;</code>), có dòng chú thích bắt đầu bằng <code>#</code>.</li><li><code>giao-dich.log</code> — nhật ký giao dịch (<code>&lt;ngay&gt; &lt;gio&gt; &lt;ma_khach&gt; &lt;trang_thai&gt; &lt;so_tien&gt;</code>), có dòng chú thích bắt đầu bằng <code>#</code> và dòng trống.</li></ol><p>Hãy viết chuỗi lệnh dùng <code>awk</code> (có thể ghép với <code>sort</code>) để:</p><ul><li>Bỏ qua dòng chú thích (<code>#</code>) và dòng trống ở cả hai tệp.</li><li>Đọc <code>khach-hang.txt</code> trước để tra cứu tên và nhóm của từng mã khách hàng.</li><li>Chỉ tính các giao dịch có trạng thái <code>OK</code> trong <code>giao-dich.log</code>.</li><li>Giữ lại những khách hàng có tổng số tiền giao dịch <code>OK</code> <b>từ <code>500000</code> trở lên</b> (nên truyền ngưỡng qua <code>-v</code>).</li><li>Sắp xếp kết quả <b>giảm dần theo tổng tiền</b> và ghi vào tệp <code>bao-cao-khach.txt</code>.</li></ul><p>Mỗi dòng trong <code>bao-cao-khach.txt</code> gồm 5 cột cách nhau một dấu cách:</p><pre>&lt;ma_khach&gt; &lt;ten&gt; &lt;nhom&gt; &lt;so_don_ok&gt; &lt;tong_tien&gt;</pre><p>Ví dụ:</p><pre>C04 Trang STD 2 1200000</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Skip comments and blank lines, then use NR == FNR to load names and groups from khach-hang.txt.|||Dùng luật `/^#/ || !NF { next }` ở đầu chương trình `awk` để bỏ qua dòng chú thích và dòng trống; sau đó dùng `NR == FNR { ten[$1] = $2; nhom[$1] = $3; next }` khi đọc tệp đầu tiên (`khach-hang.txt`).",
+        "Count successful transactions by customer. Pass the threshold with -v nguong=500000 and sort by field five numerically in reverse.|||Khi sang tệp thứ hai (`giao-dich.log`), lọc `$4 == \"OK\"` để cộng `cnt[$3]++` và `sum[$3] += $5`; trong `END` chỉ in những khách có `sum[id] >= nguong` (truyền bằng `-v nguong=500000`), rồi nối qua `sort -k5,5nr`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-36-join-two-files-to-build-a-high-spend.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > khach-hang.txt\n# ma_khach ten nhom\nC01 Minh VIP\nC02 Lan STD\nC03 Huy VIP\nC04 Trang STD\nC05 Nam VIP\nEOF\ncat <<'EOF' > giao-dich.log\n# ngay gio ma_khach trang_thai so_tien\n2026-03-10 08:10:01 C01 OK 350000\n2026-03-10 08:15:22 C02 FAIL 900000\n2026-03-10 09:02:11 C03 OK 200000\n\n2026-03-10 09:40:05 C01 OK 450000\n2026-03-10 10:12:30 C04 OK 500000\n2026-03-10 11:05:19 C02 OK 300000\n2026-03-10 11:30:44 C03 OK 300000\n2026-03-10 12:01:08 C05 CANCEL 800000\n2026-03-10 13:20:55 C01 FAIL 600000\n2026-03-10 14:15:00 C04 OK 700000\n2026-03-10 15:00:12 C02 OK 150000\n2026-03-10 16:05:33 C01 OK 150000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-36-join-two-files-to-build-a-high-spend.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bao-cao-khach.txt ]; then\n  echo \"Chưa tìm thấy tệp bao-cao-khach.txt.\"\n  exit 1\nfi\nif [ ! -s bao-cao-khach.txt ]; then\n  echo \"Tệp bao-cao-khach.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '^#' bao-cao-khach.txt; then\n  echo \"Trong bao-cao-khach.txt vẫn còn dòng chú thích bắt đầu bằng #.\"\n  err=1\nfi\nif ! awk 'NF != 5 {exit 1}' bao-cao-khach.txt; then\n  echo \"Mỗi dòng phải có đủ 5 cột: mã khách, tên, nhóm, số đơn OK và tổng tiền (kiểm tra bước ghép hai tệp).\"\n  err=1\nfi\nif grep -Eq '^(C02|C05) ' bao-cao-khach.txt; then\n  echo \"Báo cáo đang chứa khách hàng chưa đạt ngưỡng 500000 hoặc có đơn không phải trạng thái OK.\"\n  err=1\nfi\nlines=$(wc -l < bao-cao-khach.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Số lượng khách hàng trong bao-cao-khach.txt chưa đúng (nhớ tính cả khách đạt đúng mức 500000).\"\n  err=1\nfi\nexpected=$(printf '%s\\n' \\\n  'C04 Trang STD 2 1200000' \\\n  'C01 Minh VIP 3 950000' \\\n  'C03 Huy VIP 2 500000'; printf x)\nactual=$(cat bao-cao-khach.txt; printf x)\nif [ \"$actual\" != \"$expected\" ]; then\n  actual_sorted=$(LC_ALL=C sort bao-cao-khach.txt)\n  expected_sorted=$(printf '%s\\n' \\\n    'C04 Trang STD 2 1200000' \\\n    'C01 Minh VIP 3 950000' \\\n    'C03 Huy VIP 2 500000' | LC_ALL=C sort)\n  if [ \"$actual_sorted\" = \"$expected_sorted\" ]; then\n    echo \"Số liệu báo cáo đã đúng nhưng thứ tự sắp xếp giảm dần theo tổng tiền chưa đúng (kiểm tra cờ so sánh số).\"\n  elif [ \"$err\" -eq 0 ]; then\n    echo \"Nội dung báo cáo trong bao-cao-khach.txt chưa khớp yêu cầu.\"\n  fi\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -v truyền ngưỡng vào awk, NR==FNR đọc tệp danh mục trước, rồi lọc đơn OK ở tệp log và sắp xếp giảm dần theo cột 5\nnguong=500000\nawk -v nguong=\"$nguong\" '\n  /^#/ || !NF { next }\n  NR == FNR { ten[$1] = $2; nhom[$1] = $3; next }\n  $4 == \"OK\" { cnt[$3]++; sum[$3] += $5 }\n  END {\n    for (id in sum) {\n      if (sum[id] >= nguong) {\n        print id, ten[id], nhom[id], cnt[id], sum[id]\n      }\n    }\n  }\n' khach-hang.txt giao-dich.log | sort -k5,5nr > bao-cao-khach.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first file builds lookup tables and next skips the transaction rules. In the second file, only OK rows contribute. The threshold filters the final report and numeric sorting ranks 1200000 above 950000.</p><pre>nguong=500000\nawk -v nguong=\"$nguong\" '\n  /^#/ || !NF { next }\n  NR == FNR { ten[$1] = $2; nhom[$1] = $3; next }\n  $4 == \"OK\" { cnt[$3]++; sum[$3] += $5 }\n  END {\n    for (id in sum) {\n      if (sum[id] &gt;= nguong) {\n        print id, ten[id], nhom[id], cnt[id], sum[id]\n      }\n    }\n  }\n' khach-hang.txt giao-dich.log | sort -k5,5nr &gt; bao-cao-khach.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Cấu trúc <code>NR == FNR { ...; next }</code> là mẫu kinh điển để tra cứu giữa hai tệp: khi đọc tệp đầu tiên (<code>khach-hang.txt</code>), <code>NR</code> luôn bằng <code>FNR</code> nên <code>awk</code> nạp bảng <code>ten</code> và <code>nhom</code> rồi nhảy sang dòng kế nhờ <code>next</code>. Sang tệp thứ hai (<code>giao-dich.log</code>), <code>NR &gt; FNR</code> nên <code>awk</code> chỉ cộng dồn các dòng có <code>$4 == \"OK\"</code>. Truyền <code>nguong</code> qua <code>-v</code> giữ chương trình trong nháy đơn an toàn, và <code>sort -k5,5nr</code> đảm bảo <code>1200000</code> đứng trên <code>950000</code>.</p><pre># Dùng -v truyền ngưỡng vào awk, NR==FNR đọc tệp danh mục trước, rồi lọc đơn OK ở tệp log và sắp xếp giảm dần theo cột 5\nnguong=500000\nawk -v nguong=\"$nguong\" '\n  /^#/ || !NF { next }\n  NR == FNR { ten[$1] = $2; nhom[$1] = $3; next }\n  $4 == \"OK\" { cnt[$3]++; sum[$3] += $5 }\n  END {\n    for (id in sum) {\n      if (sum[id] &gt;= nguong) {\n        print id, ten[id], nhom[id], cnt[id], sum[id]\n      }\n    }\n  }\n' khach-hang.txt giao-dich.log | sort -k5,5nr &gt; bao-cao-khach.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

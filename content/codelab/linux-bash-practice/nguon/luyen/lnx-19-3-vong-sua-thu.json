@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Lỡ git add nhầm một tệp, rút ra mà không mất chữ nào",
+   "TEN_EN": "Unstage a file without losing your edits",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "An sắp commit thì giật mình: lúc vội An gõ `git add .`, nên tệp `ghi-chu.txt` (ghi chú riêng) cũng nằm trong **vùng chuẩn bị**, tức là chỗ chờ để vào commit tiếp theo. An hỏi: \"Rút nó ra được không, mình vừa viết thêm cả đoạn, đừng làm mất nhé.\"\n\nHãy làm cho:\n- Vùng chuẩn bị chỉ còn `tinh-tien.sh`.\n- `ghi-chu.txt` trên đĩa **vẫn còn nguyên** đoạn An mới viết.\n\nChưa cần commit.",
+   "DE_EN": "An is about to commit and freezes: in a hurry An typed `git add .`, so `ghi-chu.txt` (private notes) also sits in the **staging area**, the waiting room for the next commit. An asks: \"Can you take it out? I just wrote a whole paragraph, please don't lose it.\"\n\nMake it so that:\n- Only `tinh-tien.sh` is staged.\n- `ghi-chu.txt` on disk **still has** An's new text.\n\nNo commit needed yet.",
+   "GOI_Y1": "Gõ `git status` rồi đọc kỹ: Git in sẵn lệnh để rút một tệp khỏi vùng chuẩn bị.",
+   "GOI_Y2": "`git restore --staged <tệp>` chỉ rút khỏi vùng chuẩn bị. Thiếu chữ `--staged` thì lệnh lại xoá phần sửa trên đĩa.",
+   "CHUAN_BI": "printf 'echo \"tong: $1\"\\n' > tinh-tien.sh\nprintf 'Ghi chu rieng cua An\\n' > ghi-chu.txt\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"\nprintf 'echo \"tong tien: $1 VND\"\\n' > tinh-tien.sh\nprintf 'Hoi May ve mau nen truoc thu sau\\nMua qua sinh nhat\\n' >> ghi-chu.txt\ngit add .",
+   "KIEM": "if [ ! -f ghi-chu.txt ] || ! grep -q 'Mua qua sinh nhat' ghi-chu.txt; then echo \"Đoạn An mới viết trong ghi-chu.txt đã mất. Gõ luyen lam-lai để thử lại từ đầu.\"; exit 1; fi\nif ! grep -q 'VND' tinh-tien.sh; then echo \"Phần sửa trong tinh-tien.sh đã mất.\"; exit 1; fi\ngoc=$(git rev-list --max-parents=0 HEAD)\nif [ \"$(git rev-parse HEAD)\" != \"$goc\" ]; then echo \"Đề chưa cần commit. Gõ luyen lam-lai để thử lại nhé.\"; exit 1; fi\ncho=$(git diff --cached --name-only)\ncase $cho in *ghi-chu.txt*) echo \"ghi-chu.txt vẫn đang nằm trong vùng chuẩn bị.\"; exit 1 ;; esac\nif [ \"$cho\" != tinh-tien.sh ]; then echo \"tinh-tien.sh phải vẫn nằm trong vùng chuẩn bị.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# --staged chỉ rút khỏi vùng chuẩn bị, tệp trên đĩa không bị đụng tới\ngit restore --staged ghi-chu.txt",
+   "SAI": "# Khôi phục cả trên đĩa, nên mất luôn đoạn vừa viết\ngit restore --staged --worktree ghi-chu.txt",
+   "GIAI_THICH": "Git có ba nơi: thư mục làm việc, vùng chuẩn bị và commit. `git restore --staged` chỉ đưa tệp ra khỏi nơi thứ hai. Bỏ chữ `--staged` đi, lệnh sẽ ghi đè tệp trên đĩa và phần chưa lưu mất hẳn. Xem `git diff --staged` trước mỗi lần commit là đủ để bắt được nhầm lẫn này."
+  },
+  {
+   "TEN_VI": "Test đỏ: sửa một dòng rồi chốt một commit nhỏ",
+   "TEN_EN": "Red test: fix one line, make one small commit",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Khách khiếu nại mã `GIAM10` ghi là giảm 10 phần trăm mà chỉ bớt có 10 đồng. Trưởng nhóm đang chờ bản sửa.\n\nTrong thư mục có `tinh-tien.sh` (chỗ tính tiền) và `thu.sh` (bài thử). Hãy đi đúng vòng làm việc:\n1. Chạy `bash thu.sh`, đọc dòng `DO` để biết mong gì và thực tế ra gì.\n2. Sửa `tinh-tien.sh` cho đúng. **Không sửa `thu.sh`**: bài thử đang nói đúng.\n3. Chạy lại cho tới khi mọi dòng đều `xanh`.\n4. Xem `git diff`, rồi commit phần sửa với lời nhắn do bạn đặt.",
+   "DE_EN": "A customer complains that `GIAM10` is advertised as 10 percent off but only takes off 10 dong. The lead is waiting for the fix.\n\nThe folder has `tinh-tien.sh` (the pricing code) and `thu.sh` (the tests). Follow the working loop:\n1. Run `bash thu.sh` and read the `DO` line to see what was expected and what came out.\n2. Fix `tinh-tien.sh`. **Do not edit `thu.sh`**: the test is right.\n3. Run again until every line says `xanh`.\n4. Check `git diff`, then commit the fix with a message of your own.",
+   "GOI_Y1": "Nhìn con số: `200000 - 10 = 199990`. Mã đang trừ thẳng số 10 thay vì lấy 90 phần trăm.",
+   "GOI_Y2": "Trong bash chỉ có số nguyên, nên nhân trước chia sau: `$((tien * 90 / 100))`. Xong thì `git add tinh-tien.sh` và `git commit -m \"...\"`.",
+   "CHUAN_BI": "cat > tinh-tien.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash tinh-tien.sh <tien hang> <ma giam gia>\ntien=$1\ncase ${2:-} in\n  GIAM10) tien=$((tien - 10)) ;;\n  GIAM50K) tien=$((tien - 50000)); if [ \"$tien\" -lt 0 ]; then tien=0; fi ;;\nesac\necho \"$tien\"\nEOF\ncat > thu.sh <<'EOF'\n#!/usr/bin/env bash\nhong=0\nthu() {\n  ra=$(bash tinh-tien.sh \"$1\" \"$2\")\n  if [ \"$ra\" = \"$3\" ]; then echo \"xanh  $4\"; else echo \"DO    $4: mong $3, thuc te $ra\"; hong=1; fi\n}\nthu 200000 '' 200000 'khong co ma'\nthu 200000 GIAM10 180000 'GIAM10 giam 10 phan tram'\nthu 30000 GIAM50K 0 'GIAM50K khong am tien'\nexit $hong\nEOF\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"",
+   "KIEM": "goc=$(git rev-list --max-parents=0 HEAD)\nif ! git diff --quiet \"$goc\" -- thu.sh; then echo \"thu.sh đã bị sửa. Bài thử đang nói đúng, hãy sửa chỗ tính tiền.\"; exit 1; fi\nif ! bash thu.sh > /dev/null 2>&1; then echo \"Chạy bash thu.sh vẫn còn dòng DO.\"; exit 1; fi\nif [ \"$(bash tinh-tien.sh 500000 GIAM10)\" != 450000 ]; then echo \"GIAM10 đúng với bài thử nhưng sai với đơn khác. Hãy tính theo phần trăm, đừng viết chết con số.\"; exit 1; fi\nif [ \"$(git rev-parse HEAD)\" = \"$goc\" ]; then echo \"Test xanh rồi, nhưng bạn chưa commit phần sửa.\"; exit 1; fi\nif ! git diff --quiet HEAD -- tinh-tien.sh; then echo \"tinh-tien.sh còn phần sửa chưa nằm trong commit.\"; exit 1; fi\nif [ \"$(git diff --name-only \"$goc\" HEAD)\" != tinh-tien.sh ]; then echo \"Commit nên chỉ chứa tinh-tien.sh, không kèm tệp khác.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Nhân trước chia sau vì bash chỉ tính số nguyên; && chặn commit khi test còn đỏ\nsed 's/tien - 10))/tien * 90 \\/ 100))/' tinh-tien.sh > tam && mv tam tinh-tien.sh\nbash thu.sh && git add tinh-tien.sh && git commit -q -m \"sua GIAM10 thanh giam 10 phan tram\"",
+   "SAI": "# Sửa bài thử cho khớp với mã sai: hết đỏ nhưng khách vẫn bị tính sai\nsed 's/GIAM10 180000/GIAM10 199990/' thu.sh > tam && mv tam thu.sh\ngit commit -q -am \"test da xanh\"",
+   "GIAI_THICH": "Dòng `mong 180000, thuc te 199990` đã nói gần hết: chênh đúng 10. Sửa một chỗ, chạy thử ngay, rồi mới commit thì bạn luôn biết dòng nào vừa chữa được lỗi. Viết `bash thu.sh && git commit ...` để máy tự chặn khi test còn đỏ."
+  },
+  {
+   "TEN_VI": "Commit phần đã xong, giữ lại dòng dò lỗi",
+   "TEN_EN": "Commit the finished part, keep the debug line local",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "May cần mã giảm giá `GIAM20` lên trang ngay chiều nay. An đã viết xong, nhưng trong **cùng tệp** `tinh-tien.sh` còn một dòng `DEBUG` An thêm để dò một lỗi khác, và An vẫn cần nó trên máy mình.\n\nHãy tạo **một commit** sao cho:\n- Commit có phần `GIAM20`, **không có** dòng `DEBUG`.\n- Trên đĩa, `tinh-tien.sh` **vẫn còn** dòng `DEBUG` cho An dùng tiếp.\n\nGợi hướng: Git cho bạn chọn từng mảnh thay đổi trong một tệp.",
+   "DE_EN": "May needs the `GIAM20` promo code live this afternoon. An has finished it, but the **same file** `tinh-tien.sh` also contains a `DEBUG` line An added while chasing another bug, and An still needs it locally.\n\nCreate **one commit** so that:\n- It contains the `GIAM20` part and **not** the `DEBUG` line.\n- On disk, `tinh-tien.sh` **still has** the `DEBUG` line for An.\n\nDirection: Git lets you pick individual hunks inside a file.",
+   "GOI_Y1": "`git add -p tinh-tien.sh` hỏi từng mảnh. Bấm `y` để lấy mảnh đó, `n` để bỏ qua.",
+   "GOI_Y2": "Lấy mảnh `GIAM20`, bỏ mảnh `DEBUG`. Kiểm bằng `git diff --staged` trước khi `git commit -m \"...\"`, và đừng dùng `git commit -a` vì cờ đó gom hết.",
+   "CHUAN_BI": "viet() {\n  echo '#!/usr/bin/env bash'\n  echo '# dung: bash tinh-tien.sh <tien hang> <ma giam gia>'\n  echo 'tien=$1'\n  echo 'case ${2:-} in'\n  echo '  GIAM10) tien=$((tien * 90 / 100)) ;;'\n  if [ \"$1\" = moi ]; then echo '  GIAM20) tien=$((tien * 80 / 100)) ;;'; fi\n  echo '  GIAM50K) tien=$((tien - 50000)) ;;'\n  echo 'esac'\n  echo 'if [ \"$tien\" -lt 0 ]; then'\n  echo '  tien=0'\n  echo 'fi'\n  echo '# don tu 300000 duoc mien phi ship'\n  echo 'ship=30000'\n  echo 'if [ \"$tien\" -ge 300000 ]; then'\n  echo '  ship=0'\n  echo 'fi'\n  if [ \"$1\" = moi ]; then echo 'echo \"DEBUG tien=$tien ship=$ship\" >&2'; fi\n  echo 'echo $((tien + ship))'\n}\nviet cu > tinh-tien.sh\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"\nviet moi > tinh-tien.sh",
+   "KIEM": "goc=$(git rev-list --max-parents=0 HEAD)\nif [ \"$(git rev-parse HEAD)\" = \"$goc\" ]; then echo \"Chưa có commit mới nào.\"; exit 1; fi\nban=$(git show HEAD:tinh-tien.sh 2>/dev/null)\ncase $ban in *GIAM20*) ;; *) echo \"Commit chưa có phần GIAM20.\"; exit 1 ;; esac\ncase $ban in *DEBUG*) echo \"Dòng DEBUG đã chui vào commit.\"; exit 1 ;; esac\nif [ \"$(printf '%s\\n' \"$ban\" | bash -s 200000 GIAM20)\" != 190000 ]; then echo \"Bản trong commit chạy ra số chưa đúng. Có thể mảnh được chọn bị thiếu dòng.\"; exit 1; fi\nif [ \"$(git diff --numstat \"$goc\" HEAD | awk '{print $1, $2}')\" != \"1 0\" ]; then echo \"Commit có nhiều thay đổi hơn mức cần thiết.\"; exit 1; fi\nif ! grep -q DEBUG tinh-tien.sh; then echo \"Dòng DEBUG trên đĩa đã mất, trong khi An vẫn cần dùng.\"; exit 1; fi\nif ! grep -q GIAM20 tinh-tien.sh; then echo \"Phần GIAM20 trên đĩa đã mất.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Khi gõ tay, bạn trả lời y rồi n. Ở đây đưa sẵn hai câu trả lời qua ống dẫn.\nprintf 'y\\nn\\n' | git add -p tinh-tien.sh > /dev/null\ngit diff --staged --stat\ngit commit -q -m \"them ma GIAM20\"",
+   "SAI": "# -a gom mọi thay đổi của tệp, dòng DEBUG đi theo luôn\ngit commit -q -am \"them ma GIAM20\"",
+   "GIAI_THICH": "`git add -p` chia thay đổi trong một tệp thành từng mảnh và hỏi bạn từng mảnh một. Nhờ vậy một tệp có hai việc vẫn thành một commit sạch. Sau đó `git status -s` hiện chữ `M` ở cột thứ hai: phần còn lại, tức dòng `DEBUG`, vẫn nằm trên đĩa và chưa vào Git."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Bài thử thoát với mã `1` (đỏ). Dòng này in ra gì?",
+   "HOI_EN": "The test exits with code `1` (red). What does this line print?",
+   "LENH": "bash -c 'exit 1' && echo \"san sang commit\" || echo \"dung lai, ma $?\"",
+   "SAI1": "san sang commit",
+   "SAI2": "san sang commit\ndung lai, ma 1",
+   "SAI3": "dung lai, ma 0",
+   "GIAI_THICH": "`&&` chỉ chạy vế sau khi lệnh trước thoát mã `0`. Bài thử thoát mã `1` nên câu \"san sang commit\" bị bỏ qua, và `||` in câu còn lại. Lúc đó `$?` vẫn là mã của bài thử.",
+   "DUNG": "dung lai, ma 1"
+  },
+  {
+   "HOI_VI": "Tệp được `git add` rồi lại sửa tiếp. `git status -s` in ra gì?",
+   "HOI_EN": "A file is staged with `git add`, then edited again. What does `git status -s` print?",
+   "LENH": "git init -q kho && cd kho\necho cu > a.txt && git add a.txt\necho moi > a.txt\ngit status -s",
+   "SAI1": "A  a.txt",
+   "SAI2": " M a.txt",
+   "SAI3": "?? a.txt",
+   "GIAI_THICH": "Cột đầu là vùng chuẩn bị, cột hai là thư mục làm việc. `A` nghĩa là tệp mới đã được thêm, còn `M` nghĩa là sau đó bạn sửa tiếp. Commit lúc này sẽ lấy chữ `cu`, vì phần `moi` chưa được `git add`.",
+   "DUNG": "AM a.txt"
+  }
+ ],
+ "slug": "lnx-19-3-vong-sua-thu",
+ "loi": []
+}

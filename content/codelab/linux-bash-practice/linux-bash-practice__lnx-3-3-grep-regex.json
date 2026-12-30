@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-3-3-grep-regex",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-3-3-grep-regex"
+  },
+  "exercises": [
+    {
+      "title": "Linux 3.3 Literal and extended patterns",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'v1.2\\nv102\\nv1|v2\\n' &gt; ver.txt\ngrep -c \"v1.2\" ver.txt\ngrep -cF \"v1.2\" ver.txt\ngrep -c \"v1|v2\" ver.txt\ngrep -cE \"v1|v2\" ver.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'v1.2\\nv102\\nv1|v2\\n' &gt; ver.txt\ngrep -c \"v1.2\" ver.txt\ngrep -cF \"v1.2\" ver.txt\ngrep -c \"v1|v2\" ver.txt\ngrep -cE \"v1|v2\" ver.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.3 Literal and extended patterns\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n2\n1\n1\n3\n\nThe dot matches any character in a regex. -F makes it literal. Basic grep treats | literally, while -E makes it an alternative between v1 and v2.\n\nLệnh 1 dùng BRE mặc định nên dấu `.` khớp cả `v1.2` và `v102` (ra `2`). Lệnh 2 thêm `-F` nên `.` là ký tự nguyên văn, chỉ khớp `v1.2` (ra `1`). Lệnh 3 không có `-E` nên `|` là ký tự gạch đứng nguyên văn, chỉ khớp đúng dòng `v1|v2` (ra `1`). Lệnh 4 bật `-E` nên `|` trở thành phép \"hoặc\", khớp cả ba dòng vì dòng nào cũng có `v1` (ra `3`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2\n1\n1\n3</pre><p>The dot matches any character in a regex. -F makes it literal. Basic grep treats | literally, while -E makes it an alternative between v1 and v2.</p>",
+      "solutionExplanationHtmlVi": "<pre>2\n1\n1\n3</pre><p>Lệnh 1 dùng BRE mặc định nên dấu <code>.</code> khớp cả <code>v1.2</code> và <code>v102</code> (ra <code>2</code>). Lệnh 2 thêm <code>-F</code> nên <code>.</code> là ký tự nguyên văn, chỉ khớp <code>v1.2</code> (ra <code>1</code>). Lệnh 3 không có <code>-E</code> nên <code>|</code> là ký tự gạch đứng nguyên văn, chỉ khớp đúng dòng <code>v1|v2</code> (ra <code>1</code>). Lệnh 4 bật <code>-E</code> nên <code>|</code> trở thành phép \"hoặc\", khớp cả ba dòng vì dòng nào cũng có <code>v1</code> (ra <code>3</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1\n1\n3\n3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2\n1\n1\n3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n1\n3\n3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2\n1\n0\n3</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The dot matches any character in a regex. -F makes it literal. Basic grep treats | literally, while -E makes it an alternative between v1 and v2.</p><p><i>VI: Lệnh 1 dùng BRE mặc định nên dấu <code>.</code> khớp cả <code>v1.2</code> và <code>v102</code> (ra <code>2</code>). Lệnh 2 thêm <code>-F</code> nên <code>.</code> là ký tự nguyên văn, chỉ khớp <code>v1.2</code> (ra <code>1</code>). Lệnh 3 không có <code>-E</code> nên <code>|</code> là ký tự gạch đứng nguyên văn, chỉ khớp đúng dòng <code>v1|v2</code> (ra <code>1</code>). Lệnh 4 bật <code>-E</code> nên <code>|</code> trở thành phép \"hoặc\", khớp cả ba dòng vì dòng nào cũng có <code>v1</code> (ra <code>3</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.3 Filter an exact IP address in a web server log",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a web server access log named <code>access.log</code>. It includes lines with similar digits to <code>10.0.1.5</code> but different characters in place of the dots (such as <code>10.0.125</code>, <code>10-0-1-5</code>, <code>10a0b1c5</code>).</p><p>Use <code>grep</code> to filter <b>only</b> the lines containing the literal string <code>10.0.1.5</code> (preserving the original line order) and save the output to <code>ket-qua.txt</code>.</p><p>Example line in <code>ket-qua.txt</code>:<br><code>10.0.1.5 - GET /api/orders 200</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp <code>access.log</code> ghi lại truy cập của máy chủ web. Trong tệp có lẫn những dòng giống địa chỉ IP <code>10.0.1.5</code> ở phần chữ số nhưng khác ký tự ngăn cách (như <code>10.0.125</code>, <code>10-0-1-5</code>, <code>10a0b1c5</code>).</p><p>Hãy dùng <code>grep</code> để lọc ra <b>đúng</b> các dòng chứa chuỗi nguyên văn <code>10.0.1.5</code> (giữ nguyên thứ tự gốc) và ghi kết quả vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ một dòng trong <code>ket-qua.txt</code>:<br><code>10.0.1.5 - GET /api/orders 200</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use fixed-string matching for a literal IP address.|||Trong biểu thức chính quy (regex) mặc định, dấu chấm `.` khớp với một ký tự bất kỳ. Bạn cần chế độ tìm chuỗi cố định (fixed string) hoặc thoát dấu chấm.",
+        "Use grep -F and redirect to ket-qua.txt.|||Thêm cờ `-F` vào lệnh `grep` để tắt hoàn toàn regex, rồi chuyển hướng kết quả bằng `> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-33-filter-an-exact-ip-address-in-a-web-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > access.log\n10.0.1.5 - GET /api/orders 200\n10.0.125 - GET /api/orders 200\n10-0-1-5 - GET /health 200\n10.0.1.5 - POST /api/login 401\n10a0b1c5 - GET /static/app.js 200\n10.0.1.8 - GET /api/orders 200\n10.0.1.5 - GET /api/profile 200\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-33-filter-an-exact-ip-address-in-a-web-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -qE '10\\.0\\.125|10-0-1-5|10a0b1c5' ket-qua.txt; then\n  echo \"Kết quả bị lọt dòng không chứa đúng địa chỉ 10.0.1.5.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nactual=$(cat ket-qua.txt)\nexpected=$(printf '10.0.1.5 - GET /api/orders 200\\n10.0.1.5 - POST /api/login 401\\n10.0.1.5 - GET /api/profile 200')\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc thứ tự dòng trong ket-qua.txt chưa khớp yêu cầu.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -F để coi dấu chấm là ký tự nguyên văn, không khớp ký tự bất kỳ\ngrep -F \"10.0.1.5\" access.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Dots have special meaning in regular expressions. A literal search for 10.0.1.5 avoids false matches such as 10-0-1-5. Escaping every dot also works.</p><pre>grep -F \"10.0.1.5\" access.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi chạy <code>grep</code> không có cờ <code>-F</code>, dấu chấm <code>.</code> mang nghĩa \"một ký tự bất kỳ\", nên mẫu <code>\"10.0.1.5\"</code> khớp nhầm cả <code>10.0.125</code>, <code>10-0-1-5</code> và <code>10a0b1c5</code>. Thêm <code>-F</code> (fixed string) giúp <code>grep</code> tìm đúng chuỗi nguyên văn và chạy nhanh hơn. (Thoát từng dấu chấm bằng <code>\\.</code> cũng cho kết quả đúng nhưng dễ gõ thiếu hơn <code>-F</code>.)</p><pre># Dùng -F để coi dấu chấm là ký tự nguyên văn, không khớp ký tự bất kỳ\ngrep -F \"10.0.1.5\" access.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.3 Counting matching lines",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "grep",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'err and err\\nERR once\\nerror here\\nok\\n' &gt; f.txt\ngrep -c \"err\" f.txt\ngrep -ci \"err\" f.txt\ngrep -cw \"err\" f.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'err and err\\nERR once\\nerror here\\nok\\n' &gt; f.txt\ngrep -c \"err\" f.txt\ngrep -ci \"err\" f.txt\ngrep -cw \"err\" f.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.3 Counting matching lines\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n2\n3\n1\n\n-c counts matching lines even when a word occurs twice. -i also matches ERR, and -w rejects the longer word error.\n\nCờ `-c` đếm số **dòng** khớp chứ không đếm số lần xuất hiện, nên dòng `err and err` chỉ tính là `1`. Lệnh 1 (`grep -c \"err\"`) khớp dòng 1 và dòng 3 (`error` chứa chuỗi con `err`), ra `2`. Lệnh 2 thêm `-i` nên khớp thêm `ERR once`, ra `3`. Lệnh 3 dùng `-w` (nguyên từ) và vẫn phân biệt hoa thường nên loại cả `ERR once` lẫn `error here`, chỉ còn dòng 1, ra `1`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2\n3\n1</pre><p>-c counts matching lines even when a word occurs twice. -i also matches ERR, and -w rejects the longer word error.</p>",
+      "solutionExplanationHtmlVi": "<pre>2\n3\n1</pre><p>Cờ <code>-c</code> đếm số <b>dòng</b> khớp chứ không đếm số lần xuất hiện, nên dòng <code>err and err</code> chỉ tính là <code>1</code>. Lệnh 1 (<code>grep -c \"err\"</code>) khớp dòng 1 và dòng 3 (<code>error</code> chứa chuỗi con <code>err</code>), ra <code>2</code>. Lệnh 2 thêm <code>-i</code> nên khớp thêm <code>ERR once</code>, ra <code>3</code>. Lệnh 3 dùng <code>-w</code> (nguyên từ) và vẫn phân biệt hoa thường nên loại cả <code>ERR once</code> lẫn <code>error here</code>, chỉ còn dòng 1, ra <code>1</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3\n4\n2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2\n3\n1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1\n2\n1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2\n3\n2</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>-c counts matching lines even when a word occurs twice. -i also matches ERR, and -w rejects the longer word error.</p><p><i>VI: Cờ <code>-c</code> đếm số <b>dòng</b> khớp chứ không đếm số lần xuất hiện, nên dòng <code>err and err</code> chỉ tính là <code>1</code>. Lệnh 1 (<code>grep -c \"err\"</code>) khớp dòng 1 và dòng 3 (<code>error</code> chứa chuỗi con <code>err</code>), ra <code>2</code>. Lệnh 2 thêm <code>-i</code> nên khớp thêm <code>ERR once</code>, ra <code>3</code>. Lệnh 3 dùng <code>-w</code> (nguyên từ) và vẫn phân biệt hoa thường nên loại cả <code>ERR once</code> lẫn <code>error here</code>, chỉ còn dòng 1, ra <code>1</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.3 Inspect context around an exception in LabFlow logs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team project application logged an error in <code>app.log</code>. Printing only the <code>Exception</code> line does not tell you which request triggered it or where it failed.</p><p>Use a single <code>grep</code> command to find the line containing <code>Exception</code> together with <b>1 line before it</b> and <b>2 lines after it</b>, and save the result to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Ứng dụng đồ án nhóm LabFlow vừa báo lỗi trong tệp <code>app.log</code>. Nếu chỉ lấy đúng một dòng <code>Exception</code>, bạn sẽ không biết yêu cầu nào gây ra lỗi và hàm nào đang chạy.</p><p>Hãy dùng một lệnh <code>grep</code> để tìm dòng có chứa <code>Exception</code> kèm <b>1 dòng ngay trước nó</b> và <b>2 dòng ngay sau nó</b>, rồi lưu vào tệp <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use grep context flags to include surrounding lines.|||`grep` có các cờ ngữ cảnh (context) để in thêm dòng đứng trước và đứng sau dòng khớp.",
+        "Use -B for lines before and -A for lines after.|||Dùng `-B` (before) cho số dòng phía trước và `-A` (after) cho số dòng phía sau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-33-inspect-context-around-an-exception-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > app.log\n2026-09-28 09:00:01 INFO  labflow server ready on :8080\n2026-09-28 09:00:04 INFO  GET /api/projects 200\n2026-09-28 09:00:10 INFO  POST /api/tasks/assign\n2026-09-28 09:00:10 ERROR Exception: foreign key violation\n2026-09-28 09:00:10 ERROR   at TaskRepo.assign (task_repo.ts:52)\n2026-09-28 09:00:10 ERROR   at TaskController.create (task_ctrl.ts:19)\n2026-09-28 09:00:12 INFO  GET /health 200\n2026-09-28 09:00:15 WARN  cache miss for user 42\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-33-inspect-context-around-an-exception-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif [ \"$lines\" -eq 1 ]; then\n  echo \"Mới chỉ có dòng lỗi, thiếu các dòng ngữ cảnh trước và sau.\"\n  exit 1\nfi\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng (cần 1 dòng trước, dòng khớp và 2 dòng sau).\"\n  exit 1\nfi\nactual=$(cat ket-qua.txt)\nexpected=$(printf '2026-09-28 09:00:10 INFO  POST /api/tasks/assign\\n2026-09-28 09:00:10 ERROR Exception: foreign key violation\\n2026-09-28 09:00:10 ERROR   at TaskRepo.assign (task_repo.ts:52)\\n2026-09-28 09:00:10 ERROR   at TaskController.create (task_ctrl.ts:19)')\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung các dòng ngữ cảnh trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -B1 lấy 1 dòng trước (request gây lỗi), -A2 lấy 2 dòng sau (vết gọi hàm)\ngrep -B1 -A2 \"Exception\" app.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The -B1 flag includes the preceding POST request. The -A2 flag includes the next two stack trace lines. Swapping the flags would give the wrong context.</p><pre>grep -B1 -A2 \"Exception\" app.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi đọc log thật, một dòng <code>Exception</code> đơn lẻ không đủ thông tin. Cờ <code>-B1</code> (before) lấy 1 dòng ngay trước đó để thấy request <code>POST /api/tasks/assign</code>, còn <code>-A2</code> (after) lấy 2 dòng vết gọi hàm (stack trace) phía sau. Lỗi hay gặp là quên cờ ngữ cảnh hoặc gõ nhầm ngược giữa <code>-A</code> và <code>-B</code>.</p><pre># -B1 lấy 1 dòng trước (request gây lỗi), -A2 lấy 2 dòng sau (vết gọi hàm)\ngrep -B1 -A2 \"Exception\" app.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.3 Quiet grep statuses",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "echo",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'INFO ok\\nWARN slow\\n' &gt; app.log\ngrep -q \"WARN\" app.log; echo $?\ngrep -q \"FATAL\" app.log; echo $?\ngrep -qs \"FATAL\" missing.txt; echo $?</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'INFO ok\\nWARN slow\\n' &gt; app.log\ngrep -q \"WARN\" app.log; echo $?\ngrep -q \"FATAL\" app.log; echo $?\ngrep -qs \"FATAL\" missing.txt; echo $?</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.3 Quiet grep statuses\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n0\n1\n2\n\nQuiet grep returns zero for a match, one for no match and two for an error. -s hides the missing-file message but preserves its status.\n\n`grep` có ba mã thoát (exit status) riêng biệt: `0` khi tìm thấy (`WARN` có trong `app.log`), `1` khi tìm bình thường nhưng không khớp dòng nào (`FATAL` không có), và `2` khi xảy ra lỗi thật như tệp `missing.txt` không tồn tại. Cờ `-s` chỉ ẩn dòng thông báo lỗi trên màn hình, không đổi mã thoát `2`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>0\n1\n2</pre><p>Quiet grep returns zero for a match, one for no match and two for an error. -s hides the missing-file message but preserves its status.</p>",
+      "solutionExplanationHtmlVi": "<pre>0\n1\n2</pre><p><code>grep</code> có ba mã thoát (exit status) riêng biệt: <code>0</code> khi tìm thấy (<code>WARN</code> có trong <code>app.log</code>), <code>1</code> khi tìm bình thường nhưng không khớp dòng nào (<code>FATAL</code> không có), và <code>2</code> khi xảy ra lỗi thật như tệp <code>missing.txt</code> không tồn tại. Cờ <code>-s</code> chỉ ẩn dòng thông báo lỗi trên màn hình, không đổi mã thoát <code>2</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0\n1\n0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>0\n1\n2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>0\n1\n1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1\n0\n2</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Quiet grep returns zero for a match, one for no match and two for an error. -s hides the missing-file message but preserves its status.</p><p><i>VI: <code>grep</code> có ba mã thoát (exit status) riêng biệt: <code>0</code> khi tìm thấy (<code>WARN</code> có trong <code>app.log</code>), <code>1</code> khi tìm bình thường nhưng không khớp dòng nào (<code>FATAL</code> không có), và <code>2</code> khi xảy ra lỗi thật như tệp <code>missing.txt</code> không tồn tại. Cờ <code>-s</code> chỉ ẩn dòng thông báo lỗi trên màn hình, không đổi mã thoát <code>2</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.3 Filter multiple error levels case-insensitively and exclude test orders",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains an order log file <code>orders.log</code>. Some services log error levels in uppercase (<code>ERROR</code>, <code>FATAL</code>) while others use lowercase (<code>error</code>, <code>fatal</code>), and the file also mixes in sandbox lines containing <code>TEST</code>.</p><p>Filter <code>orders.log</code> for all lines containing <code>ERROR</code> or <code>FATAL</code> (case-insensitive), exclude any line containing <code>TEST</code>, and <b>preserve the original line numbers from <code>orders.log</code></b> in <code>grep -n</code> format (<code>&lt;line_number&gt;:&lt;content&gt;</code>). Save the result to <code>ket-qua.txt</code>.</p><p>Example line in <code>ket-qua.txt</code>:<br><code>2:2026-09-28 08:01:05 ERROR payment timeout order #102</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp log đơn hàng <code>orders.log</code>. Một số dịch vụ ghi mức lỗi viết hoa (<code>ERROR</code>, <code>FATAL</code>), số khác lại viết thường (<code>error</code>, <code>fatal</code>), và trong log còn lẫn các dòng chạy thử có chứa từ <code>TEST</code>.</p><p>Hãy lọc từ <code>orders.log</code> tất cả các dòng có chứa <code>ERROR</code> hoặc <code>FATAL</code> (không phân biệt chữ hoa, chữ thường), loại bỏ những dòng có chứa <code>TEST</code>, đồng thời <b>giữ nguyên số dòng gốc trong <code>orders.log</code></b> ở đầu mỗi dòng theo định dạng <code>&lt;số_dòng&gt;:&lt;nội_dung&gt;</code> của <code>grep -n</code>. Lưu kết quả vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng một dòng trong <code>ket-qua.txt</code>:<br><code>2:2026-09-28 08:01:05 ERROR payment timeout order #102</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use extended alternation or two -e patterns.|||Để dấu `|` mang nghĩa \"hoặc\" (alternation) trong `grep`, bạn cần bật phương ngữ regex mở rộng (ERE) bằng `-E`, kèm `-i` để bỏ qua hoa thường và `-n` để in số dòng.",
+        "Apply -i and -n before excluding TEST lines.|||Hãy dùng `grep -n` ngay ở lệnh đầu tiên trên `orders.log` trước khi dẫn ống (`|`) sang `grep -v \"TEST\"`, nếu đảo thứ tự thì số dòng sẽ bị đánh lại từ đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-33-filter-multiple-error-levels-case-in.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > orders.log\n2026-09-28 08:01:00 INFO  order #101 created\n2026-09-28 08:01:05 ERROR payment timeout order #102\n2026-09-28 08:01:08 ERROR TEST sandbox card declined\n2026-09-28 08:01:12 WARN  slow shipping api\n2026-09-28 08:01:19 error stock check failed order #103\n2026-09-28 08:01:25 FATAL database pool exhausted\n2026-09-28 08:01:30 fatal TEST simulated crash\n2026-09-28 08:01:40 INFO  order #104 completed\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-33-filter-multiple-error-levels-case-in.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q \"TEST\" ket-qua.txt; then\n  echo \"Vẫn còn dòng đơn thử nghiệm chứa TEST trong ket-qua.txt.\"\n  exit 1\nfi\nif ! grep -q \"stock check failed\" ket-qua.txt; then\n  echo \"Thiếu dòng lỗi viết chữ thường trong ket-qua.txt.\"\n  exit 1\nfi\nif ! grep -q \"FATAL\" ket-qua.txt; then\n  echo \"Thiếu dòng FATAL trong ket-qua.txt.\"\n  exit 1\nfi\nif grep -q '^4:' ket-qua.txt; then\n  echo \"Số dòng ở đầu chưa phải số dòng gốc trong orders.log.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nactual=$(cat ket-qua.txt)\nexpected=$(printf '2:2026-09-28 08:01:05 ERROR payment timeout order #102\\n5:2026-09-28 08:01:19 error stock check failed order #103\\n6:2026-09-28 08:01:25 FATAL database pool exhausted')\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc định dạng số dòng trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -E để | là phép hoặc, -i bỏ qua hoa thường, -n đánh số dòng gốc trước khi loại dòng TEST\ngrep -niE \"ERROR|FATAL\" orders.log | grep -v \"TEST\" > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Basic grep treats the vertical bar literally. Extended matching selects either severity. Numbering before filtering preserves original lines 2, 5 and 6.</p><pre>grep -niE \"ERROR|FATAL\" orders.log | grep -v \"TEST\" &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong phương ngữ mặc định (BRE), dấu <code>|</code> là ký tự bình thường nên <code>grep -ni \"ERROR|FATAL\"</code> đi tìm đúng chuỗi <code>ERROR|FATAL</code> và không khớp dòng nào. Dùng <code>-E</code> bật ERE để <code>|</code> trở thành phép \"hoặc\" (hoặc dùng hai lần <code>-e ERROR -e FATAL</code>), kết hợp <code>-i</code> và <code>-n</code> trên tệp gốc trước khi dẫn ống sang <code>grep -v \"TEST\"</code> để giữ đúng số dòng 2, 5, 6.</p><pre># Dùng -E để | là phép hoặc, -i bỏ qua hoa thường, -n đánh số dòng gốc trước khi loại dòng TEST\ngrep -niE \"ERROR|FATAL\" orders.log | grep -v \"TEST\" &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.3 Extract valid photo IDs from an upload log",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sort",
+        "uniq",
+        "grep",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A photo management system writes upload events to <code>upload.log</code>. A valid photo ID must be a <b>whole word</b> of the form <code>IMG-</code> followed by exactly 4 digits (for example <code>IMG-2048</code>). Malformed tokens such as <code>IMG-99</code>, <code>IMG-12345</code>, <code>IMG-12A4</code>, or <code>XIMG-3001</code> are invalid. A single log line may contain more than one photo ID.</p><p>Extract <b>only the matched valid photo IDs</b> (not the whole lines), sort them alphabetically, remove duplicates, and save one ID per line to <code>ma-anh.txt</code>.</p><p>Example format of <code>ma-anh.txt</code>:</p><pre>IMG-1005\nIMG-2048</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống quản lý thư mục ảnh ghi nhật ký tải lên vào tệp <code>upload.log</code>. Mỗi mã ảnh hợp lệ phải là một <b>từ riêng biệt</b> có dạng <code>IMG-</code> theo sau là đúng 4 chữ số (ví dụ <code>IMG-2048</code>). Các chuỗi sai định dạng như <code>IMG-99</code>, <code>IMG-12345</code>, <code>IMG-12A4</code>, hoặc <code>XIMG-3001</code> đều không hợp lệ. Một dòng log có thể chứa nhiều hơn một mã ảnh.</p><p>Hãy chỉ trích xuất <b>phần mã ảnh hợp lệ</b> (không in cả dòng), sắp xếp theo thứ tự bảng chữ cái và loại bỏ mã trùng lặp, mỗi mã một dòng, ghi vào <code>ma-anh.txt</code>.</p><p>Ví dụ định dạng tệp <code>ma-anh.txt</code>:</p><pre>IMG-1005\nIMG-2048</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use -o and an extended pattern with four digits.|||Dùng `-o` để chỉ in phần khớp thay vì cả dòng, `-E` cùng lớp ký tự `[0-9]` và lượng từ `{4}` để khớp đúng 4 chữ số.",
+        "Add -w to reject partial IDs, then sort and deduplicate.|||Thêm cờ `-w` (whole word) để tránh cắt nhầm `IMG-1234` từ `IMG-12345` hoặc `IMG-3001` từ `XIMG-3001`, rồi dẫn ống qua `sort | uniq`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-33-extract-valid-photo-ids-from-an-uplo.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > upload.log\n2026-09-28 INFO uploaded IMG-2048 (1.4MB)\n2026-09-28 INFO batch IMG-1005,IMG-2048 synced\n2026-09-28 WARN invalid id IMG-99 skipped\n2026-09-28 WARN invalid id IMG-12345 skipped\n2026-09-28 WARN invalid id IMG-12A4 skipped\n2026-09-28 WARN legacy id XIMG-3001 ignored\n2026-09-28 INFO thumbnail ready for IMG-3099\n2026-09-28 INFO archived IMG-1005\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-33-extract-valid-photo-ids-from-an-uplo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ma-anh.txt ]; then\n  echo \"Chưa có tệp ma-anh.txt.\"\n  exit 1\nfi\nif [ ! -s ma-anh.txt ]; then\n  echo \"Tệp ma-anh.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q \"2026-\" ma-anh.txt; then\n  echo \"Kết quả đang chứa cả dòng log thay vì chỉ trích phần mã ảnh.\"\n  exit 1\nfi\nif grep -qE 'IMG-1234|IMG-3001' ma-anh.txt; then\n  echo \"Kết quả bị lọt mã cắt ra từ chuỗi dài hơn hoặc có tiền tố dư.\"\n  exit 1\nfi\ntotal=$(wc -l < ma-anh.txt | tr -d ' ')\nuniq_cnt=$(sort -u ma-anh.txt | wc -l | tr -d ' ')\nif [ \"$total\" -ne \"$uniq_cnt\" ]; then\n  echo \"Tệp ma-anh.txt vẫn còn mã ảnh bị trùng lặp.\"\n  exit 1\nfi\nif [ \"$total\" -ne 3 ]; then\n  echo \"Số lượng mã ảnh hợp lệ trong ma-anh.txt chưa đúng.\"\n  exit 1\nfi\nactual=$(cat ma-anh.txt)\nexpected=$(printf 'IMG-1005\\nIMG-2048\\nIMG-3099')\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách mã ảnh hoặc thứ tự sắp xếp trong ma-anh.txt chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -o chỉ in phần khớp, -E bật {4}, -w bắt khớp nguyên từ, rồi sort | uniq để sắp xếp và bỏ trùng\ngrep -oEw \"IMG-[0-9]{4}\" upload.log | sort | uniq > ma-anh.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The -o flag prints each match separately. The portable digit class works on both systems. Word boundaries prevent extracting IMG-1234 from IMG-12345 or IMG-3001 from XIMG-3001.</p><pre>grep -oEw \"IMG-[0-9]{4}\" upload.log | sort | uniq &gt; ma-anh.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Cờ <code>-o</code> in mỗi phần khớp trên một dòng riêng (kể cả khi một dòng có hai mã như <code>IMG-1005,IMG-2048</code>), còn <code>[0-9]{4}</code> chạy giống nhau trên cả Mac và Linux (tránh bẫy <code>\\d</code>). Nếu thiếu <code>-w</code>, <code>grep -oE</code> sẽ cắt lấy phần khớp con <code>IMG-1234</code> nằm bên trong <code>IMG-12345</code> và <code>IMG-3001</code> bên trong <code>XIMG-3001</code>.</p><pre># -o chỉ in phần khớp, -E bật {4}, -w bắt khớp nguyên từ, rồi sort | uniq để sắp xếp và bỏ trùng\ngrep -oEw \"IMG-[0-9]{4}\" upload.log | sort | uniq &gt; ma-anh.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.3 Find TypeScript files containing TODO in the LabFlow codebase",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sort",
+        "grep",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains the <code>labflow</code> codebase for the group project. Inside it are real source files under <code>src</code>, as well as directories you should skip (<code>node_modules</code>, <code>dist</code>, <code>.git</code>) and <code>.md</code> documentation files.</p><p>Search recursively inside <code>labflow</code> and list <b>only the file paths</b> of <code>.ts</code> files containing <code>TODO</code>, excluding the <code>node_modules</code>, <code>dist</code>, and <code>.git</code> directories. Sort the paths alphabetically and save them to <code>can-lam.txt</code> (one path per line starting with <code>labflow/</code>, e.g. <code>labflow/src/api.ts</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có kho mã nguồn <code>labflow</code> của đồ án nhóm. Bên trong có cả thư mục mã thật <code>src</code>, lẫn các thư mục không cần đọc như <code>node_modules</code>, <code>dist</code>, <code>.git</code> và tệp tài liệu <code>.md</code>.</p><p>Hãy tìm đệ quy trong thư mục <code>labflow</code> để liệt kê <b>chỉ đường dẫn tệp</b> của những tệp có đuôi <code>.ts</code> chứa chuỗi <code>TODO</code>, bỏ qua các thư mục <code>node_modules</code>, <code>dist</code> và <code>.git</code>. Sắp xếp kết quả theo thứ tự bảng chữ cái và lưu vào <code>can-lam.txt</code> (mỗi dòng một đường dẫn bắt đầu bằng <code>labflow/</code>, ví dụ <code>labflow/src/api.ts</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Search recursively with -r and print filenames with -l.|||Dùng `-r` để tìm đệ quy vào các thư mục con và `-l` để chỉ in tên tệp thay vì in cả dòng khớp.",
+        "Include *.ts, exclude node_modules, dist and .git, then sort into can-lam.txt.|||Kết hợp `--include=\"*.ts\"` và `--exclude-dir={node_modules,dist,.git}` (hoặc lặp lại cờ `--exclude-dir`), rồi dẫn ống sang `sort > can-lam.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-33-find-typescript-files-containing-tod.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p labflow/src/utils labflow/node_modules/pkg labflow/dist labflow/.git\ncat <<'EOF' > labflow/src/api.ts\n// TODO: them gioi han toc do\nexport const baseUrl = \"/api/v1\";\nEOF\ncat <<'EOF' > labflow/src/config.ts\nexport const port = 3000;\nEOF\ncat <<'EOF' > labflow/src/utils/auth.ts\nexport function checkToken() {\n  // TODO: kiem tra het han\n  return true;\n}\nEOF\ncat <<'EOF' > labflow/src/notes.md\n# TODO: viet tai lieu API\nEOF\ncat <<'EOF' > labflow/node_modules/pkg/index.ts\n// TODO: thu vien ben ngoai\nexport const x = 1;\nEOF\ncat <<'EOF' > labflow/dist/api.ts\n// TODO: tep da bien dich\nexport const baseUrl = \"/api/v1\";\nEOF\ncat <<'EOF' > labflow/.git/hook.ts\n// TODO: tep trong .git\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-33-find-typescript-files-containing-tod.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f can-lam.txt ]; then\n  echo \"Chưa có tệp can-lam.txt.\"\n  exit 1\nfi\nif [ ! -s can-lam.txt ]; then\n  echo \"Tệp can-lam.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q \":\" can-lam.txt; then\n  echo \"Kết quả đang chứa nội dung dòng khớp thay vì chỉ liệt kê tên tệp.\"\n  exit 1\nfi\nif grep -qE 'node_modules|/dist/|/\\.git/' can-lam.txt; then\n  echo \"Kết quả vẫn bị lọt tệp từ thư mục cần bỏ qua.\"\n  exit 1\nfi\nif grep -q '\\.md$' can-lam.txt; then\n  echo \"Kết quả bị lọt tệp không có đuôi .ts.\"\n  exit 1\nfi\nlines=$(wc -l < can-lam.txt | tr -d ' ')\nif [ \"$lines\" -ne 2 ]; then\n  echo \"Số lượng tệp trong can-lam.txt chưa đúng.\"\n  exit 1\nfi\nactual=$(sed 's|^\\./||; s|//|/|g' can-lam.txt)\nexpected=$(printf 'labflow/src/api.ts\\nlabflow/src/utils/auth.ts')\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách tệp hoặc thứ tự sắp xếp trong can-lam.txt chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -r tìm đệ quy, -l chỉ lấy tên tệp, --include lọc .ts, --exclude-dir bỏ thư mục phụ, sort để ổn định thứ tự\ngrep -rl --include=\"*.ts\" --exclude-dir={node_modules,dist,.git} \"TODO\" labflow | sort > can-lam.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Brace expansion supplies separate exclusion flags. Skipping generated folders avoids irrelevant results. Sorting makes traversal order predictable.</p><pre>grep -rl --include=\"*.ts\" --exclude-dir={node_modules,dist,.git} \"TODO\" labflow | sort &gt; can-lam.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi tìm trong một kho mã dự án, nếu quên <code>--exclude-dir</code>, <code>grep -r</code> sẽ chui vào cả <code>node_modules</code>, <code>dist</code> và <code>.git</code> vừa chậm vừa cho kết quả rác. Shell khai triển <code>{node_modules,dist,.git}</code> thành ba cờ <code>--exclude-dir=...</code> riêng biệt nên chạy tốt trên cả Mac và Linux. Cần thêm <code>| sort</code> vì thứ tự duyệt thư mục có thể khác nhau giữa các hệ điều hành.</p><pre># -r tìm đệ quy, -l chỉ lấy tên tệp, --include lọc .ts, --exclude-dir bỏ thư mục phụ, sort để ổn định thứ tự\ngrep -rl --include=\"*.ts\" --exclude-dir={node_modules,dist,.git} \"TODO\" labflow | sort &gt; can-lam.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 3.3 Bracket expressions",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "grep",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a.b\\na*b\\naXb\\n^ab\\n' &gt; s.txt\ngrep -c 'a[.*]b' s.txt\ngrep -c '^[^a]' s.txt\ngrep -c '^[a]' s.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a.b\\na*b\\naXb\\n^ab\\n' &gt; s.txt\ngrep -c 'a[.*]b' s.txt\ngrep -c '^[^a]' s.txt\ngrep -c '^[a]' s.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 3.3 Bracket expressions\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n2\n1\n3\n\nInside brackets the dot and star are literal. A leading ^ anchors the line, while ^ inside the bracket negates the class. Only one line starts with a character other than a.\n\nBên trong lớp ký tự `[...]`, dấu `.` và `*` đều mất nghĩa đặc biệt và thành ký tự nguyên văn, nên `a[.*]b` chỉ khớp `a.b` và `a*b`, không khớp `aXb` (ra `2`). Trong `^[^a]`, dấu `^` đầu tiên là neo đầu dòng, còn dấu `^` nằm đầu ngoặc vuông là phủ định (\"không phải `a`\"), nên chỉ dòng `^ab` khớp (ra `1`). Cuối cùng `^[a]` khớp 3 dòng bắt đầu bằng `a` (ra `3`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2\n1\n3</pre><p>Inside brackets the dot and star are literal. A leading ^ anchors the line, while ^ inside the bracket negates the class. Only one line starts with a character other than a.</p>",
+      "solutionExplanationHtmlVi": "<pre>2\n1\n3</pre><p>Bên trong lớp ký tự <code>[...]</code>, dấu <code>.</code> và <code>*</code> đều mất nghĩa đặc biệt và thành ký tự nguyên văn, nên <code>a[.*]b</code> chỉ khớp <code>a.b</code> và <code>a*b</code>, không khớp <code>aXb</code> (ra <code>2</code>). Trong <code>^[^a]</code>, dấu <code>^</code> đầu tiên là neo đầu dòng, còn dấu <code>^</code> nằm đầu ngoặc vuông là phủ định (\"không phải <code>a</code>\"), nên chỉ dòng <code>^ab</code> khớp (ra <code>1</code>). Cuối cùng <code>^[a]</code> khớp 3 dòng bắt đầu bằng <code>a</code> (ra <code>3</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3\n3\n3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2\n4\n3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n1\n3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3\n1\n3</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Inside brackets the dot and star are literal. A leading ^ anchors the line, while ^ inside the bracket negates the class. Only one line starts with a character other than a.</p><p><i>VI: Bên trong lớp ký tự <code>[...]</code>, dấu <code>.</code> và <code>*</code> đều mất nghĩa đặc biệt và thành ký tự nguyên văn, nên <code>a[.*]b</code> chỉ khớp <code>a.b</code> và <code>a*b</code>, không khớp <code>aXb</code> (ra <code>2</code>). Trong <code>^[^a]</code>, dấu <code>^</code> đầu tiên là neo đầu dòng, còn dấu <code>^</code> nằm đầu ngoặc vuông là phủ định (\"không phải <code>a</code>\"), nên chỉ dòng <code>^ab</code> khớp (ra <code>1</code>). Cuối cùng <code>^[a]</code> khớp 3 dòng bắt đầu bằng <code>a</code> (ra <code>3</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 3.3 Cross-check blocked IPs causing errors across web server logs",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "grep",
+        "sort",
+        "uniq",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-3-3-grep-regex"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On Monday morning, the web server cluster recorded a spike in 4xx and 5xx errors. The current directory contains:</p><ul><li><code>blocked-ips.txt</code>: a blocklist sent by operations, mixed with blank lines and comment lines starting with <code>#</code>.</li><li><code>logs/</code>: access logs <code>web-01.log</code>, <code>web-02.log</code>, <code>api-01.log</code>. Each line begins with the client IP address and has a 3-digit HTTP status code right after the closing quote (e.g. <code>\" 500 </code> or <code>\" 403 </code>).</li></ul><p>Run a sequence of commands to complete these two steps:</p><ol><li>Remove all blank lines and comment lines starting with <code>#</code> from <code>blocked-ips.txt</code>, saving the clean IP list to <code>clean-ips.txt</code> (preserving the original order).</li><li>Across all <code>logs/*.log</code> files, extract the leading IP addresses from lines whose HTTP status code is <code>4xx</code> or <code>5xx</code> (3 digits starting with <code>4</code> or <code>5</code>), then intersect them using <b>fixed, whole-line matching</b> against <code>clean-ips.txt</code> so substring matches like <code>10.0.1.5</code> inside <code>10.0.1.50</code> are excluded. Sort in ascending order, remove duplicates, and save one IP per line to <code>ket-qua.txt</code>.</li></ol><p>Example format of <code>ket-qua.txt</code>:</p><pre>192.0.2.15\n198.51.100.12</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Sáng thứ Hai, cụm máy chủ web ghi nhận nhiều lỗi 4xx và 5xx. Trong thư mục hiện tại có:</p><ul><li><code>blocked-ips.txt</code>: danh sách IP bị chặn do đội vận hành gửi, có lẫn dòng trống và dòng ghi chú bắt đầu bằng <code>#</code>.</li><li><code>logs/</code>: chứa các tệp nhật ký truy cập <code>web-01.log</code>, <code>web-02.log</code>, <code>api-01.log</code>. Mỗi dòng bắt đầu bằng địa chỉ IP của máy khách và có mã trạng thái HTTP 3 chữ số ngay sau dấu ngoặc kép (ví dụ <code>\" 500 </code> hoặc <code>\" 403 </code>).</li></ul><p>Hãy thực hiện chuỗi lệnh để hoàn thành hai bước sau:</p><ol><li>Lọc bỏ mọi dòng trống và dòng ghi chú bắt đầu bằng <code>#</code> khỏi <code>blocked-ips.txt</code>, lưu danh sách IP sạch vào <code>clean-ips.txt</code> (giữ nguyên thứ tự gốc).</li><li>Từ tất cả các tệp <code>logs/*.log</code>, tìm những địa chỉ IP ở đầu dòng có ít nhất một yêu cầu trả về mã lỗi <code>4xx</code> hoặc <code>5xx</code> (3 chữ số bắt đầu bằng <code>4</code> hoặc <code>5</code>), rồi đối chiếu <b>nguyên dòng theo chuỗi cố định</b> với <code>clean-ips.txt</code> để chỉ giữ các IP nằm trong danh sách chặn (tránh trùng khớp kiểu chuỗi con như <code>10.0.1.5</code> ăn nhầm <code>10.0.1.50</code>). Sắp xếp tăng dần, bỏ trùng lặp, mỗi IP một dòng, ghi vào <code>ket-qua.txt</code>.</li></ol><p>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>192.0.2.15\n198.51.100.12</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Remove comments and empty lines with -vE and use -h when searching multiple logs.|||Ở bước 1, dùng neo đầu dòng `^` và cuối dòng `$` cùng `-vE` để loại dòng bắt đầu bằng `#` hoặc dòng trống (`^#|^$`). Ở bước 2, dùng `-h` khi tìm nhiều tệp `logs/*.log` để `grep` không gắn tên tệp vào đầu mỗi dòng.",
+        "Extract IPs from 4xx and 5xx lines, sort uniquely and compare with grep -Fxf clean-ips.txt.|||Sau khi lọc mã lỗi bằng `'\" [45][0-9]{2} '` và trích IP đầu dòng bằng `-oE '^[0-9]+(\\.[0-9]+){3}'`, dùng `sort | uniq` rồi đối chiếu với `clean-ips.txt` bằng `grep -Fxf clean-ips.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-33-cross-check-blocked-ips-causing-erro.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs\ncat <<'EOF' > blocked-ips.txt\n# Danh sach IP bi chan - doi van hanh\n192.0.2.15\n\n# Bot tan cong API\n198.51.100.12\n10.0.1.5\n203.0.113.5\n198.51.100.77\nEOF\n\ncat <<'EOF' > logs/web-01.log\n192.0.2.15 - - [28/Sep/2026:10:01:01 +0000] \"POST /api/login HTTP/1.1\" 401 64\n10.0.1.50 - - [28/Sep/2026:10:01:02 +0000] \"GET /api/orders HTTP/1.1\" 500 312\n198.51.100.77 - - [28/Sep/2026:10:01:05 +0000] \"GET /api/posts HTTP/1.1\" 200 5120\n198.51.100.12 - - [28/Sep/2026:10:01:09 +0000] \"GET /admin HTTP/1.1\" 403 128\nEOF\n\ncat <<'EOF' > logs/web-02.log\n198.51.100.12 - - [28/Sep/2026:10:02:01 +0000] \"POST /api/orders HTTP/1.1\" 500 312\n10.0.125.9 - - [28/Sep/2026:10:02:04 +0000] \"GET /api/orders HTTP/1.1\" 500 312\n203.0.113.99 - - [28/Sep/2026:10:02:07 +0000] \"GET /missing HTTP/1.1\" 404 153\nEOF\n\ncat <<'EOF' > logs/api-01.log\n203.0.113.5 - - [28/Sep/2026:10:03:00 +0000] \"POST /api/pay HTTP/1.1\" 502 98\n198.51.100.77 - - [28/Sep/2026:10:03:02 +0000] \"GET /health HTTP/1.1\" 200 12\n192.0.2.15 - - [28/Sep/2026:10:03:05 +0000] \"POST /api/login HTTP/1.1\" 403 64\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-33-cross-check-blocked-ips-causing-erro.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f clean-ips.txt ]; then\n  echo \"Chưa có tệp clean-ips.txt.\"\n  exit 1\nfi\nif grep -q '^#' clean-ips.txt; then\n  echo \"Tệp clean-ips.txt vẫn còn dòng ghi chú bắt đầu bằng #.\"\n  exit 1\nfi\nif grep -q '^$' clean-ips.txt; then\n  echo \"Tệp clean-ips.txt vẫn còn dòng trống.\"\n  exit 1\nfi\nclean_lines=$(wc -l < clean-ips.txt | tr -d ' ')\nif [ \"$clean_lines\" -ne 5 ]; then\n  echo \"Số dòng trong tệp clean-ips.txt chưa đúng.\"\n  exit 1\nfi\nactual_clean=$(cat clean-ips.txt)\nexpected_clean=$(printf '192.0.2.15\\n198.51.100.12\\n10.0.1.5\\n203.0.113.5\\n198.51.100.77')\nif [ \"$actual_clean\" != \"$expected_clean\" ]; then\n  echo \"Nội dung tệp clean-ips.txt chưa khớp danh sách IP sạch.\"\n  exit 1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q ':' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt vẫn còn tên tệp hoặc nội dung log thay vì chỉ địa chỉ IP.\"\n  exit 1\nfi\nif grep -qE '^10\\.0\\.1\\.50$|^10\\.0\\.125\\.9$' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt bị lọt IP không khớp chính xác nguyên dòng với danh sách chặn.\"\n  exit 1\nfi\nif grep -qF '198.51.100.77' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt bị lọt IP chỉ có yêu cầu thành công, không gây lỗi 4xx hoặc 5xx.\"\n  exit 1\nfi\nif grep -qF '203.0.113.99' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt bị lọt IP không nằm trong danh sách chặn.\"\n  exit 1\nfi\ntotal=$(wc -l < ket-qua.txt | tr -d ' ')\nuniq_cnt=$(sort -u ket-qua.txt | wc -l | tr -d ' ')\nif [ \"$total\" -ne \"$uniq_cnt\" ]; then\n  echo \"Tệp ket-qua.txt vẫn còn địa chỉ IP bị trùng lặp.\"\n  exit 1\nfi\nif [ \"$total\" -ne 3 ]; then\n  echo \"Số lượng IP trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nactual=$(cat ket-qua.txt)\nexpected=$(printf '192.0.2.15\\n198.51.100.12\\n203.0.113.5')\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách IP hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: bỏ dòng ghi chú (^#) và dòng trống (^$) để có tệp mẫu sạch\ngrep -vE '^#|^$' blocked-ips.txt > clean-ips.txt\n\n# Bước 2: lọc dòng lỗi 4xx/5xx (-h bỏ tiền tố tên tệp), trích IP đầu dòng,\n# bỏ trùng rồi đối chiếu nguyên dòng cố định với clean-ips.txt bằng -Fxf\ngrep -hE '\" [45][0-9]{2} ' logs/*.log \\\n  | grep -oE '^[0-9]+(\\.[0-9]+){3}' \\\n  | sort \\\n  | uniq \\\n  | grep -Fxf clean-ips.txt \\\n  > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The flags select literal whole lines from the pattern file. This prevents dots matching other characters or shorter addresses matching longer ones. The -h flag keeps filenames out of the IP column.</p><pre>grep -vE '^#|^$' blocked-ips.txt &gt; clean-ips.txt\n\ngrep -hE '\" [45][0-9]{2} ' logs/*.log \\\n  | grep -oE '^[0-9]+(\\.[0-9]+){3}' \\\n  | sort \\\n  | uniq \\\n  | grep -Fxf clean-ips.txt \\\n  &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Bộ ba cờ <code>-Fxf</code> biến <code>grep</code> thành công cụ lấy giao hai tập hợp cực nhanh và an toàn: <code>-F</code> tắt regex để dấu chấm trong IP không ăn nhầm sang <code>10.0.125.9</code>, <code>-x</code> bắt khớp trọn cả dòng để <code>10.0.1.5</code> không ăn nhầm sang <code>10.0.1.50</code>, và <code>-f</code> đọc danh sách mẫu từ <code>clean-ips.txt</code>. Cờ <code>-h</code> rất quan trọng khi quét nhiều tệp <code>logs/*.log</code> để dòng log vẫn bắt đầu bằng IP chứ không bị gắn thêm <code>logs/web-01.log:</code>.</p><pre># Bước 1: bỏ dòng ghi chú (^#) và dòng trống (^$) để có tệp mẫu sạch\ngrep -vE '^#|^$' blocked-ips.txt &gt; clean-ips.txt\n\n# Bước 2: lọc dòng lỗi 4xx/5xx (-h bỏ tiền tố tên tệp), trích IP đầu dòng,\n# bỏ trùng rồi đối chiếu nguyên dòng cố định với clean-ips.txt bằng -Fxf\ngrep -hE '\" [45][0-9]{2} ' logs/*.log \\\n  | grep -oE '^[0-9]+(\\.[0-9]+){3}' \\\n  | sort \\\n  | uniq \\\n  | grep -Fxf clean-ips.txt \\\n  &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

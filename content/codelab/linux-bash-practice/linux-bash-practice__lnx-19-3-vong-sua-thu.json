@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-3-vong-sua-thu",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-3-vong-sua-thu"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.3 A failed pre-commit check",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "echo",
+        "exit status",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-19-3-vong-sua-thu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'exit 1' &amp;&amp; echo \"san sang commit\" || echo \"dung lai, ma $?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'exit 1' &amp;&amp; echo \"san sang commit\" || echo \"dung lai, ma $?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.3 A failed pre-commit check\n\nAnswer in the answer panel (no code needed).\n\n1. The test exits with code 1 (red). What does this line print?Bài thử thoát với mã 1 (đỏ). Dòng này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ndung lai, ma 1\n\nThe failure skips the success message. The fallback expands the original failure status.\n\n`&&` chỉ chạy vế sau khi lệnh trước thoát mã `0`. Bài thử thoát mã `1` nên câu \"san sang commit\" bị bỏ qua, và `||` in câu còn lại. Lúc đó `$?` vẫn là mã của bài thử.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>dung lai, ma 1</pre><p>The failure skips the success message. The fallback expands the original failure status.</p>",
+      "solutionExplanationHtmlVi": "<pre>dung lai, ma 1</pre><p><code>&amp;&amp;</code> chỉ chạy vế sau khi lệnh trước thoát mã <code>0</code>. Bài thử thoát mã <code>1</code> nên câu \"san sang commit\" bị bỏ qua, và <code>||</code> in câu còn lại. Lúc đó <code>$?</code> vẫn là mã của bài thử.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The test exits with code <code>1</code> (red). What does this line print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bài thử thoát với mã <code>1</code> (đỏ). Dòng này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>san sang commit\ndung lai, ma 1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>san sang commit</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>dung lai, ma 1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>dung lai, ma 0</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The failure skips the success message. The fallback expands the original failure status.</p><p><i>VI: <code>&amp;&amp;</code> chỉ chạy vế sau khi lệnh trước thoát mã <code>0</code>. Bài thử thoát mã <code>1</code> nên câu \"san sang commit\" bị bỏ qua, và <code>||</code> in câu còn lại. Lúc đó <code>$?</code> vẫn là mã của bài thử.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.3 Unstage a file without losing your edits",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "git",
+        "version control",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-19-3-vong-sua-thu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An is about to commit and freezes: in a hurry An typed <code>git add .</code>, so <code>ghi-chu.txt</code> (private notes) also sits in the <b>staging area</b>, the waiting room for the next commit. An asks: \"Can you take it out? I just wrote a whole paragraph, please don't lose it.\"</p><p>Make it so that:</p><ul><li>Only <code>tinh-tien.sh</code> is staged.</li><li><code>ghi-chu.txt</code> on disk <b>still has</b> An's new text.</li></ul><p>No commit needed yet.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An sắp commit thì giật mình: lúc vội An gõ <code>git add .</code>, nên tệp <code>ghi-chu.txt</code> (ghi chú riêng) cũng nằm trong <b>vùng chuẩn bị</b>, tức là chỗ chờ để vào commit tiếp theo. An hỏi: \"Rút nó ra được không, mình vừa viết thêm cả đoạn, đừng làm mất nhé.\"</p><p>Hãy làm cho:</p><ul><li>Vùng chuẩn bị chỉ còn <code>tinh-tien.sh</code>.</li><li><code>ghi-chu.txt</code> trên đĩa <b>vẫn còn nguyên</b> đoạn An mới viết.</li></ul><p>Chưa cần commit.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Identify the staged change.|||Gõ `git status` rồi đọc kỹ: Git in sẵn lệnh để rút một tệp khỏi vùng chuẩn bị.",
+        "Use the index-only restore option.|||`git restore --staged <tệp>` chỉ rút khỏi vùng chuẩn bị. Thiếu chữ `--staged` thì lệnh lại xoá phần sửa trên đĩa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-193-unstage-a-file-without-losing-your-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'echo \"tong: $1\"\\n' > tinh-tien.sh\nprintf 'Ghi chu rieng cua An\\n' > ghi-chu.txt\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"\nprintf 'echo \"tong tien: $1 VND\"\\n' > tinh-tien.sh\nprintf 'Hoi May ve mau nen truoc thu sau\\nMua qua sinh nhat\\n' >> ghi-chu.txt\ngit add .\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-193-unstage-a-file-without-losing-your-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ghi-chu.txt ] || ! grep -q 'Mua qua sinh nhat' ghi-chu.txt; then echo \"Đoạn An mới viết trong ghi-chu.txt đã mất. Gõ luyen lam-lai để thử lại từ đầu.\"; exit 1; fi\nif ! grep -q 'VND' tinh-tien.sh; then echo \"Phần sửa trong tinh-tien.sh đã mất.\"; exit 1; fi\ngoc=$(git rev-list --max-parents=0 HEAD)\nif [ \"$(git rev-parse HEAD)\" != \"$goc\" ]; then echo \"Đề chưa cần commit. Gõ luyen lam-lai để thử lại nhé.\"; exit 1; fi\ncho=$(git diff --cached --name-only)\ncase $cho in *ghi-chu.txt*) echo \"ghi-chu.txt vẫn đang nằm trong vùng chuẩn bị.\"; exit 1 ;; esac\nif [ \"$cho\" != tinh-tien.sh ]; then echo \"tinh-tien.sh phải vẫn nằm trong vùng chuẩn bị.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# --staged chỉ rút khỏi vùng chuẩn bị, tệp trên đĩa không bị đụng tới\ngit restore --staged ghi-chu.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Unstaging restores the index entry while leaving the working copy available for further editing.</p><pre>git restore --staged ghi-chu.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Git có ba nơi: thư mục làm việc, vùng chuẩn bị và commit. <code>git restore --staged</code> chỉ đưa tệp ra khỏi nơi thứ hai. Bỏ chữ <code>--staged</code> đi, lệnh sẽ ghi đè tệp trên đĩa và phần chưa lưu mất hẳn. Xem <code>git diff --staged</code> trước mỗi lần commit là đủ để bắt được nhầm lẫn này.</p><pre># --staged chỉ rút khỏi vùng chuẩn bị, tệp trên đĩa không bị đụng tới\ngit restore --staged ghi-chu.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.3 Staged and unstaged changes",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "git",
+        "cd",
+        "echo",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-19-3-vong-sua-thu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>git init -q kho &amp;&amp; cd kho\necho cu &gt; a.txt &amp;&amp; git add a.txt\necho moi &gt; a.txt\ngit status -s</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>git init -q kho &amp;&amp; cd kho\necho cu &gt; a.txt &amp;&amp; git add a.txt\necho moi &gt; a.txt\ngit status -s</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.3 Staged and unstaged changes\n\nAnswer in the answer panel (no code needed).\n\n1. A file is staged with git add, then edited again. What does git status -s print?Tệp được git add rồi lại sửa tiếp. git status -s in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nAM a.txt\n\nThe index contains a new file. A later edit changes the working copy, producing a second status letter.\n\nCột đầu là vùng chuẩn bị, cột hai là thư mục làm việc. `A` nghĩa là tệp mới đã được thêm, còn `M` nghĩa là sau đó bạn sửa tiếp. Commit lúc này sẽ lấy chữ `cu`, vì phần `moi` chưa được `git add`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>AM a.txt</pre><p>The index contains a new file. A later edit changes the working copy, producing a second status letter.</p>",
+      "solutionExplanationHtmlVi": "<pre>AM a.txt</pre><p>Cột đầu là vùng chuẩn bị, cột hai là thư mục làm việc. <code>A</code> nghĩa là tệp mới đã được thêm, còn <code>M</code> nghĩa là sau đó bạn sửa tiếp. Commit lúc này sẽ lấy chữ <code>cu</code>, vì phần <code>moi</code> chưa được <code>git add</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>A file is staged with <code>git add</code>, then edited again. What does <code>git status -s</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tệp được <code>git add</code> rồi lại sửa tiếp. <code>git status -s</code> in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre> M a.txt</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>?? a.txt</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>AM a.txt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A  a.txt</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The index contains a new file. A later edit changes the working copy, producing a second status letter.</p><p><i>VI: Cột đầu là vùng chuẩn bị, cột hai là thư mục làm việc. <code>A</code> nghĩa là tệp mới đã được thêm, còn <code>M</code> nghĩa là sau đó bạn sửa tiếp. Commit lúc này sẽ lấy chữ <code>cu</code>, vì phần <code>moi</code> chưa được <code>git add</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.3 Red test: fix one line, make one small commit",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "bash",
+        "test",
+        "sed",
+        "mv"
+      ],
+      "prerequisites": [
+        "lnx-19-3-vong-sua-thu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A customer complains that <code>GIAM10</code> is advertised as 10 percent off but only takes off 10 dong. The lead is waiting for the fix.</p><p>The folder has <code>tinh-tien.sh</code> (the pricing code) and <code>thu.sh</code> (the tests). Follow the working loop:</p><ol><li>Run <code>bash thu.sh</code> and read the <code>DO</code> line to see what was expected and what came out.</li><li>Fix <code>tinh-tien.sh</code>. <b>Do not edit <code>thu.sh</code></b>: the test is right.</li><li>Run again until every line says <code>xanh</code>.</li><li>Check <code>git diff</code>, then commit the fix with a message of your own.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khách khiếu nại mã <code>GIAM10</code> ghi là giảm 10 phần trăm mà chỉ bớt có 10 đồng. Trưởng nhóm đang chờ bản sửa.</p><p>Trong thư mục có <code>tinh-tien.sh</code> (chỗ tính tiền) và <code>thu.sh</code> (bài thử). Hãy đi đúng vòng làm việc:</p><ol><li>Chạy <code>bash thu.sh</code>, đọc dòng <code>DO</code> để biết mong gì và thực tế ra gì.</li><li>Sửa <code>tinh-tien.sh</code> cho đúng. <b>Không sửa <code>thu.sh</code></b>: bài thử đang nói đúng.</li><li>Chạy lại cho tới khi mọi dòng đều <code>xanh</code>.</li><li>Xem <code>git diff</code>, rồi commit phần sửa với lời nhắn do bạn đặt.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Reproduce the failing test first.|||Nhìn con số: `200000 - 10 = 199990`. Mã đang trừ thẳng số 10 thay vì lấy 90 phần trăm.",
+        "Correct the calculation and require the test to pass before recording the change.|||Trong bash chỉ có số nguyên, nên nhân trước chia sau: `$((tien * 90 / 100))`. Xong thì `git add tinh-tien.sh` và `git commit -m \"...\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-193-red-test-fix-one-line-make-one-smal.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > tinh-tien.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash tinh-tien.sh <tien hang> <ma giam gia>\ntien=$1\ncase ${2:-} in\n  GIAM10) tien=$((tien - 10)) ;;\n  GIAM50K) tien=$((tien - 50000)); if [ \"$tien\" -lt 0 ]; then tien=0; fi ;;\nesac\necho \"$tien\"\nEOF\ncat > thu.sh <<'EOF'\n#!/usr/bin/env bash\nhong=0\nthu() {\n  ra=$(bash tinh-tien.sh \"$1\" \"$2\")\n  if [ \"$ra\" = \"$3\" ]; then echo \"xanh  $4\"; else echo \"DO    $4: mong $3, thuc te $ra\"; hong=1; fi\n}\nthu 200000 '' 200000 'khong co ma'\nthu 200000 GIAM10 180000 'GIAM10 giam 10 phan tram'\nthu 30000 GIAM50K 0 'GIAM50K khong am tien'\nexit $hong\nEOF\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-193-red-test-fix-one-line-make-one-smal.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ngoc=$(git rev-list --max-parents=0 HEAD)\nif ! git diff --quiet \"$goc\" -- thu.sh; then echo \"thu.sh đã bị sửa. Bài thử đang nói đúng, hãy sửa chỗ tính tiền.\"; exit 1; fi\nif ! bash thu.sh > /dev/null 2>&1; then echo \"Chạy bash thu.sh vẫn còn dòng DO.\"; exit 1; fi\nif [ \"$(bash tinh-tien.sh 500000 GIAM10)\" != 450000 ]; then echo \"GIAM10 đúng với bài thử nhưng sai với đơn khác. Hãy tính theo phần trăm, đừng viết chết con số.\"; exit 1; fi\nif [ \"$(git rev-parse HEAD)\" = \"$goc\" ]; then echo \"Test xanh rồi, nhưng bạn chưa commit phần sửa.\"; exit 1; fi\nif ! git diff --quiet HEAD -- tinh-tien.sh; then echo \"tinh-tien.sh còn phần sửa chưa nằm trong commit.\"; exit 1; fi\nif [ \"$(git diff --name-only \"$goc\" HEAD)\" != tinh-tien.sh ]; then echo \"Commit nên chỉ chứa tinh-tien.sh, không kèm tệp khác.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Nhân trước chia sau vì bash chỉ tính số nguyên; && chặn commit khi test còn đỏ\nsed 's/tien - 10))/tien * 90 \\/ 100))/' tinh-tien.sh > tam && mv tam tinh-tien.sh\nbash thu.sh && git add tinh-tien.sh && git commit -q -m \"sua GIAM10 thanh giam 10 phan tram\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A percentage discount scales the original amount. Subtracting a fixed number produces the wrong result for other prices.</p><pre>sed 's/tien - 10))/tien * 90 \\/ 100))/' tinh-tien.sh &gt; tam &amp;&amp; mv tam tinh-tien.sh\nbash thu.sh &amp;&amp; git add tinh-tien.sh &amp;&amp; git commit -q -m \"sua GIAM10 thanh giam 10 phan tram\"</pre>",
+      "solutionExplanationHtmlVi": "<p>Dòng <code>mong 180000, thuc te 199990</code> đã nói gần hết: chênh đúng 10. Sửa một chỗ, chạy thử ngay, rồi mới commit thì bạn luôn biết dòng nào vừa chữa được lỗi. Viết <code>bash thu.sh &amp;&amp; git commit ...</code> để máy tự chặn khi test còn đỏ.</p><pre># Nhân trước chia sau vì bash chỉ tính số nguyên; &amp;&amp; chặn commit khi test còn đỏ\nsed 's/tien - 10))/tien * 90 \\/ 100))/' tinh-tien.sh &gt; tam &amp;&amp; mv tam tinh-tien.sh\nbash thu.sh &amp;&amp; git add tinh-tien.sh &amp;&amp; git commit -q -m \"sua GIAM10 thanh giam 10 phan tram\"</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.3 Commit the finished part, keep the debug line local",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "git",
+        "diff",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-19-3-vong-sua-thu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May needs the <code>GIAM20</code> promo code live this afternoon. An has finished it, but the <b>same file</b> <code>tinh-tien.sh</code> also contains a <code>DEBUG</code> line An added while chasing another bug, and An still needs it locally.</p><p>Create <b>one commit</b> so that:</p><ul><li>It contains the <code>GIAM20</code> part and <b>not</b> the <code>DEBUG</code> line.</li><li>On disk, <code>tinh-tien.sh</code> <b>still has</b> the <code>DEBUG</code> line for An.</li></ul><p>Direction: Git lets you pick individual hunks inside a file.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May cần mã giảm giá <code>GIAM20</code> lên trang ngay chiều nay. An đã viết xong, nhưng trong <b>cùng tệp</b> <code>tinh-tien.sh</code> còn một dòng <code>DEBUG</code> An thêm để dò một lỗi khác, và An vẫn cần nó trên máy mình.</p><p>Hãy tạo <b>một commit</b> sao cho:</p><ul><li>Commit có phần <code>GIAM20</code>, <b>không có</b> dòng <code>DEBUG</code>.</li><li>Trên đĩa, <code>tinh-tien.sh</code> <b>vẫn còn</b> dòng <code>DEBUG</code> cho An dùng tiếp.</li></ul><p>Gợi hướng: Git cho bạn chọn từng mảnh thay đổi trong một tệp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select individual hunks.|||`git add -p tinh-tien.sh` hỏi từng mảnh. Bấm `y` để lấy mảnh đó, `n` để bỏ qua.",
+        "Review the staged diff and leave the debug hunk out.|||Lấy mảnh `GIAM20`, bỏ mảnh `DEBUG`. Kiểm bằng `git diff --staged` trước khi `git commit -m \"...\"`, và đừng dùng `git commit -a` vì cờ đó gom hết."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-193-commit-the-finished-part-keep-the-d.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nviet() {\n  echo '#!/usr/bin/env bash'\n  echo '# dung: bash tinh-tien.sh <tien hang> <ma giam gia>'\n  echo 'tien=$1'\n  echo 'case ${2:-} in'\n  echo '  GIAM10) tien=$((tien * 90 / 100)) ;;'\n  if [ \"$1\" = moi ]; then echo '  GIAM20) tien=$((tien * 80 / 100)) ;;'; fi\n  echo '  GIAM50K) tien=$((tien - 50000)) ;;'\n  echo 'esac'\n  echo 'if [ \"$tien\" -lt 0 ]; then'\n  echo '  tien=0'\n  echo 'fi'\n  echo '# don tu 300000 duoc mien phi ship'\n  echo 'ship=30000'\n  echo 'if [ \"$tien\" -ge 300000 ]; then'\n  echo '  ship=0'\n  echo 'fi'\n  if [ \"$1\" = moi ]; then echo 'echo \"DEBUG tien=$tien ship=$ship\" >&2'; fi\n  echo 'echo $((tien + ship))'\n}\nviet cu > tinh-tien.sh\ngit init -q -b main .\ngit config user.name \"An\"\ngit config user.email \"an@vi-du.example\"\ngit config commit.gpgsign false\ngit add . && git commit -q -m \"khoi tao\"\nviet moi > tinh-tien.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-193-commit-the-finished-part-keep-the-d.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ngoc=$(git rev-list --max-parents=0 HEAD)\nif [ \"$(git rev-parse HEAD)\" = \"$goc\" ]; then echo \"Chưa có commit mới nào.\"; exit 1; fi\nban=$(git show HEAD:tinh-tien.sh 2>/dev/null)\ncase $ban in *GIAM20*) ;; *) echo \"Commit chưa có phần GIAM20.\"; exit 1 ;; esac\ncase $ban in *DEBUG*) echo \"Dòng DEBUG đã chui vào commit.\"; exit 1 ;; esac\nif [ \"$(printf '%s\\n' \"$ban\" | bash -s 200000 GIAM20)\" != 190000 ]; then echo \"Bản trong commit chạy ra số chưa đúng. Có thể mảnh được chọn bị thiếu dòng.\"; exit 1; fi\nif [ \"$(git diff --numstat \"$goc\" HEAD | awk '{print $1, $2}')\" != \"1 0\" ]; then echo \"Commit có nhiều thay đổi hơn mức cần thiết.\"; exit 1; fi\nif ! grep -q DEBUG tinh-tien.sh; then echo \"Dòng DEBUG trên đĩa đã mất, trong khi An vẫn cần dùng.\"; exit 1; fi\nif ! grep -q GIAM20 tinh-tien.sh; then echo \"Phần GIAM20 trên đĩa đã mất.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Khi gõ tay, bạn trả lời y rồi n. Ở đây đưa sẵn hai câu trả lời qua ống dẫn.\nprintf 'y\\nn\\n' | git add -p tinh-tien.sh > /dev/null\ngit diff --staged --stat\ngit commit -q -m \"them ma GIAM20\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Partial staging records the completed feature independently. Staging the entire file would include the debug change.</p><pre>printf 'y\\nn\\n' | git add -p tinh-tien.sh &gt; /dev/null\ngit diff --staged --stat\ngit commit -q -m \"them ma GIAM20\"</pre>",
+      "solutionExplanationHtmlVi": "<p><code>git add -p</code> chia thay đổi trong một tệp thành từng mảnh và hỏi bạn từng mảnh một. Nhờ vậy một tệp có hai việc vẫn thành một commit sạch. Sau đó <code>git status -s</code> hiện chữ <code>M</code> ở cột thứ hai: phần còn lại, tức dòng <code>DEBUG</code>, vẫn nằm trên đĩa và chưa vào Git.</p><pre># Khi gõ tay, bạn trả lời y rồi n. Ở đây đưa sẵn hai câu trả lời qua ống dẫn.\nprintf 'y\\nn\\n' | git add -p tinh-tien.sh &gt; /dev/null\ngit diff --staged --stat\ngit commit -q -m \"them ma GIAM20\"</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

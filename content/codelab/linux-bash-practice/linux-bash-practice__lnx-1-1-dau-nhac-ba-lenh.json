@@ -1,0 +1,1197 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-1-1-dau-nhac-ba-lenh",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-1-1-dau-nhac-ba-lenh"
+  },
+  "exercises": [
+    {
+      "title": "1.1-1 Which terminal is the lab?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 3,
+      "points": 10,
+      "concepts": [
+        "prompt",
+        "hostname",
+        "user"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>You have three terminals open. Your partner asks you to check the api folder on lab as the ordinary user an. All three prompts follow the Ubuntu Bash pattern from the lesson.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn mở ba cửa sổ terminal. Bạn cùng nhóm nhờ kiểm tra thư mục api trên máy lab bằng tài khoản thường an. Cả ba dấu nhắc đều theo mẫu Bash trên Ubuntu trong bài.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "You have three terminals open. Your partner asks you to check the api folder on lab as the ordinary user an. All three prompts follow the Ubuntu Bash pattern from the lesson.|||Bạn mở ba cửa sổ terminal. Bạn cùng nhóm nhờ kiểm tra thư mục api trên máy lab bằng tài khoản thường an. Cả ba dấu nhắc đều theo mẫu Bash trên Ubuntu trong bài.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the name after @ first.|||Đọc tên sau @ trước.",
+        "Compare the name before @ and the last character.|||So tên trước @ và ký tự cuối dòng.",
+        "Look for lab, an and a final $.|||Tìm máy lab, tài khoản an và dấu $ ở cuối."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-1 Which terminal is the lab?\n\nAnswer in the answer panel (no code needed).\n\n1. Which terminal should you use?Bạn nên dùng cửa sổ nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-1 Which terminal is the lab? — answer key\n\n1. Which terminal should you use?Bạn nên dùng cửa sổ nào?\n   Answer: b) an@lab:~/api$\n   In an@lab:~/api$, an is the user, lab is the host and ~/api is the folder. The $ marks an ordinary user here. an@prod:~/api$ has the right user and folder on the wrong machine. root@lab:~/api# is on lab, but root and # indicate the administrator account.VI: Trong an@lab:~/api$, an là người dùng, lab là máy, ~/api là thư mục. Dấu $ ở đây chỉ tài khoản thường. an@prod:~/api$ đúng người và thư mục nhưng nhầm máy prod. root@lab:~/api# đúng máy lab nhưng tên root và dấu # cho biết bạn đang dùng tài khoản quản trị.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> <code>an@lab:~/api$</code></p><p>In an@lab:~/api$, an is the user, lab is the host and ~/api is the folder. The $ marks an ordinary user here. an@prod:~/api$ has the right user and folder on the wrong machine. root@lab:~/api# is on lab, but root and # indicate the administrator account.</p><p><i>VI: Trong an@lab:~/api$, an là người dùng, lab là máy, ~/api là thư mục. Dấu $ ở đây chỉ tài khoản thường. an@prod:~/api$ đúng người và thư mục nhưng nhầm máy prod. root@lab:~/api# đúng máy lab nhưng tên root và dấu # cho biết bạn đang dùng tài khoản quản trị.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which terminal should you use?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn nên dùng cửa sổ nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>root@lab:~/api#</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>an@lab:~/api$</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>an@prod:~/api$</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>In an@lab:~/api$, an is the user, lab is the host and ~/api is the folder. The $ marks an ordinary user here. an@prod:~/api$ has the right user and folder on the wrong machine. root@lab:~/api# is on lab, but root and # indicate the administrator account.</p><p><i>VI: Trong an@lab:~/api$, an là người dùng, lab là máy, ~/api là thư mục. Dấu $ ở đây chỉ tài khoản thường. an@prod:~/api$ đúng người và thư mục nhưng nhầm máy prod. root@lab:~/api# đúng máy lab nhưng tên root và dấu # cho biết bạn đang dùng tài khoản quản trị.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "an@prod:~/api$ has the right user and folder on the wrong machine.|||an@prod:~/api$ đúng người và thư mục nhưng nhầm máy prod."
+        },
+        {
+          "loi": "root@lab:~/api# is on lab, but root and # indicate the administrator account.|||root@lab:~/api# đúng máy lab nhưng tên root và dấu # cho biết bạn đang dùng tài khoản quản trị."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.1-2 The missing draft",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "ls",
+        "dotfiles",
+        "options"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>Linh saved a draft as .notes beside the README. She ran ls and saw only README.md. You want to check for .notes without adding the two directory entries . and .. to the list.</p><pre>$ ls\nREADME.md</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Linh lưu bản nháp tên .notes cạnh README. Bạn ấy chạy ls và chỉ thấy README.md. Bạn muốn kiểm tra có .notes hay không mà vẫn bỏ qua hai mục . và .. trong danh sách.</p><pre>$ ls\nREADME.md</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "Linh saved a draft as .notes beside the README. She ran ls and saw only README.md. You want to check for .notes without adding the two directory entries . and .. to the list.|||Linh lưu bản nháp tên .notes cạnh README. Bạn ấy chạy ls và chỉ thấy README.md. Bạn muốn kiểm tra có .notes hay không mà vẫn bỏ qua hai mục . và .. trong danh sách.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Look at the first character of .notes.|||Nhìn ký tự đầu của .notes.",
+        "Two flags show hidden names. Only one skips . and ..|||Hai cờ hiện tên ẩn. Chỉ một cờ bỏ qua . và ..",
+        "Compare uppercase A with lowercase a.|||So chữ A hoa với chữ a thường."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-2 The missing draft\n\nAnswer in the answer panel (no code needed).\n\n1. Which command shows the draft without listing . and ..?Lệnh nào hiện bản nháp mà bỏ qua . và ..?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-2 The missing draft — answer key\n\n1. Which command shows the draft without listing . and ..?Lệnh nào hiện bản nháp mà bỏ qua . và ..?\n   Answer: b) ls -A\n   ls -A shows .notes and README.md. The capital A includes hidden names except . and .. ls -a also shows the draft, but adds both . and .. ls -l gives more detail about README.md while still hiding .notes.VI: ls -A hiện .notes và README.md. Cờ A hoa lấy cả tên ẩn, trừ . và .. ls -a cũng hiện bản nháp nhưng thêm cả . và .. ls -l cho thêm chi tiết về README.md nhưng vẫn giấu .notes.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> <code>ls -A</code></p><p>ls -A shows .notes and README.md. The capital A includes hidden names except . and .. ls -a also shows the draft, but adds both . and .. ls -l gives more detail about README.md while still hiding .notes.</p><p><i>VI: ls -A hiện .notes và README.md. Cờ A hoa lấy cả tên ẩn, trừ . và .. ls -a cũng hiện bản nháp nhưng thêm cả . và .. ls -l cho thêm chi tiết về README.md nhưng vẫn giấu .notes.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which command shows the draft without listing . and ..?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh nào hiện bản nháp mà bỏ qua . và ..?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>ls -l</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>ls -A</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>ls -a</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>ls -A shows .notes and README.md. The capital A includes hidden names except . and .. ls -a also shows the draft, but adds both . and .. ls -l gives more detail about README.md while still hiding .notes.</p><p><i>VI: ls -A hiện .notes và README.md. Cờ A hoa lấy cả tên ẩn, trừ . và .. ls -a cũng hiện bản nháp nhưng thêm cả . và .. ls -l cho thêm chi tiết về README.md nhưng vẫn giấu .notes.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "ls -a also shows the draft, but adds both . and ..|||ls -a cũng hiện bản nháp nhưng thêm cả . và .."
+        },
+        {
+          "loi": "ls -l gives more detail about README.md while still hiding .notes.|||ls -l cho thêm chi tiết về README.md nhưng vẫn giấu .notes."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.1-3 A silent change of folder",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 6,
+      "points": 20,
+      "concepts": [
+        "cd",
+        "pwd",
+        "working directory"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>You start in api. It contains src and logs. The src folder contains only app.ts. After cd src the prompt returns without a message. You run ls and see the following.</p><pre>$ cd src</pre><pre>$ ls\napp.ts</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn bắt đầu ở api, bên trong có src và logs. Thư mục src chỉ có app.ts. Sau cd src, dấu nhắc trở lại mà không có thông báo. Bạn chạy ls và thấy kết quả sau.</p><pre>$ cd src</pre><pre>$ ls\napp.ts</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "You start in api. It contains src and logs. The src folder contains only app.ts. After cd src the prompt returns without a message. You run ls and see the following.|||Bạn bắt đầu ở api, bên trong có src và logs. Thư mục src chỉ có app.ts. Sau cd src, dấu nhắc trở lại mà không có thông báo. Bạn chạy ls và thấy kết quả sau.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "A successful cd usually prints nothing.|||Lệnh cd thành công thường không in gì.",
+        "The name app.ts tells you what is inside. What tells you where you are?|||Tên app.ts cho biết bên trong có gì. Lệnh nào cho biết bạn đang ở đâu?",
+        "Use the command that prints the working directory.|||Dùng lệnh in thư mục làm việc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-3 A silent change of folder\n\nAnswer in the answer panel (no code needed).\n\n1. Which command now prints the full path of the folder you are in?Lệnh nào bây giờ in đường dẫn đầy đủ của thư mục bạn đang đứng?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-3 A silent change of folder — answer key\n\n1. Which command now prints the full path of the folder you are in?Lệnh nào bây giờ in đường dẫn đầy đủ của thư mục bạn đang đứng?\n   Answer: a) pwd\n   pwd prints the full path ending in /api/src. The quiet cd succeeded, as the listing of app.ts confirms. ls -A lists names inside src, including hidden ones. It does not print the path of src. cd .. moves up to api and normally prints nothing. You would leave the folder you meant to check.VI: pwd in đường dẫn đầy đủ kết thúc bằng /api/src. Lệnh cd chạy êm và kết quả ls có app.ts xác nhận bạn đã vào src. ls -A liệt kê tên bên trong src, kể cả tên ẩn. Nó không in đường dẫn của src. cd .. đưa bạn lên api và thường không in gì. Bạn sẽ rời thư mục đang muốn kiểm tra.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>a)</b> <code>pwd</code></p><p>pwd prints the full path ending in /api/src. The quiet cd succeeded, as the listing of app.ts confirms. ls -A lists names inside src, including hidden ones. It does not print the path of src. cd .. moves up to api and normally prints nothing. You would leave the folder you meant to check.</p><p><i>VI: pwd in đường dẫn đầy đủ kết thúc bằng /api/src. Lệnh cd chạy êm và kết quả ls có app.ts xác nhận bạn đã vào src. ls -A liệt kê tên bên trong src, kể cả tên ẩn. Nó không in đường dẫn của src. cd .. đưa bạn lên api và thường không in gì. Bạn sẽ rời thư mục đang muốn kiểm tra.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which command now prints the full path of the folder you are in?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh nào bây giờ in đường dẫn đầy đủ của thư mục bạn đang đứng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>pwd</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>cd ..</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>ls -A</code>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>pwd prints the full path ending in /api/src. The quiet cd succeeded, as the listing of app.ts confirms. ls -A lists names inside src, including hidden ones. It does not print the path of src. cd .. moves up to api and normally prints nothing. You would leave the folder you meant to check.</p><p><i>VI: pwd in đường dẫn đầy đủ kết thúc bằng /api/src. Lệnh cd chạy êm và kết quả ls có app.ts xác nhận bạn đã vào src. ls -A liệt kê tên bên trong src, kể cả tên ẩn. Nó không in đường dẫn của src. cd .. đưa bạn lên api và thường không in gì. Bạn sẽ rời thư mục đang muốn kiểm tra.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "ls -A lists names inside src, including hidden ones. It does not print the path of src.|||ls -A liệt kê tên bên trong src, kể cả tên ẩn. Nó không in đường dẫn của src."
+        },
+        {
+          "loi": "cd .. moves up to api and normally prints nothing. You would leave the folder you meant to check.|||cd .. đưa bạn lên api và thường không in gì. Bạn sẽ rời thư mục đang muốn kiểm tra."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.1-4 Check the source and return",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 8,
+      "points": 30,
+      "concepts": [
+        "cd",
+        "ls",
+        "previous directory"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A fresh Bash session starts in a folder containing api. Inside api there is a src folder with app.ts. You need to enter api, list the contents of src from inside it, then return to api and see its full path printed.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phiên Bash mới bắt đầu ở thư mục chứa api. Trong api có thư mục src chứa app.ts. Bạn cần vào api, đứng trong src để liệt kê nội dung, rồi quay về api và thấy đường dẫn đầy đủ của api được in ra.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A fresh Bash session starts in a folder containing api. Inside api there is a src folder with app.ts. You need to enter api, list the contents of src from inside it, then return to api and see its full path printed.|||Phiên Bash mới bắt đầu ở thư mục chứa api. Trong api có thư mục src chứa app.ts. Bạn cần vào api, đứng trong src để liệt kê nội dung, rồi quay về api và thấy đường dẫn đầy đủ của api được in ra.",
+      "outputSpec": "One sequence using every command once.|||Một thứ tự dùng mỗi lệnh đúng một lần.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Which folder contains src?|||Thư mục nào chứa src?",
+        "Run ls while standing next to app.ts.|||Chạy ls khi đang đứng cùng thư mục với app.ts.",
+        "After entering src, the previous directory is api. Which command prints it as you return?|||Vào src xong thì thư mục trước đó là api. Lệnh nào in đường dẫn khi bạn quay lại?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-4 Check the source and return\n\nAnswer in the answer panel (no code needed).\n\n1. Arrange the four commands to do this in one session.Sắp xếp bốn lệnh để làm việc này trong cùng một phiên.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.1-4 Check the source and return — answer key\n\n1. Arrange the four commands to do this in one session.Sắp xếp bốn lệnh để làm việc này trong cùng một phiên.\n   Answer: m2) cd api  →  m4) cd src  →  m3) ls  →  m1) cd -\n   cd api puts you one level above src. cd src takes you inside. ls prints app.ts. Finally cd - returns to api and prints its path. Starting with cd src fails because src is inside api. Using cd - before entering src would take you away from api. Running ls before cd src or after cd - lists the wrong folder. In api you see src itself.VI: cd api đưa bạn đến thư mục cha của src. cd src đưa bạn vào trong. ls in app.ts. Cuối cùng cd - quay về api và in đường dẫn của nó. Gõ cd src trước sẽ lỗi vì src nằm trong api. Gõ cd - trước khi vào src sẽ đưa bạn rời api. Chạy ls trước cd src hoặc sau cd - sẽ liệt kê nhầm thư mục. Ở api bạn thấy tên src.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>cd api puts you one level above src. cd src takes you inside. ls prints app.ts. Finally cd - returns to api and prints its path. Starting with cd src fails because src is inside api. Using cd - before entering src would take you away from api. Running ls before cd src or after cd - lists the wrong folder. In api you see src itself.</p><p><i>VI: cd api đưa bạn đến thư mục cha của src. cd src đưa bạn vào trong. ls in app.ts. Cuối cùng cd - quay về api và in đường dẫn của nó. Gõ cd src trước sẽ lỗi vì src nằm trong api. Gõ cd - trước khi vào src sẽ đưa bạn rời api. Chạy ls trước cd src hoặc sau cd - sẽ liệt kê nhầm thư mục. Ở api bạn thấy tên src.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Arrange the four commands to do this in one session.</p><p style=\"opacity:.75;font-size:.92em\"><i>Sắp xếp bốn lệnh để làm việc này trong cùng một phiên.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "<code>cd -</code>"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "<code>cd api</code>"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "<code>ls</code>"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "<code>cd src</code>"
+              }
+            ],
+            "dapAn": [
+              "m2",
+              "m4",
+              "m3",
+              "m1"
+            ],
+            "giaiThich": "<p>cd api puts you one level above src. cd src takes you inside. ls prints app.ts. Finally cd - returns to api and prints its path. Starting with cd src fails because src is inside api. Using cd - before entering src would take you away from api. Running ls before cd src or after cd - lists the wrong folder. In api you see src itself.</p><p><i>VI: cd api đưa bạn đến thư mục cha của src. cd src đưa bạn vào trong. ls in app.ts. Cuối cùng cd - quay về api và in đường dẫn của nó. Gõ cd src trước sẽ lỗi vì src nằm trong api. Gõ cd - trước khi vào src sẽ đưa bạn rời api. Chạy ls trước cd src hoặc sau cd - sẽ liệt kê nhầm thư mục. Ở api bạn thấy tên src.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Starting with cd src fails because src is inside api. Using cd - before entering src would take you away from api.|||Gõ cd src trước sẽ lỗi vì src nằm trong api. Gõ cd - trước khi vào src sẽ đưa bạn rời api."
+        },
+        {
+          "loi": "Running ls before cd src or after cd - lists the wrong folder. In api you see src itself.|||Chạy ls trước cd src hoặc sau cd - sẽ liệt kê nhầm thư mục. Ở api bạn thấy tên src."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.1 Counting hidden entries",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "ls",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p du-an\ntouch du-an/.env du-an/app.js\nls du-an | wc -l | tr -d ' '\nls -A du-an | wc -l | tr -d ' '\nls -a du-an | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p du-an\ntouch du-an/.env du-an/app.js\nls du-an | wc -l | tr -d ' '\nls -A du-an | wc -l | tr -d ' '\nls -a du-an | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.1 Counting hidden entries\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print? (wc -l | tr -d ' ' simply counts the output lines of ls.)Đoạn lệnh dưới đây in ra gì? (Biết wc -l | tr -d ' ' chỉ đếm số dòng kết quả của ls.)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n1\n2\n4\n\nPlain ls lists app.js alone. -A adds .env, and -a also includes . and .., giving counts of 1, 2 and 4.\n\n`ls` mặc định ẩn tệp dấu chấm `.env` nên chỉ ra 1 mục (`app.js`). `ls -A` hiện thêm `.env` nhưng bỏ qua `.` và `..` nên ra 2 mục. `ls -a` hiện đủ cả `.`, `..`, `.env`, `app.js` nên ra 4 mục.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1\n2\n4</pre><p>Plain ls lists app.js alone. -A adds .env, and -a also includes . and .., giving counts of 1, 2 and 4.</p>",
+      "solutionExplanationHtmlVi": "<pre>1\n2\n4</pre><p><code>ls</code> mặc định ẩn tệp dấu chấm <code>.env</code> nên chỉ ra 1 mục (<code>app.js</code>). <code>ls -A</code> hiện thêm <code>.env</code> nhưng bỏ qua <code>.</code> và <code>..</code> nên ra 2 mục. <code>ls -a</code> hiện đủ cả <code>.</code>, <code>..</code>, <code>.env</code>, <code>app.js</code> nên ra 4 mục.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print? (<code>wc -l | tr -d ' '</code> simply counts the output lines of <code>ls</code>.)</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây in ra gì? (Biết <code>wc -l | tr -d ' '</code> chỉ đếm số dòng kết quả của <code>ls</code>.)</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1\n2\n2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1\n4\n4</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n2\n4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1\n2\n4</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Plain ls lists app.js alone. -A adds .env, and -a also includes . and .., giving counts of 1, 2 and 4.</p><p><i>VI: <code>ls</code> mặc định ẩn tệp dấu chấm <code>.env</code> nên chỉ ra 1 mục (<code>app.js</code>). <code>ls -A</code> hiện thêm <code>.env</code> nhưng bỏ qua <code>.</code> và <code>..</code> nên ra 2 mục. <code>ls -a</code> hiện đủ cả <code>.</code>, <code>..</code>, <code>.env</code>, <code>app.js</code> nên ra 4 mục.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.1 Check where you are with pwd",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "pwd",
+        "redirection",
+        "working directory",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You just opened a terminal inside the <b>LabFlow</b> group project folder. Before editing or deleting anything, build the habit of checking your current working directory.</p><p><b>Task:</b> Run a single command that prints the full path of your current directory and save its output to <code>vi-tri.txt</code>.</p><p>&gt; Tip: append <code>&gt; vi-tri.txt</code> to the end of your command to write its output to the file.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa mở terminal trong thư mục đồ án nhóm <b>LabFlow</b>. Trước khi chạy bất kỳ lệnh sửa hay xoá nào, hãy tập thói quen kiểm tra thư mục làm việc hiện tại (working directory).</p><p><b>Yêu cầu:</b> Chạy một lệnh in ra đường dẫn đầy đủ của thư mục hiện tại và lưu kết quả vào tệp <code>vi-tri.txt</code>.</p><p>&gt; Mẹo: thêm <code>&gt; vi-tri.txt</code> vào cuối lệnh để ghi kết quả vào tệp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "The three-letter command stands for print working directory.|||Lệnh in thư mục làm việc hiện tại viết tắt của \"print working directory\" và chỉ gồm 3 chữ cái.",
+        "Run pwd > vi-tri.txt.|||Gõ `pwd > vi-tri.txt` để in đường dẫn hiện tại và chuyển hướng kết quả vào tệp `vi-tri.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-11-check-where-you-are-with-pwd.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p src logs\ntouch README.md src/app.js logs/dev.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-11-check-where-you-are-with-pwd.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f vi-tri.txt ]; then\n  echo \"Chưa có tệp vi-tri.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < vi-tri.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"Tệp vi-tri.txt phải có đúng 1 dòng chứa đường dẫn thư mục hiện tại.\"\n  loi=1\nfi\nnoi_dung=$(cat vi-tri.txt)\nhien_tai=$(pwd)\nhien_tai_p=$(pwd -P)\nif [ \"$noi_dung\" != \"$hien_tai\" ] && [ \"$noi_dung\" != \"$hien_tai_p\" ]; then\n  echo \"Nội dung trong vi-tri.txt chưa khớp với đường dẫn đầy đủ của thư mục làm việc hiện tại.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# In đường dẫn thư mục làm việc hiện tại và ghi vào vi-tri.txt\npwd > vi-tri.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>pwd prints the absolute working directory. ls lists its contents. Redirect the path to the requested file.</p><pre>pwd &gt; vi-tri.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>pwd</code> (print working directory) in ra đường dẫn đầy đủ của thư mục hiện tại, còn <code>&gt; vi-tri.txt</code> ghi kết quả đó vào tệp. Lỗi hay gặp ở người mới là nhầm <code>pwd</code> với <code>ls</code> (liệt kê nội dung thư mục) hoặc quên thêm <code>&gt; vi-tri.txt</code>.</p><pre># In đường dẫn thư mục làm việc hiện tại và ghi vào vi-tri.txt\npwd &gt; vi-tri.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.1 Returning to a directory",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "cd",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p api/src api/logs &amp;&amp; touch api/src/app.ts api/logs/error.log\ncd api/src\ncd ../logs\ncd - &gt; /dev/null\nls</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p api/src api/logs &amp;&amp; touch api/src/app.ts api/logs/error.log\ncd api/src\ncd ../logs\ncd - &gt; /dev/null\nls</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.1 Returning to a directory\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print? (> /dev/null simply hides the full path printed by cd -.)Đoạn lệnh dưới đây in ra gì? (> /dev/null chỉ dùng để ẩn đường dẫn dài do cd - in ra.)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\napp.ts\n\ncd - returns to api/src. Its path goes to /dev/null, so only the listing of app.ts appears.\n\nSau khi đi vào `api/src` rồi nhảy sang `../logs`, lệnh `cd -` đưa bạn quay về đúng thư mục ngay trước đó là `api/src` (không phải lên thư mục cha `api` như `cd ..`). Vì vậy `ls` liệt kê nội dung trong `api/src` là `app.ts`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>app.ts</pre><p>cd - returns to api/src. Its path goes to /dev/null, so only the listing of app.ts appears.</p>",
+      "solutionExplanationHtmlVi": "<pre>app.ts</pre><p>Sau khi đi vào <code>api/src</code> rồi nhảy sang <code>../logs</code>, lệnh <code>cd -</code> đưa bạn quay về đúng thư mục ngay trước đó là <code>api/src</code> (không phải lên thư mục cha <code>api</code> như <code>cd ..</code>). Vì vậy <code>ls</code> liệt kê nội dung trong <code>api/src</code> là <code>app.ts</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print? (<code>&gt; /dev/null</code> simply hides the full path printed by <code>cd -</code>.)</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây in ra gì? (<code>&gt; /dev/null</code> chỉ dùng để ẩn đường dẫn dài do <code>cd -</code> in ra.)</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>api</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>error.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>app.ts</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>logs\nsrc</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>cd - returns to api/src. Its path goes to /dev/null, so only the listing of app.ts appears.</p><p><i>VI: Sau khi đi vào <code>api/src</code> rồi nhảy sang <code>../logs</code>, lệnh <code>cd -</code> đưa bạn quay về đúng thư mục ngay trước đó là <code>api/src</code> (không phải lên thư mục cha <code>api</code> như <code>cd ..</code>). Vì vậy <code>ls</code> liệt kê nội dung trong <code>api/src</code> là <code>app.ts</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.1 Reveal hidden dotfiles with ls -A",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "ls",
+        "redirection",
+        "directory listing",
+        "environment variables"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your teammate handed over the web server code in the <code>api</code> folder and said the config files are right inside, yet plain <code>ls api</code> does not show them.</p><p><b>Task:</b> Run a single command to list <b>all</b> entries directly inside <code>api</code>, including hidden dotfiles starting with <code>.</code>, but <b>excluding</b> <code>.</code> and <code>..</code>. Save the output to <code>danh-sach.txt</code> in the current directory, one name per line (do not use <code>-l</code>).</p><p>&gt; Tip: append <code>&gt; danh-sach.txt</code> to the end of your command to write its output to the file.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồng đội vừa bàn giao mã nguồn máy chủ web trong thư mục <code>api</code> và bảo tệp cấu hình nằm ngay trong đó, nhưng gõ <code>ls api</code> lại không thấy.</p><p><b>Yêu cầu:</b> Chạy một lệnh liệt kê <b>tất cả</b> các mục nằm trực tiếp trong thư mục <code>api</code>, bao gồm cả tệp ẩn (dotfile) bắt đầu bằng dấu <code>.</code>, nhưng <b>không</b> bao gồm hai mục <code>.</code> và <code>..</code>. Lưu kết quả vào tệp <code>danh-sach.txt</code> ở thư mục hiện tại, mỗi dòng một tên (không dùng cờ <code>-l</code>).</p><p>&gt; Mẹo: thêm <code>&gt; danh-sach.txt</code> vào cuối lệnh để ghi kết quả vào tệp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Find the ls flag that shows hidden names while excluding . and .. .|||Lệnh `ls` mặc định bỏ qua tên bắt đầu bằng dấu `.`. Hãy tìm cờ hiện tệp ẩn nhưng không in `.` và `..`.",
+        "Run ls -A api > danh-sach.txt.|||Cờ `-a` in cả `.` và `..`, còn cờ `-A` (chữ hoa) chỉ in các tệp ẩn thật sự. Chạy `ls -A api > danh-sach.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-11-reveal-hidden-dotfiles-with-ls-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p api/routes\ntouch api/.env api/.gitignore api/README.md api/server.js api/routes/health.js\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-11-reveal-hidden-dotfiles-with-ls-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f danh-sach.txt ]; then\n  echo \"Chưa có tệp danh-sach.txt.\"\n  exit 1\nfi\nif [ ! -s danh-sach.txt ]; then\n  echo \"Tệp danh-sach.txt đang rỗng.\"\n  exit 1\nfi\nif grep -qxF '.' danh-sach.txt || grep -qxF '..' danh-sach.txt; then\n  echo \"Danh sách vẫn còn chứa mục . hoặc .. nên chưa đúng yêu cầu.\"\n  loi=1\nfi\nif grep -qE '^[d-][rwx-]{9}' danh-sach.txt; then\n  echo \"Chỉ cần ghi tên từng mục, không dùng dạng chi tiết (-l).\"\n  loi=1\nfi\nif ! grep -qxF '.env' danh-sach.txt || ! grep -qxF '.gitignore' danh-sach.txt; then\n  echo \"Danh sách đang thiếu các tệp ẩn (dotfile) trong thư mục api.\"\n  loi=1\nfi\nif ! grep -qxF 'README.md' danh-sach.txt || ! grep -qxF 'server.js' danh-sach.txt || ! grep -qxF 'routes' danh-sach.txt; then\n  echo \"Danh sách thiếu các mục thường nằm trong thư mục api.\"\n  loi=1\nfi\nso_dong=$(wc -l < danh-sach.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 5 ]; then\n  echo \"Số dòng trong danh-sach.txt chưa khớp với số mục nằm trực tiếp trong api.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -A để hiện mọi mục gồm cả tệp ẩn (.env, .gitignore) nhưng bỏ qua . và ..\nls -A api > danh-sach.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The uppercase flag includes .env and .gitignore without the special entries shown by -a. Redirected ls prints one name per line.</p><pre>ls -A api &gt; danh-sach.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>ls</code> bỏ qua mọi tên bắt đầu bằng <code>.</code> theo quy ước. Dùng <code>ls -A</code> giúp thấy đủ tệp cấu hình như <code>.env</code> và <code>.gitignore</code> mà không bị rối bởi <code>.</code> và <code>..</code> như <code>ls -a</code>. Khi chuyển hướng bằng <code>&gt;</code>, <code>ls</code> tự in mỗi tên trên một dòng.</p><pre># Dùng -A để hiện mọi mục gồm cả tệp ẩn (.env, .gitignore) nhưng bỏ qua . và ..\nls -A api &gt; danh-sach.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.1 Spaces in mkdir",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "mkdir",
+        "cd",
+        "ls",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p thu-muc &amp;&amp; cd thu-muc\nmkdir \"Bao Cao\"\nmkdir Don Hang\nls | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p thu-muc &amp;&amp; cd thu-muc\nmkdir \"Bao Cao\"\nmkdir Don Hang\nls | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.1 Spaces in mkdir\n\nAnswer in the answer panel (no code needed).\n\n1. What number does the following snippet print?Đoạn lệnh dưới đây in ra con số nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n3\n\nQuotes keep Bao Cao together. The unquoted space creates separate directories Don and Hang, making three.\n\nShell tách đối số theo dấu cách trước khi gọi lệnh. `\"Bao Cao\"` nằm trong ngoặc kép nên tạo ra 1 thư mục duy nhất; còn `Don Hang` không có ngoặc kép bị tách thành 2 đối số nên tạo ra 2 thư mục riêng (`Don` và `Hang`). Tổng cộng có 3 thư mục.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3</pre><p>Quotes keep Bao Cao together. The unquoted space creates separate directories Don and Hang, making three.</p>",
+      "solutionExplanationHtmlVi": "<pre>3</pre><p>Shell tách đối số theo dấu cách trước khi gọi lệnh. <code>\"Bao Cao\"</code> nằm trong ngoặc kép nên tạo ra 1 thư mục duy nhất; còn <code>Don Hang</code> không có ngoặc kép bị tách thành 2 đối số nên tạo ra 2 thư mục riêng (<code>Don</code> và <code>Hang</code>). Tổng cộng có 3 thư mục.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What number does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây in ra con số nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>4</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Quotes keep Bao Cao together. The unquoted space creates separate directories Don and Hang, making three.</p><p><i>VI: Shell tách đối số theo dấu cách trước khi gọi lệnh. <code>\"Bao Cao\"</code> nằm trong ngoặc kép nên tạo ra 1 thư mục duy nhất; còn <code>Don Hang</code> không có ngoặc kép bị tách thành 2 đối số nên tạo ra 2 thư mục riêng (<code>Don</code> và <code>Hang</code>). Tổng cộng có 3 thư mục.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.1 Handle spaces in folder names and sort newest first",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "ls",
+        "redirection",
+        "quoting",
+        "directory listing"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An event photo folder has spaces in its name: <code>Anh Su Kien</code>. You need to see which photo was modified most recently.</p><p><b>Task:</b> List the filenames inside <code>Anh Su Kien</code> sorted by <b>modification time, newest first</b>, one name per line (do not use <code>-l</code>), and save the output to <code>anh-moi-nhat.txt</code> in the current directory.</p><p>Example format:</p><pre>newest-photo.jpg\nolder-photo.jpg</pre><p>&gt; Tip: append <code>&gt; anh-moi-nhat.txt</code> to write the output to the file, and wrap names containing spaces in double quotes <code>\"...\"</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh sự kiện có tên chứa dấu cách: <code>Anh Su Kien</code>. Bạn cần tìm xem tấm ảnh nào vừa được cập nhật gần đây nhất.</p><p><b>Yêu cầu:</b> Liệt kê tên các tệp bên trong thư mục <code>Anh Su Kien</code> theo thứ tự <b>thời gian sửa mới nhất đứng đầu</b>, mỗi dòng một tên (không dùng <code>-l</code>), và lưu vào tệp <code>anh-moi-nhat.txt</code> ở thư mục hiện tại.</p><p>Ví dụ định dạng kết quả:</p><pre>anh-moi-nhat.jpg\nanh-cu-hon.jpg</pre><p>&gt; Mẹo: thêm <code>&gt; anh-moi-nhat.txt</code> vào cuối lệnh để ghi kết quả vào tệp. Nhớ bọc tên có dấu cách trong dấu ngoặc kép <code>\"...\"</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Quote Anh Su Kien as a single argument. Use time sorting.|||Shell tách các đối số (arguments) bằng dấu cách, nên tên thư mục `Anh Su Kien` phải đặt trong `\"...\"`. Cờ sắp theo thời gian sửa của `ls` là `-t`.",
+        "Run ls -t \"Anh Su Kien\" > anh-moi-nhat.txt.|||Chạy `ls -t \"Anh Su Kien\" > anh-moi-nhat.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-11-handle-spaces-in-folder-names-and-so.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"Anh Su Kien\"\ntouch -t 202503100800 \"Anh Su Kien/khai-mac.jpg\"\ntouch -t 202503101030 \"Anh Su Kien/tra-chieu.jpg\"\ntouch -t 202503101415 \"Anh Su Kien/be-mac.jpg\"\ntouch -t 202503101145 \"Anh Su Kien/nhom-labflow.jpg\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-11-handle-spaces-in-folder-names-and-so.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f anh-moi-nhat.txt ]; then\n  echo \"Chưa có tệp anh-moi-nhat.txt.\"\n  exit 1\nfi\nif [ ! -s anh-moi-nhat.txt ]; then\n  echo \"Tệp anh-moi-nhat.txt đang rỗng (kiểm tra xem đã bọc ngoặc kép tên thư mục có dấu cách chưa).\"\n  exit 1\nfi\nif grep -qE '^[d-][rwx-]{9}' anh-moi-nhat.txt; then\n  echo \"Chỉ cần ghi tên từng tệp, không dùng dạng dài (-l).\"\n  loi=1\nfi\nso_dong=$(wc -l < anh-moi-nhat.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 4 ]; then\n  echo \"Số dòng trong anh-moi-nhat.txt chưa khớp với số tệp trong thư mục ảnh.\"\n  loi=1\nfi\ndung=$(printf 'be-mac.jpg\\nnhom-labflow.jpg\\ntra-chieu.jpg\\nkhai-mac.jpg\\n')\nhien_tai=$(cat anh-moi-nhat.txt)\nif [ \"$hien_tai\" != \"$dung\" ]; then\n  echo \"Thứ tự hoặc tên tệp trong anh-moi-nhat.txt chưa đúng theo thời gian sửa mới nhất trước.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bọc tên thư mục có dấu cách trong ngoặc kép và dùng -t để xếp mới sửa nhất lên đầu\nls -t \"Anh Su Kien\" > anh-moi-nhat.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The shell splits unquoted names at spaces. Quotes preserve the path and -t sorts by modification time, newest first.</p><pre>ls -t \"Anh Su Kien\" &gt; anh-moi-nhat.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu cách ngăn cách các đối số trước khi chương trình nhận được chúng, nên <code>\"Anh Su Kien\"</code> cần đặt trong ngoặc kép để shell hiểu là một đối số duy nhất. Cờ <code>-t</code> của <code>ls</code> sắp xếp theo thời gian sửa đổi, mới nhất đứng đầu.</p><pre># Bọc tên thư mục có dấu cách trong ngoặc kép và dùng -t để xếp mới sửa nhất lên đầu\nls -t \"Anh Su Kien\" &gt; anh-moi-nhat.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.1 Bounce between source and logs with cd, cd .., and cd -",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cd",
+        "pwd",
+        "redirection",
+        "working directory"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-processing project has two sibling folders: <code>src</code> (source code) and <code>logs</code> (order logs). Practice moving around and bouncing back with <code>cd -</code> (like Alt-Tab).</p><p><b>Task:</b> Starting from the current root directory, perform these steps in order:</p><ol><li>Move into <code>src</code> and write your current full path to <code>../hanh-trinh.txt</code> (use <code>&gt;</code> to create a new file).</li><li>Move to the sibling folder <code>../logs</code> and append your current full path to <code>../hanh-trinh.txt</code> (use <code>&gt;&gt;</code> to append without overwriting).</li><li>Jump back to the previous directory with <code>cd -</code> and append the directory you returned to at the end of <code>../hanh-trinh.txt</code> (<code>cd -</code> prints the directory itself, or you can run <code>pwd &gt;&gt; ../hanh-trinh.txt</code> right after).</li></ol><p>Result: <code>hanh-trinh.txt</code> in the root directory must have exactly <b>3 lines</b> (<code>.../src</code>, <code>.../logs</code>, and <code>.../src</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dự án xử lý đơn hàng có hai thư mục anh em: <code>src</code> (mã nguồn) và <code>logs</code> (log đơn hàng). Hãy luyện thao tác di chuyển và nhảy ngược bằng <code>cd -</code> (như Alt-Tab).</p><p><b>Yêu cầu:</b> Thực hiện lần lượt từ thư mục gốc hiện tại:</p><ol><li>Đi vào thư mục <code>src</code>, ghi đường dẫn đầy đủ hiện tại vào tệp <code>../hanh-trinh.txt</code> (dùng <code>&gt;</code> để tạo tệp mới).</li><li>Di chuyển sang thư mục anh em <code>../logs</code>, nối thêm đường dẫn hiện tại vào cuối <code>../hanh-trinh.txt</code> (dùng <code>&gt;&gt;</code> để nối thêm, không ghi đè).</li><li>Quay về thư mục ngay trước đó bằng <code>cd -</code>, và nối thêm đường dẫn vừa quay về vào cuối <code>../hanh-trinh.txt</code> (bản thân <code>cd -</code> tự in ra đường dẫn nó quay về, hoặc bạn có thể chạy <code>pwd &gt;&gt; ../hanh-trinh.txt</code> ngay sau đó).</li></ol><p>Kết quả: tệp <code>hanh-trinh.txt</code> ở thư mục gốc có đúng <b>3 dòng</b> (dòng 1 là <code>.../src</code>, dòng 2 là <code>.../logs</code>, dòng 3 là <code>.../src</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "From src or logs, use ../hanh-trinh.txt. Append the last two lines.|||Đứng trong `src` hay `logs`, tệp ở thư mục gốc đều viết là `../hanh-trinh.txt`. Nhớ dùng `>` cho dòng đầu tiên và `>>` cho hai dòng sau để không ghi đè.",
+        "Run cd src, pwd > ../hanh-trinh.txt, cd ../logs, pwd >> ../hanh-trinh.txt and cd - >> ../hanh-trinh.txt.|||Chạy lần lượt: `cd src`, `pwd > ../hanh-trinh.txt`, `cd ../logs`, `pwd >> ../hanh-trinh.txt`, `cd - >> ../hanh-trinh.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-11-bounce-between-source-and-logs-with-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p src logs\ntouch src/orders.py logs/orders.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-11-bounce-between-source-and-logs-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f hanh-trinh.txt ]; then\n  echo \"Chưa có tệp hanh-trinh.txt ở thư mục gốc.\"\n  exit 1\nfi\nso_dong=$(wc -l < hanh-trinh.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp hanh-trinh.txt phải có đúng 3 dòng (kiểm tra xem bạn có lỡ dùng > ghi đè thay vì >> không).\"\n  exit 1\nfi\ngoc=$(pwd)\ngoc_p=$(pwd -P)\nd1=$(sed -n '1p' hanh-trinh.txt)\nd2=$(sed -n '2p' hanh-trinh.txt)\nd3=$(sed -n '3p' hanh-trinh.txt)\nif [ \"$d1\" != \"$goc/src\" ] && [ \"$d1\" != \"$goc_p/src\" ]; then\n  echo \"Dòng 1 của hanh-trinh.txt chưa phải đường dẫn đầy đủ của thư mục src.\"\n  loi=1\nfi\nif [ \"$d2\" != \"$goc/logs\" ] && [ \"$d2\" != \"$goc_p/logs\" ]; then\n  echo \"Dòng 2 của hanh-trinh.txt chưa phải đường dẫn đầy đủ của thư mục logs.\"\n  loi=1\nfi\nif [ \"$d3\" != \"$goc/src\" ] && [ \"$d3\" != \"$goc_p/src\" ]; then\n  echo \"Dòng 3 của hanh-trinh.txt chưa phải đường dẫn thư mục trước đó khi dùng cd -.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Vào src và tạo tệp hanh-trinh.txt ở thư mục gốc bằng >\ncd src\npwd > ../hanh-trinh.txt\n# Sang thư mục anh em logs và nối thêm dòng 2 bằng >>\ncd ../logs\npwd >> ../hanh-trinh.txt\n# Nhảy ngược về thư mục trước đó (src); cd - tự in đường dẫn nó quay về\ncd - >> ../hanh-trinh.txt\ncd ..\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>cd .. selects the parent. cd - returns to the previous directory and prints its path. Appending preserves earlier entries.</p><pre>cd src\npwd &gt; ../hanh-trinh.txt\ncd ../logs\npwd &gt;&gt; ../hanh-trinh.txt\ncd - &gt;&gt; ../hanh-trinh.txt\ncd ..</pre>",
+      "solutionExplanationHtmlVi": "<p><code>cd ..</code> đưa bạn lên thư mục cha, còn <code>cd -</code> đưa bạn quay lại đúng thư mục trước đó (dù nó nằm ở nhánh khác) và in ra đường dẫn vừa quay về. Dùng <code>&gt;&gt;</code> thay vì <code>&gt;</code> cho các dòng sau để giữ nguyên những dòng đã ghi trước đó.</p><pre># Vào src và tạo tệp hanh-trinh.txt ở thư mục gốc bằng &gt;\ncd src\npwd &gt; ../hanh-trinh.txt\n# Sang thư mục anh em logs và nối thêm dòng 2 bằng &gt;&gt;\ncd ../logs\npwd &gt;&gt; ../hanh-trinh.txt\n# Nhảy ngược về thư mục trước đó (src); cd - tự in đường dẫn nó quay về\ncd - &gt;&gt; ../hanh-trinh.txt\ncd ..</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.1 Ask type first before looking up command docs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "type",
+        "cd",
+        "pwd",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before opening <code>man</code> or <code>help</code> on a server, ask <code>type</code> whether a command is a shell builtin or an external program.</p><p><b>Task:</b> Use <code>type</code> to inspect the four commands <code>cd</code>, <code>pwd</code>, <code>history</code>, and <code>ls</code>, and save all output to <code>loai-lenh.txt</code>.</p><p>&gt; Tip: you can pass all four names to one <code>type</code> command with <code>&gt; loai-lenh.txt</code>, or run separate <code>type</code> commands using <code>&gt;</code> for the first and <code>&gt;&gt;</code> for the rest.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi làm việc trên máy chủ web, trước khi mở <code>man</code> hay <code>help</code> để tra một lệnh, bạn nên hỏi <code>type</code> để biết lệnh đó là lệnh nội trú của shell (shell builtin) hay chương trình ngoài (program).</p><p><b>Yêu cầu:</b> Dùng lệnh <code>type</code> để kiểm tra loại của bốn lệnh <code>cd</code>, <code>pwd</code>, <code>history</code>, và <code>ls</code>, lưu toàn bộ kết quả vào tệp <code>loai-lenh.txt</code>.</p><p>&gt; Mẹo: bạn có thể truyền cả bốn tên cho một lệnh <code>type</code> rồi thêm <code>&gt; loai-lenh.txt</code>, hoặc chạy từng lệnh <code>type</code> với <code>&gt;</code> ở lệnh đầu và <code>&gt;&gt;</code> ở các lệnh sau.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "type accepts several names, as in type cd pwd.|||Lệnh `type` nhận một hoặc nhiều tên lệnh làm đối số, ví dụ `type cd pwd`.",
+        "Use type cd pwd history ls > loai-lenh.txt or append each later result separately.|||Chạy `type cd pwd history ls > loai-lenh.txt`. Nếu chạy riêng từng dòng, nhớ dùng `>>` từ dòng thứ hai trở đi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-11-ask-type-first-before-looking-up-com.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p docs\ntouch docs/ghi-chu.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-11-ask-type-first-before-looking-up-com.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f loai-lenh.txt ]; then\n  echo \"Chưa có tệp loai-lenh.txt.\"\n  exit 1\nfi\nif [ ! -s loai-lenh.txt ]; then\n  echo \"Tệp loai-lenh.txt đang rỗng.\"\n  exit 1\nfi\nfor lenh in cd pwd history; do\n  if ! grep -qE \"^${lenh} is a shell builtin$\" loai-lenh.txt; then\n    echo \"Thiếu kết quả kiểm tra bằng type cho một lệnh nội trú (shell builtin).\"\n    loi=1\n    break\n  fi\ndone\nif ! grep -qE '^ls is (aliased|hashed|/)' loai-lenh.txt; then\n  echo \"Thiếu kết quả kiểm tra bằng type cho chương trình ngoài được yêu cầu.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng type kiểm tra cả 4 lệnh trong một lần và ghi ra loai-lenh.txt\ntype cd pwd history ls > loai-lenh.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash builtins such as cd have help pages. ls is usually an external program or alias. Repeated &gt; would discard earlier results.</p><pre>type cd pwd history ls &gt; loai-lenh.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>type</code> cho biết ngay <code>cd</code>, <code>pwd</code>, <code>history</code> là lệnh nội trú (shell builtin — tra bằng <code>help</code>), còn <code>ls</code> là chương trình trên đĩa hoặc bí danh (tra bằng <code>man ls</code>). Khi ghi nhiều lần vào cùng một tệp, dùng <code>&gt;</code> lặp lại sẽ xoá sạch nội dung cũ; cần gộp thành một lệnh hoặc dùng <code>&gt;&gt;</code>.</p><pre># Dùng type kiểm tra cả 4 lệnh trong một lần và ghi ra loai-lenh.txt\ntype cd pwd history ls &gt; loai-lenh.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.1 Identifying cd and pwd",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "type",
+        "cd",
+        "pwd",
+        "working directory"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>type cd\ntype pwd</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>type cd\ntype pwd</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.1 Identifying cd and pwd\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print in bash?Đoạn lệnh dưới đây in ra gì trong bash?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ncd is a shell builtin\npwd is a shell builtin\n\nBoth commands are built into Bash. type describes each as a shell builtin.\n\nCả `cd` lẫn `pwd` đều là lệnh nội trú của shell (shell builtin) nên `type` báo `is a shell builtin` cho cả hai, và tài liệu của chúng nằm ở `help cd` và `help pwd` thay vì chỉ phụ thuộc vào chương trình ngoài.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>cd is a shell builtin\npwd is a shell builtin</pre><p>Both commands are built into Bash. type describes each as a shell builtin.</p>",
+      "solutionExplanationHtmlVi": "<pre>cd is a shell builtin\npwd is a shell builtin</pre><p>Cả <code>cd</code> lẫn <code>pwd</code> đều là lệnh nội trú của shell (shell builtin) nên <code>type</code> báo <code>is a shell builtin</code> cho cả hai, và tài liệu của chúng nằm ở <code>help cd</code> và <code>help pwd</code> thay vì chỉ phụ thuộc vào chương trình ngoài.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print in bash?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây in ra gì trong bash?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>cd is a shell builtin\npwd is a shell builtin</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>cd is aliased to `cd'\npwd is a shell builtin</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>cd is a shell builtin\npwd is /bin/pwd</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>cd is /usr/bin/cd\npwd is /usr/bin/pwd</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Both commands are built into Bash. type describes each as a shell builtin.</p><p><i>VI: Cả <code>cd</code> lẫn <code>pwd</code> đều là lệnh nội trú của shell (shell builtin) nên <code>type</code> báo <code>is a shell builtin</code> cho cả hai, và tài liệu của chúng nằm ở <code>help cd</code> và <code>help pwd</code> thay vì chỉ phụ thuộc vào chương trình ngoài.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.1 Quick triage of a LabFlow deployment directory",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cd",
+        "ls",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-1-1-dau-nhac-ba-lenh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> API started failing after a recent deploy. You are inside the deployment folder containing <code>Cau Hinh</code> (note the space) and <code>logs</code>. Run a sequence of terminal commands to produce 3 quick triage files in the root directory:</p><ol><li>Move into <code>Cau Hinh</code>. List <b>all</b> entries inside it (including hidden dotfiles starting with <code>.</code>, but <b>excluding</b> <code>.</code> and <code>..</code>), sorted by <b>modification time, newest first</b>, one name per line (no <code>-l</code>), and save to <code>../cau-hinh.txt</code>.</li><li>Move to <code>../logs</code>. List the files in <b>long format (<code>-l</code>)</b>, with <b>human-readable sizes (<code>-h</code>)</b>, sorted by <b>size largest first (<code>-S</code>)</b>, and save to <code>../log-lon-nhat.txt</code>.</li><li>Bounce back to the previous directory using <code>cd -</code> and save the path it returns to into <code>../vi-tri-cuoi.txt</code>.</li></ol><p>&gt; Tip: short flags of <code>ls</code> can be combined (e.g. <code>-At</code>, <code>-lSh</code>), and append <code>&gt; filename.txt</code> to save each command's output.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>API của dự án <b>LabFlow</b> vừa gặp lỗi sau đợt cập nhật. Bạn đang đứng trong thư mục triển khai có hai thư mục con là <code>Cau Hinh</code> (có dấu cách trong tên) và <code>logs</code>. Hãy dùng một chuỗi lệnh terminal để lập 3 tệp kiểm tra nhanh ở thư mục gốc:</p><ol><li>Đi vào thư mục <code>Cau Hinh</code>. Liệt kê <b>tất cả</b> các mục trong đó (gồm cả tệp ẩn bắt đầu bằng <code>.</code>, nhưng <b>không</b> gồm <code>.</code> và <code>..</code>), sắp theo <b>thời gian sửa mới nhất đứng đầu</b>, mỗi dòng một tên (không dùng <code>-l</code>), lưu vào <code>../cau-hinh.txt</code>.</li><li>Nhảy sang thư mục <code>../logs</code>. Liệt kê các tệp trong <code>logs</code> ở <b>dạng dài (<code>-l</code>)</b>, kích thước <b>dễ đọc (<code>-h</code>)</b>, sắp theo <b>kích thước giảm dần (<code>-S</code>)</b> để tìm tệp log phình to nhất, lưu vào <code>../log-lon-nhat.txt</code>.</li><li>Quay ngay về thư mục trước đó bằng <code>cd -</code> và lưu đường dẫn thư mục vừa quay về vào <code>../vi-tri-cuoi.txt</code>.</li></ol><p>&gt; Mẹo: bạn có thể gộp nhiều cờ ngắn của <code>ls</code> lại với nhau (ví dụ <code>-At</code>, <code>-lSh</code>), và thêm <code>&gt; ten-tep.txt</code> vào cuối mỗi lệnh để ghi kết quả.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Combine -A and -t for configuration files and -lSh for logs.|||Trong `Cau Hinh`, kết hợp `-A` và `-t` thành `ls -At`. Trong `logs`, kết hợp `-l`, `-S`, `-h` thành `ls -lSh` (không dùng `--sort=size` vì không chạy trên macOS).",
+        "Use cd \"Cau Hinh\", ls -At > ../cau-hinh.txt, cd ../logs, ls -lSh > ../log-lon-nhat.txt and cd - > ../vi-tri-cuoi.txt.|||Chuỗi lệnh gồm: `cd \"Cau Hinh\"`, `ls -At > ../cau-hinh.txt`, `cd ../logs`, `ls -lSh > ../log-lon-nhat.txt`, và `cd - > ../vi-tri-cuoi.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-11-quick-triage-of-a-labflow-deployment.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"Cau Hinh\" logs\ntouch -t 202509100800 \"Cau Hinh/ports.txt\"\ntouch -t 202509140900 \"Cau Hinh/.secrets\"\ntouch -t 202509151410 \"Cau Hinh/nginx.conf\"\ntouch -t 202509151830 \"Cau Hinh/.env.prod\"\nprintf '%4096s' '' > logs/error.log\nprintf '%2048s' '' > logs/access.log\nprintf '%300s' '' > logs/worker.log\nprintf '%40s' '' > logs/health.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-11-quick-triage-of-a-labflow-deployment.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f cau-hinh.txt ]; then\n  echo \"Chưa có tệp cau-hinh.txt ở thư mục gốc.\"\n  loi=1\nelse\n  if grep -qxF '.' cau-hinh.txt || grep -qxF '..' cau-hinh.txt; then\n    echo \"Tệp cau-hinh.txt không được chứa mục . hoặc ..\"\n    loi=1\n  fi\n  if grep -qE '^[d-][rwx-]{9}' cau-hinh.txt; then\n    echo \"Tệp cau-hinh.txt chỉ ghi tên mục, không dùng dạng dài (-l).\"\n    loi=1\n  fi\n  dung_ch=$(printf '.env.prod\\nnginx.conf\\n.secrets\\nports.txt\\n')\n  if [ \"$(cat cau-hinh.txt)\" != \"$dung_ch\" ]; then\n    echo \"Nội dung hoặc thứ tự trong cau-hinh.txt chưa đúng (kiểm tra đủ tệp ẩn và xếp mới nhất trước).\"\n    loi=1\n  fi\nfi\n\nif [ ! -f log-lon-nhat.txt ]; then\n  echo \"Chưa có tệp log-lon-nhat.txt ở thư mục gốc.\"\n  loi=1\nelse\n  if ! grep -qE '^-[rwx-]{9}' log-lon-nhat.txt; then\n    echo \"Tệp log-lon-nhat.txt chưa dùng định dạng dài (-l).\"\n    loi=1\n  fi\n  if ! grep -qE '[[:space:]][0-9]+([.,][0-9]+)?K[[:space:]]' log-lon-nhat.txt; then\n    echo \"Tệp log-lon-nhat.txt chưa hiển thị kích thước dạng dễ đọc (-h).\"\n    loi=1\n  fi\n  n_err=$(grep -nE '[[:space:]]error\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  n_acc=$(grep -nE '[[:space:]]access\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  n_wrk=$(grep -nE '[[:space:]]worker\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  n_hlt=$(grep -nE '[[:space:]]health\\.log$' log-lon-nhat.txt | head -n 1 | cut -d: -f1)\n  if [ -z \"$n_err\" ] || [ -z \"$n_acc\" ] || [ -z \"$n_wrk\" ] || [ -z \"$n_hlt\" ]; then\n    echo \"Tệp log-lon-nhat.txt đang thiếu một số tệp trong thư mục logs.\"\n    loi=1\n  elif [ \"$n_err\" -ge \"$n_acc\" ] || [ \"$n_acc\" -ge \"$n_wrk\" ] || [ \"$n_wrk\" -ge \"$n_hlt\" ]; then\n    echo \"Các tệp trong log-lon-nhat.txt chưa được sắp xếp theo kích thước từ lớn đến nhỏ.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f vi-tri-cuoi.txt ]; then\n  echo \"Chưa có tệp vi-tri-cuoi.txt ở thư mục gốc.\"\n  loi=1\nelse\n  so_dong_vt=$(wc -l < vi-tri-cuoi.txt | tr -d ' ')\n  goc=$(pwd)\n  goc_p=$(pwd -P)\n  vt=$(cat vi-tri-cuoi.txt)\n  if [ \"$so_dong_vt\" -ne 1 ] || { [ \"$vt\" != \"$goc/Cau Hinh\" ] && [ \"$vt\" != \"$goc_p/Cau Hinh\" ]; }; then\n    echo \"Tệp vi-tri-cuoi.txt chưa ghi đúng đường dẫn thư mục trước đó khi dùng cd -.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: vào thư mục có dấu cách, liệt kê đủ tệp ẩn (-A) xếp mới sửa nhất trước (-t)\ncd \"Cau Hinh\"\nls -At > ../cau-hinh.txt\n# Bước 2: nhảy sang logs, liệt kê dạng dài (-l), kích thước dễ đọc (-h), lớn nhất trước (-S)\ncd ../logs\nls -lSh > ../log-lon-nhat.txt\n# Bước 3: quay về thư mục trước đó (Cau Hinh) và ghi đường dẫn vào vi-tri-cuoi.txt\ncd - > ../vi-tri-cuoi.txt\ncd ..\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>These portable flags reveal the newest hidden configuration and largest log. The last cd returns to the configuration folder and prints its path.</p><pre>cd \"Cau Hinh\"\nls -At &gt; ../cau-hinh.txt\ncd ../logs\nls -lSh &gt; ../log-lon-nhat.txt\ncd - &gt; ../vi-tri-cuoi.txt\ncd ..</pre>",
+      "solutionExplanationHtmlVi": "<p>Kết hợp các cờ ngắn (<code>-At</code> và <code>-lSh</code>) giúp tìm nhanh tệp cấu hình ẩn vừa sửa gần nhất (<code>.env.prod</code>) và tệp log phình to bất thường (<code>error.log</code>) trên cả Linux lẫn macOS (vì <code>-S</code> chuẩn BSD/GNU còn <code>--sort=size</code> chỉ có trên GNU). Sau đó <code>cd -</code> đưa bạn quay lại đúng thư mục cấu hình chỉ bằng một lệnh.</p><pre># Bước 1: vào thư mục có dấu cách, liệt kê đủ tệp ẩn (-A) xếp mới sửa nhất trước (-t)\ncd \"Cau Hinh\"\nls -At &gt; ../cau-hinh.txt\n# Bước 2: nhảy sang logs, liệt kê dạng dài (-l), kích thước dễ đọc (-h), lớn nhất trước (-S)\ncd ../logs\nls -lSh &gt; ../log-lon-nhat.txt\n# Bước 3: quay về thư mục trước đó (Cau Hinh) và ghi đường dẫn vào vi-tri-cuoi.txt\ncd - &gt; ../vi-tri-cuoi.txt\ncd ..</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

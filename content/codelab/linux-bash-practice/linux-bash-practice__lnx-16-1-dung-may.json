@@ -1,0 +1,825 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-16-1-dung-may",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-16-1-dung-may"
+  },
+  "exercises": [
+    {
+      "title": "Linux 16.1 Comparing files with cmp",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "cmp",
+        "echo",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a\\n' &gt; f1; printf 'a\\n' &gt; f2; printf 'b\\n' &gt; f3\ncmp -s f1 f2; echo \"giong=$?\"\ncmp -s f1 f3; echo \"khac=$?\"\ncmp -s f1 chua-co 2&gt;/dev/null; echo \"thieu=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a\\n' &gt; f1; printf 'a\\n' &gt; f2; printf 'b\\n' &gt; f3\ncmp -s f1 f2; echo \"giong=$?\"\ncmp -s f1 f3; echo \"khac=$?\"\ncmp -s f1 chua-co 2&gt;/dev/null; echo \"thieu=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.1 Comparing files with cmp\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below checks the exit status of cmp -s in three cases (identical, different, missing file). What does it print?Đoạn lệnh sau kiểm tra mã thoát của cmp -s trong ba tình huống (giống nhau, khác nhau, thiếu tệp). Nó in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ngiong=0\nkhac=1\nthieu=2\n\ncmp returns zero for equal files, one for different contents and two for a comparison error.\n\n`cmp -s` so sánh từng byte trong im lặng và trả về mã thoát `0` khi hai tệp giống hệt nhau, `1` khi nội dung khác nhau, và `2` khi có lỗi đọc hoặc thiếu tệp. Vì cả `1` và `2` đều là mã khác `0`, điều kiện `if cmp -s \"$1\" \"$2\"` trong hàm `cai` chỉ vào nhánh \"đã giống\" khi tệp đích tồn tại và khớp từng byte.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>giong=0\nkhac=1\nthieu=2</pre><p>cmp returns zero for equal files, one for different contents and two for a comparison error.</p>",
+      "solutionExplanationHtmlVi": "<pre>giong=0\nkhac=1\nthieu=2</pre><p><code>cmp -s</code> so sánh từng byte trong im lặng và trả về mã thoát <code>0</code> khi hai tệp giống hệt nhau, <code>1</code> khi nội dung khác nhau, và <code>2</code> khi có lỗi đọc hoặc thiếu tệp. Vì cả <code>1</code> và <code>2</code> đều là mã khác <code>0</code>, điều kiện <code>if cmp -s \"$1\" \"$2\"</code> trong hàm <code>cai</code> chỉ vào nhánh \"đã giống\" khi tệp đích tồn tại và khớp từng byte.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below checks the exit status of <code>cmp -s</code> in three cases (identical, different, missing file). What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau kiểm tra mã thoát của <code>cmp -s</code> trong ba tình huống (giống nhau, khác nhau, thiếu tệp). Nó in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>giong=0\nkhac=1\nthieu=2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>giong=0\nkhac=1\nthieu=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>giong=1\nkhac=0\nthieu=2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>giong=0\nkhac=2\nthieu=1</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>cmp returns zero for equal files, one for different contents and two for a comparison error.</p><p><i>VI: <code>cmp -s</code> so sánh từng byte trong im lặng và trả về mã thoát <code>0</code> khi hai tệp giống hệt nhau, <code>1</code> khi nội dung khác nhau, và <code>2</code> khi có lỗi đọc hoặc thiếu tệp. Vì cả <code>1</code> và <code>2</code> đều là mã khác <code>0</code>, điều kiện <code>if cmp -s \"$1\" \"$2\"</code> trong hàm <code>cai</code> chỉ vào nhánh \"đã giống\" khi tệp đích tồn tại và khớp từng byte.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.1 Install a secrets file with exact permissions in one command",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "file permissions",
+        "environment variables",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow study group needs to install the secrets file <code>nguon/labflow.env</code> into <code>vps/etc/labflow/labflow.env</code>. The source file currently has mode <code>644</code> (world-readable).</p><p>Use a <b>single</b> <code>install</code> command to copy <code>nguon/labflow.env</code> to <code>vps/etc/labflow/labflow.env</code> with mode <code>640</code> (<code>-rw-r-----</code>) in one step, while keeping the source file intact.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm LabFlow cần đưa tệp cấu hình bí mật <code>nguon/labflow.env</code> vào thư mục cấu hình <code>vps/etc/labflow/labflow.env</code> trên máy chủ. Hiện tệp nguồn đang có quyền <code>644</code> (mọi người dùng trên máy đều đọc được).</p><p>Hãy dùng <b>một lệnh</b> <code>install</code> để chép <code>nguon/labflow.env</code> sang <code>vps/etc/labflow/labflow.env</code> và đặt quyền <code>640</code> (<code>-rw-r-----</code>) ngay trong bước đó, đồng thời giữ nguyên tệp nguồn.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use install with an explicit mode.|||Lệnh `install` có cờ `-m` để đặt quyền cho tệp đích ngay khi sao chép.",
+        "Check the destination path and the three permission digits.|||Cú pháp là `install -m <quyen> <tep-nguon> <tep-dich>`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-161-install-a-secrets-file-with-exact-p.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p nguon vps/etc/labflow\ncat > nguon/labflow.env <<'EOF'\nPORT=8080\nDB_PATH=/var/lib/labflow/labflow.db\nSECRET_KEY=labflow-demo-key-01\nEOF\nchmod 644 nguon/labflow.env\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-161-install-a-secrets-file-with-exact-p.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f nguon/labflow.env ]; then\n  echo \"Tệp nguồn nguon/labflow.env đã bị mất hoặc di chuyển.\"\n  loi=1\nfi\nif [ ! -f vps/etc/labflow/labflow.env ]; then\n  echo \"Chưa có tệp đích vps/etc/labflow/labflow.env.\"\n  exit 1\nfi\nif [ -f nguon/labflow.env ] && ! cmp -s nguon/labflow.env vps/etc/labflow/labflow.env 2>/dev/null; then\n  echo \"Nội dung vps/etc/labflow/labflow.env không khớp với tệp nguồn.\"\n  loi=1\nfi\nquyen=$(ls -ld vps/etc/labflow/labflow.env | awk '{print substr($1, 1, 10)}')\nif [ \"$quyen\" != \"-rw-r-----\" ]; then\n  echo \"Quyền của vps/etc/labflow/labflow.env chưa đúng 640 (hiện tại: $quyen).\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Vừa chép tệp vừa đặt quyền 640 trong một bước nguyên tử, không để lộ quyền 644\ninstall -m 640 nguon/labflow.env vps/etc/labflow/labflow.env\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>install copies the file and sets its permissions together, avoiding an intermediate copy with broader access.</p><pre>install -m 640 nguon/labflow.env vps/etc/labflow/labflow.env</pre>",
+      "solutionExplanationHtmlVi": "<p><code>install -m 640 nguon/labflow.env vps/etc/labflow/labflow.env</code> tạo tệp đích với đúng quyền <code>640</code> ngay từ đầu thay vì chép bằng <code>cp</code> (tạo ra một khoảng thời gian tệp đích mang quyền <code>644</code> rộng hơn) rồi mới <code>chmod</code>. Lỗi hay gặp là dùng <code>cp</code> mà quên siết quyền <code>640</code> cho tệp <code>.env</code> chứa bí mật.</p><pre># Vừa chép tệp vừa đặt quyền 640 trong một bước nguyên tử, không để lộ quyền 644\ninstall -m 640 nguon/labflow.env vps/etc/labflow/labflow.env</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.1 Matching an entire key line",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "grep",
+        "echo",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ssh-ed25519 AAAx1 deploy@web\\n' &gt; ak\nk='ssh-ed25519 AAA.1 deploy@web'\ngrep -q \"$k\" ak &amp;&amp; echo \"q:co\" || echo \"q:khong\"\ngrep -qx \"$k\" ak &amp;&amp; echo \"qx:co\" || echo \"qx:khong\"\ngrep -qxF \"$k\" ak &amp;&amp; echo \"qxF:co\" || echo \"qxF:khong\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ssh-ed25519 AAAx1 deploy@web\\n' &gt; ak\nk='ssh-ed25519 AAA.1 deploy@web'\ngrep -q \"$k\" ak &amp;&amp; echo \"q:co\" || echo \"q:khong\"\ngrep -qx \"$k\" ak &amp;&amp; echo \"qx:co\" || echo \"qx:khong\"\ngrep -qxF \"$k\" ak &amp;&amp; echo \"qxF:co\" || echo \"qxF:khong\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.1 Matching an entire key line\n\nAnswer in the answer panel (no code needed).\n\n1. When checking an SSH key containing a dot . against authorized_keys, what do these three grep commands print?Khi kiểm tra một khoá SSH trong authorized_keys có dấu chấm ., ba lệnh grep dưới đây in ra kết quả nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nq:co\nqx:co\nqxF:khong\n\nWhole-line matching still interprets regex metacharacters. Fixed-string matching requires the literal key, which is absent.\n\nMặc định `grep` hiểu dấu `.` là ký tự đại diện khớp với mọi ký tự, nên `AAA.1` khớp với `AAAx1` ở cả `grep -q` lẫn `grep -qx` (`-x` chỉ buộc khớp cả dòng chứ không tắt regex). Chỉ khi thêm `-F` (fixed string) thì dấu `.` mới được hiểu là dấu chấm thật, nên `grep -qxF` trả về không khớp (`qxF:khong`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>q:co\nqx:co\nqxF:khong</pre><p>Whole-line matching still interprets regex metacharacters. Fixed-string matching requires the literal key, which is absent.</p>",
+      "solutionExplanationHtmlVi": "<pre>q:co\nqx:co\nqxF:khong</pre><p>Mặc định <code>grep</code> hiểu dấu <code>.</code> là ký tự đại diện khớp với mọi ký tự, nên <code>AAA.1</code> khớp với <code>AAAx1</code> ở cả <code>grep -q</code> lẫn <code>grep -qx</code> (<code>-x</code> chỉ buộc khớp cả dòng chứ không tắt regex). Chỉ khi thêm <code>-F</code> (fixed string) thì dấu <code>.</code> mới được hiểu là dấu chấm thật, nên <code>grep -qxF</code> trả về không khớp (<code>qxF:khong</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>When checking an SSH key containing a dot <code>.</code> against <code>authorized_keys</code>, what do these three <code>grep</code> commands print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi kiểm tra một khoá SSH trong <code>authorized_keys</code> có dấu chấm <code>.</code>, ba lệnh <code>grep</code> dưới đây in ra kết quả nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>q:khong\nqx:khong\nqxF:khong</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>q:co\nqx:co\nqxF:khong</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>q:co\nqx:co\nqxF:co</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>q:co\nqx:khong\nqxF:khong</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Whole-line matching still interprets regex metacharacters. Fixed-string matching requires the literal key, which is absent.</p><p><i>VI: Mặc định <code>grep</code> hiểu dấu <code>.</code> là ký tự đại diện khớp với mọi ký tự, nên <code>AAA.1</code> khớp với <code>AAAx1</code> ở cả <code>grep -q</code> lẫn <code>grep -qx</code> (<code>-x</code> chỉ buộc khớp cả dòng chứ không tắt regex). Chỉ khi thêm <code>-F</code> (fixed string) thì dấu <code>.</code> mới được hiểu là dấu chấm thật, nên <code>grep -qxF</code> trả về không khớp (<code>qxF:khong</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.1 Create and repair data directory permissions with install -d",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "directory creation",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The group's web server needs three data directories, all with mode <code>750</code> (<code>drwxr-x---</code>):</p><ul><li><code>vps/var/lib/labflow</code></li><li><code>vps/var/log/labflow</code></li><li><code>vps/var/backups/labflow</code></li></ul><p><code>vps/var/log/labflow</code> already exists with mode <code>755</code> and contains <code>access.log</code>. Use a <b>single</b> <code>install -d -m</code> command to create the two missing directories and repair the existing log directory to mode <code>750</code> without losing <code>access.log</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web của nhóm cần ba thư mục dữ liệu đều có quyền <code>750</code> (<code>drwxr-x---</code>):</p><ul><li><code>vps/var/lib/labflow</code></li><li><code>vps/var/log/labflow</code></li><li><code>vps/var/backups/labflow</code></li></ul><p>Trong đó <code>vps/var/log/labflow</code> đã tồn tại sẵn với quyền <code>755</code> và đang chứa tệp <code>access.log</code>. Hãy dùng <b>một lệnh</b> <code>install -d -m</code> để vừa tạo hai thư mục còn thiếu, vừa sửa quyền thư mục log về <code>750</code> mà không làm mất tệp <code>access.log</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the directory mode of install.|||Khác với `mkdir -p -m`, lệnh `install -d -m` sẽ sửa lại quyền kể cả khi thư mục đã tồn tại.",
+        "Pass all three paths with mode 750.|||Bạn có thể truyền cả ba đường dẫn thư mục vào cùng một lệnh `install -d -m 750 ...`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-161-create-and-repair-data-directory-pe.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p vps/var/log/labflow\nchmod 755 vps/var/log/labflow\nprintf '2026-01-10 GET /health 200\\n' > vps/var/log/labflow/access.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-161-create-and-repair-data-directory-pe.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nfor d in vps/var/lib/labflow vps/var/log/labflow vps/var/backups/labflow; do\n  if [ ! -d \"$d\" ]; then\n    echo \"Thiếu thư mục $d.\"\n    loi=1\n    continue\n  fi\n  q=$(ls -ld \"$d\" | awk '{print substr($1, 1, 10)}')\n  if [ \"$q\" != \"drwxr-x---\" ]; then\n    echo \"Quyền của thư mục $d chưa đúng 750 (hiện tại: $q).\"\n    loi=1\n  fi\ndone\nif [ ! -f vps/var/log/labflow/access.log ] || ! grep -qxF '2026-01-10 GET /health 200' vps/var/log/labflow/access.log; then\n  echo \"Tệp vps/var/log/labflow/access.log đã bị mất hoặc thay đổi nội dung.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo các thư mục còn thiếu và sửa quyền thư mục đã tồn tại trong cùng một lệnh\ninstall -d -m 750 vps/var/lib/labflow vps/var/log/labflow vps/var/backups/labflow\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The command creates missing directories and applies the desired permissions to the named paths.</p><pre>install -d -m 750 vps/var/lib/labflow vps/var/log/labflow vps/var/backups/labflow</pre>",
+      "solutionExplanationHtmlVi": "<p><code>install -d -m 750</code> vừa tạo thư mục cha nếu thiếu, vừa cập nhật quyền cho thư mục đã tồn tại sẵn mà không động vào các tệp bên trong. Lỗi phổ biến là dùng <code>mkdir -p -m 750</code>, vì <code>mkdir</code> không đổi quyền của thư mục đã có từ trước nên không đạt tính luỹ đẳng (idempotent) khi cần sửa lại cấu hình lệch.</p><pre># Tạo các thư mục còn thiếu và sửa quyền thư mục đã tồn tại trong cùng một lệnh\ninstall -d -m 750 vps/var/lib/labflow vps/var/log/labflow vps/var/backups/labflow</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.1 Splitting ownership fields",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>p=\"root:datlich\"\necho \"chu=${p%:*}\"\necho \"nhom=${p#*:}\"\nq=\"a:b:c\"\necho \"ngan=${q%:*} dai=${q%%:*}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>p=\"root:datlich\"\necho \"chu=${p%:*}\"\necho \"nhom=${p#*:}\"\nq=\"a:b:c\"\necho \"ngan=${q%:*} dai=${q%%:*}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.1 Splitting ownership fields\n\nAnswer in the answer panel (no code needed).\n\n1. The thu_muc helper in bootstrap.sh uses % and # parameter expansion to split owner:group. What does this snippet print?Hàm thu_muc trong bootstrap.sh dùng khai triển tham số % và # để tách chủ:nhóm. Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nchu=root\nnhom=datlich\nngan=a:b dai=a\n\nThe first two expansions isolate the owner and group. A single percent removes the shortest suffix while two remove the longest.\n\n`%` cắt từ cuối chuỗi còn `#` cắt từ đầu chuỗi, và cả dấu `:` nằm trong mẫu cũng bị cắt đi. Với `q=\"a:b:c\"`, một dấu `%` (`${q%:*}`) cắt phần đuôi ngắn nhất `:c` còn `a:b`, còn hai dấu `%%` (`${q%%:*}`) cắt phần đuôi dài nhất `:b:c` chỉ còn `a`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>chu=root\nnhom=datlich\nngan=a:b dai=a</pre><p>The first two expansions isolate the owner and group. A single percent removes the shortest suffix while two remove the longest.</p>",
+      "solutionExplanationHtmlVi": "<pre>chu=root\nnhom=datlich\nngan=a:b dai=a</pre><p><code>%</code> cắt từ cuối chuỗi còn <code>#</code> cắt từ đầu chuỗi, và cả dấu <code>:</code> nằm trong mẫu cũng bị cắt đi. Với <code>q=\"a:b:c\"</code>, một dấu <code>%</code> (<code>${q%:*}</code>) cắt phần đuôi ngắn nhất <code>:c</code> còn <code>a:b</code>, còn hai dấu <code>%%</code> (<code>${q%%:*}</code>) cắt phần đuôi dài nhất <code>:b:c</code> chỉ còn <code>a</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The <code>thu_muc</code> helper in <code>bootstrap.sh</code> uses <code>%</code> and <code>#</code> parameter expansion to split <code>owner:group</code>. What does this snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hàm <code>thu_muc</code> trong <code>bootstrap.sh</code> dùng khai triển tham số <code>%</code> và <code>#</code> để tách <code>chủ:nhóm</code>. Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>chu=datlich\nnhom=root\nngan=b:c dai=c</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>chu=root\nnhom=datlich\nngan=a:b dai=a</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>chu=root:\nnhom=:datlich\nngan=a:b: dai=a:</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>chu=root\nnhom=datlich\nngan=a dai=a:b</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first two expansions isolate the owner and group. A single percent removes the shortest suffix while two remove the longest.</p><p><i>VI: <code>%</code> cắt từ cuối chuỗi còn <code>#</code> cắt từ đầu chuỗi, và cả dấu <code>:</code> nằm trong mẫu cũng bị cắt đi. Với <code>q=\"a:b:c\"</code>, một dấu <code>%</code> (<code>${q%:*}</code>) cắt phần đuôi ngắn nhất <code>:c</code> còn <code>a:b</code>, còn hai dấu <code>%%</code> (<code>${q%%:*}</code>) cắt phần đuôi dài nhất <code>:b:c</code> chỉ còn <code>a</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.1 Write an idempotent SSH key appender using grep -qxF",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The group's photo server accepts SSH logins by public key only. Write a script <code>bai.sh</code> invoked as:</p><pre>bash bai.sh &lt;key-file&gt; &lt;authorized_keys-file&gt;</pre><p>Requirements:</p><ol><li>If fewer than 2 arguments are provided, or <code>&lt;key-file&gt;</code> is unreadable or empty: print an error message to stderr and exit non-zero.</li><li>Create (or repair) the parent directory of <code>&lt;authorized_keys-file&gt;</code> with mode <code>700</code>.</li><li>Check whether the exact full line from <code>&lt;key-file&gt;</code> is already present in <code>&lt;authorized_keys-file&gt;</code> (whole-line, fixed-string match so prefixes or regex characters like <code>.</code>, <code>+</code>, <code>/</code> do not false-match):<ul><li>If not present: append the key line to <code>&lt;authorized_keys-file&gt;</code> and print exactly <code>THEM</code> to stdout.</li><li>If already present: leave the file unchanged and print exactly <code>BO_QUA</code> to stdout.</li></ul></li><li>Always ensure <code>&lt;authorized_keys-file&gt;</code> has mode <code>600</code>.</li></ol><p>Sample files <code>khoa/deploy.pub</code> and <code>ssh-mau/authorized_keys</code> are provided for local testing.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ lưu trữ thư mục ảnh của nhóm cho phép đăng nhập SSH chỉ bằng khoá công khai (public key). Hãy viết script <code>bai.sh</code> chạy theo cú pháp:</p><pre>bash bai.sh &lt;file-khoa&gt; &lt;file-authorized_keys&gt;</pre><p>Yêu cầu:</p><ol><li>Nếu thiếu tham số, hoặc <code>&lt;file-khoa&gt;</code> không đọc được, hoặc <code>&lt;file-khoa&gt;</code> rỗng: in một dòng lỗi ra stderr và thoát khác <code>0</code>.</li><li>Tạo (hoặc chuẩn hoá) thư mục cha của <code>&lt;file-authorized_keys&gt;</code> với quyền <code>700</code>.</li><li>Kiểm tra xem nguyên dòng khoá trong <code>&lt;file-khoa&gt;</code> đã có trong <code>&lt;file-authorized_keys&gt;</code> chưa (so khớp nguyên dòng và chuỗi cố định để không nhầm với dòng dài hơn hay ký tự đặc biệt như <code>.</code>, <code>+</code>, <code>/</code>):<ul><li>Nếu chưa có: nối dòng khoá vào cuối <code>&lt;file-authorized_keys&gt;</code> và in đúng một dòng <code>THEM</code> ra stdout.</li><li>Nếu đã có: không nối thêm và in đúng một dòng <code>BO_QUA</code> ra stdout.</li></ul></li><li>Luôn đặt quyền tệp <code>&lt;file-authorized_keys&gt;</code> thành <code>600</code>.</li></ol><p>Trong thư mục có sẵn dữ liệu mẫu <code>khoa/deploy.pub</code> và <code>ssh-mau/authorized_keys</code> để bạn chạy thử.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the key as literal text.|||Dùng `grep -qxF` (`-q` im lặng, `-x` khớp cả dòng, `-F` chuỗi cố định không dùng regex) để tránh lỗi khớp nhầm tiền tố hoặc dấu chấm `.`.",
+        "Check the complete line before appending.|||Nhớ bọc `\"$KHOA\"` và `\"$AK\"` trong dấu nháy kép để không vỡ khi đường dẫn có dấu cách, và dùng `install -d -m 700 \"$(dirname \"$AK\")\"` để tạo thư mục cha."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-161-write-an-idempotent-ssh-key-appende.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p khoa ssh-mau\nprintf 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI+Anh/Key01 deploy@anh.lan-backup\\n' > ssh-mau/authorized_keys\nprintf 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI+Anh/Key01 deploy@anh.lan\\n' > khoa/deploy.pub\nchmod 600 ssh-mau/authorized_keys\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-161-write-an-idempotent-ssh-key-appende.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nTMP=$(mktemp -d ./kiem3.XXXXXX)\ntrap 'rm -rf \"$TMP\"' EXIT\nloi=0\n\n# Bộ kiểm thử 1: khoá mới là tiền tố của dòng đã có, chạy 2 lần kiểm tra luỹ đẳng\nmkdir -p \"$TMP/t1\"\ncp ssh-mau/authorized_keys \"$TMP/t1/authorized_keys\"\nout1=$(bash bai.sh khoa/deploy.pub \"$TMP/t1/authorized_keys\" 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi ở lần chạy đầu với bộ dữ liệu chuẩn.\"\n  exit 1\n}\nif [ \"$out1\" != \"THEM\" ]; then\n  echo \"Lần chạy đầu phải in THEM khi khoá chưa có nguyên dòng trong tệp đích.\"\n  loi=1\nfi\nso1=$(wc -l < \"$TMP/t1/authorized_keys\" | tr -d ' ')\nif [ \"$so1\" != \"2\" ]; then\n  echo \"Sau lần chạy đầu, tệp authorized_keys phải có đúng 2 dòng.\"\n  loi=1\nfi\nq1=$(ls -ld \"$TMP/t1/authorized_keys\" | awk '{print substr($1, 1, 10)}')\nif [ \"$q1\" != \"-rw-------\" ]; then\n  echo \"Quyền tệp authorized_keys chưa đúng 600.\"\n  loi=1\nfi\nqd1=$(ls -ld \"$TMP/t1\" | awk '{print substr($1, 1, 10)}')\nif [ \"$qd1\" != \"drwx------\" ]; then\n  echo \"Quyền thư mục chứa authorized_keys chưa đúng 700.\"\n  loi=1\nfi\n\nout2=$(bash bai.sh khoa/deploy.pub \"$TMP/t1/authorized_keys\" 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi ở lần chạy thứ hai.\"\n  exit 1\n}\nif [ \"$out2\" != \"BO_QUA\" ]; then\n  echo \"Lần chạy thứ hai cùng khoá phải in BO_QUA.\"\n  loi=1\nfi\nso2=$(wc -l < \"$TMP/t1/authorized_keys\" | tr -d ' ')\nif [ \"$so2\" != \"2\" ]; then\n  echo \"Lần chạy thứ hai đã thêm dòng trùng vào authorized_keys.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 2: dấu cách trong tên đường dẫn và dấu chấm regex trong khoá\nmkdir -p \"$TMP/khoa moi\" \"$TMP/thu muc dich\"\nprintf 'ssh-ed25519 AAAx1/b+c user@anh.lan\\n' > \"$TMP/thu muc dich/authorized keys\"\nprintf 'ssh-ed25519 AAA.1/b+c user@anh.lan\\n' > \"$TMP/khoa moi/nguoi dung.pub\"\nout3=$(bash bai.sh \"$TMP/khoa moi/nguoi dung.pub\" \"$TMP/thu muc dich/authorized keys\" 2>/dev/null) || {\n  echo \"bai.sh lỗi khi đường dẫn có dấu cách.\"\n  exit 1\n}\nif [ \"$out3\" != \"THEM\" ]; then\n  echo \"Không phân biệt được chuỗi cố định (dấu chấm trong khoá bị hiểu nhầm là regex).\"\n  loi=1\nfi\nout4=$(bash bai.sh \"$TMP/khoa moi/nguoi dung.pub\" \"$TMP/thu muc dich/authorized keys\" 2>/dev/null) || {\n  echo \"bai.sh lỗi ở lần chạy thứ hai với đường dẫn có dấu cách.\"\n  exit 1\n}\nif [ \"$out4\" != \"BO_QUA\" ]; then\n  echo \"Lần chạy thứ hai với đường dẫn có dấu cách phải in BO_QUA.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 3: tệp đích và thư mục cha chưa tồn tại\nout5=$(bash bai.sh khoa/deploy.pub \"$TMP/chua co/.ssh/authorized_keys\" 2>/dev/null) || {\n  echo \"bai.sh lỗi khi thư mục cha hoặc tệp đích chưa tồn tại.\"\n  exit 1\n}\nif [ \"$out5\" != \"THEM\" ] || [ ! -f \"$TMP/chua co/.ssh/authorized_keys\" ]; then\n  echo \"Chưa tự tạo thư mục cha và tệp authorized_keys mới khi chưa tồn tại.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 4: thiếu tham số và tệp khoá rỗng\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  loi=1\nfi\n: > \"$TMP/rong.pub\"\nif bash bai.sh \"$TMP/rong.pub\" \"$TMP/t4/ak\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi tệp khoá rỗng.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 2 ]; then\n  echo \"Cách dùng: bai.sh <file-khoa> <file-authorized_keys>\" >&2\n  exit 2\nfi\n\nKHOA=$1\nAK=$2\n\nif [ ! -r \"$KHOA\" ] || [ ! -s \"$KHOA\" ]; then\n  echo \"Không đọc được hoặc tệp khoá rỗng: $KHOA\" >&2\n  exit 2\nfi\n\n# Tạo hoặc sửa quyền thư mục chứa authorized_keys về 700\ninstall -d -m 700 \"$(dirname \"$AK\")\"\n\n# -q im lặng, -x khớp nguyên dòng, -F chuỗi cố định (không coi . + / là regex)\nLINE=$(cat \"$KHOA\")\nif [ -f \"$AK\" ] && grep -qxF -e \"$LINE\" \"$AK\"; then\n  echo \"BO_QUA\"\nelse\n  printf '%s\\n' \"$LINE\" >> \"$AK\"\n  echo \"THEM\"\nfi\nchmod 600 \"$AK\"\nEOF\nchmod 755 bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Fixed whole-line matching avoids duplicates and prevents regex characters from changing the test.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif [ $# -lt 2 ]; then\n  echo \"Cách dùng: bai.sh &lt;file-khoa&gt; &lt;file-authorized_keys&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nKHOA=$1\nAK=$2\n\nif [ ! -r \"$KHOA\" ] || [ ! -s \"$KHOA\" ]; then\n  echo \"Không đọc được hoặc tệp khoá rỗng: $KHOA\" &gt;&amp;2\n  exit 2\nfi\n\ninstall -d -m 700 \"$(dirname \"$AK\")\"\n\nLINE=$(cat \"$KHOA\")\nif [ -f \"$AK\" ] &amp;&amp; grep -qxF -e \"$LINE\" \"$AK\"; then\n  echo \"BO_QUA\"\nelse\n  printf '%s\\n' \"$LINE\" &gt;&gt; \"$AK\"\n  echo \"THEM\"\nfi\nchmod 600 \"$AK\"\nEOF\nchmod 755 bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Phép nối <code>&gt;&gt;</code> là kẻ thù của tính luỹ đẳng nếu không kiểm tra trước. Dùng <code>grep -qxF</code> giải quyết đồng thời hai bẫy: <code>-x</code> buộc khớp cả dòng (tránh <code>deploy@anh.lan</code> khớp nhầm vào <code>deploy@anh.lan-backup</code>), còn <code>-F</code> tắt biểu thức chính quy (tránh dấu <code>.</code> khớp ký tự bất kỳ). Đọc khoá rồi kiểm tra tham số và bọc mọi biến đường dẫn trong dấu nháy kép giúp script an toàn với tệp rỗng và tên có dấu cách.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 2 ]; then\n  echo \"Cách dùng: bai.sh &lt;file-khoa&gt; &lt;file-authorized_keys&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nKHOA=$1\nAK=$2\n\nif [ ! -r \"$KHOA\" ] || [ ! -s \"$KHOA\" ]; then\n  echo \"Không đọc được hoặc tệp khoá rỗng: $KHOA\" &gt;&amp;2\n  exit 2\nfi\n\n# Tạo hoặc sửa quyền thư mục chứa authorized_keys về 700\ninstall -d -m 700 \"$(dirname \"$AK\")\"\n\n# -q im lặng, -x khớp nguyên dòng, -F chuỗi cố định (không coi . + / là regex)\nLINE=$(cat \"$KHOA\")\nif [ -f \"$AK\" ] &amp;&amp; grep -qxF -e \"$LINE\" \"$AK\"; then\n  echo \"BO_QUA\"\nelse\n  printf '%s\\n' \"$LINE\" &gt;&gt; \"$AK\"\n  echo \"THEM\"\nfi\nchmod 600 \"$AK\"\nEOF\nchmod 755 bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.1 Fix SSH drop-in precedence and the pipefail plus grep -q trap",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "mv",
+        "grep",
+        "cat",
+        "bash"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-log server has a <code>sshd_config.d/</code> directory and a simulator <code>./gia-lap-sshd-T</code> that mimics <code>sshd -T</code> on Ubuntu 24.04: it reads <code>sshd_config.d/*.conf</code> alphabetically and the <b>first value read for each keyword wins</b>.</p><p>Currently:</p><ul><li><code>sshd_config.d/50-cloud-init.conf</code> sets <code>PasswordAuthentication yes</code> and <code>PermitRootLogin yes</code>.</li><li><code>sshd_config.d/70-hardening.conf</code> disables password and root login, but loses silently to <code>50-cloud-init.conf</code>.</li><li><code>kiem-tra-ssh.sh</code> enables <code>set -euo pipefail</code> and pipes <code>./gia-lap-sshd-T</code> (which outputs many lines) into <code>grep -qx</code>, hitting the <code>SIGPIPE</code> exit-141 trap even when the match is found.</li></ul><p>Do two things:</p><ol><li>Keep <code>sshd_config.d/50-cloud-init.conf</code> <b>untouched</b> and rename <code>sshd_config.d/70-hardening.conf</code> so it is read before <code>50-cloud-init.conf</code> (for example <code>sshd_config.d/01-hardening.conf</code>).</li><li>Fix <code>kiem-tra-ssh.sh</code> (keeping <code>pipefail</code>) so it avoids <code>SIGPIPE</code>: it must print <code>SSH_AN_TOAN</code> and exit <code>0</code> when both <code>passwordauthentication no</code> and <code>permitrootlogin no</code> are effective, and exit non-zero otherwise.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ xử lý log đơn hàng có thư mục <code>sshd_config.d/</code> và lệnh giả lập <code>./gia-lap-sshd-T</code> hoạt động giống <code>sshd -T</code> trên Ubuntu 24.04: đọc các tệp <code>sshd_config.d/*.conf</code> theo thứ tự bảng chữ cái và <b>giá trị đọc đầu tiên cho mỗi từ khoá sẽ thắng</b>.</p><p>Hiện tại:</p><ul><li><code>sshd_config.d/50-cloud-init.conf</code> đặt <code>PasswordAuthentication yes</code> và <code>PermitRootLogin yes</code>.</li><li><code>sshd_config.d/70-hardening.conf</code> tắt đăng nhập mật khẩu và tắt root, nhưng đang bị <code>50-cloud-init.conf</code> đè mất.</li><li>Script <code>kiem-tra-ssh.sh</code> bật <code>set -euo pipefail</code> và dùng <code>grep -qx</code> trên đầu ra nhiều dòng của <code>./gia-lap-sshd-T</code>, nên dính bẫy <code>SIGPIPE</code> (mã thoát <code>141</code>) ngay cả khi cấu hình đã đúng.</li></ul><p>Hãy làm hai việc:</p><ol><li><b>Giữ nguyên</b> <code>sshd_config.d/50-cloud-init.conf</code> (không sửa, không xoá) và đổi tên <code>sshd_config.d/70-hardening.conf</code> sao cho nó được đọc trước <code>50-cloud-init.conf</code> (ví dụ <code>sshd_config.d/01-hardening.conf</code>).</li><li>Sửa <code>kiem-tra-ssh.sh</code> (giữ <code>pipefail</code>) sao cho không dính lỗi <code>SIGPIPE</code> khi kiểm tra <code>./gia-lap-sshd-T</code>: khi cấu hình đạt phải in đúng <code>SSH_AN_TOAN</code> và thoát <code>0</code>; khi một trong hai dòng <code>passwordauthentication no</code> hoặc <code>permitrootlogin no</code> không đạt thì thoát khác <code>0</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check which drop-in loads first.|||Đặt tiền tố nhỏ hơn `50-` (như `01-`) cho tệp hardening để OpenSSH đọc nó trước `50-cloud-init.conf`.",
+        "Use a full-stream grep with output redirected to the null device.|||Thay `grep -qx '...'` bằng `grep -x '...' >/dev/null` để `grep` đọc hết luồng đầu vào, không đóng ống dẫn sớm gây `SIGPIPE` (mã `141`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-161-fix-ssh-drop-in-precedence-and-the-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p sshd_config.d\ncat > sshd_config.d/50-cloud-init.conf <<'EOF'\nPasswordAuthentication yes\nPermitRootLogin yes\nEOF\ncat > sshd_config.d/70-hardening.conf <<'EOF'\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\nAllowUsers deploy\nEOF\n\ncat > gia-lap-sshd-T <<'EOF'\n#!/usr/bin/env python3\nimport glob, signal, sys\nsignal.signal(signal.SIGPIPE, signal.SIG_DFL)\n\neff = {\n    \"permitrootlogin\": \"yes\",\n    \"passwordauthentication\": \"yes\",\n    \"kbdinteractiveauthentication\": \"yes\",\n    \"allowusers\": \"\",\n}\nseen = set()\nfor path in sorted(glob.glob(\"sshd_config.d/*.conf\")):\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        for raw in f:\n            line = raw.strip()\n            if not line or line.startswith(\"#\"):\n                continue\n            parts = line.split(None, 1)\n            if len(parts) == 2:\n                k = parts[0].lower()\n                if k not in seen:\n                    seen.add(k)\n                    eff[k] = parts[1].strip()\n\nout = []\nfor k in (\"permitrootlogin\", \"passwordauthentication\", \"kbdinteractiveauthentication\", \"allowusers\"):\n    if eff.get(k):\n        out.append(f\"{k} {eff[k]}\\n\")\nsys.stdout.write(\"\".join(out))\nsys.stdout.flush()\nsys.stdout.write((\"maxauthtries 6 \" + \"a\" * 50 + \"\\n\") * 20000)\nEOF\nchmod 755 gia-lap-sshd-T\n\ncat > kiem-tra-ssh.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n./gia-lap-sshd-T | grep -qx 'passwordauthentication no'\n./gia-lap-sshd-T | grep -qx 'permitrootlogin no'\necho \"SSH_AN_TOAN\"\nEOF\nchmod 755 kiem-tra-ssh.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-161-fix-ssh-drop-in-precedence-and-the-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f sshd_config.d/50-cloud-init.conf ]; then\n  echo \"Không được xoá sshd_config.d/50-cloud-init.conf.\"\n  exit 1\nfi\nif ! grep -qxF 'PasswordAuthentication yes' sshd_config.d/50-cloud-init.conf || ! grep -qxF 'PermitRootLogin yes' sshd_config.d/50-cloud-init.conf; then\n  echo \"Không được sửa nội dung sshd_config.d/50-cloud-init.conf.\"\n  loi=1\nfi\n\nfor dong in 'passwordauthentication no' 'permitrootlogin no' 'kbdinteractiveauthentication no' 'allowusers deploy'; do\n  if ! ./gia-lap-sshd-T | grep -x \"$dong\" >/dev/null; then\n    echo \"Cấu hình hiệu lực chưa có dòng: $dong.\"\n    loi=1\n  fi\ndone\n\nif [ ! -f kiem-tra-ssh.sh ]; then\n  echo \"Không tìm thấy tệp kiem-tra-ssh.sh.\"\n  exit 1\nfi\nif ! grep -q 'pipefail' kiem-tra-ssh.sh; then\n  echo \"kiem-tra-ssh.sh phải giữ nguyên chế độ pipefail.\"\n  loi=1\nfi\n\nout=$(bash kiem-tra-ssh.sh 2>/dev/null) || {\n  echo \"Chạy bash kiem-tra-ssh.sh vẫn bị lỗi (kiểm tra lại bẫy pipefail + grep -q).\"\n  exit 1\n}\nif [ \"$out\" != \"SSH_AN_TOAN\" ]; then\n  echo \"kiem-tra-ssh.sh chưa in đúng dòng SSH_AN_TOAN khi cấu hình đạt.\"\n  loi=1\nfi\n\n# Kiểm tra âm tính trong bản sao tạm: khi cấu hình không an toàn thì script phải thoát khác 0\nTMP=$(mktemp -d ./kiem4.XXXXXX)\ntrap 'rm -rf \"$TMP\"' EXIT\nmkdir -p \"$TMP/sshd_config.d\"\ncp gia-lap-sshd-T kiem-tra-ssh.sh \"$TMP/\"\ncp sshd_config.d/50-cloud-init.conf \"$TMP/sshd_config.d/\"\nif (cd \"$TMP\" && bash kiem-tra-ssh.sh >/dev/null 2>&1); then\n  echo \"kiem-tra-ssh.sh không phát hiện được trường hợp SSH vẫn nhận mật khẩu.\"\n  loi=1\nfi\n\nprintf 'PasswordAuthentication no\\nPermitRootLogin yes\\n' > \"$TMP/sshd_config.d/00-tam.conf\"\nif (cd \"$TMP\" && bash kiem-tra-ssh.sh >/dev/null 2>&1); then\n  echo \"kiem-tra-ssh.sh không phát hiện được trường hợp PermitRootLogin vẫn là yes.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi tên sang 01- để được đọc trước 50-cloud-init.conf (giá trị đầu tiên thắng)\nmv sshd_config.d/70-hardening.conf sshd_config.d/01-hardening.conf\n\n# Dùng grep -x ... >/dev/null thay vì grep -qx để đọc hết đầu vào, tránh SIGPIPE (141)\ncat > kiem-tra-ssh.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n./gia-lap-sshd-T | grep -x 'passwordauthentication no' >/dev/null\n./gia-lap-sshd-T | grep -x 'permitrootlogin no' >/dev/null\necho \"SSH_AN_TOAN\"\nEOF\nchmod 755 kiem-tra-ssh.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The earlier setting wins. Quiet grep can close the pipe early, causing the producer to fail under pipefail.</p><pre>mv sshd_config.d/70-hardening.conf sshd_config.d/01-hardening.conf\n\ncat &gt; kiem-tra-ssh.sh &lt;&lt;'EOF'\nset -euo pipefail\n./gia-lap-sshd-T | grep -x 'passwordauthentication no' &gt;/dev/null\n./gia-lap-sshd-T | grep -x 'permitrootlogin no' &gt;/dev/null\necho \"SSH_AN_TOAN\"\nEOF\nchmod 755 kiem-tra-ssh.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>OpenSSH đọc <code>sshd_config.d/*.conf</code> theo thứ tự bảng chữ cái và giữ giá trị xuất hiện đầu tiên, nên <code>01-hardening.conf</code> thắng <code>50-cloud-init.conf</code> mà không cần sửa tệp của nhà cung cấp cloud. Trong <code>kiem-tra-ssh.sh</code>, <code>grep -q</code> dừng ngay khi khớp dòng đầu làm tiến trình đứng trước nhận tín hiệu <code>SIGPIPE</code> và chết với mã <code>141</code>; dưới <code>pipefail</code>, cả ống dẫn bị coi là lỗi. Chuyển sang <code>grep -x ... &gt;/dev/null</code> buộc <code>grep</code> đọc hết dữ liệu để ống dẫn thoát <code>0</code>.</p><pre># Đổi tên sang 01- để được đọc trước 50-cloud-init.conf (giá trị đầu tiên thắng)\nmv sshd_config.d/70-hardening.conf sshd_config.d/01-hardening.conf\n\n# Dùng grep -x ... &gt;/dev/null thay vì grep -qx để đọc hết đầu vào, tránh SIGPIPE (141)\ncat &gt; kiem-tra-ssh.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n./gia-lap-sshd-T | grep -x 'passwordauthentication no' &gt;/dev/null\n./gia-lap-sshd-T | grep -x 'permitrootlogin no' &gt;/dev/null\necho \"SSH_AN_TOAN\"\nEOF\nchmod 755 kiem-tra-ssh.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.1 Write an idempotent ufw firewall script in safe order",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "grep"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before running on the LabFlow group's real VPS, the current directory provides a mock <code>bin/ufw</code> command (test locally with <code>PATH=\"./bin:$PATH\" bash bai.sh</code>). It records the exact order of firewall commands invoked.</p><p>Write <code>bai.sh</code> (calling <code>ufw</code> via <code>PATH</code>, without hardcoding any state directory) to:</p><ol><li>Check <code>ufw status</code> first: if it already reports <code>Status: active</code>, do <b>not</b> run any <code>ufw default</code>, <code>ufw allow</code>, or <code>ufw enable</code> commands; print <code>DA_BAT</code> and exit <code>0</code>.</li><li>If <code>inactive</code>:<ul><li>Set default policies: <code>ufw default deny incoming</code> and <code>ufw default allow outgoing</code>.</li><li>Allow SSH (<code>ufw allow OpenSSH</code>, <code>ufw allow 22/tcp</code>, or <code>ufw allow 22</code>) <b>BEFORE</b> enabling the firewall.</li><li>Allow HTTP (<code>ufw allow 'Nginx HTTP'</code>, <code>ufw allow 80/tcp</code>, or <code>ufw allow 80</code>). Do <b>not</b> open port <code>8080</code> because the app binds to <code>127.0.0.1:8080</code> only.</li><li>Enable the firewall non-interactively (<code>ufw --force enable</code>).</li><li>Print <code>DA_CAU_HINH</code> and exit <code>0</code>.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi chạy lên VPS thật của nhóm LabFlow, thư mục hiện tại có sẵn lệnh giả lập <code>bin/ufw</code> (dùng thử bằng <code>PATH=\"./bin:$PATH\" bash bai.sh</code>). Lệnh giả lập ghi lại đúng thứ tự các thao tác tường lửa bạn gọi.</p><p>Hãy viết script <code>bai.sh</code> (gọi lệnh <code>ufw</code> qua <code>PATH</code>, không ghi cứng đường dẫn trạng thái) thực hiện:</p><ol><li>Kiểm tra <code>ufw status</code> trước: nếu trạng thái đã là <code>Status: active</code>, <b>không</b> gọi thêm bất kỳ lệnh <code>ufw default</code>, <code>ufw allow</code> hay <code>ufw enable</code> nào nữa; in đúng một dòng <code>DA_BAT</code> và thoát <code>0</code>.</li><li>Nếu trạng thái đang <code>inactive</code>:<ul><li>Đặt chính sách mặc định: chặn kết nối vào (<code>ufw default deny incoming</code>) và cho phép kết nối ra (<code>ufw default allow outgoing</code>).</li><li>Mở cổng SSH (<code>ufw allow OpenSSH</code>, hoặc <code>ufw allow 22/tcp</code>, hoặc <code>ufw allow 22</code>) <b>TRƯỚC</b> khi bật tường lửa.</li><li>Mở cổng HTTP (<code>ufw allow 'Nginx HTTP'</code>, hoặc <code>ufw allow 80/tcp</code>, hoặc <code>ufw allow 80</code>). Tuyệt đối <b>không</b> mở cổng <code>8080</code> vì ứng dụng chỉ lắng nghe trên <code>127.0.0.1:8080</code>.</li><li>Bật tường lửa không cần xác nhận (<code>ufw --force enable</code>).</li><li>In đúng một dòng <code>DA_CAU_HINH</code> và thoát <code>0</code>.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the existing simulated firewall status first.|||Kiểm tra `if ufw status | grep -q '^Status: active'; then ...` ở đầu script để đạt tính luỹ đẳng.",
+        "Allow the SSH service before enabling the rules.|||Trên VPS thật, luôn đặt `ufw allow OpenSSH` trước `ufw --force enable`, nếu không bạn sẽ tự cắt đứt kết nối SSH của chính mình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-161-write-an-idempotent-ufw-firewall-sc.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bin\ncat > bin/ufw <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\nSTATE_DIR=\"${UFW_STATE_DIR:-./ufw-state}\"\nmkdir -p \"$STATE_DIR\"\ncase \"${1:-}\" in\n  status)\n    if [ -f \"$STATE_DIR/active\" ]; then\n      out=\"Status: active\n\"\n      if [ -f \"$STATE_DIR/rules\" ]; then\n        rules=$(cat \"$STATE_DIR/rules\")\n        if [ -n \"$rules\" ]; then\n          out=\"${out}${rules}\n\"\n        fi\n      fi\n      printf '%s' \"$out\"\n    else\n      printf 'Status: inactive\\n'\n    fi\n    ;;\n  default)\n    shift\n    printf 'default %s\\n' \"$*\" >> \"$STATE_DIR/log\"\n    ;;\n  allow)\n    shift\n    printf 'allow %s\\n' \"$*\" >> \"$STATE_DIR/log\"\n    printf 'ALLOW %s\\n' \"$*\" >> \"$STATE_DIR/rules\"\n    ;;\n  --force)\n    if [ \"${2:-}\" = \"enable\" ]; then\n      printf 'enable\\n' >> \"$STATE_DIR/log\"\n      : > \"$STATE_DIR/active\"\n    else\n      echo \"Tham số không hợp lệ: $*\" >&2\n      exit 1\n    fi\n    ;;\n  enable)\n    printf 'enable\\n' >> \"$STATE_DIR/log\"\n    : > \"$STATE_DIR/active\"\n    ;;\n  *)\n    echo \"Lệnh ufw giả lập không hỗ trợ: $*\" >&2\n    exit 1\n    ;;\nesac\nEOF\nchmod 755 bin/ufw\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-161-write-an-idempotent-ufw-firewall-sc.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nTMP=$(mktemp -d ./kiem5.XXXXXX)\ntrap 'rm -rf \"$TMP\"' EXIT\nloi=0\n\n# Bộ kiểm thử 1: máy mới chưa bật tường lửa (tên thư mục trạng thái có dấu cách)\nS1=\"$TMP/may moi\"\nout1=$(PATH=\"$PWD/bin:$PATH\" UFW_STATE_DIR=\"$S1\" bash bai.sh 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi khi cấu hình tường lửa lần đầu.\"\n  exit 1\n}\nif [ \"$out1\" != \"DA_CAU_HINH\" ]; then\n  echo \"Lần chạy đầu trên tường lửa đang tắt phải in DA_CAU_HINH.\"\n  loi=1\nfi\nif [ ! -f \"$S1/active\" ] || [ ! -f \"$S1/log\" ]; then\n  echo \"bai.sh chưa bật tường lửa ufw.\"\n  loi=1\nfi\nif ! grep -qxF 'default deny incoming' \"$S1/log\"; then\n  echo \"Thiếu lệnh đặt mặc định chặn kết nối vào (ufw default deny incoming).\"\n  loi=1\nfi\nif ! grep -qxF 'default allow outgoing' \"$S1/log\"; then\n  echo \"Thiếu lệnh đặt mặc định cho phép kết nối ra (ufw default allow outgoing).\"\n  loi=1\nfi\nif grep -q '8080' \"$S1/log\"; then\n  echo \"Không được mở cổng 8080 ra ngoài tường lửa.\"\n  loi=1\nfi\n\nen_line=$(awk '$0==\"enable\"{print NR; exit}' \"$S1/log\")\nssh_line=$(awk '$0==\"allow OpenSSH\" || $0==\"allow 22/tcp\" || $0==\"allow 22\"{print NR; exit}' \"$S1/log\")\nhttp_line=$(awk '$0==\"allow Nginx HTTP\" || $0==\"allow 80/tcp\" || $0==\"allow 80\"{print NR; exit}' \"$S1/log\")\n\nif [ -z \"$ssh_line\" ]; then\n  echo \"Chưa mở cổng SSH (OpenSSH hoặc 22/tcp).\"\n  loi=1\nelif [ -n \"$en_line\" ] && [ \"$ssh_line\" -gt \"$en_line\" ]; then\n  echo \"Phải mở cổng SSH TRƯỚC khi bật tường lửa (ufw enable).\"\n  loi=1\nfi\nif [ -z \"$http_line\" ]; then\n  echo \"Chưa mở cổng HTTP (Nginx HTTP hoặc 80/tcp).\"\n  loi=1\nfi\n\n# Bộ kiểm thử 2: chạy lần thứ hai phải luỹ đẳng\nn1=$(wc -l < \"$S1/log\" | tr -d ' ')\nout2=$(PATH=\"$PWD/bin:$PATH\" UFW_STATE_DIR=\"$S1\" bash bai.sh 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi ở lần chạy thứ hai.\"\n  exit 1\n}\nif [ \"$out2\" != \"DA_BAT\" ]; then\n  echo \"Khi ufw đã bật sẵn, bai.sh phải in DA_BAT.\"\n  loi=1\nfi\nn2=$(wc -l < \"$S1/log\" | tr -d ' ')\nif [ \"$n2\" != \"$n1\" ]; then\n  echo \"bai.sh vẫn chạy thêm lệnh thay đổi tường lửa dù ufw đã bật sẵn.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 3: máy đã bật tường lửa từ trước\nS2=\"$TMP/da bat\"\nmkdir -p \"$S2\"\n: > \"$S2/active\"\nout3=$(PATH=\"$PWD/bin:$PATH\" UFW_STATE_DIR=\"$S2\" bash bai.sh 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi khi kiểm tra máy đã bật ufw sẵn.\"\n  exit 1\n}\nif [ \"$out3\" != \"DA_BAT\" ] || [ -f \"$S2/log\" ]; then\n  echo \"Trên máy đã bật ufw sẵn, bai.sh phải in DA_BAT và không sửa luật.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif ufw status | grep -q '^Status: active'; then\n  echo \"DA_BAT\"\n  exit 0\nfi\n\n# Chặn mặc định, mở SSH trước rồi mới bật tường lửa để không tự khoá mình\nufw default deny incoming >/dev/null\nufw default allow outgoing >/dev/null\nufw allow OpenSSH >/dev/null\nufw allow 'Nginx HTTP' >/dev/null\nufw --force enable >/dev/null\necho \"DA_CAU_HINH\"\nEOF\nchmod 755 bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Reapplying an active configuration should be a no-op. The access rule must precede activation to avoid lockout.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif ufw status | grep -q '^Status: active'; then\n  echo \"DA_BAT\"\n  exit 0\nfi\n\nufw default deny incoming &gt;/dev/null\nufw default allow outgoing &gt;/dev/null\nufw allow OpenSSH &gt;/dev/null\nufw allow 'Nginx HTTP' &gt;/dev/null\nufw --force enable &gt;/dev/null\necho \"DA_CAU_HINH\"\nEOF\nchmod 755 bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Cấu hình tường lửa VPS có hai nguyên tắc sống còn: đặt <code>default deny incoming</code> và mở SSH <b>trước</b> khi gọi <code>ufw --force enable</code> (nếu đảo ngược sẽ tự cắt kết nối SSH của chính mình), đồng thời chỉ mở cổng 80 cho nginx chứ không mở cổng 8080 của ứng dụng nội bộ. Kiểm tra <code>ufw status</code> trước khi chạy giúp script luỹ đẳng khi chạy lại nhiều lần.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif ufw status | grep -q '^Status: active'; then\n  echo \"DA_BAT\"\n  exit 0\nfi\n\n# Chặn mặc định, mở SSH trước rồi mới bật tường lửa để không tự khoá mình\nufw default deny incoming &gt;/dev/null\nufw default allow outgoing &gt;/dev/null\nufw allow OpenSSH &gt;/dev/null\nufw allow 'Nginx HTTP' &gt;/dev/null\nufw --force enable &gt;/dev/null\necho \"DA_CAU_HINH\"\nEOF\nchmod 755 bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.1 Quiet grep and pipefail",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "set",
+        "python3",
+        "grep",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>set -o pipefail\ngen() { python3 -c 'import signal,sys; signal.signal(signal.SIGPIPE,signal.SIG_DFL); sys.stdout.write(\"ok\\n\"); sys.stdout.flush(); sys.stdout.write((\"x\"*80+\"\\n\")*20000)'; }\ngen | grep -qx 'ok'; echo \"q=$?\"\ngen | grep -x 'ok' &gt;/dev/null; echo \"devnull=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>set -o pipefail\ngen() { python3 -c 'import signal,sys; signal.signal(signal.SIGPIPE,signal.SIG_DFL); sys.stdout.write(\"ok\\n\"); sys.stdout.flush(); sys.stdout.write((\"x\"*80+\"\\n\")*20000)'; }\ngen | grep -qx 'ok'; echo \"q=$?\"\ngen | grep -x 'ok' &gt;/dev/null; echo \"devnull=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.1 Quiet grep and pipefail\n\nAnswer in the answer panel (no code needed).\n\n1. With set -o pipefail enabled, gen prints ok first followed by 20,000 more lines. What exit codes do the two pipelines produce?Bật set -o pipefail, hàm gen in dòng ok ở đầu rồi in tiếp 20.000 dòng nữa. Hai ống dẫn dùng grep -qx và grep -x ... >/dev/null cho mã thoát nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nq=141\ndevnull=0\n\nQuiet grep stops after the match and the writer can receive SIGPIPE. Reading the whole stream avoids that early closure.\n\n`grep -qx` thoát ngay khi khớp dòng đầu tiên và đóng ống dẫn, khiến `gen` đang ghi phần dữ liệu lớn phía sau nhận tín hiệu `SIGPIPE` và chết với mã `128 + 13 = 141`; dưới `pipefail`, cả ống dẫn mang mã `141`. Ngược lại, `grep -x 'ok' >/dev/null` đọc hết toàn bộ đầu vào tới EOF nên cả hai lệnh đều thoát `0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>q=141\ndevnull=0</pre><p>Quiet grep stops after the match and the writer can receive SIGPIPE. Reading the whole stream avoids that early closure.</p>",
+      "solutionExplanationHtmlVi": "<pre>q=141\ndevnull=0</pre><p><code>grep -qx</code> thoát ngay khi khớp dòng đầu tiên và đóng ống dẫn, khiến <code>gen</code> đang ghi phần dữ liệu lớn phía sau nhận tín hiệu <code>SIGPIPE</code> và chết với mã <code>128 + 13 = 141</code>; dưới <code>pipefail</code>, cả ống dẫn mang mã <code>141</code>. Ngược lại, <code>grep -x 'ok' &gt;/dev/null</code> đọc hết toàn bộ đầu vào tới EOF nên cả hai lệnh đều thoát <code>0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>With <code>set -o pipefail</code> enabled, <code>gen</code> prints <code>ok</code> first followed by 20,000 more lines. What exit codes do the two pipelines produce?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bật <code>set -o pipefail</code>, hàm <code>gen</code> in dòng <code>ok</code> ở đầu rồi in tiếp 20.000 dòng nữa. Hai ống dẫn dùng <code>grep -qx</code> và <code>grep -x ... &gt;/dev/null</code> cho mã thoát nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>q=141\ndevnull=141</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>q=1\ndevnull=0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>q=0\ndevnull=0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>q=141\ndevnull=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Quiet grep stops after the match and the writer can receive SIGPIPE. Reading the whole stream avoids that early closure.</p><p><i>VI: <code>grep -qx</code> thoát ngay khi khớp dòng đầu tiên và đóng ống dẫn, khiến <code>gen</code> đang ghi phần dữ liệu lớn phía sau nhận tín hiệu <code>SIGPIPE</code> và chết với mã <code>128 + 13 = 141</code>; dưới <code>pipefail</code>, cả ống dẫn mang mã <code>141</code>. Ngược lại, <code>grep -x 'ok' &gt;/dev/null</code> đọc hết toàn bộ đầu vào tới EOF nên cả hai lệnh đều thoát <code>0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.1 Write a mini bootstrap.sh that reports 0 changes on a second run",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-1-dung-may"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The team building the <code>datlich</code> booking app needs an idempotent setup script <code>bai.sh</code> that provisions a target VPS directory passed on the command line, so running it a second time reports <code>0</code> changes.</p><p>Usage:</p><pre>bash bai.sh &lt;vps-dir&gt; &lt;pubkey-file&gt; &lt;repo-dir&gt;</pre><p>The current directory already includes <code>repo/</code> (<code>ops/deploy.sh</code> and <code>he-thong/</code> config files), <code>khoa-deploy.pub</code>, and a sudoers validator <code>./bin/kiem-tra-sudoers &lt;file&gt;</code> (simulating <code>visudo -cqf</code>).</p><p>Requirements for <code>bai.sh</code>:</p><ol><li>Validate 3 arguments, readable non-empty <code>&lt;pubkey-file&gt;</code>, and existing <code>&lt;repo-dir&gt;</code>; on failure print an error to stderr and exit non-zero.</li><li>Track a change counter starting at <code>0</code>, incrementing by <code>1</code> only when a step actually creates or modifies something.</li><li><b>Directories and modes</b> (create or fix mode only if needed; each created/fixed directory counts as <code>1</code> change):<ul><li><code>&lt;vps&gt;/opt/datlich/ops</code> (<code>755</code>)</li><li><code>&lt;vps&gt;/etc/datlich</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/etc/systemd/system</code> (<code>755</code>)</li><li><code>&lt;vps&gt;/etc/ssh/sshd_config.d</code> (<code>755</code>)</li><li><code>&lt;vps&gt;/etc/sudoers.d</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/var/lib/datlich</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/var/log/datlich</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/home/deploy/.ssh</code> (<code>700</code>)</li></ul></li><li><b>Secrets <code>.env</code> file (create ONCE, never overwrite)</b>:<ul><li><code>&lt;vps&gt;/etc/datlich/datlich.env</code>: if missing, create with mode <code>640</code>, containing these 3 lines, and count <code>1</code> change:<pre>     PORT=8080\n     DB_PATH=/var/lib/datlich/datlich.db\n     ACCESS_LOG=/var/log/datlich/access.log</pre></li><li>If it already exists, keep its contents untouched and count <code>0</code> changes.</li></ul></li><li><b>Install files only when content differs (<code>cmp -s</code> + <code>install -m</code>)</b>:<ul><li><code>&lt;repo&gt;/ops/deploy.sh</code> -&gt; <code>&lt;vps&gt;/opt/datlich/ops/deploy.sh</code> (<code>755</code>)</li><li><code>&lt;repo&gt;/he-thong/datlich.service</code> -&gt; <code>&lt;vps&gt;/etc/systemd/system/datlich.service</code> (<code>644</code>)</li><li><code>&lt;repo&gt;/he-thong/01-datlich-ssh.conf</code> -&gt; <code>&lt;vps&gt;/etc/ssh/sshd_config.d/01-datlich-ssh.conf</code> (<code>644</code>)</li><li><code>&lt;repo&gt;/he-thong/sudoers-datlich</code> -&gt; <code>&lt;vps&gt;/etc/sudoers.d/datlich</code> (<code>440</code>). Whenever the target is missing or differs, run <code>./bin/kiem-tra-sudoers \"&lt;repo&gt;/he-thong/sudoers-datlich\"</code> <b>first</b>; if validation fails, exit non-zero without installing it.</li><li>Each installed/updated file counts as <code>1</code> change. Whenever <code>datlich.service</code> actually changed, append one line <code>daemon-reload</code> to <code>&lt;vps&gt;/var/log/datlich/actions.log</code>.</li></ul></li><li><b>Idempotent SSH key (<code>grep -qxF</code>)</b>:<ul><li>Append <code>&lt;pubkey-file&gt;</code> to <code>&lt;vps&gt;/home/deploy/.ssh/authorized_keys</code> only if the exact line is absent (count <code>1</code> change if added). Always ensure mode <code>600</code>.</li></ul></li><li>Print the final line to stdout in the exact format: <code>Xong: &lt;N&gt; thay đổi.</code> (e.g. <code>Xong: 0 thay đổi.</code>).</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm làm ứng dụng đặt lịch <code>datlich</code> cần một script <code>bai.sh</code> dựng toàn bộ cấu trúc máy chủ vào một thư mục gốc VPS truyền từ tham số, sao cho có thể chạy thử nhiều lần và lần thứ hai báo đúng <code>0 thay đổi</code>.</p><p>Cú pháp gọi:</p><pre>bash bai.sh &lt;thu-muc-vps&gt; &lt;file-khoa-pub&gt; &lt;thu-muc-repo&gt;</pre><p>Trong thư mục hiện tại đã có sẵn <code>repo/</code> (chứa <code>ops/deploy.sh</code> và các tệp trong <code>he-thong/</code>), <code>khoa-deploy.pub</code>, và trình kiểm tra cú pháp sudoers <code>./bin/kiem-tra-sudoers &lt;file&gt;</code> (mô phỏng <code>visudo -cqf</code>).</p><p>Yêu cầu của <code>bai.sh</code>:</p><ol><li>Kiểm tra đủ 3 tham số, <code>&lt;file-khoa-pub&gt;</code> đọc được và không rỗng, <code>&lt;thu-muc-repo&gt;</code> là thư mục tồn tại; nếu sai thì in lỗi ra stderr và thoát khác <code>0</code>.</li><li>Dùng biến đếm số thay đổi (bắt đầu từ <code>0</code>), chỉ tăng thêm <code>1</code> khi thực sự tạo mới hoặc thay đổi tệp/thư mục.</li><li><b>Thư mục và quyền</b> (tạo mới hoặc sửa quyền nếu chưa đúng; mỗi thư mục cần tạo/sửa tính <code>1</code> thay đổi):<ul><li><code>&lt;vps&gt;/opt/datlich/ops</code> (<code>755</code>)</li><li><code>&lt;vps&gt;/etc/datlich</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/etc/systemd/system</code> (<code>755</code>)</li><li><code>&lt;vps&gt;/etc/ssh/sshd_config.d</code> (<code>755</code>)</li><li><code>&lt;vps&gt;/etc/sudoers.d</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/var/lib/datlich</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/var/log/datlich</code> (<code>750</code>)</li><li><code>&lt;vps&gt;/home/deploy/.ssh</code> (<code>700</code>)</li></ul></li><li><b>Tệp bí mật <code>.env</code> (tạo MỘT lần, không bao giờ ghi đè)</b>:<ul><li><code>&lt;vps&gt;/etc/datlich/datlich.env</code>: nếu chưa tồn tại thì tạo với quyền <code>640</code>, nội dung đúng 3 dòng sau và tính <code>1</code> thay đổi:<pre>     PORT=8080\n     DB_PATH=/var/lib/datlich/datlich.db\n     ACCESS_LOG=/var/log/datlich/access.log</pre></li><li>Nếu tệp đã tồn tại thì giữ nguyên nội dung (không ghi đè bí mật sửa tay, không tăng số thay đổi).</li></ul></li><li><b>Cài tệp chỉ khi nội dung khác (<code>cmp -s</code> + <code>install -m</code>)</b>:<ul><li><code>&lt;repo&gt;/ops/deploy.sh</code> → <code>&lt;vps&gt;/opt/datlich/ops/deploy.sh</code> (quyền <code>755</code>)</li><li><code>&lt;repo&gt;/he-thong/datlich.service</code> → <code>&lt;vps&gt;/etc/systemd/system/datlich.service</code> (quyền <code>644</code>)</li><li><code>&lt;repo&gt;/he-thong/01-datlich-ssh.conf</code> → <code>&lt;vps&gt;/etc/ssh/sshd_config.d/01-datlich-ssh.conf</code> (quyền <code>644</code>)</li><li><code>&lt;repo&gt;/he-thong/sudoers-datlich</code> → <code>&lt;vps&gt;/etc/sudoers.d/datlich</code> (quyền <code>440</code>). Khi tệp đích chưa có hoặc khác nguồn, <b>phải chạy</b> <code>./bin/kiem-tra-sudoers \"&lt;repo&gt;/he-thong/sudoers-datlich\"</code> trước; nếu kiểm tra thất bại thì dừng script với mã thoát khác <code>0</code> và không cài tệp hỏng.</li><li>Mỗi tệp vừa cài mới/ghi lại tính <code>1</code> thay đổi. Riêng khi <code>datlich.service</code> vừa thay đổi, ghi thêm một dòng <code>daemon-reload</code> vào <code>&lt;vps&gt;/var/log/datlich/actions.log</code>.</li></ul></li><li><b>Khoá SSH luỹ đẳng (<code>grep -qxF</code>)</b>:<ul><li>Thêm dòng khoá trong <code>&lt;file-khoa-pub&gt;</code> vào <code>&lt;vps&gt;/home/deploy/.ssh/authorized_keys</code> nếu chưa có nguyên dòng (tính <code>1</code> thay đổi nếu thêm mới). Đảm bảo quyền tệp là <code>600</code>.</li></ul></li><li>In dòng cuối cùng ra stdout đúng định dạng: <code>Xong: &lt;N&gt; thay đổi.</code> (ví dụ <code>Xong: 0 thay đổi.</code>).</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare existing state before making each change.|||Viết hai hàm phụ `thu_muc` (kiểm tra quyền hiện tại trước khi `install -d -m`) và `cai` (dùng `cmp -s` trước khi `install -m`, trả mã `0` nếu vừa ghi và `1` nếu đã giống).",
+        "Use portable mode checks and conditional calls.|||Kiểm tra quyền thư mục tương thích cả Mac và Linux bằng `ls -ld \"$1\" | awk '{print substr($1, 1, 10)}'`, và luôn đặt `if cai ...; then ...; fi` để an toàn dưới `set -e`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-161-write-a-mini-bootstrapsh-that-repor.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bin repo/ops repo/he-thong\ncat > bin/kiem-tra-sudoers <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n[ $# -eq 1 ] && [ -r \"$1\" ] && [ -s \"$1\" ] || exit 1\nif grep -q 'SYNTAX_ERROR' \"$1\"; then\n  echo \"Lỗi cú pháp sudoers trong $1\" >&2\n  exit 1\nfi\nexit 0\nEOF\nchmod 755 bin/kiem-tra-sudoers\n\ncat > repo/ops/deploy.sh <<'EOF'\n#!/usr/bin/env bash\necho \"deploy datlich\"\nEOF\nchmod 644 repo/ops/deploy.sh\n\ncat > repo/he-thong/datlich.service <<'EOF'\n[Unit]\nDescription=Dich vu datlich\n[Service]\nExecStart=/usr/bin/python3 /opt/datlich/current/app.py\nEOF\n\ncat > repo/he-thong/01-datlich-ssh.conf <<'EOF'\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\nAllowUsers deploy\nEOF\n\ncat > repo/he-thong/sudoers-datlich <<'EOF'\ndeploy ALL=(root) NOPASSWD: /opt/datlich/ops/deploy.sh\nEOF\n\nprintf 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI+DatLich/Key01 deploy@datlich\\n' > khoa-deploy.pub\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-161-write-a-mini-bootstrapsh-that-repor.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nTMP=$(mktemp -d ./kiem6.XXXXXX)\ntrap 'rm -rf \"$TMP\"' EXIT\nloi=0\n\n# Bộ kiểm thử 1: dựng mới hoàn toàn với tên đường dẫn có dấu cách\nV1=\"$TMP/vps thu 1\"\nR1=\"$TMP/repo du an\"\nK1=\"$TMP/khoa moi.pub\"\ncp -R repo \"$R1\"\ncp khoa-deploy.pub \"$K1\"\n\nout1=$(bash bai.sh \"$V1\" \"$K1\" \"$R1\" 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi ở lần chạy đầu tiên (đường dẫn có dấu cách).\"\n  exit 1\n}\nlast1=$(printf '%s\\n' \"$out1\" | tail -n 1)\nif ! printf '%s\\n' \"$last1\" | grep -qE '^Xong: [1-9][0-9]* thay đổi\\.$'; then\n  echo \"Dòng cuối lần chạy đầu phải có dạng 'Xong: <N> thay đổi.' với N > 0.\"\n  loi=1\nfi\n\nkiem_quyen() {\n  local p=$1 mong=$2 loai=$3\n  if [ \"$loai\" = \"d\" ] && [ ! -d \"$p\" ]; then\n    echo \"Thiếu thư mục cần tạo: $p.\"\n    loi=1; return\n  fi\n  if [ \"$loai\" = \"f\" ] && [ ! -f \"$p\" ]; then\n    echo \"Thiếu tệp cần cài: $p.\"\n    loi=1; return\n  fi\n  local q\n  q=$(ls -ld \"$p\" | awk '{print substr($1, 1, 10)}')\n  if [ \"$q\" != \"$mong\" ]; then\n    echo \"Sai quyền tại $p (cần $mong, hiện tại $q).\"\n    loi=1\n  fi\n}\n\nkiem_quyen \"$V1/opt/datlich/ops\"       \"drwxr-xr-x\" d\nkiem_quyen \"$V1/etc/datlich\"           \"drwxr-x---\" d\nkiem_quyen \"$V1/etc/systemd/system\"    \"drwxr-xr-x\" d\nkiem_quyen \"$V1/etc/ssh/sshd_config.d\" \"drwxr-xr-x\" d\nkiem_quyen \"$V1/etc/sudoers.d\"         \"drwxr-x---\" d\nkiem_quyen \"$V1/var/lib/datlich\"       \"drwxr-x---\" d\nkiem_quyen \"$V1/var/log/datlich\"       \"drwxr-x---\" d\nkiem_quyen \"$V1/home/deploy/.ssh\"      \"drwx------\" d\n\nkiem_quyen \"$V1/etc/datlich/datlich.env\"            \"-rw-r-----\" f\nkiem_quyen \"$V1/opt/datlich/ops/deploy.sh\"          \"-rwxr-xr-x\" f\nkiem_quyen \"$V1/etc/systemd/system/datlich.service\" \"-rw-r--r--\" f\nkiem_quyen \"$V1/etc/ssh/sshd_config.d/01-datlich-ssh.conf\" \"-rw-r--r--\" f\nkiem_quyen \"$V1/etc/sudoers.d/datlich\"              \"-r--r-----\" f\nkiem_quyen \"$V1/home/deploy/.ssh/authorized_keys\"   \"-rw-------\" f\n\nif [ -f \"$V1/etc/datlich/datlich.env\" ]; then\n  if ! grep -qxF 'PORT=8080' \"$V1/etc/datlich/datlich.env\" || ! grep -qxF 'DB_PATH=/var/lib/datlich/datlich.db' \"$V1/etc/datlich/datlich.env\" || ! grep -qxF 'ACCESS_LOG=/var/log/datlich/access.log' \"$V1/etc/datlich/datlich.env\"; then\n    echo \"Nội dung tệp datlich.env chưa đủ 3 biến cấu hình yêu cầu.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f \"$V1/var/log/datlich/actions.log\" ] || [ \"$(wc -l < \"$V1/var/log/datlich/actions.log\" | tr -d ' ')\" != \"1\" ] || ! grep -qxF 'daemon-reload' \"$V1/var/log/datlich/actions.log\"; then\n  echo \"Khi datlich.service mới cài phải ghi đúng 1 dòng daemon-reload vào actions.log.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 2: thêm bí mật tay vào .env và chạy lại lần 2 -> phải báo 0 thay đổi\nprintf 'SECRET_KEY=bi-mat-sua-tay\\n' >> \"$V1/etc/datlich/datlich.env\"\nout2=$(bash bai.sh \"$V1\" \"$K1\" \"$R1\" 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi ở lần chạy thứ hai.\"\n  exit 1\n}\nlast2=$(printf '%s\\n' \"$out2\" | tail -n 1)\nif [ \"$last2\" != \"Xong: 0 thay đổi.\" ]; then\n  echo \"Lần chạy thứ hai khi chưa có gì đổi phải kết thúc bằng 'Xong: 0 thay đổi.'.\"\n  loi=1\nfi\nif ! grep -qxF 'SECRET_KEY=bi-mat-sua-tay' \"$V1/etc/datlich/datlich.env\"; then\n  echo \"Lần chạy thứ hai đã ghi đè làm mất bí mật trong datlich.env.\"\n  loi=1\nfi\nif [ \"$(wc -l < \"$V1/home/deploy/.ssh/authorized_keys\" | tr -d ' ')\" != \"1\" ]; then\n  echo \"Lần chạy thứ hai đã thêm dòng khoá SSH bị trùng.\"\n  loi=1\nfi\nif [ \"$(wc -l < \"$V1/var/log/datlich/actions.log\" | tr -d ' ')\" != \"1\" ]; then\n  echo \"Lần chạy thứ hai không được ghi thêm daemon-reload khi datlich.service không đổi.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 3: chỉ sửa datlich.service -> lần 3 phải báo 1 thay đổi và thêm 1 daemon-reload\nprintf '# ban-moi\\n' >> \"$R1/he-thong/datlich.service\"\nout3=$(bash bai.sh \"$V1\" \"$K1\" \"$R1\" 2>/dev/null) || {\n  echo \"bai.sh thoát lỗi khi cập nhật datlich.service.\"\n  exit 1\n}\nlast3=$(printf '%s\\n' \"$out3\" | tail -n 1)\nif [ \"$last3\" != \"Xong: 1 thay đổi.\" ]; then\n  echo \"Khi chỉ sửa datlich.service, kết quả phải là 'Xong: 1 thay đổi.'.\"\n  loi=1\nfi\nif [ \"$(wc -l < \"$V1/var/log/datlich/actions.log\" | tr -d ' ')\" != \"2\" ]; then\n  echo \"Khi datlich.service thay đổi phải ghi thêm 1 dòng daemon-reload vào actions.log.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 4: tệp sudoers lỗi cú pháp phải bị chặn trước khi cài\nR2=\"$TMP/repo-loi\"\ncp -R repo \"$R2\"\nprintf 'SYNTAX_ERROR\\n' >> \"$R2/he-thong/sudoers-datlich\"\nif bash bai.sh \"$TMP/vps-loi\" \"$K1\" \"$R2\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi sudoers-datlich có lỗi cú pháp.\"\n  loi=1\nfi\nif [ -f \"$TMP/vps-loi/etc/sudoers.d/datlich\" ]; then\n  echo \"Đã cài tệp sudoers bị lỗi cú pháp vào etc/sudoers.d/datlich.\"\n  loi=1\nfi\n\n# Bộ kiểm thử 5: thiếu tham số và tệp khoá rỗng\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  loi=1\nfi\n: > \"$TMP/khoa-rong.pub\"\nif bash bai.sh \"$TMP/vps-rong\" \"$TMP/khoa-rong.pub\" \"$R1\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi tệp khoá rỗng.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 3 ]; then\n  echo \"Cách dùng: bai.sh <thu-muc-vps> <file-khoa-pub> <thu-muc-repo>\" >&2\n  exit 2\nfi\n\nVPS=$1\nKHOA=$2\nREPO=$3\nHT=\"$REPO/he-thong\"\n\nif [ ! -r \"$KHOA\" ] || [ ! -s \"$KHOA\" ]; then\n  echo \"Không đọc được hoặc tệp khoá rỗng: $KHOA\" >&2\n  exit 2\nfi\nif [ ! -d \"$REPO\" ]; then\n  echo \"Không tìm thấy thư mục repo: $REPO\" >&2\n  exit 2\nfi\n\nDOI=0\n\nquyen_chu() {\n  case \"$1\" in\n    755) echo \"drwxr-xr-x\" ;;\n    750) echo \"drwxr-x---\" ;;\n    700) echo \"drwx------\" ;;\n  esac\n}\n\n# Chỉ tạo/sửa thư mục và tăng biến đếm khi trạng thái chưa đúng\nthu_muc() {\n  local hien=\"\"\n  if [ -d \"$1\" ]; then\n    hien=$(ls -ld \"$1\" | awk '{print substr($1, 1, 10)}')\n  fi\n  if [ \"$hien\" = \"$(quyen_chu \"$2\")\" ]; then\n    return 0\n  fi\n  install -d -m \"$2\" \"$1\"\n  DOI=$((DOI + 1))\n}\n\n# Trả 0 nếu vừa cài mới/ghi lại; trả 1 nếu nội dung đã giống hệt\ncai() {\n  if cmp -s \"$1\" \"$2\" 2>/dev/null; then\n    return 1\n  fi\n  install -m \"$3\" \"$1\" \"$2\"\n  DOI=$((DOI + 1))\n  return 0\n}\n\n# 1. Thư mục và quyền\nthu_muc \"$VPS/opt/datlich/ops\"       755\nthu_muc \"$VPS/etc/datlich\"           750\nthu_muc \"$VPS/etc/systemd/system\"    755\nthu_muc \"$VPS/etc/ssh/sshd_config.d\" 755\nthu_muc \"$VPS/etc/sudoers.d\"         750\nthu_muc \"$VPS/var/lib/datlich\"       750\nthu_muc \"$VPS/var/log/datlich\"       750\nthu_muc \"$VPS/home/deploy/.ssh\"      700\n\n# 2. Tệp .env tạo đúng một lần, không ghi đè bí mật\nENV_FILE=\"$VPS/etc/datlich/datlich.env\"\nif [ ! -f \"$ENV_FILE\" ]; then\n  cat > \"$ENV_FILE\" <<'ENVEOF'\nPORT=8080\nDB_PATH=/var/lib/datlich/datlich.db\nACCESS_LOG=/var/log/datlich/access.log\nENVEOF\n  chmod 640 \"$ENV_FILE\"\n  DOI=$((DOI + 1))\nfi\n\n# 3. Cài cấu hình chỉ khi nội dung khác\ncai \"$REPO/ops/deploy.sh\" \"$VPS/opt/datlich/ops/deploy.sh\" 755 || true\nif cai \"$HT/datlich.service\" \"$VPS/etc/systemd/system/datlich.service\" 644; then\n  printf 'daemon-reload\\n' >> \"$VPS/var/log/datlich/actions.log\"\nfi\ncai \"$HT/01-datlich-ssh.conf\" \"$VPS/etc/ssh/sshd_config.d/01-datlich-ssh.conf\" 644 || true\n\n# Kiểm tra cú pháp sudoers trước khi cài\nif ! cmp -s \"$HT/sudoers-datlich\" \"$VPS/etc/sudoers.d/datlich\" 2>/dev/null; then\n  ./bin/kiem-tra-sudoers \"$HT/sudoers-datlich\"\n  cai \"$HT/sudoers-datlich\" \"$VPS/etc/sudoers.d/datlich\" 440 || true\nfi\n\n# 4. Khoá SSH luỹ đẳng\nAK=\"$VPS/home/deploy/.ssh/authorized_keys\"\nLINE=$(cat \"$KHOA\")\nif [ ! -f \"$AK\" ] || ! grep -qxF -e \"$LINE\" \"$AK\"; then\n  printf '%s\\n' \"$LINE\" >> \"$AK\"\n  DOI=$((DOI + 1))\nfi\nchmod 600 \"$AK\"\n\necho \"Xong: $DOI thay đổi.\"\nEOF\nchmod 755 bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Idempotence requires reporting real changes only. A second execution should find the desired state already present.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif [ $# -lt 3 ]; then\n  echo \"Cách dùng: bai.sh &lt;thu-muc-vps&gt; &lt;file-khoa-pub&gt; &lt;thu-muc-repo&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nVPS=$1\nKHOA=$2\nREPO=$3\nHT=\"$REPO/he-thong\"\n\nif [ ! -r \"$KHOA\" ] || [ ! -s \"$KHOA\" ]; then\n  echo \"Không đọc được hoặc tệp khoá rỗng: $KHOA\" &gt;&amp;2\n  exit 2\nfi\nif [ ! -d \"$REPO\" ]; then\n  echo \"Không tìm thấy thư mục repo: $REPO\" &gt;&amp;2\n  exit 2\nfi\n\nDOI=0\n\nquyen_chu() {\n  case \"$1\" in\n    755) echo \"drwxr-xr-x\" ;;\n    750) echo \"drwxr-x---\" ;;\n    700) echo \"drwx------\" ;;\n  esac\n}\n\nthu_muc() {\n  local hien=\"\"\n  if [ -d \"$1\" ]; then\n    hien=$(ls -ld \"$1\" | awk '{print substr($1, 1, 10)}')\n  fi\n  if [ \"$hien\" = \"$(quyen_chu \"$2\")\" ]; then\n    return 0\n  fi\n  install -d -m \"$2\" \"$1\"\n  DOI=$((DOI + 1))\n}\n\ncai() {\n  if cmp -s \"$1\" \"$2\" 2&gt;/dev/null; then\n    return 1\n  fi\n  install -m \"$3\" \"$1\" \"$2\"\n  DOI=$((DOI + 1))\n  return 0\n}\n\nthu_muc \"$VPS/opt/datlich/ops\"       755\nthu_muc \"$VPS/etc/datlich\"           750\nthu_muc \"$VPS/etc/systemd/system\"    755\nthu_muc \"$VPS/etc/ssh/sshd_config.d\" 755\nthu_muc \"$VPS/etc/sudoers.d\"         750\nthu_muc \"$VPS/var/lib/datlich\"       750\nthu_muc \"$VPS/var/log/datlich\"       750\nthu_muc \"$VPS/home/deploy/.ssh\"      700\n\nENV_FILE=\"$VPS/etc/datlich/datlich.env\"\nif [ ! -f \"$ENV_FILE\" ]; then\n  cat &gt; \"$ENV_FILE\" &lt;&lt;'ENVEOF'\nPORT=8080\nDB_PATH=/var/lib/datlich/datlich.db\nACCESS_LOG=/var/log/datlich/access.log\nENVEOF\n  chmod 640 \"$ENV_FILE\"\n  DOI=$((DOI + 1))\nfi\n\ncai \"$REPO/ops/deploy.sh\" \"$VPS/opt/datlich/ops/deploy.sh\" 755 || true\nif cai \"$HT/datlich.service\" \"$VPS/etc/systemd/system/datlich.service\" 644; then\n  printf 'daemon-reload\\n' &gt;&gt; \"$VPS/var/log/datlich/actions.log\"\nfi\ncai \"$HT/01-datlich-ssh.conf\" \"$VPS/etc/ssh/sshd_config.d/01-datlich-ssh.conf\" 644 || true\n\nif ! cmp -s \"$HT/sudoers-datlich\" \"$VPS/etc/sudoers.d/datlich\" 2&gt;/dev/null; then\n  ./bin/kiem-tra-sudoers \"$HT/sudoers-datlich\"\n  cai \"$HT/sudoers-datlich\" \"$VPS/etc/sudoers.d/datlich\" 440 || true\nfi\n\nAK=\"$VPS/home/deploy/.ssh/authorized_keys\"\nLINE=$(cat \"$KHOA\")\nif [ ! -f \"$AK\" ] || ! grep -qxF -e \"$LINE\" \"$AK\"; then\n  printf '%s\\n' \"$LINE\" &gt;&gt; \"$AK\"\n  DOI=$((DOI + 1))\nfi\nchmod 600 \"$AK\"\n\necho \"Xong: $DOI thay đổi.\"\nEOF\nchmod 755 bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script dựng máy chuẩn luôn tuân theo nguyên tắc \"kiểm tra trước, hành động sau\": so sánh nội dung bằng <code>cmp -s</code> trước khi <code>install -m</code>, kiểm tra cú pháp sudoers trước khi cài vào <code>sudoers.d</code>, không bao giờ ghi đè tệp <code>.env</code> đã tồn tại, dùng <code>grep -qxF</code> trước khi thêm khoá SSH, và chỉ chạy <code>daemon-reload</code> khi tệp unit thực sự thay đổi. Nhờ vậy lần chạy thứ hai báo <code>Xong: 0 thay đổi.</code> và có thể dùng chính script này để kiểm tra độ lệch cấu hình của máy chủ.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 3 ]; then\n  echo \"Cách dùng: bai.sh &lt;thu-muc-vps&gt; &lt;file-khoa-pub&gt; &lt;thu-muc-repo&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nVPS=$1\nKHOA=$2\nREPO=$3\nHT=\"$REPO/he-thong\"\n\nif [ ! -r \"$KHOA\" ] || [ ! -s \"$KHOA\" ]; then\n  echo \"Không đọc được hoặc tệp khoá rỗng: $KHOA\" &gt;&amp;2\n  exit 2\nfi\nif [ ! -d \"$REPO\" ]; then\n  echo \"Không tìm thấy thư mục repo: $REPO\" &gt;&amp;2\n  exit 2\nfi\n\nDOI=0\n\nquyen_chu() {\n  case \"$1\" in\n    755) echo \"drwxr-xr-x\" ;;\n    750) echo \"drwxr-x---\" ;;\n    700) echo \"drwx------\" ;;\n  esac\n}\n\n# Chỉ tạo/sửa thư mục và tăng biến đếm khi trạng thái chưa đúng\nthu_muc() {\n  local hien=\"\"\n  if [ -d \"$1\" ]; then\n    hien=$(ls -ld \"$1\" | awk '{print substr($1, 1, 10)}')\n  fi\n  if [ \"$hien\" = \"$(quyen_chu \"$2\")\" ]; then\n    return 0\n  fi\n  install -d -m \"$2\" \"$1\"\n  DOI=$((DOI + 1))\n}\n\n# Trả 0 nếu vừa cài mới/ghi lại; trả 1 nếu nội dung đã giống hệt\ncai() {\n  if cmp -s \"$1\" \"$2\" 2&gt;/dev/null; then\n    return 1\n  fi\n  install -m \"$3\" \"$1\" \"$2\"\n  DOI=$((DOI + 1))\n  return 0\n}\n\n# 1. Thư mục và quyền\nthu_muc \"$VPS/opt/datlich/ops\"       755\nthu_muc \"$VPS/etc/datlich\"           750\nthu_muc \"$VPS/etc/systemd/system\"    755\nthu_muc \"$VPS/etc/ssh/sshd_config.d\" 755\nthu_muc \"$VPS/etc/sudoers.d\"         750\nthu_muc \"$VPS/var/lib/datlich\"       750\nthu_muc \"$VPS/var/log/datlich\"       750\nthu_muc \"$VPS/home/deploy/.ssh\"      700\n\n# 2. Tệp .env tạo đúng một lần, không ghi đè bí mật\nENV_FILE=\"$VPS/etc/datlich/datlich.env\"\nif [ ! -f \"$ENV_FILE\" ]; then\n  cat &gt; \"$ENV_FILE\" &lt;&lt;'ENVEOF'\nPORT=8080\nDB_PATH=/var/lib/datlich/datlich.db\nACCESS_LOG=/var/log/datlich/access.log\nENVEOF\n  chmod 640 \"$ENV_FILE\"\n  DOI=$((DOI + 1))\nfi\n\n# 3. Cài cấu hình chỉ khi nội dung khác\ncai \"$REPO/ops/deploy.sh\" \"$VPS/opt/datlich/ops/deploy.sh\" 755 || true\nif cai \"$HT/datlich.service\" \"$VPS/etc/systemd/system/datlich.service\" 644; then\n  printf 'daemon-reload\\n' &gt;&gt; \"$VPS/var/log/datlich/actions.log\"\nfi\ncai \"$HT/01-datlich-ssh.conf\" \"$VPS/etc/ssh/sshd_config.d/01-datlich-ssh.conf\" 644 || true\n\n# Kiểm tra cú pháp sudoers trước khi cài\nif ! cmp -s \"$HT/sudoers-datlich\" \"$VPS/etc/sudoers.d/datlich\" 2&gt;/dev/null; then\n  ./bin/kiem-tra-sudoers \"$HT/sudoers-datlich\"\n  cai \"$HT/sudoers-datlich\" \"$VPS/etc/sudoers.d/datlich\" 440 || true\nfi\n\n# 4. Khoá SSH luỹ đẳng\nAK=\"$VPS/home/deploy/.ssh/authorized_keys\"\nLINE=$(cat \"$KHOA\")\nif [ ! -f \"$AK\" ] || ! grep -qxF -e \"$LINE\" \"$AK\"; then\n  printf '%s\\n' \"$LINE\" &gt;&gt; \"$AK\"\n  DOI=$((DOI + 1))\nfi\nchmod 600 \"$AK\"\n\necho \"Xong: $DOI thay đổi.\"\nEOF\nchmod 755 bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

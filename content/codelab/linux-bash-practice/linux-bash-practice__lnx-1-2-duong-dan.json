@@ -1,0 +1,1197 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-1-2-duong-dan",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-1-2-duong-dan"
+  },
+  "exercises": [
+    {
+      "title": "1.2-1 The same name in two folders",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 3,
+      "points": 10,
+      "concepts": [
+        "absolute path",
+        "relative path",
+        "working directory"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>Your practice folder has two copies of notes.txt. One is in api and the other is in api/src. You are standing in api/src. You want to identify the copy that ls will show for the path below.</p><pre>$ ls ./notes.txt\n./notes.txt</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sân tập có hai bản notes.txt. Một bản ở api, bản kia ở api/src. Bạn đang đứng trong api/src. Bạn muốn biết ls sẽ chỉ tới bản nào với đường dẫn dưới đây.</p><pre>$ ls ./notes.txt\n./notes.txt</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "Your practice folder has two copies of notes.txt. One is in api and the other is in api/src. You are standing in api/src. You want to identify the copy that ls will show for the path below.|||Sân tập có hai bản notes.txt. Một bản ở api, bản kia ở api/src. Bạn đang đứng trong api/src. Bạn muốn biết ls sẽ chỉ tới bản nào với đường dẫn dưới đây.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the first component before the slash.|||Đọc phần đầu tiên trước dấu gạch chéo.",
+        "A single dot leaves you where you are.|||Một dấu chấm giữ bạn ở nguyên chỗ đứng.",
+        "Start in api/src and add the file name.|||Bắt đầu từ api/src rồi thêm tên file."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-1 The same name in two folders\n\nAnswer in the answer panel (no code needed).\n\n1. Which copy does ./notes.txt point to?Đường dẫn ./notes.txt chỉ tới bản nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-1 The same name in two folders — answer key\n\n1. Which copy does ./notes.txt point to?Đường dẫn ./notes.txt chỉ tới bản nào?\n   Answer: a) api/src/notes.txt\n   The dot in ./notes.txt stands for api/src, so ls finds api/src/notes.txt. The output keeps the spelling you supplied. The copy in api is one level up. You would need ../notes.txt for that one. A path starting with / starts at the filesystem root. Here the first character is a dot.VI: Dấu chấm trong ./notes.txt chỉ api/src, nên ls tìm thấy api/src/notes.txt. Kết quả giữ cách viết bạn đã gõ. Bản ở api nằm cao hơn một cấp. Muốn chỉ tới bản đó, bạn cần ../notes.txt. Đường dẫn bắt đầu bằng / đi từ gốc hệ thống file. Ở đây ký tự đầu tiên là dấu chấm.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>a)</b> <code>api/src/notes.txt</code></p><p>The dot in ./notes.txt stands for api/src, so ls finds api/src/notes.txt. The output keeps the spelling you supplied. The copy in api is one level up. You would need ../notes.txt for that one. A path starting with / starts at the filesystem root. Here the first character is a dot.</p><p><i>VI: Dấu chấm trong ./notes.txt chỉ api/src, nên ls tìm thấy api/src/notes.txt. Kết quả giữ cách viết bạn đã gõ. Bản ở api nằm cao hơn một cấp. Muốn chỉ tới bản đó, bạn cần ../notes.txt. Đường dẫn bắt đầu bằng / đi từ gốc hệ thống file. Ở đây ký tự đầu tiên là dấu chấm.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which copy does ./notes.txt point to?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đường dẫn ./notes.txt chỉ tới bản nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>api/src/notes.txt</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>/notes.txt</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>api/notes.txt</code>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The dot in ./notes.txt stands for api/src, so ls finds api/src/notes.txt. The output keeps the spelling you supplied. The copy in api is one level up. You would need ../notes.txt for that one. A path starting with / starts at the filesystem root. Here the first character is a dot.</p><p><i>VI: Dấu chấm trong ./notes.txt chỉ api/src, nên ls tìm thấy api/src/notes.txt. Kết quả giữ cách viết bạn đã gõ. Bản ở api nằm cao hơn một cấp. Muốn chỉ tới bản đó, bạn cần ../notes.txt. Đường dẫn bắt đầu bằng / đi từ gốc hệ thống file. Ở đây ký tự đầu tiên là dấu chấm.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The copy in api is one level up. You would need ../notes.txt for that one.|||Bản ở api nằm cao hơn một cấp. Muốn chỉ tới bản đó, bạn cần ../notes.txt."
+        },
+        {
+          "loi": "A path starting with / starts at the filesystem root. Here the first character is a dot.|||Đường dẫn bắt đầu bằng / đi từ gốc hệ thống file. Ở đây ký tự đầu tiên là dấu chấm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.2-2 A tilde in a message",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "tilde expansion",
+        "quotes",
+        "echo"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>You are writing a note for a classmate. The first command printed your own home path. You add double quotes in the second command. In the output below, … stands for the full path to the practice account’s home directory.</p><pre>$ echo ~/api\n…/api</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn viết hướng dẫn cho bạn cùng lớp. Lệnh đầu in đường dẫn tới thư mục nhà của bạn. Bạn thêm nháy kép ở lệnh thứ hai. Trong kết quả dưới đây, … thay cho đường dẫn đầy đủ tới thư mục nhà của tài khoản thực hành.</p><pre>$ echo ~/api\n…/api</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "You are writing a note for a classmate. The first command printed your own home path. You add double quotes in the second command. In the output below, … stands for the full path to the practice account’s home directory.|||Bạn viết hướng dẫn cho bạn cùng lớp. Lệnh đầu in đường dẫn tới thư mục nhà của bạn. Bạn thêm nháy kép ở lệnh thứ hai. Trong kết quả dưới đây, … thay cho đường dẫn đầy đủ tới thư mục nhà của tài khoản thực hành.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Which character can Bash expand before echo runs?|||Bash có thể khai triển ký tự nào trước khi echo chạy?",
+        "Double quotes protect the tilde here.|||Trong trường hợp này, nháy kép giữ nguyên dấu ngã.",
+        "Bash removes the quotes before passing the text to echo.|||Bash bỏ dấu nháy trước khi chuyển chữ cho echo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-2 A tilde in a message\n\nAnswer in the answer panel (no code needed).\n\n1. What does Bash print for the second line, echo \"~/api\"?Bash in gì cho dòng thứ hai, echo \"~/api\"?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-2 A tilde in a message — answer key\n\n1. What does Bash print for the second line, echo \"~/api\"?Bash in gì cho dòng thứ hai, echo \"~/api\"?\n   Answer: a) ~/api\n   In echo \"~/api\", the quotes keep ~ literal. Bash removes the quotes and echo receives ~/api. The result …/api belongs to the first line. Bash expands an unquoted ~ at the start of the path. The output does not include the double quotes. They tell Bash how to read the argument.VI: Trong echo \"~/api\", nháy kép giữ nguyên ~. Bash bỏ dấu nháy và echo nhận ~/api. Kết quả …/api thuộc dòng đầu. Bash khai triển ~ ở đầu đường dẫn khi nó nằm ngoài nháy. Kết quả không chứa dấu nháy kép. Chúng chỉ cho Bash cách đọc tham số.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>a)</b> <code>~/api</code></p><p>In echo \"~/api\", the quotes keep ~ literal. Bash removes the quotes and echo receives ~/api. The result …/api belongs to the first line. Bash expands an unquoted ~ at the start of the path. The output does not include the double quotes. They tell Bash how to read the argument.</p><p><i>VI: Trong echo \"~/api\", nháy kép giữ nguyên ~. Bash bỏ dấu nháy và echo nhận ~/api. Kết quả …/api thuộc dòng đầu. Bash khai triển ~ ở đầu đường dẫn khi nó nằm ngoài nháy. Kết quả không chứa dấu nháy kép. Chúng chỉ cho Bash cách đọc tham số.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>What does Bash print for the second line, <code>echo \"~/api\"</code>?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bash in gì cho dòng thứ hai, <code>echo \"~/api\"</code>?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>~/api</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>\"~/api\"</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>…/api</code>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>In echo \"~/api\", the quotes keep ~ literal. Bash removes the quotes and echo receives ~/api. The result …/api belongs to the first line. Bash expands an unquoted ~ at the start of the path. The output does not include the double quotes. They tell Bash how to read the argument.</p><p><i>VI: Trong echo \"~/api\", nháy kép giữ nguyên ~. Bash bỏ dấu nháy và echo nhận ~/api. Kết quả …/api thuộc dòng đầu. Bash khai triển ~ ở đầu đường dẫn khi nó nằm ngoài nháy. Kết quả không chứa dấu nháy kép. Chúng chỉ cho Bash cách đọc tham số.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The result …/api belongs to the first line. Bash expands an unquoted ~ at the start of the path.|||Kết quả …/api thuộc dòng đầu. Bash khai triển ~ ở đầu đường dẫn khi nó nằm ngoài nháy."
+        },
+        {
+          "loi": "The output does not include the double quotes. They tell Bash how to read the argument.|||Kết quả không chứa dấu nháy kép. Chúng chỉ cho Bash cách đọc tham số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.2-3 Two jobs for one path",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 6,
+      "points": 20,
+      "concepts": [
+        "basename",
+        "dirname",
+        "path components"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A teammate sends you a relative path to a test report. You want the folder for a later cd command. The first command below gave you the file name. You need to keep the entire folder path.</p><pre>$ basename api/tests/run.log\nrun.log</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn cùng nhóm gửi đường dẫn tương đối tới báo cáo kiểm thử. Bạn cần lấy đường dẫn thư mục để lát nữa dùng với cd. Lệnh đầu tiên dưới đây cho tên file. Bạn cần giữ trọn phần đường dẫn thư mục.</p><pre>$ basename api/tests/run.log\nrun.log</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A teammate sends you a relative path to a test report. You want the folder for a later cd command. The first command below gave you the file name. You need to keep the entire folder path.|||Bạn cùng nhóm gửi đường dẫn tương đối tới báo cáo kiểm thử. Bạn cần lấy đường dẫn thư mục để lát nữa dùng với cd. Lệnh đầu tiên dưới đây cho tên file. Bạn cần giữ trọn phần đường dẫn thư mục.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Find the last slash.|||Tìm dấu gạch chéo cuối cùng.",
+        "basename kept the part to its right. You need the part to its left.|||basename giữ phần bên phải. Bạn cần phần bên trái.",
+        "Give dirname the original path, including run.log.|||Đưa cho dirname đường dẫn ban đầu, gồm cả run.log."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-3 Two jobs for one path\n\nAnswer in the answer panel (no code needed).\n\n1. Which command prints exactly api/tests?Lệnh nào in đúng api/tests?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-3 Two jobs for one path — answer key\n\n1. Which command prints exactly api/tests?Lệnh nào in đúng api/tests?\n   Answer: c) dirname api/tests/run.log\n   dirname api/tests/run.log removes the last component, run.log, leaving api/tests. basename api/tests/run.log keeps only run.log, as the terminal already showed. dirname api/tests removes tests because it is now the last component. That leaves api.VI: dirname api/tests/run.log bỏ thành phần cuối là run.log, để lại api/tests. basename api/tests/run.log chỉ giữ run.log, đúng như kết quả trên màn hình. dirname api/tests bỏ tests vì lúc này tests là thành phần cuối. Kết quả chỉ còn api.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> <code>dirname api/tests/run.log</code></p><p>dirname api/tests/run.log removes the last component, run.log, leaving api/tests. basename api/tests/run.log keeps only run.log, as the terminal already showed. dirname api/tests removes tests because it is now the last component. That leaves api.</p><p><i>VI: dirname api/tests/run.log bỏ thành phần cuối là run.log, để lại api/tests. basename api/tests/run.log chỉ giữ run.log, đúng như kết quả trên màn hình. dirname api/tests bỏ tests vì lúc này tests là thành phần cuối. Kết quả chỉ còn api.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which command prints exactly api/tests?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh nào in đúng api/tests?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>dirname api/tests</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>basename api/tests/run.log</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>dirname api/tests/run.log</code>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>dirname api/tests/run.log removes the last component, run.log, leaving api/tests. basename api/tests/run.log keeps only run.log, as the terminal already showed. dirname api/tests removes tests because it is now the last component. That leaves api.</p><p><i>VI: dirname api/tests/run.log bỏ thành phần cuối là run.log, để lại api/tests. basename api/tests/run.log chỉ giữ run.log, đúng như kết quả trên màn hình. dirname api/tests bỏ tests vì lúc này tests là thành phần cuối. Kết quả chỉ còn api.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "basename api/tests/run.log keeps only run.log, as the terminal already showed.|||basename api/tests/run.log chỉ giữ run.log, đúng như kết quả trên màn hình."
+        },
+        {
+          "loi": "dirname api/tests removes tests because it is now the last component. That leaves api.|||dirname api/tests bỏ tests vì lúc này tests là thành phần cuối. Kết quả chỉ còn api."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.2-4 A report folder two levels up",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 8,
+      "points": 30,
+      "concepts": [
+        "parent directory",
+        "relative path",
+        "quoting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>You are in api/src. The parent of api contains a folder named Bao cao. There is no Bao cao inside api. Your partner tried cd ../../Bao cao and Bash rejected it. Fix it with a single relative cd command.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đang ở api/src. Thư mục cha của api có thư mục tên Bao cao. Bên trong api không có Bao cao. Bạn cùng nhóm thử cd ../../Bao cao và Bash báo lỗi. Hãy sửa bằng một lệnh cd dùng đường dẫn tương đối.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "You are in api/src. The parent of api contains a folder named Bao cao. There is no Bao cao inside api. Your partner tried cd ../../Bao cao and Bash rejected it. Fix it with a single relative cd command.|||Bạn đang ở api/src. Thư mục cha của api có thư mục tên Bao cao. Bên trong api không có Bao cao. Bạn cùng nhóm thử cd ../../Bao cao và Bash báo lỗi. Hãy sửa bằng một lệnh cd dùng đường dẫn tương đối.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Count the moves from src to the folder containing api.|||Đếm số lần đi lên từ src tới thư mục chứa api.",
+        "Each .. moves up one level. The space in Bao cao must stay inside one argument.|||Mỗi .. đi lên một cấp. Dấu cách trong Bao cao phải nằm trong cùng một tham số.",
+        "Start with ../../ and quote the full path through cao.|||Bắt đầu bằng ../../ và bọc nháy cả đường dẫn đến hết chữ cao."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-4 A report folder two levels up\n\nAnswer in the answer panel (no code needed).\n\n1. Which command takes you to Bao cao?Lệnh nào đưa bạn tới Bao cao?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.2-4 A report folder two levels up — answer key\n\n1. Which command takes you to Bao cao?Lệnh nào đưa bạn tới Bao cao?\n   Answer: c) cd \"../../Bao cao\"\n   In cd \"../../Bao cao\", the first .. reaches api and the second reaches its parent. The quotes keep Bao cao together as one name. cd \"../Bao cao\" goes up only once and looks inside api. cd ../../Bao cao splits the path into ../../Bao and cao at the space. Bash on Linux then says too many arguments. The older Bash on macOS says No such file or directory. Same cause, two messages. cd \"./Bao cao\" keeps the name intact but looks inside src. The dot means the current folder.VI: Trong cd \"../../Bao cao\", .. đầu tiên lên api, .. thứ hai lên thư mục cha của api. Nháy kép giữ Bao cao thành một tên. cd \"../Bao cao\" chỉ lên một cấp rồi tìm bên trong api. cd ../../Bao cao tách đường dẫn thành ../../Bao và cao ở dấu cách. Bash trên Linux báo too many arguments. Bash đời cũ có sẵn trên macOS báo No such file or directory. Cùng một nguyên nhân, hai câu báo lỗi. cd \"./Bao cao\" giữ nguyên tên nhưng lại tìm bên trong src. Dấu chấm chỉ thư mục hiện tại.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> <code>cd \"../../Bao cao\"</code></p><p>In cd \"../../Bao cao\", the first .. reaches api and the second reaches its parent. The quotes keep Bao cao together as one name. cd \"../Bao cao\" goes up only once and looks inside api. cd ../../Bao cao splits the path into ../../Bao and cao at the space. Bash on Linux then says too many arguments. The older Bash on macOS says No such file or directory. Same cause, two messages. cd \"./Bao cao\" keeps the name intact but looks inside src. The dot means the current folder.</p><p><i>VI: Trong cd \"../../Bao cao\", .. đầu tiên lên api, .. thứ hai lên thư mục cha của api. Nháy kép giữ Bao cao thành một tên. cd \"../Bao cao\" chỉ lên một cấp rồi tìm bên trong api. cd ../../Bao cao tách đường dẫn thành ../../Bao và cao ở dấu cách. Bash trên Linux báo too many arguments. Bash đời cũ có sẵn trên macOS báo No such file or directory. Cùng một nguyên nhân, hai câu báo lỗi. cd \"./Bao cao\" giữ nguyên tên nhưng lại tìm bên trong src. Dấu chấm chỉ thư mục hiện tại.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which command takes you to Bao cao?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh nào đưa bạn tới Bao cao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>cd \"../Bao cao\"</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>cd ../../Bao cao</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>cd \"../../Bao cao\"</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>cd \"./Bao cao\"</code>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>In cd \"../../Bao cao\", the first .. reaches api and the second reaches its parent. The quotes keep Bao cao together as one name. cd \"../Bao cao\" goes up only once and looks inside api. cd ../../Bao cao splits the path into ../../Bao and cao at the space. Bash on Linux then says too many arguments. The older Bash on macOS says No such file or directory. Same cause, two messages. cd \"./Bao cao\" keeps the name intact but looks inside src. The dot means the current folder.</p><p><i>VI: Trong cd \"../../Bao cao\", .. đầu tiên lên api, .. thứ hai lên thư mục cha của api. Nháy kép giữ Bao cao thành một tên. cd \"../Bao cao\" chỉ lên một cấp rồi tìm bên trong api. cd ../../Bao cao tách đường dẫn thành ../../Bao và cao ở dấu cách. Bash trên Linux báo too many arguments. Bash đời cũ có sẵn trên macOS báo No such file or directory. Cùng một nguyên nhân, hai câu báo lỗi. cd \"./Bao cao\" giữ nguyên tên nhưng lại tìm bên trong src. Dấu chấm chỉ thư mục hiện tại.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "cd \"../Bao cao\" goes up only once and looks inside api.|||cd \"../Bao cao\" chỉ lên một cấp rồi tìm bên trong api."
+        },
+        {
+          "loi": "cd ../../Bao cao splits the path into ../../Bao and cao at the space. Bash on Linux then says too many arguments. The older Bash on macOS says No such file or directory. Same cause, two messages.|||cd ../../Bao cao tách đường dẫn thành ../../Bao và cao ở dấu cách. Bash trên Linux báo too many arguments. Bash đời cũ có sẵn trên macOS báo No such file or directory. Cùng một nguyên nhân, hai câu báo lỗi."
+        },
+        {
+          "loi": "cd \"./Bao cao\" keeps the name intact but looks inside src. The dot means the current folder.|||cd \"./Bao cao\" giữ nguyên tên nhưng lại tìm bên trong src. Dấu chấm chỉ thư mục hiện tại."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.2 A quoted tilde",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "dirname",
+        "basename",
+        "quoting",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>dirname \"~/labflow/api/app.ts\"\nbasename \"~/labflow/api/app.ts\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>dirname \"~/labflow/api/app.ts\"\nbasename \"~/labflow/api/app.ts\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.2 A quoted tilde\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n~/labflow/api\napp.ts\n\nQuoting keeps the tilde literal. dirname removes the final component and basename returns just app.ts.\n\nDấu `~` nằm bên trong dấu nháy kép `\"...\"` nên shell KHÔNG khai triển nó thành thư mục nhà mà giữ nguyên chữ `~`. Lệnh `dirname` trả về toàn bộ phần thư mục cha `~/labflow/api`, còn `basename` trả về đúng tên tệp cuối cùng là `app.ts`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>~/labflow/api\napp.ts</pre><p>Quoting keeps the tilde literal. dirname removes the final component and basename returns just app.ts.</p>",
+      "solutionExplanationHtmlVi": "<pre>~/labflow/api\napp.ts</pre><p>Dấu <code>~</code> nằm bên trong dấu nháy kép <code>\"...\"</code> nên shell KHÔNG khai triển nó thành thư mục nhà mà giữ nguyên chữ <code>~</code>. Lệnh <code>dirname</code> trả về toàn bộ phần thư mục cha <code>~/labflow/api</code>, còn <code>basename</code> trả về đúng tên tệp cuối cùng là <code>app.ts</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>app.ts\n~/labflow/api</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>~/labflow/api\napp.ts</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>api\napp.ts</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>/home/user/labflow/api\napp.ts</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Quoting keeps the tilde literal. dirname removes the final component and basename returns just app.ts.</p><p><i>VI: Dấu <code>~</code> nằm bên trong dấu nháy kép <code>\"...\"</code> nên shell KHÔNG khai triển nó thành thư mục nhà mà giữ nguyên chữ <code>~</code>. Lệnh <code>dirname</code> trả về toàn bộ phần thư mục cha <code>~/labflow/api</code>, còn <code>basename</code> trả về đúng tên tệp cuối cùng là <code>app.ts</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.2 Read a file inside a directory with spaces",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "redirection",
+        "quoting",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the current directory there is a photo folder named <code>Anh su kien</code> containing a file called <code>danh-sach.txt</code>.</p><p>Use a single <code>cat</code> command to read the entire contents of <code>danh-sach.txt</code> and save them to <code>ket-qua.txt</code> in the current directory.</p><p><i>Quick reminder</i>: append <code>&gt; ket-qua.txt</code> to the end of your command to write its output to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có thư mục ảnh tên là <code>Anh su kien</code>, bên trong chứa tệp <code>danh-sach.txt</code>.</p><p>Hãy dùng một lệnh <code>cat</code> để đọc toàn bộ nội dung tệp <code>danh-sach.txt</code> đó và lưu vào tệp <code>ket-qua.txt</code> ngay tại thư mục hiện tại.</p><p><i>Nhắc nhanh</i>: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để ghi kết quả ra tệp <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "An unquoted directory name with spaces becomes several arguments.|||Tên thư mục có dấu cách nên nếu gõ trần, shell sẽ tách thành nhiều tham số riêng biệt.",
+        "Quote the whole path and redirect to ket-qua.txt.|||Hãy bọc toàn bộ đường dẫn trong dấu nháy kép `\"...\"` (hoặc nháy đơn `'...'`), rồi thêm `> ket-qua.txt` ở cuối lệnh."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-12-read-a-file-inside-a-directory-with-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"Anh su kien\"\nprintf 'anh-01.jpg\\nanh-02.jpg\\nanh-03.jpg\\n' > \"Anh su kien/danh-sach.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-12-read-a-file-inside-a-directory-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f \"ket-qua.txt\" ]; then\n  echo \"Chưa thấy tệp ket-qua.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nif [ ! -s \"ket-qua.txt\" ]; then\n  echo \"Tệp ket-qua.txt đang rỗng; lệnh đọc tệp chưa lấy được nội dung.\"\n  exit 1\nfi\nif ! cmp -s \"Anh su kien/danh-sach.txt\" \"ket-qua.txt\"; then\n  echo \"Nội dung ket-qua.txt chưa khớp với tệp danh-sach.txt trong thư mục Anh su kien.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bọc nháy kép (quoting) để shell giữ nguyên dấu cách trong tên thư mục thay vì tách tham số\ncat \"Anh su kien/danh-sach.txt\" > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Quotes or escaped spaces preserve one path for cat. An unquoted path can leave an empty output file after cat fails.</p><pre>cat \"Anh su kien/danh-sach.txt\" &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi đường dẫn có dấu cách, shell mặc định cắt tại dấu cách thành nhiều tham số khác nhau. Bọc đường dẫn bằng <code>\"...\"</code>, <code>'...'</code> hoặc thoát dấu cách bằng <code>\\</code> giúp shell truyền đúng một đường dẫn duy nhất cho lệnh <code>cat</code>. Lỗi hay gặp nhất là quên bọc nháy khiến <code>cat</code> báo không tìm thấy từng từ rời và tạo ra tệp <code>ket-qua.txt</code> rỗng.</p><pre># Bọc nháy kép (quoting) để shell giữ nguyên dấu cách trong tên thư mục thay vì tách tham số\ncat \"Anh su kien/danh-sach.txt\" &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.2 Two relative paths",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "echo",
+        "cd",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p du-an/api/src du-an/docs\necho \"API\" &gt; du-an/api/ten.txt &amp;&amp; echo \"DOCS\" &gt; du-an/docs/ten.txt\ncd du-an/api/src\ncat ../ten.txt\ncat ../../docs/ten.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p du-an/api/src du-an/docs\necho \"API\" &gt; du-an/api/ten.txt &amp;&amp; echo \"DOCS\" &gt; du-an/docs/ten.txt\ncd du-an/api/src\ncat ../ten.txt\ncat ../../docs/ten.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.2 Two relative paths\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nAPI\nDOCS\n\nOne .. goes from src to api. Two go back to du-an, where docs is a sibling of api.\n\nSau khi `cd du-an/api/src`, một cấp `..` lùi về `du-an/api` nên `../ten.txt` in ra `API`. Hai cấp `../..` xếp chồng lùi về `du-an`, rồi đi vào `docs/ten.txt` nên in tiếp `DOCS`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>API\nDOCS</pre><p>One .. goes from src to api. Two go back to du-an, where docs is a sibling of api.</p>",
+      "solutionExplanationHtmlVi": "<pre>API\nDOCS</pre><p>Sau khi <code>cd du-an/api/src</code>, một cấp <code>..</code> lùi về <code>du-an/api</code> nên <code>../ten.txt</code> in ra <code>API</code>. Hai cấp <code>../..</code> xếp chồng lùi về <code>du-an</code>, rồi đi vào <code>docs/ten.txt</code> nên in tiếp <code>DOCS</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>API\nDOCS</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>DOCS\nAPI</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>API\ncat: ../../docs/ten.txt: No such file or directory</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>API\nAPI</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>One .. goes from src to api. Two go back to du-an, where docs is a sibling of api.</p><p><i>VI: Sau khi <code>cd du-an/api/src</code>, một cấp <code>..</code> lùi về <code>du-an/api</code> nên <code>../ten.txt</code> in ra <code>API</code>. Hai cấp <code>../..</code> xếp chồng lùi về <code>du-an</code>, rồi đi vào <code>docs/ten.txt</code> nên in tiếp <code>DOCS</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.2 Delete a file whose name starts with a dash",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "rm",
+        "file paths",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the current web server log directory there are two files:</p><ul><li><code>access.log</code>: the real access log file (keep it untouched).</li><li><code>-v.log</code>: a scratch file accidentally named with a leading dash <code>-</code>.</li></ul><p>Use <code>rm</code> to delete <code>-v.log</code> without deleting or modifying <code>access.log</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục log của máy chủ web hiện tại có hai tệp:</p><ul><li><code>access.log</code>: tệp log truy cập thật (cần giữ nguyên).</li><li><code>-v.log</code>: tệp nháp bị đặt nhầm tên với dấu gạch <code>-</code> ở đầu.</li></ul><p>Hãy dùng lệnh <code>rm</code> để xoá tệp <code>-v.log</code> mà không làm mất hay sửa đổi <code>access.log</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "rm -v.log interprets leading characters as options.|||Nếu gõ `rm -v.log`, lệnh `rm` sẽ hiểu `-v` là tuỳ chọn (option) rồi báo lỗi ở ký tự tiếp theo.",
+        "Prefix the filename with ./ or place -- before it.|||Thêm `./` trước tên tệp để chỉ rõ đây là tệp trong thư mục hiện tại, hoặc đặt `--` giữa `rm` và tên tệp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-12-delete-a-file-whose-name-starts-with.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '127.0.0.1 GET /index.html 200\\n' > access.log\nprintf 'debug temp line\\n' > ./-v.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-12-delete-a-file-whose-name-starts-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ -e \"./-v.log\" ]; then\n  echo \"Tệp -v.log vẫn còn trong thư mục hiện tại.\"\n  err=1\nfi\nif [ ! -f \"access.log\" ]; then\n  echo \"Tệp access.log đã bị xoá mất.\"\n  err=1\nelse\n  expected='127.0.0.1 GET /index.html 200'\n  actual=\"$(cat access.log)\"\n  if [ \"$actual\" != \"$expected\" ]; then\n    echo \"Nội dung tệp access.log đã bị thay đổi.\"\n    err=1\n  fi\nfi\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Thêm ./ phía trước để rm nhận diện đây là đường dẫn tệp thay vì cờ tuỳ chọn -v\nrm ./-v.log\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The prefix makes the argument a path. Alternatively, rm -- -v.log ends option parsing. Quotes alone disappear before rm sees the hyphen.</p><pre>rm ./-v.log</pre>",
+      "solutionExplanationHtmlVi": "<p>Các lệnh Unix coi tham số bắt đầu bằng <code>-</code> là tuỳ chọn (option). Khi viết <code>./-v.log</code>, tham số bắt đầu bằng dấu chấm nên <code>rm</code> hiểu đó là đường dẫn tệp. Cách dùng <code>rm -- -v.log</code> cũng đúng vì <code>--</code> báo hiệu hết danh sách tuỳ chọn. Lỗi phổ biến là bọc nháy <code>rm \"-v.log\"</code> nhưng điều đó không có tác dụng vì shell gỡ dấu nháy trước khi truyền cho <code>rm</code>.</p><pre># Thêm ./ phía trước để rm nhận diện đây là đường dẫn tệp thay vì cờ tuỳ chọn -v\nrm ./-v.log</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.2 Creating a folder with spaces",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "mkdir",
+        "cd",
+        "ls",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p \"nhom 1/api\"\ncd \"nhom 1/api\"\nmkdir bao cao\nls -1</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p \"nhom 1/api\"\ncd \"nhom 1/api\"\nmkdir bao cao\nls -1</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.2 Creating a folder with spaces\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nbao\ncao\n\nThe quoted path selects one directory. The unquoted space passes bao and cao as two names to mkdir.\n\nKhông giống `cd` chỉ nhận một đích, `mkdir` chấp nhận nhiều tên thư mục cùng lúc. Vì `bao cao` không được bọc nháy nên shell truyền hai tham số riêng biệt cho `mkdir`, tạo ra hai thư mục là `bao` và `cao` bên trong `nhom 1/api`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>bao\ncao</pre><p>The quoted path selects one directory. The unquoted space passes bao and cao as two names to mkdir.</p>",
+      "solutionExplanationHtmlVi": "<pre>bao\ncao</pre><p>Không giống <code>cd</code> chỉ nhận một đích, <code>mkdir</code> chấp nhận nhiều tên thư mục cùng lúc. Vì <code>bao cao</code> không được bọc nháy nên shell truyền hai tham số riêng biệt cho <code>mkdir</code>, tạo ra hai thư mục là <code>bao</code> và <code>cao</code> bên trong <code>nhom 1/api</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>bao cao</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>bao\ncao</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>nhom 1\nbao\ncao</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>mkdir: too many arguments</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The quoted path selects one directory. The unquoted space passes bao and cao as two names to mkdir.</p><p><i>VI: Không giống <code>cd</code> chỉ nhận một đích, <code>mkdir</code> chấp nhận nhiều tên thư mục cùng lúc. Vì <code>bao cao</code> không được bọc nháy nên shell truyền hai tham số riêng biệt cho <code>mkdir</code>, tạo ra hai thư mục là <code>bao</code> và <code>cao</code> bên trong <code>nhom 1/api</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.2 Split filename and parent directory from a log path",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "basename",
+        "dirname",
+        "redirection",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the current directory there is a web server log file at the relative path <code>may-chu/logs/nginx/error.log</code>.</p><p>Use <code>basename</code> and <code>dirname</code> on that exact relative path to create <code>ket-qua.txt</code> in the current directory with exactly 2 lines:</p><ul><li>Line 1: only the filename.</li><li>Line 2: only the parent directory path.</li></ul><p>For example, given <code>a/b/c.txt</code>, the output file would contain:</p><pre>c.txt\na/b</pre><p><i>Quick reminder</i>: use <code>&gt; ket-qua.txt</code> on the first command to create the file, and <code>&gt;&gt; ket-qua.txt</code> on the second command to append the next line without overwriting line 1.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp log máy chủ web nằm theo đường dẫn tương đối (relative path): <code>may-chu/logs/nginx/error.log</code>.</p><p>Hãy dùng <code>basename</code> và <code>dirname</code> trên đúng đường dẫn tương đối đó để tạo tệp <code>ket-qua.txt</code> ngay tại thư mục hiện tại gồm đúng 2 dòng:</p><ul><li>Dòng 1: chỉ tên tệp.</li><li>Dòng 2: chỉ đường dẫn thư mục chứa tệp đó.</li></ul><p>Ví dụ với đường dẫn <code>a/b/c.txt</code> thì tệp kết quả gồm:</p><pre>c.txt\na/b</pre><p><i>Nhắc nhanh</i>: thêm <code>&gt; ket-qua.txt</code> ở lệnh đầu để ghi mới vào tệp, và dùng <code>&gt;&gt; ket-qua.txt</code> ở lệnh thứ hai để nối thêm dòng mới mà không ghi đè dòng 1.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "basename extracts the final name and dirname extracts the parent path.|||`basename` trả về phần tên tệp ở cuối đường dẫn; `dirname` trả về toàn bộ phần thư mục đứng trước nó.",
+        "Save basename may-chu/logs/nginx/error.log first, then append the dirname result to ket-qua.txt.|||Gọi `basename may-chu/logs/nginx/error.log > ket-qua.txt` trước, sau đó gọi `dirname may-chu/logs/nginx/error.log >> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-12-split-filename-and-parent-directory-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p may-chu/logs/nginx\nprintf '2026-03-10 08:15:00 [error] upstream timed out\\n' > may-chu/logs/nginx/error.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-12-split-filename-and-parent-directory-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f \"ket-qua.txt\" ]; then\n  echo \"Chưa thấy tệp ket-qua.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nlines=\"$(wc -l < ket-qua.txt | tr -d ' ')\"\nif [ \"$lines\" != \"2\" ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 2 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nerr=0\nline1=\"$(sed -n '1p' ket-qua.txt)\"\nline2=\"$(sed -n '2p' ket-qua.txt)\"\nif [ \"$line1\" != \"error.log\" ]; then\n  echo \"Dòng 1 của ket-qua.txt chưa phải tên tệp tách ra từ đường dẫn.\"\n  err=1\nfi\nif [ \"$line2\" != \"may-chu/logs/nginx\" ] && [ \"$line2\" != \"./may-chu/logs/nginx\" ]; then\n  echo \"Dòng 2 của ket-qua.txt chưa phải đường dẫn thư mục cha của tệp log.\"\n  err=1\nfi\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tách tên tệp và ghi mới vào dòng 1 của ket-qua.txt\nbasename may-chu/logs/nginx/error.log > ket-qua.txt\n# Tách phần thư mục cha và nối thêm vào dòng 2 bằng >>\ndirname may-chu/logs/nginx/error.log >> ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The commands split the path into filename and parent. Use &gt; once and &gt;&gt; afterward to preserve the requested order.</p><pre>basename may-chu/logs/nginx/error.log &gt; ket-qua.txt\ndirname may-chu/logs/nginx/error.log &gt;&gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>basename</code> trích phần cuối cùng của đường dẫn (tên tệp), còn <code>dirname</code> trích toàn bộ phần thư mục cha phía trước. Khi cần ghép kết quả từ nhiều lệnh vào cùng một tệp, lệnh đầu dùng <code>&gt;</code> để tạo mới và các lệnh sau phải dùng <code>&gt;&gt;</code> để nối tiếp. Lỗi hay gặp là dùng nhầm <code>&gt;</code> ở lệnh thứ hai làm mất dòng đầu hoặc đảo ngược thứ tự hai lệnh.</p><pre># Tách tên tệp và ghi mới vào dòng 1 của ket-qua.txt\nbasename may-chu/logs/nginx/error.log &gt; ket-qua.txt\n# Tách phần thư mục cha và nối thêm vào dòng 2 bằng &gt;&gt;\ndirname may-chu/logs/nginx/error.log &gt;&gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.2 Run a local script and save output to the root folder",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cd",
+        "redirection",
+        "working directory",
+        "shell execution"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Inside the order-log workspace there is an executable script named <code>tong-ket.sh</code> located at <code>don-hang/scripts/tong-ket.sh</code>.</p><p>Move into <code>don-hang/scripts</code>, run <code>tong-ket.sh</code> from there, and redirect its full output to <code>ket-qua.txt</code> in the <b>exercise root directory</b> (two levels above <code>don-hang/scripts</code>), then return to the previous directory.</p><p><i>Quick reminder</i>: append <code>&gt; &lt;file-path&gt;</code> to the end of the script command to save its output to a file.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục xử lý log đơn hàng có sẵn một script thực thi tên là <code>tong-ket.sh</code> nằm tại <code>don-hang/scripts/tong-ket.sh</code>.</p><p>Hãy đi vào thư mục <code>don-hang/scripts</code>, chạy script <code>tong-ket.sh</code> tại chỗ và ghi toàn bộ kết quả in ra vào tệp <code>ket-qua.txt</code> nằm ở <b>thư mục gốc của bài tập</b> (cao hơn 2 cấp so với <code>don-hang/scripts</code>), rồi quay lại thư mục trước đó.</p><p><i>Nhắc nhanh</i>: thêm <code>&gt; &lt;đường-dẫn-tệp&gt;</code> vào cuối lệnh chạy script để ghi kết quả vào tệp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use ./ to run a script in don-hang/scripts outside PATH.|||Thư mục hiện tại không nằm trong `PATH`, nên khi đứng trong `don-hang/scripts` bạn phải thêm `./` trước tên script để chạy nó.",
+        "Write to ../../ket-qua.txt and return with cd -.|||Dùng `../..` để lùi lên 2 cấp về thư mục gốc bài tập (`> ../../ket-qua.txt`), và dùng `cd -` để quay lại thư mục trước đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-12-run-a-local-script-and-save-output-t.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang/scripts don-hang/data\nprintf 'DON_HOP_LE=18\\nDON_LOI=2\\n' > don-hang/data/tong-hop.txt\ncat <<'EOF' > don-hang/scripts/tong-ket.sh\n#!/bin/sh\ndir=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\ncat \"$dir/../data/tong-hop.txt\"\nEOF\nchmod +x don-hang/scripts/tong-ket.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-12-run-a-local-script-and-save-output-t.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f \"ket-qua.txt\" ]; then\n  if [ -f \"don-hang/scripts/ket-qua.txt\" ]; then\n    echo \"Tệp ket-qua.txt đang nằm trong don-hang/scripts thay vì ở thư mục gốc bài tập.\"\n  else\n    echo \"Chưa thấy tệp ket-qua.txt ở thư mục gốc bài tập.\"\n  fi\n  exit 1\nfi\nif [ ! -s \"ket-qua.txt\" ]; then\n  echo \"Tệp ket-qua.txt đang rỗng; script tong-ket.sh chưa chạy thành công.\"\n  exit 1\nfi\nif ! cmp -s \"don-hang/data/tong-hop.txt\" \"ket-qua.txt\"; then\n  echo \"Nội dung ket-qua.txt chưa khớp với kết quả xuất ra từ tong-ket.sh.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Vào thư mục chứa script\ncd don-hang/scripts\n# Dùng ./ để chạy tệp tại thư mục hiện tại, và ../../ để ghi ra thư mục gốc bài tập\n./tong-ket.sh > ../../ket-qua.txt\n# Quay về thư mục trước đó bằng lối tắt -\ncd -\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash searches PATH for bare commands. ./tong-ket.sh names the local script explicitly. Two parent steps reach the lab root, and cd - restores the previous directory.</p><pre>cd don-hang/scripts\n./tong-ket.sh &gt; ../../ket-qua.txt\ncd -</pre>",
+      "solutionExplanationHtmlVi": "<p>Shell chỉ tìm tên lệnh trần trong danh sách thư mục <code>PATH</code>, và thư mục hiện tại <code>.</code> cố ý không nằm trong <code>PATH</code> vì lý do bảo mật. Do đó muốn chạy chương trình ngay trong thư mục đang đứng, bạn phải viết <code>./tong-ket.sh</code>. Đường dẫn <code>../../ket-qua.txt</code> leo ngược hai cấp từ <code>don-hang/scripts</code> về thư mục gốc bài tập, còn <code>cd -</code> đưa bạn về ngay thư mục trước đó.</p><pre># Vào thư mục chứa script\ncd don-hang/scripts\n# Dùng ./ để chạy tệp tại thư mục hiện tại, và ../../ để ghi ra thư mục gốc bài tập\n./tong-ket.sh &gt; ../../ket-qua.txt\n# Quay về thư mục trước đó bằng lối tắt -\ncd -</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.2 Back up with path shortcuts and record the absolute path",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cd",
+        "cp",
+        "realpath",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> group project, the source file is at <code>labflow/api/src/app.ts</code> and the backup folder is <code>labflow/backup</code>.</p><p>Complete two steps:</p><ol><li>Copy <code>app.ts</code> into <code>labflow/backup</code> (practice by <code>cd</code>-ing into <code>labflow/backup</code> and using <code>cp</code> with the <code>..</code> and <code>.</code> shortcuts).</li><li>Save the <b>absolute path</b> of the copied file <code>labflow/backup/app.ts</code> into <code>duong-dan-sao-luu.txt</code> in the exercise root directory (exactly 1 line, starting with <code>/</code>).</li></ol><p><i>Quick reminder</i>: use <code>realpath</code> with <code>&gt; duong-dan-sao-luu.txt</code> at the end to write the absolute path to the file.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm <b>LabFlow</b>, tệp mã nguồn nằm ở <code>labflow/api/src/app.ts</code> và thư mục sao lưu là <code>labflow/backup</code>.</p><p>Hãy làm hai việc:</p><ol><li>Sao chép tệp <code>app.ts</code> vào thư mục <code>labflow/backup</code> (luyện tập bằng cách <code>cd</code> vào <code>labflow/backup</code> rồi dùng <code>cp</code> kết hợp lối tắt <code>..</code> và <code>.</code>).</li><li>Ghi <b>đường dẫn tuyệt đối</b> (absolute path) của tệp bản sao <code>labflow/backup/app.ts</code> vào tệp <code>duong-dan-sao-luu.txt</code> ở thư mục gốc bài tập (đúng 1 dòng, bắt đầu bằng <code>/</code>).</li></ol><p><i>Nhắc nhanh</i>: dùng lệnh <code>realpath</code> kèm <code>&gt; duong-dan-sao-luu.txt</code> ở cuối để ghi đường dẫn tuyệt đối vào tệp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "From labflow/backup, use ../api/src/app.ts as the source and . as the destination.|||Khi đứng trong `labflow/backup`, đường dẫn tới tệp gốc là `../api/src/app.ts` và đích \"ngay tại đây\" là dấu chấm `.`.",
+        "Return with cd - or cd ../.., then run realpath labflow/backup/app.ts > duong-dan-sao-luu.txt.|||Quay lại thư mục gốc bằng `cd -` (hoặc `cd ../..`), rồi chạy `realpath labflow/backup/app.ts > duong-dan-sao-luu.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-12-back-up-with-path-shortcuts-and-reco.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p labflow/api/src labflow/backup\nprintf 'export const port = 3000;\\n' > labflow/api/src/app.ts\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-12-back-up-with-path-shortcuts-and-reco.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f \"labflow/backup/app.ts\" ]; then\n  echo \"Chưa thấy bản sao app.ts trong thư mục labflow/backup.\"\n  err=1\nelif ! cmp -s \"labflow/api/src/app.ts\" \"labflow/backup/app.ts\"; then\n  echo \"Nội dung labflow/backup/app.ts chưa khớp với tệp gốc.\"\n  err=1\nfi\nif [ ! -f \"duong-dan-sao-luu.txt\" ]; then\n  echo \"Chưa thấy tệp duong-dan-sao-luu.txt ở thư mục gốc bài tập.\"\n  exit 1\nfi\nlines=\"$(wc -l < duong-dan-sao-luu.txt | tr -d ' ')\"\nif [ \"$lines\" != \"1\" ]; then\n  echo \"Tệp duong-dan-sao-luu.txt cần có đúng 1 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nactual=\"$(sed -n '1p' duong-dan-sao-luu.txt)\"\ncase \"$actual\" in\n  /*) ;;\n  *)\n    echo \"Đường dẫn trong duong-dan-sao-luu.txt chưa phải đường dẫn tuyệt đối (phải bắt đầu bằng /).\"\n    exit 1\n    ;;\nesac\nif [ -d \"labflow/backup\" ]; then\n  phys_expected=\"$(cd labflow/backup && pwd -P)/app.ts\"\n  log_expected=\"$(cd labflow/backup && pwd -L)/app.ts\"\n  if [ \"$actual\" != \"$phys_expected\" ] && [ \"$actual\" != \"$log_expected\" ]; then\n    echo \"Đường dẫn trong duong-dan-sao-luu.txt chưa trỏ đúng tới tệp labflow/backup/app.ts.\"\n    err=1\n  fi\nfi\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Vào thư mục backup, dùng .. đi ngược lên labflow/ và . để chép vào thư mục hiện tại\ncd labflow/backup\ncp ../api/src/app.ts .\n# Quay về thư mục gốc bài tập\ncd -\n# Đổi đường dẫn tương đối thành tuyệt đối bằng realpath để chạy từ đâu cũng tìm thấy\nrealpath labflow/backup/app.ts > duong-dan-sao-luu.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The dot means the current directory. realpath resolves the backup to an absolute path, allowing scheduled jobs to locate it from any working directory.</p><pre>cd labflow/backup\ncp ../api/src/app.ts .\ncd -\nrealpath labflow/backup/app.ts &gt; duong-dan-sao-luu.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Lối tắt <code>.</code> đại diện cho thư mục hiện tại nên <code>cp ../api/src/app.ts .</code> chép tệp về ngay nơi bạn đang đứng. Lệnh <code>realpath</code> chuyển đường dẫn tương đối thành đường dẫn tuyệt đối bắt đầu từ gốc <code>/</code>, giúp script hoặc cron luôn tìm đúng tệp dù được khởi chạy từ thư mục nào. Lỗi thường gặp là ghi trực tiếp đường dẫn tương đối vào tệp cấu hình.</p><pre># Vào thư mục backup, dùng .. đi ngược lên labflow/ và . để chép vào thư mục hiện tại\ncd labflow/backup\ncp ../api/src/app.ts .\n# Quay về thư mục gốc bài tập\ncd -\n# Đổi đường dẫn tương đối thành tuyệt đối bằng realpath để chạy từ đâu cũng tìm thấy\nrealpath labflow/backup/app.ts &gt; duong-dan-sao-luu.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.2 Removing a dash-prefixed file",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "rm",
+        "ls",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo \"A\" &gt; ./-a.txt\necho \"B\" &gt; b.txt\nrm ./-a.txt\nls -1</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo \"A\" &gt; ./-a.txt\necho \"B\" &gt; b.txt\nrm ./-a.txt\nls -1</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.2 Removing a dash-prefixed file\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nb.txt\n\nThe ./ prefix makes -a.txt a path rather than an option. Only b.txt survives the removal.\n\nTiền tố `./` giúp cả lệnh chuyển hướng và lệnh `rm` nhận biết `-a.txt` là tên tệp trong thư mục hiện tại thay vì cờ tuỳ chọn `-a`. Vì vậy tệp `-a.txt` bị xoá thành công, trong thư mục chỉ còn `b.txt`, và `ls -1` in tên tệp là `b.txt` (không có tiền tố `./`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>b.txt</pre><p>The ./ prefix makes -a.txt a path rather than an option. Only b.txt survives the removal.</p>",
+      "solutionExplanationHtmlVi": "<pre>b.txt</pre><p>Tiền tố <code>./</code> giúp cả lệnh chuyển hướng và lệnh <code>rm</code> nhận biết <code>-a.txt</code> là tên tệp trong thư mục hiện tại thay vì cờ tuỳ chọn <code>-a</code>. Vì vậy tệp <code>-a.txt</code> bị xoá thành công, trong thư mục chỉ còn <code>b.txt</code>, và <code>ls -1</code> in tên tệp là <code>b.txt</code> (không có tiền tố <code>./</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>b.txt</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>-a.txt\nb.txt</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>./b.txt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>B</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The ./ prefix makes -a.txt a path rather than an option. Only b.txt survives the removal.</p><p><i>VI: Tiền tố <code>./</code> giúp cả lệnh chuyển hướng và lệnh <code>rm</code> nhận biết <code>-a.txt</code> là tên tệp trong thư mục hiện tại thay vì cờ tuỳ chọn <code>-a</code>. Vì vậy tệp <code>-a.txt</code> bị xoá thành công, trong thư mục chỉ còn <code>b.txt</code>, và <code>ls -1</code> in tên tệp là <code>b.txt</code> (không có tiền tố <code>./</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.2 Prepare the LabFlow project handoff package",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cd",
+        "rm",
+        "realpath",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-1-2-duong-dan"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before handing off the <b>LabFlow</b> group project build for deployment to a Linux server, you need to clean up a messy path issue and generate a handoff file named <code>ban-giao.txt</code> in the exercise root directory.</p><p>Complete the following sequence of tasks:</p><ol><li>Inside <code>Bao cao tuan 1</code>, delete the junk file named <code>-f.tmp</code> while keeping <code>tom-tat.txt</code> intact.</li><li>Run the existing verification script <code>kiem-tra.sh</code> inside <code>labflow/api/scripts</code> and write its output as <b>line 1</b> of <code>ban-giao.txt</code> (using <code>&gt; ban-giao.txt</code>).</li><li>Append the <b>absolute path</b> of <code>Bao cao tuan 1/tom-tat.txt</code> as <b>line 2</b> of <code>ban-giao.txt</code> (using <code>realpath</code> and <code>&gt;&gt; ban-giao.txt</code>).</li><li>Append the literal sample config path <code>~/labflow/config</code> as <b>line 3</b> of <code>ban-giao.txt</code> (using <code>echo</code> and <code>&gt;&gt; ban-giao.txt</code>), keeping the leading <code>~</code> intact <b>without letting the shell expand it</b> to your home directory.</li></ol><p>Expected format of <code>ban-giao.txt</code> (exactly 3 lines):</p><pre>&lt;output from kiem-tra.sh&gt;\n&lt;absolute path to Bao cao tuan 1/tom-tat.txt&gt;\n~/labflow/config</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi bàn giao bản chạy thử của đồ án nhóm <b>LabFlow</b> để đưa lên máy chủ Linux, bạn nhận được thư mục dự án đang có vài lỗi đường dẫn cần dọn gọn và tạo tệp bàn giao <code>ban-giao.txt</code> ở thư mục gốc bài tập.</p><p>Hãy thực hiện chuỗi công việc sau:</p><ol><li>Trong thư mục <code>Bao cao tuan 1</code>, xoá tệp rác có tên <code>-f.tmp</code> và giữ nguyên tệp <code>tom-tat.txt</code>.</li><li>Chạy script kiểm tra có sẵn <code>kiem-tra.sh</code> trong <code>labflow/api/scripts</code> và ghi kết quả làm <b>dòng 1</b> của <code>ban-giao.txt</code> (dùng <code>&gt; ban-giao.txt</code>).</li><li>Ghi <b>đường dẫn tuyệt đối</b> của tệp <code>Bao cao tuan 1/tom-tat.txt</code> làm <b>dòng 2</b> của <code>ban-giao.txt</code> (dùng <code>realpath</code> và <code>&gt;&gt; ban-giao.txt</code>).</li><li>Ghi đúng dòng cấu hình mẫu <code>~/labflow/config</code> làm <b>dòng 3</b> của <code>ban-giao.txt</code> (dùng <code>echo</code> và <code>&gt;&gt; ban-giao.txt</code>), giữ nguyên ký tự <code>~</code> ở đầu và <b>không để shell khai triển</b> thành thư mục nhà trên máy bạn.</li></ol><p>Định dạng tệp <code>ban-giao.txt</code> (đúng 3 dòng):</p><pre>&lt;kết quả từ kiem-tra.sh&gt;\n&lt;đường dẫn tuyệt đối tới Bao cao tuan 1/tom-tat.txt&gt;\n~/labflow/config</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Quote Bao cao tuan 1, use ./ for -f.tmp and the local script, and append later lines.|||Nhớ bọc nháy khi làm việc với thư mục `Bao cao tuan 1`, dùng `./` khi xoá `-f.tmp` hoặc chạy `kiem-tra.sh` tại chỗ, và dùng `>>` để nối thêm các dòng sau.",
+        "Quote \"~/labflow/config\" to keep the tilde literal.|||Để shell không khai triển dấu `~` (tilde expansion) thành thư mục nhà ở dòng 3, hãy bọc `\"~/labflow/config\"` trong dấu nháy kép hoặc nháy đơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-12-prepare-the-labflow-project-handoff-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"Bao cao tuan 1\" labflow/api/scripts\nprintf 'Nhom LabFlow - Tuan 1: Hoan thanh API dang nhap.\\n' > \"Bao cao tuan 1/tom-tat.txt\"\nprintf 'junk\\n' > \"Bao cao tuan 1/-f.tmp\"\ncat <<'EOF' > labflow/api/scripts/kiem-tra.sh\n#!/bin/sh\necho \"LABFLOW_SAN_SANG\"\nEOF\nchmod +x labflow/api/scripts/kiem-tra.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-12-prepare-the-labflow-project-handoff-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -d \"Bao cao tuan 1\" ]; then\n  echo \"Thư mục Bao cao tuan 1 đã bị mất.\"\n  exit 1\nfi\nerr=0\nif [ -e \"Bao cao tuan 1/-f.tmp\" ]; then\n  echo \"Tệp rác -f.tmp trong thư mục Bao cao tuan 1 vẫn chưa được xoá.\"\n  err=1\nfi\nif [ ! -f \"Bao cao tuan 1/tom-tat.txt\" ]; then\n  echo \"Tệp tom-tat.txt trong thư mục Bao cao tuan 1 đã bị mất.\"\n  err=1\nfi\nif [ ! -f \"ban-giao.txt\" ]; then\n  echo \"Chưa thấy tệp ban-giao.txt ở thư mục gốc bài tập.\"\n  exit 1\nfi\nlines=\"$(wc -l < ban-giao.txt | tr -d ' ')\"\nif [ \"$lines\" != \"3\" ]; then\n  echo \"Tệp ban-giao.txt cần có đúng 3 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nline1=\"$(sed -n '1p' ban-giao.txt)\"\nline2=\"$(sed -n '2p' ban-giao.txt)\"\nline3=\"$(sed -n '3p' ban-giao.txt)\"\nif [ \"$line1\" != \"LABFLOW_SAN_SANG\" ]; then\n  echo \"Dòng 1 của ban-giao.txt chưa khớp với kết quả từ script kiem-tra.sh.\"\n  err=1\nfi\nphys_expected=\"$(cd \"Bao cao tuan 1\" && pwd -P)/tom-tat.txt\"\nlog_expected=\"$(cd \"Bao cao tuan 1\" && pwd -L)/tom-tat.txt\"\nif [ \"$line2\" != \"$phys_expected\" ] && [ \"$line2\" != \"$log_expected\" ]; then\n  echo \"Dòng 2 của ban-giao.txt chưa phải đường dẫn tuyệt đối đúng tới tệp tom-tat.txt.\"\n  err=1\nfi\nif [ \"$line3\" != \"~/labflow/config\" ]; then\n  echo \"Dòng 3 của ban-giao.txt chưa giữ nguyên đúng chuỗi bắt đầu bằng ~ như yêu cầu.\"\n  err=1\nfi\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Vào thư mục có dấu cách (bọc nháy) và xoá tệp tên bắt đầu bằng dấu gạch với ./\ncd \"Bao cao tuan 1\"\nrm ./-f.tmp\ncd -\n\n# 2. Vào thư mục scripts, chạy script cục bộ bằng ./ và ghi ra thư mục gốc (lên 3 cấp)\ncd labflow/api/scripts\n./kiem-tra.sh > ../../../ban-giao.txt\ncd -\n\n# 3. Lấy đường dẫn tuyệt đối của tệp trong thư mục có dấu cách rồi nối vào dòng 2\nrealpath \"Bao cao tuan 1/tom-tat.txt\" >> ban-giao.txt\n\n# 4. Bọc nháy để ngăn shell khai triển ~ thành đường dẫn thư mục nhà\necho \"~/labflow/config\" >> ban-giao.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Quotes protect spaces and prevent tilde expansion. The ./ prefix handles leading hyphens and local scripts outside PATH. realpath supplies an absolute path.</p><pre>cd \"Bao cao tuan 1\"\nrm ./-f.tmp\ncd -\n\ncd labflow/api/scripts\n./kiem-tra.sh &gt; ../../../ban-giao.txt\ncd -\n\nrealpath \"Bao cao tuan 1/tom-tat.txt\" &gt;&gt; ban-giao.txt\n\necho \"~/labflow/config\" &gt;&gt; ban-giao.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Bài này kết hợp toàn bộ kỹ năng xử lý đường dẫn trong công việc hằng ngày: bọc nháy cho tên có dấu cách, dùng <code>./</code> để xoá tệp bắt đầu bằng <code>-</code> và chạy script ngoài <code>PATH</code>, dùng <code>realpath</code> lấy đường dẫn tuyệt đối cho tự động hoá, và bọc nháy <code>\"~/...\"</code> để tắt khai triển dấu ngã (tilde expansion) khi muốn ghi chuỗi cấu hình mẫu dùng chung cho nhiều máy.</p><pre># 1. Vào thư mục có dấu cách (bọc nháy) và xoá tệp tên bắt đầu bằng dấu gạch với ./\ncd \"Bao cao tuan 1\"\nrm ./-f.tmp\ncd -\n\n# 2. Vào thư mục scripts, chạy script cục bộ bằng ./ và ghi ra thư mục gốc (lên 3 cấp)\ncd labflow/api/scripts\n./kiem-tra.sh &gt; ../../../ban-giao.txt\ncd -\n\n# 3. Lấy đường dẫn tuyệt đối của tệp trong thư mục có dấu cách rồi nối vào dòng 2\nrealpath \"Bao cao tuan 1/tom-tat.txt\" &gt;&gt; ban-giao.txt\n\n# 4. Bọc nháy để ngăn shell khai triển ~ thành đường dẫn thư mục nhà\necho \"~/labflow/config\" &gt;&gt; ban-giao.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

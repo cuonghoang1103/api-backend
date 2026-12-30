@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-7-3-trap-don-dep",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-7-3-trap-don-dep"
+  },
+  "exercises": [
+    {
+      "title": "Linux 7.3 Status in an exit handler",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "echo",
+        "trap",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c '\ncleanup() {\n  echo \"don dep\"\n  echo \"ma=$?\"\n}\ntrap cleanup EXIT\nexit 5\n'; echo \"ngoai=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c '\ncleanup() {\n  echo \"don dep\"\n  echo \"ma=$?\"\n}\ntrap cleanup EXIT\nexit 5\n'; echo \"ngoai=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.3 Status in an exit handler\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ndon dep\nma=0\nngoai=5\n\nThe first echo inside cleanup overwrites the status. The outer shell still receives the original explicit exit code.\n\nKhi `exit 5` chạy, bẫy `EXIT` gọi `cleanup()`. Lệnh `echo \"don dep\"` thành công nên lập tức ghi đè `$?` thành `0`, khiến dòng tiếp theo in `ma=0` (vì không lưu `local rc=$?` ở dòng đầu). Tuy nhiên mã thoát cuối cùng của shell con vẫn giữ nguyên là `5` (nên bên ngoài in `ngoai=5`) vì `cleanup()` không gọi `exit` với mã khác.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>don dep\nma=0\nngoai=5</pre><p>The first echo inside cleanup overwrites the status. The outer shell still receives the original explicit exit code.</p>",
+      "solutionExplanationHtmlVi": "<pre>don dep\nma=0\nngoai=5</pre><p>Khi <code>exit 5</code> chạy, bẫy <code>EXIT</code> gọi <code>cleanup()</code>. Lệnh <code>echo \"don dep\"</code> thành công nên lập tức ghi đè <code>$?</code> thành <code>0</code>, khiến dòng tiếp theo in <code>ma=0</code> (vì không lưu <code>local rc=$?</code> ở dòng đầu). Tuy nhiên mã thoát cuối cùng của shell con vẫn giữ nguyên là <code>5</code> (nên bên ngoài in <code>ngoai=5</code>) vì <code>cleanup()</code> không gọi <code>exit</code> với mã khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ngoai=5</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>don dep\nma=0\nngoai=0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>don dep\nma=0\nngoai=5</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>don dep\nma=5\nngoai=5</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The first echo inside cleanup overwrites the status. The outer shell still receives the original explicit exit code.</p><p><i>VI: Khi <code>exit 5</code> chạy, bẫy <code>EXIT</code> gọi <code>cleanup()</code>. Lệnh <code>echo \"don dep\"</code> thành công nên lập tức ghi đè <code>$?</code> thành <code>0</code>, khiến dòng tiếp theo in <code>ma=0</code> (vì không lưu <code>local rc=$?</code> ở dòng đầu). Tuy nhiên mã thoát cuối cùng của shell con vẫn giữ nguyên là <code>5</code> (nên bên ngoài in <code>ngoai=5</code>) vì <code>cleanup()</code> không gọi <code>exit</code> với mã khác.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.3 Clean up temp directory on script exit",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "mktemp"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a script <code>bai.sh</code> that filters lines ending with <code>.jpg</code> from a photo list file (<code>$1</code>) and writes the sorted result to an output file (<code>$2</code>).</p><p>Currently <code>bai.sh</code> builds a temporary directory path by hand (<code>./tam/xu-ly.$$</code>) and only deletes it on the last line. If the input file does not exist, <code>set -e</code> stops the script halfway and leaves the temp directory behind in <code>tam/</code>.</p><p>Edit <code>bai.sh</code> to:</p><ol><li>Create the temporary directory safely inside <code>tam/</code> using <code>mktemp -d ./tam/xu-ly.XXXXXX</code>.</li><li>Register <code>trap 'rm -rf \"$tmpdir\"' EXIT</code> on the very next line so the temp directory is always removed whether the script finishes normally or fails early.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại có sẵn script <code>bai.sh</code> dùng để lọc các dòng kết thúc bằng <code>.jpg</code> từ tệp danh sách ảnh (<code>$1</code>) và ghi kết quả đã sắp xếp ra tệp đích (<code>$2</code>).</p><p>Hiện tại <code>bai.sh</code> đang tự ghép đường dẫn thư mục tạm <code>./tam/xu-ly.$$</code> và chỉ xoá nó ở dòng cuối. Nếu tệp đầu vào không tồn tại, script dừng giữa chừng do <code>set -e</code> và bỏ lại thư mục tạm trong <code>tam/</code>.</p><p>Hãy sửa <code>bai.sh</code> để:</p><ol><li>Tạo thư mục tạm an toàn bên trong <code>tam/</code> bằng <code>mktemp -d ./tam/xu-ly.XXXXXX</code>.</li><li>Đăng ký <code>trap 'rm -rf \"$tmpdir\"' EXIT</code> ngay dòng tiếp theo để thư mục tạm luôn được dọn sạch dù script chạy xong bình thường hay gặp lỗi giữa chừng.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Create a unique directory with mktemp.|||Thay hai dòng tạo `tmpdir` bằng `tmpdir=$(mktemp -d ./tam/xu-ly.XXXXXX)` — mẫu có 6 chữ `X` chạy được trên cả macOS và Linux.",
+        "Install an EXIT trap immediately afterward.|||Đặt `trap 'rm -rf \"$tmpdir\"' EXIT` ngay dưới dòng `mktemp -d`; khi đó bạn không cần dòng `rm -rf \"$tmpdir\"` ở cuối script nữa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-73-clean-up-temp-directory-on-script-ex.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p tam\n\ncat > ds-anh.txt <<'EOF'\nbien.jpg\nghi-chu.txt\nnui.jpg\nanh-cu.jpg\nEOF\n\ncat > \"anh su kien.txt\" <<'EOF'\nle-hoi.jpg\nmenu.pdf\nkhai-mac.jpg\nEOF\n\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ntep_vao=\"$1\"\ntep_ra=\"$2\"\n\ntmpdir=\"./tam/xu-ly.$$\"\nmkdir -p \"$tmpdir\"\n\ncp \"$tep_vao\" \"$tmpdir/ban-sao.txt\"\nawk '/\\.jpg$/' \"$tmpdir/ban-sao.txt\" | sort > \"$tep_ra\"\nrm -rf \"$tmpdir\"\nEOF\nchmod +x bai.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-73-clean-up-temp-directory-on-script-ex.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nloi=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nif ! grep -q 'mktemp' bai.sh; then\n  echo \"Script bai.sh cần dùng lệnh mktemp để tạo thư mục tạm an toàn.\"\n  loi=1\nfi\n\nkdir=$(mktemp -d ./.kiem-tam.XXXXXX)\ntrap 'rm -rf \"$kdir\"' EXIT\n\ncp bai.sh ds-anh.txt \"anh su kien.txt\" \"$kdir/\"\nmkdir -p \"$kdir/tam\"\n: > \"$kdir/rong.txt\"\n\ndem_tam() {\n  find \"$kdir/tam\" -mindepth 1 2>/dev/null | wc -l | tr -d ' '\n}\n\n# Bộ 1: tệp bình thường\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh ds-anh.txt kq1.txt) >/dev/null 2>&1; then\n  echo \"Chạy bai.sh với ds-anh.txt bị lỗi.\"\n  loi=1\nelse\n  mong1=$(printf 'anh-cu.jpg\\nbien.jpg\\nnui.jpg\\n')\n  thuc1=$(cat \"$kdir/kq1.txt\" 2>/dev/null || true)\n  if [[ \"$thuc1\" != \"$mong1\" ]]; then\n    echo \"Kết quả lọc ds-anh.txt chưa đúng định dạng sắp xếp theo từng dòng.\"\n    loi=1\n  fi\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Vẫn còn tệp hoặc thư mục tạm sót lại trong tam/ sau lần chạy thành công.\"\n  loi=1\nfi\n\n# Bộ 2: tên tệp có dấu cách\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh \"anh su kien.txt\" \"ket qua 2.txt\") >/dev/null 2>&1; then\n  echo \"Chạy bai.sh với tệp có dấu cách trong tên bị lỗi.\"\n  loi=1\nelse\n  mong2=$(printf 'khai-mac.jpg\\nle-hoi.jpg\\n')\n  thuc2=$(cat \"$kdir/ket qua 2.txt\" 2>/dev/null || true)\n  if [[ \"$thuc2\" != \"$mong2\" ]]; then\n    echo \"Kết quả lọc với tệp có dấu cách trong tên chưa đúng.\"\n    loi=1\n  fi\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Vẫn còn thư mục tạm sót lại trong tam/ sau khi chạy với tên tệp có dấu cách.\"\n  loi=1\nfi\n\n# Bộ 3: tệp rỗng\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh rong.txt kq3.txt) >/dev/null 2>&1; then\n  echo \"Chạy bai.sh với tệp đầu vào rỗng bị lỗi.\"\n  loi=1\nelse\n  so_dong=$(wc -l < \"$kdir/kq3.txt\" | tr -d ' ')\n  if [[ \"$so_dong\" -ne 0 ]]; then\n    echo \"Với tệp rỗng, tệp kết quả phải rỗng.\"\n    loi=1\n  fi\nfi\n\n# Bộ 4: tệp đầu vào không tồn tại (gặp lỗi giữa chừng)\nif (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh khong-ton-tai.txt kq4.txt) >/dev/null 2>&1; then\n  echo \"Khi tệp đầu vào không tồn tại, bai.sh phải thoát khác 0.\"\n  loi=1\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Khi script gặp lỗi giữa chừng, thư mục tạm trong tam/ vẫn chưa được dọn sạch.\"\n  loi=1\nfi\n\n# Bộ 5: thiếu tham số\nif (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh) >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số đầu vào, bai.sh phải thoát khác 0.\"\n  loi=1\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Khi thiếu tham số, thư mục tam/ vẫn còn rác sót lại.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ntep_vao=\"$1\"\ntep_ra=\"$2\"\n\n# Tạo thư mục tạm ngẫu nhiên (quyền 700) và đăng ký bẫy EXIT ngay dòng sau\ntmpdir=$(mktemp -d ./tam/xu-ly.XXXXXX)\ntrap 'rm -rf \"$tmpdir\"' EXIT\n\ncp \"$tep_vao\" \"$tmpdir/ban-sao.txt\"\nawk '/\\.jpg$/' \"$tmpdir/ban-sao.txt\" | sort > \"$tep_ra\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The trap removes temporary data on success and failure. Quoting delays path expansion until cleanup.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\ntep_vao=\"$1\"\ntep_ra=\"$2\"\n\ntmpdir=$(mktemp -d ./tam/xu-ly.XXXXXX)\ntrap 'rm -rf \"$tmpdir\"' EXIT\n\ncp \"$tep_vao\" \"$tmpdir/ban-sao.txt\"\nawk '/\\.jpg$/' \"$tmpdir/ban-sao.txt\" | sort &gt; \"$tep_ra\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>mktemp -d ./tam/xu-ly.XXXXXX</code> tạo thư mục tạm với tên khó đoán và quyền <code>700</code> (tránh đụng PID và tấn công symlink), đồng thời chạy được trên cả macOS và Linux. Đặt <code>trap 'rm -rf \"$tmpdir\"' EXIT</code> ngay dòng sau đảm bảo dù <code>cp</code> thất bại do <code>set -e</code>, bẫy <code>EXIT</code> vẫn chạy để dọn sạch thư mục tạm. Lỗi hay gặp là chỉ <code>rm -rf</code> ở cuối script, khiến thư mục tạm bị bỏ lại mỗi khi script thoát sớm.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ntep_vao=\"$1\"\ntep_ra=\"$2\"\n\n# Tạo thư mục tạm ngẫu nhiên (quyền 700) và đăng ký bẫy EXIT ngay dòng sau\ntmpdir=$(mktemp -d ./tam/xu-ly.XXXXXX)\ntrap 'rm -rf \"$tmpdir\"' EXIT\n\ncp \"$tep_vao\" \"$tmpdir/ban-sao.txt\"\nawk '/\\.jpg$/' \"$tmpdir/ban-sao.txt\" | sort &gt; \"$tep_ra\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.3 When trap text expands",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "trap",
+        "echo",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c '\nx=mot\ntrap \"echo a=$x\" EXIT\nx=hai\necho \"b=$x\"\n'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c '\nx=mot\ntrap \"echo a=$x\" EXIT\nx=hai\necho \"b=$x\"\n'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.3 When trap text expands\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nb=hai\na=mot\n\nDouble quotes expand x when the trap is registered. The later assignment affects only the direct echo.\n\nVì phần thân của `trap` nằm trong dấu nháy kép `\"...\"`, biến `$x` bị khai triển ngay tại thời điểm đăng ký bẫy thành `echo a=mot`, chứ không đợi tới lúc shell thoát. Khi chạy tới `echo \"b=$x\"`, màn hình in `b=hai`, rồi lúc thoát bẫy `EXIT` mới chạy lệnh đã lưu sẵn và in `a=mot`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>b=hai\na=mot</pre><p>Double quotes expand x when the trap is registered. The later assignment affects only the direct echo.</p>",
+      "solutionExplanationHtmlVi": "<pre>b=hai\na=mot</pre><p>Vì phần thân của <code>trap</code> nằm trong dấu nháy kép <code>\"...\"</code>, biến <code>$x</code> bị khai triển ngay tại thời điểm đăng ký bẫy thành <code>echo a=mot</code>, chứ không đợi tới lúc shell thoát. Khi chạy tới <code>echo \"b=$x\"</code>, màn hình in <code>b=hai</code>, rồi lúc thoát bẫy <code>EXIT</code> mới chạy lệnh đã lưu sẵn và in <code>a=mot</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a=mot\nb=hai</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>b=hai\na=$x</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>b=hai\na=mot</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>b=hai\na=hai</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Double quotes expand x when the trap is registered. The later assignment affects only the direct echo.</p><p><i>VI: Vì phần thân của <code>trap</code> nằm trong dấu nháy kép <code>\"...\"</code>, biến <code>$x</code> bị khai triển ngay tại thời điểm đăng ký bẫy thành <code>echo a=mot</code>, chứ không đợi tới lúc shell thoát. Khi chạy tới <code>echo \"b=$x\"</code>, màn hình in <code>b=hai</code>, rồi lúc thoát bẫy <code>EXIT</code> mới chạy lệnh đã lưu sẵn và in <code>a=mot</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.3 Make a setup script idempotent",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "mkdir"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web server has a setup script <code>bai.sh</code> taking an optional app root directory argument (default <code>web</code>). Running <code>bai.sh</code> once works, but running it a second time fails because the directory and symlink already exist, and the config line gets duplicated.</p><p>Fix the 3 commands in <code>bai.sh</code> so the script is <b>idempotent</b> (running it once or 3 times in a row exits <code>0</code> with the exact same state):</p><ol><li>Create <code>\"$goc/data/cache\"</code> without failing if it already exists.</li><li>Ensure the exact line <code>APP_PATH=/opt/web/v1.0/bin:$PATH</code> appears <b>exactly once</b> in <code>\"$goc/env.conf\"</code> (creating the file if missing; do not confuse it with a commented <code># ...</code> line or a line containing <code>v100</code>).</li><li>Point symlink <code>\"$goc/current\"</code> to <code>releases/v2</code> without failing and without creating a nested symlink inside <code>releases/v2</code> on re-runs.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web có sẵn script <code>bai.sh</code> nhận một tham số tuỳ chọn là thư mục gốc của ứng dụng (mặc định là <code>web</code>). Hiện tại chạy <code>bai.sh</code> lần đầu thì được, nhưng chạy lại lần hai bị lỗi vì thư mục và liên kết tượng trưng (symlink) đã tồn tại, còn dòng cấu hình bị ghi trùng.</p><p>Hãy sửa 3 lệnh trong <code>bai.sh</code> để script trở nên <b>luỹ đẳng</b> (idempotent — chạy 1 lần hay chạy 3 lần liên tiếp đều thoát <code>0</code> và cho cùng kết quả):</p><ol><li>Tạo thư mục <code>\"$goc/data/cache\"</code> mà không báo lỗi nếu đã có.</li><li>Bảo đảm dòng đúng nguyên văn <code>APP_PATH=/opt/web/v1.0/bin:$PATH</code> xuất hiện <b>đúng 1 lần</b> trong <code>\"$goc/env.conf\"</code> (nếu tệp chưa tồn tại thì tự tạo; không nhầm với dòng chú thích <code># ...</code> hay dòng có <code>v100</code>).</li><li>Trỏ symlink <code>\"$goc/current\"</code> tới <code>releases/v2</code> mà không báo lỗi và không tạo symlink lồng bên trong <code>releases/v2</code> khi chạy lại.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use mkdir -p and preserve existing data.|||Dùng `mkdir -p` để tạo thư mục, `ln -sfn` để cập nhật symlink trỏ tới thư mục.",
+        "Check for the exact configuration line before appending.|||Kiểm tra dòng đã có chưa bằng `grep -qxF -- 'APP_PATH=/opt/web/v1.0/bin:$PATH' \"$goc/env.conf\"`: `-q` im lặng, `-x` khớp cả dòng, `-F` so khớp chuỗi thường (để dấu `.` không biến thành ký tự đại diện regex)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-73-make-a-setup-script-idempotent.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p web/releases/v2\nprintf '<h1>v2</h1>\\n' > web/releases/v2/index.html\n\ncat > web/env.conf <<'EOF'\nAPP_ENV=prod\n# APP_PATH=/opt/web/v1.0/bin:$PATH\nAPP_PATH=/opt/web/v100/bin:$PATH\nEOF\n\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ngoc=\"${1:-web}\"\n\nmkdir \"$goc/data/cache\"\necho 'APP_PATH=/opt/web/v1.0/bin:$PATH' >> \"$goc/env.conf\"\nln -s releases/v2 \"$goc/current\"\nEOF\nchmod +x bai.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-73-make-a-setup-script-idempotent.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nloi=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nkdir=$(mktemp -d ./.kiem-tam.XXXXXX)\ntrap 'rm -rf \"$kdir\"' EXIT\n\ncp bai.sh \"$kdir/\"\ncp -R web \"$kdir/web\"\n\ndong='APP_PATH=/opt/web/v1.0/bin:$PATH'\n\n# Bộ 1: thư mục web mặc định, chạy 3 lần liên tiếp\nfor lan in 1 2 3; do\n  if ! (cd \"$kdir\" && bash bai.sh) >/dev/null 2>&1; then\n    echo \"Chạy bai.sh lần thứ $lan trên thư mục mặc định bị lỗi.\"\n    loi=1\n    break\n  fi\ndone\n\nif [[ ! -d \"$kdir/web/data/cache\" ]]; then\n  echo \"Chưa tạo được thư mục web/data/cache.\"\n  loi=1\nfi\n\nso_khop=$(grep -cxF -- \"$dong\" \"$kdir/web/env.conf\" 2>/dev/null || true)\nif [[ \"$so_khop\" -ne 1 ]]; then\n  echo \"Dòng cấu hình APP_PATH phải xuất hiện đúng 1 lần trong web/env.conf (hiện có $so_khop).\"\n  loi=1\nfi\n\ntong_dong=$(wc -l < \"$kdir/web/env.conf\" | tr -d ' ')\nif [[ \"$tong_dong\" -ne 4 ]]; then\n  echo \"Tệp web/env.conf không được xoá dòng cũ hoặc thêm dòng thừa.\"\n  loi=1\nfi\n\nif [[ ! -L \"$kdir/web/current\" ]] || [[ \"$(readlink \"$kdir/web/current\")\" != \"releases/v2\" ]]; then\n  echo \"Symlink web/current chưa trỏ đúng tới releases/v2.\"\n  loi=1\nfi\n\nif [[ -L \"$kdir/web/releases/v2/v2\" || -e \"$kdir/web/releases/v2/v2\" ]]; then\n  echo \"Chạy lại tạo ra symlink lồng bên trong web/releases/v2.\"\n  loi=1\nfi\n\n# Bộ 2: thư mục có dấu cách trong tên và env.conf rỗng\nmkdir -p \"$kdir/may chu web/releases/v2\"\n: > \"$kdir/may chu web/env.conf\"\n\nfor lan in 1 2; do\n  if ! (cd \"$kdir\" && bash bai.sh \"may chu web\") >/dev/null 2>&1; then\n    echo \"Chạy bai.sh lần $lan với thư mục có dấu cách bị lỗi.\"\n    loi=1\n    break\n  fi\ndone\n\nso_khop2=$(grep -cxF -- \"$dong\" \"$kdir/may chu web/env.conf\" 2>/dev/null || true)\nif [[ \"$so_khop2\" -ne 1 ]]; then\n  echo \"Tệp env.conf trong thư mục có dấu cách phải chứa đúng 1 dòng cấu hình.\"\n  loi=1\nfi\n\nif [[ ! -L \"$kdir/may chu web/current\" ]] || [[ \"$(readlink \"$kdir/may chu web/current\")\" != \"releases/v2\" ]]; then\n  echo \"Symlink current trong thư mục có dấu cách chưa trỏ đúng tới releases/v2.\"\n  loi=1\nfi\n\n# Bộ 3: thư mục chưa có sẵn tệp env.conf\nmkdir -p \"$kdir/web moi/releases/v2\"\nif ! (cd \"$kdir\" && bash bai.sh \"web moi\") >/dev/null 2>&1; then\n  echo \"Chạy bai.sh khi tệp env.conf chưa tồn tại bị lỗi.\"\n  loi=1\nelse\n  so_khop3=$(grep -cxF -- \"$dong\" \"$kdir/web moi/env.conf\" 2>/dev/null || true)\n  if [[ \"$so_khop3\" -ne 1 ]]; then\n    echo \"Khi env.conf chưa có sẵn, bai.sh vẫn phải tạo tệp với đúng 1 dòng cấu hình.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ngoc=\"${1:-web}\"\ndong='APP_PATH=/opt/web/v1.0/bin:$PATH'\n\n# -p tạo cả thư mục cha và bỏ qua nếu đã có\nmkdir -p \"$goc/data/cache\"\n\n# Tạo tệp nếu chưa có, rồi kiểm tra khớp nguyên dòng dạng văn bản thường (-qxF)\ntouch \"$goc/env.conf\"\ngrep -qxF -- \"$dong\" \"$goc/env.conf\" || printf '%s\\n' \"$dong\" >> \"$goc/env.conf\"\n\n# -sfn thay thế symlink cũ mà không đi vào thư mục đích\nln -sfn releases/v2 \"$goc/current\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Repeated runs should leave the same state. Fixed-string matching protects the literal PATH reference.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\ngoc=\"${1:-web}\"\ndong='APP_PATH=/opt/web/v1.0/bin:$PATH'\n\nmkdir -p \"$goc/data/cache\"\n\ntouch \"$goc/env.conf\"\ngrep -qxF -- \"$dong\" \"$goc/env.conf\" || printf '%s\\n' \"$dong\" &gt;&gt; \"$goc/env.conf\"\n\nln -sfn releases/v2 \"$goc/current\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Ba mẫu luỹ đẳng quan trọng: <code>mkdir -p</code> không lỗi khi thư mục đã tồn tại; <code>grep -qxF ... || ...</code> kiểm tra đúng cả dòng (<code>-x</code>) theo nghĩa đen (<code>-F</code>, tránh dấu <code>.</code> khớp nhầm <code>v100</code>) rồi mới ghi thêm; <code>ln -sfn</code> thay trực tiếp symlink cũ thay vì đi vào bên trong thư mục đích như <code>ln -sf</code>.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ngoc=\"${1:-web}\"\ndong='APP_PATH=/opt/web/v1.0/bin:$PATH'\n\n# -p tạo cả thư mục cha và bỏ qua nếu đã có\nmkdir -p \"$goc/data/cache\"\n\n# Tạo tệp nếu chưa có, rồi kiểm tra khớp nguyên dòng dạng văn bản thường (-qxF)\ntouch \"$goc/env.conf\"\ngrep -qxF -- \"$dong\" \"$goc/env.conf\" || printf '%s\\n' \"$dong\" &gt;&gt; \"$goc/env.conf\"\n\n# -sfn thay thế symlink cũ mà không đi vào thư mục đích\nln -sfn releases/v2 \"$goc/current\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.3 Errors inside functions",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "bash",
+        "set",
+        "trap",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c '\nset -euo pipefail\ntrap \"echo BI_LOI\" ERR\nf() { false; }\nmain() { echo truoc; f; echo sau; }\nmain\n' || echo \"ma=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c '\nset -euo pipefail\ntrap \"echo BI_LOI\" ERR\nf() { false; }\nmain() { echo truoc; f; echo sau; }\nmain\n' || echo \"ma=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.3 Errors inside functions\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\ntruoc\nma=1\n\nWithout errtrace, the failing command inside the function does not inherit ERR. Errexit still stops the script.\n\n`set -euo pipefail` thiếu cờ `-E` (`errtrace`), nên bẫy `ERR` không được truyền vào bên trong các hàm `main` và `f`. Khi `false` thất bại, `set -e` dừng ngay shell con với mã thoát `1` mà không bắn bẫy `ERR` và không chạy tới `echo sau`, nên nhánh `||` bên ngoài in `ma=1`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>truoc\nma=1</pre><p>Without errtrace, the failing command inside the function does not inherit ERR. Errexit still stops the script.</p>",
+      "solutionExplanationHtmlVi": "<pre>truoc\nma=1</pre><p><code>set -euo pipefail</code> thiếu cờ <code>-E</code> (<code>errtrace</code>), nên bẫy <code>ERR</code> không được truyền vào bên trong các hàm <code>main</code> và <code>f</code>. Khi <code>false</code> thất bại, <code>set -e</code> dừng ngay shell con với mã thoát <code>1</code> mà không bắn bẫy <code>ERR</code> và không chạy tới <code>echo sau</code>, nên nhánh <code>||</code> bên ngoài in <code>ma=1</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>truoc\nBI_LOI\nma=1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>truoc\nma=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>truoc\nsau</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>truoc\nBI_LOI\nsau</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Without errtrace, the failing command inside the function does not inherit ERR. Errexit still stops the script.</p><p><i>VI: <code>set -euo pipefail</code> thiếu cờ <code>-E</code> (<code>errtrace</code>), nên bẫy <code>ERR</code> không được truyền vào bên trong các hàm <code>main</code> và <code>f</code>. Khi <code>false</code> thất bại, <code>set -e</code> dừng ngay shell con với mã thoát <code>1</code> mà không bắn bẫy <code>ERR</code> và không chạy tới <code>echo sau</code>, nên nhánh <code>||</code> bên ngoài in <code>ma=1</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.3 Cleanup function preserving exit code under set -u",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "rm"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>don-hang/</code> directory contains CSV order logs (<code>ma,trang_thai,so_tien</code>). Write a script <code>bai.sh</code> (with <code>#!/usr/bin/env bash</code> and <code>set -euo pipefail</code>) taking 1 argument (the path to a CSV file) that meets these requirements:</p><ol><li>Define a <code>cleanup()</code> function and register <code>trap cleanup EXIT</code> <b>before</b> validating arguments. Inside <code>cleanup()</code>:<ul><li>Capture the exit code on the very first line: <code>local rc=$?</code>.</li><li>Safely remove both the temp directory and temp file using <code>${var:-}</code> so <code>set -u</code> does not fail if the script exits early.</li><li>If <code>rc</code> is non-zero, print exactly this line to <code>stderr</code>:<pre>     THAT_BAI: ma=&lt;rc&gt;</pre></li><li>Preserve the original exit code (<code>return \"$rc\"</code>).</li></ul></li><li>Validate arguments:<ul><li>Missing argument (<code>$# &lt; 1</code>): print an error to <code>stderr</code> and <code>exit 2</code>.</li><li>File <code>$1</code> does not exist (<code>! -f \"$1\"</code>): print an error to <code>stderr</code> and <code>exit 3</code>.</li></ul></li><li>Create both a temp directory (<code>mktemp -d ./tam/don.XXXXXX</code>) and a temp file (<code>mktemp ./tam/loc.XXXXXX</code>), ensuring <code>./tam</code> exists.</li><li>Filter rows whose second comma-separated column equals <code>OK</code> into the temp file, then write the <b>count</b> of matching rows (a single integer, e.g. <code>3</code>, or <code>0</code> for an empty file) to <code>ket-qua.txt</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục <code>don-hang/</code> chứa các tệp CSV log đơn hàng (định dạng <code>ma,trang_thai,so_tien</code>). Hãy viết script <code>bai.sh</code> (dùng <code>#!/usr/bin/env bash</code> và <code>set -euo pipefail</code>) nhận 1 tham số là đường dẫn tệp CSV và thực hiện các yêu cầu sau:</p><ol><li>Định nghĩa hàm <code>cleanup()</code> và gắn <code>trap cleanup EXIT</code> <b>trước</b> bước kiểm tra tham số. Trong <code>cleanup()</code>:<ul><li>Dòng đầu tiên lưu mã thoát gốc vào biến cục bộ: <code>local rc=$?</code>.</li><li>Dọn an toàn cả thư mục tạm và tệp tạm (dùng <code>${bien:-}</code> để không bị lỗi biến chưa gán dưới <code>set -u</code> khi script thoát sớm).</li><li>Nếu <code>rc</code> khác <code>0</code>, in đúng một dòng ra <code>stderr</code> theo mẫu:<pre>     THAT_BAI: ma=&lt;rc&gt;</pre></li><li>Trả về đúng mã thoát gốc (<code>return \"$rc\"</code>).</li></ul></li><li>Kiểm tra đầu vào:<ul><li>Nếu thiếu tham số (<code>$# &lt; 1</code>): in thông báo lỗi ra <code>stderr</code> và <code>exit 2</code>.</li><li>Nếu tệp <code>$1</code> không tồn tại (<code>! -f \"$1\"</code>): in thông báo lỗi ra <code>stderr</code> và <code>exit 3</code>.</li></ul></li><li>Tạo cả một thư mục tạm <code>mktemp -d ./tam/don.XXXXXX</code> và một tệp tạm <code>mktemp ./tam/loc.XXXXXX</code> (đảm bảo <code>./tam</code> tồn tại).</li><li>Lọc các dòng có cột thứ 2 đúng bằng <code>OK</code> vào tệp tạm, rồi ghi <b>số lượng</b> dòng <code>OK</code> (một số nguyên duy nhất, ví dụ <code>3</code> hoặc <code>0</code> nếu tệp rỗng) vào <code>ket-qua.txt</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Capture $? as the first cleanup action.|||Trong `cleanup()`, kiểm tra biến khác rỗng trước khi xoá: `[[ -n \"${tmpdir:-}\" ]] && rm -rf \"$tmpdir\" 2>/dev/null || true`, làm tương tự với tệp tạm.",
+        "Guard against an unset temporary path.|||Dùng `awk -F, '$2 == \"OK\" { print }' \"$1\" > \"$tmpfile\"` rồi `wc -l < \"$tmpfile\" | tr -d ' ' > ket-qua.txt` để xử lý tốt cả tệp rỗng và bỏ dấu cách thừa của `wc` trên macOS."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-73-cleanup-function-preserving-exit-cod.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p tam don-hang\n\ncat > don-hang/thang-10.csv <<'EOF'\nma,trang_thai,so_tien\nDH01,OK,120000\nDH02,HUY,50000\nDH03,OK,340000\nDH04,CHO,80000\nDH05,OK,95000\nEOF\n\ncat > \"don-hang/don thang 11.csv\" <<'EOF'\nma,trang_thai,so_tien\nDH10,OK,200000\nDH11,HUY,10000\nEOF\n\n: > don-hang/rong.csv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-73-cleanup-function-preserving-exit-cod.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nloi=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nkdir=$(mktemp -d ./.kiem-tam.XXXXXX)\ntrap 'rm -rf \"$kdir\"' EXIT\n\ncp bai.sh \"$kdir/\"\ncp -R don-hang \"$kdir/don-hang\"\nmkdir -p \"$kdir/tam\"\n\ndem_tam() {\n  find \"$kdir/tam\" -mindepth 1 2>/dev/null | wc -l | tr -d ' '\n}\n\n# Bộ 1: tệp bình thường\n(cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh don-hang/thang-10.csv) >/dev/null 2>\"$kdir/err1.txt\"\nrc1=$?\nif [[ \"$rc1\" -ne 0 ]]; then\n  echo \"Chạy với don-hang/thang-10.csv phải thoát 0 (nhận được $rc1).\"\n  loi=1\nelse\n  kq1=$(tr -d ' \\n\\r' < \"$kdir/ket-qua.txt\" 2>/dev/null || true)\n  if [[ \"$kq1\" != \"3\" ]]; then\n    echo \"Số đơn OK trong don-hang/thang-10.csv chưa đúng.\"\n    loi=1\n  fi\n  if grep -q 'THAT_BAI:' \"$kdir/err1.txt\"; then\n    echo \"Khi chạy thành công không được in dòng THAT_BAI ra stderr.\"\n    loi=1\n  fi\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Thư mục tam/ vẫn còn tệp hoặc thư mục tạm sau khi chạy xong.\"\n  loi=1\nfi\n\n# Bộ 2: tệp có dấu cách trong tên\n(cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh \"don-hang/don thang 11.csv\") >/dev/null 2>\"$kdir/err2.txt\"\nrc2=$?\nif [[ \"$rc2\" -ne 0 ]]; then\n  echo \"Chạy với tệp có dấu cách trong tên bị lỗi.\"\n  loi=1\nelse\n  kq2=$(tr -d ' \\n\\r' < \"$kdir/ket-qua.txt\" 2>/dev/null || true)\n  if [[ \"$kq2\" != \"1\" ]]; then\n    echo \"Số đơn OK trong tệp có dấu cách chưa đúng.\"\n    loi=1\n  fi\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Thư mục tam/ vẫn còn rác sau khi chạy tệp có dấu cách.\"\n  loi=1\nfi\n\n# Bộ 3: tệp rỗng\n(cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh don-hang/rong.csv) >/dev/null 2>\"$kdir/err3.txt\"\nrc3=$?\nif [[ \"$rc3\" -ne 0 ]]; then\n  echo \"Chạy với tệp rỗng phải thoát 0.\"\n  loi=1\nelse\n  kq3=$(tr -d ' \\n\\r' < \"$kdir/ket-qua.txt\" 2>/dev/null || true)\n  if [[ \"$kq3\" != \"0\" ]]; then\n    echo \"Với tệp rỗng, ket-qua.txt phải chứa số 0.\"\n    loi=1\n  fi\nfi\n\n# Bộ 4: thiếu tham số (thoát sớm trước khi tạo biến tạm)\n(cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh) >/dev/null 2>\"$kdir/err4.txt\"\nrc4=$?\nif [[ \"$rc4\" -ne 2 ]]; then\n  echo \"Khi thiếu tham số, bai.sh phải giữ nguyên mã thoát 2 (nhận được $rc4).\"\n  loi=1\nfi\nif grep -qi 'unbound variable' \"$kdir/err4.txt\"; then\n  echo \"Hàm cleanup bị lỗi biến chưa gán dưới set -u khi script thoát sớm.\"\n  loi=1\nfi\nif ! grep -qx 'THAT_BAI: ma=2' \"$kdir/err4.txt\"; then\n  echo \"Khi thiếu tham số, stderr phải có dòng báo lỗi mã thoát từ hàm cleanup.\"\n  loi=1\nfi\n\n# Bộ 5: tệp không tồn tại\n(cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh don-hang/khong-co.csv) >/dev/null 2>\"$kdir/err5.txt\"\nrc5=$?\nif [[ \"$rc5\" -ne 3 ]]; then\n  echo \"Khi tệp không tồn tại, bai.sh phải giữ nguyên mã thoát 3 (nhận được $rc5).\"\n  loi=1\nfi\nif ! grep -qx 'THAT_BAI: ma=3' \"$kdir/err5.txt\"; then\n  echo \"Khi tệp không tồn tại, hàm cleanup chưa báo đúng mã thoát gốc ra stderr.\"\n  loi=1\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Thư mục tam/ vẫn còn rác sau lần chạy lỗi.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ncleanup() {\n  # Phải lấy $? ngay dòng đầu tiên trước khi mọi lệnh khác ghi đè nó\n  local rc=$?\n  # Dùng ${bien:-} để an toàn với set -u khi thoát trước lúc tạo biến tạm\n  [[ -n \"${tmpdir:-}\" ]] && rm -rf \"$tmpdir\" 2>/dev/null || true\n  [[ -n \"${tmpfile:-}\" ]] && rm -f \"$tmpfile\" 2>/dev/null || true\n  if (( rc != 0 )); then\n    printf 'THAT_BAI: ma=%s\\n' \"$rc\" >&2\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\n\nif (( $# < 1 )); then\n  printf 'Thieu duong dan tep CSV\\n' >&2\n  exit 2\nfi\n\nif [[ ! -f \"$1\" ]]; then\n  printf 'Khong tim thay tep: %s\\n' \"$1\" >&2\n  exit 3\nfi\n\nmkdir -p ./tam\ntmpdir=$(mktemp -d ./tam/don.XXXXXX)\ntmpfile=$(mktemp ./tam/loc.XXXXXX)\n\nawk -F, '$2 == \"OK\" { print }' \"$1\" > \"$tmpfile\"\ncp \"$tmpfile\" \"$tmpdir/loc.txt\"\nwc -l < \"$tmpdir/loc.txt\" | tr -d ' ' > ket-qua.txt\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Cleanup commands overwrite the previous status. Saving and returning it keeps the original outcome visible.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\ncleanup() {\n  # Phải lấy $? ngay dòng đầu tiên trước khi mọi lệnh khác ghi đè nó\n  local rc=$?\n  # Dùng ${bien:-} để an toàn với set -u khi thoát trước lúc tạo biến tạm\n  [[ -n \"${tmpdir:-}\" ]] &amp;&amp; rm -rf \"$tmpdir\" 2&gt;/dev/null || true\n  [[ -n \"${tmpfile:-}\" ]] &amp;&amp; rm -f \"$tmpfile\" 2&gt;/dev/null || true\n  if (( rc != 0 )); then\n    printf 'THAT_BAI: ma=%s\\n' \"$rc\" &gt;&amp;2\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\n\nif (( $# &lt; 1 )); then\n  printf 'Thieu duong dan tep CSV\\n' &gt;&amp;2\n  exit 2\nfi\n\nif [[ ! -f \"$1\" ]]; then\n  printf 'Khong tim thay tep: %s\\n' \"$1\" &gt;&amp;2\n  exit 3\nfi\n\nmkdir -p ./tam\ntmpdir=$(mktemp -d ./tam/don.XXXXXX)\ntmpfile=$(mktemp ./tam/loc.XXXXXX)\n\nawk -F, '$2 == \"OK\" { print }' \"$1\" &gt; \"$tmpfile\"\ncp \"$tmpfile\" \"$tmpdir/loc.txt\"\nwc -l &lt; \"$tmpdir/loc.txt\" | tr -d ' ' &gt; ket-qua.txt\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Mọi lệnh chạy trong <code>cleanup()</code> đều ghi đè <code>$?</code>, nên <code>local rc=$?</code> bắt buộc phải đứng ở dòng đầu tiên. Dùng <code>${tmpdir:-}</code> giúp <code>cleanup()</code> không chết ngược dưới <code>set -u</code> nếu script thoát từ bước kiểm tra tham số trước khi tạo biến tạm, còn <code>|| true</code> bảo đảm bản thân hàm dọn dẹp không làm che khuất lỗi gốc.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\ncleanup() {\n  # Phải lấy $? ngay dòng đầu tiên trước khi mọi lệnh khác ghi đè nó\n  local rc=$?\n  # Dùng ${bien:-} để an toàn với set -u khi thoát trước lúc tạo biến tạm\n  [[ -n \"${tmpdir:-}\" ]] &amp;&amp; rm -rf \"$tmpdir\" 2&gt;/dev/null || true\n  [[ -n \"${tmpfile:-}\" ]] &amp;&amp; rm -f \"$tmpfile\" 2&gt;/dev/null || true\n  if (( rc != 0 )); then\n    printf 'THAT_BAI: ma=%s\\n' \"$rc\" &gt;&amp;2\n  fi\n  return \"$rc\"\n}\ntrap cleanup EXIT\n\nif (( $# &lt; 1 )); then\n  printf 'Thieu duong dan tep CSV\\n' &gt;&amp;2\n  exit 2\nfi\n\nif [[ ! -f \"$1\" ]]; then\n  printf 'Khong tim thay tep: %s\\n' \"$1\" &gt;&amp;2\n  exit 3\nfi\n\nmkdir -p ./tam\ntmpdir=$(mktemp -d ./tam/don.XXXXXX)\ntmpfile=$(mktemp ./tam/loc.XXXXXX)\n\nawk -F, '$2 == \"OK\" { print }' \"$1\" &gt; \"$tmpfile\"\ncp \"$tmpfile\" \"$tmpdir/loc.txt\"\nwc -l &lt; \"$tmpdir/loc.txt\" | tr -d ' ' &gt; ket-qua.txt\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.3 Catch errors inside functions with trap ERR and set -E",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "trap"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow group project stores submission JSON files in <code>labflow/</code>. Write a script <code>bai.sh</code> taking 2 arguments (<code>$1</code> input JSON file, <code>$2</code> output text file with one student name per line) structured with functions and an <code>ERR</code> trap:</p><ol><li>Start with <code>#!/usr/bin/env bash</code> and <code>set -Eeuo pipefail</code> (<code>-E</code> is required so the <code>ERR</code> trap fires inside functions).</li><li>Register an <code>ERR</code> trap in <b>single quotes</b> so any failing command prints this exact format to <code>stderr</code>:<pre>   LOI: dong &lt;line&gt; ma &lt;exit_code&gt;: &lt;command&gt;</pre><br>using <code>$LINENO</code>, <code>$?</code>, and <code>$BASH_COMMAND</code>.</li><li>Write <code>cleanup()</code> and register <code>trap cleanup EXIT</code> to remove the temp directory (<code>mktemp -d ./tam/lf.XXXXXX</code>). At the start of <code>cleanup()</code>, capture <code>local rc=$?</code> and run <code>trap - ERR</code> so the <code>LOI: dong ...</code> line is printed <b>only once</b> on failure.</li><li>Organize the work into 3 functions and call <code>main \"$@\"</code> at the bottom:<ul><li><code>kiem_tra</code>: verify the input file exists with <code>test -f \"$1\"</code> (so a missing file triggers the <code>ERR</code> trap).</li><li><code>trich_xuat</code>: create the temp dir in <code>./tam</code>, run <code>jq -r '.submissions[].name' \"$1\"</code> into a temp file, and <code>mv</code> it to <code>\"$2\"</code>.</li><li><code>main</code>: verify at least 2 arguments (<code>test $# -ge 2</code>), call <code>kiem_tra \"$1\"</code>, then call <code>trich_xuat \"$1\" \"$2\"</code>.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm LabFlow có các tệp JSON danh sách bài nộp trong thư mục <code>labflow/</code>. Hãy viết script <code>bai.sh</code> nhận 2 tham số (<code>$1</code> là tệp JSON đầu vào, <code>$2</code> là tệp văn bản đầu ra ghi mỗi tên sinh viên một dòng) với cấu trúc dùng hàm và bẫy lỗi <code>ERR</code>:</p><ol><li>Bắt đầu bằng <code>#!/usr/bin/env bash</code> và <code>set -Eeuo pipefail</code> (cần <code>-E</code> để bẫy <code>ERR</code> chạy được bên trong hàm).</li><li>Cài bẫy <code>ERR</code> bằng <b>dấu nháy đơn</b> để khi bất kỳ lệnh nào thất bại, in ra <code>stderr</code> đúng mẫu:<pre>   LOI: dong &lt;so_dong&gt; ma &lt;ma_thoat&gt;: &lt;lenh&gt;</pre><br>trong đó <code>&lt;so_dong&gt;</code> là <code>$LINENO</code>, <code>&lt;ma_thoat&gt;</code> là <code>$?</code>, và <code>&lt;lenh&gt;</code> là <code>$BASH_COMMAND</code>.</li><li>Viết hàm <code>cleanup()</code> và cài <code>trap cleanup EXIT</code> để dọn thư mục tạm (<code>mktemp -d ./tam/lf.XXXXXX</code>). Đầu hàm <code>cleanup()</code> phải lưu <code>local rc=$?</code> và gỡ bẫy ERR bằng <code>trap - ERR</code> để dòng <code>LOI: dong ...</code> chỉ in <b>đúng 1 lần</b> khi gặp lỗi.</li><li>Tổ chức thành 3 hàm rồi gọi <code>main \"$@\"</code> ở dòng cuối:<ul><li><code>kiem_tra</code>: kiểm tra tệp đầu vào tồn tại bằng <code>test -f \"$1\"</code> (nếu không có, chính lệnh này thất bại và kích hoạt bẫy <code>ERR</code>).</li><li><code>trich_xuat</code>: tạo thư mục tạm trong <code>./tam</code>, chạy <code>jq -r '.submissions[].name' \"$1\"</code> ghi ra tệp tạm rồi <code>mv</code> sang <code>\"$2\"</code>.</li><li><code>main</code>: kiểm tra đủ 2 tham số (<code>test $# -ge 2</code>), gọi <code>kiem_tra \"$1\"</code>, rồi gọi <code>trich_xuat \"$1\" \"$2\"</code>.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Enable ERR inheritance with -E.|||Viết bẫy `ERR` trong dấu nháy đơn: `trap 'printf \"LOI: dong %s ma %s: %s\\n\" \"$LINENO\" \"$?\" \"$BASH_COMMAND\" >&2' ERR` để `$LINENO` và `$BASH_COMMAND` chỉ được khai triển đúng lúc xảy ra lỗi.",
+        "Disable the error trap before returning the saved status.|||Nhớ đặt `trap - ERR` ở đầu hàm `cleanup()`, nếu không lệnh `return \"$rc\"` khi `rc` khác 0 sẽ làm bẫy `ERR` bắn thêm lần thứ hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-73-catch-errors-inside-functions-with-t.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p tam labflow\n\ncat > labflow/hop-le.json <<'EOF'\n{\"submissions\":[{\"name\":\"an\"},{\"name\":\"binh\"},{\"name\":\"chi\"}]}\nEOF\n\ncat > \"labflow/bai nop 2.json\" <<'EOF'\n{\"submissions\":[{\"name\":\"dung\"},{\"name\":\"ha\"}]}\nEOF\n\ncat > labflow/rong.json <<'EOF'\n{\"submissions\":[]}\nEOF\n\ncat > labflow/loi-cu-phap.json <<'EOF'\n{\"submissions\": [\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-73-catch-errors-inside-functions-with-t.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nloi=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nkdir=$(mktemp -d ./.kiem-tam.XXXXXX)\ntrap 'rm -rf \"$kdir\"' EXIT\n\ncp bai.sh \"$kdir/\"\ncp -R labflow \"$kdir/labflow\"\nmkdir -p \"$kdir/tam\"\n\ndem_tam() {\n  find \"$kdir/tam\" -mindepth 1 2>/dev/null | wc -l | tr -d ' '\n}\n\n# Bộ 1: JSON hợp lệ\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh labflow/hop-le.json out1.txt) >/dev/null 2>\"$kdir/err1.txt\"; then\n  echo \"Chạy bai.sh với labflow/hop-le.json bị lỗi.\"\n  loi=1\nelse\n  mong1=$(printf 'an\\nbinh\\nchi\\n')\n  thuc1=$(cat \"$kdir/out1.txt\" 2>/dev/null || true)\n  if [[ \"$thuc1\" != \"$mong1\" ]]; then\n    echo \"Nội dung trích xuất từ labflow/hop-le.json chưa đúng.\"\n    loi=1\n  fi\n  if grep -q '^LOI: dong ' \"$kdir/err1.txt\"; then\n    echo \"Khi chạy thành công không được bắn bẫy ERR.\"\n    loi=1\n  fi\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Thư mục tam/ vẫn còn rác sau lần chạy hợp lệ.\"\n  loi=1\nfi\n\n# Bộ 2: tên tệp có dấu cách\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh \"labflow/bai nop 2.json\" \"ket qua 2.txt\") >/dev/null 2>\"$kdir/err2.txt\"; then\n  echo \"Chạy bai.sh với tên tệp có dấu cách bị lỗi.\"\n  loi=1\nelse\n  mong2=$(printf 'dung\\nha\\n')\n  thuc2=$(cat \"$kdir/ket qua 2.txt\" 2>/dev/null || true)\n  if [[ \"$thuc2\" != \"$mong2\" ]]; then\n    echo \"Nội dung trích xuất từ tệp có dấu cách chưa đúng.\"\n    loi=1\n  fi\nfi\n\n# Bộ 3: danh sách rỗng\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh labflow/rong.json out3.txt) >/dev/null 2>\"$kdir/err3.txt\"; then\n  echo \"Chạy bai.sh với danh sách submissions rỗng phải thoát 0.\"\n  loi=1\nelse\n  so_dong3=$(wc -l < \"$kdir/out3.txt\" | tr -d ' ')\n  if [[ \"$so_dong3\" -ne 0 ]]; then\n    echo \"Với danh sách rỗng, tệp đầu ra phải có 0 dòng.\"\n    loi=1\n  fi\nfi\n\n# Bộ 4: lỗi trong hàm kiem_tra (tệp không tồn tại)\nif (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh labflow/khong-co.json out4.txt) >/dev/null 2>\"$kdir/err4.txt\"; then\n  echo \"Khi tệp đầu vào không tồn tại, bai.sh phải thoát khác 0.\"\n  loi=1\nfi\ndem_err4=$(grep -Ec '^LOI: dong [0-9]+ ma [1-9][0-9]*: .+' \"$kdir/err4.txt\" || true)\nif [[ \"$dem_err4\" -eq 0 ]]; then\n  echo \"Bẫy ERR chưa kích hoạt bên trong hàm khi tệp đầu vào không tồn tại (kiểm tra set -E và định dạng dòng báo lỗi).\"\n  loi=1\nelif [[ \"$dem_err4\" -gt 1 ]]; then\n  echo \"Dòng báo lỗi từ bẫy ERR bị in lặp nhiều lần (cần gỡ bẫy ERR trong cleanup).\"\n  loi=1\nfi\ndong4=$(grep -E '^LOI: dong [0-9]+ ma [1-9][0-9]*: .+' \"$kdir/err4.txt\" | head -n 1 | awk '{print $3}')\n\n# Bộ 5: lỗi trong hàm trich_xuat (JSON hỏng cú pháp)\nif (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh labflow/loi-cu-phap.json out5.txt) >/dev/null 2>\"$kdir/err5.txt\"; then\n  echo \"Khi tệp JSON bị hỏng cú pháp, bai.sh phải thoát khác 0.\"\n  loi=1\nfi\ndem_err5=$(grep -Ec '^LOI: dong [0-9]+ ma [1-9][0-9]*: .+' \"$kdir/err5.txt\" || true)\nif [[ \"$dem_err5\" -eq 0 ]]; then\n  echo \"Bẫy ERR chưa kích hoạt bên trong hàm khi jq gặp JSON hỏng.\"\n  loi=1\nelif [[ \"$dem_err5\" -gt 1 ]]; then\n  echo \"Dòng báo lỗi từ bẫy ERR bị in lặp khi jq thất bại.\"\n  loi=1\nfi\ndong5=$(grep -E '^LOI: dong [0-9]+ ma [1-9][0-9]*: .+' \"$kdir/err5.txt\" | head -n 1 | awk '{print $3}')\n\nif [[ -n \"$dong4\" && -n \"$dong5\" && \"$dong4\" == \"$dong5\" ]]; then\n  echo \"Hai lỗi ở hai hàm khác nhau lại báo cùng một số dòng (có thể đã dùng nháy kép thay vì nháy đơn ở trap ERR).\"\n  loi=1\nfi\n\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Thư mục tạm trong tam/ chưa được dọn sạch khi jq thất bại.\"\n  loi=1\nfi\n\n# Bộ 6: thiếu tham số\nif (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh) >/dev/null 2>\"$kdir/err6.txt\"; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát khác 0.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\ntmpdir=\"\"\n\ncleanup() {\n  local rc=$?\n  # Tắt bẫy ERR trước khi trả mã lỗi để không in dòng báo lỗi thứ hai\n  trap - ERR\n  [[ -n \"${tmpdir:-}\" ]] && rm -rf \"$tmpdir\" 2>/dev/null || true\n  return \"$rc\"\n}\n\ntrap cleanup EXIT\n# Dùng nháy đơn để $LINENO, $? và $BASH_COMMAND được khai triển đúng lúc xảy ra lỗi\ntrap 'printf \"LOI: dong %s ma %s: %s\\n\" \"$LINENO\" \"$?\" \"$BASH_COMMAND\" >&2' ERR\n\nkiem_tra() {\n  test -f \"$1\"\n}\n\ntrich_xuat() {\n  mkdir -p ./tam\n  tmpdir=$(mktemp -d ./tam/lf.XXXXXX)\n  jq -r '.submissions[].name' \"$1\" > \"$tmpdir/kq.txt\"\n  mv \"$tmpdir/kq.txt\" \"$2\"\n}\n\nmain() {\n  test $# -ge 2\n  kiem_tra \"$1\"\n  trich_xuat \"$1\" \"$2\"\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Inherited handlers report failures inside functions. Disabling ERR during cleanup prevents duplicate reports.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -Eeuo pipefail\n\ntmpdir=\"\"\n\ncleanup() {\n  local rc=$?\n  # Tắt bẫy ERR trước khi trả mã lỗi để không in dòng báo lỗi thứ hai\n  trap - ERR\n  [[ -n \"${tmpdir:-}\" ]] &amp;&amp; rm -rf \"$tmpdir\" 2&gt;/dev/null || true\n  return \"$rc\"\n}\n\ntrap cleanup EXIT\ntrap 'printf \"LOI: dong %s ma %s: %s\\n\" \"$LINENO\" \"$?\" \"$BASH_COMMAND\" &gt;&amp;2' ERR\n\nkiem_tra() {\n  test -f \"$1\"\n}\n\ntrich_xuat() {\n  mkdir -p ./tam\n  tmpdir=$(mktemp -d ./tam/lf.XXXXXX)\n  jq -r '.submissions[].name' \"$1\" &gt; \"$tmpdir/kq.txt\"\n  mv \"$tmpdir/kq.txt\" \"$2\"\n}\n\nmain() {\n  test $# -ge 2\n  kiem_tra \"$1\"\n  trich_xuat \"$1\" \"$2\"\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Mặc định bash không truyền bẫy <code>ERR</code> vào bên trong hàm, nên bắt buộc phải bật <code>set -E</code> (<code>errtrace</code>). Dấu nháy đơn giữ nguyên <code>$LINENO</code> và <code>$BASH_COMMAND</code> tới tận lúc lệnh gặp lỗi, còn <code>trap - ERR</code> ở đầu <code>cleanup()</code> ngăn <code>return \"$rc\"</code> làm bẫy <code>ERR</code> nổ thêm lần thứ hai.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\ntmpdir=\"\"\n\ncleanup() {\n  local rc=$?\n  # Tắt bẫy ERR trước khi trả mã lỗi để không in dòng báo lỗi thứ hai\n  trap - ERR\n  [[ -n \"${tmpdir:-}\" ]] &amp;&amp; rm -rf \"$tmpdir\" 2&gt;/dev/null || true\n  return \"$rc\"\n}\n\ntrap cleanup EXIT\n# Dùng nháy đơn để $LINENO, $? và $BASH_COMMAND được khai triển đúng lúc xảy ra lỗi\ntrap 'printf \"LOI: dong %s ma %s: %s\\n\" \"$LINENO\" \"$?\" \"$BASH_COMMAND\" &gt;&amp;2' ERR\n\nkiem_tra() {\n  test -f \"$1\"\n}\n\ntrich_xuat() {\n  mkdir -p ./tam\n  tmpdir=$(mktemp -d ./tam/lf.XXXXXX)\n  jq -r '.submissions[].name' \"$1\" &gt; \"$tmpdir/kq.txt\"\n  mv \"$tmpdir/kq.txt\" \"$2\"\n}\n\nmain() {\n  test $# -ge 2\n  kiem_tra \"$1\"\n  trich_xuat \"$1\" \"$2\"\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.3 Prevent concurrent runs with flock",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A scheduled job on a web server sometimes runs longer than its interval, causing two copies to overlap. Write a script <code>bai.sh</code> (with <code>#!/usr/bin/env bash</code> and <code>set -euo pipefail</code>) taking these arguments:</p><ul><li><code>$1</code>: path to the lock file (e.g. <code>khoa/job.lock</code>)</li><li><code>$2</code>: path to the log file (e.g. <code>log/chay.log</code>)</li><li><code>$3</code> (optional): seconds to simulate work (default <code>1</code>)</li></ul><p>Requirements:</p><ol><li>If <code>$1</code> or <code>$2</code> is missing (<code>$# &lt; 2</code>): print an error to <code>stderr</code> and exit non-zero.</li><li>Open file descriptor <code>9</code> on the lock file (<code>exec 9&gt;\"$1\"</code>) and acquire a non-blocking lock with <code>flock -n 9</code>.</li><li>If another copy already holds the lock:<ul><li>Print a line containing <code>DANG_CHAY</code> to <code>stderr</code> (e.g. <code>DANG_CHAY: bo qua</code>).</li><li><b>Exit with code <code>0</code></b> (for cron, skipping an overlap is not a failure) and write nothing to <code>\"$2\"</code>.</li></ul></li><li>If the lock is acquired: append <code>BAT_DAU</code> to <code>\"$2\"</code>, run <code>sleep \"${3:-1}\"</code>, append <code>XONG</code> to <code>\"$2\"</code>, and exit <code>0</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một tác vụ định kỳ trên máy chủ web đôi khi chạy lâu hơn chu kỳ lặp lại, khiến hai bản chạy chồng lên nhau. Hãy viết script <code>bai.sh</code> (dùng <code>#!/usr/bin/env bash</code> và <code>set -euo pipefail</code>) nhận các tham số:</p><ul><li><code>$1</code>: đường dẫn tệp khoá (ví dụ <code>khoa/job.lock</code>)</li><li><code>$2</code>: đường dẫn tệp nhật ký (ví dụ <code>log/chay.log</code>)</li><li><code>$3</code> (tuỳ chọn): số giây giả lập công việc (mặc định <code>1</code>)</li></ul><p>Yêu cầu:</p><ol><li>Nếu thiếu <code>$1</code> hoặc <code>$2</code> (<code>$# &lt; 2</code>): in thông báo lỗi ra <code>stderr</code> và thoát khác <code>0</code>.</li><li>Mở file descriptor <code>9</code> tới tệp khoá (<code>exec 9&gt;\"$1\"</code>) và dùng <code>flock -n 9</code> để lấy khoá không chờ.</li><li>Nếu đã có bản khác đang giữ khoá:<ul><li>In ra <code>stderr</code> một dòng chứa từ khoá <code>DANG_CHAY</code> (ví dụ <code>DANG_CHAY: bo qua</code>).</li><li><b>Thoát với mã <code>0</code></b> (với cron, bỏ qua khi bản trước còn chạy không phải lỗi) và không ghi gì vào tệp nhật ký <code>\"$2\"</code>.</li></ul></li><li>Nếu lấy được khoá: ghi thêm dòng <code>BAT_DAU</code> vào <code>\"$2\"</code>, chạy <code>sleep \"${3:-1}\"</code>, rồi ghi thêm dòng <code>XONG</code> vào <code>\"$2\"</code>, thoát <code>0</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Open a descriptor for the lock file.|||Mở fd 9 bằng `exec 9>\"$1\"`, sau đó viết `flock -n 9 || { printf 'DANG_CHAY: bo qua\\n' >&2; exit 0; }`.",
+        "Acquire a nonblocking flock before starting work.|||Không cần xoá tệp khoá ở cuối script: khoá của `flock` gắn với file descriptor đang mở, kernel tự nhả khoá ngay khi tiến trình (và các tiến trình con giữ fd đó) kết thúc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-73-prevent-concurrent-runs-with-flock.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p khoa log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-73-prevent-concurrent-runs-with-flock.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nloi=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nkdir=$(mktemp -d ./.kiem-tam.XXXXXX)\ntrap 'rm -rf \"$kdir\"' EXIT\n\ncp bai.sh \"$kdir/\"\nmkdir -p \"$kdir/khoa\" \"$kdir/log\" \"$kdir/thu muc khoa\" \"$kdir/thu muc log\"\n\n# Bộ 1: thiếu tham số\nif (cd \"$kdir\" && bash bai.sh) >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát khác 0.\"\n  loi=1\nfi\n\n# Bộ 2: chạy đơn lẻ với đường dẫn có dấu cách\nif ! (cd \"$kdir\" && bash bai.sh \"thu muc khoa/a.lock\" \"thu muc log/a.log\" 0.1) >/dev/null 2>&1; then\n  echo \"Chạy bai.sh đơn lẻ với đường dẫn có dấu cách bị lỗi.\"\n  loi=1\nelse\n  mong_don=$(printf 'BAT_DAU\\nXONG\\n')\n  thuc_don=$(cat \"$kdir/thu muc log/a.log\" 2>/dev/null || true)\n  if [[ \"$thuc_don\" != \"$mong_don\" ]]; then\n    echo \"Nội dung nhật ký khi chạy đơn lẻ phải gồm BAT_DAU rồi XONG.\"\n    loi=1\n  fi\nfi\n\n# Bộ 3: chạy hai bản song song\n(cd \"$kdir\" && bash bai.sh khoa/c.lock log/c.log 1.5) >/dev/null 2>\"$kdir/err1.txt\" &\npid1=$!\nsleep 0.3\n\n(cd \"$kdir\" && bash bai.sh khoa/c.lock log/c.log 0.1) >/dev/null 2>\"$kdir/err2.txt\"\nrc2=$?\n\nwait \"$pid1\"\nrc1=$?\n\nif [[ \"$rc1\" -ne 0 ]]; then\n  echo \"Bản chạy thứ nhất giữ khoá phải thoát 0.\"\n  loi=1\nfi\nif [[ \"$rc2\" -ne 0 ]]; then\n  echo \"Bản chạy thứ hai khi bị khoá phải thoát 0 (nhận được $rc2).\"\n  loi=1\nfi\nif ! grep -q 'DANG_CHAY' \"$kdir/err2.txt\"; then\n  echo \"Bản chạy thứ hai khi gặp khoá phải in thông báo chứa DANG_CHAY ra stderr.\"\n  loi=1\nfi\n\nso_dong=$(wc -l < \"$kdir/log/c.log\" 2>/dev/null | tr -d ' ')\nif [[ \"$so_dong\" != \"2\" ]]; then\n  echo \"Hai bản chạy song song nhưng tệp nhật ký bị ghi chồng (phải có đúng 2 dòng từ bản thứ nhất).\"\n  loi=1\nfi\n\n# Bộ 4: chạy lại tuần tự trên cùng tệp khoá đã tồn tại\nif ! (cd \"$kdir\" && bash bai.sh khoa/c.lock log/c.log 0.1) >/dev/null 2>\"$kdir/err3.txt\"; then\n  echo \"Lần chạy lại sau khi bản trước kết thúc bị lỗi.\"\n  loi=1\nelse\n  so_dong_sau=$(wc -l < \"$kdir/log/c.log\" 2>/dev/null | tr -d ' ')\n  if [[ \"$so_dong_sau\" != \"4\" ]]; then\n    echo \"Sau khi bản trước xong, lần chạy mới phải lấy được khoá và ghi tiếp vào nhật ký.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# < 2 )); then\n  printf 'Can truyen: tep_khoa tep_log [giay]\\n' >&2\n  exit 2\nfi\n\ntep_khoa=\"$1\"\ntep_log=\"$2\"\ngiay=\"${3:-1}\"\n\n# Mở fd 9 tới tệp khoá; -n trả lỗi ngay nếu bản khác đang giữ khoá\nexec 9>\"$tep_khoa\"\nflock -n 9 || {\n  printf 'DANG_CHAY: bo qua\\n' >&2\n  exit 0\n}\n\nprintf 'BAT_DAU\\n' >> \"$tep_log\"\nsleep \"$giay\"\nprintf 'XONG\\n' >> \"$tep_log\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The lock belongs to the open descriptor. A second run can detect contention without disturbing the first.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif (( $# &lt; 2 )); then\n  printf 'Can truyen: tep_khoa tep_log [giay]\\n' &gt;&amp;2\n  exit 2\nfi\n\ntep_khoa=\"$1\"\ntep_log=\"$2\"\ngiay=\"${3:-1}\"\n\nexec 9&gt;\"$tep_khoa\"\nflock -n 9 || {\n  printf 'DANG_CHAY: bo qua\\n' &gt;&amp;2\n  exit 0\n}\n\nprintf 'BAT_DAU\\n' &gt;&gt; \"$tep_log\"\nsleep \"$giay\"\nprintf 'XONG\\n' &gt;&gt; \"$tep_log\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>exec 9&gt;\"$tep_khoa\"</code> mở tệp khoá trên file descriptor 9, còn <code>flock -n 9</code> thử khoá ở chế độ không chờ. Nếu thiếu <code>-n</code>, bản thứ hai sẽ xếp hàng chờ bản thứ nhất xong rồi vẫn chạy. Thoát <code>0</code> khi có bản khác đang chạy giúp tác vụ cron không gửi cảnh báo lỗi giả, và bản chạy sau vẫn lấy được khoá dù tệp <code>.lock</code> vẫn nằm trên đĩa.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# &lt; 2 )); then\n  printf 'Can truyen: tep_khoa tep_log [giay]\\n' &gt;&amp;2\n  exit 2\nfi\n\ntep_khoa=\"$1\"\ntep_log=\"$2\"\ngiay=\"${3:-1}\"\n\n# Mở fd 9 tới tệp khoá; -n trả lỗi ngay nếu bản khác đang giữ khoá\nexec 9&gt;\"$tep_khoa\"\nflock -n 9 || {\n  printf 'DANG_CHAY: bo qua\\n' &gt;&amp;2\n  exit 0\n}\n\nprintf 'BAT_DAU\\n' &gt;&gt; \"$tep_log\"\nsleep \"$giay\"\nprintf 'XONG\\n' &gt;&gt; \"$tep_log\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 7.3 Replacing an exit handler",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "bash",
+        "trap",
+        "echo",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c '\ntrap \"echo mot\" EXIT\ntrap \"echo hai\" EXIT\necho xong\n'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c '\ntrap \"echo mot\" EXIT\ntrap \"echo hai\" EXIT\necho xong\n'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 7.3 Replacing an exit handler\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nxong\nhai\n\nThe second registration replaces the first EXIT handler.\n\nTrong bash, mỗi tín hiệu chỉ có đúng một bộ xử lý: gọi `trap ... EXIT` lần thứ hai sẽ **ghi đè** hoàn toàn bẫy trước đó chứ không xếp chồng lên nhau. Vì vậy lúc thoát chỉ có `echo hai` chạy; muốn dọn nhiều thứ phải gom chung vào một hàm `cleanup()`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>xong\nhai</pre><p>The second registration replaces the first EXIT handler.</p>",
+      "solutionExplanationHtmlVi": "<pre>xong\nhai</pre><p>Trong bash, mỗi tín hiệu chỉ có đúng một bộ xử lý: gọi <code>trap ... EXIT</code> lần thứ hai sẽ <b>ghi đè</b> hoàn toàn bẫy trước đó chứ không xếp chồng lên nhau. Vì vậy lúc thoát chỉ có <code>echo hai</code> chạy; muốn dọn nhiều thứ phải gom chung vào một hàm <code>cleanup()</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>xong\nhai</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>xong\nmot\nhai</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>xong\nhai\nmot</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>xong\nmot</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The second registration replaces the first EXIT handler.</p><p><i>VI: Trong bash, mỗi tín hiệu chỉ có đúng một bộ xử lý: gọi <code>trap ... EXIT</code> lần thứ hai sẽ <b>ghi đè</b> hoàn toàn bẫy trước đó chứ không xếp chồng lên nhau. Vì vậy lúc thoát chỉ có <code>echo hai</code> chạy; muốn dọn nhiều thứ phải gom chung vào một hàm <code>cleanup()</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 7.3 Production-safe LabFlow release script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "trap"
+      ],
+      "prerequisites": [
+        "lnx-7-3-trap-don-dep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team needs a script <code>bai.sh</code> to archive a data directory and publish it into <code>phat-hanh/</code>. Their old script leaked temp folders in <code>tam/</code>, kept running after Ctrl-C, failed on re-runs, and died silently without reporting the failing line.</p><p>Write <code>bai.sh</code> accepting these arguments:</p><ul><li><code>$1</code>: path to the source directory to package</li><li><code>$2</code>: release version name (e.g. <code>v1.0</code> or <code>ban 1.0</code>)</li><li><code>$3</code> (optional): seconds to pause before publishing (default <code>0</code>)</li></ul><p>Full requirements:</p><ol><li>Start with <code>#!/usr/bin/env bash</code> and <code>set -Eeuo pipefail</code>.</li><li>Define <code>cleanup()</code> and register <code>trap cleanup EXIT</code> at the top:<ul><li>First, capture <code>local rc=$?</code> and clear the ERR trap with <code>trap - ERR</code>.</li><li>Safely remove <code>\"${tmpdir:-}\"</code> if set (must not fail under <code>set -u</code> on early exit).</li><li>If <code>rc</code> is non-zero, print <code>HUY: ma=&lt;rc&gt;</code> to <code>stderr</code>.</li><li>Preserve the exit code (<code>return \"$rc\"</code>).</li></ul></li><li>Register an <code>ERR</code> trap in single quotes printing to <code>stderr</code>:<pre>   LOI: dong &lt;line&gt; ma &lt;exit_code&gt;: &lt;command&gt;</pre></li><li>Register an <code>INT</code> trap (Ctrl-C): print <code>NGAT_INT</code> to <code>stderr</code> and immediately <code>exit 130</code> (never continue to the publish step).</li><li>In <code>main \"$@\"</code>:<ul><li>Missing arguments (<code>$# &lt; 2</code>): print an error to <code>stderr</code>, <code>exit 2</code>.</li><li>Source <code>$1</code> is not a directory (<code>! -d \"$1\"</code>): print an error to <code>stderr</code>, <code>exit 3</code>.</li><li>Call <code>xuat_ban \"$1\" \"$2\" \"${3:-0}\"</code>.</li></ul></li><li>In <code>xuat_ban()</code>:<ul><li>Ensure <code>./tam</code> exists (<code>mkdir -p ./tam</code>) and create <code>tmpdir=$(mktemp -d ./tam/deploy.XXXXXX)</code>.</li><li>Archive the source directory to <code>\"$tmpdir/goi.tar.gz\"</code> using <code>tar -czf \"$tmpdir/goi.tar.gz\" -C \"$nguon\" .</code>.</li><li>If the delay argument is not <code>0</code>, run <code>sleep \"$cho\"</code>.</li><li>Publish <b>idempotently</b>:<ul><li><code>mkdir -p \"phat-hanh/$phien_ban\"</code></li><li><code>mv \"$tmpdir/goi.tar.gz\" \"phat-hanh/$phien_ban/goi.tar.gz\"</code></li><li>Point symlink <code>phat-hanh/hien-tai</code> to <code>\"$phien_ban\"</code> with <code>ln -sfn</code>.</li><li>Append <code>\"$phien_ban\"</code> to <code>phat-hanh/lich-su.txt</code> only if that exact line is not already present.</li></ul></li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow cần một script <code>bai.sh</code> để đóng gói thư mục dữ liệu và xuất bản vào <code>phat-hanh/</code>. Trước đây script cũ để lại rác trong <code>tam/</code>, nhấn Ctrl-C giữa chừng vẫn chạy tiếp sang bước ghi đè, chạy lại lần hai thì lỗi, và chết im lặng không báo dòng nào.</p><p>Hãy viết <code>bai.sh</code> nhận tham số:</p><ul><li><code>$1</code>: đường dẫn thư mục nguồn cần đóng gói</li><li><code>$2</code>: tên phiên bản (ví dụ <code>v1.0</code> hoặc <code>ban 1.0</code>)</li><li><code>$3</code> (tuỳ chọn): số giây tạm dừng trước khi xuất bản (mặc định <code>0</code>)</li></ul><p>Yêu cầu đầy đủ:</p><ol><li>Bắt đầu bằng <code>#!/usr/bin/env bash</code> và <code>set -Eeuo pipefail</code>.</li><li>Viết hàm <code>cleanup()</code> và gắn <code>trap cleanup EXIT</code> ở đầu script:<ul><li>Dòng đầu tiên lấy <code>local rc=$?</code> và gỡ bẫy ERR bằng <code>trap - ERR</code>.</li><li>Xoá an toàn <code>\"${tmpdir:-}\"</code> nếu đã tạo (không lỗi dưới <code>set -u</code> khi thoát sớm).</li><li>Nếu <code>rc</code> khác <code>0</code>, in <code>HUY: ma=&lt;rc&gt;</code> ra <code>stderr</code>.</li><li>Trả về đúng mã thoát gốc (<code>return \"$rc\"</code>).</li></ul></li><li>Gắn bẫy <code>ERR</code> bằng dấu nháy đơn, in ra <code>stderr</code>:<pre>   LOI: dong &lt;so_dong&gt; ma &lt;ma_thoat&gt;: &lt;lenh&gt;</pre></li><li>Gắn bẫy <code>INT</code> (Ctrl-C): in đúng dòng <code>NGAT_INT</code> ra <code>stderr</code> và thoát ngay bằng <code>exit 130</code> (không để script chạy tiếp sang bước xuất bản).</li><li>Trong <code>main \"$@\"</code>:<ul><li>Thiếu tham số (<code>$# &lt; 2</code>): in lỗi ra <code>stderr</code>, <code>exit 2</code>.</li><li>Thư mục nguồn <code>$1</code> không tồn tại hoặc không phải thư mục (<code>! -d \"$1\"</code>): in lỗi ra <code>stderr</code>, <code>exit 3</code>.</li><li>Gọi hàm <code>xuat_ban \"$1\" \"$2\" \"${3:-0}\"</code>.</li></ul></li><li>Trong hàm <code>xuat_ban()</code>:<ul><li>Tạo thư mục tạm bằng <code>mkdir -p ./tam</code> và <code>tmpdir=$(mktemp -d ./tam/deploy.XXXXXX)</code>.</li><li>Nén nội dung thư mục nguồn vào <code>\"$tmpdir/goi.tar.gz\"</code> bằng <code>tar -czf \"$tmpdir/goi.tar.gz\" -C \"$nguon\" .</code>.</li><li>Nếu tham số giây chờ khác <code>0</code>, chạy <code>sleep \"$cho\"</code>.</li><li>Xuất bản <b>luỹ đẳng</b>:<ul><li><code>mkdir -p \"phat-hanh/$phien_ban\"</code></li><li><code>mv \"$tmpdir/goi.tar.gz\" \"phat-hanh/$phien_ban/goi.tar.gz\"</code></li><li>Cập nhật symlink <code>phat-hanh/hien-tai</code> trỏ tới <code>\"$phien_ban\"</code> bằng <code>ln -sfn</code>.</li><li>Ghi dòng <code>\"$phien_ban\"</code> vào <code>phat-hanh/lich-su.txt</code> chỉ khi dòng đó chưa xuất hiện trong tệp.</li></ul></li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Install cleanup before preparing the release.|||Đặt 3 bẫy sau khi khai báo `cleanup()`: `trap cleanup EXIT`, `trap 'printf ...' ERR`, và `trap 'printf \"NGAT_INT\\n\" >&2; exit 130' INT`. Nhớ khai báo `tmpdir=\"\"` ở phạm vi toàn cục để `cleanup()` nhìn thấy giá trị được gán trong `xuat_ban()`.",
+        "Preserve the failure status and remove staging data.|||Khi kiểm tra dòng trong `phat-hanh/lich-su.txt`, nhớ `touch phat-hanh/lich-su.txt` trước rồi dùng `grep -qxF -- \"$phien_ban\" phat-hanh/lich-su.txt || printf '%s\\n' \"$phien_ban\" >> phat-hanh/lich-su.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-73-production-safe-labflow-release-scri.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p tam phat-hanh du-lieu \"du lieu khac\"\n\nprintf 'port=8080\\n' > du-lieu/app.conf\nprintf 'LabFlow data\\n' > du-lieu/README.txt\nprintf 'che_do=chinh_thuc\\n' > \"du lieu khac/thong so.txt\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-73-production-safe-labflow-release-scri.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nloi=0\n\nif [[ ! -f bai.sh ]]; then\n  echo \"Không tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nkdir=$(mktemp -d ./.kiem-tam.XXXXXX)\ntrap 'rm -rf \"$kdir\"' EXIT\n\ncp bai.sh \"$kdir/\"\ncp -R du-lieu \"$kdir/du-lieu\"\ncp -R \"du lieu khac\" \"$kdir/du lieu khac\"\nmkdir -p \"$kdir/tam\" \"$kdir/phat-hanh\"\n\ndem_tam() {\n  find \"$kdir/tam\" -mindepth 1 2>/dev/null | wc -l | tr -d ' '\n}\n\n# Bộ 1: thiếu tham số\n(cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh) >/dev/null 2>\"$kdir/err1.txt\"\nrc1=$?\nif [[ \"$rc1\" -ne 2 ]]; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát mã 2 (nhận được $rc1).\"\n  loi=1\nfi\nif grep -qi 'unbound variable' \"$kdir/err1.txt\"; then\n  echo \"Hàm cleanup gặp lỗi biến chưa gán dưới set -u khi thoát sớm.\"\n  loi=1\nfi\nif ! grep -qx 'HUY: ma=2' \"$kdir/err1.txt\"; then\n  echo \"Khi thiếu tham số, cleanup phải in HUY: ma=2 ra stderr.\"\n  loi=1\nfi\n\n# Bộ 2: thư mục nguồn không tồn tại\n(cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh khong-co v1) >/dev/null 2>\"$kdir/err2.txt\"\nrc2=$?\nif [[ \"$rc2\" -ne 3 ]]; then\n  echo \"Khi thư mục nguồn không tồn tại, bai.sh phải thoát mã 3 (nhận được $rc2).\"\n  loi=1\nfi\nif ! grep -qx 'HUY: ma=3' \"$kdir/err2.txt\"; then\n  echo \"Khi thư mục nguồn không tồn tại, cleanup phải in HUY: ma=3 ra stderr.\"\n  loi=1\nfi\n\n# Bộ 3: xuất bản lần đầu với tên thư mục và phiên bản có dấu cách\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh \"du lieu khac\" \"ban 1.0\") >/dev/null 2>\"$kdir/err3.txt\"; then\n  echo \"Xuất bản với tên thư mục và phiên bản có dấu cách bị lỗi.\"\n  loi=1\nelse\n  if [[ ! -f \"$kdir/phat-hanh/ban 1.0/goi.tar.gz\" ]]; then\n    echo \"Không tìm thấy tệp nén phat-hanh/ban 1.0/goi.tar.gz.\"\n    loi=1\n  elif ! tar -tzf \"$kdir/phat-hanh/ban 1.0/goi.tar.gz\" 2>/dev/null | grep -q 'thong so.txt'; then\n    echo \"Tệp nén goi.tar.gz không chứa đúng dữ liệu từ thư mục nguồn.\"\n    loi=1\n  fi\n  if [[ ! -L \"$kdir/phat-hanh/hien-tai\" ]] || [[ \"$(readlink \"$kdir/phat-hanh/hien-tai\")\" != \"ban 1.0\" ]]; then\n    echo \"Symlink phat-hanh/hien-tai chưa trỏ đúng tới tên phiên bản.\"\n    loi=1\n  fi\n  if grep -q 'HUY:' \"$kdir/err3.txt\"; then\n    echo \"Khi xuất bản thành công không được in dòng HUY ra stderr.\"\n    loi=1\n  fi\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Thư mục tam/ vẫn còn rác sau khi xuất bản thành công.\"\n  loi=1\nfi\n\n# Bộ 4: chạy lại lần hai (kiểm tra tính luỹ đẳng)\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh \"du lieu khac\" \"ban 1.0\") >/dev/null 2>\"$kdir/err4.txt\"; then\n  echo \"Chạy lại bai.sh lần hai với cùng phiên bản bị lỗi (chưa luỹ đẳng).\"\n  loi=1\nelse\n  so_ban1=$(grep -cxF -- \"ban 1.0\" \"$kdir/phat-hanh/lich-su.txt\" 2>/dev/null || true)\n  if [[ \"$so_ban1\" -ne 1 ]]; then\n    echo \"Chạy lại cùng phiên bản làm dòng trong phat-hanh/lich-su.txt bị trùng hoặc thiếu.\"\n    loi=1\n  fi\n  if [[ -L \"$kdir/phat-hanh/ban 1.0/ban 1.0\" || -e \"$kdir/phat-hanh/ban 1.0/ban 1.0\" ]]; then\n    echo \"Cập nhật symlink khi chạy lại tạo ra symlink lồng bên trong thư mục phiên bản.\"\n    loi=1\n  fi\nfi\n\n# Bộ 5: xuất bản phiên bản mới v2.0\nif ! (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh du-lieu v2.0) >/dev/null 2>\"$kdir/err5.txt\"; then\n  echo \"Xuất bản phiên bản thứ hai v2.0 bị lỗi.\"\n  loi=1\nelse\n  if [[ \"$(readlink \"$kdir/phat-hanh/hien-tai\")\" != \"v2.0\" ]]; then\n    echo \"Symlink phat-hanh/hien-tai chưa chuyển sang phiên bản mới v2.0.\"\n    loi=1\n  fi\n  tong_ls=$(wc -l < \"$kdir/phat-hanh/lich-su.txt\" 2>/dev/null | tr -d ' ')\n  if [[ \"$tong_ls\" != \"2\" ]]; then\n    echo \"Tệp phat-hanh/lich-su.txt phải ghi nhận đúng 2 phiên bản đã xuất bản.\"\n    loi=1\n  fi\nfi\n\n# Bộ 6: lỗi thật bên trong hàm xuat_ban (tạo tệp thường trùng tên thư mục phiên bản)\n: > \"$kdir/phat-hanh/v-loi\"\nif (cd \"$kdir\" && TMPDIR=\"$PWD/tam\" bash bai.sh du-lieu v-loi) >/dev/null 2>\"$kdir/err6.txt\"; then\n  echo \"Khi không thể tạo thư mục đích trong xuat_ban, bai.sh phải thoát khác 0.\"\n  loi=1\nfi\ndem_err6=$(grep -Ec '^LOI: dong [0-9]+ ma [1-9][0-9]*: .+' \"$kdir/err6.txt\" || true)\nif [[ \"$dem_err6\" -eq 0 ]]; then\n  echo \"Bẫy ERR chưa kích hoạt bên trong hàm xuat_ban khi lệnh gặp lỗi.\"\n  loi=1\nelif [[ \"$dem_err6\" -gt 1 ]]; then\n  echo \"Dòng báo lỗi ERR bị in lặp nhiều lần khi xuat_ban thất bại.\"\n  loi=1\nfi\nif ! grep -Eq '^HUY: ma=[1-9][0-9]*$' \"$kdir/err6.txt\"; then\n  echo \"Hàm cleanup chưa in dòng HUY kèm mã lỗi khi xuat_ban thất bại.\"\n  loi=1\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Thư mục tạm trong tam/ chưa được dọn sạch sau khi xuat_ban gặp lỗi.\"\n  loi=1\nfi\n\n# Bộ 7: ngắt bằng SIGINT (giả lập Ctrl-C gửi tới cả nhóm tiến trình)\n(\n  cd \"$kdir\"\n  TMPDIR=\"$PWD/tam\" python3 - <<'PY'\nimport os, signal, subprocess, sys, time\nsignal.signal(signal.SIGINT, signal.SIG_DFL)\np = subprocess.Popen(\n    [\"bash\", \"bai.sh\", \"du-lieu\", \"v-ngat\", \"5\"],\n    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,\n    start_new_session=True, env=os.environ.copy()\n)\ndeadline = time.time() + 3.0\nwhile time.time() < deadline:\n    if os.path.isdir(\"tam\") and os.listdir(\"tam\"):\n        break\n    time.sleep(0.05)\ntime.sleep(0.25)\ntry:\n    os.killpg(p.pid, signal.SIGINT)\nexcept ProcessLookupError:\n    pass\ntry:\n    out, err = p.communicate(timeout=4)\n    rc = p.returncode if p.returncode is not None else 99\nexcept subprocess.TimeoutExpired:\n    try:\n        os.killpg(p.pid, signal.SIGKILL)\n    except ProcessLookupError:\n        pass\n    out, err = p.communicate()\n    rc = 99\nwith open(\"err7.txt\", \"w\") as f:\n    f.write(err)\nsys.exit(rc)\nPY\n)\nrc7=$?\n\nif [[ \"$rc7\" -ne 130 ]]; then\n  echo \"Khi nhận SIGINT (Ctrl-C), bai.sh phải thoát với mã 130 (nhận được $rc7).\"\n  loi=1\nfi\nif ! grep -qx 'NGAT_INT' \"$kdir/err7.txt\" 2>/dev/null; then\n  echo \"Khi nhận SIGINT, bẫy INT chưa in đúng dòng NGAT_INT ra stderr.\"\n  loi=1\nfi\nif ! grep -qx 'HUY: ma=130' \"$kdir/err7.txt\" 2>/dev/null; then\n  echo \"Khi bị ngắt SIGINT, cleanup phải chạy và in HUY: ma=130.\"\n  loi=1\nfi\nif [[ -e \"$kdir/phat-hanh/v-ngat\" ]]; then\n  echo \"Sau khi bị ngắt SIGINT, script vẫn chạy tiếp và tạo thư mục phat-hanh/v-ngat.\"\n  loi=1\nfi\nif [[ \"$(dem_tam)\" -ne 0 ]]; then\n  echo \"Sau khi bị ngắt SIGINT, thư mục tạm trong tam/ vẫn chưa được dọn sạch.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\ntmpdir=\"\"\n\ncleanup() {\n  local rc=$?\n  # Tắt bẫy ERR để return \"$rc\" không kích hoạt báo lỗi lần hai\n  trap - ERR\n  [[ -n \"${tmpdir:-}\" ]] && rm -rf \"$tmpdir\" 2>/dev/null || true\n  if (( rc != 0 )); then\n    printf 'HUY: ma=%s\\n' \"$rc\" >&2\n  fi\n  return \"$rc\"\n}\n\ntrap cleanup EXIT\ntrap 'printf \"LOI: dong %s ma %s: %s\\n\" \"$LINENO\" \"$?\" \"$BASH_COMMAND\" >&2' ERR\n# Bẫy INT phải kết thúc bằng exit 130 để không chạy tiếp sau Ctrl-C\ntrap 'printf \"NGAT_INT\\n\" >&2; exit 130' INT\n\nxuat_ban() {\n  local nguon=\"$1\"\n  local phien_ban=\"$2\"\n  local cho=\"$3\"\n\n  mkdir -p ./tam\n  tmpdir=$(mktemp -d ./tam/deploy.XXXXXX)\n  tar -czf \"$tmpdir/goi.tar.gz\" -C \"$nguon\" .\n\n  if [[ \"$cho\" != \"0\" ]]; then\n    sleep \"$cho\"\n  fi\n\n  mkdir -p \"phat-hanh/$phien_ban\"\n  mv \"$tmpdir/goi.tar.gz\" \"phat-hanh/$phien_ban/goi.tar.gz\"\n  ln -sfn \"$phien_ban\" phat-hanh/hien-tai\n\n  touch phat-hanh/lich-su.txt\n  grep -qxF -- \"$phien_ban\" phat-hanh/lich-su.txt || printf '%s\\n' \"$phien_ban\" >> phat-hanh/lich-su.txt\n}\n\nmain() {\n  if (( $# < 2 )); then\n    printf 'Can truyen: thu_muc_nguon phien_ban [giay_cho]\\n' >&2\n    exit 2\n  fi\n\n  if [[ ! -d \"$1\" ]]; then\n    printf 'Khong tim thay thu muc nguon: %s\\n' \"$1\" >&2\n    exit 3\n  fi\n\n  xuat_ban \"$1\" \"$2\" \"${3:-0}\"\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A separate staging directory keeps incomplete work away from the final release. Cleanup must retain the original failure.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -Eeuo pipefail\n\ntmpdir=\"\"\n\ncleanup() {\n  local rc=$?\n  # Tắt bẫy ERR để return \"$rc\" không kích hoạt báo lỗi lần hai\n  trap - ERR\n  [[ -n \"${tmpdir:-}\" ]] &amp;&amp; rm -rf \"$tmpdir\" 2&gt;/dev/null || true\n  if (( rc != 0 )); then\n    printf 'HUY: ma=%s\\n' \"$rc\" &gt;&amp;2\n  fi\n  return \"$rc\"\n}\n\ntrap cleanup EXIT\ntrap 'printf \"LOI: dong %s ma %s: %s\\n\" \"$LINENO\" \"$?\" \"$BASH_COMMAND\" &gt;&amp;2' ERR\ntrap 'printf \"NGAT_INT\\n\" &gt;&amp;2; exit 130' INT\n\nxuat_ban() {\n  local nguon=\"$1\"\n  local phien_ban=\"$2\"\n  local cho=\"$3\"\n\n  mkdir -p ./tam\n  tmpdir=$(mktemp -d ./tam/deploy.XXXXXX)\n  tar -czf \"$tmpdir/goi.tar.gz\" -C \"$nguon\" .\n\n  if [[ \"$cho\" != \"0\" ]]; then\n    sleep \"$cho\"\n  fi\n\n  mkdir -p \"phat-hanh/$phien_ban\"\n  mv \"$tmpdir/goi.tar.gz\" \"phat-hanh/$phien_ban/goi.tar.gz\"\n  ln -sfn \"$phien_ban\" phat-hanh/hien-tai\n\n  touch phat-hanh/lich-su.txt\n  grep -qxF -- \"$phien_ban\" phat-hanh/lich-su.txt || printf '%s\\n' \"$phien_ban\" &gt;&gt; phat-hanh/lich-su.txt\n}\n\nmain() {\n  if (( $# &lt; 2 )); then\n    printf 'Can truyen: thu_muc_nguon phien_ban [giay_cho]\\n' &gt;&amp;2\n    exit 2\n  fi\n\n  if [[ ! -d \"$1\" ]]; then\n    printf 'Khong tim thay thu muc nguon: %s\\n' \"$1\" &gt;&amp;2\n    exit 3\n  fi\n\n  xuat_ban \"$1\" \"$2\" \"${3:-0}\"\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kết hợp trọn vẹn các kỹ thuật an toàn cho sản phẩm thật: <code>set -Eeuo pipefail</code> để bắt lỗi cả bên trong hàm; <code>cleanup()</code> lưu <code>rc=$?</code>, gỡ bẫy <code>ERR</code>, và dọn <code>${tmpdir:-}</code> an toàn; bẫy <code>INT</code> kết thúc bằng <code>exit 130</code> (khiến <code>EXIT</code> vẫn chạy để dọn rác nhưng không bước sang bước xuất bản); và toàn bộ khâu xuất bản đều luỹ đẳng nhờ <code>mkdir -p</code>, <code>ln -sfn</code> và <code>grep -qxF</code>.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\ntmpdir=\"\"\n\ncleanup() {\n  local rc=$?\n  # Tắt bẫy ERR để return \"$rc\" không kích hoạt báo lỗi lần hai\n  trap - ERR\n  [[ -n \"${tmpdir:-}\" ]] &amp;&amp; rm -rf \"$tmpdir\" 2&gt;/dev/null || true\n  if (( rc != 0 )); then\n    printf 'HUY: ma=%s\\n' \"$rc\" &gt;&amp;2\n  fi\n  return \"$rc\"\n}\n\ntrap cleanup EXIT\ntrap 'printf \"LOI: dong %s ma %s: %s\\n\" \"$LINENO\" \"$?\" \"$BASH_COMMAND\" &gt;&amp;2' ERR\n# Bẫy INT phải kết thúc bằng exit 130 để không chạy tiếp sau Ctrl-C\ntrap 'printf \"NGAT_INT\\n\" &gt;&amp;2; exit 130' INT\n\nxuat_ban() {\n  local nguon=\"$1\"\n  local phien_ban=\"$2\"\n  local cho=\"$3\"\n\n  mkdir -p ./tam\n  tmpdir=$(mktemp -d ./tam/deploy.XXXXXX)\n  tar -czf \"$tmpdir/goi.tar.gz\" -C \"$nguon\" .\n\n  if [[ \"$cho\" != \"0\" ]]; then\n    sleep \"$cho\"\n  fi\n\n  mkdir -p \"phat-hanh/$phien_ban\"\n  mv \"$tmpdir/goi.tar.gz\" \"phat-hanh/$phien_ban/goi.tar.gz\"\n  ln -sfn \"$phien_ban\" phat-hanh/hien-tai\n\n  touch phat-hanh/lich-su.txt\n  grep -qxF -- \"$phien_ban\" phat-hanh/lich-su.txt || printf '%s\\n' \"$phien_ban\" &gt;&gt; phat-hanh/lich-su.txt\n}\n\nmain() {\n  if (( $# &lt; 2 )); then\n    printf 'Can truyen: thu_muc_nguon phien_ban [giay_cho]\\n' &gt;&amp;2\n    exit 2\n  fi\n\n  if [[ ! -d \"$1\" ]]; then\n    printf 'Khong tim thay thu muc nguon: %s\\n' \"$1\" &gt;&amp;2\n    exit 3\n  fi\n\n  xuat_ban \"$1\" \"$2\" \"${3:-0}\"\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

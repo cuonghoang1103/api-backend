@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-22-5-linux-co-man-hinh",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-22-5-linux-co-man-hinh"
+  },
+  "exercises": [
+    {
+      "title": "Linux 22.5 Decimal comparisons",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "awk",
+        "conditions",
+        "file tests"
+      ],
+      "prerequisites": [
+        "lnx-22-5-linux-co-man-hinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>[ 41.2 -gt 10 ] 2&gt;/dev/null &amp;&amp; echo \"cao\" || echo \"bash chiu\"\nawk 'BEGIN { if (41.2 &gt; 10) print \"cao\" }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>[ 41.2 -gt 10 ] 2&gt;/dev/null &amp;&amp; echo \"cao\" || echo \"bash chiu\"\nawk 'BEGIN { if (41.2 &gt; 10) print \"cao\" }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 22.5 Decimal comparisons\n\nAnswer in the answer panel (no code needed).\n\n1. How does bash handle decimals? What does this print?Bash gặp số lẻ thì sao? Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nbash chiu\ncao\n\nThe shell integer test rejects the decimal operand. awk accepts fractional numbers and performs the comparison.\n\n`[ ]` của bash chỉ biết số nguyên. Gặp `41.2`, nó báo lỗi (đã bị giấu bởi `2>/dev/null`) và vế sau `||` chạy. Với số lẻ, hãy để `awk` so.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>bash chiu\ncao</pre><p>The shell integer test rejects the decimal operand. awk accepts fractional numbers and performs the comparison.</p>",
+      "solutionExplanationHtmlVi": "<pre>bash chiu\ncao</pre><p><code>[ ]</code> của bash chỉ biết số nguyên. Gặp <code>41.2</code>, nó báo lỗi (đã bị giấu bởi <code>2&gt;/dev/null</code>) và vế sau <code>||</code> chạy. Với số lẻ, hãy để <code>awk</code> so.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>How does bash handle decimals? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bash gặp số lẻ thì sao? Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>bash chiu</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>bash chiu\ncao</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>cao\nbash chiu</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>cao\ncao</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The shell integer test rejects the decimal operand. awk accepts fractional numbers and performs the comparison.</p><p><i>VI: <code>[ ]</code> của bash chỉ biết số nguyên. Gặp <code>41.2</code>, nó báo lỗi (đã bị giấu bởi <code>2&gt;/dev/null</code>) và vế sau <code>||</code> chạy. Với số lẻ, hãy để <code>awk</code> so.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 22.5 Which services failed: the system's or your own?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "loops",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-22-5-linux-co-man-hinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An's Linux machine has two groups of <b>services</b> (programs running in the background): the system's, and the user's own, such as sound or file sync. Asking about one does not show the other, so An thought all was well while the sound had been gone since morning.</p><p>An ran both commands and saved the output:</p><ul><li><code>he-thong.txt</code>: from <code>systemctl --failed</code></li><li><code>cua-minh.txt</code>: from <code>systemctl --user --failed</code></li></ul><p>Write one line per failed service to <code>hong.txt</code>, system group first, as <code>group name</code>, where the group is <code>he-thong</code> or <code>cua-minh</code>:</p><pre>he-thong vi-du.service</pre><p>Keep the order within each file.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy Linux của An có hai nhóm <b>dịch vụ</b> (chương trình chạy ngầm): nhóm của cả hệ thống, và nhóm của riêng người dùng, chẳng hạn âm thanh hay đồng bộ tệp. Hỏi một nhóm thì không thấy nhóm kia, nên An tưởng máy ổn trong khi tiếng đã mất từ sáng.</p><p>An chạy cả hai lệnh và lưu lại:</p><ul><li><code>he-thong.txt</code>: kết quả <code>systemctl --failed</code></li><li><code>cua-minh.txt</code>: kết quả <code>systemctl --user --failed</code></li></ul><p>Ghi vào <code>hong.txt</code> mỗi dịch vụ hỏng một dòng, nhóm hệ thống trước, dạng <code>nhóm tên</code>, với nhóm là <code>he-thong</code> hoặc <code>cua-minh</code>:</p><pre>he-thong vi-du.service</pre><p>Giữ đúng thứ tự trong từng tệp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look for the failure marker at the start of a row.|||Dòng nói về dịch vụ hỏng bắt đầu bằng dấu chấm tròn `●`. Các dòng còn lại là tên cột và lời giải thích.",
+        "Include the source label and service name for each match.|||`awk '$1 == \"●\" {print \"he-thong\", $2}' he-thong.txt > hong.txt`, rồi làm tương tự cho tệp kia và nối thêm bằng `>>`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-225-which-services-failed-the-systems-o.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > he-thong.txt <<'EOF'\n  UNIT                 LOAD   ACTIVE SUB    DESCRIPTION\n● sao-luu-dem.service  loaded failed failed Sao luu moi dem\n● may-in.service       loaded failed failed Dich vu may in\n\nLegend: LOAD   = Reflects whether the unit definition was properly loaded.\n        ACTIVE = The high-level unit activation state, i.e. generalization of SUB.\n        SUB    = The low-level unit activation state, values depend on unit type.\n\n2 loaded units listed.\nEOF\ncat > cua-minh.txt <<'EOF'\n  UNIT                 LOAD   ACTIVE SUB    DESCRIPTION\n● am-thanh.service     loaded failed failed Am thanh cua may (hong 3 lan)\n\nLegend: LOAD   = Reflects whether the unit definition was properly loaded.\n        ACTIVE = The high-level unit activation state, i.e. generalization of SUB.\n        SUB    = The low-level unit activation state, values depend on unit type.\n\n1 loaded units listed.\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-225-which-services-failed-the-systems-o.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s hong.txt ]; then echo \"Chưa có tệp hong.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < hong.txt | awk 'NF {$1 = $1; print}')\nif printf '%s\\n' \"$co\" | grep -q '●'; then echo \"Còn dính dấu chấm tròn ở đầu tên.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qi 'unit\\|legend\\|listed\\|loaded'; then echo \"Có dòng tên cột, lời giải thích hoặc cột thừa lọt vào.\"; exit 1; fi\nif ! printf '%s\\n' \"$co\" | grep -q 'am-thanh.service'; then echo \"Thiếu dịch vụ hỏng của riêng người dùng.\"; exit 1; fi\nif ! printf '%s\\n' \"$co\" | grep -qx 'cua-minh am-thanh.service'; then echo \"Dịch vụ của riêng người dùng cần mang nhóm cua-minh.\"; exit 1; fi\nif [ \"$co\" != 'he-thong sao-luu-dem.service\nhe-thong may-in.service\ncua-minh am-thanh.service' ]; then echo \"Còn thiếu dịch vụ, sai nhóm, hoặc chưa đúng thứ tự.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cùng một cách lọc cho hai tệp, chỉ khác tên nhóm\nfor n in he-thong cua-minh; do\n  awk -v n=\"$n\" '$1 == \"●\" {print n, $2}' \"$n.txt\"\ndone > hong.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two lists represent different scopes. Keeping the source label identifies whether each failure belongs to the system or the user.</p><pre>for n in he-thong cua-minh; do\n  awk -v n=\"$n\" '$1 == \"●\" {print n, $2}' \"$n.txt\"\ndone &gt; hong.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Tiếng, thông báo, đồng bộ tệp trên màn hình Linux thường là dịch vụ của <b>người dùng</b>, nên <code>systemctl --failed</code> không hề nhắc tới. Khi màn hình có gì lạ, hãy hỏi cả hai lần, một lần có <code>--user</code>. Sau đó đọc lý do bằng <code>journalctl --user -u am-thanh.service</code>.</p><pre># Cùng một cách lọc cho hai tệp, chỉ khác tên nhóm\nfor n in he-thong cua-minh; do\n  awk -v n=\"$n\" '$1 == \"●\" {print n, $2}' \"$n.txt\"\ndone &gt; hong.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 22.5 Ranking log sources",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "sort",
+        "uniq",
+        "head"
+      ],
+      "prerequisites": [
+        "lnx-22-5-linux-co-man-hinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'o-dia\\nman-hinh\\no-dia\\nweb\\nman-hinh\\no-dia\\n' | sort | uniq -c | sort -rn | head -1 | awk '{print $1, $2}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'o-dia\\nman-hinh\\no-dia\\nweb\\nman-hinh\\no-dia\\n' | sort | uniq -c | sort -rn | head -1 | awk '{print $1, $2}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 22.5 Ranking log sources\n\nAnswer in the answer panel (no code needed).\n\n1. Count, then sort. What is the first line?Đếm rồi xếp. Dòng đầu tiên là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n3 o-dia\n\nSorting groups identical sources. Counting and ranking put the most frequent source first.\n\n`sort` gom các dòng giống nhau lại cạnh nhau, `uniq -c` đếm từng nhóm, `sort -rn` đưa nhóm đông nhất lên đầu. Quên `sort` đầu tiên thì `uniq` chỉ gộp được những dòng đứng liền nhau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3 o-dia</pre><p>Sorting groups identical sources. Counting and ranking put the most frequent source first.</p>",
+      "solutionExplanationHtmlVi": "<pre>3 o-dia</pre><p><code>sort</code> gom các dòng giống nhau lại cạnh nhau, <code>uniq -c</code> đếm từng nhóm, <code>sort -rn</code> đưa nhóm đông nhất lên đầu. Quên <code>sort</code> đầu tiên thì <code>uniq</code> chỉ gộp được những dòng đứng liền nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Count, then sort. What is the first line?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đếm rồi xếp. Dòng đầu tiên là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3 o-dia</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1 web</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>6 o-dia</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2 man-hinh</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Sorting groups identical sources. Counting and ranking put the most frequent source first.</p><p><i>VI: <code>sort</code> gom các dòng giống nhau lại cạnh nhau, <code>uniq -c</code> đếm từng nhóm, <code>sort -rn</code> đưa nhóm đông nhất lên đầu. Quên <code>sort</code> đầu tiên thì <code>uniq</code> chỉ gộp được những dòng đứng liền nhau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 22.5 Who logged the most errors before you arrived?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "jq",
+        "cat",
+        "sort",
+        "uniq"
+      ],
+      "prerequisites": [
+        "lnx-22-5-linux-co-man-hinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May's screen freezes every now and then. May asks you to look, and you export the machine's journal to <code>nhat-ky.jsonl</code> with <code>journalctl -o json</code>, one JSON object per line:</p><pre>{\"__REALTIME_TIMESTAMP\":\"1766200000000000\",\"PRIORITY\":\"3\",\"SYSLOG_IDENTIFIER\":\"ten\",\"MESSAGE\":\"...\"}</pre><ul><li><code>PRIORITY</code> is the severity: <b>smaller is more serious</b>, <code>3</code> and below are errors. It is written as text.</li><li><code>__REALTIME_TIMESTAMP</code> is the time, in millionths of a second.</li></ul><p>The moment you started looking is in <code>luc-kham.txt</code>, in the same unit. From then on your own commands cause errors too, so <b>count only the lines before it</b>.</p><p>Write to <code>dem-loi.txt</code> the number of errors per program (<code>SYSLOG_IDENTIFIER</code>), most first, as <code>count name</code>:</p><pre>12 vi-du</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Màn hình của May chốc chốc lại đứng. May nhờ bạn xem, và bạn xuất nhật ký máy ra <code>nhat-ky.jsonl</code> bằng <code>journalctl -o json</code>, mỗi dòng một JSON:</p><pre>{\"__REALTIME_TIMESTAMP\":\"1766200000000000\",\"PRIORITY\":\"3\",\"SYSLOG_IDENTIFIER\":\"ten\",\"MESSAGE\":\"...\"}</pre><ul><li><code>PRIORITY</code> là mức nghiêm trọng: số <b>càng nhỏ càng nặng</b>, từ <code>3</code> trở xuống là lỗi. Nó được viết như chữ.</li><li><code>__REALTIME_TIMESTAMP</code> là thời điểm, tính bằng phần triệu giây.</li></ul><p>Lúc bạn bắt đầu xem máy được ghi trong <code>luc-kham.txt</code>, cùng đơn vị. Từ lúc đó trở đi, chính các lệnh của bạn cũng sinh ra lỗi, nên <b>chỉ tính những dòng trước đó</b>.</p><p>Ghi vào <code>dem-loi.txt</code> số lỗi của từng chương trình (<code>SYSLOG_IDENTIFIER</code>), nhiều nhất lên đầu, dạng <code>số tên</code>:</p><pre>12 vi-du</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Convert both priority and timestamp to numbers.|||Hai mục đều là chữ, cần `tonumber` để so như số: `select((.PRIORITY | tonumber) <= 3)`. Thời điểm cũng làm tương tự.",
+        "Pass the cutoff as a JSON number and rank the grouped records.|||Đưa giờ khám vào bằng `--argjson moc \"$(cat luc-kham.txt)\"`. Phần đếm là `sort | uniq -c | sort -rn`, và `awk '{print $1, $2}'` dọn khoảng trắng thừa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-225-who-logged-the-most-errors-before-y.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\necho 1766200500000000 > luc-kham.txt\nawk 'BEGIN {\n  n = split(\"trinh-man-hinh trinh-man-hinh o-dia trinh-man-hinh web o-dia trinh-man-hinh\", t, \" \")\n  for (i = 0; i < 60; i++) {\n    ten = t[1 + i % n]; muc = (ten == \"web\" ? 4 : (i % 3 == 0 ? 6 : 3))\n    if (i == 20) { ten = \"nhan\"; muc = 2 }\n    printf \"{\\\"__REALTIME_TIMESTAMP\\\":\\\"%d%06d\\\",\\\"PRIORITY\\\":\\\"%d\\\",\\\"SYSLOG_IDENTIFIER\\\":\\\"%s\\\",\\\"MESSAGE\\\":\\\"dong %d\\\"}\\n\", 1766200000 + i * 8, i, muc, ten, i\n  }\n  for (i = 0; i < 40; i++) printf \"{\\\"__REALTIME_TIMESTAMP\\\":\\\"%d000000\\\",\\\"PRIORITY\\\":\\\"3\\\",\\\"SYSLOG_IDENTIFIER\\\":\\\"%s\\\",\\\"MESSAGE\\\":\\\"trong luc kham\\\"}\\n\", 1766200500 + i, (i % 4 ? \"o-dia\" : \"lenh-kham\")\n}' > nhat-ky.jsonl\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-225-who-logged-the-most-errors-before-y.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s dem-loi.txt ]; then echo \"Chưa có tệp dem-loi.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < dem-loi.txt | awk 'NF {$1 = $1; print}')\nif printf '%s\\n' \"$co\" | grep -q 'lenh-kham'; then echo \"Có lỗi do chính việc khám máy sinh ra. Chỉ tính những dòng trước giờ trong luc-kham.txt.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q ' web$'; then echo \"Có chương trình chỉ cảnh báo (mức 4) mà bị tính là lỗi.\"; exit 1; fi\nif ! printf '%s\\n' \"$co\" | grep -qx '1 nhan'; then echo \"Có một lỗi nặng hơn mức 3 bị bỏ sót. Số càng nhỏ càng nặng.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | tail -1)\" != '1 nhan' ]; then echo \"Chưa xếp từ nhiều tới ít.\"; exit 1; fi\nif [ \"$co\" != '22 trinh-man-hinh\n11 o-dia\n1 nhan' ]; then echo \"Số đếm chưa đúng. Xem lại hai điều kiện: mức nghiêm trọng và thời điểm.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# tonumber để so như số, và chặn ở đúng lúc bắt đầu khám\njq -r --argjson moc \"$(cat luc-kham.txt)\" '\n  select((.PRIORITY | tonumber) <= 3 and (.__REALTIME_TIMESTAMP | tonumber) < $moc)\n  | .SYSLOG_IDENTIFIER' nhat-ky.jsonl | sort | uniq -c | sort -rn | awk '{print $1, $2}' > dem-loi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only sufficiently severe messages before the inspection count. Grouping by source reveals who logged the most errors.</p><pre>jq -r --argjson moc \"$(cat luc-kham.txt)\" '\n  select((.PRIORITY | tonumber) &lt;= 3 and (.__REALTIME_TIMESTAMP | tonumber) &lt; $moc)\n  | .SYSLOG_IDENTIFIER' nhat-ky.jsonl | sort | uniq -c | sort -rn | awk '{print $1, $2}' &gt; dem-loi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Không chặn mốc giờ, <code>o-dia</code> sẽ đứng đầu và bạn sẽ đi thay nhầm ổ đĩa. Người khám cũng để lại dấu chân trong nhật ký, nên ghi lại giờ bắt đầu trước khi gõ lệnh đầu tiên. Giờ thì rõ: <code>trinh-man-hinh</code> là nơi cần đọc kỹ tiếp.</p><pre># tonumber để so như số, và chặn ở đúng lúc bắt đầu khám\njq -r --argjson moc \"$(cat luc-kham.txt)\" '\n  select((.PRIORITY | tonumber) &lt;= 3 and (.__REALTIME_TIMESTAMP | tonumber) &lt; $moc)\n  | .SYSLOG_IDENTIFIER' nhat-ky.jsonl | sort | uniq -c | sort -rn | awk '{print $1, $2}' &gt; dem-loi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 22.5 Measure what the machine is waiting for",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "awk",
+        "cat",
+        "bash",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-22-5-linux-co-man-hinh"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Linux has a built-in gauge of \"work that has to wait\" for three things: <code>cpu</code>, <code>memory</code>, <code>io</code> (disk). Each is a file like:</p><pre>some avg10=41.20 avg60=30.11 avg300=12.05 total=99812233\nfull avg10=12.00 avg60=8.20 avg300=3.00 total=5523311</pre><p><code>some avg10</code> is the percentage of the last 10 seconds in which <b>at least one task had to wait</b>. <code>avg300</code> is the same over 5 minutes.</p><p>The person on duty asks you for <code>bai.sh</code>, which takes a folder holding those three files (here <code>mau-1/</code> and <code>mau-2/</code>) and prints exactly 1 line about the one with the <b>highest</b> <code>some avg10</code>:</p><ul><li>Below <code>10</code>: <code>thong thoang</code>, code <code>0</code>.</li><li><code>10</code> or more: <code>&lt;name&gt; &lt;avg10&gt; &lt;trend&gt;</code>, code <code>1</code>. The trend is <code>dang tang</code> when <code>avg10</code> is greater than <code>avg300</code>, otherwise <code>dang giam</code>. Example: <code>io 41.20 dang tang</code>.</li><li>One of the three files is missing: message to stderr, code <code>2</code>.</li></ul><p>Keep the number exactly as in the file. Use only the <code>some</code> line.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Linux có sẵn thước đo \"các việc đang phải đợi\" cho ba thứ: <code>cpu</code>, <code>memory</code>, <code>io</code> (ổ đĩa). Mỗi thứ là một tệp, dạng:</p><pre>some avg10=41.20 avg60=30.11 avg300=12.05 total=99812233\nfull avg10=12.00 avg60=8.20 avg300=3.00 total=5523311</pre><p><code>some avg10</code> là phần trăm thời gian trong 10 giây vừa qua mà <b>có ít nhất một việc phải đợi</b>. <code>avg300</code> cũng vậy nhưng tính trong 5 phút.</p><p>Người trực nhờ bạn viết <code>bai.sh</code> nhận một thư mục chứa ba tệp đó (ở đây có <code>mau-1/</code> và <code>mau-2/</code>) và in đúng 1 dòng về thứ có <code>some avg10</code> <b>cao nhất</b>:</p><ul><li>Dưới <code>10</code>: <code>thong thoang</code>, mã <code>0</code>.</li><li>Từ <code>10</code> trở lên: <code>&lt;tên&gt; &lt;avg10&gt; &lt;xu hướng&gt;</code>, mã <code>1</code>. Xu hướng là <code>dang tang</code> nếu <code>avg10</code> lớn hơn <code>avg300</code>, ngược lại là <code>dang giam</code>. Ví dụ: <code>io 41.20 dang tang</code>.</li><li>Thiếu một trong ba tệp: báo ra stderr, mã <code>2</code>.</li></ul><p>Giữ con số y như trong tệp. Chỉ dùng dòng <code>some</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use awk for decimal comparisons.|||Bash không so được số lẻ, hãy để `awk` làm. Tách `avg10=41.20` bằng cách coi cả dấu cách lẫn dấu bằng là chỗ cắt: `awk -F'[ =]' '$1 == \"some\" {print $3, $7}'`.",
+        "Extract both pressure averages and rank by the short-term one.|||In ba dòng `avg10 avg300 tên`, xếp `sort -k1,1nr | head -1` để lấy thứ cao nhất, rồi đưa một dòng đó cho awk quyết định câu in ra. Nhớ `+ 0` để awk so như số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-225-measure-what-the-machine-is-waiting.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir mau-1 mau-2\ntao() { printf 'some avg10=%s avg60=%s avg300=%s total=99812233\\nfull avg10=%s avg60=0.50 avg300=0.20 total=5523311\\n' \"$2\" \"$3\" \"$4\" \"$5\" > \"$1\"; }\ntao mau-1/cpu 9.80 8.00 7.10 0.00; tao mau-1/memory 0.00 0.00 0.00 0.00; tao mau-1/io 41.20 30.11 12.05 12.00\ntao mau-2/cpu 6.10 5.00 4.00 0.00; tao mau-2/memory 0.40 0.30 0.20 0.10; tao mau-2/io 2.30 9.00 22.00 1.10\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-225-measure-what-the-machine-is-waiting.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\ntrap 'rm -f .kiem-tam/cpu .kiem-tam/memory .kiem-tam/io; rmdir .kiem-tam 2>/dev/null' EXIT\nmkdir -p .kiem-tam\ntao() { printf 'some avg10=%s avg60=1.00 avg300=%s total=1\\nfull avg10=%s avg60=0.50 avg300=0.20 total=2\\n' \"$2\" \"$3\" \"$4\" > \".kiem-tam/$1\"; }\nthu() { ra=$(bash bai.sh \"$1\" 2>/dev/null); ma=$?; if [ \"$ra\" != \"$2\" ]; then echo \"$4: script in [${ra:-không có gì}], chưa đúng.\"; exit 1; fi; if [ $ma != \"$3\" ]; then echo \"$4: chữ đúng rồi, nhưng mã thoát là $ma thay vì $3.\"; exit 1; fi; }\nthu mau-1 'io 41.20 dang tang' 1 \"Thư mục mau-1\"\nthu mau-2 'thong thoang' 0 \"Thư mục mau-2\"\ntao cpu 9.99 1.00 0.00; tao memory 100.00 100.00 80.00; tao io 12.50 1.00 0.00\nthu .kiem-tam 'memory 100.00 dang giam' 1 \"Bộ thử có số 100.00 cạnh số 9.99\"\ntao cpu 10.00 9.99 0.00; tao memory 0.00 0.00 0.00; tao io 3.00 50.00 99.00\nthu .kiem-tam 'cpu 10.00 dang tang' 1 \"Bộ thử nằm đúng mức 10, dòng full của io rất cao\"\ntao cpu 9.99 0.00 0.00; tao memory 9.10 0.00 0.00; tao io 2.00 0.00 0.00\nthu .kiem-tam 'thong thoang' 0 \"Bộ thử có số cao nhất là 9.99\"\nrm -f .kiem-tam/memory\nra=$(bash bai.sh .kiem-tam 2>/dev/null); ma=$?\nif [ $ma != 2 ] || [ -n \"$ra\" ]; then echo \"Khi thiếu một tệp, script cần báo ra stderr và thoát mã 2 (hiện mã $ma).\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Để awk so số lẻ; -F'[ =]' cắt ở cả dấu cách lẫn dấu bằng\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nfor t in cpu memory io; do\n  if [ ! -f \"$1/$t\" ]; then echo \"Thieu tep: $1/$t\" >&2; exit 2; fi\ndone\nfor t in cpu memory io; do\n  awk -F'[ =]' -v t=\"$t\" '$1 == \"some\" {print $3, $7, t}' \"$1/$t\"\ndone | sort -k1,1nr | head -1 | awk '{\n  if ($1 + 0 < 10) { print \"thong thoang\"; exit 0 }\n  print $3, $1, ($1 + 0 > $2 + 0 ? \"dang tang\" : \"dang giam\")\n  exit 1\n}'\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Comparing the recent and longer windows shows whether pressure is rising. The highest recent value determines the reported resource.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nfor t in cpu memory io; do\n  if [ ! -f \"$1/$t\" ]; then echo \"Thieu tep: $1/$t\" &gt;&amp;2; exit 2; fi\ndone\nfor t in cpu memory io; do\n  awk -F'[ =]' -v t=\"$t\" '$1 == \"some\" {print $3, $7, t}' \"$1/$t\"\ndone | sort -k1,1nr | head -1 | awk '{\n  if ($1 + 0 &lt; 10) { print \"thong thoang\"; exit 0 }\n  print $3, $1, ($1 + 0 &gt; $2 + 0 ? \"dang tang\" : \"dang giam\")\n  exit 1\n}'\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Thước đo này trả lời thẳng câu \"vì sao máy chậm\": có việc phải đợi hay không, và đợi thứ gì. CPU bận 100 phần trăm mà không ai phải đợi thì máy vẫn mượt. Trên máy Linux thật, ba tệp đó nằm trong thư mục <code>/proc/pressure</code>, và <code>avg300</code> cho bạn biết chuyện mới xảy ra hay đang qua đi.</p><pre># Để awk so số lẻ; -F'[ =]' cắt ở cả dấu cách lẫn dấu bằng\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nfor t in cpu memory io; do\n  if [ ! -f \"$1/$t\" ]; then echo \"Thieu tep: $1/$t\" &gt;&amp;2; exit 2; fi\ndone\nfor t in cpu memory io; do\n  awk -F'[ =]' -v t=\"$t\" '$1 == \"some\" {print $3, $7, t}' \"$1/$t\"\ndone | sort -k1,1nr | head -1 | awk '{\n  if ($1 + 0 &lt; 10) { print \"thong thoang\"; exit 0 }\n  print $3, $1, ($1 + 0 &gt; $2 + 0 ? \"dang tang\" : \"dang giam\")\n  exit 1\n}'\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

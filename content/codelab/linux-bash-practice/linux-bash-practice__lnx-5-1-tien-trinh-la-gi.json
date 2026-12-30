@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-5-1-tien-trinh-la-gi",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-5-1-tien-trinh-la-gi"
+  },
+  "exercises": [
+    {
+      "title": "Linux 5.1 Parent and child IDs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "uniq",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'echo $$; bash -c \"echo \\$PPID\"; true' | uniq | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'echo $$; bash -c \"echo \\$PPID\"; true' | uniq | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.1 Parent and child IDs\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n1\n\nThe child’s parent ID equals the outer shell’s PID. uniq collapses the two identical lines.\n\n`$$` là PID của shell `bash` bên ngoài. Khi nó khởi chạy `bash -c` bên trong (với `; true` phía sau nên có một tiến trình con thật), biến `$PPID` của shell con chính là PID của shell cha — tức giống hệt số `$$` vừa in ở dòng 1. Vì hai dòng in ra hai số giống nhau, `uniq` gộp lại còn đúng `1` dòng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1</pre><p>The child’s parent ID equals the outer shell’s PID. uniq collapses the two identical lines.</p>",
+      "solutionExplanationHtmlVi": "<pre>1</pre><p><code>$$</code> là PID của shell <code>bash</code> bên ngoài. Khi nó khởi chạy <code>bash -c</code> bên trong (với <code>; true</code> phía sau nên có một tiến trình con thật), biến <code>$PPID</code> của shell con chính là PID của shell cha — tức giống hệt số <code>$$</code> vừa in ở dòng 1. Vì hai dòng in ra hai số giống nhau, <code>uniq</code> gộp lại còn đúng <code>1</code> dòng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The child’s parent ID equals the outer shell’s PID. uniq collapses the two identical lines.</p><p><i>VI: <code>$$</code> là PID của shell <code>bash</code> bên ngoài. Khi nó khởi chạy <code>bash -c</code> bên trong (với <code>; true</code> phía sau nên có một tiến trình con thật), biến <code>$PPID</code> của shell con chính là PID của shell cha — tức giống hệt số <code>$$</code> vừa in ở dòng 1. Vì hai dòng in ra hai số giống nhau, <code>uniq</code> gộp lại còn đúng <code>1</code> dòng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.1 Read the real command line from cmdline",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "tr",
+        "redirection",
+        "quoting",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> group project, a worker process with PID <code>1842</code> is running. A teammate copied its <code>/proc/1842/cmdline</code> file to <code>proc/1842/cmdline</code> in your current directory.</p><p>Inside <code>/proc/&lt;pid&gt;/cmdline</code>, command arguments are separated by NUL bytes (<code>\\0</code>) instead of spaces. Convert all NUL bytes (<code>\\0</code>) to spaces (<code> </code>) and save the readable command line into <code>ket-qua.txt</code>.</p><p>Example format of <code>ket-qua.txt</code> (a single line):</p><p><code>python3 -m labflow.worker --port 8080</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm <b>LabFlow</b>, một tiến trình worker có PID <code>1842</code> đang chạy. Đồng nghiệp đã sao lại tệp <code>/proc/1842/cmdline</code> của tiến trình này vào đường dẫn <code>proc/1842/cmdline</code> trong thư mục hiện tại.</p><p>Trong <code>/proc/&lt;pid&gt;/cmdline</code>, các đối số của lệnh được ngăn cách bằng byte NUL (<code>\\0</code>) thay vì dấu cách. Hãy dùng lệnh chuyển toàn bộ ký tự NUL (<code>\\0</code>) thành dấu cách (<code> </code>) và ghi kết quả vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng của <code>ket-qua.txt</code> (một dòng duy nhất):</p><p><code>python3 -m labflow.worker --port 8080</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read proc/1842/cmdline through tr.|||Dùng lệnh `tr` để thay một ký tự này bằng một ký tự khác, truyền tệp `proc/1842/cmdline` vào và chuyển hướng kết quả bằng `> ket-qua.txt`.",
+        "Replace NUL bytes with spaces and save ket-qua.txt.|||Cú pháp thay byte NUL bằng dấu cách là `tr '\\0' ' '`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-51-read-the-real-command-line-from-cmdl.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p proc/1842\nprintf 'python3\\0-m\\0labflow.worker\\0--port\\08080\\0' > proc/1842/cmdline\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-51-read-the-real-command-line-from-cmdl.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nraw_bytes=$(wc -c < ket-qua.txt | tr -d ' ')\nclean_bytes=$(tr -d '\\0' < ket-qua.txt | wc -c | tr -d ' ')\nif [ \"$raw_bytes\" != \"$clean_bytes\" ]; then\n  echo \"Tệp ket-qua.txt vẫn còn ký tự NUL (\\\\0), cần đổi sang dấu cách.\"\n  exit 1\nfi\nlines=$(awk 'NF {c++} END {print c+0}' ket-qua.txt)\nif [ \"$lines\" != \"1\" ]; then\n  echo \"Tệp ket-qua.txt phải chứa đúng 1 dòng lệnh, hiện đang có $lines dòng.\"\n  exit 1\nfi\ngot=$(awk 'NF {sub(/[ ]+$/, \"\"); print}' ket-qua.txt)\nif [ \"$got\" != \"python3 -m labflow.worker --port 8080\" ]; then\n  echo \"Nội dung trong ket-qua.txt chưa khớp với dòng lệnh gốc của tiến trình 1842.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi toàn bộ byte NUL (\\0) ngăn cách đối số thành dấu cách để đọc được\ntr '\\0' ' ' < proc/1842/cmdline > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The kernel separates arguments with NUL bytes. Replacing them makes the command readable.</p><pre>tr '\\0' ' ' &lt; proc/1842/cmdline &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên Linux, nhân (kernel) lưu đối số trong <code>/proc/&lt;pid&gt;/cmdline</code> ngăn cách bằng byte NUL (<code>\\0</code>) để không nhầm với dấu cách bên trong đối số. Nếu chỉ dùng <code>cat</code>, các đối số bị dính liền vào nhau và vẫn chứa byte NUL. Dùng <code>tr '\\0' ' '</code> giúp đổi NUL sang dấu cách để đọc rõ từng đối số.</p><pre># Đổi toàn bộ byte NUL (\\0) ngăn cách đối số thành dấu cách để đọc được\ntr '\\0' ' ' &lt; proc/1842/cmdline &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.1 Replacing a shell with exec",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "echo",
+        "quoting",
+        "formatted output"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'echo mot; exec echo hai; echo ba'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'echo mot; exec echo hai; echo ba'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.1 Replacing a shell with exec\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nmot\nhai\n\nexec replaces the shell with echo, so the final command never runs.\n\nLệnh `echo mot` chạy trước và in `mot`. Sau đó `exec echo hai` thay thế hoàn toàn tiến trình `bash` hiện tại bằng chương trình `/bin/echo hai` (giữ nguyên PID, mã shell cũ biến mất). Khi `echo hai` in xong `hai` và thoát, lệnh `echo ba` không còn tồn tại để chạy nữa.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>mot\nhai</pre><p>exec replaces the shell with echo, so the final command never runs.</p>",
+      "solutionExplanationHtmlVi": "<pre>mot\nhai</pre><p>Lệnh <code>echo mot</code> chạy trước và in <code>mot</code>. Sau đó <code>exec echo hai</code> thay thế hoàn toàn tiến trình <code>bash</code> hiện tại bằng chương trình <code>/bin/echo hai</code> (giữ nguyên PID, mã shell cũ biến mất). Khi <code>echo hai</code> in xong <code>hai</code> và thoát, lệnh <code>echo ba</code> không còn tồn tại để chạy nữa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>hai</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>mot\nba</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>mot\nhai</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>mot\nhai\nba</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>exec replaces the shell with echo, so the final command never runs.</p><p><i>VI: Lệnh <code>echo mot</code> chạy trước và in <code>mot</code>. Sau đó <code>exec echo hai</code> thay thế hoàn toàn tiến trình <code>bash</code> hiện tại bằng chương trình <code>/bin/echo hai</code> (giữ nguyên PID, mã shell cũ biến mất). Khi <code>echo hai</code> in xong <code>hai</code> và thoát, lệnh <code>echo ba</code> không còn tồn tại để chạy nữa.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.1 Find which process holds port 3000",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A <b>web server</b> reports <code>address already in use</code> when you start your app on port <code>3000</code>. The output of <code>ss -tulpn</code> has been saved to <code>ss-tulpn.txt</code> in the current directory.</p><p>Filter out the exact <b>single line</b> from <code>ss-tulpn.txt</code> showing which process holds port <code>3000</code>, and write that line as-is into <code>ket-qua.txt</code> (exclude the header and other ports).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p><b>Máy chủ web</b> báo lỗi <code>address already in use</code> khi bạn khởi động ứng dụng trên cổng <code>3000</code>. Đầu ra của lệnh <code>ss -tulpn</code> đã được lưu sẵn vào tệp <code>ss-tulpn.txt</code> trong thư mục hiện tại.</p><p>Hãy lọc ra đúng <b>một dòng</b> trong <code>ss-tulpn.txt</code> cho biết tiến trình đang giữ cổng <code>3000</code> và ghi nguyên dòng đó vào tệp <code>ket-qua.txt</code> (không lấy dòng tiêu đề và không lấy các cổng khác).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Search for the port rather than the PID.|||Dùng `grep` để lọc theo số cổng, nhưng chú ý phân biệt số cổng với số `pid=` nằm ở cuối dòng.",
+        "Look for :3000 in the local address column.|||Trong đầu ra của `ss -tulpn`, số cổng luôn đứng ngay sau dấu hai chấm, ví dụ `:3000`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-51-find-which-process-holds-port-3000.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ss-tulpn.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      128    0.0.0.0:22          0.0.0.0:*         users:((\"sshd\",pid=1043,fd=3))\ntcp   LISTEN 0      511    0.0.0.0:80          0.0.0.0:*         users:((\"nginx\",pid=812,fd=6))\ntcp   LISTEN 0      511    0.0.0.0:443         0.0.0.0:*         users:((\"nginx\",pid=812,fd=7))\ntcp   LISTEN 0      511    0.0.0.0:3000        0.0.0.0:*         users:((\"node\",pid=5012,fd=21))\ntcp   LISTEN 0      128    127.0.0.1:5432      0.0.0.0:*         users:((\"postgres\",pid=901,fd=5))\ntcp   LISTEN 0      128    127.0.0.1:6379      0.0.0.0:*         users:((\"redis-server\",pid=980,fd=6))\ntcp   LISTEN 0      128    127.0.0.1:8080      0.0.0.0:*         users:((\"python3\",pid=3000,fd=4))\nudp   UNCONN 0      0      127.0.0.53:53       0.0.0.0:*         users:((\"systemd-resolve\",pid=412,fd=12))\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-51-find-which-process-holds-port-3000.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" != \"1\" ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 1 dòng, hiện đang có $lines dòng.\"\n  exit 1\nfi\nexpected='tcp   LISTEN 0      511    0.0.0.0:3000        0.0.0.0:*         users:((\"node\",pid=5012,fd=21))'\ngot=$(cat ket-qua.txt)\nif [ \"$got\" != \"$expected\" ]; then\n  echo \"Dòng trong ket-qua.txt không phải tiến trình đang lắng nghe trên cổng 3000.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Thêm dấu hai chấm (:3000) để khớp đúng số cổng, tránh dính nhầm pid=3000\ngrep ':3000' ss-tulpn.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A number in the process metadata may identify a PID instead of a port.</p><pre>grep ':3000' ss-tulpn.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bảng <code>ss -tulpn</code>, cổng lắng nghe luôn đi sau dấu <code>:</code> (như <code>0.0.0.0:3000</code>). Nếu chỉ <code>grep 3000</code>, bạn sẽ bắt nhầm bất kỳ tiến trình nào có <code>pid=3000</code> ở cổng khác. Tìm đúng <code>:3000</code> giúp xác định chính xác tiến trình <code>node</code> (PID <code>5012</code>) đang chiếm cổng.</p><pre># Thêm dấu hai chấm (:3000) để khớp đúng số cổng, tránh dính nhầm pid=3000\ngrep ':3000' ss-tulpn.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.1 Matching process names",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '812 nginx: master\\n813 nginx: worker\\n901 grep [n]ginx\\n' | grep '[n]ginx'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '812 nginx: master\\n813 nginx: worker\\n901 grep [n]ginx\\n' | grep '[n]ginx'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.1 Matching process names\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n812 nginx: master\n813 nginx: worker\n\nThe character class matches the letter n in nginx. The printed grep command contains brackets instead of that literal sequence.\n\nTrong biểu thức chính quy, `[n]ginx` là lớp ký tự chỉ khớp chữ `n` theo sau bởi `ginx` — tức khớp chuỗi `nginx`. Do đó hai dòng `nginx: master` và `nginx: worker` đều khớp, còn dòng `901 grep [n]ginx` chứa dấu ngoặc vuông thật nên không khớp chuỗi `nginx`. Đây chính là mẹo `ps aux | grep '[n]ginx'` để tự loại chính tiến trình `grep` ra khỏi kết quả.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>812 nginx: master\n813 nginx: worker</pre><p>The character class matches the letter n in nginx. The printed grep command contains brackets instead of that literal sequence.</p>",
+      "solutionExplanationHtmlVi": "<pre>812 nginx: master\n813 nginx: worker</pre><p>Trong biểu thức chính quy, <code>[n]ginx</code> là lớp ký tự chỉ khớp chữ <code>n</code> theo sau bởi <code>ginx</code> — tức khớp chuỗi <code>nginx</code>. Do đó hai dòng <code>nginx: master</code> và <code>nginx: worker</code> đều khớp, còn dòng <code>901 grep [n]ginx</code> chứa dấu ngoặc vuông thật nên không khớp chuỗi <code>nginx</code>. Đây chính là mẹo <code>ps aux | grep '[n]ginx'</code> để tự loại chính tiến trình <code>grep</code> ra khỏi kết quả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>812 nginx: master</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>812 nginx: master\n813 nginx: worker</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>901 grep [n]ginx</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>812 nginx: master\n813 nginx: worker\n901 grep [n]ginx</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The character class matches the letter n in nginx. The printed grep command contains brackets instead of that literal sequence.</p><p><i>VI: Trong biểu thức chính quy, <code>[n]ginx</code> là lớp ký tự chỉ khớp chữ <code>n</code> theo sau bởi <code>ginx</code> — tức khớp chuỗi <code>nginx</code>. Do đó hai dòng <code>nginx: master</code> và <code>nginx: worker</code> đều khớp, còn dòng <code>901 grep [n]ginx</code> chứa dấu ngoặc vuông thật nên không khớp chuỗi <code>nginx</code>. Đây chính là mẹo <code>ps aux | grep '[n]ginx'</code> để tự loại chính tiến trình <code>grep</code> ra khỏi kết quả.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.1 Find the top 3 processes by physical RAM (RSS)",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "tail",
+        "sort",
+        "head",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A machine batch-processing an <b>image folder</b> is running low on memory. A teammate saved the output of <code>ps aux</code> into <code>ps-aux.txt</code> in the current directory.</p><p>Skip the header line, find the <b>top 3 processes using the most physical RAM (<code>RSS</code>)</b> (sorted descending by <code>RSS</code>), and write them into <code>top-ram.txt</code>.</p><p>Format of each line in <code>top-ram.txt</code>: <code>&lt;PID&gt; &lt;RSS&gt;</code> (separated by one space, no header). Example:</p><pre>4108 512400\n3920 348200\n901 196800</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy xử lý <b>thư mục ảnh</b> đang gần cạn RAM. Đồng nghiệp đã lưu đầu ra của lệnh <code>ps aux</code> vào tệp <code>ps-aux.txt</code> trong thư mục hiện tại.</p><p>Hãy lọc bỏ dòng tiêu đề, tìm <b>3 tiến trình dùng nhiều RAM vật lý (<code>RSS</code>) nhất</b> (sắp xếp giảm dần theo <code>RSS</code>) và ghi vào tệp <code>top-ram.txt</code>.</p><p>Định dạng mỗi dòng trong <code>top-ram.txt</code>: <code>&lt;PID&gt; &lt;RSS&gt;</code> (cách nhau một dấu cách, không có dòng tiêu đề). Ví dụ:</p><pre>4108 512400\n3920 348200\n901 196800</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare VSZ in column five with RSS in column six.|||Trong `ps aux`, cột 5 là `VSZ` (bộ nhớ ảo, thường gây hiểu lầm), còn cột 6 là `RSS` (RAM vật lý đang dùng thực sự).",
+        "Skip the header, sort numerically by column six and extract the first three PID and RSS pairs.|||Kết hợp `tail -n +2` để bỏ dòng tiêu đề, `sort -k6,6nr` để sắp xếp giảm dần theo số ở cột 6, `head -n 3` để lấy 3 dòng đầu, rồi dùng `awk '{print $2, $6}'`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-51-find-the-top-3-processes-by-physical.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ps-aux.txt\nUSER       PID %CPU %MEM     VSZ    RSS TTY      STAT START   TIME COMMAND\nroot         1  0.0  0.1  168920  11420 ?        Ss   08:00   0:04 /sbin/init\nroot       412  0.0  0.0   98400   6210 ?        Ss   08:00   0:01 /usr/sbin/sshd -D\nwww-data   813  0.4  0.3  142108  34120 ?        S    08:01   0:31 nginx: worker process\npostgres   901  1.1  1.8  380400 196800 ?        Ss   08:01   1:12 postgres: main\nmedia     2104  0.2  0.2 2450120  18400 ?        Sl   08:15   0:09 java -jar thumb-cache.jar\nmedia     2310  0.5  0.9 1820500  98400 ?        Sl   08:20   0:22 node api-anh.js\nmedia     3920 42.0  3.2  410500 348200 pts/0    R+   09:40   2:18 convert anh-goc.tiff -resize 1920x1080 out.jpg\nmedia     4108 38.5  4.8  620100 512400 pts/0    R    09:41   1:54 python3 resize_anh.py --dir ./anh-cuoi\nmedia     4155  0.0  0.1   12400   4800 pts/1    S    09:42   0:00 bash\nmedia     4201  0.0  0.5  215000  54200 ?        S    09:43   0:03 python3 exif_cleaner.py\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-51-find-the-top-3-processes-by-physical.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f top-ram.txt ]; then\n  echo \"Chưa tạo tệp top-ram.txt.\"\n  exit 1\nfi\nlines=$(wc -l < top-ram.txt | tr -d ' ')\nif [ \"$lines\" != \"3\" ]; then\n  echo \"Tệp top-ram.txt phải có đúng 3 dòng, hiện đang có $lines dòng.\"\n  exit 1\nfi\nif grep -Eq 'PID|RSS' top-ram.txt; then\n  echo \"Tệp top-ram.txt không được chứa dòng tiêu đề.\"\n  exit 1\nfi\nexpected=$(printf '4108 512400\\n3920 348200\\n901 196800\\n')\ngot=$(awk '{$1=$1; print}' top-ram.txt)\nif [ \"$got\" != \"$expected\" ]; then\n  if echo \"$got\" | grep -q '2104'; then\n    echo \"Kết quả có tiến trình VSZ cao nhưng RSS thấp — cần sắp theo cột RSS (cột 6), không phải VSZ.\"\n  elif echo \"$got\" | grep -q '2310'; then\n    echo \"Thứ tự chưa đúng — kiểm tra lại đã sắp xếp theo giá trị số giảm dần (-nr) chưa.\"\n  else\n    echo \"Nội dung top-ram.txt chưa đúng định dạng <PID> <RSS> hoặc sai thứ tự giảm dần theo RSS.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ tiêu đề, sắp xếp giảm dần theo cột 6 (RSS) dạng số, lấy 3 dòng đầu rồi in PID và RSS\ntail -n +2 ps-aux.txt | sort -k6,6nr | head -n 3 | awk '{print $2, $6}' > top-ram.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>RSS measures resident memory, while VSZ includes virtual allocations.</p><pre>tail -n +2 ps-aux.txt | sort -k6,6nr | head -n 3 | awk '{print $2, $6}' &gt; top-ram.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>ps aux</code>, <code>VSZ</code> (cột 5) tính cả bộ nhớ ánh xạ và thư viện dùng chung chưa hề chạm tới nên rất dễ gây hiểu lầm (như tiến trình <code>java</code> có <code>VSZ</code> tới <code>2450120</code> nhưng chỉ dùng <code>18400</code> KB RAM thật). <code>RSS</code> (cột 6) mới là RAM vật lý đang sử dụng. Ngoài ra phải dùng cờ <code>-n</code> khi <code>sort</code> để tránh sắp xếp theo thứ tự chữ cái (<code>98400</code> bị xếp trên <code>512400</code>).</p><pre># Bỏ tiêu đề, sắp xếp giảm dần theo cột 6 (RSS) dạng số, lấy 3 dòng đầu rồi in PID và RSS\ntail -n +2 ps-aux.txt | sort -k6,6nr | head -n 3 | awk '{print $2, $6}' &gt; top-ram.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.1 Track down the parent process leaking zombies",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "uniq",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A container running the <b>LabFlow</b> group project is accumulating zombie processes (<code>Z</code>, <code>&lt;defunct&gt;</code>). Since a zombie is already dead, <code>kill -9</code> does nothing — you need to find the <b>parent process (<code>PPID</code>)</b> that failed to call <code>wait()</code> to reap its children.</p><p>The file <code>ps-stat.txt</code> in the current directory contains output from <code>ps -eo pid,ppid,stat,cmd</code>. Filter for processes in the <b>zombie</b> state (<code>STAT</code> column starts with <code>Z</code>), count how many zombies belong to each <code>PPID</code>, sort by count descending, and save the result to <code>cha-zombie.txt</code>.</p><p>Format of each line in <code>cha-zombie.txt</code>: <code>&lt;count&gt; &lt;PPID&gt;</code> (for example <code>3 2040</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Container chạy đồ án nhóm <b>LabFlow</b> xuất hiện nhiều tiến trình zombie (<code>Z</code>, <code>&lt;defunct&gt;</code>). Bạn đã biết không thể <code>kill -9</code> tiến trình zombie vì nó đã chết sẵn — muốn xử lý tận gốc phải tìm ra <b>tiến trình cha (<code>PPID</code>)</b> không gọi <code>wait()</code> để dọn con.</p><p>Tệp <code>ps-stat.txt</code> trong thư mục hiện tại là đầu ra của lệnh <code>ps -eo pid,ppid,stat,cmd</code>. Hãy lọc ra các tiến trình đang ở trạng thái <b>zombie</b> (cột <code>STAT</code> bắt đầu bằng <code>Z</code>), đếm xem mỗi <code>PPID</code> đang có bao nhiêu zombie con, sắp xếp theo số lượng giảm dần và ghi vào tệp <code>cha-zombie.txt</code>.</p><p>Định dạng mỗi dòng trong <code>cha-zombie.txt</code>: <code>&lt;số_lượng&gt; &lt;PPID&gt;</code> (ví dụ <code>3 2040</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect STAT in column three.|||Đừng dùng `grep Z` trên cả dòng vì tên lệnh ở cột `CMD` cũng có thể chứa chữ `Z` (như `ZoneSync.py`). Hãy kiểm tra đúng cột 3 (`STAT`) bằng `awk`.",
+        "Count and rank parent IDs in column two.|||Sau khi trích xuất `PPID` (cột 2) của các dòng zombie, nối tiếp qua `sort | uniq -c | sort -nr` rồi ghi vào `cha-zombie.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-51-track-down-the-parent-process-leakin.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ps-stat.txt\n  PID  PPID STAT CMD\n    1     0 Ss   sleep infinity\n 1012     1 S    python3 /app/labflow/api.py\n 1105     1 S    /usr/bin/ZipHelper --watch\n 2040     1 S    python3 /app/labflow/scheduler.py\n 2045  2040 S    python3 /app/labflow/ZoneSync.py\n 2051  2040 Z    [worker] <defunct>\n 2058  2040 Z    [worker] <defunct>\n 2064  2040 Z    [python3] <defunct>\n 2070  2040 T    sleep 300\n 2100     1 S    node /app/labflow/ui.js\n 2115     1 Z    [sh] <defunct>\n 2190  2100 Z    [node] <defunct>\n 2194  2100 Z    [node] <defunct>\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-51-track-down-the-parent-process-leakin.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f cha-zombie.txt ]; then\n  echo \"Chưa tạo tệp cha-zombie.txt.\"\n  exit 1\nfi\nlines=$(wc -l < cha-zombie.txt | tr -d ' ')\nif [ \"$lines\" != \"3\" ]; then\n  echo \"Tệp cha-zombie.txt phải có đúng 3 dòng ứng với 3 tiến trình cha có zombie, hiện có $lines dòng.\"\n  exit 1\nfi\nexpected=$(printf '3 2040\\n2 2100\\n1 1\\n')\ngot=$(awk '{$1=$1; print}' cha-zombie.txt)\nif [ \"$got\" != \"$expected\" ]; then\n  if echo \"$got\" | grep -q '4 2040'; then\n    echo \"Đang đếm thừa zombie — hãy kiểm tra đúng cột STAT (cột 3), đừng grep chữ Z trên cả dòng.\"\n  else\n    echo \"Kết quả trong cha-zombie.txt chưa đúng định dạng <số_lượng> <PPID> hoặc sai thứ tự giảm dần.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ kiểm tra cột 3 (STAT) bắt đầu bằng Z để tránh dính chữ Z trong tên lệnh, sau đó đếm theo PPID (cột 2)\nawk 'NR>1 && $3 ~ /^Z/ {print $2}' ps-stat.txt | sort | uniq -c | sort -nr | awk '{print $1, $2}' > cha-zombie.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A letter Z in a command name is unrelated to process state. Grouping by parent reveals the source of unreaped children.</p><pre>awk 'NR&gt;1 &amp;&amp; $3 ~ /^Z/ {print $2}' ps-stat.txt | sort | uniq -c | sort -nr | awk '{print $1, $2}' &gt; cha-zombie.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Tiến trình zombie có ký tự trạng thái <code>Z</code> ở cột <code>STAT</code> (cột 3 trong <code>ps-stat.txt</code>). Dùng <code>awk 'NR&gt;1 &amp;&amp; $3 ~ /^Z/ {print $2}'</code> chỉ lọc đúng trạng thái zombie và bỏ qua những tiến trình đang ngủ bình thường (<code>S</code>) nhưng có chữ <code>Z</code> trong tên chương trình như <code>ZoneSync.py</code> hay <code>ZipHelper</code>. Cuối cùng <code>sort | uniq -c | sort -nr</code> thống kê tiến trình cha nào đang để sót nhiều zombie nhất.</p><pre># Chỉ kiểm tra cột 3 (STAT) bắt đầu bằng Z để tránh dính chữ Z trong tên lệnh, sau đó đếm theo PPID (cột 2)\nawk 'NR&gt;1 &amp;&amp; $3 ~ /^Z/ {print $2}' ps-stat.txt | sort | uniq -c | sort -nr | awk '{print $1, $2}' &gt; cha-zombie.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.1 Find PIDs holding deleted files open",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "cut",
+        "sort",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An <b>order-log</b> server is nearly out of disk space even though you just deleted old log files. When a process still keeps an open file descriptor to a deleted file, disk space is not freed and the symlink in <code>/proc/&lt;pid&gt;/fd/</code> ends with <code>(deleted)</code>.</p><p>The output of <code>ls -l /proc/*/fd/* 2&gt;/dev/null</code> has been saved to <code>proc-fd.txt</code>. Find all <b>PIDs</b> holding at least one deleted file open, remove duplicates, sort them <b>numerically ascending</b>, and save them to <code>pid-giu-file.txt</code> (one PID per line).</p><p>Example format of <code>pid-giu-file.txt</code>:</p><pre>950\n1402\n2715</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ lưu <b>log đơn hàng</b> báo gần đầy đĩa dù bạn vừa xoá nhiều tệp log cũ. Khi một tiến trình vẫn mở bộ mô tả tệp (file descriptor) trỏ vào tệp đã xoá, đĩa vẫn chưa được giải phóng và đường dẫn trong <code>/proc/&lt;pid&gt;/fd/</code> sẽ kết thúc bằng <code>(deleted)</code>.</p><p>Đầu ra của lệnh <code>ls -l /proc/*/fd/* 2&gt;/dev/null</code> đã được lưu vào tệp <code>proc-fd.txt</code>. Hãy tìm tất cả các <b>PID</b> đang giữ ít nhất một tệp đã bị xoá, loại bỏ PID trùng lặp, sắp xếp <b>tăng dần theo giá trị số</b> và ghi vào tệp <code>pid-giu-file.txt</code> (mỗi dòng một PID).</p><p>Ví dụ định dạng của <code>pid-giu-file.txt</code>:</p><pre>950\n1402\n2715</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Match the final (deleted) marker.|||Lọc những dòng kết thúc bằng `(deleted)` (có đủ dấu ngoặc đơn) để không bắt nhầm tệp bình thường có chữ `deleted` trong tên.",
+        "Extract the third slash-separated field and use sort -nu.|||Khi tách đường dẫn `/proc/<PID>/fd/<số>` theo dấu `/`, PID nằm ở trường thứ 3 (`cut -d/ -f3`), sau đó dùng `sort -nu` để vừa sắp theo số vừa bỏ trùng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-51-find-pids-holding-deleted-files-open.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > proc-fd.txt\nlrwx------ 1 app app 64 Dec 28 08:01 /proc/890/fd/3 -> /var/log/orders/current.log\nl-wx------ 1 app app 64 Dec 28 08:01 /proc/1402/fd/5 -> /var/log/orders/orders-2025.log (deleted)\nl-wx------ 1 app app 64 Dec 28 08:01 /proc/1402/fd/6 -> /var/log/orders/errors-2025.log (deleted)\nlr-x------ 1 app app 64 Dec 28 08:01 /proc/1402/fd/7 -> /var/log/orders/config.json\nlr-x------ 1 app app 64 Dec 28 08:02 /proc/1999/fd/4 -> /var/log/orders/deleted-archive.csv\nl-wx------ 1 app app 64 Dec 28 08:02 /proc/2715/fd/4 -> /var/log/orders/export-big.tmp (deleted)\nlrwx------ 1 app app 64 Dec 28 08:03 /proc/950/fd/8 -> /var/log/orders/payment-old.log (deleted)\nlrwx------ 1 app app 64 Dec 28 08:03 /proc/3190/fd/2 -> /dev/null\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-51-find-pids-holding-deleted-files-open.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f pid-giu-file.txt ]; then\n  echo \"Chưa tạo tệp pid-giu-file.txt.\"\n  exit 1\nfi\nif [ ! -s pid-giu-file.txt ]; then\n  echo \"Tệp pid-giu-file.txt đang rỗng.\"\n  exit 1\nfi\nexpected=$(printf '950\\n1402\\n2715\\n')\ngot=$(awk '{$1=$1; print}' pid-giu-file.txt)\nif [ \"$got\" != \"$expected\" ]; then\n  if echo \"$got\" | grep -q '^1999$'; then\n    echo \"Đang bắt nhầm tiến trình mở tệp chưa bị xoá (tên tệp chỉ chứa chữ deleted) — cần khớp đúng dấu hiệu (deleted).\"\n  elif [ \"$(wc -l < pid-giu-file.txt | tr -d ' ')\" != \"3\" ]; then\n    echo \"Số lượng PID chưa đúng — kiểm tra lại đã loại bỏ PID trùng lặp chưa.\"\n  else\n    echo \"Danh sách PID trong pid-giu-file.txt chưa đúng hoặc chưa sắp xếp tăng dần theo giá trị số (-n).\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc dòng kết thúc bằng (deleted), tách PID ở trường 3 theo dấu /, rồi sắp số và lọc trùng\ngrep '(deleted)$' proc-fd.txt | cut -d/ -f3 | sort -nu > pid-giu-file.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Deleted files can occupy space while held open. Multiple descriptors can belong to the same PID.</p><pre>grep '(deleted)$' proc-fd.txt | cut -d/ -f3 | sort -nu &gt; pid-giu-file.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu hiệu một tệp đã bị xoá khỏi thư mục nhưng vẫn bị tiến trình giữ mở là chuỗi <code>(deleted)</code> nằm ở cuối dòng symlink trong <code>/proc/&lt;pid&gt;/fd/</code>. Dùng <code>grep '(deleted)$'</code> tránh bắt nhầm tệp <code>deleted-archive.csv</code>. Sau đó <code>cut -d/ -f3</code> lấy đúng PID và <code>sort -nu</code> vừa loại trùng (<code>1402</code> giữ 2 tệp) vừa sắp xếp theo số (<code>950</code> đứng trước <code>1402</code>).</p><pre># Lọc dòng kết thúc bằng (deleted), tách PID ở trường 3 theo dấu /, rồi sắp số và lọc trùng\ngrep '(deleted)$' proc-fd.txt | cut -d/ -f3 | sort -nu &gt; pid-giu-file.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.1 Counting command arguments",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "tr",
+        "wc",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'nginx\\0-g\\0daemon off;\\0' | tr '\\0' '\\n' | wc -l | tr -d ' '\nprintf 'nginx\\0-g\\0daemon off;\\0' | tr '\\0' ' ' | wc -w | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'nginx\\0-g\\0daemon off;\\0' | tr '\\0' '\\n' | wc -l | tr -d ' '\nprintf 'nginx\\0-g\\0daemon off;\\0' | tr '\\0' ' ' | wc -w | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.1 Counting command arguments\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n3\n4\n\nThree NUL separators mark three arguments. Counting words splits the argument containing a space.\n\n`/proc/<pid>/cmdline` dùng byte NUL (`\\0`) ngăn cách các đối số vì bản thân một đối số có thể chứa dấu cách (như `daemon off;`). Khi đổi `\\0` sang xuống dòng (`\\n`), ta thấy đúng `3` đối số (`nginx`, `-g`, `daemon off;`). Nhưng khi đổi `\\0` sang dấu cách rồi đếm từ bằng `wc -w`, đối số `daemon off;` bị tách thành 2 từ nên ra `4`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3\n4</pre><p>Three NUL separators mark three arguments. Counting words splits the argument containing a space.</p>",
+      "solutionExplanationHtmlVi": "<pre>3\n4</pre><p><code>/proc/&lt;pid&gt;/cmdline</code> dùng byte NUL (<code>\\0</code>) ngăn cách các đối số vì bản thân một đối số có thể chứa dấu cách (như <code>daemon off;</code>). Khi đổi <code>\\0</code> sang xuống dòng (<code>\\n</code>), ta thấy đúng <code>3</code> đối số (<code>nginx</code>, <code>-g</code>, <code>daemon off;</code>). Nhưng khi đổi <code>\\0</code> sang dấu cách rồi đếm từ bằng <code>wc -w</code>, đối số <code>daemon off;</code> bị tách thành 2 từ nên ra <code>4</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3\n3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3\n4</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>4\n4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>4\n3</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Three NUL separators mark three arguments. Counting words splits the argument containing a space.</p><p><i>VI: <code>/proc/&lt;pid&gt;/cmdline</code> dùng byte NUL (<code>\\0</code>) ngăn cách các đối số vì bản thân một đối số có thể chứa dấu cách (như <code>daemon off;</code>). Khi đổi <code>\\0</code> sang xuống dòng (<code>\\n</code>), ta thấy đúng <code>3</code> đối số (<code>nginx</code>, <code>-g</code>, <code>daemon off;</code>). Nhưng khi đổi <code>\\0</code> sang dấu cách rồi đếm từ bằng <code>wc -w</code>, đối số <code>daemon off;</code> bị tách thành 2 từ nên ra <code>4</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.1 Diagnose stuck D-state processes on a web server",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "awk",
+        "sort",
+        "tr",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-5-1-tien-trinh-la-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A <b>web server</b> shows a rising load average despite near-zero <code>%CPU</code> — the classic signature of processes stuck in state <b><code>D</code></b> (uninterruptible I/O sleep, which even <code>kill -9</code> cannot stop).</p><p>The current directory contains incident snapshots:</p><ul><li><code>ps-full.txt</code>: output of <code>ps -eo pid,ppid,user,%cpu,rss,stat,time,etime,cmd</code> (column 7 is <code>TIME</code> — cumulative CPU seconds, column 8 is <code>ELAPSED</code> — wall-clock uptime).</li><li><code>proc/&lt;PID&gt;/cmdline</code>: copies of <code>/proc/&lt;PID&gt;/cmdline</code> for the relevant processes.</li></ul><p>Run these 3 investigation steps in sequence directly in the terminal:</p><ol><li>From <code>ps-full.txt</code>, filter all processes in state <b><code>D</code></b> (<code>STAT</code> column starts with <code>D</code>), sort ascending by <code>PID</code>, and write <code>&lt;PID&gt; &lt;PPID&gt; &lt;ELAPSED&gt;</code> into <code>tien-trinh-d.txt</code> (use <code>ELAPSED</code>, not <code>TIME</code>).</li><li>From <code>tien-trinh-d.txt</code>, identify which <code>D</code>-state process has been stuck the <b>longest</b> (by <code>ELAPSED</code>), read its full command line from <code>proc/&lt;PID&gt;/cmdline</code> (converting <code>\\0</code> to spaces), and save it to <code>lenh-nghen.txt</code>.</li><li>Read <code>proc/&lt;PPID&gt;/cmdline</code> of that process's <b>parent</b> (<code>PPID</code> from step 2), convert <code>\\0</code> to spaces, and save it to <code>cha-nghen.txt</code> to see what spawned it.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p><b>Máy chủ web</b> đang có tải hệ thống (load average) tăng cao bất thường dù <code>%CPU</code> gần như bằng 0 — dấu hiệu kinh điển của tiến trình bị kẹt trong trạng thái <b><code>D</code></b> (ngủ chờ I/O không thể ngắt, kể cả <code>kill -9</code> cũng vô tác dụng).</p><p>Trong thư mục hiện tại đã có bộ dữ liệu chụp lúc xảy ra sự cố:</p><ul><li><code>ps-full.txt</code>: đầu ra của lệnh <code>ps -eo pid,ppid,user,%cpu,rss,stat,time,etime,cmd</code> (cột 7 là <code>TIME</code> — tổng thời gian CPU, cột 8 là <code>ELAPSED</code> — thời gian chạy thực tế).</li><li>Thư mục <code>proc/&lt;PID&gt;/cmdline</code>: bản sao <code>/proc/&lt;PID&gt;/cmdline</code> của các tiến trình liên quan.</li></ul><p>Hãy thực hiện lần lượt 3 bước điều tra sau trực tiếp trên terminal:</p><ol><li>Từ <code>ps-full.txt</code>, lọc tất cả tiến trình đang ở trạng thái <b><code>D</code></b> (cột <code>STAT</code> bắt đầu bằng <code>D</code>), sắp xếp tăng dần theo <code>PID</code> và ghi vào <code>tien-trinh-d.txt</code> theo định dạng <code>&lt;PID&gt; &lt;PPID&gt; &lt;ELAPSED&gt;</code> (chú ý lấy <code>ELAPSED</code>, không lấy <code>TIME</code>).</li><li>Từ <code>tien-trinh-d.txt</code>, xác định tiến trình trạng thái <code>D</code> đã bị treo <b>lâu nhất</b> (theo <code>ELAPSED</code>), đọc dòng lệnh đầy đủ của nó từ <code>proc/&lt;PID&gt;/cmdline</code> (đổi <code>\\0</code> sang dấu cách) và ghi vào <code>lenh-nghen.txt</code>.</li><li>Đọc <code>proc/&lt;PPID&gt;/cmdline</code> của <b>tiến trình cha</b> (<code>PPID</code> của tiến trình vừa tìm ở bước 2), đổi <code>\\0</code> sang dấu cách và ghi vào <code>cha-nghen.txt</code> để biết tác vụ nào đã sinh ra nó.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select states beginning with D in column six.|||Ở bước 1, dùng `awk` kiểm tra đúng cột 6 (`$6 ~ /^D/`) để không bắt nhầm `sshd -D` hay `DataSync.py`, và in các cột `$1, $2, $8` (cột 8 mới là `ELAPSED`).",
+        "Compare elapsed times in column eight and decode the two command lines.|||Sau khi xem `tien-trinh-d.txt`, so sánh cột `ELAPSED` để chọn đúng PID treo lâu nhất cùng PPID tương ứng, rồi dùng `tr '\\0' ' '` đọc hai tệp `cmdline` trong thư mục `proc/`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-51-diagnose-stuck-d-state-processes-on-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ps-full.txt\n  PID  PPID USER     %CPU    RSS STAT     TIME     ELAPSED CMD\n    1     0 root      0.0  11420 Ss   00:00:08 45-02:10:00 /sbin/init\n  812     1 root      0.0   8452 Ss   00:00:01 45-02:09:50 nginx: master process\n  813   812 www-data  0.2  34120 S    00:00:31 45-02:09:50 nginx: worker process\n 4210     1 deploy    0.1  31000 S    00:01:05 03-04:12:00 python3 /srv/DataSync.py\n 4305     1 root      0.0   9200 Ss   00:00:04 12-00:00:00 /usr/sbin/sshd -D\n 5100     1 www-data 18.0  64200 R    00:00:41    00:00:12 ffmpeg -i clip.mp4 out.mp4\n 5200     1 deploy    0.0   2400 T    00:00:00    00:45:00 sleep 600\n 5210  5200 deploy    0.0      0 Z    00:00:00    00:44:50 [backup] <defunct>\n 6100     1 www-data  0.0   6800 S    00:00:01    00:19:00 /bin/bash /srv/bin/sync-media.sh\n 6215     1 backup    0.0  15200 D    00:00:05    00:12:10 tar -cf /mnt/nfs-media/bak.tar /srv/www\n 6104  6100 www-data  0.0  24500 D    00:00:02    00:18:45 rsync -a /srv/uploads/ /mnt/nfs-media/uploads/\n 6109  6100 www-data  0.0  19800 D    00:00:01    00:18:40 rsync -a /srv/avatars/ /mnt/nfs-media/avatars/\nEOF\nmkdir -p proc/1 proc/6100 proc/6104 proc/6109 proc/6215\nprintf '/sbin/init\\0' > proc/1/cmdline\nprintf '/bin/bash\\0/srv/bin/sync-media.sh\\0--target\\0/mnt/nfs-media\\0' > proc/6100/cmdline\nprintf 'rsync\\0-a\\0/srv/uploads/\\0/mnt/nfs-media/uploads/\\0' > proc/6104/cmdline\nprintf 'rsync\\0-a\\0/srv/avatars/\\0/mnt/nfs-media/avatars/\\0' > proc/6109/cmdline\nprintf 'tar\\0-cf\\0/mnt/nfs-media/bak.tar\\0/srv/www\\0' > proc/6215/cmdline\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-51-diagnose-stuck-d-state-processes-on-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f tien-trinh-d.txt ]; then\n  echo \"Chưa tạo tệp tien-trinh-d.txt.\"\n  err=1\nelse\n  exp_d=$(printf '6104 6100 00:18:45\\n6109 6100 00:18:40\\n6215 1 00:12:10\\n')\n  got_d=$(awk '{$1=$1; print}' tien-trinh-d.txt)\n  if [ \"$got_d\" != \"$exp_d\" ]; then\n    if echo \"$got_d\" | grep -Eq '00:00:02|00:00:05'; then\n      echo \"Tệp tien-trinh-d.txt đang lấy nhầm cột TIME thay vì cột ELAPSED.\"\n    elif echo \"$got_d\" | grep -Eq '4210|4305'; then\n      echo \"Tệp tien-trinh-d.txt đang lọc nhầm tiến trình không ở trạng thái D — cần kiểm tra đúng cột STAT.\"\n    else\n      echo \"Nội dung tien-trinh-d.txt chưa đúng định dạng <PID> <PPID> <ELAPSED> hoặc sai thứ tự PID tăng dần.\"\n    fi\n    err=1\n  fi\nfi\n\nif [ ! -f lenh-nghen.txt ]; then\n  echo \"Chưa tạo tệp lenh-nghen.txt.\"\n  err=1\nelse\n  r1=$(wc -c < lenh-nghen.txt | tr -d ' ')\n  c1=$(tr -d '\\0' < lenh-nghen.txt | wc -c | tr -d ' ')\n  if [ \"$r1\" != \"$c1\" ]; then\n    echo \"Tệp lenh-nghen.txt vẫn còn ký tự NUL (\\\\0), cần đổi sang dấu cách.\"\n    err=1\n  else\n    got_l=$(awk 'NF {sub(/[ ]+$/, \"\"); print}' lenh-nghen.txt)\n    if [ \"$got_l\" != \"rsync -a /srv/uploads/ /mnt/nfs-media/uploads/\" ]; then\n      echo \"Tệp lenh-nghen.txt chưa đúng dòng lệnh của tiến trình trạng thái D treo lâu nhất.\"\n      err=1\n    fi\n  fi\nfi\n\nif [ ! -f cha-nghen.txt ]; then\n  echo \"Chưa tạo tệp cha-nghen.txt.\"\n  err=1\nelse\n  r2=$(wc -c < cha-nghen.txt | tr -d ' ')\n  c2=$(tr -d '\\0' < cha-nghen.txt | wc -c | tr -d ' ')\n  if [ \"$r2\" != \"$c2\" ]; then\n    echo \"Tệp cha-nghen.txt vẫn còn ký tự NUL (\\\\0), cần đổi sang dấu cách.\"\n    err=1\n  else\n    got_c=$(awk 'NF {sub(/[ ]+$/, \"\"); print}' cha-nghen.txt)\n    if [ \"$got_c\" != \"/bin/bash /srv/bin/sync-media.sh --target /mnt/nfs-media\" ]; then\n      echo \"Tệp cha-nghen.txt chưa đúng dòng lệnh của tiến trình cha tương ứng.\"\n      err=1\n    fi\n  fi\nfi\n\nexit $err\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: Lọc các tiến trình có STAT (cột 6) bắt đầu bằng D, lấy PID, PPID và ELAPSED (cột 8)\nawk 'NR>1 && $6 ~ /^D/ {print $1, $2, $8}' ps-full.txt | sort -k1,1n > tien-trinh-d.txt\n# Bước 2: Tiến trình D treo lâu nhất là 6104 (ELAPSED 00:18:45), đọc cmdline đầy đủ của nó\ntr '\\0' ' ' < proc/6104/cmdline > lenh-nghen.txt\n# Bước 3: Tiến trình cha của 6104 có PPID là 6100, đọc cmdline của tiến trình cha\ntr '\\0' ' ' < proc/6100/cmdline > cha-nghen.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The state column avoids false matches in command names. The longest duration identifies the process to investigate and its parent.</p><pre>awk 'NR&gt;1 &amp;&amp; $6 ~ /^D/ {print $1, $2, $8}' ps-full.txt | sort -k1,1n &gt; tien-trinh-d.txt\ntr '\\0' ' ' &lt; proc/6104/cmdline &gt; lenh-nghen.txt\ntr '\\0' ' ' &lt; proc/6100/cmdline &gt; cha-nghen.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi gặp tải cao mà <code>%CPU</code> thấp, ta kiểm tra các tiến trình ở trạng thái <code>D</code> (cột 6 trong <code>ps-full.txt</code>). Bẫy hay gặp nhất là đọc nhầm cột <code>TIME</code> (tổng thời gian CPU đã tiêu thụ — tiến trình <code>6215</code> có <code>00:00:05</code>) thay vì <code>ELAPSED</code> (thời gian treo thực tế — tiến trình <code>6104</code> đã treo <code>00:18:45</code>). Từ <code>6104</code> và cha của nó <code>6100</code>, ta thấy rõ các lệnh <code>rsync</code> và <code>tar</code> đều đang kẹt trên điểm gắn mạng <code>/mnt/nfs-media</code>, nhờ đó xử lý đúng nguyên nhân hạ tầng lưu trữ thay vì gõ <code>kill -9</code> vô ích.</p><pre># Bước 1: Lọc các tiến trình có STAT (cột 6) bắt đầu bằng D, lấy PID, PPID và ELAPSED (cột 8)\nawk 'NR&gt;1 &amp;&amp; $6 ~ /^D/ {print $1, $2, $8}' ps-full.txt | sort -k1,1n &gt; tien-trinh-d.txt\n# Bước 2: Tiến trình D treo lâu nhất là 6104 (ELAPSED 00:18:45), đọc cmdline đầy đủ của nó\ntr '\\0' ' ' &lt; proc/6104/cmdline &gt; lenh-nghen.txt\n# Bước 3: Tiến trình cha của 6104 có PPID là 6100, đọc cmdline của tiến trình cha\ntr '\\0' ' ' &lt; proc/6100/cmdline &gt; cha-nghen.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

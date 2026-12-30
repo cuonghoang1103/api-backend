@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-9-5-tuong-lua",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-9-5-tuong-lua"
+  },
+  "exercises": [
+    {
+      "title": "Linux 9.5 Local and peer addresses",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  'tcp LISTEN 0 511 127.0.0.1:3000 0.0.0.0:*' \\\n  'tcp LISTEN 0 4096 0.0.0.0:80 0.0.0.0:*' \\\n  'tcp LISTEN 0 4096 127.0.0.1:5432 0.0.0.0:*' \\\n  | grep -c '0.0.0.0'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  'tcp LISTEN 0 511 127.0.0.1:3000 0.0.0.0:*' \\\n  'tcp LISTEN 0 4096 0.0.0.0:80 0.0.0.0:*' \\\n  'tcp LISTEN 0 4096 127.0.0.1:5432 0.0.0.0:*' \\\n  | grep -c '0.0.0.0'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.5 Local and peer addresses\n\nAnswer in the answer panel (no code needed).\n\n1. The command below filters simulated ss -tulpn output to find services bound to 0.0.0.0. What does it print?Đoạn lệnh sau lọc đầu ra giả lập của ss -tulpn để tìm dịch vụ mở ra 0.0.0.0. Kết quả in ra màn hình là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n3\n\nEach line contains the wildcard in the peer column. The unescaped dots can also match arbitrary characters.\n\nCả ba dòng đều có cột Peer Address là `0.0.0.0:*` nên `grep '0.0.0.0'` khớp cả 3 dòng, kể cả hai dòng chỉ lắng nghe nội bộ trên `127.0.0.1`. Cờ `-c` đếm số dòng khớp (không phải tổng số lần xuất hiện của chuỗi), nên kết quả là `3`. Khi kiểm toán cổng mở ra ngoài, cần kiểm tra riêng cột Local Address (cột 5).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3</pre><p>Each line contains the wildcard in the peer column. The unescaped dots can also match arbitrary characters.</p>",
+      "solutionExplanationHtmlVi": "<pre>3</pre><p>Cả ba dòng đều có cột Peer Address là <code>0.0.0.0:*</code> nên <code>grep '0.0.0.0'</code> khớp cả 3 dòng, kể cả hai dòng chỉ lắng nghe nội bộ trên <code>127.0.0.1</code>. Cờ <code>-c</code> đếm số dòng khớp (không phải tổng số lần xuất hiện của chuỗi), nên kết quả là <code>3</code>. Khi kiểm toán cổng mở ra ngoài, cần kiểm tra riêng cột Local Address (cột 5).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The command below filters simulated <code>ss -tulpn</code> output to find services bound to <code>0.0.0.0</code>. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc đầu ra giả lập của <code>ss -tulpn</code> để tìm dịch vụ mở ra <code>0.0.0.0</code>. Kết quả in ra màn hình là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>4</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Each line contains the wildcard in the peer column. The unescaped dots can also match arbitrary characters.</p><p><i>VI: Cả ba dòng đều có cột Peer Address là <code>0.0.0.0:*</code> nên <code>grep '0.0.0.0'</code> khớp cả 3 dòng, kể cả hai dòng chỉ lắng nghe nội bộ trên <code>127.0.0.1</code>. Cờ <code>-c</code> đếm số dòng khớp (không phải tổng số lần xuất hiện của chuỗi), nên kết quả là <code>3</code>. Khi kiểm toán cổng mở ra ngoài, cần kiểm tra riêng cột Local Address (cột 5).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.5 Filter IP addresses blocked by ufw on port 3306",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sort",
+        "conditions",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your web server writes <code>ufw</code> firewall logs to <code>ufw.log</code> in the current directory. External hosts are scanning the MySQL port (<code>3306</code>).</p><p>Run a single command (or pipeline) on <code>ufw.log</code> to:</p><ol><li>Keep only lines blocked by the firewall (containing <code>[UFW BLOCK]</code>) targeting destination port <code>DPT=3306</code>.</li><li>Extract the source IP address (the value after <code>SRC=</code>, without the <code>SRC=</code> prefix).</li><li>Sort in ascending order, remove duplicates, and write the output to <code>ket-qua.txt</code>.</li></ol><p>Example line format in <code>ket-qua.txt</code>:</p><pre>198.51.100.1\n198.51.100.2</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web đang ghi nhật ký tường lửa <code>ufw</code> vào tệp <code>ufw.log</code> trong thư mục hiện tại. Nhiều máy bên ngoài đang dò quét cổng MySQL (<code>3306</code>).</p><p>Hãy chạy một lệnh (hoặc một chuỗi ống dẫn) đọc tệp <code>ufw.log</code> để:</p><ol><li>Chỉ lấy các dòng bị tường lửa chặn (chứa <code>[UFW BLOCK]</code>) ở cổng đích <code>DPT=3306</code>.</li><li>Trích địa chỉ IP nguồn (giá trị đứng sau <code>SRC=</code>, không kèm chữ <code>SRC=</code>).</li><li>Sắp xếp tăng dần, bỏ các dòng trùng lặp và ghi vào tệp <code>ket-qua.txt</code>.</li></ol><p>Ví dụ định dạng mỗi dòng trong <code>ket-qua.txt</code>:</p><pre>198.51.100.1\n198.51.100.2</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select blocked records for the exact destination port.|||Trong `ufw.log` có cả dòng `[UFW ALLOW]` lẫn dòng nhắm tới cổng khác, nên cần lọc đồng thời cả `[UFW BLOCK]` và `DPT=3306`.",
+        "Find the SRC field rather than relying on its position.|||Có thể dùng `awk` hoặc `grep` kết hợp `sed -E` để lấy giá trị sau `SRC=`, sau đó nối ống dẫn sang `sort -u > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-95-filter-ip-addresses-blocked-by-ufw-o.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ufw.log\nDec 28 08:10:01 web-01 kernel: [UFW BLOCK] IN=eth0 OUT= SRC=198.51.100.23 DST=203.0.113.42 PROTO=TCP SPT=51234 DPT=3306\nDec 28 08:10:04 web-01 kernel: [UFW BLOCK] IN=eth0 OUT= SRC=203.0.113.77 DST=203.0.113.42 PROTO=TCP SPT=49812 DPT=22\nDec 28 08:10:09 web-01 kernel: [UFW BLOCK] IN=eth0 OUT= SRC=198.51.100.44 DST=203.0.113.42 PROTO=TCP SPT=53011 DPT=3306\nDec 28 08:10:15 web-01 kernel: [UFW ALLOW] IN=eth0 OUT= SRC=10.0.1.5 DST=203.0.113.42 PROTO=TCP SPT=41000 DPT=3306\nDec 28 08:10:21 web-01 kernel: [UFW BLOCK] IN=eth0 OUT= SRC=198.51.100.23 DST=203.0.113.42 PROTO=TCP SPT=51299 DPT=3306\nDec 28 08:10:28 web-01 kernel: [UFW BLOCK] IN=eth0 OUT= SRC=192.0.2.15 DST=203.0.113.42 PROTO=TCP SPT=60110 DPT=5432\nDec 28 08:10:33 web-01 kernel: [UFW BLOCK] IN=eth0 OUT= SRC=192.0.2.88 DST=203.0.113.42 PROTO=TCP SPT=44210 DPT=3306\nDec 28 08:10:40 web-01 kernel: [UFW BLOCK] IN=eth0 OUT= SRC=198.51.100.44 DST=203.0.113.42 PROTO=TCP SPT=53100 DPT=6379\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-95-filter-ip-addresses-blocked-by-ufw-o.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q 'SRC=' ket-qua.txt; then\n  echo \"Cần bỏ tiền tố SRC= và chỉ giữ lại địa chỉ IP.\"\n  exit 1\nfi\nif grep -qx '10.0.1.5' ket-qua.txt; then\n  echo \"Kết quả đang bao gồm cả dòng [UFW ALLOW], không phải [UFW BLOCK].\"\n  exit 1\nfi\ntotal=$(wc -l < ket-qua.txt | tr -d ' ')\nunique=$(LC_ALL=C sort -u ket-qua.txt | wc -l | tr -d ' ')\nif [ \"$total\" != \"$unique\" ]; then\n  echo \"Tệp ket-qua.txt vẫn còn địa chỉ IP bị trùng lặp.\"\n  exit 1\nfi\nif ! LC_ALL=C sort -c ket-qua.txt 2>/dev/null; then\n  echo \"Danh sách địa chỉ IP trong ket-qua.txt chưa được sắp xếp tăng dần.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' '192.0.2.88' '198.51.100.23' '198.51.100.44')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách IP trong ket-qua.txt chưa khớp với các dòng bị chặn ở cổng 3306.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc các dòng [UFW BLOCK] nhắm vào cổng 3306, trích giá trị sau SRC=, rồi sắp xếp và bỏ trùng\nawk '/\\[UFW BLOCK\\]/ && /DPT=3306($| )/ {\n  for (i = 1; i <= NF; i++) {\n    if ($i ~ /^SRC=/) {\n      sub(/^SRC=/, \"\", $i)\n      print $i\n    }\n  }\n}' ufw.log | LC_ALL=C sort -u > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Variable field order makes fixed column numbers unreliable. The source field identifies the origin of each blocked packet.</p><pre>awk '/\\[UFW BLOCK\\]/ &amp;&amp; /DPT=3306($| )/ {\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i ~ /^SRC=/) {\n      sub(/^SRC=/, \"\", $i)\n      print $i\n    }\n  }\n}' ufw.log | LC_ALL=C sort -u &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi dòng trong <code>/var/log/ufw.log</code> ghi rõ hành động (<code>[UFW BLOCK]</code> hoặc <code>[UFW ALLOW]</code>), địa chỉ nguồn (<code>SRC=</code>) và cổng đích (<code>DPT=</code>). Lời giải lọc đúng hai điều kiện <code>[UFW BLOCK]</code> và <code>DPT=3306</code>, bóc tách giá trị sau <code>SRC=</code>, rồi dùng <code>sort -u</code> để sắp xếp và khử trùng. Lỗi hay gặp là chỉ lọc theo <code>DPT=3306</code> mà quên kiểm tra <code>[UFW BLOCK]</code>, hoặc quên bỏ phần chữ <code>SRC=</code> và các dòng lặp.</p><pre># Lọc các dòng [UFW BLOCK] nhắm vào cổng 3306, trích giá trị sau SRC=, rồi sắp xếp và bỏ trùng\nawk '/\\[UFW BLOCK\\]/ &amp;&amp; /DPT=3306($| )/ {\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i ~ /^SRC=/) {\n      sub(/^SRC=/, \"\", $i)\n      print $i\n    }\n  }\n}' ufw.log | LC_ALL=C sort -u &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.5 Resetting socket listeners",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ListenStream=0.0.0.0:22\\nListenStream=\\nListenStream=0.0.0.0:993\\n' | \\\nawk -F= '$2==\"\" {p=\"\"} $2!=\"\" {p=(p!=\"\" ? p \",\" : \"\") $2} END {print p}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ListenStream=0.0.0.0:22\\nListenStream=\\nListenStream=0.0.0.0:993\\n' | \\\nawk -F= '$2==\"\" {p=\"\"} $2!=\"\" {p=(p!=\"\" ? p \",\" : \"\") $2} END {print p}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.5 Resetting socket listeners\n\nAnswer in the answer panel (no code needed).\n\n1. On Ubuntu 24.04, ssh.socket evaluates ListenStream= directives in order, and an empty ListenStream= clears earlier entries. What does this simulation print?Trên Ubuntu 24.04, ssh.socket đọc các dòng ListenStream= tuần tự và một dòng ListenStream= rỗng sẽ xoá danh sách cổng trước đó. Đoạn lệnh mô phỏng hành vi này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n0.0.0.0:993\n\nAn empty assignment clears the accumulated listener list. Only the later port remains.\n\nDòng đầu đặt `p` thành `0.0.0.0:22`, nhưng dòng thứ hai `ListenStream=` có `$2 == \"\"` nên xoá trắng `p`. Vì vậy dòng thứ ba chỉ ghi `0.0.0.0:993` chứ không ghép thêm cổng `22`. Đây chính là cái bẫy khi chỉ thêm `Port 993` vào `sshd_config` trên Ubuntu 24.04 mà quên giữ `Port 22`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>0.0.0.0:993</pre><p>An empty assignment clears the accumulated listener list. Only the later port remains.</p>",
+      "solutionExplanationHtmlVi": "<pre>0.0.0.0:993</pre><p>Dòng đầu đặt <code>p</code> thành <code>0.0.0.0:22</code>, nhưng dòng thứ hai <code>ListenStream=</code> có <code>$2 == \"\"</code> nên xoá trắng <code>p</code>. Vì vậy dòng thứ ba chỉ ghi <code>0.0.0.0:993</code> chứ không ghép thêm cổng <code>22</code>. Đây chính là cái bẫy khi chỉ thêm <code>Port 993</code> vào <code>sshd_config</code> trên Ubuntu 24.04 mà quên giữ <code>Port 22</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>On Ubuntu 24.04, <code>ssh.socket</code> evaluates <code>ListenStream=</code> directives in order, and an empty <code>ListenStream=</code> clears earlier entries. What does this simulation print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trên Ubuntu 24.04, <code>ssh.socket</code> đọc các dòng <code>ListenStream=</code> tuần tự và một dòng <code>ListenStream=</code> rỗng sẽ xoá danh sách cổng trước đó. Đoạn lệnh mô phỏng hành vi này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0.0.0.0:22,0.0.0.0:993</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>0.0.0.0:22</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>0.0.0.0:22,,0.0.0.0:993</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>0.0.0.0:993</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>An empty assignment clears the accumulated listener list. Only the later port remains.</p><p><i>VI: Dòng đầu đặt <code>p</code> thành <code>0.0.0.0:22</code>, nhưng dòng thứ hai <code>ListenStream=</code> có <code>$2 == \"\"</code> nên xoá trắng <code>p</code>. Vì vậy dòng thứ ba chỉ ghi <code>0.0.0.0:993</code> chứ không ghép thêm cổng <code>22</code>. Đây chính là cái bẫy khi chỉ thêm <code>Port 993</code> vào <code>sshd_config</code> trên Ubuntu 24.04 mà quên giữ <code>Port 22</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.5 Audit ports listening on 0.0.0.0 in ss output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow project team is auditing its server after starting extra Docker containers (which can bypass <code>ufw</code> when bound to <code>0.0.0.0</code>). The file <code>ss-output.txt</code> contains the output of <code>ss -tulpn</code> from the server.</p><p>Run a command pipeline on <code>ss-output.txt</code> to find ports listening on <code>0.0.0.0</code> (note that column 5 is Local Address:Port, while column 6 is Peer Address which contains <code>0.0.0.0:*</code> on every row):</p><ol><li>Keep only rows whose listening address column starts with <code>0.0.0.0:</code>.</li><li>Exclude the two public web ports <code>80</code> and <code>443</code>.</li><li>Extract only the port number (the digits after <code>:</code>), sort numerically in ascending order, remove duplicates, and write to <code>ket-qua.txt</code>.</li></ol><p>Example line format in <code>ket-qua.txt</code>:</p><pre>8080\n9000</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm LabFlow đang kiểm tra lại máy chủ sau khi chạy thêm container Docker (vốn có thể vượt mặt <code>ufw</code> nếu mở cổng ra <code>0.0.0.0</code>). Tệp <code>ss-output.txt</code> lưu đầu ra lệnh <code>ss -tulpn</code> từ máy chủ.</p><p>Hãy dùng một chuỗi lệnh đọc <code>ss-output.txt</code> để tìm các cổng đang lắng nghe trên <code>0.0.0.0</code> (chú ý cột thứ 5 là Local Address:Port, còn cột thứ 6 là Peer Address nên dòng nào cũng có <code>0.0.0.0:*</code>):</p><ol><li>Chỉ xét những dòng có cột địa chỉ lắng nghe bắt đầu bằng <code>0.0.0.0:</code>.</li><li>Loại trừ hai cổng web công khai là <code>80</code> và <code>443</code>.</li><li>Lấy riêng số cổng (phần số sau dấu <code>:</code>), sắp xếp theo thứ tự số tăng dần, bỏ trùng và ghi vào <code>ket-qua.txt</code>.</li></ol><p>Ví dụ định dạng mỗi dòng trong <code>ket-qua.txt</code>:</p><pre>8080\n9000</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Extract the local wildcard address from field five.|||Đừng dùng `grep '0.0.0.0'` lên cả dòng vì cột 6 (`0.0.0.0:*`) xuất hiện cả ở những dịch vụ chỉ gắn vào `127.0.0.1`; hãy kiểm tra riêng cột `$5` bằng `awk`.",
+        "Exclude the approved ports and sort numerically.|||Trong `awk`, tách `$5` theo dấu `:` bằng `split($5, a, \":\")` để lấy số cổng `a[2]`, rồi dùng `sort -n -u` để sắp xếp theo giá trị số và bỏ trùng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-95-audit-ports-listening-on-0000-in-ss-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ss-output.txt\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      511    0.0.0.0:80         0.0.0.0:*         users:((\"nginx\",pid=901,fd=6))\ntcp   LISTEN 0      511    0.0.0.0:443        0.0.0.0:*         users:((\"nginx\",pid=901,fd=7))\ntcp   LISTEN 0      4096   0.0.0.0:3306       0.0.0.0:*         users:((\"docker-proxy\",pid=1402,fd=4))\ntcp   LISTEN 0      511    127.0.0.1:3000     0.0.0.0:*         users:((\"node\",pid=5012,fd=21))\ntcp   LISTEN 0      4096   0.0.0.0:5432       0.0.0.0:*         users:((\"docker-proxy\",pid=1588,fd=4))\ntcp   LISTEN 0      4096   127.0.0.1:6379     0.0.0.0:*         users:((\"docker-proxy\",pid=1620,fd=4))\ntcp   LISTEN 0      4096   0.0.0.0:10080      0.0.0.0:*         users:((\"docker-proxy\",pid=2110,fd=4))\ntcp   LISTEN 0      4096   0.0.0.0:3306       0.0.0.0:*         users:((\"docker-proxy\",pid=1403,fd=4))\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-95-audit-ports-listening-on-0000-in-ss-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -Evq '^[0-9]+$' ket-qua.txt; then\n  :\nfi\nif grep -Ev '^[0-9]+$' ket-qua.txt >/dev/null; then\n  echo \"Mỗi dòng trong ket-qua.txt chỉ được chứa số cổng, không kèm địa chỉ IP hay ký tự thừa.\"\n  exit 1\nfi\nif grep -Eq '^(80|443)$' ket-qua.txt; then\n  echo \"Cần loại trừ hai cổng web công khai là 80 và 443.\"\n  exit 1\nfi\nif grep -Eq '^(3000|6379)$' ket-qua.txt; then\n  echo \"Kết quả đang bao gồm cả cổng chỉ lắng nghe trên 127.0.0.1.\"\n  exit 1\nfi\ntotal=$(wc -l < ket-qua.txt | tr -d ' ')\nunique=$(sort -n -u ket-qua.txt | wc -l | tr -d ' ')\nif [ \"$total\" != \"$unique\" ]; then\n  echo \"Tệp ket-qua.txt vẫn còn số cổng bị lặp.\"\n  exit 1\nfi\nif ! sort -n -c ket-qua.txt 2>/dev/null; then\n  echo \"Danh sách cổng trong ket-qua.txt chưa được sắp xếp theo thứ tự số tăng dần.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' '3306' '5432' '10080')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách cổng trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ kiểm tra cột 5 (Local Address:Port) xem có gắn vào 0.0.0.0 không, loại cổng 80/443 và sắp xếp theo số\nawk '$5 ~ /^0\\.0\\.0\\.0:/ {\n  split($5, a, \":\")\n  if (a[2] != \"80\" && a[2] != \"443\") print a[2]\n}' ss-output.txt | sort -n -u > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Wildcard binding exposes a service on all IPv4 interfaces. The selected columns distinguish local listeners from peer addresses.</p><pre>awk '$5 ~ /^0\\.0\\.0\\.0:/ {\n  split($5, a, \":\")\n  if (a[2] != \"80\" &amp;&amp; a[2] != \"443\") print a[2]\n}' ss-output.txt | sort -n -u &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bảng đầu ra của <code>ss -tulpn</code>, cột 5 là địa chỉ mà tiến trình đang lắng nghe còn cột 6 là <code>0.0.0.0:*</code> cho mọi socket TCP IPv4 ở trạng thái <code>LISTEN</code>. Vì vậy phải kiểm tra đích danh <code>$5 ~ /^0\\.0\\.0\\.0:/</code> thay vì <code>grep '0.0.0.0'</code> toàn dòng, đồng thời dùng <code>sort -n -u</code> để số <code>10080</code> đứng sau <code>5432</code> chứ không bị xếp theo bảng chữ cái.</p><pre># Chỉ kiểm tra cột 5 (Local Address:Port) xem có gắn vào 0.0.0.0 không, loại cổng 80/443 và sắp xếp theo số\nawk '$5 ~ /^0\\.0\\.0\\.0:/ {\n  split($5, a, \":\")\n  if (a[2] != \"80\" &amp;&amp; a[2] != \"443\") print a[2]\n}' ss-output.txt | sort -n -u &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.5 Matching packet flags",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  'IP 10.0.0.3 &gt; 10.0.0.5.80: Flags [S]' \\\n  'IP 10.0.0.5.80 &gt; 10.0.0.3: Flags [S.]' \\\n  'IP 10.0.0.5.90 &gt; 10.0.0.3: Flags [R.]' \\\n  | grep -c '[S.]'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  'IP 10.0.0.3 &gt; 10.0.0.5.80: Flags [S]' \\\n  'IP 10.0.0.5.80 &gt; 10.0.0.3: Flags [S.]' \\\n  'IP 10.0.0.5.90 &gt; 10.0.0.3: Flags [R.]' \\\n  | grep -c '[S.]'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.5 Matching packet flags\n\nAnswer in the answer panel (no code needed).\n\n1. You try to count SYN-ACK ([S.]) packets in a tcpdump capture with the command below, forgetting -F. What does it output?Bạn muốn đếm số gói SYN-ACK ([S.]) trong bản ghi tcpdump bằng lệnh bên dưới nhưng quên cờ -F. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n3\n\nThe brackets form a character class, matching either S or a literal dot. All three lines contain a match.\n\nKhi không có cờ `-F` (so khớp chuỗi cố định), `grep` hiểu `[S.]` là lớp ký tự biểu thức chính quy khớp một ký tự bất kỳ là chữ `S` hoặc dấu chấm `.`. Cả 3 dòng đều có dấu chấm trong địa chỉ IP nên cả 3 dòng đều khớp và kết quả là `3`. Muốn tìm đúng cờ SYN-ACK phải dùng `grep -F '[S.]'` hoặc thoát dấu ngoặc và dấu chấm.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3</pre><p>The brackets form a character class, matching either S or a literal dot. All three lines contain a match.</p>",
+      "solutionExplanationHtmlVi": "<pre>3</pre><p>Khi không có cờ <code>-F</code> (so khớp chuỗi cố định), <code>grep</code> hiểu <code>[S.]</code> là lớp ký tự biểu thức chính quy khớp một ký tự bất kỳ là chữ <code>S</code> hoặc dấu chấm <code>.</code>. Cả 3 dòng đều có dấu chấm trong địa chỉ IP nên cả 3 dòng đều khớp và kết quả là <code>3</code>. Muốn tìm đúng cờ SYN-ACK phải dùng <code>grep -F '[S.]'</code> hoặc thoát dấu ngoặc và dấu chấm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>You try to count SYN-ACK (<code>[S.]</code>) packets in a <code>tcpdump</code> capture with the command below, forgetting <code>-F</code>. What does it output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn muốn đếm số gói SYN-ACK (<code>[S.]</code>) trong bản ghi <code>tcpdump</code> bằng lệnh bên dưới nhưng quên cờ <code>-F</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The brackets form a character class, matching either S or a literal dot. All three lines contain a match.</p><p><i>VI: Khi không có cờ <code>-F</code> (so khớp chuỗi cố định), <code>grep</code> hiểu <code>[S.]</code> là lớp ký tự biểu thức chính quy khớp một ký tự bất kỳ là chữ <code>S</code> hoặc dấu chấm <code>.</code>. Cả 3 dòng đều có dấu chấm trong địa chỉ IP nên cả 3 dòng đều khớp và kết quả là <code>3</code>. Muốn tìm đúng cờ SYN-ACK phải dùng <code>grep -F '[S.]'</code> hoặc thoát dấu ngoặc và dấu chấm.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.5 Read nftables rules to find drop or reject ports with traffic",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "command substitution",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your photo storage server runs <code>nftables</code> underneath and saved the output of <code>nft list ruleset</code> to <code>nft-ruleset.txt</code>. The packet counter (<code>counter packets</code>) shows which rules are actually hitting live traffic.</p><p>Parse <code>nft-ruleset.txt</code> to find all rules that have:</p><ol><li>Action <code>drop</code> or <code>reject</code> (ignore <code>accept</code> rules and ignore the chain <code>policy drop;</code> line).</li><li>A packet count after <code>counter packets</code> strictly greater than <code>0</code>.</li></ol><p>Write the result to <code>ket-qua.txt</code>, with each line containing exactly 3 space-separated fields:<br><code>&lt;PORT&gt; &lt;ACTION&gt; &lt;PACKETS&gt;</code><br>sorted numerically by port in ascending order.</p><p>Example format:</p><pre>3306 drop 5\n8080 reject 2</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ lưu thư mục ảnh sử dụng <code>nftables</code> ở lớp dưới và đã lưu đầu ra lệnh <code>nft list ruleset</code> vào tệp <code>nft-ruleset.txt</code>. Bộ đếm gói tin (<code>counter packets</code>) cho biết quy tắc nào thật sự đang chặn lưu lượng.</p><p>Hãy đọc <code>nft-ruleset.txt</code> để tìm tất cả quy tắc có:</p><ol><li>Hành động là <code>drop</code> hoặc <code>reject</code> (bỏ qua <code>accept</code> và bỏ qua dòng <code>policy drop;</code> của chain).</li><li>Số gói tin sau <code>counter packets</code> lớn hơn <code>0</code>.</li></ol><p>Ghi kết quả vào <code>ket-qua.txt</code>, mỗi dòng gồm đúng 3 trường cách nhau bằng một dấu cách:<br><code>&lt;PORT&gt; &lt;ACTION&gt; &lt;PACKETS&gt;</code><br>và sắp xếp theo số cổng tăng dần.</p><p>Ví dụ định dạng:</p><pre>3306 drop 5\n8080 reject 2</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the destination port, packet count and action independently.|||Các dòng quy tắc `nft` không có số cột cố định: một số dòng có thêm `ip saddr ...` ở đầu, còn quy tắc `reject` có thêm `with icmp port-unreachable` ở cuối nên `$NF` không phải lúc nào cũng là `reject`.",
+        "Keep active drop or reject rules.|||Trong `awk`, hãy duyệt qua từng trường từ `i = 1` đến `NF`: lấy từ sau `dport` làm cổng, số sau `packets` làm bộ đếm, và bắt từ khóa `drop` hoặc `reject`, rồi nối sang `sort -n -k1,1`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-95-read-nftables-rules-to-find-drop-or-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > nft-ruleset.txt\ntable inet filter {\n\tchain input {\n\t\ttype filter hook input priority 0; policy drop;\n\t\ttcp dport 22 counter packets 42 bytes 2520 accept\n\t\ttcp dport 443 counter packets 120 bytes 7200 accept\n\t\ttcp dport 19091 counter packets 3 bytes 180 drop\n\t\tip saddr 172.21.0.4 tcp dport 19090 counter packets 1 bytes 60 reject with icmp port-unreachable\n\t\ttcp dport 3306 counter packets 0 bytes 0 drop\n\t\tip saddr 198.51.100.9 tcp dport 6379 counter packets 14 bytes 840 drop\n\t\ttcp dport 8080 counter packets 0 bytes 0 reject with icmp port-unreachable\n\t\ttcp dport 5432 counter packets 7 bytes 420 reject with icmp port-unreachable\n\t}\n}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-95-read-nftables-rules-to-find-drop-or-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -Ev '^[0-9]+ (drop|reject) [0-9]+$' ket-qua.txt >/dev/null; then\n  echo \"Định dạng dòng trong ket-qua.txt chưa đúng mẫu <PORT> <ACTION> <PACKETS>.\"\n  exit 1\nfi\nif awk '$3 + 0 <= 0 { exit 0 } END { exit 1 }' ket-qua.txt; then\n  echo \"Cần loại bỏ những quy tắc có số gói tin bằng 0.\"\n  exit 1\nfi\nif ! sort -n -k1,1 -c ket-qua.txt 2>/dev/null; then\n  echo \"Danh sách trong ket-qua.txt chưa được sắp xếp theo số cổng tăng dần.\"\n  exit 1\nfi\nif ! grep -q ' reject ' ket-qua.txt; then\n  echo \"Kết quả đang bỏ sót các quy tắc reject (chú ý dòng reject kết thúc bằng with icmp port-unreachable).\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' '5432 reject 7' '6379 drop 14' '19090 reject 1' '19091 drop 3')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp đầy đủ với các quy tắc drop/reject đang có lưu lượng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Duyệt từng trường trong dòng để không phụ thuộc vào số cột cố định của quy tắc nftables\nawk '{\n  port = \"\"; pkts = -1; act = \"\"\n  for (i = 1; i <= NF; i++) {\n    if ($i == \"dport\" && i < NF) port = $(i + 1)\n    if ($i == \"packets\" && i < NF) pkts = $(i + 1) + 0\n    if ($i == \"drop\" || $i == \"reject\") act = $i\n  }\n  if (port != \"\" && act != \"\" && pkts > 0) {\n    print port, act, pkts\n  }\n}' nft-ruleset.txt | sort -n -k1,1 > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An action can be followed by additional arguments. Checking only the last word can miss a rejection.</p><pre>awk '{\n  port = \"\"; pkts = -1; act = \"\"\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i == \"dport\" &amp;&amp; i &lt; NF) port = $(i + 1)\n    if ($i == \"packets\" &amp;&amp; i &lt; NF) pkts = $(i + 1) + 0\n    if ($i == \"drop\" || $i == \"reject\") act = $i\n  }\n  if (port != \"\" &amp;&amp; act != \"\" &amp;&amp; pkts &gt; 0) {\n    print port, act, pkts\n  }\n}' nft-ruleset.txt | sort -n -k1,1 &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Đầu ra của <code>nft list ruleset</code> có độ dài dòng khác nhau tùy quy tắc: quy tắc giới hạn địa chỉ nguồn sẽ thêm <code>ip saddr ...</code> phía trước <code>tcp dport</code>, còn quy tắc <code>reject</code> thường in <code>reject with icmp port-unreachable</code> ở cuối. Duyệt từng token theo từ khóa <code>dport</code>, <code>packets</code>, <code>drop</code>/<code>reject</code> đảm bảo đọc chính xác mọi dòng và lọc đúng các quy tắc có <code>packets &gt; 0</code>.</p><pre># Duyệt từng trường trong dòng để không phụ thuộc vào số cột cố định của quy tắc nftables\nawk '{\n  port = \"\"; pkts = -1; act = \"\"\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i == \"dport\" &amp;&amp; i &lt; NF) port = $(i + 1)\n    if ($i == \"packets\" &amp;&amp; i &lt; NF) pkts = $(i + 1) + 0\n    if ($i == \"drop\" || $i == \"reject\") act = $i\n  }\n  if (port != \"\" &amp;&amp; act != \"\" &amp;&amp; pkts &gt; 0) {\n    print port, act, pkts\n  }\n}' nft-ruleset.txt | sort -n -k1,1 &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.5 Harden Docker Compose ports so containers do not bypass ufw",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "mv",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your order-log processing stack runs via Docker Compose on a host with <code>ufw default deny incoming</code>. Because Docker's <code>DOCKER</code> chain in the <code>nat</code> table runs ahead of <code>ufw</code>, any port published as <code>\"PORT:PORT\"</code> is exposed to the internet.</p><p>Edit <code>compose.yml</code> in the current directory to satisfy these 3 requirements:</p><ol><li>Keep <code>proxy</code> publishing <code>\"80:80\"</code> and <code>\"443:443\"</code> publicly.</li><li>Restrict <code>postgres</code> (<code>5432</code>) and <code>redis</code> (<code>6379</code>) to the loopback address <code>127.0.0.1</code> (e.g. <code>\"127.0.0.1:5432:5432\"</code>).</li><li>Change <code>orders-api</code> (<code>3000</code>) from <code>ports:</code> to <code>expose:</code> with port <code>\"3000\"</code> so only containers on the Docker network can reach it.</li></ol><p>Preserve all 4 service names, their <code>image:</code> fields, and valid YAML formatting (no tab characters).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý log đơn hàng đang chạy bằng Docker Compose trên máy chủ đã bật <code>ufw default deny incoming</code>. Tuy nhiên quy tắc chuỗi <code>DOCKER</code> ở bảng <code>nat</code> chạy trước <code>ufw</code>, nên mọi cổng mở dạng <code>\"PORT:PORT\"</code> đều đang lộ ra ngoài Internet.</p><p>Hãy chỉnh sửa trực tiếp tệp <code>compose.yml</code> trong thư mục hiện tại theo đúng 3 yêu cầu sau:</p><ol><li>Dịch vụ <code>proxy</code> giữ nguyên công khai cổng <code>\"80:80\"</code> và <code>\"443:443\"</code>.</li><li>Dịch vụ <code>postgres</code> (<code>5432</code>) và <code>redis</code> (<code>6379</code>) chỉ được công bố trên giao diện nội bộ loopback <code>127.0.0.1</code> (ví dụ <code>\"127.0.0.1:5432:5432\"</code>).</li><li>Dịch vụ <code>orders-api</code> (<code>3000</code>) chỉ phục vụ <code>proxy</code> bên trong mạng Docker, nên đổi từ mục <code>ports:</code> sang <code>expose:</code> chỉ khai báo cổng <code>\"3000\"</code>.</li></ol><p>Giữ nguyên tên 4 dịch vụ, trường <code>image:</code> của từng dịch vụ và định dạng YAML hợp lệ (không dùng ký tự tab).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use a loopback binding for host-only access.|||Với dịch vụ chỉ cần truy cập từ máy chủ (như cơ sở dữ liệu), thêm tiền tố `127.0.0.1:` vào trước cặp cổng trong `ports:`. Với dịch vụ chỉ container khác gọi, dùng `expose:` và chỉ ghi một số cổng (`\"3000\"`).",
+        "Use expose for internal services and write changes through a temporary file.|||Để sửa tệp chạy được trên cả macOS và Linux mà không dùng `sed -i`, hãy ghi kết quả của `awk` hoặc `sed` ra một tệp tạm như `compose.yml.tmp` rồi `mv compose.yml.tmp compose.yml`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-95-harden-docker-compose-ports-so-conta.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > compose.yml\nservices:\n  proxy:\n    image: nginx:1.27\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n\n  orders-api:\n    image: lab/orders-api:1.2\n    ports:\n      - \"3000:3000\"\n\n  postgres:\n    image: postgres:16\n    ports:\n      - \"5432:5432\"\n\n  redis:\n    image: redis:7\n    ports:\n      - \"6379:6379\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-95-harden-docker-compose-ports-so-conta.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f compose.yml ]; then\n  echo \"Không tìm thấy tệp compose.yml.\"\n  exit 1\nfi\npython3 - <<'PY'\nimport sys\n\nwith open(\"compose.yml\", \"r\", encoding=\"utf-8\") as f:\n    raw_lines = f.readlines()\n\nif any(\"\\t\" in line for line in raw_lines):\n    print(\"Tệp compose.yml có chứa ký tự tab; hãy dùng dấu cách để thụt lề YAML.\")\n    sys.exit(1)\n\nservices = {}\nin_services = False\nsvc_indent = None\ncur_svc = None\ncur_key = None\n\nfor raw in raw_lines:\n    line = raw.split(\"#\", 1)[0].rstrip(\"\\r\\n\")\n    if not line.strip():\n        continue\n    indent = len(line) - len(line.lstrip(\" \"))\n    stripped = line.strip()\n\n    if indent == 0:\n        in_services = (stripped == \"services:\")\n        cur_svc = None\n        cur_key = None\n        continue\n\n    if not in_services:\n        continue\n\n    if svc_indent is None:\n        svc_indent = indent\n\n    if indent == svc_indent and stripped.endswith(\":\"):\n        cur_svc = stripped[:-1].strip()\n        services[cur_svc] = {\n            \"image\": None,\n            \"ports\": [],\n            \"expose\": [],\n            \"has_ports\": False,\n            \"has_expose\": False,\n        }\n        cur_key = None\n        continue\n\n    if cur_svc is None:\n        continue\n\n    if stripped.startswith(\"- \"):\n        val = stripped[2:].strip().strip('\"').strip(\"'\")\n        if cur_key in (\"ports\", \"expose\"):\n            services[cur_svc][cur_key].append(val)\n    elif \":\" in stripped:\n        k, v = stripped.split(\":\", 1)\n        k = k.strip()\n        v = v.strip().strip('\"').strip(\"'\")\n        cur_key = k\n        if k == \"image\":\n            services[cur_svc][\"image\"] = v\n        elif k == \"ports\":\n            services[cur_svc][\"has_ports\"] = True\n            if v.startswith(\"[\") and v.endswith(\"]\"):\n                for item in v[1:-1].split(\",\"):\n                    item = item.strip().strip('\"').strip(\"'\")\n                    if item:\n                        services[cur_svc][\"ports\"].append(item)\n        elif k == \"expose\":\n            services[cur_svc][\"has_expose\"] = True\n            if v.startswith(\"[\") and v.endswith(\"]\"):\n                for item in v[1:-1].split(\",\"):\n                    item = item.strip().strip('\"').strip(\"'\")\n                    if item:\n                        services[cur_svc][\"expose\"].append(item)\n\nerrors = []\nexpected_images = {\n    \"proxy\": \"nginx:1.27\",\n    \"orders-api\": \"lab/orders-api:1.2\",\n    \"postgres\": \"postgres:16\",\n    \"redis\": \"redis:7\",\n}\n\nfor name, img in expected_images.items():\n    if name not in services:\n        errors.append(f\"Thiếu khai báo dịch vụ {name} trong compose.yml.\")\n    elif services[name][\"image\"] != img:\n        errors.append(f\"Không được làm thay đổi trường image của dịch vụ {name}.\")\n\nif \"proxy\" in services:\n    if sorted(services[\"proxy\"][\"ports\"]) != [\"443:443\", \"80:80\"] or services[\"proxy\"][\"has_expose\"]:\n        errors.append(\"Dịch vụ proxy cần giữ nguyên công khai hai cổng 80 và 443.\")\n\nif \"postgres\" in services:\n    if services[\"postgres\"][\"ports\"] != [\"127.0.0.1:5432:5432\"]:\n        errors.append(\"Dịch vụ postgres chưa được giới hạn chỉ lắng nghe trên 127.0.0.1.\")\n\nif \"redis\" in services:\n    if services[\"redis\"][\"ports\"] != [\"127.0.0.1:6379:6379\"]:\n        errors.append(\"Dịch vụ redis chưa được giới hạn chỉ lắng nghe trên 127.0.0.1.\")\n\nif \"orders-api\" in services:\n    if services[\"orders-api\"][\"has_ports\"]:\n        errors.append(\"Dịch vụ orders-api vẫn đang dùng ports thay vì chuyển sang expose.\")\n    elif services[\"orders-api\"][\"expose\"] != [\"3000\"]:\n        errors.append(\"Dịch vụ orders-api cần dùng expose để mở nội bộ cổng 3000.\")\n\nfor msg in errors:\n    print(msg)\n\nsys.exit(1 if errors else 0)\nPY\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cập nhật compose.yml qua tệp tạm để tương thích cả macOS và Linux\nawk '\n  /^  proxy:/      { svc = \"proxy\" }\n  /^  orders-api:/ { svc = \"orders-api\" }\n  /^  postgres:/   { svc = \"postgres\" }\n  /^  redis:/      { svc = \"redis\" }\n  svc == \"orders-api\" && /^    ports:/ { sub(/ports:/, \"expose:\"); print; next }\n  svc == \"orders-api\" && /- \"3000:3000\"/ { sub(/3000:3000/, \"3000\"); print; next }\n  svc == \"postgres\" && /- \"5432:5432\"/ { sub(/5432:5432/, \"127.0.0.1:5432:5432\"); print; next }\n  svc == \"redis\" && /- \"6379:6379\"/ { sub(/6379:6379/, \"127.0.0.1:6379:6379\"); print; next }\n  { print }\n' compose.yml > compose.yml.tmp && mv compose.yml.tmp compose.yml\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Publishing a port creates a host mapping. Internal container traffic can use the service network without publishing it.</p><pre>awk '\n  /^  proxy:/      { svc = \"proxy\" }\n  /^  orders-api:/ { svc = \"orders-api\" }\n  /^  postgres:/   { svc = \"postgres\" }\n  /^  redis:/      { svc = \"redis\" }\n  svc == \"orders-api\" &amp;&amp; /^    ports:/ { sub(/ports:/, \"expose:\"); print; next }\n  svc == \"orders-api\" &amp;&amp; /- \"3000:3000\"/ { sub(/3000:3000/, \"3000\"); print; next }\n  svc == \"postgres\" &amp;&amp; /- \"5432:5432\"/ { sub(/5432:5432/, \"127.0.0.1:5432:5432\"); print; next }\n  svc == \"redis\" &amp;&amp; /- \"6379:6379\"/ { sub(/6379:6379/, \"127.0.0.1:6379:6379\"); print; next }\n  { print }\n' compose.yml &gt; compose.yml.tmp &amp;&amp; mv compose.yml.tmp compose.yml</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi Docker công bố cổng bằng <code>\"5432:5432\"</code>, nó chèn quy tắc NAT chạy trước chuỗi <code>filter</code> của <code>ufw</code>, làm cơ sở dữ liệu lộ ra toàn bộ Internet dù <code>ufw status</code> báo đang chặn. Quy tắc an toàn là chỉ để reverse proxy mở <code>80</code> và <code>443</code> ra <code>0.0.0.0</code>, thêm <code>127.0.0.1:</code> cho dịch vụ chỉ cần truy cập từ máy chủ, và dùng <code>expose:</code> cho dịch vụ chỉ giao tiếp giữa các container.</p><pre># Cập nhật compose.yml qua tệp tạm để tương thích cả macOS và Linux\nawk '\n  /^  proxy:/      { svc = \"proxy\" }\n  /^  orders-api:/ { svc = \"orders-api\" }\n  /^  postgres:/   { svc = \"postgres\" }\n  /^  redis:/      { svc = \"redis\" }\n  svc == \"orders-api\" &amp;&amp; /^    ports:/ { sub(/ports:/, \"expose:\"); print; next }\n  svc == \"orders-api\" &amp;&amp; /- \"3000:3000\"/ { sub(/3000:3000/, \"3000\"); print; next }\n  svc == \"postgres\" &amp;&amp; /- \"5432:5432\"/ { sub(/5432:5432/, \"127.0.0.1:5432:5432\"); print; next }\n  svc == \"redis\" &amp;&amp; /- \"6379:6379\"/ { sub(/6379:6379/, \"127.0.0.1:6379:6379\"); print; next }\n  { print }\n' compose.yml &gt; compose.yml.tmp &amp;&amp; mv compose.yml.tmp compose.yml</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.5 Write a script to audit ufw configuration scripts for lockout and exposed DBs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before running a <code>ufw</code> setup script on a production server, your team wants an automated check to prevent two critical mistakes: enabling the firewall before allowing SSH (locking yourself out) and exposing database ports (<code>3306</code> or <code>5432</code>) to the entire internet. Three sample files are provided: <code>fw-safe.sh</code>, <code>fw-lockout.sh</code>, and <code>fw-opendb.sh</code>.</p><p>Write an executable script named <code>bai.sh</code> taking one argument, the path to a <code>ufw</code> script: <code>./bai.sh &lt;script-file&gt;</code>.</p><p>Requirements:</p><ol><li>If the argument is missing or the file does not exist, print an error to <code>stderr</code> and exit non-zero.</li><li>Ignore blank lines and comment lines starting with <code>#</code> (including leading whitespace).</li><li>Detection rules:<ul><li>Valid SSH allow rule: a <code>ufw</code> command (optionally prefixed with <code>sudo</code>) using <code>allow</code> or <code>limit</code> for port <code>22</code> (e.g. <code>ufw allow 22</code>, <code>ufw allow 22/tcp</code>, <code>ufw limit 22/tcp</code>, <code>ufw allow ssh</code>, or <code>ufw allow from ... to any port 22</code>).</li><li>Firewall enable command: a <code>ufw</code> command containing <code>enable</code> (e.g. <code>ufw enable</code> or <code>ufw --force enable</code>).</li><li>Public DB rule: a <code>ufw allow</code> command containing port <code>3306</code> or <code>5432</code> (with or without <code>/tcp</code>) and <b>not</b> containing <code>from</code> to restrict the source IP.</li></ul></li><li>Evaluate in the following priority order, print <b>exactly one word</b> to <code>stdout</code>, and exit <code>0</code>:<ul><li><code>LOCKOUT_SSH</code>: if an <code>enable</code> command appears without a valid SSH allow/limit rule <b>before</b> it.</li><li><code>OPEN_DB</code>: if not <code>LOCKOUT_SSH</code>, and a public DB rule is present.</li><li><code>SAFE</code>: otherwise (including an empty file).</li></ul></li></ol><p>Note: the script must handle file paths containing spaces.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi chạy tập lệnh cấu hình <code>ufw</code> lên máy chủ thật, đội bạn muốn kiểm tra tự động để tránh hai lỗi nghiêm trọng: bật tường lửa trước khi cho phép SSH (tự khoá phiên đang làm việc) và mở cổng cơ sở dữ liệu (<code>3306</code> hoặc <code>5432</code>) cho cả Internet. Trong thư mục hiện tại có sẵn 3 tệp mẫu: <code>fw-safe.sh</code>, <code>fw-lockout.sh</code>, <code>fw-opendb.sh</code>.</p><p>Hãy viết script có quyền thực thi tên <code>bai.sh</code> nhận một tham số là đường dẫn tệp kịch bản <code>ufw</code>: <code>./bai.sh &lt;tep-kich-ban&gt;</code>.</p><p>Yêu cầu:</p><ol><li>Nếu thiếu tham số hoặc tệp không tồn tại, in thông báo lỗi ra <code>stderr</code> và thoát với mã khác <code>0</code>.</li><li>Bỏ qua dòng trống và dòng chú thích bắt đầu bằng <code>#</code> (kể cả khi có khoảng trắng đầu dòng).</li><li>Quy ước nhận diện:<ul><li>Dòng mở SSH hợp lệ: dòng gọi <code>ufw</code> (có thể có <code>sudo</code> phía trước) với <code>allow</code> hoặc <code>limit</code> cho cổng <code>22</code> (ví dụ <code>ufw allow 22</code>, <code>ufw allow 22/tcp</code>, <code>ufw limit 22/tcp</code>, <code>ufw allow ssh</code>, hoặc <code>ufw allow from ... to any port 22</code>).</li><li>Dòng bật tường lửa: dòng gọi <code>ufw</code> có <code>enable</code> (ví dụ <code>ufw enable</code> hoặc <code>ufw --force enable</code>).</li><li>Dòng mở cơ sở dữ liệu công khai: dòng gọi <code>ufw allow</code> có chứa cổng <code>3306</code> hoặc <code>5432</code> (có hoặc không có <code>/tcp</code>) nhưng <b>không</b> chứa từ <code>from</code> để giới hạn địa chỉ nguồn.</li></ul></li><li>Kiểm tra theo đúng thứ tự ưu tiên sau, in <b>đúng một từ</b> ra <code>stdout</code> và thoát <code>0</code>:<ul><li><code>LOCKOUT_SSH</code>: nếu gặp dòng bật <code>ufw</code> (<code>enable</code>) khi <b>chưa có</b> dòng mở SSH hợp lệ nào đứng <b>trước</b> nó.</li><li><code>OPEN_DB</code>: nếu không bị <code>LOCKOUT_SSH</code> nhưng có dòng mở cơ sở dữ liệu công khai.</li><li><code>SAFE</code>: trong các trường hợp còn lại (kể cả tệp rỗng).</li></ul></li></ol><p>Lưu ý: script phải chạy đúng cả khi đường dẫn tệp có chứa dấu cách.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read each line literally and preserve a final partial line.|||Đọc từng dòng bằng `while IFS= read -r line || [ -n \"$line\" ]; do ... done < \"$1\"` và luôn bọc `\"$1\"` trong dấu nháy kép để không vỡ khi tên tệp có dấu cách.",
+        "Track whether SSH access was allowed before enable.|||Dùng một biến cờ `ssh_allowed=0`; khi duyệt qua dòng mở SSH hợp lệ thì bật `ssh_allowed=1`. Nếu gặp dòng `enable` trong lúc `ssh_allowed` vẫn bằng `0` thì đánh dấu `lockout=1`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-95-write-a-script-to-audit-ufw-configur.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > fw-safe.sh\n#!/usr/bin/env bash\n# Kịch bản tường lửa an toàn cho máy chủ web\nufw allow 22/tcp\nufw allow 80,443/tcp\nufw allow from 203.0.113.9 to any port 5432\nufw default deny incoming\nufw default allow outgoing\nufw --force enable\nEOF\n\ncat <<'EOF' > fw-lockout.sh\n#!/usr/bin/env bash\nufw default deny incoming\nufw enable\nufw allow 22/tcp\nufw allow 80,443/tcp\nEOF\n\ncat <<'EOF' > fw-opendb.sh\n#!/usr/bin/env bash\nufw limit 22/tcp\nufw allow 80,443/tcp\nufw allow 3306/tcp\nufw default deny incoming\nufw enable\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-95-write-a-script-to-audit-ufw-configur.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy dùng chmod +x bai.sh).\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp' EXIT\nmkdir -p .kiem_tmp\n\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\nif ./bai.sh .kiem_tmp/khong-ton-tai.sh >/dev/null 2>&1; then\n  echo \"Khi tệp đầu vào không tồn tại, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\n\ncheck_case() {\n  file=\"$1\"\n  want=\"$2\"\n  msg=\"$3\"\n  got=$(./bai.sh \"$file\" 2>/dev/null)\n  rc=$?\n  if [ \"$rc\" -ne 0 ] || [ \"$got\" != \"$want\" ]; then\n    echo \"$msg\"\n    exit 1\n  fi\n}\n\ncheck_case \"fw-safe.sh\" \"SAFE\" \"Kiểm tra tệp fw-safe.sh chưa trả về kết quả đúng (chú ý quy tắc có từ khóa from là hợp lệ).\"\ncheck_case \"fw-lockout.sh\" \"LOCKOUT_SSH\" \"Chưa phát hiện lỗi bật ufw trước khi mở cổng SSH trong fw-lockout.sh.\"\ncheck_case \"fw-opendb.sh\" \"OPEN_DB\" \"Chưa phát hiện lỗi mở công khai cổng cơ sở dữ liệu trong fw-opendb.sh.\"\n\ncat <<'EOF' > \".kiem_tmp/ban nhap 1.sh\"\n#!/usr/bin/env bash\n  # ufw allow 22/tcp\nsudo ufw enable\nEOF\ncheck_case \".kiem_tmp/ban nhap 1.sh\" \"LOCKOUT_SSH\" \"Script chưa xử lý đúng tên tệp có dấu cách hoặc chưa bỏ qua dòng chú thích #.\"\n\ncat <<'EOF' > \".kiem_tmp/ban nhap 2.sh\"\n#!/usr/bin/env bash\nsudo ufw allow from 10.0.0.0/8 to any port 22\nsudo ufw allow 5432\nsudo ufw --force enable\nEOF\ncheck_case \".kiem_tmp/ban nhap 2.sh\" \"OPEN_DB\" \"Script chưa nhận diện đúng luật mở SSH dạng from ... to any port 22 hoặc luật mở cổng DB không kèm /tcp.\"\n\n: > \".kiem_tmp/tep rong.sh\"\ncheck_case \".kiem_tmp/tep rong.sh\" \"SAFE\" \"Script chưa xử lý đúng trường hợp tệp rỗng.\"\n\ncat <<'EOF' > \".kiem_tmp/ca hai loi.sh\"\nufw allow 5432/tcp\nufw enable\nEOF\ncheck_case \".kiem_tmp/ca hai loi.sh\" \"LOCKOUT_SSH\" \"Khi có đồng thời cả hai lỗi, script chưa giữ đúng thứ tự ưu tiên.\"\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 <tep-kich-ban>\" >&2\n  exit 1\nfi\n\nssh_allowed=0\nlockout=0\nopen_db=0\n\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  # Bỏ khoảng trắng đầu dòng để nhận diện chính xác dòng trống và dòng chú thích\n  trimmed=$(printf '%s\\n' \"$line\" | sed -E 's/^[[:space:]]+//')\n  case \"$trimmed\" in\n    \"\"|\\#*) continue ;;\n  esac\n\n  # Nhận diện quy tắc mở hoặc giới hạn tần suất cho SSH (cổng 22 hoặc ssh)\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+(allow|limit)([[:space:]]+|[[:space:]].*[[:space:],])(22(/tcp)?|ssh)([[:space:],]|$)' <<< \"$trimmed\"; then\n    ssh_allowed=1\n  fi\n\n  # Bật ufw khi chưa có luật mở SSH đứng trước sẽ gây tự khoá\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+(--force[[:space:]]+)?enable([[:space:]]|$)' <<< \"$trimmed\"; then\n    if [ \"$ssh_allowed\" -eq 0 ]; then\n      lockout=1\n    fi\n  fi\n\n  # Mở cổng 3306 hoặc 5432 bằng allow mà không giới hạn nguồn bằng from\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+allow[[:space:]]' <<< \"$trimmed\" && \\\n     grep -Eq '[[:space:],](3306|5432)(/tcp)?([[:space:],]|$)' <<< \"$trimmed\" && \\\n     ! grep -Eq '[[:space:]]from[[:space:]]' <<< \"$trimmed\"; then\n    open_db=1\n  fi\ndone < \"$1\"\n\nif [ \"$lockout\" -eq 1 ]; then\n  echo \"LOCKOUT_SSH\"\nelif [ \"$open_db\" -eq 1 ]; then\n  echo \"OPEN_DB\"\nelse\n  echo \"SAFE\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rule order matters. An audit should flag premature activation and exposed database ports without executing the configuration.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tep-kich-ban&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nssh_allowed=0\nlockout=0\nopen_db=0\n\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  # Bỏ khoảng trắng đầu dòng để nhận diện chính xác dòng trống và dòng chú thích\n  trimmed=$(printf '%s\\n' \"$line\" | sed -E 's/^[[:space:]]+//')\n  case \"$trimmed\" in\n    \"\"|\\#*) continue ;;\n  esac\n\n  # Nhận diện quy tắc mở hoặc giới hạn tần suất cho SSH (cổng 22 hoặc ssh)\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+(allow|limit)([[:space:]]+|[[:space:]].*[[:space:],])(22(/tcp)?|ssh)([[:space:],]|$)' &lt;&lt;&lt; \"$trimmed\"; then\n    ssh_allowed=1\n  fi\n\n  # Bật ufw khi chưa có luật mở SSH đứng trước sẽ gây tự khoá\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+(--force[[:space:]]+)?enable([[:space:]]|$)' &lt;&lt;&lt; \"$trimmed\"; then\n    if [ \"$ssh_allowed\" -eq 0 ]; then\n      lockout=1\n    fi\n  fi\n\n  # Mở cổng 3306 hoặc 5432 bằng allow mà không giới hạn nguồn bằng from\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+allow[[:space:]]' &lt;&lt;&lt; \"$trimmed\" &amp;&amp; \\\n     grep -Eq '[[:space:],](3306|5432)(/tcp)?([[:space:],]|$)' &lt;&lt;&lt; \"$trimmed\" &amp;&amp; \\\n     ! grep -Eq '[[:space:]]from[[:space:]]' &lt;&lt;&lt; \"$trimmed\"; then\n    open_db=1\n  fi\ndone &lt; \"$1\"\n\nif [ \"$lockout\" -eq 1 ]; then\n  echo \"LOCKOUT_SSH\"\nelif [ \"$open_db\" -eq 1 ]; then\n  echo \"OPEN_DB\"\nelse\n  echo \"SAFE\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>ufw enable</code> kích hoạt ngay chính sách chặn mặc định (<code>default deny incoming</code>), nên mọi phiên SSH sẽ đứt tức thì nếu quy tắc <code>allow 22/tcp</code> hoặc <code>limit 22/tcp</code> không nằm <b>phía trước</b> lệnh <code>enable</code>. Duyệt từng dòng theo thứ tự (đã loại dòng chú thích <code>#</code>), theo dõi trạng thái <code>ssh_allowed</code>, và kiểm tra riêng từ khóa <code>from</code> cho cổng cơ sở dữ liệu giúp phát hiện chính xác cả hai lỗi trên mọi tệp đầu vào.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tep-kich-ban&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nssh_allowed=0\nlockout=0\nopen_db=0\n\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  # Bỏ khoảng trắng đầu dòng để nhận diện chính xác dòng trống và dòng chú thích\n  trimmed=$(printf '%s\\n' \"$line\" | sed -E 's/^[[:space:]]+//')\n  case \"$trimmed\" in\n    \"\"|\\#*) continue ;;\n  esac\n\n  # Nhận diện quy tắc mở hoặc giới hạn tần suất cho SSH (cổng 22 hoặc ssh)\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+(allow|limit)([[:space:]]+|[[:space:]].*[[:space:],])(22(/tcp)?|ssh)([[:space:],]|$)' &lt;&lt;&lt; \"$trimmed\"; then\n    ssh_allowed=1\n  fi\n\n  # Bật ufw khi chưa có luật mở SSH đứng trước sẽ gây tự khoá\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+(--force[[:space:]]+)?enable([[:space:]]|$)' &lt;&lt;&lt; \"$trimmed\"; then\n    if [ \"$ssh_allowed\" -eq 0 ]; then\n      lockout=1\n    fi\n  fi\n\n  # Mở cổng 3306 hoặc 5432 bằng allow mà không giới hạn nguồn bằng from\n  if grep -Eq '(^|[[:space:]])ufw[[:space:]]+allow[[:space:]]' &lt;&lt;&lt; \"$trimmed\" &amp;&amp; \\\n     grep -Eq '[[:space:],](3306|5432)(/tcp)?([[:space:],]|$)' &lt;&lt;&lt; \"$trimmed\" &amp;&amp; \\\n     ! grep -Eq '[[:space:]]from[[:space:]]' &lt;&lt;&lt; \"$trimmed\"; then\n    open_db=1\n  fi\ndone &lt; \"$1\"\n\nif [ \"$lockout\" -eq 1 ]; then\n  echo \"LOCKOUT_SSH\"\nelif [ \"$open_db\" -eq 1 ]; then\n  echo \"OPEN_DB\"\nelse\n  echo \"SAFE\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.5 Firewall action fields",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  'tcp dport 19091 counter packets 3 bytes 180 drop' \\\n  'tcp dport 19090 counter packets 1 bytes 60 reject with icmp port-unreachable' \\\n  | awk '$NF==\"drop\" {d+=$6} $NF==\"reject\" {r+=$6} END {print \"drop=\" (d+0) \" reject=\" (r+0)}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  'tcp dport 19091 counter packets 3 bytes 180 drop' \\\n  'tcp dport 19090 counter packets 1 bytes 60 reject with icmp port-unreachable' \\\n  | awk '$NF==\"drop\" {d+=$6} $NF==\"reject\" {r+=$6} END {print \"drop=\" (d+0) \" reject=\" (r+0)}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.5 Firewall action fields\n\nAnswer in the answer panel (no code needed).\n\n1. The command below attempts to sum dropped and rejected packets from real nft list table output. What does it print?Đoạn lệnh sau cố tính tổng số gói bị drop và reject từ đầu ra thật của nft list table. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ndrop=3 reject=0\n\nThe drop rule ends with its action. The rejection has trailing arguments, so the last-field comparison misses it.\n\nỞ dòng thứ nhất, trường cuối `$NF` đúng là `drop` và `$6` là `3`, nên `d` bằng `3`. Ở dòng thứ hai, quy tắc `reject` của `nftables` in thêm `with icmp port-unreachable` ở cuối nên `$NF` là `port-unreachable`, không khớp `$NF==\"reject\"`. Biến `r` không được cộng thêm gì và `(r+0)` ép về `0`, nên kết quả là `drop=3 reject=0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>drop=3 reject=0</pre><p>The drop rule ends with its action. The rejection has trailing arguments, so the last-field comparison misses it.</p>",
+      "solutionExplanationHtmlVi": "<pre>drop=3 reject=0</pre><p>Ở dòng thứ nhất, trường cuối <code>$NF</code> đúng là <code>drop</code> và <code>$6</code> là <code>3</code>, nên <code>d</code> bằng <code>3</code>. Ở dòng thứ hai, quy tắc <code>reject</code> của <code>nftables</code> in thêm <code>with icmp port-unreachable</code> ở cuối nên <code>$NF</code> là <code>port-unreachable</code>, không khớp <code>$NF==\"reject\"</code>. Biến <code>r</code> không được cộng thêm gì và <code>(r+0)</code> ép về <code>0</code>, nên kết quả là <code>drop=3 reject=0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The command below attempts to sum dropped and rejected packets from real <code>nft list table</code> output. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau cố tính tổng số gói bị <code>drop</code> và <code>reject</code> từ đầu ra thật của <code>nft list table</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>drop=3 reject=0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>drop=3 reject=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>drop=180 reject=60</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>drop=3 reject=</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The drop rule ends with its action. The rejection has trailing arguments, so the last-field comparison misses it.</p><p><i>VI: Ở dòng thứ nhất, trường cuối <code>$NF</code> đúng là <code>drop</code> và <code>$6</code> là <code>3</code>, nên <code>d</code> bằng <code>3</code>. Ở dòng thứ hai, quy tắc <code>reject</code> của <code>nftables</code> in thêm <code>with icmp port-unreachable</code> ở cuối nên <code>$NF</code> là <code>port-unreachable</code>, không khớp <code>$NF==\"reject\"</code>. Biến <code>r</code> không được cộng thêm gì và <code>(r+0)</code> ép về <code>0</code>, nên kết quả là <code>drop=3 reject=0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.5 Diagnose unreachable services across the three network layers",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-5-tuong-lua"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>After tightening security on the LabFlow project server, several services became unreachable from outside. Operations captured an incident bundle following the three-layer checklist in <code>su-co-labflow/</code>, containing 3 files:</p><ul><li><code>ss.txt</code>: <code>ss -tulpn</code> output on the server.</li><li><code>local.txt</code>: HTTP status codes from running <code>curl localhost:&lt;port&gt;</code> on the server, one per line as <code>&lt;port&gt; &lt;http_code&gt;</code> (e.g. <code>443 200</code>, <code>8080 502</code>, <code>19095 000</code>).</li><li><code>tcpdump.log</code>: <code>tcpdump -n</code> capture on the server while an external client retries.</li></ul><p>Write an executable script named <code>bai.sh</code> taking 2 arguments: <code>./bai.sh &lt;incident-dir&gt; &lt;port&gt;</code>.</p><p>Requirements:</p><ol><li>If arguments are missing, the directory is missing any of the 3 files (<code>ss.txt</code>, <code>local.txt</code>, <code>tcpdump.log</code>), or <code>&lt;port&gt;</code> is not a positive integer: print an error to <code>stderr</code> and exit non-zero.</li><li>Diagnose <code>&lt;port&gt;</code> in the exact checklist order, print <b>exactly one status code</b> to <code>stdout</code>, and exit <code>0</code>:<ul><li><b>Step 1 (check <code>ss.txt</code>, column 5 Local Address:Port on <code>LISTEN</code> lines)</b>:<ul><li>If nothing listens on <code>:&lt;port&gt;</code> -&gt; print <code>NOT_LISTENING</code>.</li><li>If it listens only on loopback (<code>127.0.0.1:&lt;port&gt;</code> or <code>[::1]:&lt;port&gt;</code>) and not on <code>0.0.0.0:&lt;port&gt;</code>, <code>[::]:&lt;port&gt;</code>, or <code>*:&lt;port&gt;</code> -&gt; print <code>BIND_LOOPBACK</code> (stop immediately; no firewall rule can fix this).</li></ul></li><li><b>Step 2 (check <code>local.txt</code>)</b>:<ul><li>If <code>&lt;port&gt;</code> is missing or its HTTP code is not <code>2xx</code>/<code>3xx</code> (<code>200</code>–<code>399</code>) -&gt; print <code>APP_ERROR</code>.</li></ul></li><li><b>Step 3 (check <code>tcpdump.log</code> for lines involving <code>&lt;port&gt;</code>, containing <code>.&lt;port&gt;:</code>, <code>.&lt;port&gt; </code>, or <code>port &lt;port&gt; unreachable</code>)</b>:<ul><li>If no packet arrives for <code>&lt;port&gt;</code> -&gt; print <code>CLOUD_FIREWALL</code> (blocked upstream by a security group or cloud firewall).</li><li>If <code>Flags [S.]</code> (SYN-ACK) is present -&gt; print <code>OK</code>.</li><li>If <code>ICMP</code> with <code>port &lt;port&gt; unreachable</code> is present -&gt; print <code>HOST_REJECT</code> (host firewall rejects immediately, curl exit 7).</li><li>If only <code>Flags [S]</code> appears with no reply -&gt; print <code>HOST_DROP</code> (host firewall silently drops packets, curl exit 28).</li></ul></li></ul></li></ol><p>Note: the script must work when <code>&lt;incident-dir&gt;</code> contains spaces or when <code>tcpdump.log</code> is empty.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Sau đợt siết bảo mật trên máy chủ đồ án LabFlow, nhiều dịch vụ bị báo không truy cập được từ bên ngoài. Đội vận hành đã thu thập dữ liệu hiện trường theo quy trình kiểm tra 3 tầng vào thư mục <code>su-co-labflow/</code>, gồm 3 tệp:</p><ul><li><code>ss.txt</code>: đầu ra lệnh <code>ss -tulpn</code> trên máy chủ.</li><li><code>local.txt</code>: mã HTTP khi gọi <code>curl localhost:&lt;cong&gt;</code> trên máy chủ, mỗi dòng dạng <code>&lt;cong&gt; &lt;ma_http&gt;</code> (ví dụ <code>443 200</code>, <code>8080 502</code>, <code>19095 000</code>).</li><li><code>tcpdump.log</code>: bản ghi <code>tcpdump -n</code> trên máy chủ khi client từ ngoài thử kết nối.</li></ul><p>Hãy viết script có quyền thực thi tên <code>bai.sh</code> nhận 2 tham số: <code>./bai.sh &lt;thu-muc-su-co&gt; &lt;cong&gt;</code>.</p><p>Yêu cầu:</p><ol><li>Nếu thiếu tham số, thư mục không chứa đủ 3 tệp (<code>ss.txt</code>, <code>local.txt</code>, <code>tcpdump.log</code>), hoặc <code>&lt;cong&gt;</code> không phải số nguyên dương: in thông báo lỗi ra <code>stderr</code> và thoát mã khác <code>0</code>.</li><li>Chẩn đoán cổng <code>&lt;cong&gt;</code> theo đúng thứ tự quy trình kiểm tra, in <b>đúng một mã kết quả</b> ra <code>stdout</code> và thoát <code>0</code>:<ul><li><b>Bước 1 (kiểm tra <code>ss.txt</code>, cột 5 Local Address:Port của dòng <code>LISTEN</code>)</b>:<ul><li>Nếu không có tiến trình nào lắng nghe trên <code>:&lt;cong&gt;</code> -&gt; in <code>NOT_LISTENING</code>.</li><li>Nếu chỉ lắng nghe trên loopback (<code>127.0.0.1:&lt;cong&gt;</code> hoặc <code>[::1]:&lt;cong&gt;</code>), không lắng nghe trên <code>0.0.0.0:&lt;cong&gt;</code>, <code>[::]:&lt;cong&gt;</code> hay <code>*:&lt;cong&gt;</code> -&gt; in <code>BIND_LOOPBACK</code> (dừng ngay, mọi luật tường lửa đều vô nghĩa).</li></ul></li><li><b>Bước 2 (kiểm tra <code>local.txt</code>)</b>:<ul><li>Nếu không tìm thấy <code>&lt;cong&gt;</code> hoặc mã HTTP không thuộc nhóm <code>2xx</code>/<code>3xx</code> (tức không khớp <code>200</code>–<code>399</code>) -&gt; in <code>APP_ERROR</code>.</li></ul></li><li><b>Bước 3 (kiểm tra <code>tcpdump.log</code> cho các dòng liên quan tới <code>&lt;cong&gt;</code>, tức chứa <code>.&lt;cong&gt;:</code>, <code>.&lt;cong&gt; </code>, hoặc <code>port &lt;cong&gt; unreachable</code>)</b>:<ul><li>Nếu không có bất kỳ gói tin nào tới máy chủ cho <code>&lt;cong&gt;</code> -&gt; in <code>CLOUD_FIREWALL</code> (bị chặn từ security group hoặc tường lửa nhà cung cấp).</li><li>Nếu có cờ <code>Flags [S.]</code> (SYN-ACK) -&gt; in <code>OK</code>.</li><li>Nếu có <code>ICMP</code> kèm <code>port &lt;cong&gt; unreachable</code> -&gt; in <code>HOST_REJECT</code> (tường lửa máy chủ từ chối ngay, curl thoát 7).</li><li>Nếu chỉ có <code>Flags [S]</code> mà không có phản hồi -&gt; in <code>HOST_DROP</code> (tường lửa máy chủ bỏ gói tin im lặng, curl thoát 28).</li></ul></li></ul></li></ol><p>Lưu ý: script phải chạy đúng kể cả khi đường dẫn <code>&lt;thu-muc-su-co&gt;</code> có dấu cách hoặc tệp <code>tcpdump.log</code> rỗng.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Match packet flags literally.|||Khi tìm chuỗi `Flags [S.]` hay `Flags [S]` trong `tcpdump.log`, cẩn thận bẫy biểu thức chính quy với dấu `[` và `.`: dùng hàm `index($0, \"Flags [S.]\")` trong `awk` hoặc `grep -F` để so khớp chuỗi nguyên văn.",
+        "Inspect listener state, local response and packet evidence in that order.|||Kiểm tra đúng thứ tự: `ss.txt` trước (`NOT_LISTENING` / `BIND_LOOPBACK`), rồi mới tới `local.txt` (`APP_ERROR`), cuối cùng mới đọc `tcpdump.log`. Đừng quên bọc `\"$dir/ss.txt\"` trong dấu nháy kép."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-95-diagnose-unreachable-services-across.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p su-co-labflow\n\ncat <<'EOF' > su-co-labflow/ss.txt\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      511    0.0.0.0:443        0.0.0.0:*         users:((\"nginx\",pid=901,fd=7))\ntcp   LISTEN 0      511    127.0.0.1:3000     0.0.0.0:*         users:((\"node\",pid=5012,fd=21))\ntcp   LISTEN 0      511    0.0.0.0:8080       0.0.0.0:*         users:((\"gunicorn\",pid=6100,fd=5))\ntcp   LISTEN 0      511    0.0.0.0:8443       0.0.0.0:*         users:((\"caddy\",pid=6200,fd=8))\ntcp   LISTEN 0      511    0.0.0.0:19090      0.0.0.0:*         users:((\"python3\",pid=7100,fd=3))\ntcp   LISTEN 0      511    0.0.0.0:19091      0.0.0.0:*         users:((\"python3\",pid=7101,fd=3))\nEOF\n\ncat <<'EOF' > su-co-labflow/local.txt\n443 200\n3000 200\n8080 502\n8443 200\n19090 200\n19091 200\n19095 000\nEOF\n\ncat <<'EOF' > su-co-labflow/tcpdump.log\n10:57:50.100001 IP 172.21.0.3.45100 > 172.21.0.5.443: Flags [S], seq 1001, win 64240, length 0\n10:57:50.100045 IP 172.21.0.5.443 > 172.21.0.3.45100: Flags [S.], seq 2001, ack 1002, win 65160, length 0\n10:57:51.200010 IP 172.21.0.3.45200 > 172.21.0.5.3000: Flags [S], seq 3001, win 64240, length 0\n10:57:51.200055 IP 172.21.0.5.3000 > 172.21.0.3.45200: Flags [R.], seq 0, ack 3002, win 0, length 0\n10:57:52.300010 IP 172.21.0.3.45300 > 172.21.0.5.8080: Flags [S], seq 4001, win 64240, length 0\n10:57:52.300060 IP 172.21.0.5.8080 > 172.21.0.3.45300: Flags [S.], seq 5001, ack 4002, win 65160, length 0\n10:57:53.927167 IP 172.21.0.3.46006 > 172.21.0.5.19091: Flags [S], seq 122370713, win 64240, length 0\n10:57:54.942512 IP 172.21.0.3.46006 > 172.21.0.5.19091: Flags [S], seq 122370713, win 64240, length 0\n11:13:38.211069 IP 172.21.0.4.46964 > 172.21.0.5.19090: Flags [S], seq 2648483172, win 64240, length 0\n11:13:38.211118 IP 172.21.0.5 > 172.21.0.4: ICMP 172.21.0.5 tcp port 19090 unreachable, length 68\n11:13:38.279724 IP 172.21.0.3.46502 > 172.21.0.5.19095: Flags [S], seq 115509802, win 64240, length 0\n11:13:38.279768 IP 172.21.0.5.19095 > 172.21.0.3.46502: Flags [R.], seq 0, ack 115509803, win 0, length 0\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-95-diagnose-unreachable-services-across.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy dùng chmod +x bai.sh).\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp' EXIT\nmkdir -p .kiem_tmp\n\nif ./bai.sh >/dev/null 2>&1 || ./bai.sh su-co-labflow >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\nif ./bai.sh .kiem_tmp/khong-co 443 >/dev/null 2>&1; then\n  echo \"Khi thư mục sự cố không tồn tại, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\nif ./bai.sh su-co-labflow abc >/dev/null 2>&1; then\n  echo \"Khi số cổng không hợp lệ, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\n\ncheck_port() {\n  dir=\"$1\"\n  port=\"$2\"\n  want=\"$3\"\n  msg=\"$4\"\n  got=$(./bai.sh \"$dir\" \"$port\" 2>/dev/null)\n  rc=$?\n  if [ \"$rc\" -ne 0 ] || [ \"$got\" != \"$want\" ]; then\n    echo \"$msg\"\n    exit 1\n  fi\n}\n\ncheck_port \"su-co-labflow\" \"3000\"  \"BIND_LOOPBACK\"  \"Chưa phát hiện đúng dịch vụ chỉ lắng nghe trên 127.0.0.1 (cổng 3000).\"\ncheck_port \"su-co-labflow\" \"19095\" \"NOT_LISTENING\"  \"Chưa phát hiện đúng cổng không có tiến trình lắng nghe (cổng 19095).\"\ncheck_port \"su-co-labflow\" \"8080\"  \"APP_ERROR\"      \"Chưa phát hiện đúng lỗi ứng dụng nội bộ trong local.txt (cổng 8080).\"\ncheck_port \"su-co-labflow\" \"8443\"  \"CLOUD_FIREWALL\" \"Chưa phát hiện đúng trường hợp không có gói tin nào tới máy chủ (cổng 8443).\"\ncheck_port \"su-co-labflow\" \"19091\" \"HOST_DROP\"      \"Chưa phát hiện đúng trường hợp tường lửa máy chủ bỏ gói tin im lặng (cổng 19091).\"\ncheck_port \"su-co-labflow\" \"19090\" \"HOST_REJECT\"    \"Chưa phát hiện đúng trường hợp tường lửa máy chủ trả ICMP unreachable (cổng 19090).\"\ncheck_port \"su-co-labflow\" \"443\"   \"OK\"             \"Chưa nhận diện đúng dịch vụ đang hoạt động bình thường (cổng 443).\"\n\nmkdir -p \".kiem_tmp/su co rong\"\ncat <<'EOF' > \".kiem_tmp/su co rong/ss.txt\"\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      511    0.0.0.0:5000       0.0.0.0:*         users:((\"app\",pid=10,fd=3))\nEOF\nprintf '5000 200\\n' > \".kiem_tmp/su co rong/local.txt\"\n: > \".kiem_tmp/su co rong/tcpdump.log\"\ncheck_port \".kiem_tmp/su co rong\" \"5000\" \"CLOUD_FIREWALL\" \"Script chưa xử lý đúng thư mục có dấu cách hoặc tệp tcpdump.log rỗng.\"\n\nmkdir -p \".kiem_tmp/su co 2\"\ncat <<'EOF' > \".kiem_tmp/su co 2/ss.txt\"\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      511    0.0.0.0:80         0.0.0.0:*         users:((\"nginx\",pid=11,fd=6))\ntcp   LISTEN 0      511    127.0.0.1:6000     0.0.0.0:*         users:((\"api\",pid=12,fd=4))\ntcp   LISTEN 0      511    0.0.0.0:7000       0.0.0.0:*         users:((\"api\",pid=13,fd=4))\ntcp   LISTEN 0      511    0.0.0.0:9000       0.0.0.0:*         users:((\"api\",pid=14,fd=4))\ntcp   LISTEN 0      511    0.0.0.0:9090       0.0.0.0:*         users:((\"api\",pid=15,fd=4))\nEOF\ncat <<'EOF' > \".kiem_tmp/su co 2/local.txt\"\n80 301\n6000 200\n7000 200\n9000 200\n9090 500\nEOF\ncat <<'EOF' > \".kiem_tmp/su co 2/tcpdump.log\"\n12:00:01.100001 IP 10.20.0.20.51000 > 10.20.0.10.80: Flags [S], seq 10, win 64240, length 0\n12:00:01.100050 IP 10.20.0.10.80 > 10.20.0.20.51000: Flags [S.], seq 20, ack 11, win 65160, length 0\n12:00:02.100001 IP 10.20.0.20.51001 > 10.20.0.10.7000: Flags [S], seq 30, win 64240, length 0\n12:00:02.100040 IP 10.20.0.10 > 10.20.0.20: ICMP 10.20.0.10 tcp port 7000 unreachable, length 68\n12:00:03.100001 IP 10.20.0.20.51002 > 10.20.0.10.9000: Flags [S], seq 40, win 64240, length 0\n12:00:04.100001 IP 10.20.0.20.51002 > 10.20.0.10.9000: Flags [S], seq 40, win 64240, length 0\nEOF\n\ncheck_port \".kiem_tmp/su co 2\" \"80\"   \"OK\"            \"Script chưa hoạt động đúng trên bộ dữ liệu thứ hai (mã 3xx vẫn là ứng dụng phản hồi bình thường).\"\ncheck_port \".kiem_tmp/su co 2\" \"6000\" \"BIND_LOOPBACK\" \"Script chưa hoạt động tổng quát trên bộ dữ liệu thứ hai (trường hợp loopback).\"\ncheck_port \".kiem_tmp/su co 2\" \"7000\" \"HOST_REJECT\"   \"Script chưa hoạt động tổng quát trên bộ dữ liệu thứ hai (trường hợp reject).\"\ncheck_port \".kiem_tmp/su co 2\" \"9000\" \"HOST_DROP\"     \"Script chưa hoạt động tổng quát trên bộ dữ liệu thứ hai (trường hợp drop).\"\ncheck_port \".kiem_tmp/su co 2\" \"9090\" \"APP_ERROR\"     \"Script chưa hoạt động tổng quát trên bộ dữ liệu thứ hai (trường hợp lỗi ứng dụng).\"\ncheck_port \".kiem_tmp/su co 2\" \"9999\" \"NOT_LISTENING\" \"Script chưa hoạt động tổng quát trên bộ dữ liệu thứ hai (trường hợp chưa mở cổng).\"\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 2 ]; then\n  echo \"Cách dùng: $0 <thu-muc-su-co> <cong>\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\nport=\"$2\"\n\nif [ ! -d \"$dir\" ] || [ ! -f \"$dir/ss.txt\" ] || [ ! -f \"$dir/local.txt\" ] || [ ! -f \"$dir/tcpdump.log\" ]; then\n  echo \"Thiếu thư mục hoặc tệp dữ liệu trong $dir\" >&2\n  exit 1\nfi\n\nif ! grep -Eq '^[0-9]+$' <<< \"$port\"; then\n  echo \"Số cổng không hợp lệ: $port\" >&2\n  exit 1\nfi\n\n# Bước 1: Kiểm tra địa chỉ lắng nghe (cột 5) trong ss.txt\nbind_state=$(awk -v p=\"$port\" '\n  $2 == \"LISTEN\" {\n    if ($5 == \"0.0.0.0:\" p || $5 == \"[::]:\" p || $5 == \"*:\" p) pub = 1\n    else if ($5 == \"127.0.0.1:\" p || $5 == \"[::1]:\" p) loop = 1\n  }\n  END {\n    if (pub) print \"PUBLIC\"\n    else if (loop) print \"LOOPBACK\"\n    else print \"NONE\"\n  }\n' \"$dir/ss.txt\")\n\nif [ \"$bind_state\" = \"NONE\" ]; then\n  echo \"NOT_LISTENING\"\n  exit 0\nelif [ \"$bind_state\" = \"LOOPBACK\" ]; then\n  echo \"BIND_LOOPBACK\"\n  exit 0\nfi\n\n# Bước 2: Kiểm tra phản hồi localhost trong local.txt\nhttp_code=$(awk -v p=\"$port\" '$1 == p { code = $2 } END { print code }' \"$dir/local.txt\")\nif ! grep -Eq '^[23][0-9][0-9]$' <<< \"$http_code\"; then\n  echo \"APP_ERROR\"\n  exit 0\nfi\n\n# Bước 3: Phân tích gói tin trong tcpdump.log bằng index() để so khớp nguyên văn cờ [S] và [S.]\npkt_state=$(awk -v p=\"$port\" '\n  index($0, \".\" p \":\") > 0 || index($0, \".\" p \" \") > 0 || index($0, \"port \" p \" unreachable\") > 0 {\n    seen = 1\n    if (index($0, \"Flags [S.]\") > 0) synack = 1\n    if (index($0, \"ICMP\") > 0 && index($0, \"port \" p \" unreachable\") > 0) icmp_rej = 1\n    if (index($0, \"Flags [S]\") > 0) syn = 1\n  }\n  END {\n    if (!seen) print \"CLOUD_FIREWALL\"\n    else if (synack) print \"OK\"\n    else if (icmp_rej) print \"HOST_REJECT\"\n    else if (syn) print \"HOST_DROP\"\n    else print \"CLOUD_FIREWALL\"\n  }\n' \"$dir/tcpdump.log\")\n\necho \"$pkt_state\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A missing listener or loopback binding explains some failures before packet analysis. A working listener still needs a healthy application and reachable route.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -lt 2 ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-su-co&gt; &lt;cong&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nport=\"$2\"\n\nif [ ! -d \"$dir\" ] || [ ! -f \"$dir/ss.txt\" ] || [ ! -f \"$dir/local.txt\" ] || [ ! -f \"$dir/tcpdump.log\" ]; then\n  echo \"Thiếu thư mục hoặc tệp dữ liệu trong $dir\" &gt;&amp;2\n  exit 1\nfi\n\nif ! grep -Eq '^[0-9]+$' &lt;&lt;&lt; \"$port\"; then\n  echo \"Số cổng không hợp lệ: $port\" &gt;&amp;2\n  exit 1\nfi\n\nbind_state=$(awk -v p=\"$port\" '\n  $2 == \"LISTEN\" {\n    if ($5 == \"0.0.0.0:\" p || $5 == \"[::]:\" p || $5 == \"*:\" p) pub = 1\n    else if ($5 == \"127.0.0.1:\" p || $5 == \"[::1]:\" p) loop = 1\n  }\n  END {\n    if (pub) print \"PUBLIC\"\n    else if (loop) print \"LOOPBACK\"\n    else print \"NONE\"\n  }\n' \"$dir/ss.txt\")\n\nif [ \"$bind_state\" = \"NONE\" ]; then\n  echo \"NOT_LISTENING\"\n  exit 0\nelif [ \"$bind_state\" = \"LOOPBACK\" ]; then\n  echo \"BIND_LOOPBACK\"\n  exit 0\nfi\n\nhttp_code=$(awk -v p=\"$port\" '$1 == p { code = $2 } END { print code }' \"$dir/local.txt\")\nif ! grep -Eq '^[23][0-9][0-9]$' &lt;&lt;&lt; \"$http_code\"; then\n  echo \"APP_ERROR\"\n  exit 0\nfi\n\npkt_state=$(awk -v p=\"$port\" '\n  index($0, \".\" p \":\") &gt; 0 || index($0, \".\" p \" \") &gt; 0 || index($0, \"port \" p \" unreachable\") &gt; 0 {\n    seen = 1\n    if (index($0, \"Flags [S.]\") &gt; 0) synack = 1\n    if (index($0, \"ICMP\") &gt; 0 &amp;&amp; index($0, \"port \" p \" unreachable\") &gt; 0) icmp_rej = 1\n    if (index($0, \"Flags [S]\") &gt; 0) syn = 1\n  }\n  END {\n    if (!seen) print \"CLOUD_FIREWALL\"\n    else if (synack) print \"OK\"\n    else if (icmp_rej) print \"HOST_REJECT\"\n    else if (syn) print \"HOST_DROP\"\n    else print \"CLOUD_FIREWALL\"\n  }\n' \"$dir/tcpdump.log\")\n\necho \"$pkt_state\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Quy trình chẩn đoán đi từ gần ứng dụng nhất ra ngoài mạng: kiểm tra <code>ss</code> trước để loại trừ ngay lỗi không mở cổng hoặc chỉ gắn <code>127.0.0.1</code>, tiếp theo kiểm tra phản hồi <code>localhost</code> để tách lỗi ứng dụng khỏi lỗi mạng, rồi mới đọc <code>tcpdump</code> để phân biệt tường lửa đám mây (không có gói tin tới), <code>DROP</code> (chỉ có <code>[S]</code>), <code>REJECT</code> (<code>ICMP unreachable</code>), và thông mạng (<code>[S.]</code>). Dùng <code>index()</code> trong <code>awk</code> tránh bẫy regex của <code>[S.]</code> và bọc biến đường dẫn trong nháy kép đảm bảo an toàn khi thư mục có dấu cách.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 2 ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-su-co&gt; &lt;cong&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nport=\"$2\"\n\nif [ ! -d \"$dir\" ] || [ ! -f \"$dir/ss.txt\" ] || [ ! -f \"$dir/local.txt\" ] || [ ! -f \"$dir/tcpdump.log\" ]; then\n  echo \"Thiếu thư mục hoặc tệp dữ liệu trong $dir\" &gt;&amp;2\n  exit 1\nfi\n\nif ! grep -Eq '^[0-9]+$' &lt;&lt;&lt; \"$port\"; then\n  echo \"Số cổng không hợp lệ: $port\" &gt;&amp;2\n  exit 1\nfi\n\n# Bước 1: Kiểm tra địa chỉ lắng nghe (cột 5) trong ss.txt\nbind_state=$(awk -v p=\"$port\" '\n  $2 == \"LISTEN\" {\n    if ($5 == \"0.0.0.0:\" p || $5 == \"[::]:\" p || $5 == \"*:\" p) pub = 1\n    else if ($5 == \"127.0.0.1:\" p || $5 == \"[::1]:\" p) loop = 1\n  }\n  END {\n    if (pub) print \"PUBLIC\"\n    else if (loop) print \"LOOPBACK\"\n    else print \"NONE\"\n  }\n' \"$dir/ss.txt\")\n\nif [ \"$bind_state\" = \"NONE\" ]; then\n  echo \"NOT_LISTENING\"\n  exit 0\nelif [ \"$bind_state\" = \"LOOPBACK\" ]; then\n  echo \"BIND_LOOPBACK\"\n  exit 0\nfi\n\n# Bước 2: Kiểm tra phản hồi localhost trong local.txt\nhttp_code=$(awk -v p=\"$port\" '$1 == p { code = $2 } END { print code }' \"$dir/local.txt\")\nif ! grep -Eq '^[23][0-9][0-9]$' &lt;&lt;&lt; \"$http_code\"; then\n  echo \"APP_ERROR\"\n  exit 0\nfi\n\n# Bước 3: Phân tích gói tin trong tcpdump.log bằng index() để so khớp nguyên văn cờ [S] và [S.]\npkt_state=$(awk -v p=\"$port\" '\n  index($0, \".\" p \":\") &gt; 0 || index($0, \".\" p \" \") &gt; 0 || index($0, \"port \" p \" unreachable\") &gt; 0 {\n    seen = 1\n    if (index($0, \"Flags [S.]\") &gt; 0) synack = 1\n    if (index($0, \"ICMP\") &gt; 0 &amp;&amp; index($0, \"port \" p \" unreachable\") &gt; 0) icmp_rej = 1\n    if (index($0, \"Flags [S]\") &gt; 0) syn = 1\n  }\n  END {\n    if (!seen) print \"CLOUD_FIREWALL\"\n    else if (synack) print \"OK\"\n    else if (icmp_rej) print \"HOST_REJECT\"\n    else if (syn) print \"HOST_DROP\"\n    else print \"CLOUD_FIREWALL\"\n  }\n' \"$dir/tcpdump.log\")\n\necho \"$pkt_state\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-17-1-tam-lenh-con-thieu",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-17-1-tam-lenh-con-thieu"
+  },
+  "exercises": [
+    {
+      "title": "Linux 17.1 Exported template values",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "unset",
+        "export",
+        "positional arguments",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>unset APP_PORT\nAPP_PORT=8080\nexport APP_NAME=labflow\nsh -c 'printf \"port=%s name=%s keep=%s\\n\" \"$APP_PORT\" \"$APP_NAME\" \"$1\"' _ '$host'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>unset APP_PORT\nAPP_PORT=8080\nexport APP_NAME=labflow\nsh -c 'printf \"port=%s name=%s keep=%s\\n\" \"$APP_PORT\" \"$APP_NAME\" \"$1\"' _ '$host'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.1 Exported template values\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below illustrates two classic traps when passing environment variables to a child process (such as envsubst). What does it print?Đoạn lệnh sau minh hoạ hai cái bẫy kinh điển khi truyền biến môi trường cho tiến trình con (như envsubst). Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nport= name=labflow keep=$host\n\nThe child sees only the exported application name. The single-quoted argument supplies the literal placeholder.\n\n`APP_PORT=8080` không có `export` nên chỉ là biến cục bộ của shell hiện tại; tiến trình con `sh -c` (tương tự `envsubst`) không thấy nó nên `$APP_PORT` rỗng. Ngược lại `APP_NAME` đã được `export` nên hiện đúng `labflow`. Còn `'$host'` đặt trong nháy đơn nên được truyền nguyên văn làm `$1`, khi in `\"$1\"` sẽ không bị khai triển thêm lần nữa.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>port= name=labflow keep=$host</pre><p>The child sees only the exported application name. The single-quoted argument supplies the literal placeholder.</p>",
+      "solutionExplanationHtmlVi": "<pre>port= name=labflow keep=$host</pre><p><code>APP_PORT=8080</code> không có <code>export</code> nên chỉ là biến cục bộ của shell hiện tại; tiến trình con <code>sh -c</code> (tương tự <code>envsubst</code>) không thấy nó nên <code>$APP_PORT</code> rỗng. Ngược lại <code>APP_NAME</code> đã được <code>export</code> nên hiện đúng <code>labflow</code>. Còn <code>'$host'</code> đặt trong nháy đơn nên được truyền nguyên văn làm <code>$1</code>, khi in <code>\"$1\"</code> sẽ không bị khai triển thêm lần nữa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below illustrates two classic traps when passing environment variables to a child process (such as <code>envsubst</code>). What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau minh hoạ hai cái bẫy kinh điển khi truyền biến môi trường cho tiến trình con (như <code>envsubst</code>). Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>port=8080 name=labflow keep=$host</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>port= name=labflow keep=</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>port= name=labflow keep=$host</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>port=8080 name=labflow keep=</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The child sees only the exported application name. The single-quoted argument supplies the literal placeholder.</p><p><i>VI: <code>APP_PORT=8080</code> không có <code>export</code> nên chỉ là biến cục bộ của shell hiện tại; tiến trình con <code>sh -c</code> (tương tự <code>envsubst</code>) không thấy nó nên <code>$APP_PORT</code> rỗng. Ngược lại <code>APP_NAME</code> đã được <code>export</code> nên hiện đúng <code>labflow</code>. Còn <code>'$host'</code> đặt trong nháy đơn nên được truyền nguyên văn làm <code>$1</code>, khi in <code>\"$1\"</code> sẽ không bị khai triển thêm lần nữa.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.1 Overwrite and securely remove a temporary secret file with shred",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "redirection",
+        "file removal",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> project workspace, you temporarily exported <code>db-secret.key</code> containing database credentials (alongside <code>app.conf</code>, which must remain untouched).</p><p>Run a single <code>shred</code> command on <code>db-secret.key</code> to:</p><ul><li>Overwrite it with <b>2 passes</b> of random data.</li><li>Add <b>1 final pass</b> of zeros to hide shredding.</li><li>Print verbose progress for each pass.</li><li>Truncate, rename, and <b>remove</b> the file when finished.</li><li>Redirect all progress messages from <code>shred</code> into <code>ket-qua.txt</code> (note that <code>shred</code> prints verbose progress to <code>stderr</code>).</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục làm việc của đồ án <b>LabFlow</b>, bạn vừa xuất tạm tệp <code>db-secret.key</code> chứa mật khẩu cơ sở dữ liệu (bên cạnh tệp cấu hình <code>app.conf</code> cần giữ nguyên).</p><p>Hãy dùng một lệnh <code>shred</code> để xử lý <code>db-secret.key</code> với đủ các yêu cầu sau:</p><ul><li>Ghi đè <b>2 lượt</b> dữ liệu ngẫu nhiên.</li><li>Thêm <b>1 lượt cuối</b> ghi toàn số 0 để che dấu vết vừa ghi đè.</li><li>In tiến trình chi tiết từng lượt.</li><li>Cắt ngắn, đổi tên rồi <b>xoá hẳn</b> tệp sau khi hoàn tất.</li><li>Ghi toàn bộ thông báo tiến trình của <code>shred</code> vào tệp <code>ket-qua.txt</code> (lưu ý <code>shred</code> in tiến trình ra <code>stderr</code>).</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the requested overwrite and removal flags.|||Xem lại 4 cờ thường dùng của `shred`: `-n` (số lượt ngẫu nhiên), `-z` (thêm lượt toàn 0), `-v` (in chi tiết) và `-u` (xoá tệp sau khi ghi đè).",
+        "Capture the progress stream with the output.|||Vì `shred -v` in ra `stderr`, bạn cần chuyển hướng bằng `2> ket-qua.txt` hoặc `> ket-qua.txt 2>&1`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-171-overwrite-and-securely-remove-a-tem.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > db-secret.key << 'EOF'\nDB_HOST=10.0.0.15\nDB_USER=labflow_admin\nDB_PASS=tam-thoi-khong-luu-lai\nEOF\ncat > app.conf << 'EOF'\nAPP_NAME=labflow\nAPP_PORT=8080\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-171-overwrite-and-securely-remove-a-tem.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ -e db-secret.key ]; then\n  echo \"Tệp db-secret.key vẫn còn tồn tại, bạn chưa xoá tệp sau khi ghi đè.\"\n  err=1\nfi\nif [ ! -f app.conf ]; then\n  echo \"Tệp app.conf bị mất, không được xoá các tệp cấu hình khác.\"\n  err=1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt hoặc tệp đang rỗng (kiểm tra lại chuyển hướng stderr).\"\n  err=1\nelse\n  if ! grep -Fq '1/3' ket-qua.txt || ! grep -Fq '3/3' ket-qua.txt; then\n    echo \"Số lượt ghi đè trong ket-qua.txt chưa đúng với yêu cầu.\"\n    err=1\n  fi\n  if ! grep -Fq '000000' ket-qua.txt; then\n    echo \"Thiếu lượt ghi đè toàn số 0 ở cuối trong ket-qua.txt.\"\n    err=1\n  fi\n  if ! grep -Fq 'db-secret.key' ket-qua.txt; then\n    echo \"Nhật ký trong ket-qua.txt không phải của tệp mục tiêu.\"\n    err=1\n  fi\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -n 2 ghi đè 2 lượt ngẫu nhiên, -z thêm lượt thứ 3 toàn 0, -v in tiến trình ra stderr, -u đổi tên và xoá tệp\nshred -u -z -v -n 2 db-secret.key > ket-qua.txt 2>&1\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The operation overwrites and removes the named sample. It cannot guarantee erasure on storage with snapshots, copy-on-write or wear leveling. The check verifies the operation on the sample file. It cannot establish erasure from every copy.</p><pre>shred -u -z -v -n 2 db-secret.key &gt; ket-qua.txt 2&gt;&amp;1</pre>",
+      "solutionExplanationHtmlVi": "<p>Mặc định <code>shred</code> chỉ ghi đè 3 lượt dữ liệu ngẫu nhiên rồi giữ nguyên tệp trên đĩa; phải thêm <code>-u</code> tệp mới bị cắt ngắn, đổi tên ẩn vết và xoá. Cờ <code>-n 2</code> kết hợp <code>-z</code> tạo tổng cộng 3 lượt (<code>1/3</code>, <code>2/3</code> ngẫu nhiên và <code>3/3</code> toàn <code>000000</code>). Ngoài ra <code>shred -v</code> xuất tiến trình ra <code>stderr</code>, nên nếu chỉ dùng <code>&gt;</code> thì <code>ket-qua.txt</code> sẽ rỗng. Lưu ý trên thực tế ổ SSD hay hệ thống tệp copy-on-write không đảm bảo ghi đè đúng block vật lý cũ, nên mã hoá toàn đĩa vẫn là lớp bảo vệ chính. Kết quả kiểm chỉ xác nhận thao tác trên tệp mẫu, không chứng minh dữ liệu đã biến mất khỏi mọi bản sao.</p><pre># -n 2 ghi đè 2 lượt ngẫu nhiên, -z thêm lượt thứ 3 toàn 0, -v in tiến trình ra stderr, -u đổi tên và xoá tệp\nshred -u -z -v -n 2 db-secret.key &gt; ket-qua.txt 2&gt;&amp;1</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.1 Redirecting to the input file",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "cat",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'listen 8080;\\nserver_name labflow.test;\\n' &gt; app.conf\ncat &lt; app.conf &gt; app.conf\nprintf 'lines=%s bytes=%s\\n' \"$(wc -l &lt; app.conf | tr -d ' ')\" \"$(wc -c &lt; app.conf | tr -d ' ')\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'listen 8080;\\nserver_name labflow.test;\\n' &gt; app.conf\ncat &lt; app.conf &gt; app.conf\nprintf 'lines=%s bytes=%s\\n' \"$(wc -l &lt; app.conf | tr -d ' ')\" \"$(wc -c &lt; app.conf | tr -d ' ')\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.1 Redirecting to the input file\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below illustrates the trap of redirecting output back onto the same input file (like envsubst < app.conf > app.conf). What does it print?Đoạn lệnh sau minh hoạ lỗi chuyển hướng ghi đè ngược vào chính tệp đầu vào (giống lỗi envsubst < app.conf > app.conf). Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nlines=0 bytes=0\n\nThe output redirect truncates the file before cat reads it. Both counts are therefore zero.\n\nTrước khi chạy `cat` (hay `envsubst`), shell thiết lập các chuyển hướng trước: toán tử `> app.conf` mở tệp và cắt ngắn ngay về 0 byte. Đến lúc lệnh đọc `< app.conf` thì tệp đã trống rỗng, nên kết quả cuối cùng là 0 dòng và 0 byte. Vì vậy luôn phải ghi ra một tệp khác rồi mới `mv` đè lại.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>lines=0 bytes=0</pre><p>The output redirect truncates the file before cat reads it. Both counts are therefore zero.</p>",
+      "solutionExplanationHtmlVi": "<pre>lines=0 bytes=0</pre><p>Trước khi chạy <code>cat</code> (hay <code>envsubst</code>), shell thiết lập các chuyển hướng trước: toán tử <code>&gt; app.conf</code> mở tệp và cắt ngắn ngay về 0 byte. Đến lúc lệnh đọc <code>&lt; app.conf</code> thì tệp đã trống rỗng, nên kết quả cuối cùng là 0 dòng và 0 byte. Vì vậy luôn phải ghi ra một tệp khác rồi mới <code>mv</code> đè lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below illustrates the trap of redirecting output back onto the same input file (like <code>envsubst &lt; app.conf &gt; app.conf</code>). What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau minh hoạ lỗi chuyển hướng ghi đè ngược vào chính tệp đầu vào (giống lỗi <code>envsubst &lt; app.conf &gt; app.conf</code>). Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>lines=4 bytes=78</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>lines=2 bytes=39</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>lines=0 bytes=0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>lines=1 bytes=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The output redirect truncates the file before cat reads it. Both counts are therefore zero.</p><p><i>VI: Trước khi chạy <code>cat</code> (hay <code>envsubst</code>), shell thiết lập các chuyển hướng trước: toán tử <code>&gt; app.conf</code> mở tệp và cắt ngắn ngay về 0 byte. Đến lúc lệnh đọc <code>&lt; app.conf</code> thì tệp đã trống rỗng, nên kết quả cuối cùng là 0 dòng và 0 byte. Vì vậy luôn phải ghi ra một tệp khác rồi mới <code>mv</code> đè lại.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.1 Extract the four core CPU facts from an lscpu snapshot",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before downloading a prebuilt binary for the order service onto a new server and tuning worker counts, you saved the output of <code>lscpu</code> into <code>lscpu.txt</code>.</p><p>Use a single command to extract only the <b>4 most important lines</b> from <code>lscpu.txt</code> and write them to <code>ket-qua.txt</code>, preserving their exact text and order:</p><ul><li>The line starting with <code>Architecture:</code></li><li>The line starting with <code>CPU(s):</code></li><li>The line starting with <code>Thread(s) per core:</code></li><li>The line starting with <code>Core(s) per socket:</code></li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi tải bản biên dịch dịch vụ xử lý đơn hàng lên máy chủ mới và chọn số worker phù hợp, bạn đã chụp lại kết quả lệnh <code>lscpu</code> vào tệp <code>lscpu.txt</code>.</p><p>Hãy dùng một lệnh để lọc ra đúng <b>4 dòng quan trọng nhất</b> trong <code>lscpu.txt</code> và ghi vào tệp <code>ket-qua.txt</code>, giữ nguyên nội dung và thứ tự xuất hiện:</p><ul><li>Dòng bắt đầu bằng <code>Architecture:</code></li><li>Dòng bắt đầu bằng <code>CPU(s):</code></li><li>Dòng bắt đầu bằng <code>Thread(s) per core:</code></li><li>Dòng bắt đầu bằng <code>Core(s) per socket:</code></li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Match the four lscpu labels at the start.|||Dùng `grep -E` với dấu neo đầu dòng `^` để tránh dính nhầm các dòng như `On-line CPU(s) list:` hay `Model name: ... Core(TM) ...`.",
+        "Escape literal parentheses in the extended pattern.|||Trong biểu thức chính quy mở rộng (`grep -E`), dấu ngoặc tròn là ký tự đặc biệt nên cần thoát thành `\\(` và `\\)` khi khớp chữ `(s)`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-171-extract-the-four-core-cpu-facts-fro.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > lscpu.txt << 'EOF'\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               GenuineIntel\nModel name:                              12th Gen Intel(R) Core(TM) i5-12400F\nCPU family:                              6\nModel:                                   151\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-171-extract-the-four-core-cpu-facts-fro.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 4 dòng (hiện có $lines dòng).\"\n  err=1\nfi\nexpected=$(cat << 'EOF'\nArchitecture:                            x86_64\nCPU(s):                                  12\nThread(s) per core:                      2\nCore(s) per socket:                      6\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc thứ tự các dòng trong ket-qua.txt chưa đúng 4 dòng yêu cầu.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng neo đầu dòng ^ và khớp chính xác dấu : để tránh lẫn CPU op-mode(s), On-line CPU(s) list hay Core(TM)\ngrep -E '^(Architecture|CPU\\(s\\)|Thread\\(s\\) per core|Core\\(s\\) per socket):' lscpu.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Anchoring separates the requested fields from similarly named topology entries.</p><pre>grep -E '^(Architecture|CPU\\(s\\)|Thread\\(s\\) per core|Core\\(s\\) per socket):' lscpu.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong kết quả <code>lscpu</code>, 4 dòng này cho biết kiến trúc máy (<code>x86_64</code> để chọn bản dựng amd64) và cách tính CPU logic (<code>6</code> nhân vật lý × <code>2</code> luồng mỗi nhân = <code>12</code> CPU logic). Lỗi phổ biến khi lọc bằng <code>grep</code> là không neo đầu dòng <code>^</code> hoặc quên thoát ngoặc <code>\\(s\\)</code>, dẫn tới khớp nhầm <code>CPU op-mode(s)</code>, <code>On-line CPU(s) list</code>, <code>CPU family</code> và tên chip <code>Core(TM)</code>.</p><pre># Dùng neo đầu dòng ^ và khớp chính xác dấu : để tránh lẫn CPU op-mode(s), On-line CPU(s) list hay Core(TM)\ngrep -E '^(Architecture|CPU\\(s\\)|Thread\\(s\\) per core|Core\\(s\\) per socket):' lscpu.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.1 Cores and threads",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'CPU(s): 12\\nThread(s) per core: 2\\nCore(s) per socket: 6\\n' | \\\n  awk -F: '/Core\\(s\\) per socket/ { c = $2+0 } /Thread\\(s\\) per core/ { t = $2+0 } END { printf \"physical=%d logical=%d\\n\", c, c*t }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'CPU(s): 12\\nThread(s) per core: 2\\nCore(s) per socket: 6\\n' | \\\n  awk -F: '/Core\\(s\\) per socket/ { c = $2+0 } /Thread\\(s\\) per core/ { t = $2+0 } END { printf \"physical=%d logical=%d\\n\", c, c*t }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.1 Cores and threads\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below calculates physical cores and logical CPUs from lscpu output. What does it print?Đoạn lệnh sau tính số nhân vật lý và số CPU logic từ đầu ra của lscpu. Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nphysical=6 logical=12\n\nThe calculation uses six cores per socket and two threads per core. It assumes one socket.\n\nTrên một socket, `Core(s) per socket: 6` là số nhân vật lý (`c = 6`). Mỗi nhân có `Thread(s) per core: 2` luồng phần cứng (`t = 2`), nên tổng số CPU logic mà `lscpu` báo ở dòng `CPU(s)` là `6 * 2 = 12`. Biểu thức `$2+0` trong `awk` ép chuỗi có khoảng trắng đầu dòng về số nguyên sạch.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>physical=6 logical=12</pre><p>The calculation uses six cores per socket and two threads per core. It assumes one socket.</p>",
+      "solutionExplanationHtmlVi": "<pre>physical=6 logical=12</pre><p>Trên một socket, <code>Core(s) per socket: 6</code> là số nhân vật lý (<code>c = 6</code>). Mỗi nhân có <code>Thread(s) per core: 2</code> luồng phần cứng (<code>t = 2</code>), nên tổng số CPU logic mà <code>lscpu</code> báo ở dòng <code>CPU(s)</code> là <code>6 * 2 = 12</code>. Biểu thức <code>$2+0</code> trong <code>awk</code> ép chuỗi có khoảng trắng đầu dòng về số nguyên sạch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below calculates physical cores and logical CPUs from <code>lscpu</code> output. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tính số nhân vật lý và số CPU logic từ đầu ra của <code>lscpu</code>. Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>physical=12 logical=24</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>physical=6 logical=2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>physical=6 logical=12</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>physical=12 logical=6</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The calculation uses six cores per socket and two threads per core. It assumes one socket.</p><p><i>VI: Trên một socket, <code>Core(s) per socket: 6</code> là số nhân vật lý (<code>c = 6</code>). Mỗi nhân có <code>Thread(s) per core: 2</code> luồng phần cứng (<code>t = 2</code>), nên tổng số CPU logic mà <code>lscpu</code> báo ở dòng <code>CPU(s)</code> là <code>6 * 2 = 12</code>. Biểu thức <code>$2+0</code> trong <code>awk</code> ép chuỗi có khoảng trắng đầu dòng về số nguyên sạch.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.1 Render an Nginx config with envsubst without wiping Nginx variables",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "export",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are preparing an Nginx web server configuration for the order service from <code>nginx.conf.tpl</code>. The template contains two environment variables to substitute (<code>$APP_PORT</code> and <code>$APP_NAME</code>), along with Nginx's own variables (<code>$host</code>, <code>$remote_addr</code>, and <code>$uri</code>).</p><p>A local <code>./bin/envsubst</code> command is preinstalled in this directory and behaves identically to GNU <code>envsubst</code> (supporting both bare mode and an explicit variable allowlist).</p><p>Run the commands to:</p><ol><li>Set and export <code>APP_PORT=8080</code> and <code>APP_NAME=order-api</code>.</li><li>Use <code>./bin/envsubst</code> to render <code>nginx.conf.tpl</code> into a new file <code>nginx.conf</code> so that <code>$APP_PORT</code> and <code>$APP_NAME</code> are substituted while <code>$host</code>, <code>$remote_addr</code>, and <code>$uri</code> remain <b>literally intact</b>.</li><li>Leave <code>nginx.conf.tpl</code> untouched.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn đang chuẩn bị cấu hình máy chủ web Nginx cho dịch vụ đơn hàng từ tệp mẫu <code>nginx.conf.tpl</code>. Tệp mẫu này có 2 biến môi trường cần thay là <code>$APP_PORT</code> và <code>$APP_NAME</code>, đồng thời chứa các biến nội bộ của chính Nginx là <code>$host</code>, <code>$remote_addr</code> và <code>$uri</code>.</p><p>Trong thư mục hiện tại đã có sẵn lệnh mô phỏng <code>./bin/envsubst</code> hoạt động giống hệt <code>envsubst</code> thật (hỗ trợ cả dạng không tham số và dạng truyền danh sách biến cho phép).</p><p>Hãy thực hiện chuỗi lệnh để:</p><ol><li>Gán và xuất ra môi trường <code>APP_PORT=8080</code> và <code>APP_NAME=order-api</code>.</li><li>Dùng <code>./bin/envsubst</code> render <code>nginx.conf.tpl</code> thành tệp mới <code>nginx.conf</code> sao cho <code>$APP_PORT</code> và <code>$APP_NAME</code> được thay bằng giá trị trên, còn <code>$host</code>, <code>$remote_addr</code> và <code>$uri</code> <b>giữ nguyên nguyên văn</b>.</li><li>Giữ nguyên tệp mẫu <code>nginx.conf.tpl</code>, không ghi đè lên nó.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Export the application settings.|||Nhớ `export` hai biến để tiến trình con `./bin/envsubst` đọc được từ môi trường, và truyền danh sách biến cho phép trong **dấu nháy đơn** `'$APP_PORT $APP_NAME'`.",
+        "Pass an explicit variable list to the template tool.|||Dùng chuyển hướng đầu vào `< nginx.conf.tpl` và đầu ra `> nginx.conf` sang tệp khác để không làm rỗng tệp mẫu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-171-render-an-nginx-config-with-envsubs.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p bin\ncat > bin/envsubst << 'EOF'\n#!/usr/bin/env python3\nimport os\nimport re\nimport sys\n\npat = re.compile(r'\\$(?:\\{([A-Za-z_][A-Za-z0-9_]*)\\}|([A-Za-z_][A-Za-z0-9_]*))')\ntext = sys.stdin.read()\n\nif len(sys.argv) > 1:\n    allowed = set()\n    for m in pat.finditer(sys.argv[1]):\n        allowed.add(m.group(1) or m.group(2))\n    def repl(m):\n        name = m.group(1) or m.group(2)\n        if name in allowed:\n            return os.environ.get(name, \"\")\n        return m.group(0)\nelse:\n    def repl(m):\n        name = m.group(1) or m.group(2)\n        return os.environ.get(name, \"\")\n\nsys.stdout.write(pat.sub(repl, text))\nEOF\nchmod +x bin/envsubst\n\ncat > nginx.conf.tpl << 'EOF'\nserver {\n    listen $APP_PORT;\n    server_name $APP_NAME.internal;\n\n    location / {\n        proxy_pass http://127.0.0.1:$APP_PORT;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        try_files $uri $uri/ =404;\n    }\n}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-171-render-an-nginx-config-with-envsubs.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -s nginx.conf.tpl ] || ! grep -Fq '$APP_PORT' nginx.conf.tpl || ! grep -Fq '$host' nginx.conf.tpl; then\n  echo \"Tệp mẫu nginx.conf.tpl đã bị sửa hoặc làm rỗng, cần giữ nguyên tệp mẫu.\"\n  err=1\nfi\nif [ ! -s nginx.conf ]; then\n  echo \"Chưa có tệp nginx.conf hoặc tệp đang rỗng.\"\n  exit 1\nfi\nif ! grep -Fq 'listen 8080;' nginx.conf || ! grep -Fq 'http://127.0.0.1:8080;' nginx.conf; then\n  echo \"Biến APP_PORT chưa được thay đúng trong nginx.conf (kiểm tra lại export và dấu nháy đơn).\"\n  err=1\nfi\nif ! grep -Fq 'server_name order-api.internal;' nginx.conf; then\n  echo \"Biến APP_NAME chưa được thay đúng trong nginx.conf.\"\n  err=1\nfi\nif ! grep -Fq 'Host $host;' nginx.conf || ! grep -Fq 'X-Real-IP $remote_addr;' nginx.conf || ! grep -Fq 'try_files $uri $uri/ =404;' nginx.conf; then\n  echo \"Các biến nội bộ của Nginx (\\$host, \\$remote_addr hoặc \\$uri) đã bị xoá mất.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Xuất biến sang môi trường cho tiến trình con và dùng danh sách cho phép trong nháy đơn để giữ nguyên biến của Nginx\nexport APP_PORT=8080 APP_NAME=order-api\n./bin/envsubst '$APP_PORT $APP_NAME' < nginx.conf.tpl > nginx.conf\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Restricting substitution preserves nginx’s own runtime variables for later evaluation.</p><pre>export APP_PORT=8080 APP_NAME=order-api\n./bin/envsubst '$APP_PORT $APP_NAME' &lt; nginx.conf.tpl &gt; nginx.conf</pre>",
+      "solutionExplanationHtmlVi": "<p>Chạy <code>envsubst</code> không có danh sách biến cho phép sẽ thay mọi chuỗi dạng <code>$TEN</code> bằng giá trị trong môi trường; vì <code>$host</code>, <code>$remote_addr</code>, <code>$uri</code> không tồn tại trong shell nên chúng bị thay thành rỗng, làm hỏng cấu hình Nginx. Ngoài ra nếu dùng nháy kép <code>\"$APP_PORT $APP_NAME\"</code> thì bash sẽ khai triển thành <code>\"8080 order-api\"</code> trước khi <code>envsubst</code> nhìn thấy, khiến không có biến nào được thay.</p><pre># Xuất biến sang môi trường cho tiến trình con và dùng danh sách cho phép trong nháy đơn để giữ nguyên biến của Nginx\nexport APP_PORT=8080 APP_NAME=order-api\n./bin/envsubst '$APP_PORT $APP_NAME' &lt; nginx.conf.tpl &gt; nginx.conf</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.1 Detect exposed internal ports from an nmap scan report",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "grep",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>After starting Docker Compose on <code>labflow-vps</code>, you ran <code>nmap -sT -p- --open</code> against your own server and saved the output to <code>nmap-scan.txt</code>. The list of TCP ports allowed to be publicly exposed is stored in <code>allowed-ports.txt</code> (one port number per line).</p><p>Extract all ports marked <code>open</code> in <code>nmap-scan.txt</code> that are <b>not listed</b> in <code>allowed-ports.txt</code> (unexpectedly exposed internal database or cache ports), and write them to <code>ket-qua.txt</code>:</p><ul><li>One <b>numeric port</b> per line (strip <code>/tcp</code>).</li><li>Sorted in <b>ascending numeric</b> order.</li></ul><p>Example format:</p><pre>3000\n5432</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Sau khi khởi chạy Docker Compose trên máy chủ web <code>labflow-vps</code>, bạn đã quét chính máy chủ của mình bằng <code>nmap -sT -p- --open</code> và lưu kết quả vào <code>nmap-scan.txt</code>. Danh sách các cổng TCP được phép mở công khai nằm trong <code>allowed-ports.txt</code> (mỗi dòng một số cổng).</p><p>Hãy lọc ra tất cả cổng đang ở trạng thái <code>open</code> trong <code>nmap-scan.txt</code> nhưng <b>không có</b> trong <code>allowed-ports.txt</code> (các cổng cơ sở dữ liệu hay bộ nhớ đệm bị lộ ngoài ý muốn), rồi ghi vào <code>ket-qua.txt</code> theo định dạng:</p><ul><li>Mỗi dòng chỉ ghi <b>số cổng</b> (bỏ phần <code>/tcp</code>).</li><li>Sắp xếp theo thứ tự <b>số tăng dần</b>.</li></ul><p>Ví dụ định dạng:</p><pre>3000\n5432</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select open records from the supplied report.|||Trong `nmap-scan.txt`, các dòng cổng mở có cột 2 là `open` và cột 1 có dạng `5432/tcp`; bạn có thể dùng `awk` để lọc cột 2 rồi cắt bỏ `/tcp`.",
+        "Compare exact port numbers with the approved list and sort numerically.|||Kết hợp `grep -Fxvf allowed-ports.txt` (khớp nguyên dòng và đảo điều kiện) cùng `sort -n` để loại các cổng hợp lệ và sắp xếp theo số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-171-detect-exposed-internal-ports-from-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > nmap-scan.txt << 'EOF'\nStarting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-25 11:08 UTC\nNmap scan report for labflow-vps (203.0.113.10)\nHost is up (0.012s latency).\nNot shown: 65530 closed tcp ports (conn-refused)\nPORT     STATE SERVICE\n22/tcp   open  ssh\n80/tcp   open  http\n443/tcp  open  https\n5432/tcp open  postgresql\n6379/tcp open  redis\n\nNmap done: 1 IP address (1 host up) scanned in 1.42 seconds\nEOF\n\ncat > allowed-ports.txt << 'EOF'\n22\n80\n443\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-171-detect-exposed-internal-ports-from-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif grep -Fq '/tcp' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt vẫn còn đuôi /tcp, chỉ cần ghi số cổng.\"\n  err=1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 2 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng với số cổng bị lộ.\"\n  err=1\nfi\nexpected=$(printf '5432\\n6379\\n')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách cổng bị lộ trong ket-qua.txt chưa đúng hoặc chưa sắp xếp tăng dần.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc các dòng có cột STATE là open, cắt đuôi /tcp, loại các cổng hợp lệ rồi sắp xếp theo số\nawk '$2 == \"open\" { sub(/\\/tcp$/, \"\", $1); print $1 }' nmap-scan.txt \\\n  | grep -Fxvf allowed-ports.txt \\\n  | sort -n > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Removing the protocol suffix enables a whole-line comparison. Only unapproved entries remain.</p><pre>awk '$2 == \"open\" { sub(/\\/tcp$/, \"\", $1); print $1 }' nmap-scan.txt \\\n  | grep -Fxvf allowed-ports.txt \\\n  | sort -n &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi chạy Docker với ánh xạ cổng <code>0.0.0.0:5432</code>, quy tắc NAT của Docker có thể vượt qua <code>ufw</code> và làm lộ dịch vụ nội bộ ra mạng ngoài. Kết hợp <code>nmap -sT --open</code> (quét kết nối TCP không cần root trên máy chủ của chính mình) rồi đối chiếu với danh sách cổng cho phép bằng <code>awk</code> và <code>grep -Fxvf</code> giúp phát hiện nhanh các cổng mở ngoài ý muốn.</p><pre># Lọc các dòng có cột STATE là open, cắt đuôi /tcp, loại các cổng hợp lệ rồi sắp xếp theo số\nawk '$2 == \"open\" { sub(/\\/tcp$/, \"\", $1); print $1 }' nmap-scan.txt \\\n  | grep -Fxvf allowed-ports.txt \\\n  | sort -n &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.1 Find orphan files left behind after removing accounts with userdel",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a server hosting shared photo and upload folders, several former intern accounts were removed with <code>userdel</code>, leaving behind files outside <code>/home</code> owned by numeric UIDs that no longer exist (the same situation <code>find / -nouser</code> catches on a real server).</p><p>Two snapshots are provided in the current directory:</p><ul><li><code>passwd.txt</code>: a snapshot of the current <code>/etc/passwd</code> (field 3, delimited by <code>:</code>, holds active UIDs).</li><li><code>files-audit.txt</code>: a list of files on the server formatted as <code>&lt;UID&gt; &lt;path&gt;</code>.</li></ul><p>Extract all <b>orphan file paths</b> (files whose UID does <b>not</b> exist in <code>passwd.txt</code>), sort them alphabetically, and write them to <code>ket-qua.txt</code> (file paths only, one per line, without the UID).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ lưu trữ thư mục ảnh và tệp tải lên, một số tài khoản thực tập sinh cũ đã bị xoá bằng <code>userdel</code>, nhưng các tệp họ tạo ngoài <code>/home</code> vẫn còn nằm lại với mã UID số cũ (tương tự tình huống cần dò bằng <code>find / -nouser</code>).</p><p>Trong thư mục hiện tại có hai bản chụp:</p><ul><li><code>passwd.txt</code>: bản chụp <code>/etc/passwd</code> hiện tại (cột 3 ngăn cách bằng <code>:</code> là UID của các tài khoản đang tồn tại).</li><li><code>files-audit.txt</code>: danh sách tệp trên máy chủ, mỗi dòng gồm <code>&lt;UID&gt; &lt;đường_dẫn&gt;</code>.</li></ul><p>Hãy lọc ra tất cả <b>đường dẫn tệp mồ côi</b> (tệp có UID <b>không tồn tại</b> trong <code>passwd.txt</code>), sắp xếp theo thứ tự bảng chữ cái và ghi vào <code>ket-qua.txt</code> (mỗi dòng chỉ gồm đường dẫn tệp, không kèm UID).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Build a set of valid numeric user IDs.|||Bạn có thể dùng `awk` đọc hai tệp nối tiếp nhau: khi `NR == FNR` thì tách `passwd.txt` theo dấu `:` để lưu các UID hợp lệ vào một mảng.",
+        "Compare each inventory owner against that set.|||Khi đọc sang tệp thứ hai `files-audit.txt`, kiểm tra `!($1 in valid)` để in ra `$2`, rồi nối qua ống dẫn sang `sort`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-171-find-orphan-files-left-behind-after.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > passwd.txt << 'EOF'\nroot:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\ndeploy:x:1000:1000:LabFlow Deploy:/home/deploy:/bin/bash\nintern2:x:1002:1002:Intern Two:/home/intern2:/bin/bash\nEOF\n\ncat > files-audit.txt << 'EOF'\n0 /etc/nginx/nginx.conf\n33 /var/www/photos/banner.jpg\n1000 /var/www/photos/hero.png\n1001 /var/www/photos/intern-test-01.jpg\n1001 /var/www/uploads/raw-export.tar.gz\n1002 /home/intern2/draft.jpg\n1005 /var/www/uploads/old-backup.sql\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-171-find-orphan-files-left-behind-after.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Số lượng tệp mồ côi trong ket-qua.txt chưa đúng (hiện có $lines dòng).\"\n  err=1\nfi\nif grep -qE '^[0-9]+ ' ket-qua.txt; then\n  echo \"Mỗi dòng trong ket-qua.txt chỉ được ghi đường dẫn tệp, không ghi kèm UID.\"\n  err=1\nfi\nexpected=$(cat << 'EOF'\n/var/www/photos/intern-test-01.jpg\n/var/www/uploads/old-backup.sql\n/var/www/uploads/raw-export.tar.gz\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách tệp mồ côi trong ket-qua.txt chưa đúng hoặc chưa sắp xếp theo bảng chữ cái.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lưu các UID hợp lệ ở cột 3 của passwd.txt rồi lọc các đường dẫn trong files-audit.txt có UID không nằm trong danh sách đó\nawk '\n  NR == FNR { split($0, p, \":\"); valid[p[3]] = 1; next }\n  !($1 in valid) { print $2 }\n' passwd.txt files-audit.txt | LC_ALL=C sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Deleting an account can leave files with its numeric ownership. The inventory reveals IDs absent from this snapshot.</p><pre>awk '\n  NR == FNR { split($0, p, \":\"); valid[p[3]] = 1; next }\n  !($1 in valid) { print $2 }\n' passwd.txt files-audit.txt | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Ngay cả khi chạy <code>userdel -r</code>, lệnh chỉ xoá thư mục <code>/home/USER</code> và hộp thư cục bộ chứ không xoá các tệp người dùng sở hữu ở nơi khác như <code>/var/www</code>. Nếu sau này một tài khoản mới được cấp lại đúng UID cũ, họ sẽ vô tình kế thừa quyền sở hữu các tệp mồ côi đó. Đối chiếu UID tệp với cột 3 của <code>/etc/passwd</code> (giống logic <code>find / -nouser</code>) giúp tìm sạch mọi tệp vô chủ.</p><pre># Lưu các UID hợp lệ ở cột 3 của passwd.txt rồi lọc các đường dẫn trong files-audit.txt có UID không nằm trong danh sách đó\nawk '\n  NR == FNR { split($0, p, \":\"); valid[p[3]] = 1; next }\n  !($1 in valid) { print $2 }\n' passwd.txt files-audit.txt | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 17.1 Shell command resolution",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "ls",
+        "echo",
+        "type",
+        "cd"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>ls() { echo \"custom-ls\"; }\ntype -t ls\ntype -t cd\ncommand -v ls</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>ls() { echo \"custom-ls\"; }\ntype -t ls\ntype -t cd\ncommand -v ls</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 17.1 Shell command resolution\n\nAnswer in the answer panel (no code needed).\n\n1. Unlike whereis, which only scans fixed system directories, type and command -v ask the current shell directly. What does the following snippet print?Khác với whereis chỉ quét thư mục hệ thống cố định, type và command -v hỏi trực tiếp shell hiện tại. Đoạn lệnh sau sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nfunction\nbuiltin\nls\n\nThe function shadows ls and cd remains a builtin. The lookup prints the function name.\n\nSau khi định nghĩa hàm `ls()`, `type -t ls` nhận ra nó là `function` (không bị che bởi `/usr/bin/ls`), còn `cd` là lệnh dựng sẵn của shell nên `type -t cd` in `builtin`. Lệnh `command -v ls` chỉ cho biết cái gì sẽ chạy khi gõ `ls` (không thực thi hàm), nên với hàm shell nó in tên hàm `ls`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>function\nbuiltin\nls</pre><p>The function shadows ls and cd remains a builtin. The lookup prints the function name.</p>",
+      "solutionExplanationHtmlVi": "<pre>function\nbuiltin\nls</pre><p>Sau khi định nghĩa hàm <code>ls()</code>, <code>type -t ls</code> nhận ra nó là <code>function</code> (không bị che bởi <code>/usr/bin/ls</code>), còn <code>cd</code> là lệnh dựng sẵn của shell nên <code>type -t cd</code> in <code>builtin</code>. Lệnh <code>command -v ls</code> chỉ cho biết cái gì sẽ chạy khi gõ <code>ls</code> (không thực thi hàm), nên với hàm shell nó in tên hàm <code>ls</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Unlike <code>whereis</code>, which only scans fixed system directories, <code>type</code> and <code>command -v</code> ask the current shell directly. What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khác với <code>whereis</code> chỉ quét thư mục hệ thống cố định, <code>type</code> và <code>command -v</code> hỏi trực tiếp shell hiện tại. Đoạn lệnh sau sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>function\nbuiltin\ncustom-ls</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>file\nbuiltin\n/usr/bin/ls</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>function\nfile\nls</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>function\nbuiltin\nls</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The function shadows ls and cd remains a builtin. The lookup prints the function name.</p><p><i>VI: Sau khi định nghĩa hàm <code>ls()</code>, <code>type -t ls</code> nhận ra nó là <code>function</code> (không bị che bởi <code>/usr/bin/ls</code>), còn <code>cd</code> là lệnh dựng sẵn của shell nên <code>type -t cd</code> in <code>builtin</code>. Lệnh <code>command -v ls</code> chỉ cho biết cái gì sẽ chạy khi gõ <code>ls</code> (không thực thi hàm), nên với hàm shell nó in tên hàm <code>ls</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 17.1 Write a pre-deploy readiness script for a Rocky Linux server",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-17-1-tam-lenh-con-thieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team is migrating its service from Ubuntu to a Rocky Linux (Red Hat-family) server. Write a script <code>bai.sh</code> that takes <b>one directory path</b> (<code>$1</code>) containing 3 snapshots from the target host:</p><ul><li><code>whereis.txt</code>: output of <code>whereis -b ...</code> (a line like <code>name:</code> with nothing after <code>:</code> means the system binary is missing).</li><li><code>wget-headers.txt</code>: output of <code>wget -q -O- --spider -S &lt;URL&gt; 2&gt;&amp;1</code> (may include redirect headers such as <code>HTTP/... 301</code> before the final <code>HTTP/...</code> status line).</li><li><code>yum-installed.txt</code>: output of <code>yum list installed</code> on Rocky Linux.</li></ul><p>Two sample folders are ready in the current directory for testing: <code>server-prod</code> and <code>may thu nghiem</code>.</p><p>Requirements for <code>bai.sh</code>:</p><ol><li>If <code>$1</code> is missing or not an existing directory: print an error message to <code>stderr</code> and exit non-zero.</li><li>Handle directory names with <b>spaces</b> and <b>empty</b> input files safely.</li><li>For a valid directory, print exactly <b>4 lines</b> to <code>stdout</code> in this order and exit 0:<pre>MISSING_BINS=&lt;missing command names, sorted A-Z and comma-separated; or NONE&gt;\nHTTP_STATUS=&lt;3-digit HTTP status code from the last HTTP/ line; or UNKNOWN&gt;\nEPEL=&lt;YES if yum-installed.txt lists epel-release, otherwise NO&gt;\nREADY=&lt;YES if MISSING_BINS=NONE and HTTP_STATUS=200 and EPEL=YES, otherwise NO&gt;</pre></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> chuẩn bị chuyển dịch vụ từ Ubuntu sang máy chủ Rocky Linux (họ Red Hat). Bạn cần viết script <code>bai.sh</code> nhận vào <b>một đường dẫn thư mục</b> (<code>$1</code>) chứa 3 tệp bản chụp lấy từ máy chủ đích:</p><ul><li><code>whereis.txt</code>: kết quả của <code>whereis -b ...</code> (nếu dòng chỉ có <code>ten:</code> mà không có đường dẫn nào sau dấu <code>:</code> nghĩa là thiếu tệp thực thi hệ thống).</li><li><code>wget-headers.txt</code>: kết quả của <code>wget -q -O- --spider -S &lt;URL&gt; 2&gt;&amp;1</code> (có thể có nhiều khối header chuyển hướng <code>HTTP/... 301</code> trước dòng trạng thái <code>HTTP/...</code> cuối cùng).</li><li><code>yum-installed.txt</code>: kết quả của <code>yum list installed</code> trên Rocky Linux.</li></ul><p>Trong thư mục hiện tại đã có sẵn hai thư mục dữ liệu mẫu để bạn tự chạy thử: <code>server-prod</code> và <code>may thu nghiem</code>.</p><p>Yêu cầu cho <code>bai.sh</code>:</p><ol><li>Nếu thiếu tham số <code>$1</code> hoặc <code>$1</code> không phải là thư mục tồn tại: in một dòng báo lỗi ra <code>stderr</code> và thoát với mã khác 0.</li><li>Chạy đúng kể cả khi tên thư mục có <b>dấu cách</b> và khi các tệp đầu vào <b>rỗng</b>.</li><li>Khi thư mục hợp lệ, in ra <code>stdout</code> đúng <b>4 dòng</b> theo thứ tự và định dạng sau rồi thoát 0:<pre>MISSING_BINS=&lt;các lệnh thiếu binary, sắp xếp A-Z, nối bằng dấu phẩy; hoặc NONE nếu đủ&gt;\nHTTP_STATUS=&lt;mã HTTP 3 chữ số của dòng HTTP/ cuối cùng; hoặc UNKNOWN nếu không có&gt;\nEPEL=&lt;YES nếu yum-installed.txt có gói epel-release, ngược lại NO&gt;\nREADY=&lt;YES nếu MISSING_BINS=NONE và HTTP_STATUS=200 và EPEL=YES, ngược lại NO&gt;</pre></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the snapshot directory.|||Luôn bọc dấu nháy kép quanh `\"$1\"` và các biến đường dẫn tệp. Dùng `awk` cho `whereis.txt` (tìm dòng có phần sau dấu `:` trống) và `wget-headers.txt` (cập nhật biến mã trạng thái mỗi khi gặp dòng bắt đầu bằng `HTTP/` rồi in ở khối `END`).",
+        "Read nonempty files and identify the final HTTP status and exact package name.|||Kiểm tra tệp khác rỗng bằng `[ -s \"$file\" ]` trước khi xử lý; nối danh sách lệnh thiếu bằng `LC_ALL=C sort | paste -sd, -`, và kiểm tra `epel-release` bằng `grep -qE '^epel-release([.[:space:]]|$)'`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-171-write-a-pre-deploy-readiness-script.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"server-prod\" \"may thu nghiem\"\n\ncat > \"server-prod/whereis.txt\" << 'EOF'\nnginx: /usr/sbin/nginx\njava: /usr/bin/java\nenvsubst: /usr/bin/envsubst\nhtop: /usr/bin/htop\nEOF\n\ncat > \"server-prod/wget-headers.txt\" << 'EOF'\n  HTTP/1.1 301 Moved Permanently\n  Location: https://releases.labflow.internal/v2/app.tar.gz\n  HTTP/1.1 200 OK\n  Content-Type: application/gzip\n  Server: nginx\nEOF\n\ncat > \"server-prod/yum-installed.txt\" << 'EOF'\nInstalled Packages\nepel-release.noarch          9-7.el9           @extras\ngettext.x86_64               0.21-8.el9        @baseos\nhttpd.x86_64                 2.4.57-5.el9      @appstream\nopenssl-devel.x86_64         3.0.7-27.el9      @appstream\nEOF\n\ncat > \"may thu nghiem/whereis.txt\" << 'EOF'\nnginx: /usr/sbin/nginx\nhtop:\nenvsubst:\njava: /usr/bin/java\nEOF\n\ncat > \"may thu nghiem/wget-headers.txt\" << 'EOF'\n  HTTP/1.1 404 Not Found\n  Content-Type: text/html; charset=utf-8\n  Server: nginx\nEOF\n\ncat > \"may thu nghiem/yum-installed.txt\" << 'EOF'\nInstalled Packages\ngettext.x86_64               0.21-8.el9        @baseos\nhttpd.x86_64                 2.4.57-5.el9      @appstream\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-171-write-a-pre-deploy-readiness-script.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp script bai.sh.\"\n  exit 1\nfi\n\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"Script bai.sh cần thoát khác 0 khi thiếu tham số thư mục.\"\n  err=1\nfi\n\nout1=$(bash bai.sh \"server-prod\" 2>/dev/null)\nrc1=$?\nexp1=$(printf 'MISSING_BINS=NONE\\nHTTP_STATUS=200\\nEPEL=YES\\nREADY=YES\\n')\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả sai với thư mục server-prod (kiểm tra cách lấy mã HTTP cuối sau chuyển hướng và định dạng 4 dòng).\"\n  err=1\nfi\n\nout2=$(bash bai.sh \"may thu nghiem\" 2>/dev/null)\nrc2=$?\nexp2=$(printf 'MISSING_BINS=envsubst,htop\\nHTTP_STATUS=404\\nEPEL=NO\\nREADY=NO\\n')\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Kết quả sai với thư mục có dấu cách (kiểm tra dấu nháy quanh đường dẫn và thứ tự sắp xếp lệnh thiếu).\"\n  err=1\nfi\n\ntmp_empty=\".kiem_empty_$$\"\nmkdir -p \"$tmp_empty\"\n: > \"$tmp_empty/whereis.txt\"\n: > \"$tmp_empty/wget-headers.txt\"\n: > \"$tmp_empty/yum-installed.txt\"\nout3=$(bash bai.sh \"$tmp_empty\" 2>/dev/null)\nrc3=$?\nrm -rf \"$tmp_empty\"\nexp3=$(printf 'MISSING_BINS=NONE\\nHTTP_STATUS=UNKNOWN\\nEPEL=NO\\nREADY=NO\\n')\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Script bai.sh xử lý chưa đúng khi các tệp đầu vào bị rỗng.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh << 'EOF'\n#!/usr/bin/env bash\nset -u\n\n# Kiểm tra bắt buộc có tham số là thư mục tồn tại\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Lỗi: cần truyền một thư mục báo cáo hợp lệ.\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\nwhereis_file=\"$dir/whereis.txt\"\nwget_file=\"$dir/wget-headers.txt\"\nyum_file=\"$dir/yum-installed.txt\"\n\n# 1. Tìm các lệnh trong whereis.txt không có đường dẫn nào sau dấu :\nmissing=\"\"\nif [ -s \"$whereis_file\" ]; then\n  missing=$(awk '\n    /:/ {\n      cmd = $0; sub(/:.*/, \"\", cmd)\n      rest = $0; sub(/^[^:]*:/, \"\", rest)\n      gsub(/^[ \\t]+|[ \\t]+$/, \"\", cmd)\n      gsub(/^[ \\t]+|[ \\t]+$/, \"\", rest)\n      if (cmd != \"\" && rest == \"\") print cmd\n    }\n  ' \"$whereis_file\" | LC_ALL=C sort | paste -sd, -)\nfi\nif [ -z \"$missing\" ]; then\n  missing=\"NONE\"\nfi\n\n# 2. Lấy mã trạng thái của dòng HTTP/ cuối cùng từ output wget --spider -S\nhttp_status=\"\"\nif [ -s \"$wget_file\" ]; then\n  http_status=$(awk '$1 ~ /^HTTP\\// && $2 ~ /^[0-9][0-9][0-9]$/ { code = $2 } END { print code }' \"$wget_file\")\nfi\nif [ -z \"$http_status\" ]; then\n  http_status=\"UNKNOWN\"\nfi\n\n# 3. Kiểm tra kho EPEL đã cài qua yum hay chưa\nepel=\"NO\"\nif [ -s \"$yum_file\" ] && grep -qE '^epel-release([.[:space:]]|$)' \"$yum_file\"; then\n  epel=\"YES\"\nfi\n\n# 4. Tổng hợp trạng thái sẵn sàng triển khai\nready=\"NO\"\nif [ \"$missing\" = \"NONE\" ] && [ \"$http_status\" = \"200\" ] && [ \"$epel\" = \"YES\" ]; then\n  ready=\"YES\"\nfi\n\nprintf 'MISSING_BINS=%s\\n' \"$missing\"\nprintf 'HTTP_STATUS=%s\\n' \"$http_status\"\nprintf 'EPEL=%s\\n' \"$epel\"\nprintf 'READY=%s\\n' \"$ready\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The readiness report combines command availability, the last response and package evidence. Missing data needs an explicit fallback.</p><pre>cat &gt; bai.sh &lt;&lt; 'EOF'\nset -u\n\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Lỗi: cần truyền một thư mục báo cáo hợp lệ.\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nwhereis_file=\"$dir/whereis.txt\"\nwget_file=\"$dir/wget-headers.txt\"\nyum_file=\"$dir/yum-installed.txt\"\n\nmissing=\"\"\nif [ -s \"$whereis_file\" ]; then\n  missing=$(awk '\n    /:/ {\n      cmd = $0; sub(/:.*/, \"\", cmd)\n      rest = $0; sub(/^[^:]*:/, \"\", rest)\n      gsub(/^[ \\t]+|[ \\t]+$/, \"\", cmd)\n      gsub(/^[ \\t]+|[ \\t]+$/, \"\", rest)\n      if (cmd != \"\" &amp;&amp; rest == \"\") print cmd\n    }\n  ' \"$whereis_file\" | LC_ALL=C sort | paste -sd, -)\nfi\nif [ -z \"$missing\" ]; then\n  missing=\"NONE\"\nfi\n\nhttp_status=\"\"\nif [ -s \"$wget_file\" ]; then\n  http_status=$(awk '$1 ~ /^HTTP\\// &amp;&amp; $2 ~ /^[0-9][0-9][0-9]$/ { code = $2 } END { print code }' \"$wget_file\")\nfi\nif [ -z \"$http_status\" ]; then\n  http_status=\"UNKNOWN\"\nfi\n\nepel=\"NO\"\nif [ -s \"$yum_file\" ] &amp;&amp; grep -qE '^epel-release([.[:space:]]|$)' \"$yum_file\"; then\n  epel=\"YES\"\nfi\n\nready=\"NO\"\nif [ \"$missing\" = \"NONE\" ] &amp;&amp; [ \"$http_status\" = \"200\" ] &amp;&amp; [ \"$epel\" = \"YES\" ]; then\n  ready=\"YES\"\nfi\n\nprintf 'MISSING_BINS=%s\\n' \"$missing\"\nprintf 'HTTP_STATUS=%s\\n' \"$http_status\"\nprintf 'EPEL=%s\\n' \"$epel\"\nprintf 'READY=%s\\n' \"$ready\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kiểm tra trước khi triển khai kết hợp 3 mảnh ghép thực tế trên máy chủ họ Red Hat: <code>whereis -b</code> báo lệnh thiếu bằng dòng chỉ có <code>ten:</code>, <code>wget --spider -S</code> có thể in nhiều khối header khi chuyển hướng <code>301 -&gt; 200</code> nên phải lấy mã HTTP cuối cùng, và trên Rocky Linux/RHEL nhiều công cụ như <code>htop</code> đòi hỏi đã cài gói <code>epel-release</code> qua <code>yum</code>/<code>dnf</code>. Việc kiểm tra tham số đầu vào, bọc nháy kép quanh đường dẫn có dấu cách và xử lý tệp rỗng giúp script chạy an toàn trong quy trình tự động hoá.</p><pre>cat &gt; bai.sh &lt;&lt; 'EOF'\n#!/usr/bin/env bash\nset -u\n\n# Kiểm tra bắt buộc có tham số là thư mục tồn tại\nif [ $# -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Lỗi: cần truyền một thư mục báo cáo hợp lệ.\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nwhereis_file=\"$dir/whereis.txt\"\nwget_file=\"$dir/wget-headers.txt\"\nyum_file=\"$dir/yum-installed.txt\"\n\n# 1. Tìm các lệnh trong whereis.txt không có đường dẫn nào sau dấu :\nmissing=\"\"\nif [ -s \"$whereis_file\" ]; then\n  missing=$(awk '\n    /:/ {\n      cmd = $0; sub(/:.*/, \"\", cmd)\n      rest = $0; sub(/^[^:]*:/, \"\", rest)\n      gsub(/^[ \\t]+|[ \\t]+$/, \"\", cmd)\n      gsub(/^[ \\t]+|[ \\t]+$/, \"\", rest)\n      if (cmd != \"\" &amp;&amp; rest == \"\") print cmd\n    }\n  ' \"$whereis_file\" | LC_ALL=C sort | paste -sd, -)\nfi\nif [ -z \"$missing\" ]; then\n  missing=\"NONE\"\nfi\n\n# 2. Lấy mã trạng thái của dòng HTTP/ cuối cùng từ output wget --spider -S\nhttp_status=\"\"\nif [ -s \"$wget_file\" ]; then\n  http_status=$(awk '$1 ~ /^HTTP\\// &amp;&amp; $2 ~ /^[0-9][0-9][0-9]$/ { code = $2 } END { print code }' \"$wget_file\")\nfi\nif [ -z \"$http_status\" ]; then\n  http_status=\"UNKNOWN\"\nfi\n\n# 3. Kiểm tra kho EPEL đã cài qua yum hay chưa\nepel=\"NO\"\nif [ -s \"$yum_file\" ] &amp;&amp; grep -qE '^epel-release([.[:space:]]|$)' \"$yum_file\"; then\n  epel=\"YES\"\nfi\n\n# 4. Tổng hợp trạng thái sẵn sàng triển khai\nready=\"NO\"\nif [ \"$missing\" = \"NONE\" ] &amp;&amp; [ \"$http_status\" = \"200\" ] &amp;&amp; [ \"$epel\" = \"YES\" ]; then\n  ready=\"YES\"\nfi\n\nprintf 'MISSING_BINS=%s\\n' \"$missing\"\nprintf 'HTTP_STATUS=%s\\n' \"$http_status\"\nprintf 'EPEL=%s\\n' \"$epel\"\nprintf 'READY=%s\\n' \"$ready\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

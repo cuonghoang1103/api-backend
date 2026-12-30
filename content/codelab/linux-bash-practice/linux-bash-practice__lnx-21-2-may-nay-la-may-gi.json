@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-2-may-nay-la-may-gi",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-2-may-nay-la-may-gi"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.2 Disk capacity units",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "printf",
+        "quoting",
+        "formatted output"
+      ],
+      "prerequisites": [
+        "lnx-21-2-may-nay-la-may-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>awk 'BEGIN { printf \"%d\\n\", 512 * 1000 * 1000 * 1000 / 1024 / 1024 / 1024 }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>awk 'BEGIN { printf \"%d\\n\", 512 * 1000 * 1000 * 1000 / 1024 / 1024 / 1024 }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.2 Disk capacity units\n\nAnswer in the answer panel (no code needed).\n\n1. The box says 512 GB but the computer shows less. What does this give?Hộp ghi ổ 512 GB, máy lại báo ít hơn. Phép tính này ra bao nhiêu?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n476\n\nThe calculation converts decimal bytes into binary gigabytes. Integer formatting discards the fractional part.\n\nNhà sản xuất đếm 1 GB là một tỉ byte, còn nhiều hệ điều hành chia cho 1024 ba lần. Cùng một lượng byte nên con số nhỏ đi khoảng 7 phần trăm. Không ai lấy mất chỗ của bạn cả.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>476</pre><p>The calculation converts decimal bytes into binary gigabytes. Integer formatting discards the fractional part.</p>",
+      "solutionExplanationHtmlVi": "<pre>476</pre><p>Nhà sản xuất đếm 1 GB là một tỉ byte, còn nhiều hệ điều hành chia cho 1024 ba lần. Cùng một lượng byte nên con số nhỏ đi khoảng 7 phần trăm. Không ai lấy mất chỗ của bạn cả.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The box says 512 GB but the computer shows less. What does this give?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hộp ghi ổ 512 GB, máy lại báo ít hơn. Phép tính này ra bao nhiêu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>476</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>488</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>500</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>512</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The calculation converts decimal bytes into binary gigabytes. Integer formatting discards the fractional part.</p><p><i>VI: Nhà sản xuất đếm 1 GB là một tỉ byte, còn nhiều hệ điều hành chia cho 1024 ba lần. Cùng một lượng byte nên con số nhỏ đi khoảng 7 phần trăm. Không ai lấy mất chỗ của bạn cả.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.2 Which drive is an SSD, which one spins?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-21-2-may-nay-la-may-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An bought a used desktop and wants to install the system on the fast drive. An sends you <code>lsblk.txt</code>, the output of the Linux command that lists drives.</p><p>The <code>ROTA</code> column says whether the drive spins: <code>1</code> means yes (hard disk, slow), <code>0</code> means no (SSD, fast). The <code>TYPE</code> column says <code>disk</code> for a whole drive, <code>part</code> for a piece of one, and <code>loop</code> for a fake drive made by software.</p><p>Write to <code>o-nhanh.txt</code> the names of the <b>real drives</b> (<code>disk</code>) that are SSDs, one per line, for example:</p><pre>sdz</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An mua lại một máy bàn cũ và muốn cài hệ điều hành lên ổ nhanh. An gửi bạn <code>lsblk.txt</code>, kết quả của lệnh liệt kê ổ đĩa trên Linux.</p><p>Cột <code>ROTA</code> cho biết ổ có đĩa quay không: <code>1</code> là có (ổ cứng quay, chậm), <code>0</code> là không (SSD, nhanh). Cột <code>TYPE</code> ghi <code>disk</code> cho cả ổ, <code>part</code> cho một phần của ổ, <code>loop</code> cho ổ giả do phần mềm tạo.</p><p>Ghi vào <code>o-nhanh.txt</code> tên các <b>ổ thật</b> (<code>disk</code>) là SSD, mỗi dòng một tên, ví dụ:</p><pre>sdz</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look at the rotational flag and device type.|||Bạn cần hai điều kiện cùng lúc: cột 2 bằng `0` **và** cột 4 bằng `disk`.",
+        "Select nonrotating disks only.|||`awk '$2 == 0 && $4 == \"disk\" {print $1}' lsblk.txt`. Trong `awk`, `&&` nghĩa là cả hai vế phải đúng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-212-which-drive-is-an-ssd-which-one-spi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > lsblk.txt <<'EOF'\nNAME   ROTA   SIZE TYPE MODEL\nloop0     0  63.9M loop\nloop1     0  74.2M loop\nsda       1   1.8T disk DIA QUAY 2000\nsda1      1   1.8T part\nsdb       0 238.5G disk SSD CU 256\nsdb1      0 238.5G part\nnvme0n1   0 953.9G disk SSD MOI 1TB\nnvme0n1p1 0     1G part\nnvme0n1p2 0 952.9G part\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-212-which-drive-is-an-ssd-which-one-spi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s o-nhanh.txt ]; then echo \"Chưa có tệp o-nhanh.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < o-nhanh.txt | sed 's/[[:space:]]*$//' | grep -v '^$' | sort)\nif printf '%s\\n' \"$co\" | grep -q '^loop'; then echo \"Có ổ giả do phần mềm tạo (loop) lọt vào.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qx 'sda'; then echo \"sda có đĩa quay, không phải SSD. Xem lại ý nghĩa của ROTA.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qE 'p[0-9]$|sd[a-z][0-9]'; then echo \"Có một phần của ổ (part) lọt vào. Chỉ ghi tên cả ổ.\"; exit 1; fi\nif [ \"$co\" = 'nvme0n1\nsdb' ]; then exit 0; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" -lt 2 ]; then echo \"Máy này có nhiều hơn một ổ SSD.\"; exit 1; fi\necho \"Mỗi dòng chỉ ghi đúng tên ổ ở cột NAME, không kèm chữ khác.\"; exit 1\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Hai điều kiện: không quay và là cả ổ\nawk '$2 == 0 && $4 == \"disk\" {print $1}' lsblk.txt > o-nhanh.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rotational flag distinguishes the two drive types in this snapshot. Filtering by type excludes partitions.</p><pre>awk '$2 == 0 &amp;&amp; $4 == \"disk\" {print $1}' lsblk.txt &gt; o-nhanh.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>ROTA</code> viết tắt của \"rotational\", tức là có quay. An nên cài lên <code>nvme0n1</code>, ổ nhanh và rộng nhất, còn <code>sda</code> để chứa phim ảnh. Nhiều người nhìn số <code>1</code> tưởng là \"tốt\", ở đây lại ngược lại.</p><pre># Hai điều kiện: không quay và là cả ổ\nawk '$2 == 0 &amp;&amp; $4 == \"disk\" {print $1}' lsblk.txt &gt; o-nhanh.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.2 Sorting calendar dates",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "sort",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-21-2-may-nay-la-may-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '2026-10-13\\n2025-12-31\\n2026-02-28\\n' | sort | head -1</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '2026-10-13\\n2025-12-31\\n2026-02-28\\n' | sort | head -1</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.2 Sorting calendar dates\n\nAnswer in the answer panel (no code needed).\n\n1. Year-month-day dates sort like plain text. What does this print?Ngày viết kiểu năm-tháng-ngày xếp được như chữ. Lệnh này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n2025-12-31\n\nFixed-width year, month and day fields put the earliest date first in lexical order.\n\nKhi viết năm trước, tháng giữa, ngày sau, và đủ hai chữ số, thứ tự chữ cũng là thứ tự thời gian. Kiểu `31/12/2025` thì không được như vậy. Đó là lý do nhật ký máy hay dùng dạng này.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2025-12-31</pre><p>Fixed-width year, month and day fields put the earliest date first in lexical order.</p>",
+      "solutionExplanationHtmlVi": "<pre>2025-12-31</pre><p>Khi viết năm trước, tháng giữa, ngày sau, và đủ hai chữ số, thứ tự chữ cũng là thứ tự thời gian. Kiểu <code>31/12/2025</code> thì không được như vậy. Đó là lý do nhật ký máy hay dùng dạng này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Year-month-day dates sort like plain text. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ngày viết kiểu năm-tháng-ngày xếp được như chữ. Lệnh này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2026-02-28</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2025-12-31</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2026-10-13</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2025-10-13</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Fixed-width year, month and day fields put the earliest date first in lexical order.</p><p><i>VI: Khi viết năm trước, tháng giữa, ngày sau, và đủ hai chữ số, thứ tự chữ cũng là thứ tự thời gian. Kiểu <code>31/12/2025</code> thì không được như vậy. Đó là lý do nhật ký máy hay dùng dạng này.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.2 Which of five used batteries is still healthy",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sort",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-21-2-may-nay-la-may-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A club receives five used laptops. May needs to know which batteries must be replaced before tomorrow's class.</p><p>The file <code>pin.tsv</code> has one machine per line with three tab-separated columns: machine name, capacity <b>when new</b>, and <b>full charge today</b>. The first line holds column names.</p><p>Battery health = full charge today × 100 / when new, dropping the decimals. Verdict:</p><ul><li>above <code>80</code>: <code>tot</code></li><li>from <code>60</code> to <code>80</code>: <code>tam</code></li><li>below <code>60</code>: <code>thay</code></li></ul><p>Write one line per machine to <code>bao-cao.txt</code>, <b>weakest battery first</b>:</p><pre>may-vi-du|55|thay</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Câu lạc bộ được tặng năm laptop cũ. May cần biết máy nào phải thay pin trước buổi học ngày mai.</p><p>Tệp <code>pin.tsv</code> có mỗi máy một dòng, ba cột cách nhau bằng dấu tab: tên máy, dung lượng <b>lúc mới</b> và dung lượng <b>sạc đầy hiện nay</b>. Dòng đầu là tên cột.</p><p>Độ khoẻ của pin = sạc đầy hiện nay × 100 / lúc mới, bỏ phần lẻ. Kết luận:</p><ul><li>trên <code>80</code>: <code>tot</code></li><li>từ <code>60</code> tới <code>80</code>: <code>tam</code></li><li>dưới <code>60</code>: <code>thay</code></li></ul><p>Ghi vào <code>bao-cao.txt</code> mỗi máy một dòng, <b>pin yếu nhất lên đầu</b>:</p><pre>may-vi-du|55|thay</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare full charge today with the original capacity.|||`awk -F'\\t' 'NR > 1 { ... }' pin.tsv` bỏ dòng tên cột và tách theo tab. `int(x)` bỏ phần lẻ.",
+        "Truncate the percentage and sort on the second field.|||Tính `k = int($3 * 100 / $2)`, chọn chữ bằng `k > 80 ? \"tot\" : (k >= 60 ? \"tam\" : \"thay\")`, in ba phần cách bằng `|`. Rồi xếp: `sort -t'|' -k2,2n`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-212-which-of-five-used-batteries-is-sti.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'may\\tluc_moi\\tsac_day\\n' > pin.tsv\nprintf 'may-a\\t60000\\t49750\\n' >> pin.tsv\nprintf 'may b\\t50000\\t28900\\n' >> pin.tsv\nprintf 'may-c\\t45000\\t36000\\n' >> pin.tsv\nprintf 'may-d\\t70000\\t6300\\n' >> pin.tsv\nprintf 'may-e\\t57000\\t34250\\n' >> pin.tsv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-212-which-of-five-used-batteries-is-sti.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bao-cao.txt ]; then echo \"Chưa có tệp bao-cao.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < bao-cao.txt)\nif printf '%s\\n' \"$co\" | grep -q 'luc_moi\\|^may|'; then echo \"Dòng tên cột đã bị tính như một máy.\"; exit 1; fi\nif ! printf '%s\\n' \"$co\" | grep -q '^may b|'; then echo \"Thiếu máy tên \\\"may b\\\", hoặc tên bị cắt. Tên máy có thể chứa dấu cách.\"; exit 1; fi\nfor d in 'may-a|82|tot' 'may b|57|thay' 'may-c|80|tam' 'may-d|9|thay' 'may-e|60|tam'; do\n  ten=${d%%|*}; dong=$(printf '%s\\n' \"$co\" | grep \"^$ten|\")\n  if [ -z \"$dong\" ]; then echo \"Thiếu dòng của $ten.\"; exit 1; fi\n  if [ \"$dong\" != \"$d\" ]; then\n    if [ \"$(echo \"$dong\" | cut -d'|' -f2)\" != \"$(echo \"$d\" | cut -d'|' -f2)\" ]; then echo \"Độ khoẻ pin của $ten chưa đúng. Nhớ bỏ phần lẻ, không làm tròn lên.\"; else echo \"Kết luận cho $ten chưa đúng với mức trong đề.\"; fi\n    exit 1\n  fi\ndone\nif [ \"$(printf '%s\\n' \"$co\" | cut -d'|' -f2 | tr '\\n' ' ')\" != \"9 57 60 80 82 \" ]; then echo \"Đủ máy rồi, nhưng pin yếu nhất chưa nằm trên đầu.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -F'\\t' giữ nguyên tên có dấu cách; sort -n xếp theo số chứ không theo chữ\nawk -F'\\t' 'NR > 1 {\n  k = int($3 * 100 / $2)\n  print $1 \"|\" k \"|\" (k > 80 ? \"tot\" : (k >= 60 ? \"tam\" : \"thay\"))\n}' pin.tsv | sort -t'|' -k2,2n > bao-cao.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The ratio expresses remaining capacity. Apply the exercise’s thresholds to the integer result, including the boundary values.</p><pre>awk -F'\\t' 'NR &gt; 1 {\n  k = int($3 * 100 / $2)\n  print $1 \"|\" k \"|\" (k &gt; 80 ? \"tot\" : (k &gt;= 60 ? \"tam\" : \"thay\"))\n}' pin.tsv | sort -t'|' -k2,2n &gt; bao-cao.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Con số trên từng máy lấy từ <code>powercfg /batteryreport</code> ở Windows, mục pin trong System Information ở Mac, hoặc <code>upower -i</code> ở Linux. Đừng nhìn phần trăm ở góc màn hình: nó nói pin đang đầy bao nhiêu, không nói pin còn khoẻ bao nhiêu. Máy <code>may-d</code> có thể hiện 100 phần trăm khi cắm sạc, mà rút ra là tắt.</p><pre># -F'\\t' giữ nguyên tên có dấu cách; sort -n xếp theo số chứ không theo chữ\nawk -F'\\t' 'NR &gt; 1 {\n  k = int($3 * 100 / $2)\n  print $1 \"|\" k \"|\" (k &gt; 80 ? \"tot\" : (k &gt;= 60 ? \"tam\" : \"thay\"))\n}' pin.tsv | sort -t'|' -k2,2n &gt; bao-cao.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.2 Should we buy this used laptop?",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "jq",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-21-2-may-nay-la-may-gi"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A seller sends details of a few used laptops, one JSON file each in <code>may/</code>. The group is waiting for you to say which are worth buying, and why not otherwise.</p><p>Write <code>bai.sh</code> that takes a folder and prints one line per machine, <code>file name without .json|verdict</code>, in file-name order. Check each machine <b>from top to bottom</b> and stop at the first reason:</p><ol><li><code>khoa_chu_cu</code> is <code>true</code> (still locked to the previous owner's account): <code>khong: con khoa chu cu</code></li><li><code>quan_ly_boi</code> holds a name (belongs to a company or school): <code>khong: thuoc to chuc</code></li><li><code>het_ho_tro</code> (when the system stops getting fixes) is earlier than <code>2027-01-01</code>: <code>khong: het duoc va loi</code></li><li>Battery health below 60 percent: <code>mua, tru tien thay pin</code></li><li>Otherwise: <code>mua</code></li></ol><p>Battery health is <code>pin.sac_day * 100 / pin.luc_moi</code>. If any field is <b>missing from the file</b>, treat it as unknown and print <code>hoi lai nguoi ban</code> instead of guessing. <code>quan_ly_boi</code> being <code>null</code> means it belongs to nobody.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Người bán gửi thông tin mấy chiếc laptop cũ, mỗi máy một tệp JSON trong <code>may/</code>. Nhóm chờ bạn trả lời máy nào mua được, và nếu không thì vì sao.</p><p>Viết <code>bai.sh</code> nhận một thư mục, in mỗi máy một dòng <code>tên tệp bỏ .json|kết luận</code>, theo thứ tự tên tệp. Với mỗi máy, xét <b>từ trên xuống</b>, gặp lý do đầu tiên thì dừng:</p><ol><li><code>khoa_chu_cu</code> là <code>true</code> (máy còn khoá theo tài khoản chủ cũ): <code>khong: con khoa chu cu</code></li><li><code>quan_ly_boi</code> có tên (máy thuộc một công ty hay trường): <code>khong: thuoc to chuc</code></li><li><code>het_ho_tro</code> (ngày hệ điều hành hết được vá lỗi) sớm hơn <code>2027-01-01</code>: <code>khong: het duoc va loi</code></li><li>Độ khoẻ pin dưới 60 phần trăm: <code>mua, tru tien thay pin</code></li><li>Còn lại: <code>mua</code></li></ol><p>Độ khoẻ pin là <code>pin.sac_day * 100 / pin.luc_moi</code>. Nếu có mục nào <b>không có trong tệp</b>, coi như chưa biết và in <code>hoi lai nguoi ban</code> thay vì đoán. Riêng <code>quan_ly_boi</code> là <code>null</code> nghĩa là không thuộc ai.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check for missing properties before evaluating their values.|||Xét thiếu mục trước tiên: `has(\"khoa_chu_cu\") and has(\"quan_ly_boi\") and ...`. Hỏi `.khoa_chu_cu` thôi thì mục thiếu cũng trả `null`, trông như không có gì đáng ngại.",
+        "Use ordered conditions and compare the dates as fixed-width strings.|||Một biểu thức `jq -r 'if ... then \"...\" elif ... then \"...\" else \"mua\" end'` là đủ. Ngày dạng `2026-10-13` so được thẳng như chữ bằng dấu `<`. Dùng vòng `for f in \"$1\"/*.json` và `basename \"$f\" .json`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-212-should-we-buy-this-used-laptop.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir may\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2029-10-09\",\"pin\":{\"luc_moi\":50000,\"sac_day\":43000}}' > may/may-1.json\necho '{\"khoa_chu_cu\":true,\"quan_ly_boi\":null,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":50000,\"sac_day\":49000}}' > may/may-2.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":\"Cong ty Vi Du\",\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":50000,\"sac_day\":49000}}' > may/may-3.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2025-10-14\",\"pin\":{\"luc_moi\":50000,\"sac_day\":20000}}' > may/may-4.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2028-06-30\",\"pin\":{\"luc_moi\":57000,\"sac_day\":31000}}' > may/may-5.json\necho '{\"quan_ly_boi\":null,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":57000,\"sac_day\":55000}}' > may/may-6.json\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-212-should-we-buy-this-used-laptop.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nso() {\n  ra=$(bash bai.sh \"$1\" 2>/dev/null)\n  if [ -z \"$ra\" ]; then echo \"$3: bai.sh không in ra gì.\"; exit 1; fi\n  if [ \"$ra\" = \"$2\" ]; then return; fi\n  printf '%s\\n' \"$2\" | while IFS='|' read -r ten kl; do\n    co=$(printf '%s\\n' \"$ra\" | grep \"^$ten|\" | cut -d'|' -f2)\n    if [ \"$co\" != \"$kl\" ]; then echo \"$3: kết luận cho $ten chưa đúng, script đang in [${co:-không có dòng này}].\"; exit 1; fi\n  done || exit 1\n  echo \"$3: có dòng thừa, hoặc thứ tự dòng chưa theo tên tệp.\"; exit 1\n}\nso may 'may-1|mua\nmay-2|khong: con khoa chu cu\nmay-3|khong: thuoc to chuc\nmay-4|khong: het duoc va loi\nmay-5|mua, tru tien thay pin\nmay-6|hoi lai nguoi ban' \"Thư mục may\"\ndon_dep() { rm -f '.kiem-may/a 1.json' .kiem-may/b.json .kiem-may/c.json .kiem-may/d.json; rmdir .kiem-may; }\nmkdir -p .kiem-may && trap don_dep EXIT\necho '{\"khoa_chu_cu\":true,\"quan_ly_boi\":\"Truong Vi Du\",\"het_ho_tro\":\"2020-01-01\",\"pin\":{\"luc_moi\":10,\"sac_day\":1}}' > '.kiem-may/a 1.json'\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2027-01-01\",\"pin\":{\"luc_moi\":50000,\"sac_day\":30000}}' > .kiem-may/b.json\necho '{\"khoa_chu_cu\":false,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":10,\"sac_day\":9}}' > .kiem-may/c.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":10}}' > .kiem-may/d.json\nso .kiem-may 'a 1|khong: con khoa chu cu\nb|mua\nc|hoi lai nguoi ban\nd|hoi lai nguoi ban' \"Bộ thử khác\"\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# has() phân biệt \"không có mục này\" với \"có, nhưng là null\"\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nfor f in \"$1\"/*.json; do\n  kl=$(jq -r '\n    if (has(\"khoa_chu_cu\") and has(\"quan_ly_boi\") and has(\"het_ho_tro\") and has(\"pin\")\n        and (.pin | has(\"luc_moi\") and has(\"sac_day\"))) | not then \"hoi lai nguoi ban\"\n    elif .khoa_chu_cu then \"khong: con khoa chu cu\"\n    elif .quan_ly_boi != null then \"khong: thuoc to chuc\"\n    elif .het_ho_tro < \"2027-01-01\" then \"khong: het duoc va loi\"\n    elif .pin.sac_day * 100 / .pin.luc_moi < 60 then \"mua, tru tien thay pin\"\n    else \"mua\" end' \"$f\")\n  echo \"$(basename \"$f\" .json)|$kl\"\ndone\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A missing field differs from an explicit null. The decision follows the first applicable condition, with ownership and support checks before battery cost.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nfor f in \"$1\"/*.json; do\n  kl=$(jq -r '\n    if (has(\"khoa_chu_cu\") and has(\"quan_ly_boi\") and has(\"het_ho_tro\") and has(\"pin\")\n        and (.pin | has(\"luc_moi\") and has(\"sac_day\"))) | not then \"hoi lai nguoi ban\"\n    elif .khoa_chu_cu then \"khong: con khoa chu cu\"\n    elif .quan_ly_boi != null then \"khong: thuoc to chuc\"\n    elif .het_ho_tro &lt; \"2027-01-01\" then \"khong: het duoc va loi\"\n    elif .pin.sac_day * 100 / .pin.luc_moi &lt; 60 then \"mua, tru tien thay pin\"\n    else \"mua\" end' \"$f\")\n  echo \"$(basename \"$f\" .json)|$kl\"\ndone\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Khoá theo tài khoản và máy thuộc tổ chức đứng trên cùng, vì hai thứ đó không tiền nào sửa được: máy có thể bị khoá lại bất cứ lúc nào. Pin yếu chỉ là chuyện tiền, nên nằm cuối. Quan trọng nhất là \"không biết\" khác với \"ổn\": người bán không nói về khoá thì hãy hỏi, đừng tự điền câu trả lời đẹp.</p><pre># has() phân biệt \"không có mục này\" với \"có, nhưng là null\"\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nfor f in \"$1\"/*.json; do\n  kl=$(jq -r '\n    if (has(\"khoa_chu_cu\") and has(\"quan_ly_boi\") and has(\"het_ho_tro\") and has(\"pin\")\n        and (.pin | has(\"luc_moi\") and has(\"sac_day\"))) | not then \"hoi lai nguoi ban\"\n    elif .khoa_chu_cu then \"khong: con khoa chu cu\"\n    elif .quan_ly_boi != null then \"khong: thuoc to chuc\"\n    elif .het_ho_tro &lt; \"2027-01-01\" then \"khong: het duoc va loi\"\n    elif .pin.sac_day * 100 / .pin.luc_moi &lt; 60 then \"mua, tru tien thay pin\"\n    else \"mua\" end' \"$f\")\n  echo \"$(basename \"$f\" .json)|$kl\"\ndone\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

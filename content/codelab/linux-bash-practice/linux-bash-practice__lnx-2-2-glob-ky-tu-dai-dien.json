@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-2-2-glob-ky-tu-dai-dien",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-2-2-glob-ky-tu-dai-dien"
+  },
+  "exercises": [
+    {
+      "title": "Linux 2.2 Three filename patterns",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "touch",
+        "echo",
+        "globbing",
+        "formatted output"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>touch log2.txt log10.txt logA.txt\necho log*.txt\necho log?.txt\necho log[0-9].txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>touch log2.txt log10.txt logA.txt\necho log*.txt\necho log?.txt\necho log[0-9].txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.2 Three filename patterns\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print when run in an empty directory?Đoạn lệnh sau (chạy trong thư mục trống) sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nlog10.txt log2.txt logA.txt\nlog2.txt logA.txt\nlog2.txt\n\nThe star accepts any length, ? accepts one character and [0-9] accepts one digit. The names are printed in lexical order.\n\nShell sắp xếp kết quả glob theo thứ tự từ điển (lexicographic), không phải giá trị số, nên `log10.txt` đứng trước `log2.txt` (ký tự `1` đứng trước `2`). Ở dòng thứ hai, `?` khớp đúng một ký tự bất kỳ nên chọn `log2.txt` và `logA.txt` (bỏ `log10.txt` vì có hai ký tự `10`). Ở dòng thứ ba, `[0-9]` chỉ khớp đúng một chữ số nên chỉ còn `log2.txt`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>log10.txt log2.txt logA.txt\nlog2.txt logA.txt\nlog2.txt</pre><p>The star accepts any length, ? accepts one character and [0-9] accepts one digit. The names are printed in lexical order.</p>",
+      "solutionExplanationHtmlVi": "<pre>log10.txt log2.txt logA.txt\nlog2.txt logA.txt\nlog2.txt</pre><p>Shell sắp xếp kết quả glob theo thứ tự từ điển (lexicographic), không phải giá trị số, nên <code>log10.txt</code> đứng trước <code>log2.txt</code> (ký tự <code>1</code> đứng trước <code>2</code>). Ở dòng thứ hai, <code>?</code> khớp đúng một ký tự bất kỳ nên chọn <code>log2.txt</code> và <code>logA.txt</code> (bỏ <code>log10.txt</code> vì có hai ký tự <code>10</code>). Ở dòng thứ ba, <code>[0-9]</code> chỉ khớp đúng một chữ số nên chỉ còn <code>log2.txt</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print when run in an empty directory?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (chạy trong thư mục trống) sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>log10.txt log2.txt logA.txt\nlog2.txt logA.txt\nlog2.txt</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>log10.txt log2.txt logA.txt\nlog10.txt log2.txt logA.txt\nlog2.txt</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>log10.txt log2.txt logA.txt\nlog2.txt\nlog2.txt log10.txt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>log2.txt log10.txt logA.txt\nlog2.txt logA.txt\nlog2.txt</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The star accepts any length, ? accepts one character and [0-9] accepts one digit. The names are printed in lexical order.</p><p><i>VI: Shell sắp xếp kết quả glob theo thứ tự từ điển (lexicographic), không phải giá trị số, nên <code>log10.txt</code> đứng trước <code>log2.txt</code> (ký tự <code>1</code> đứng trước <code>2</code>). Ở dòng thứ hai, <code>?</code> khớp đúng một ký tự bất kỳ nên chọn <code>log2.txt</code> và <code>logA.txt</code> (bỏ <code>log10.txt</code> vì có hai ký tự <code>10</code>). Ở dòng thứ ba, <code>[0-9]</code> chỉ khớp đúng một chữ số nên chỉ còn <code>log2.txt</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.2 Select single-digit numbered photos with a glob",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "mv",
+        "file paths",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The event photos directory already contains <code>anh1.jpg</code>, <code>anh2.jpg</code>, <code>anh9.jpg</code>, <code>anh10.jpg</code>, <code>anhA.jpg</code>, <code>anhB.jpg</code>, <code>anh.jpg</code>, <code>banner.png</code>, and a destination directory <code>chon/</code>.</p><p>Use <b>one <code>mv</code> command</b> with a glob pattern to move only the three single-digit numbered photos (<code>anh1.jpg</code>, <code>anh2.jpg</code>, <code>anh9.jpg</code>) into <code>chon/</code>. Leave all other files in the current directory.</p><p>Safety tip: preview your pattern with <code>echo</code> first to verify that the shell expands it to the exact three files before running <code>mv</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục ảnh sự kiện hiện có sẵn các tệp <code>anh1.jpg</code>, <code>anh2.jpg</code>, <code>anh9.jpg</code>, <code>anh10.jpg</code>, <code>anhA.jpg</code>, <code>anhB.jpg</code>, <code>anh.jpg</code>, <code>banner.png</code> và một thư mục đích là <code>chon/</code>.</p><p>Hãy dùng <b>một lệnh <code>mv</code></b> kết hợp ký tự đại diện (glob) để chuyển đúng ba ảnh đánh số một chữ số (<code>anh1.jpg</code>, <code>anh2.jpg</code>, <code>anh9.jpg</code>) vào <code>chon/</code>. Giữ nguyên các tệp còn lại ở thư mục hiện tại.</p><p>Mẹo an toàn: thử chạy <code>echo</code> với mẫu của bạn trước để xem shell khai triển ra đúng 3 tệp chưa rồi mới chạy <code>mv</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "A question mark also matches letters. Use a bracket range for exactly one digit.|||Ký tự `?` khớp bất kỳ một ký tự nào (kể cả chữ cái `A`, `B`). Để chỉ khớp đúng một chữ số, hãy dùng dấu ngoặc vuông với khoảng ký tự hoặc lớp POSIX.",
+        "Preview with echo anh[0-9].jpg before moving the matches into chon/.|||Thử `echo anh[0-9].jpg` (hoặc `echo anh[[:digit:]].jpg`) để kiểm tra trước, rồi thay `echo` bằng `mv ... chon/`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-22-select-single-digit-numbered-photos-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir chon\ntouch anh1.jpg anh2.jpg anh9.jpg anh10.jpg anhA.jpg anhB.jpg anh.jpg banner.png\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-22-select-single-digit-numbered-photos-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nfor f in anh1.jpg anh2.jpg anh9.jpg; do\n  if [ ! -f \"chon/$f\" ]; then\n    echo \"Thiếu tệp $f trong thư mục chon/.\"\n    loi=1\n  fi\n  if [ -e \"$f\" ]; then\n    echo \"Tệp $f vẫn còn ở thư mục hiện tại thay vì được chuyển đi.\"\n    loi=1\n  fi\ndone\nfor f in anh10.jpg anhA.jpg anhB.jpg anh.jpg banner.png; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp $f cần giữ nguyên ở thư mục hiện tại nhưng đã bị chuyển hoặc xoá.\"\n    loi=1\n  fi\n  if [ -e \"chon/$f\" ]; then\n    echo \"Tệp $f không phải ảnh đánh số một chữ số nhưng lại nằm trong chon/.\"\n    loi=1\n  fi\ndone\ndem=$(ls -A chon 2>/dev/null | wc -l | tr -d ' ')\nif [ \"$dem\" != \"3\" ]; then\n  echo \"Thư mục chon/ phải chứa đúng 3 tệp, hiện có $dem tệp.\"\n  loi=1\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# [0-9] chỉ khớp đúng một chữ số, bỏ qua chữ cái (anhA, anhB) và hai chữ số (anh10)\nmv anh[0-9].jpg chon/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The digit class selects anh1.jpg, anh2.jpg and anh9.jpg. A question mark also catches letters and a star accepts missing or multiple digits.</p><pre>mv anh[0-9].jpg chon/</pre>",
+      "solutionExplanationHtmlVi": "<p><code>[0-9]</code> (hoặc lớp POSIX <code>[[:digit:]]</code>) khớp đúng <b>một chữ số</b>, nên <code>anh[0-9].jpg</code> chỉ mở rộng thành <code>anh1.jpg anh2.jpg anh9.jpg</code>. Lỗi phổ biến là dùng <code>?</code> (khớp luôn <code>anhA.jpg</code>, <code>anhB.jpg</code>) hoặc <code>*</code> (khớp cả <code>anh.jpg</code> và <code>anh10.jpg</code>). Chạy thử bằng <code>echo</code> trước giúp thấy ngay sai sót trước khi <code>mv</code> chạm vào tệp.</p><pre># [0-9] chỉ khớp đúng một chữ số, bỏ qua chữ cái (anhA, anhB) và hai chữ số (anh10)\nmv anh[0-9].jpg chon/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.2 Brace expansion and nullglob",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "shopt",
+        "globbing",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo {a,b}.txt\necho *.txt\nshopt -s nullglob\necho \"sau:\" *.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo {a,b}.txt\necho *.txt\nshopt -s nullglob\necho \"sau:\" *.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.2 Brace expansion and nullglob\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print when run in a completely empty directory in bash?Đoạn lệnh sau chạy trong một thư mục hoàn toàn trống bằng bash sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\na.txt b.txt\n*.txt\nsau:\n\nBrace expansion generates two names without checking the disk. An unmatched glob normally stays literal, but nullglob removes it entirely.\n\nNgoặc nhọn `{a,b}.txt` là phép sinh chuỗi thuần tuý, không đọc đĩa và cũng không tạo tệp, nên dòng đầu in `a.txt b.txt`. Dòng thứ hai dùng glob `*.txt` trong thư mục trống: mặc định trong bash, glob không khớp gì sẽ được giữ nguyên văn thành `*.txt`. Sau khi bật `shopt -s nullglob`, `*.txt` không khớp gì sẽ biến mất hẳn (0 tham số), nên dòng cuối chỉ in `sau:`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>a.txt b.txt\n*.txt\nsau:</pre><p>Brace expansion generates two names without checking the disk. An unmatched glob normally stays literal, but nullglob removes it entirely.</p>",
+      "solutionExplanationHtmlVi": "<pre>a.txt b.txt\n*.txt\nsau:</pre><p>Ngoặc nhọn <code>{a,b}.txt</code> là phép sinh chuỗi thuần tuý, không đọc đĩa và cũng không tạo tệp, nên dòng đầu in <code>a.txt b.txt</code>. Dòng thứ hai dùng glob <code>*.txt</code> trong thư mục trống: mặc định trong bash, glob không khớp gì sẽ được giữ nguyên văn thành <code>*.txt</code>. Sau khi bật <code>shopt -s nullglob</code>, <code>*.txt</code> không khớp gì sẽ biến mất hẳn (0 tham số), nên dòng cuối chỉ in <code>sau:</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print when run in a completely empty directory in bash?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chạy trong một thư mục hoàn toàn trống bằng bash sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a.txt b.txt\n*.txt\nsau:</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>{a,b}.txt\n*.txt\nsau:</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>a.txt b.txt\n\nsau:</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>a.txt b.txt\na.txt b.txt\nsau: a.txt b.txt</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Brace expansion generates two names without checking the disk. An unmatched glob normally stays literal, but nullglob removes it entirely.</p><p><i>VI: Ngoặc nhọn <code>{a,b}.txt</code> là phép sinh chuỗi thuần tuý, không đọc đĩa và cũng không tạo tệp, nên dòng đầu in <code>a.txt b.txt</code>. Dòng thứ hai dùng glob <code>*.txt</code> trong thư mục trống: mặc định trong bash, glob không khớp gì sẽ được giữ nguyên văn thành <code>*.txt</code>. Sau khi bật <code>shopt -s nullglob</code>, <code>*.txt</code> không khớp gì sẽ biến mất hẳn (0 tham số), nên dòng cuối chỉ in <code>sau:</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.2 Create the LabFlow directory tree with brace expansion",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "directory creation",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You need to scaffold the directory layout for the <b>LabFlow</b> group project with two services (<code>api</code> and <code>web</code>), each containing three subdirectories (<code>src</code>, <code>docs</code>, <code>tests</code>).</p><p>Use <b>one <code>mkdir -p</code> command</b> with brace expansion to create all 6 paths inside the current directory:</p><ul><li><code>labflow/api/src</code></li><li><code>labflow/api/docs</code></li><li><code>labflow/api/tests</code></li><li><code>labflow/web/src</code></li><li><code>labflow/web/docs</code></li><li><code>labflow/web/tests</code></li></ul><p>Do not create extra directories or directories containing literal <code>{</code> or <code>}</code> characters.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn cần khởi tạo khung thư mục cho đồ án nhóm <b>LabFlow</b> gồm hai dịch vụ <code>api</code> và <code>web</code>, mỗi dịch vụ đều có ba thư mục con <code>src</code>, <code>docs</code>, <code>tests</code>.</p><p>Dùng <b>một lệnh <code>mkdir -p</code></b> kết hợp khai triển ngoặc nhọn (brace expansion) để tạo đủ 6 đường dẫn sau trong thư mục hiện tại:</p><ul><li><code>labflow/api/src</code></li><li><code>labflow/api/docs</code></li><li><code>labflow/api/tests</code></li><li><code>labflow/web/src</code></li><li><code>labflow/web/docs</code></li><li><code>labflow/web/tests</code></li></ul><p>Không tạo thêm thư mục thừa hoặc thư mục có ký tự <code>{</code> <code>}</code> trong tên.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Brace expansion generates text before directories exist. Combine two brace groups.|||Ngoặc nhọn `{a,b}` sinh ra chuỗi văn bản ngay cả khi thư mục chưa tồn tại trên đĩa, và bạn có thể ghép hai cặp ngoặc nhọn trong cùng một đường dẫn.",
+        "Preview echo labflow/{api,web}/{src,docs,tests} without quotes before using mkdir -p.|||Không đặt đường dẫn chứa `{...}` trong dấu nháy; thử xem trước bằng `echo labflow/{api,web}/{src,docs,tests}` trước khi chạy `mkdir -p`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-22-create-the-labflow-directory-tree-wi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-22-create-the-labflow-directory-tree-wi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nfor d in labflow/api/src labflow/api/docs labflow/api/tests labflow/web/src labflow/web/docs labflow/web/tests; do\n  if [ ! -d \"$d\" ]; then\n    echo \"Thiếu thư mục $d.\"\n    loi=1\n  fi\ndone\nif [ -d \"labflow\" ]; then\n  thua=$(find labflow -name '*{*' -o -name '*}*' | wc -l | tr -d ' ')\n  if [ \"$thua\" != \"0\" ]; then\n    echo \"Có thư mục chứa ký tự ngoặc nhọn nguyên văn do shell chưa khai triển.\"\n    loi=1\n  fi\n  tong=$(find labflow -mindepth 1 -type d | wc -l | tr -d ' ')\n  if [ \"$tong\" != \"8\" ]; then\n    echo \"Cây thư mục labflow/ phải có đúng 8 thư mục con (2 dịch vụ và 6 thư mục con), hiện có $tong.\"\n    loi=1\n  fi\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Ngoặc nhọn sinh cả 6 tổ hợp đường dẫn trước khi mkdir -p chạy\nmkdir -p labflow/{api,web}/{src,docs,tests}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash generates paths without reading the disk. Quoting braces would create literal names containing braces.</p><pre>mkdir -p labflow/{api,web}/{src,docs,tests}</pre>",
+      "solutionExplanationHtmlVi": "<p>Khai triển ngoặc nhọn (brace expansion) chỉ tạo văn bản chứ không đọc đĩa, nên nó là công cụ phù hợp để <b>tạo</b> nhiều thư mục hoặc tệp mới. Nếu bọc <code>{...}</code> trong dấu nháy kép hoặc nháy đơn, shell sẽ không khai triển mà tạo thư mục có tên chứa đúng dấu <code>{</code> và <code>}</code>.</p><pre># Ngoặc nhọn sinh cả 6 tổ hợp đường dẫn trước khi mkdir -p chạy\nmkdir -p labflow/{api,web}/{src,docs,tests}</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.2 Quoted patterns and dotfiles",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "touch",
+        "echo",
+        "shopt",
+        "globbing"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>touch .env ghi.log web.log\necho *\necho \"*.log\"\nshopt -s dotglob\necho *</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>touch .env ghi.log web.log\necho *\necho \"*.log\"\nshopt -s dotglob\necho *</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.2 Quoted patterns and dotfiles\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print when run in an empty directory?Đoạn lệnh sau (chạy trong thư mục trống) sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nghi.log web.log\n*.log\n.env ghi.log web.log\n\nThe first star skips .env. Quotes keep *.log literal. With dotglob enabled the final star also includes .env.\n\nMặc định `*` bỏ qua tệp ẩn `.env`, nên dòng đầu chỉ in `ghi.log web.log`. Ở dòng thứ hai, dấu nháy kép ngăn shell khai triển glob (khác với biến), nên `echo` nhận nguyên chuỗi `*.log`. Sau khi bật `shopt -s dotglob`, `*` bao gồm thêm tệp ẩn `.env` nhưng không bao giờ gồm `.` và `..`, nên dòng cuối in `.env ghi.log web.log`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>ghi.log web.log\n*.log\n.env ghi.log web.log</pre><p>The first star skips .env. Quotes keep *.log literal. With dotglob enabled the final star also includes .env.</p>",
+      "solutionExplanationHtmlVi": "<pre>ghi.log web.log\n*.log\n.env ghi.log web.log</pre><p>Mặc định <code>*</code> bỏ qua tệp ẩn <code>.env</code>, nên dòng đầu chỉ in <code>ghi.log web.log</code>. Ở dòng thứ hai, dấu nháy kép ngăn shell khai triển glob (khác với biến), nên <code>echo</code> nhận nguyên chuỗi <code>*.log</code>. Sau khi bật <code>shopt -s dotglob</code>, <code>*</code> bao gồm thêm tệp ẩn <code>.env</code> nhưng không bao giờ gồm <code>.</code> và <code>..</code>, nên dòng cuối in <code>.env ghi.log web.log</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print when run in an empty directory?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (chạy trong thư mục trống) sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ghi.log web.log\n*.log\n. .. .env ghi.log web.log</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>ghi.log web.log\n*.log\n.env ghi.log web.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>.env ghi.log web.log\n*.log\n.env ghi.log web.log</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>ghi.log web.log\nghi.log web.log\n.env ghi.log web.log</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first star skips .env. Quotes keep *.log literal. With dotglob enabled the final star also includes .env.</p><p><i>VI: Mặc định <code>*</code> bỏ qua tệp ẩn <code>.env</code>, nên dòng đầu chỉ in <code>ghi.log web.log</code>. Ở dòng thứ hai, dấu nháy kép ngăn shell khai triển glob (khác với biến), nên <code>echo</code> nhận nguyên chuỗi <code>*.log</code>. Sau khi bật <code>shopt -s dotglob</code>, <code>*</code> bao gồm thêm tệp ẩn <code>.env</code> nhưng không bao giờ gồm <code>.</code> và <code>..</code>, nên dòng cuối in <code>.env ghi.log web.log</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.2 Back up web server dotfiles safely",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "bash",
+        "cp",
+        "ls",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server configuration directory contains dotfiles <code>.env</code>, <code>.htaccess</code>, <code>.nginx-cache</code>, regular files <code>index.html</code>, <code>style.css</code>, <code>README.md</code>, and an empty directory <code>sao-luu/</code>.</p><p>Complete two steps:</p><ol><li>Copy <b>only the dotfiles</b> (names starting with <code>.</code>) into <code>sao-luu/</code>, keeping the original files in the current directory, without copying regular files and without touching <code>.</code> or <code>..</code>.</li><li>Write the list of filenames now inside <code>sao-luu/</code> to <code>ket-qua.txt</code>, one filename per line (excluding <code>.</code> and <code>..</code>).</li></ol><p>Reminder: append <code>&gt; ket-qua.txt</code> to the end of your command to save its output to the file (for example, <code>ls -A sao-luu &gt; ket-qua.txt</code>).</p><p>Expected format of <code>ket-qua.txt</code>:</p><pre>.env\n.htaccess\n.nginx-cache</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục cấu hình máy chủ web hiện có các tệp ẩn <code>.env</code>, <code>.htaccess</code>, <code>.nginx-cache</code>, các tệp thường <code>index.html</code>, <code>style.css</code>, <code>README.md</code>, và một thư mục trống <code>sao-luu/</code>.</p><p>Hãy làm hai việc sau:</p><ol><li>Chép <b>chỉ các tệp ẩn</b> (tên bắt đầu bằng dấu <code>.</code>) vào thư mục <code>sao-luu/</code>, giữ nguyên tệp gốc ở thư mục hiện tại, không chép tệp thường và không đụng tới <code>.</code> hay <code>..</code>.</li><li>Ghi danh sách tên các tệp hiện có trong <code>sao-luu/</code> vào <code>ket-qua.txt</code>, mỗi tên tệp một dòng (không gồm <code>.</code> và <code>..</code>).</li></ol><p>Nhắc lại: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để ghi kết quả vào tệp (ví dụ <code>ls -A sao-luu &gt; ket-qua.txt</code>).</p><p>Ví dụ định dạng của <code>ket-qua.txt</code>:</p><pre>.env\n.htaccess\n.nginx-cache</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "A star skips hidden files. On older Bash, .* can also match . and .. .|||Glob `*` mặc định bỏ qua tệp ẩn (dotfile). Còn `.*` trên bash cũ (như bash 3.2 trên Mac) lại khớp cả `.` và `..`.",
+        "Use .[!.]* for these dotfiles, then save ls -A sao-luu > ket-qua.txt.|||Dùng mẫu phủ định ký tự thứ hai `.[!.]*` để khớp mọi tệp ẩn an toàn trên cả Mac lẫn Linux, rồi dùng `ls -A sao-luu > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-22-back-up-web-server-dotfiles-safely.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir sao-luu\nprintf 'PORT=8080\\n' > .env\nprintf 'Options -Indexes\\n' > .htaccess\nprintf 'cache=on\\n' > .nginx-cache\nprintf '<h1>Home</h1>\\n' > index.html\nprintf 'body {}\\n' > style.css\nprintf '# Web\\n' > README.md\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-22-back-up-web-server-dotfiles-safely.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nfor f in .env .htaccess .nginx-cache; do\n  if [ ! -f \"sao-luu/$f\" ]; then\n    echo \"Thiếu tệp ẩn $f trong thư mục sao-luu/.\"\n    loi=1\n  fi\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp gốc $f bị mất; cần chép chứ không di chuyển.\"\n    loi=1\n  fi\ndone\nfor f in index.html style.css README.md; do\n  if [ -e \"sao-luu/$f\" ]; then\n    echo \"Tệp thường $f không được phép có trong sao-luu/.\"\n    loi=1\n  fi\ndone\ndem=$(ls -A sao-luu 2>/dev/null | wc -l | tr -d ' ')\nif [ \"$dem\" != \"3\" ]; then\n  echo \"Thư mục sao-luu/ phải có đúng 3 tệp ẩn, hiện có $dem mục.\"\n  loi=1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  loi=1\nelse\n  dong=$(wc -l < ket-qua.txt | tr -d ' ')\n  if [ \"$dong\" != \"3\" ]; then\n    echo \"Tệp ket-qua.txt phải có đúng 3 dòng, hiện có $dong dòng.\"\n    loi=1\n  fi\n  for f in .env .htaccess .nginx-cache; do\n    if ! grep -Fx -- \"$f\" ket-qua.txt >/dev/null 2>&1; then\n      echo \"Tệp ket-qua.txt thiếu dòng $f.\"\n      loi=1\n    fi\n  done\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# .[!.]* khớp các tệp bắt đầu bằng dấu chấm và tránh . cùng .. trên mọi phiên bản bash\ncp .[!.]* sao-luu/\n# ls -A liệt kê cả tệp ẩn nhưng bỏ qua . và ..\nls -A sao-luu > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The leading dot must be explicit. Excluding a second dot avoids the special directories in this dataset. ls -A includes hidden entries without . and .. .</p><pre>cp .[!.]* sao-luu/\nls -A sao-luu &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu chấm đứng đầu tên tệp phải được khớp tường minh, nên <code>*</code> và <code>*.*</code> đều bỏ qua tệp ẩn. Dùng <code>.[!.]*</code> bảo đảm khớp các tệp ẩn thực sự mà không dính <code>.</code> và <code>..</code> ngay cả trên bash 3.2 (macOS). Lệnh <code>ls -A</code> liệt kê đầy đủ tệp ẩn mà không kèm <code>.</code> và <code>..</code>, nên phù hợp để ghi danh sách vào <code>ket-qua.txt</code>.</p><pre># .[!.]* khớp các tệp bắt đầu bằng dấu chấm và tránh . cùng .. trên mọi phiên bản bash\ncp .[!.]* sao-luu/\n# ls -A liệt kê cả tệp ẩn nhưng bỏ qua . và ..\nls -A sao-luu &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.2 Clean order logs with extglob",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "bash",
+        "shopt",
+        "rm",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-log directory currently contains <code>don-01.log</code>, <code>don-02.log</code>, <code>don-03.tmp</code>, <code>tam-1.bak</code>, <code>tam-2.bak</code>, <code>bao-cao.csv</code>, <code>tom-tat.md</code>, and the dotfile <code>.env</code>.</p><p>Enable <code>extglob</code> (<code>shopt -s extglob</code>), then use a negated pattern <code>!(...)</code> with <code>rm</code> to delete all regular files <b>except</b> <code>.csv</code> and <code>.md</code> files. Keep the dotfile <code>.env</code> intact.</p><p>Note: run <code>shopt -s extglob</code> on an earlier line before using <code>!(...)</code>, and preview with <code>echo</code> before running <code>rm</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục xử lý log đơn hàng hiện có các tệp: <code>don-01.log</code>, <code>don-02.log</code>, <code>don-03.tmp</code>, <code>tam-1.bak</code>, <code>tam-2.bak</code>, <code>bao-cao.csv</code>, <code>tom-tat.md</code>, và tệp ẩn <code>.env</code>.</p><p>Hãy bật <code>extglob</code> (<code>shopt -s extglob</code>), rồi dùng mẫu phủ định <code>!(...)</code> với <code>rm</code> để xoá toàn bộ các tệp thường <b>ngoại trừ</b> tệp <code>.csv</code> và <code>.md</code>. Tệp ẩn <code>.env</code> phải còn nguyên.</p><p>Lưu ý: bật <code>shopt -s extglob</code> ở một dòng riêng trước khi chạy lệnh có <code>!(...)</code>, và nên kiểm tra trước bằng <code>echo</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Separate extglob alternatives with a vertical bar inside !(...).|||Trong `extglob`, các lựa chọn bên trong `!(...)` được ngăn cách bằng dấu `|`.",
+        "Run shopt -s extglob on its own line. Preview echo !(*.csv|*.md) before replacing echo with rm.|||Chạy `shopt -s extglob` ở dòng đầu, rồi dòng tiếp theo kiểm tra bằng `echo !(*.csv|*.md)` trước khi đổi `echo` thành `rm`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-22-clean-order-logs-with-extglob.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ntouch don-01.log don-02.log don-03.tmp tam-1.bak tam-2.bak bao-cao.csv tom-tat.md .env\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-22-clean-order-logs-with-extglob.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nfor f in bao-cao.csv tom-tat.md .env; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp $f cần giữ lại nhưng đã bị xoá.\"\n    loi=1\n  fi\ndone\nfor f in don-01.log don-02.log don-03.tmp tam-1.bak tam-2.bak; do\n  if [ -e \"$f\" ]; then\n    echo \"Tệp rác $f vẫn chưa được xoá.\"\n    loi=1\n  fi\ndone\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bật extglob ở một dòng riêng để bash hiểu cú pháp !(...) ở dòng kế tiếp\nshopt -s extglob\n# Xoá mọi tệp thường trừ .csv và .md; .env tự động được giữ lại vì dotglob đang tắt\nrm !(*.csv|*.md)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash parses the whole line before execution. Enable extglob on an earlier line. The negated pattern excludes CSV and Markdown files, while default dotglob settings protect .env.</p><pre>shopt -s extglob\nrm !(*.csv|*.md)</pre>",
+      "solutionExplanationHtmlVi": "<p><code>shopt -s extglob</code> phải chạy trên dòng trước vì bash phân tích cú pháp cả dòng trước khi thực thi. Mẫu <code>!(*.csv|*.md)</code> khớp mọi tệp thường không kết thúc bằng <code>.csv</code> hoặc <code>.md</code>, đồng thời vẫn bỏ qua tệp ẩn <code>.env</code> chừng nào <code>dotglob</code> chưa bật. Lỗi hay gặp là viết chung <code>shopt -s extglob; rm !(...)</code> trên cùng một dòng (gây lỗi cú pháp) hoặc quên một đuôi tệp trong dấu ngoặc.</p><pre># Bật extglob ở một dòng riêng để bash hiểu cú pháp !(...) ở dòng kế tiếp\nshopt -s extglob\n# Xoá mọi tệp thường trừ .csv và .md; .env tự động được giữ lại vì dotglob đang tắt\nrm !(*.csv|*.md)</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.2 List nested .ts files in LabFlow with globstar",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "bash",
+        "shopt",
+        "ls",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> source tree contains files across multiple directory levels: <code>src/index.ts</code>, <code>src/api/user.ts</code>, <code>src/api/v2/admin.ts</code>, <code>src/lib/db.ts</code>, <code>src/lib/README.md</code>, and <code>docs/mau.ts</code>.</p><p>Enable the <code>globstar</code> option (<code>shopt -s globstar</code>), then write the relative paths of <b>all <code>.ts</code> files under <code>src/</code></b> (at any depth) to <code>ket-qua.txt</code>, one path per line. Exclude <code>docs/mau.ts</code> and <code>src/lib/README.md</code>.</p><p>Reminder: append <code>&gt; ket-qua.txt</code> to the end of your command to save its output to the file.</p><p>Expected format of <code>ket-qua.txt</code>:</p><pre>src/api/user.ts\nsrc/api/v2/admin.ts\nsrc/index.ts\nsrc/lib/db.ts</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Mã nguồn dự án <b>LabFlow</b> có các tệp nằm rải ở nhiều tầng thư mục: <code>src/index.ts</code>, <code>src/api/user.ts</code>, <code>src/api/v2/admin.ts</code>, <code>src/lib/db.ts</code>, <code>src/lib/README.md</code>, và <code>docs/mau.ts</code>.</p><p>Hãy bật tuỳ chọn <code>globstar</code> (<code>shopt -s globstar</code>), rồi ghi danh sách đường dẫn tương đối của <b>tất cả tệp <code>.ts</code> nằm bên trong <code>src/</code></b> (ở mọi độ sâu) vào tệp <code>ket-qua.txt</code>, mỗi đường dẫn một dòng. Không tính <code>docs/mau.ts</code> và không tính <code>src/lib/README.md</code>.</p><p>Nhắc lại: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để ghi kết quả vào tệp.</p><p>Ví dụ định dạng của <code>ket-qua.txt</code>:</p><pre>src/api/user.ts\nsrc/api/v2/admin.ts\nsrc/index.ts\nsrc/lib/db.ts</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Without globstar, two stars behave like one and match just one directory level here.|||Khi chưa bật `globstar`, dấu `**` âm thầm hoạt động giống hệt một dấu `*` nên chỉ khớp đúng một tầng thư mục con.",
+        "Enable shopt -s globstar, then run ls src/**/*.ts > ket-qua.txt for one path per line.|||Chạy `shopt -s globstar` trước, sau đó dùng `ls src/**/*.ts > ket-qua.txt` (dùng `ls` thay vì `echo` để mỗi đường dẫn nằm trên một dòng riêng)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-22-list-nested-ts-files-in-labflow-with.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p src/api/v2 src/lib docs\ntouch src/index.ts src/api/user.ts src/api/v2/admin.ts src/lib/db.ts src/lib/README.md docs/mau.ts\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-22-list-nested-ts-files-in-labflow-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\ndong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$dong\" != \"4\" ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 4 dòng, hiện có $dong dòng.\"\n  loi=1\nfi\nfor f in src/index.ts src/api/user.ts src/api/v2/admin.ts src/lib/db.ts; do\n  if ! grep -Fx -- \"$f\" ket-qua.txt >/dev/null 2>&1; then\n    echo \"Thiếu đường dẫn $f trong ket-qua.txt.\"\n    loi=1\n  fi\ndone\nif grep -Fx -- \"docs/mau.ts\" ket-qua.txt >/dev/null 2>&1; then\n  echo \"Không được đưa docs/mau.ts vào ket-qua.txt.\"\n  loi=1\nfi\nif grep -Fx -- \"src/lib/README.md\" ket-qua.txt >/dev/null 2>&1; then\n  echo \"Không được đưa src/lib/README.md vào ket-qua.txt.\"\n  loi=1\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bật globstar để ** khớp 0 hoặc nhiều tầng thư mục con (có từ bash 4.0)\nshopt -s globstar\n# Khi chuyển hướng ra tệp, ls in mỗi đường dẫn khớp trên một dòng\nls src/**/*.ts > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash 4 and later support recursive globbing. Without it, the pattern misses files directly under src and deeper under api/v2. Bash 3.2 lacks globstar.</p><pre>shopt -s globstar\nls src/**/*.ts &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bash 4+ (Linux), <code>globstar</code> mặc định đang tắt. Khi quên <code>shopt -s globstar</code>, <code>src/**/*.ts</code> không báo lỗi mà lặng lẽ chỉ khớp <code>src/api/user.ts</code> và <code>src/lib/db.ts</code>, bỏ sót cả tệp ngay trong <code>src/</code> lẫn tệp ở tầng sâu <code>src/api/v2/</code>. Lưu ý bash 3.2 mặc định trên macOS không có <code>globstar</code>.</p><pre># Bật globstar để ** khớp 0 hoặc nhiều tầng thư mục con (có từ bash 4.0)\nshopt -s globstar\n# Khi chuyển hướng ra tệp, ls in mỗi đường dẫn khớp trên một dòng\nls src/**/*.ts &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 2.2 Globs versus regular expressions",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "touch",
+        "echo",
+        "ls",
+        "grep"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>touch app.log catalog.txt\necho *.log\nls | grep '.log'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>touch app.log catalog.txt\necho *.log\nls | grep '.log'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 2.2 Globs versus regular expressions\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands (comparing a glob and a regex) print in an empty directory?Đoạn lệnh sau (chạy trong thư mục trống) so sánh glob và regex sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\napp.log\napp.log\ncatalog.txt\n\nThe glob requires a .log suffix. In grep the dot matches any character, so the substring alog in catalog.txt matches too.\n\nTrong glob `*.log`, dấu `.` là dấu chấm thật và mẫu tự động neo cả tên tệp, nên `echo *.log` chỉ khớp `app.log`. Ngược lại, `grep '.log'` dùng biểu thức chính quy (regex): dấu `.` có nghĩa là một ký tự bất kỳ và không tự neo đầu/cuối, nên `.log` khớp cả `.log` trong `app.log` lẫn `alog` bên trong `catalog.txt`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>app.log\napp.log\ncatalog.txt</pre><p>The glob requires a .log suffix. In grep the dot matches any character, so the substring alog in catalog.txt matches too.</p>",
+      "solutionExplanationHtmlVi": "<pre>app.log\napp.log\ncatalog.txt</pre><p>Trong glob <code>*.log</code>, dấu <code>.</code> là dấu chấm thật và mẫu tự động neo cả tên tệp, nên <code>echo *.log</code> chỉ khớp <code>app.log</code>. Ngược lại, <code>grep '.log'</code> dùng biểu thức chính quy (regex): dấu <code>.</code> có nghĩa là một ký tự bất kỳ và không tự neo đầu/cuối, nên <code>.log</code> khớp cả <code>.log</code> trong <code>app.log</code> lẫn <code>alog</code> bên trong <code>catalog.txt</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands (comparing a glob and a regex) print in an empty directory?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (chạy trong thư mục trống) so sánh glob và regex sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>app.log</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>app.log\napp.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>app.log catalog.txt\napp.log\ncatalog.txt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>app.log\napp.log\ncatalog.txt</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The glob requires a .log suffix. In grep the dot matches any character, so the substring alog in catalog.txt matches too.</p><p><i>VI: Trong glob <code>*.log</code>, dấu <code>.</code> là dấu chấm thật và mẫu tự động neo cả tên tệp, nên <code>echo *.log</code> chỉ khớp <code>app.log</code>. Ngược lại, <code>grep '.log'</code> dùng biểu thức chính quy (regex): dấu <code>.</code> có nghĩa là một ký tự bất kỳ và không tự neo đầu/cuối, nên <code>.log</code> khớp cả <code>.log</code> trong <code>app.log</code> lẫn <code>alog</code> bên trong <code>catalog.txt</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 2.2 Handle an order-log cleanup incident on the server",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "mv",
+        "rm",
+        "globbing"
+      ],
+      "prerequisites": [
+        "lnx-2-2-glob-ky-tu-dai-dien"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-processing web server just rotated logs in the current directory and left behind a couple of problematic temp files:</p><ul><li>120 log files: <code>order-1.log</code> through <code>order-120.log</code>.</li><li>Two stray temp files: <code>-bad.tmp</code> (starts with a leading dash <code>-</code>) and <code>nhap tam.tmp</code> (contains a space).</li><li>Two important files that must stay untouched: <code>.env</code> and <code>README.md</code>.</li></ul><p>Run a sequence of commands (previewing with <code>echo</code> before moving or deleting) to meet every requirement:</p><ol><li>Create the directory <code>luu-tru/cu</code>.</li><li>Move only the 99 older logs from <code>order-1.log</code> through <code>order-99.log</code> (1-digit and 2-digit numbers) into <code>luu-tru/cu/</code>. Keep <code>order-100.log</code> through <code>order-120.log</code> in the current directory.</li><li>Safely delete all <code>.tmp</code> files (<code>-bad.tmp</code> and <code>nhap tam.tmp</code>).</li><li>Leave <code>.env</code> and <code>README.md</code> untouched in the current directory.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web xử lý đơn hàng vừa xoay vòng log trong thư mục hiện tại và để lại một số tệp lỗi:</p><ul><li>120 tệp log: <code>order-1.log</code> đến <code>order-120.log</code>.</li><li>Hai tệp tạm lỗi: <code>-bad.tmp</code> (tên bắt đầu bằng dấu gạch ngang <code>-</code>) và <code>nhap tam.tmp</code> (tên có dấu cách).</li><li>Hai tệp quan trọng phải giữ nguyên: <code>.env</code> và <code>README.md</code>.</li></ul><p>Hãy chạy chuỗi lệnh phù hợp (nên thử với <code>echo</code> trước các lệnh di chuyển/xoá) để hoàn thành đủ các yêu cầu sau:</p><ol><li>Tạo thư mục <code>luu-tru/cu</code>.</li><li>Chuyển đúng 99 tệp log cũ từ <code>order-1.log</code> đến <code>order-99.log</code> (1 chữ số và 2 chữ số) vào <code>luu-tru/cu/</code>. Giữ lại <code>order-100.log</code> đến <code>order-120.log</code> ở thư mục hiện tại.</li><li>Xoá sạch toàn bộ các tệp <code>.tmp</code> (<code>-bad.tmp</code> và <code>nhap tam.tmp</code>) một cách an toàn.</li><li>Giữ nguyên <code>.env</code> và <code>README.md</code> ở thư mục hiện tại.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use separate patterns for single and double digits. A star would also select 100 through 120.|||Đừng dùng `order-[0-9]*.log` vì dấu `*` sẽ gom luôn các số 3 chữ số (100–120). Hãy tách riêng mẫu cho 1 chữ số và 2 chữ số.",
+        "Use rm ./*.tmp or rm -- *.tmp to protect names starting with a hyphen.|||Với tệp bắt đầu bằng dấu `-`, dùng tiền tố `./` (`rm ./*.tmp`) hoặc dấu kết thúc tuỳ chọn `--` (`rm -- *.tmp`) để `rm` không hiểu nhầm `-bad.tmp` là cờ tuỳ chọn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-22-handle-an-order-log-cleanup-incident.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ntouch order-{1..120}.log\ntouch ./-bad.tmp\ntouch \"nhap tam.tmp\"\nprintf 'DB_HOST=localhost\\n' > .env\nprintf '# Order Service\\n' > README.md\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-22-handle-an-order-log-cleanup-incident.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -d luu-tru/cu ]; then\n  echo \"Chưa tạo thư mục luu-tru/cu.\"\n  loi=1\nfi\nthieu_cu=0\nfor i in {1..99}; do\n  if [ ! -f \"luu-tru/cu/order-$i.log\" ]; then\n    thieu_cu=1\n  fi\ndone\nif [ \"$thieu_cu\" = \"1\" ]; then\n  echo \"Thư mục luu-tru/cu/ chưa có đủ các tệp từ order-1.log đến order-99.log.\"\n  loi=1\nfi\ncon_cu=0\nfor i in {1..99}; do\n  if [ -e \"order-$i.log\" ]; then\n    con_cu=1\n  fi\ndone\nif [ \"$con_cu\" = \"1\" ]; then\n  echo \"Một số tệp log cũ (order-1.log đến order-99.log) vẫn còn ở thư mục hiện tại.\"\n  loi=1\nfi\nsai_cu=0\nfor i in {100..120}; do\n  if [ -e \"luu-tru/cu/order-$i.log\" ]; then\n    sai_cu=1\n  fi\ndone\nif [ \"$sai_cu\" = \"1\" ]; then\n  echo \"Thư mục luu-tru/cu/ chứa nhầm tệp log từ 100 trở đi.\"\n  loi=1\nfi\nthieu_moi=0\nfor i in {100..120}; do\n  if [ ! -f \"order-$i.log\" ]; then\n    thieu_moi=1\n  fi\ndone\nif [ \"$thieu_moi\" = \"1\" ]; then\n  echo \"Thư mục hiện tại thiếu tệp log mới (order-100.log đến order-120.log).\"\n  loi=1\nfi\nif [ -e ./-bad.tmp ] || [ -e \"nhap tam.tmp\" ]; then\n  echo \"Vẫn còn tệp tạm .tmp chưa được xoá sạch.\"\n  loi=1\nfi\nfor f in .env README.md; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Tệp quan trọng $f đã bị di chuyển hoặc xoá mất.\"\n    loi=1\n  fi\ndone\ndem_cu=$(ls -A luu-tru/cu 2>/dev/null | wc -l | tr -d ' ')\nif [ -d luu-tru/cu ] && [ \"$dem_cu\" != \"99\" ]; then\n  echo \"Thư mục luu-tru/cu/ phải có đúng 99 tệp, hiện có $dem_cu tệp.\"\n  loi=1\nfi\nexit $loi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo cây thư mục đích\nmkdir -p luu-tru/cu\n# Khớp đúng log 1 chữ số và 2 chữ số (1-99), giữ lại 100-120\nmv order-[0-9].log order-[0-9][0-9].log luu-tru/cu/\n# Tiền tố ./ chặn việc -bad.tmp bị đọc thành cờ của rm; glob giữ nguyên tên có dấu cách\nrm ./*.tmp\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two digit patterns select orders 1 through 99. Prefixing paths or ending option parsing protects -bad.tmp. Glob expansion keeps nhap tam.tmp as one argument.</p><pre>mkdir -p luu-tru/cu\nmv order-[0-9].log order-[0-9][0-9].log luu-tru/cu/\nrm ./*.tmp</pre>",
+      "solutionExplanationHtmlVi": "<p>Dùng hai mẫu <code>order-[0-9].log</code> và <code>order-[0-9][0-9].log</code> chọn chính xác các số từ 1 đến 99 mà không chạm 100–120 (trong khi <code>order-[0-9]*.log</code> sẽ gom sạch cả 120 tệp). Với tệp bắt đầu bằng <code>-</code>, chạy <code>rm *.tmp</code> sẽ làm <code>rm</code> nhận <code>-bad.tmp</code> như một tuỳ chọn và báo lỗi; thêm tiền tố <code>./</code> (<code>rm ./*.tmp</code>) hoặc <code>--</code> (<code>rm -- *.tmp</code>) giải quyết triệt để và đồng thời xử lý an toàn tên có dấu cách <code>nhap tam.tmp</code>.</p><pre># Tạo cây thư mục đích\nmkdir -p luu-tru/cu\n# Khớp đúng log 1 chữ số và 2 chữ số (1-99), giữ lại 100-120\nmv order-[0-9].log order-[0-9][0-9].log luu-tru/cu/\n# Tiền tố ./ chặn việc -bad.tmp bị đọc thành cờ của rm; glob giữ nguyên tên có dấu cách\nrm ./*.tmp</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

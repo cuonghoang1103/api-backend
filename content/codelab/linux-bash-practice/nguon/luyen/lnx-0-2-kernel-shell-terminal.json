@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Phân loại lệnh: builtin, file hay keyword",
+   "TEN_EN": "Classify commands: builtin, file, or keyword",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong buổi dựng môi trường cho đồ án nhóm **LabFlow**, bạn cần biết mỗi từ mình gõ thuộc lớp nào: lệnh có sẵn trong shell (`builtin`), chương trình riêng trên đĩa (`file`), hay từ khoá ngữ pháp (`keyword`).\n\nHãy dùng **một lệnh** `type -t` kiểm tra 4 từ theo đúng thứ tự `cd`, `ls`, `if`, `echo` và ghi kết quả vào tệp `ket-qua.txt`.\n\nNhắc nhỏ: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp thay vì in lên màn hình.\n\nĐịnh dạng mong muốn trong `ket-qua.txt` (4 dòng, mỗi dòng một loại):\n```text\n<loại của cd>\n<loại của ls>\n<loại của if>\n<loại của echo>\n```",
+   "DE_EN": "While setting up the environment for the **LabFlow** group project, you need to know which layer each word belongs to: a shell `builtin`, a separate `file` on disk, or a grammar `keyword`.\n\nUse **one** `type -t` command to check the four words in this exact order: `cd`, `ls`, `if`, `echo`, and write the output to `ket-qua.txt`.\n\nReminder: append `> ket-qua.txt` at the end of the command to save the output to a file instead of printing it to the screen.\n\nExpected format in `ket-qua.txt` (4 lines, one type per line):\n```text\n<type of cd>\n<type of ls>\n<type of if>\n<type of echo>\n```",
+   "GOI_Y1": "Lệnh `type -t` có thể nhận nhiều tên cùng lúc, cách nhau bằng dấu cách, và in ra loại của từng tên trên một dòng riêng.",
+   "GOI_Y2": "Gõ `type -t cd ls if echo > ket-qua.txt` rồi xem lại nội dung tệp bằng `cat ket-qua.txt`.",
+   "CHUAN_BI": "printf 'Du an LabFlow - kiem tra loai lenh trong shell\\n' > README.txt",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif grep -q ' is ' ket-qua.txt; then\n  echo \"ket-qua.txt đang chứa câu mô tả đầy đủ; cần dùng cờ chỉ in tên loại của lệnh.\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 4 ]; then\n  echo \"ket-qua.txt cần đúng 4 dòng ứng với 4 từ cd, ls, if, echo.\"\n  exit 1\nfi\nchuan=$(printf 'builtin\\nfile\\nkeyword\\nbuiltin')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Thứ tự hoặc kết quả phân loại trong ket-qua.txt chưa đúng với 4 từ cd, ls, if, echo.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# type -t chi in ten loai (builtin, file, keyword) cho tung tu theo dung thu tu\ntype -t cd ls if echo > ket-qua.txt",
+   "SAI": "# Quen co -t nen type in mo ta day du thay vi chi ten loai\ntype cd ls if echo > ket-qua.txt",
+   "GIAI_THICH": "`type -t` trả về đúng tên loại của từng từ: `cd` và `echo` là `builtin` (chạy ngay trong shell), `ls` là `file` (chương trình riêng trên đĩa), còn `if` là `keyword` (từ khoá ngữ pháp của shell). Lỗi hay gặp là quên cờ `-t`, khiến kết quả có cả câu mô tả dài như `cd is a shell builtin`."
+  },
+  {
+   "TEN_VI": "Xem thứ tự ưu tiên giữa builtin và file bằng type -a",
+   "TEN_EN": "Inspect builtin-over-file precedence with type -a",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trên máy chủ web của nhóm, một đồng nghiệp thấy có tệp chương trình `pwd` trên đĩa nhưng khi gõ `pwd`, shell vẫn chạy lệnh có sẵn (`builtin`).\n\nHãy dùng **một lệnh** `type -a` với `pwd` để liệt kê mọi chỗ khớp theo đúng thứ tự shell sẽ thử, rồi lưu kết quả vào tệp `ket-qua.txt`.\n\nNhắc nhỏ: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp.\n\nVí dụ định dạng kết quả (số dòng đường dẫn có thể khác giữa Mac và Linux):\n```text\npwd is a shell builtin\npwd is /.../pwd\n```",
+   "DE_EN": "On the team's web server, a teammate notices there is a `pwd` program on disk, yet typing `pwd` runs the shell `builtin` instead.\n\nUse **one** `type -a` command on `pwd` to list every match in the order the shell tries them, and save the output to `ket-qua.txt`.\n\nReminder: append `> ket-qua.txt` at the end of the command to write the output to a file.\n\nExample output format (the number of path lines may vary between macOS and Linux):\n```text\npwd is a shell builtin\npwd is /.../pwd\n```",
+   "GOI_Y1": "Lệnh `type` không có cờ chỉ in ra chỗ khớp đầu tiên; cờ `-a` (all) liệt kê tất cả mọi chỗ khớp theo thứ tự ưu tiên.",
+   "GOI_Y2": "Gõ `type -a pwd > ket-qua.txt` rồi kiểm tra lại bằng `cat ket-qua.txt`.",
+   "CHUAN_BI": "printf 'May chu web - ghi chu kiem tra lenh pwd\\n' > ghi-chu.txt",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -lt 2 ]; then\n  echo \"ket-qua.txt có ít hơn 2 dòng; cần liệt kê tất cả chỗ khớp của pwd (cả builtin lẫn file trên đĩa).\"\n  exit 1\nfi\ndong1=$(sed -n '1p' ket-qua.txt)\nif [ \"$dong1\" != \"pwd is a shell builtin\" ]; then\n  echo \"Dòng đầu tiên của ket-qua.txt chưa đúng dòng builtin của pwd.\"\n  exit 1\nfi\nsai_dong=$(tail -n +2 ket-qua.txt | grep -Ev '^pwd is /.+/pwd$')\nif [ -n \"$sai_dong\" ]; then\n  echo \"Các dòng đường dẫn trong ket-qua.txt chưa đúng định dạng kết quả của type -a cho pwd.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# type -a liet ke moi cho khop cua pwd; dong dau la builtin, cac dong sau la file trong PATH\ntype -a pwd > ket-qua.txt",
+   "SAI": "# Dung type khong co -a nen chi in dong dau tien, bo sot file pwd tren dia\ntype pwd > ket-qua.txt",
+   "GIAI_THICH": "Shell luôn kiểm tra lệnh có sẵn (`builtin`) trước khi tìm chương trình ngoài trong `PATH`. Do đó `type -a pwd` luôn in `pwd is a shell builtin` ở dòng đầu, theo sau là đường dẫn tệp `pwd` trên đĩa (`/bin/pwd` hoặc `/usr/bin/pwd`). Lỗi thường gặp là bỏ quên cờ `-a`, khiến shell chỉ in dòng đầu tiên."
+  },
+  {
+   "TEN_VI": "Chứng minh bash tạo tiến trình con còn source chạy trong shell hiện tại",
+   "TEN_EN": "Prove bash runs a child process while source runs in the current shell",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục làm việc của đồ án **LabFlow**, đã có sẵn thư mục `labflow/` và tệp lệnh `vao-lab.sh` (bên trong có lệnh `cd labflow` và gán biến `LABFLOW_STATE`). Một bạn trong nhóm thắc mắc vì sao chạy `vao-lab.sh` bằng `bash` mà không thấy shell chuyển vào `labflow/`.\n\nHãy tự kiểm chứng bằng 2 bước sau (không sửa `vao-lab.sh` và không gõ tay `cd labflow`):\n\n1. Chạy `vao-lab.sh` bằng `bash`, rồi ngay sau đó chạy lệnh sau để lưu giá trị biến `LABFLOW_STATE` vào tệp `sau-bash.txt` tại nơi bạn đang đứng:\n   ```bash\n   echo $LABFLOW_STATE > sau-bash.txt\n   ```\n2. Chạy `vao-lab.sh` bằng `source`, rồi ngay sau đó chạy lệnh sau để lưu giá trị biến `LABFLOW_STATE` vào tệp `sau-source.txt` tại nơi bạn đang đứng:\n   ```bash\n   echo $LABFLOW_STATE > sau-source.txt\n   ```\n\nNếu làm đúng, `sau-bash.txt` sẽ nằm ở thư mục ban đầu (và trống), còn `sau-source.txt` sẽ nằm bên trong `labflow/` và có chứa giá trị của `LABFLOW_STATE`.",
+   "DE_EN": "In the **LabFlow** workspace, there is already a `labflow/` directory and a script `vao-lab.sh` (which runs `cd labflow` and sets the variable `LABFLOW_STATE`). A teammate wonders why running `vao-lab.sh` with `bash` does not move their shell into `labflow/`.\n\nVerify the difference in two steps (do not edit `vao-lab.sh` and do not run `cd labflow` manually):\n\n1. Run `vao-lab.sh` with `bash`, then immediately run the following command to save `LABFLOW_STATE` into `sau-bash.txt` in your current directory:\n   ```bash\n   echo $LABFLOW_STATE > sau-bash.txt\n   ```\n2. Run `vao-lab.sh` with `source`, then immediately run the following command to save `LABFLOW_STATE` into `sau-source.txt` in your current directory:\n   ```bash\n   echo $LABFLOW_STATE > sau-source.txt\n   ```\n\nWhen done correctly, `sau-bash.txt` sits in the starting directory (empty), while `sau-source.txt` sits inside `labflow/` and holds the value of `LABFLOW_STATE`.",
+   "GOI_Y1": "Chạy `bash vao-lab.sh` tạo một tiến trình con (child process); khi tiến trình con kết thúc, thư mục hiện tại và biến trong shell của bạn không đổi.",
+   "GOI_Y2": "Chạy `source vao-lab.sh` thực thi các lệnh ngay trong shell hiện tại, nên bạn sẽ thật sự đứng trong `labflow/` trước khi chạy `echo $LABFLOW_STATE > sau-source.txt`.",
+   "CHUAN_BI": "mkdir -p labflow\nprintf 'cd labflow\\nLABFLOW_STATE=da-vao-labflow\\n' > vao-lab.sh",
+   "KIEM": "if [ ! -f sau-bash.txt ]; then\n  echo \"Chưa có tệp sau-bash.txt ở thư mục ban đầu (chạy bằng bash không đổi thư mục).\"\n  exit 1\nfi\nif [ -e labflow/sau-bash.txt ]; then\n  echo \"Tệp sau-bash.txt không được nằm bên trong thư mục labflow.\"\n  exit 1\nfi\nnoi_dung_bash=$(tr -d ' \\t\\n\\r' < sau-bash.txt)\nif [ -n \"$noi_dung_bash\" ]; then\n  echo \"Tệp sau-bash.txt cần trống vì chạy bằng bash không làm thay đổi biến trong shell hiện tại.\"\n  exit 1\nfi\nif [ -e sau-source.txt ]; then\n  echo \"Tệp sau-source.txt đang nằm ở thư mục gốc thay vì trong labflow (chưa chạy vao-lab.sh bằng source).\"\n  exit 1\nfi\nif [ ! -f labflow/sau-source.txt ]; then\n  echo \"Chưa có tệp labflow/sau-source.txt sau khi chạy vao-lab.sh bằng source.\"\n  exit 1\nfi\nnoi_dung_source=$(tr -d ' \\t\\n\\r' < labflow/sau-source.txt)\nif [ \"$noi_dung_source\" != \"da-vao-labflow\" ]; then\n  echo \"Nội dung labflow/sau-source.txt chưa khớp giá trị biến LABFLOW_STATE từ vao-lab.sh.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Chay bang bash: chi doi thu muc va bien ben trong tien trinh con, shell cha giu nguyen\nbash vao-lab.sh\necho $LABFLOW_STATE > sau-bash.txt\n# Chay bang source: thuc thi ngay trong shell hien tai nen di vao labflow va giu duoc bien\nsource vao-lab.sh\necho $LABFLOW_STATE > sau-source.txt\ncd ..",
+   "SAI": "# Dung bash cho ca hai lan nen shell khong di vao labflow va khong nhan duoc bien\nbash vao-lab.sh\necho $LABFLOW_STATE > sau-bash.txt\nbash vao-lab.sh\necho $LABFLOW_STATE > sau-source.txt",
+   "GIAI_THICH": "`bash vao-lab.sh` khởi chạy một tiến trình con (child process); mọi thay đổi về thư mục (`cd`) hay biến trong tiến trình con đều biến mất khi nó kết thúc, nên `sau-bash.txt` nằm ở thư mục gốc và trống. Ngược lại, `source vao-lab.sh` chạy từng dòng ngay trong shell hiện tại, nên shell chuyển vào `labflow/` và nhận biến `LABFLOW_STATE`. Đây cũng là lý do `cd` bắt buộc phải là lệnh `builtin`."
+  },
+  {
+   "TEN_VI": "Đọc tệp dòng lệnh tiến trình kiểu /proc (chứa byte 0)",
+   "TEN_EN": "Read a /proc-style process cmdline file containing null bytes",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Theo triết lý \"mọi thứ đều là một file\" trên Linux, thông tin tiến trình nằm trong `/proc/<PID>/cmdline`, nhưng các từ trong đó lại ngăn cách nhau bằng byte 0 (`\\0`) thay vì dấu cách. Vì macOS không có `/proc`, bài này chuẩn bị sẵn một tệp mô phỏng tại `proc-mau/cmdline` của một máy chủ web.\n\nHãy dùng lệnh `tr` để đổi toàn bộ byte 0 (`'\\0'`) trong `proc-mau/cmdline` thành dấu cách (`' '`), rồi lưu dòng lệnh đọc được vào `ket-qua.txt` (chỉ 1 dòng duy nhất).\n\nNhắc nhỏ:\n- Dùng `< proc-mau/cmdline` để đưa tệp vào làm đầu vào cho `tr`, và `> ket-qua.txt` để ghi kết quả vào tệp.\n- Bạn có thể chạy thêm `echo >> ket-qua.txt` để thêm ký tự xuống dòng ở cuối tệp.",
+   "DE_EN": "Under Linux's \"everything is a file\" design, a process's command line lives at `/proc/<PID>/cmdline`, with words separated by null bytes (`\\0`) instead of spaces. Since macOS has no `/proc`, this workspace provides a simulated web server file at `proc-mau/cmdline`.\n\nUse `tr` to replace all null bytes (`'\\0'`) in `proc-mau/cmdline` with spaces (`' '`), and save the readable command line into `ket-qua.txt` (on a single line).\n\nReminders:\n- Use `< proc-mau/cmdline` to feed the file into `tr`, and `> ket-qua.txt` to save the result.\n- You can optionally run `echo >> ket-qua.txt` to append a trailing newline.",
+   "GOI_Y1": "Trong bài học, lệnh đọc `/proc/1/cmdline` là `tr '\\0' ' ' < /proc/1/cmdline; echo`. Hãy thay đường dẫn bằng `proc-mau/cmdline`.",
+   "GOI_Y2": "Gõ `tr '\\0' ' ' < proc-mau/cmdline > ket-qua.txt` rồi thêm `echo >> ket-qua.txt` nếu muốn xuống dòng sạch ở cuối tệp.",
+   "CHUAN_BI": "mkdir -p proc-mau\nprintf 'python3\\0server.py\\0--port\\08080\\0' > proc-mau/cmdline",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\ntong_byte=$(wc -c < ket-qua.txt | tr -d ' ')\nif [ \"$tong_byte\" -eq 0 ]; then\n  echo \"ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nkhong_nul=$(tr -d '\\0' < ket-qua.txt | wc -c | tr -d ' ')\nif [ \"$tong_byte\" -ne \"$khong_nul\" ]; then\n  echo \"ket-qua.txt vẫn còn chứa byte 0 (NUL); cần dùng tr để đổi byte 0 thành dấu cách.\"\n  exit 1\nfi\nso_dong_co_chu=$( (cat ket-qua.txt; echo) | grep -c '[^[:space:]]' )\nif [ \"$so_dong_co_chu\" -ne 1 ]; then\n  echo \"ket-qua.txt cần chứa đúng 1 dòng lệnh (đổi byte 0 thành dấu cách thay vì xuống dòng).\"\n  exit 1\nfi\nchuan_hoa=$( (cat ket-qua.txt; echo) | sed '/^[[:space:]]*$/d' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; s/[[:space:]][[:space:]]*/ /g' )\nif [ \"$chuan_hoa\" != \"python3 server.py --port 8080\" ]; then\n  echo \"Nội dung trong ket-qua.txt chưa khớp dòng lệnh đã tách từ proc-mau/cmdline.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Doi byte 0 (\\0) thanh dau cach de doc tep mo phong /proc/cmdline, roi them xuong dong\ntr '\\0' ' ' < proc-mau/cmdline > ket-qua.txt\necho >> ket-qua.txt",
+   "SAI": "# Dung cat sao chep thang tep goc nen byte 0 van con nguyen trong ket-qua.txt\ncat proc-mau/cmdline > ket-qua.txt",
+   "GIAI_THICH": "Các tệp `/proc/<PID>/cmdline` không dùng dấu cách mà dùng byte 0 (`\\0`) để ngăn cách các đối số; nếu chỉ dùng `cat`, các từ dính liền nhau và byte 0 vẫn còn trong tệp. Lệnh `tr '\\0' ' '` chuyển từng byte 0 thành dấu cách bình thường để con người và công cụ văn bản đọc được."
+  },
+  {
+   "TEN_VI": "Soi bước khai triển glob *.jpg bằng set -x và bỏ output thừa vào /dev/null",
+   "TEN_EN": "Trace *.jpg glob expansion with set -x and discard stdout to /dev/null",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục ảnh hiện tại có các tệp: `anh-01.jpg`, `anh-02.jpg`, `anh-03.jpg`, `bia.png`, `ghi-chu.txt`.\n\nTrước khi chạy `ls`, shell sẽ tự khai triển (expansion) mẫu `*.jpg` thành danh sách tên tệp thực tế. Bạn cần ghi lại **dòng theo dõi bắt đầu bằng dấu `+`** của `set -x` để chứng minh `ls` chưa từng nhìn thấy chữ `*.jpg`, đồng thời vứt phần danh sách bình thường của `ls` vào `/dev/null`.\n\nVì chuyển hướng luồng lỗi (`2>`) sẽ học sâu ở chương sau, hãy dùng sẵn khung lệnh bên dưới và điền phần bên trong ngoặc tròn (gồm `set -x`, lệnh `ls` với mẫu lọc ảnh `.jpg`, và `set +x`):\n```bash\n(set -x; ...; set +x) > /dev/null 2> ket-qua.txt\n```\n\nĐịnh dạng mong muốn trong `ket-qua.txt`: chứa dòng bắt đầu bằng `+` cho thấy `ls` nhận đủ 3 tệp `.jpg` (không dính `.png` hay `.txt`).",
+   "DE_EN": "The current photo folder contains `anh-01.jpg`, `anh-02.jpg`, `anh-03.jpg`, `bia.png`, and `ghi-chu.txt`.\n\nBefore running `ls`, the shell expands the `*.jpg` glob into the actual list of matching filenames. Record the `+`-prefixed trace line from `set -x` to prove `ls` never sees the literal `*.jpg`, while discarding the normal `ls` output to `/dev/null`.\n\nBecause stderr redirection (`2>`) is covered in a later chapter, use the template below and fill in the middle with `ls` and the `.jpg` glob pattern:\n```bash\n(set -x; ...; set +x) > /dev/null 2> ket-qua.txt\n```\n\nExpected result in `ket-qua.txt`: a line starting with `+` showing `ls` received all three `.jpg` files (and no `.png` or `.txt` files).",
+   "GOI_Y1": "Thay dấu `...` trong khung lệnh bằng `ls *.jpg` để shell tự khai triển các tệp có đuôi `.jpg`.",
+   "GOI_Y2": "Lệnh đầy đủ là `(set -x; ls *.jpg; set +x) > /dev/null 2> ket-qua.txt`, sau đó xem `ket-qua.txt` bằng `cat ket-qua.txt`.",
+   "CHUAN_BI": "touch anh-01.jpg anh-02.jpg anh-03.jpg bia.png ghi-chu.txt",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"ket-qua.txt đang rỗng; chưa ghi được dòng theo dõi của set -x.\"\n  exit 1\nfi\nif ! grep -q '^+' ket-qua.txt; then\n  echo \"ket-qua.txt không có dòng bắt đầu bằng dấu + từ set -x (kiểm tra lại set -x và 2> ket-qua.txt).\"\n  exit 1\nfi\nif grep -Eq 'bia\\.png|ghi-chu\\.txt' ket-qua.txt; then\n  echo \"Dòng khai triển đang dính cả tệp không phải .jpg; hãy lọc đúng đuôi .jpg.\"\n  exit 1\nfi\nif ! grep -Eq '^\\+ .*ls .*anh-01\\.jpg anh-02\\.jpg anh-03\\.jpg' ket-qua.txt; then\n  echo \"Chưa thấy dòng dấu + cho thấy shell khai triển *.jpg thành đủ 3 tệp ảnh cho lệnh ls.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bat set -x de in lenh sau khi shell khai trien *.jpg; > /dev/null bo output thuong cua ls\n(set -x; ls *.jpg; set +x) > /dev/null 2> ket-qua.txt",
+   "SAI": "# Quen bat set -x va ghi nham danh sach thuong cua ls thay vi dong dau +\nls *.jpg > ket-qua.txt",
+   "GIAI_THICH": "Khi bấm Enter, bước 2 của shell là khai triển `*.jpg` thành `anh-01.jpg anh-02.jpg anh-03.jpg` rồi mới gọi chương trình `ls`. Công tắc `set -x` in lệnh sau khi khai triển (có dấu `+` ở đầu) ra `stderr`, nên `2> ket-qua.txt` bắt được dòng đó, còn `> /dev/null` bỏ phần danh sách thường của `ls` vào sọt rác thiết bị `/dev/null`."
+  },
+  {
+   "TEN_VI": "Ghép ống dẫn theo triết lý Unix tìm top 3 IP gây lỗi 500 trong log đơn hàng",
+   "TEN_EN": "Chain a Unix pipeline to find the top 3 IPs causing 500 errors in order logs",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Hệ thống xử lý đơn hàng vừa báo lỗi tăng vọt và để lại tệp nhật ký `don-hang.log` trong thư mục hiện tại. Mỗi dòng có dạng:\n```text\n198.51.100.42 POST /don-hang 500 120ms\n```\nLưu ý: một số dòng bình thường (mã `200`) vẫn có chuỗi `500` nằm trong đường dẫn hoặc thời gian phản hồi (ví dụ `/don-hang/5001` hay `500ms`), nên cần lọc đúng mã trạng thái ` 500 ` (có dấu cách hai bên).\n\nÁp dụng triết lý Unix trong bài học (mỗi công cụ làm một việc, nối nhau bằng ống dẫn `|`), hãy tìm **top 3 địa chỉ IP gây nhiều lỗi `500` nhất**, xếp từ nhiều xuống ít, và ghi vào tệp `ket-qua.txt`.\n\nGợi ý cú pháp chuỗi ống dẫn đã giới thiệu trong bài học (hãy điều chỉnh tên tệp và số dòng top cho đúng yêu cầu):\n```bash\ngrep ' 500 ' <tệp-log> | awk '{print $1}' | sort | uniq -c | sort -rn | head -<số-dòng>\n```\n\nĐịnh dạng mong muốn trong `ket-qua.txt` (đúng 3 dòng, mỗi dòng gồm số lần lỗi rồi đến địa chỉ IP):\n```text\n  <số lần> <IP đứng đầu>\n  <số lần> <IP đứng thứ hai>\n  <số lần> <IP đứng thứ ba>\n```",
+   "DE_EN": "The order service just hit a spike of errors and wrote `don-hang.log` in the current directory. Each line looks like:\n```text\n198.51.100.42 POST /don-hang 500 120ms\n```\nNote: some healthy `200` requests still contain the digits `500` inside a path or latency (such as `/don-hang/5001` or `500ms`), so match the status code with spaces around it (`' 500 '`).\n\nUsing the Unix philosophy pipeline shown in the lesson (small tools chained with `|`), find the **top 3 IP addresses with the most `500` errors**, sorted from highest to lowest, and save the result to `ket-qua.txt`.\n\nPipeline pattern from the lesson (adjust the filename and top-N count):\n```bash\ngrep ' 500 ' <log-file> | awk '{print $1}' | sort | uniq -c | sort -rn | head -<count>\n```\n\nExpected format in `ket-qua.txt` (exactly 3 lines, each with count followed by IP):\n```text\n  <count> <1st IP>\n  <count> <2nd IP>\n  <count> <3rd IP>\n```",
+   "GOI_Y1": "Nhớ đặt dấu cách hai bên `500` trong `grep ' 500 ' don-hang.log`, và bắt buộc phải `sort` trước khi đưa vào `uniq -c` thì mới gom đủ các dòng cùng IP.",
+   "GOI_Y2": "Chạy `grep ' 500 ' don-hang.log | awk '{print $1}' | sort | uniq -c | sort -rn | head -3 > ket-qua.txt`.",
+   "CHUAN_BI": "cat <<'EOF' > don-hang.log\n198.51.100.42 POST /don-hang 500 120ms\n203.0.113.19 POST /don-hang 200 35ms\n203.0.113.19 POST /don-hang 500 210ms\n192.0.2.88 POST /don-hang 500 180ms\n198.51.100.42 POST /don-hang 500 140ms\n198.51.100.99 GET /don-hang/5001 200 500ms\n198.51.100.77 POST /don-hang 500 190ms\n198.51.100.42 POST /don-hang 500 130ms\n198.51.100.99 GET /don-hang/5002 200 45ms\n203.0.113.19 POST /don-hang 500 220ms\n192.0.2.88 POST /don-hang 200 40ms\n198.51.100.42 POST /don-hang 500 150ms\n198.51.100.99 GET /don-hang/5003 200 500ms\n192.0.2.88 POST /don-hang 500 175ms\n203.0.113.19 POST /don-hang 500 205ms\n198.51.100.99 GET /don-hang/5004 200 30ms\n198.51.100.42 POST /don-hang 500 110ms\n198.51.100.99 POST /don-hang 404 20ms\nEOF",
+   "KIEM": "if [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '198\\.51\\.100\\.99' ket-qua.txt; then\n  echo \"ket-qua.txt có chứa IP không gây lỗi 500 (cần lọc có dấu cách hai bên 500 để tránh dính đường dẫn hoặc thời gian).\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"ket-qua.txt cần đúng 3 dòng cho top 3 IP gây lỗi 500.\"\n  exit 1\nfi\nchuan_hoa=$(sed 's/^[[:space:]]*//; s/[[:space:]]*$//; s/[[:space:]][[:space:]]*/ /g' ket-qua.txt)\nif printf '%s\\n' \"$chuan_hoa\" | grep -q '^1 '; then\n  echo \"Số lần đếm chưa được gom đúng; hãy kiểm tra xem đã dùng sort trước uniq -c chưa.\"\n  exit 1\nfi\nchuan=$(printf '5 198.51.100.42\\n3 203.0.113.19\\n2 192.0.2.88')\nif [ \"$chuan_hoa\" != \"$chuan\" ]; then\n  echo \"Thứ tự hoặc số lần lỗi của top 3 IP trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Loc dung ma 500, tach cot IP, sap xep de gom nhom, dem bang uniq -c, xep giam dan va lay 3 dong dau\ngrep ' 500 ' don-hang.log | awk '{print $1}' | sort | uniq -c | sort -rn | head -3 > ket-qua.txt",
+   "SAI": "# Bo sot buoc sort truoc uniq -c nen cac IP trung nhau nhung nam roi rac khong duoc cong don\ngrep ' 500 ' don-hang.log | awk '{print $1}' | uniq -c | sort -rn | head -3 > ket-qua.txt",
+   "GIAI_THICH": "Chuỗi 5 công cụ kết nối bằng ống dẫn (`|`) minh hoạ đúng triết lý Unix: `grep ' 500 '` chỉ giữ dòng lỗi 500 thật (tránh `5001` và `500ms`), `awk '{print $1}'` tách cột IP đầu tiên, `sort` gom các IP giống nhau đứng liền kề để `uniq -c` đếm đúng, `sort -rn` xếp giảm dần theo số lượng, và `head -3` lấy top 3. Lỗi rất hay gặp là quên bước `sort` đầu tiên hoặc quên dấu cách quanh `500`."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "type -t cd grep for pwd",
+   "SAI1": "builtin\nfile\nkeyword\nfile",
+   "SAI2": "builtin\nfile\nbuiltin\nbuiltin",
+   "SAI3": "file\nfile\nkeyword\nbuiltin",
+   "GIAI_THICH": "`cd` là lệnh `builtin` của shell; `grep` là một chương trình riêng trên đĩa (`file`); `for` là từ khoá ngữ pháp (`keyword`), không phải lệnh; còn `pwd` vừa có `builtin` vừa có file trên đĩa nhưng shell luôn ưu tiên `builtin` trước, nên `type -t pwd` in `builtin`.",
+   "DUNG": "builtin\nfile\nkeyword\nbuiltin"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following commands print?",
+   "LENH": "mkdir con && echo goc > ten.txt && echo con > con/ten.txt\nprintf 'cd con\\n' > di.sh\nbash di.sh; cat ten.txt\nsource di.sh; cat ten.txt",
+   "SAI1": "con\ncon",
+   "SAI2": "goc\ngoc",
+   "SAI3": "con\ngoc",
+   "GIAI_THICH": "`bash di.sh` chạy `cd con` trong một tiến trình con (child process), nên khi kết thúc, shell hiện tại vẫn đứng ở thư mục gốc và `cat ten.txt` in `goc`. Sau đó `source di.sh` chạy `cd con` ngay trong shell hiện tại, nên shell di chuyển vào `con/` và `cat ten.txt` in `con`.",
+   "DUNG": "goc\ncon"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following commands print?",
+   "LENH": "touch a.txt b.txt c.log\n(set -x; echo *.txt; set +x) 2>&1",
+   "SAI1": "+ echo *.txt\na.txt b.txt\n+ set +x",
+   "SAI2": "+ echo a.txt b.txt\na.txt b.txt",
+   "SAI3": "+ set -x\n+ echo a.txt b.txt\na.txt b.txt",
+   "GIAI_THICH": "`set -x` in từng lệnh **sau khi shell đã khai triển** (kèm dấu `+` ở đầu), nên dòng theo dõi là `+ echo a.txt b.txt` chứ không còn `*.txt` (và không khớp `c.log`). Kế đó là kết quả thật `a.txt b.txt`, rồi chính lệnh tắt theo dõi `+ set +x` cũng được in ra một lần trước khi tắt hẳn.",
+   "DUNG": "+ echo a.txt b.txt\na.txt b.txt\n+ set +x"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following commands print?",
+   "LENH": "printf 'sleep\\0infinity' > cmdline\necho \"tam\" > /dev/null\ntr '\\0' ' ' < cmdline; echo\necho \"xong\"",
+   "SAI1": "tam\nsleep infinity\nxong",
+   "SAI2": "sleepinfinity\nxong",
+   "SAI3": "sleep infinityxong",
+   "GIAI_THICH": "`/dev/null` là thiết bị \"sọt rác\" vứt bỏ mọi thứ ghi vào nó, nên `\"tam\"` không hề xuất hiện. Lệnh `tr '\\0' ' '` đổi byte 0 thành dấu cách tạo ra `sleep infinity`, lệnh `; echo` ngay sau đó in ký tự xuống dòng, rồi cuối cùng in `xong` trên dòng riêng.",
+   "DUNG": "sleep infinity\nxong"
+  }
+ ],
+ "slug": "lnx-0-2-kernel-shell-terminal",
+ "loi": []
+}

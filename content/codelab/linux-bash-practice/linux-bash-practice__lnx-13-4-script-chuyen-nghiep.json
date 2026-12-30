@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-13-4-script-chuyen-nghiep",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-13-4-script-chuyen-nghiep"
+  },
+  "exercises": [
+    {
+      "title": "Linux 13.4 Debug logging under errexit",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "echo",
+        "positional arguments",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'set -e; VERBOSE=0\ndebug() { (( VERBOSE )) &amp;&amp; echo \"DEBUG $*\"; }\necho truoc; debug \"dang chay\"; echo sau'\necho \"ma=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'set -e; VERBOSE=0\ndebug() { (( VERBOSE )) &amp;&amp; echo \"DEBUG $*\"; }\necho truoc; debug \"dang chay\"; echo sau'\necho \"ma=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.4 Debug logging under errexit\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ntruoc\nma=1\n\nWith verbosity disabled the arithmetic condition fails. The function returns that status, triggering errexit.\n\nKhi `VERBOSE=0`, biểu thức số học `(( VERBOSE ))` đánh giá là 0 (sai, mã thoát `1`), nên chuỗi `&&` trong `debug` không chạy `echo` và toàn bộ hàm `debug` trả về mã `1`. Vì `set -e` đang bật ở bên ngoài, lời gọi `debug \"dang chay\"` trả về `1` làm subshell dừng ngay lập tức trước khi tới `echo sau`, nên chỉ in `truoc` và `ma=1`. Do đó hàm `debug` luôn phải kết thúc bằng `return 0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>truoc\nma=1</pre><p>With verbosity disabled the arithmetic condition fails. The function returns that status, triggering errexit.</p>",
+      "solutionExplanationHtmlVi": "<pre>truoc\nma=1</pre><p>Khi <code>VERBOSE=0</code>, biểu thức số học <code>(( VERBOSE ))</code> đánh giá là 0 (sai, mã thoát <code>1</code>), nên chuỗi <code>&amp;&amp;</code> trong <code>debug</code> không chạy <code>echo</code> và toàn bộ hàm <code>debug</code> trả về mã <code>1</code>. Vì <code>set -e</code> đang bật ở bên ngoài, lời gọi <code>debug \"dang chay\"</code> trả về <code>1</code> làm subshell dừng ngay lập tức trước khi tới <code>echo sau</code>, nên chỉ in <code>truoc</code> và <code>ma=1</code>. Do đó hàm <code>debug</code> luôn phải kết thúc bằng <code>return 0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>truoc\nsau\nma=1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>truoc\nsau\nma=0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>truoc\nDEBUG dang chay\nsau\nma=0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>truoc\nma=1</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>With verbosity disabled the arithmetic condition fails. The function returns that status, triggering errexit.</p><p><i>VI: Khi <code>VERBOSE=0</code>, biểu thức số học <code>(( VERBOSE ))</code> đánh giá là 0 (sai, mã thoát <code>1</code>), nên chuỗi <code>&amp;&amp;</code> trong <code>debug</code> không chạy <code>echo</code> và toàn bộ hàm <code>debug</code> trả về mã <code>1</code>. Vì <code>set -e</code> đang bật ở bên ngoài, lời gọi <code>debug \"dang chay\"</code> trả về <code>1</code> làm subshell dừng ngay lập tức trước khi tới <code>echo sau</code>, nên chỉ in <code>truoc</code> và <code>ma=1</code>. Do đó hàm <code>debug</code> luôn phải kết thúc bằng <code>return 0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.4 Dry-run the log-cleanup script and save colour-free logs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "redirection",
+        "variables",
+        "shell execution",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current web-server directory already contains an executable script <code>./don-log.sh</code> and a <code>logs/</code> directory with 3 <code>.log</code> files (including one with a space in its name). The script writes all logs (<code>DEBUG</code>, <code>INFO</code>, <code>ERROR</code>) to <code>stderr</code>, automatically strips ANSI colour codes when <code>stderr</code> is not a terminal, and supports grouped short flags (<code>-n</code>, <code>-v</code>) alongside <code>--days=N</code> (default <code>30</code>).</p><p>Run <b>one command</b> to execute <code>./don-log.sh</code> against <code>logs</code> with all three settings:</p><ul><li>dry-run mode (<code>-n</code> or <code>--dry-run</code>) so no file is actually compressed,</li><li>verbose mode (<code>-v</code> or <code>--verbose</code>) so <code>DEBUG</code> lines are shown,</li><li>day threshold <code>7</code> (<code>--days=7</code> or <code>-d 7</code>),</li></ul><p>and redirect all log output (<code>stderr</code>) into <code>ket-qua.txt</code>.</p><p>Example lines in <code>ket-qua.txt</code>:</p><pre>DEBUG bat dau quet: logs (days=7)\nINFO  [dry-run] gzip -- logs/api.log\n...\nINFO  da xu ly 3 file (days=7)</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại của máy chủ web đã có sẵn script thực thi <code>./don-log.sh</code> và thư mục <code>logs/</code> gồm 3 tệp <code>.log</code> (trong đó có tên chứa dấu cách). Script này ghi toàn bộ nhật ký (<code>DEBUG</code>, <code>INFO</code>, <code>ERROR</code>) ra <code>stderr</code>, tự tắt mã màu ANSI khi <code>stderr</code> không phải terminal, và hỗ trợ gộp cờ ngắn (<code>-n</code>, <code>-v</code>) cùng cờ dài <code>--days=N</code> (mặc định là <code>30</code>).</p><p>Hãy chạy <b>một lệnh</b> để thực thi <code>./don-log.sh</code> trên thư mục <code>logs</code> với đồng thời ba thiết lập:</p><ul><li>chế độ chạy thử (<code>-n</code> hoặc <code>--dry-run</code>) để không nén thật tệp nào,</li><li>chế độ chi tiết (<code>-v</code> hoặc <code>--verbose</code>) để hiện dòng <code>DEBUG</code>,</li><li>ngưỡng ngày là <code>7</code> (<code>--days=7</code> hoặc <code>-d 7</code>),</li></ul><p>và chuyển hướng toàn bộ nhật ký (<code>stderr</code>) của lệnh vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ vài dòng trong <code>ket-qua.txt</code>:</p><pre>DEBUG bat dau quet: logs (days=7)\nINFO  [dry-run] gzip -- logs/api.log\n...\nINFO  da xu ly 3 file (days=7)</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Combine the preview and verbose flags.|||Mọi dòng log của `./don-log.sh` đi ra `stderr` (luồng 2), nên cần dùng `2> ket-qua.txt` thay vì `> ket-qua.txt`.",
+        "Save stderr for the seven-day run.|||Bạn có thể gộp `-nv` với `--days=7` rồi truyền tên thư mục `logs`, ví dụ `./don-log.sh -nv --days=7 logs 2> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-134-dry-run-the-log-cleanup-script-and-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs\nprintf 'GET /health 200\\n' > logs/api.log\nprintf 'GET /index 200\\n' > logs/web.log\nprintf 'POST /order 201\\n' > 'logs/don hang.log'\n\ncat <<'EOF' > don-log.sh\n#!/usr/bin/env bash\nset -euo pipefail\nDRY_RUN=0\nVERBOSE=0\nDAYS=30\nif [[ -t 2 ]]; then C_ERR=$'\\e[31m' C_OFF=$'\\e[0m'; else C_ERR='' C_OFF=''; fi\nlog()   { printf '%-5s %s\\n' \"$1\" \"${*:2}\" >&2; }\ndebug() { (( VERBOSE )) && log DEBUG \"$@\"; return 0; }\ninfo()  { log INFO \"$@\"; }\ndie()   { log \"${C_ERR}ERROR${C_OFF}\" \"$1\"; exit \"${2:-1}\"; }\n\nwhile getopts ':nvd:h-:' opt; do\n  if [[ $opt == - ]]; then\n    opt=${OPTARG%%=*}\n    [[ $OPTARG == *=* ]] && OPTARG=${OPTARG#*=} || OPTARG=''\n  fi\n  case $opt in\n    n|dry-run) DRY_RUN=1 ;;\n    v|verbose) VERBOSE=1 ;;\n    d|days)    [[ -n $OPTARG ]] || die \"cần -d N hoặc --days=N\" 2; DAYS=$OPTARG ;;\n    h|help)    echo \"Cách dùng: don-log.sh [-n|--dry-run] [-v|--verbose] [-d N|--days=N] THU_MUC\"; exit 0 ;;\n    :)         die \"cờ -$OPTARG cần giá trị\" 2 ;;\n    *)         die \"cờ lạ: ${OPTARG:-$opt}\" 2 ;;\n  esac\ndone\nshift $((OPTIND - 1))\n(( $# == 1 )) || die \"cần đúng một THU_MUC\" 2\nDIR=$1\n[[ $DAYS =~ ^[0-9]+$ ]] || die \"--days phải là số\" 2\n[[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n\ndebug \"bat dau quet: ${DIR%/} (days=$DAYS)\"\nn=0\nwhile IFS= read -r -d '' f; do\n  if (( DRY_RUN )); then\n    info \"[dry-run] gzip -- $f\"\n  else\n    debug \"chay: gzip -- $f\"\n    gzip -- \"$f\"\n  fi\n  n=$((n + 1))\ndone < <(find \"${DIR%/}\" -type f -name '*.log' -print0)\ninfo \"da xu ly $n file (days=$DAYS)\"\nEOF\nchmod +x don-log.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-134-dry-run-the-log-cleanup-script-and-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng — nhật ký của script được ghi ra stderr (luồng 2), không phải stdout.\"\n  exit 1\nfi\nif [ ! -f logs/api.log ] || [ ! -f logs/web.log ] || [ ! -f \"logs/don hang.log\" ] || [ -e logs/api.log.gz ] || [ -e logs/web.log.gz ] || [ -e \"logs/don hang.log.gz\" ]; then\n  echo \"Tệp trong logs/ đã bị nén hoặc thay đổi — cần bật chế độ chạy thử.\"\n  err=1\nfi\nif ! grep -q '^DEBUG bat dau quet: logs (days=7)$' ket-qua.txt; then\n  echo \"Thiếu dòng DEBUG với ngưỡng 7 ngày — kiểm tra lại cờ bật chi tiết và cờ đặt số ngày.\"\n  err=1\nfi\nfor f in \"logs/api.log\" \"logs/web.log\" \"logs/don hang.log\"; do\n  if ! grep -Fq \"INFO  [dry-run] gzip -- $f\" ket-qua.txt; then\n    echo \"Thiếu dòng chạy thử cho tệp $f trong ket-qua.txt.\"\n    err=1\n  fi\ndone\nif ! grep -q '^INFO  da xu ly 3 file (days=7)$' ket-qua.txt; then\n  echo \"Thiếu dòng tổng kết 3 file với days=7 trong ket-qua.txt.\"\n  err=1\nfi\nif LC_ALL=C grep -q $'\\033' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt chứa mã màu ANSI.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Gộp cờ ngắn -nv, truyền cờ dài --days=7 và chuyển hướng stderr (2>) sang ket-qua.txt\n./don-log.sh -nv --days=7 logs 2> ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The preview records intended actions without changing the log files. Redirected output should omit terminal colors.</p><pre>./don-log.sh -nv --days=7 logs 2&gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Script chuyên nghiệp ghi mọi dòng log (<code>DEBUG</code>, <code>INFO</code>, <code>WARN</code>, <code>ERROR</code>) ra <code>stderr</code> để giữ <code>stdout</code> sạch cho dữ liệu thật, vì vậy muốn lưu log vào tệp phải dùng <code>2&gt;</code>. Khi <code>stderr</code> trỏ vào tệp, kiểm tra <code>[[ -t 2 ]]</code> trả về sai nên script tự bỏ mã màu ANSI. Lỗi hay gặp nhất là dùng <code>&gt;</code> (khiến tệp rỗng) hoặc viết <code>--days 7</code> có dấu cách (mẹo <code>-:</code> trong <code>getopts</code> chỉ nhận <code>--days=7</code> cho cờ dài).</p><pre># Gộp cờ ngắn -nv, truyền cờ dài --days=7 và chuyển hướng stderr (2&gt;) sang ket-qua.txt\n./don-log.sh -nv --days=7 logs 2&gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.4 Long options in getopts",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "getopts",
+        "echo",
+        "shift"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'set -- --days=7 --keep logs\nwhile getopts \":d:-:\" opt; do\n  [[ $opt == - ]] &amp;&amp; { opt=${OPTARG%%=*}; [[ $OPTARG == *=* ]] &amp;&amp; OPTARG=${OPTARG#*=} || OPTARG=\"\"; }\n  echo \"$opt=[$OPTARG]\"\ndone; shift $((OPTIND - 1)); echo \"con=$*\"'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'set -- --days=7 --keep logs\nwhile getopts \":d:-:\" opt; do\n  [[ $opt == - ]] &amp;&amp; { opt=${OPTARG%%=*}; [[ $OPTARG == *=* ]] &amp;&amp; OPTARG=${OPTARG#*=} || OPTARG=\"\"; }\n  echo \"$opt=[$OPTARG]\"\ndone; shift $((OPTIND - 1)); echo \"con=$*\"'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.4 Long options in getopts\n\nAnswer in the answer panel (no code needed).\n\n1. What does this getopts snippet with the -: trick print?Đoạn lệnh dùng getopts với mẹo -: sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ndays=[7]\nkeep=[]\ncon=logs\n\nThe parser splits long options at the equals sign. The option without a value receives an empty string and logs remains positional.\n\nVới `-:`, cờ dài `--days=7` tách thành `opt=days` và `OPTARG=7`. Còn `--keep` không có dấu `=` nên `[[ $OPTARG == *=* ]]` sai, nhánh `|| OPTARG=\"\"` đặt `OPTARG` thành rỗng — nó không lấy đối số kế tiếp `logs` làm giá trị. Sau `shift $((OPTIND - 1))`, `logs` vẫn nằm lại trong danh sách tham số vị trí (`con=logs`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>days=[7]\nkeep=[]\ncon=logs</pre><p>The parser splits long options at the equals sign. The option without a value receives an empty string and logs remains positional.</p>",
+      "solutionExplanationHtmlVi": "<pre>days=[7]\nkeep=[]\ncon=logs</pre><p>Với <code>-:</code>, cờ dài <code>--days=7</code> tách thành <code>opt=days</code> và <code>OPTARG=7</code>. Còn <code>--keep</code> không có dấu <code>=</code> nên <code>[[ $OPTARG == *=* ]]</code> sai, nhánh <code>|| OPTARG=\"\"</code> đặt <code>OPTARG</code> thành rỗng — nó không lấy đối số kế tiếp <code>logs</code> làm giá trị. Sau <code>shift $((OPTIND - 1))</code>, <code>logs</code> vẫn nằm lại trong danh sách tham số vị trí (<code>con=logs</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this <code>getopts</code> snippet with the <code>-:</code> trick print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dùng <code>getopts</code> với mẹo <code>-:</code> sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>-=[days=7]\n-=[keep]\ncon=logs</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>days=[7]\nkeep=[keep]\ncon=logs</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>days=[7]\nkeep=[logs]\ncon=</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>days=[7]\nkeep=[]\ncon=logs</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The parser splits long options at the equals sign. The option without a value receives an empty string and logs remains positional.</p><p><i>VI: Với <code>-:</code>, cờ dài <code>--days=7</code> tách thành <code>opt=days</code> và <code>OPTARG=7</code>. Còn <code>--keep</code> không có dấu <code>=</code> nên <code>[[ $OPTARG == *=* ]]</code> sai, nhánh <code>|| OPTARG=\"\"</code> đặt <code>OPTARG</code> thành rỗng — nó không lấy đối số kế tiếp <code>logs</code> làm giá trị. Sau <code>shift $((OPTIND - 1))</code>, <code>logs</code> vẫn nằm lại trong danh sách tham số vị trí (<code>con=logs</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.4 Fake a failing gzip via PATH to test the stack trace",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "gzip",
+        "PATH",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team wants to test the failure path (stack trace) of <code>./don-log.sh</code> when <code>gzip</code> fails, without breaking the system's real <code>gzip</code> and without editing <code>./don-log.sh</code>.</p><p>The current directory already contains:</p><ul><li><code>./don-log.sh</code> (with <code>set -Eeuo pipefail</code> and an <code>ERR</code> trap printing a stack trace to <code>stderr</code>),</li><li><code>logs/labflow.log</code>,</li><li><code>gia-lap/gzip</code> (a fake executable that prints an error to <code>stderr</code> and exits with code <code>1</code>).</li></ul><p>Run <b>one command</b> that prepends <code>gia-lap</code> to <code>PATH</code> for this invocation of <code>./don-log.sh logs</code> only, saves <code>stderr</code> to <code>ket-qua.txt</code>, and leaves <code>logs/labflow.log</code> untouched (not compressed). Note: the command will exit with code <code>1</code> because the fake <code>gzip</code> fails on purpose — that is expected.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án LabFlow muốn kiểm thử nhánh báo lỗi (stack trace) của script <code>./don-log.sh</code> khi lệnh <code>gzip</code> gặp sự cố, nhưng không được làm hỏng lệnh <code>gzip</code> thật của máy và không được sửa <code>./don-log.sh</code>.</p><p>Trong thư mục hiện tại đã có sẵn:</p><ul><li><code>./don-log.sh</code> (bật <code>set -Eeuo pipefail</code> và <code>trap on_err ERR</code> in stack trace ra <code>stderr</code>),</li><li><code>logs/labflow.log</code>,</li><li><code>gia-lap/gzip</code> (tệp thực thi giả lập luôn in thông báo lỗi ra <code>stderr</code> và thoát mã <code>1</code>).</li></ul><p>Hãy chạy <b>một lệnh</b> để tạm đặt thư mục <code>gia-lap</code> lên đầu biến <code>PATH</code> chỉ cho lần chạy <code>./don-log.sh logs</code>, lưu toàn bộ <code>stderr</code> vào <code>ket-qua.txt</code> và giữ nguyên tệp <code>logs/labflow.log</code> (không bị nén thật). Lưu ý: lệnh sẽ thoát với mã <code>1</code> vì <code>gzip</code> giả lập cố tình báo lỗi — đó là kết quả mong đợi.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Put the simulated tool directory first in PATH.|||Đặt biến môi trường ngay trước tên lệnh theo dạng `PATH=\"gia-lap:$PATH\" ./don-log.sh ...` để chỉ áp dụng cho lần chạy đó.",
+        "Save stderr and account for the expected failure.|||Nhớ đặt `gia-lap` đứng TRƯỚC `$PATH` (không phải sau) và chuyển hướng `stderr` bằng `2> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-134-fake-a-failing-gzip-via-path-to-tes.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs gia-lap\nprintf 'LabFlow job started\\n' > logs/labflow.log\n\ncat <<'EOF' > gia-lap/gzip\n#!/bin/sh\necho \"gzip gia lap: khong ghi duoc tep nen\" >&2\nexit 1\nEOF\nchmod +x gia-lap/gzip\n\ncat <<'EOF' > don-log.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\nlog() { printf '%-5s %s\\n' \"$1\" \"${*:2}\" >&2; }\non_err() {\n  local rc=$? i n=${#FUNCNAME[@]}\n  log ERROR \"lenh hong (ma $rc): $BASH_COMMAND\"\n  for (( i = 1; i < n; i++ )); do\n    local ham=\"${FUNCNAME[i]}()\"\n    (( i == n - 1 )) && ham='(than script)'\n    log ERROR \"  tai $ham ${BASH_SOURCE[i]##*/}:${BASH_LINENO[i-1]}\"\n  done\n}\ntrap on_err ERR\nrun() { \"$@\"; }\nxu_ly() {\n  local f\n  while IFS= read -r -d '' f; do\n    run gzip -- \"$f\"\n  done < <(find \"$1\" -type f -name '*.log' -print0)\n}\nmain() {\n  (( $# == 1 )) || { log ERROR \"can dung 1 thu muc\"; exit 2; }\n  xu_ly \"$1\"\n}\nmain ${1+\"$@\"}\nEOF\nchmod +x don-log.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-134-fake-a-failing-gzip-via-path-to-tes.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif ! grep -q 'run gzip --' don-log.sh; then\n  echo \"Không được sửa nội dung don-log.sh.\"\n  err=1\nfi\nif [ ! -f logs/labflow.log ] || [ -e logs/labflow.log.gz ]; then\n  echo \"Tệp logs/labflow.log đã bị nén bằng gzip thật — cần đặt thư mục gia-lap lên đầu PATH.\"\n  err=1\nfi\nif ! grep -q 'gzip gia lap' ket-qua.txt; then\n  echo \"Không thấy thông báo từ gzip giả lập trong ket-qua.txt.\"\n  err=1\nfi\nif ! grep -q 'lenh hong (ma 1)' ket-qua.txt; then\n  echo \"Thiếu dòng báo lệnh hỏng mã 1 trong ket-qua.txt.\"\n  err=1\nfi\nif ! grep -q 'tai run()' ket-qua.txt || ! grep -q 'tai xu_ly()' ket-qua.txt || ! grep -q 'tai main()' ket-qua.txt; then\n  echo \"Thiếu dấu vết ngăn xếp các hàm run(), xu_ly(), main() trong ket-qua.txt.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đặt gia-lap lên đầu PATH chỉ cho lần chạy này để shell gọi gzip giả lập thay vì gzip thật\nPATH=\"gia-lap:$PATH\" ./don-log.sh logs 2> ket-qua.txt || true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Search order selects the test executable. Its failure exercises error reporting without changing the real tool.</p><pre>PATH=\"gia-lap:$PATH\" ./don-log.sh logs 2&gt; ket-qua.txt || true</pre>",
+      "solutionExplanationHtmlVi": "<p>Shell tìm lệnh theo thứ tự từ trái sang phải trong biến <code>PATH</code>. Đặt <code>gia-lap</code> lên đầu (<code>PATH=\"gia-lap:$PATH\"</code>) khiến <code>./don-log.sh</code> gọi <code>gia-lap/gzip</code> thay vì <code>/usr/bin/gzip</code>, nhờ đó kích hoạt đúng nhánh lỗi và in ra toàn bộ stack trace mà không ảnh hưởng hệ thống. Đặt <code>gia-lap</code> ở cuối sẽ khiến <code>gzip</code> thật chạy và nén mất tệp log.</p><pre># Đặt gia-lap lên đầu PATH chỉ cho lần chạy này để shell gọi gzip giả lập thay vì gzip thật\nPATH=\"gia-lap:$PATH\" ./don-log.sh logs 2&gt; ket-qua.txt || true</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.4 Function stack order",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "bash",
+        "echo",
+        "parameter expansion",
+        "functions"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c 'bao() { echo \"${FUNCNAME[0]}|${FUNCNAME[1]}|${FUNCNAME[2]}\"; }\nchay() { bao; }\nchinh() { chay; }\nchinh'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c 'bao() { echo \"${FUNCNAME[0]}|${FUNCNAME[1]}|${FUNCNAME[2]}\"; }\nchay() { bao; }\nchinh() { chay; }\nchinh'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.4 Function stack order\n\nAnswer in the answer panel (no code needed).\n\n1. What does the FUNCNAME array print in the following snippet?Mảng FUNCNAME trong đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nbao|chay|chinh\n\nFUNCNAME lists the current function followed by its callers.\n\nBash lưu ngăn xếp hàm theo thứ tự từ trong ra ngoài: `FUNCNAME[0]` là chính hàm đang chạy (`bao`), `FUNCNAME[1]` là hàm gọi nó (`chay`), và `FUNCNAME[2]` là hàm gọi trước đó (`chinh`). Vì thế khi viết hàm `on_err` in stack trace, ta phải duyệt từ `i = 1` để bỏ qua chính `on_err` ở vị trí `0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>bao|chay|chinh</pre><p>FUNCNAME lists the current function followed by its callers.</p>",
+      "solutionExplanationHtmlVi": "<pre>bao|chay|chinh</pre><p>Bash lưu ngăn xếp hàm theo thứ tự từ trong ra ngoài: <code>FUNCNAME[0]</code> là chính hàm đang chạy (<code>bao</code>), <code>FUNCNAME[1]</code> là hàm gọi nó (<code>chay</code>), và <code>FUNCNAME[2]</code> là hàm gọi trước đó (<code>chinh</code>). Vì thế khi viết hàm <code>on_err</code> in stack trace, ta phải duyệt từ <code>i = 1</code> để bỏ qua chính <code>on_err</code> ở vị trí <code>0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the <code>FUNCNAME</code> array print in the following snippet?</p><p style=\"opacity:.75;font-size:.92em\"><i>Mảng <code>FUNCNAME</code> trong đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>chay|chinh|</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>chinh|chay|bao</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>bao|chay|chinh</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>bao|chay|main</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>FUNCNAME lists the current function followed by its callers.</p><p><i>VI: Bash lưu ngăn xếp hàm theo thứ tự từ trong ra ngoài: <code>FUNCNAME[0]</code> là chính hàm đang chạy (<code>bao</code>), <code>FUNCNAME[1]</code> là hàm gọi nó (<code>chay</code>), và <code>FUNCNAME[2]</code> là hàm gọi trước đó (<code>chinh</code>). Vì thế khi viết hàm <code>on_err</code> in stack trace, ta phải duyệt từ <code>i = 1</code> để bỏ qua chính <code>on_err</code> ở vị trí <code>0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.4 Build a short and long option parser using getopts with the -: trick",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Build an argument parser for a photo-folder cleanup tool. Create an executable script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code> and <code>chmod +x bai.sh</code>) using <code>getopts</code> with the <code>-:</code> trick and silent mode (leading <code>:</code>).</p><p>Supported options:</p><ul><li><code>-n</code> or <code>--dry-run</code>: set <code>DRY_RUN=1</code> (default <code>0</code>)</li><li><code>-v</code> or <code>--verbose</code>: set <code>VERBOSE=1</code> (default <code>0</code>)</li><li><code>-d N</code> or <code>--days=N</code>: set <code>DAYS=N</code> (default <code>7</code>)</li><li><code>--keep=M</code>: set <code>KEEP=M</code> (default <code>30</code>)</li><li><code>-h</code> or <code>--help</code>: print usage containing <code>Cách dùng:</code> to <code>stdout</code> and exit <code>0</code> (no directory argument required)</li></ul><p>Positional argument: exactly <b>1</b> argument <code>THU_MUC</code> pointing to an existing directory.</p><p>Output and exit-code contract:</p><ul><li>On valid invocation (not <code>--help</code>), print exactly 5 lines to <code>stdout</code>, nothing to <code>stderr</code>, and exit <code>0</code>:<pre>DRY_RUN=&lt;0 or 1&gt;\nVERBOSE=&lt;0 or 1&gt;\nDAYS=&lt;N&gt;\nKEEP=&lt;M&gt;\nDIR=&lt;THU_MUC&gt;</pre></li><li>On any invalid invocation (unknown flag like <code>-x</code>/<code>--xoa-het</code>, missing value such as <code>-d</code> or <code>--days THU_MUC</code> without <code>=</code>, non-numeric <code>DAYS</code>/<code>KEEP</code>, missing or extra positional arguments, non-existent directory): print an error message to <code>stderr</code>, print nothing to <code>stdout</code>, and exit <b><code>2</code></b>.</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn viết bộ phân tích tham số cho công cụ dọn thư mục ảnh. Tạo tệp thực thi <code>bai.sh</code> (bắt đầu bằng <code>#!/usr/bin/env bash</code> và <code>chmod +x bai.sh</code>) dùng <code>getopts</code> với mẹo <code>-:</code> và chế độ im lặng (dấu <code>:</code> ở đầu chuỗi cờ).</p><p>Các cờ cần hỗ trợ:</p><ul><li><code>-n</code> hoặc <code>--dry-run</code>: đặt <code>DRY_RUN=1</code> (mặc định <code>0</code>)</li><li><code>-v</code> hoặc <code>--verbose</code>: đặt <code>VERBOSE=1</code> (mặc định <code>0</code>)</li><li><code>-d N</code> hoặc <code>--days=N</code>: đặt <code>DAYS=N</code> (mặc định <code>7</code>)</li><li><code>--keep=M</code>: đặt <code>KEEP=M</code> (mặc định <code>30</code>)</li><li><code>-h</code> hoặc <code>--help</code>: in hướng dẫn có chứa chuỗi <code>Cách dùng:</code> ra <code>stdout</code> và thoát mã <code>0</code> (không cần truyền thư mục)</li></ul><p>Tham số vị trí: đúng <b>1</b> đối số <code>THU_MUC</code> là một thư mục đang tồn tại.</p><p>Quy ước thoát và đầu ra:</p><ul><li>Khi hợp lệ (không phải <code>--help</code>), in đúng 5 dòng ra <code>stdout</code>, không in gì ra <code>stderr</code>, thoát mã <code>0</code>:<pre>DRY_RUN=&lt;0 hoặc 1&gt;\nVERBOSE=&lt;0 hoặc 1&gt;\nDAYS=&lt;N&gt;\nKEEP=&lt;M&gt;\nDIR=&lt;THU_MUC&gt;</pre></li><li>Khi gọi sai (cờ lạ như <code>-x</code>/<code>--xoa-het</code>, thiếu giá trị như <code>-d</code> hoặc <code>--days THU_MUC</code> không có <code>=</code>, <code>DAYS</code>/<code>KEEP</code> không phải số nguyên không âm, thiếu hoặc thừa tham số vị trí, thư mục không tồn tại): in thông báo lỗi ra <code>stderr</code>, không in gì ra <code>stdout</code>, và thoát mã <b><code>2</code></b>.</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the long-option trick with getopts.|||Trong vòng `while getopts ':nvd:h-:' opt`, khi `[[ $opt == - ]]` hãy tách tên cờ bằng `opt=${OPTARG%%=*}` và gán `[[ $OPTARG == *=* ]] && OPTARG=${OPTARG#*=} || OPTARG=''`.",
+        "Shift consumed options and validate numeric values and the directory.|||Sau `shift $((OPTIND - 1))`, kiểm tra `(( $# == 1 ))`, kiểm tra số bằng `[[ $DAYS =~ ^[0-9]+$ ]]`, kiểm tra thư mục bằng `[[ -d $DIR ]]`, và nhớ dùng `${1+\"$@\"}` nếu truyền `$@` vào hàm dưới `set -u` trên bash 3.2."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-134-build-a-short-and-long-option-parse.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"anh gia dinh\" \"thu-muc-rong\"\nprintf 'img1\\n' > \"anh gia dinh/tet.jpg\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-134-build-a-short-and-long-option-parse.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\ntmp=\".kiem_b3\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp/anh co dau cach\" \"$tmp/rong\"\n\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x).\"\n  exit 1\nfi\n\n# 1. Kiểm tra --help và -h\nout=$(./bai.sh --help 2>\"$tmp/e1\"); rc=$?\nif [ \"$rc\" -ne 0 ] || ! printf '%s\\n' \"$out\" | grep -q 'Cách dùng:'; then\n  echo \"Cờ --help phải in hướng dẫn chứa 'Cách dùng:' ra stdout và thoát mã 0.\"\n  err=1\nfi\nout=$(./bai.sh -h 2>\"$tmp/e1b\"); rc=$?\nif [ \"$rc\" -ne 0 ] || ! printf '%s\\n' \"$out\" | grep -q 'Cách dùng:'; then\n  echo \"Cờ -h phải in hướng dẫn chứa 'Cách dùng:' ra stdout và thoát mã 0.\"\n  err=1\nfi\n\n# 2. Bộ dữ liệu 1: gộp cờ ngắn + cờ dài + tên thư mục có dấu cách\nout=$(./bai.sh -nv --days=14 --keep=60 \"$tmp/anh co dau cach\" 2>\"$tmp/e2\"); rc=$?\nexp=$(printf 'DRY_RUN=1\\nVERBOSE=1\\nDAYS=14\\nKEEP=60\\nDIR=%s/anh co dau cach' \"$tmp\")\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"$exp\" ] || [ -s \"$tmp/e2\" ]; then\n  echo \"Gọi hợp lệ với -nv --days=14 --keep=60 và tên thư mục có dấu cách chưa ra đúng 5 dòng hoặc sai mã thoát.\"\n  err=1\nfi\n\n# 3. Bộ dữ liệu 2: thư mục rỗng + -d5 viết liền + giá trị mặc định\nout=$(./bai.sh -d5 \"$tmp/rong\" 2>\"$tmp/e3\"); rc=$?\nexp=$(printf 'DRY_RUN=0\\nVERBOSE=0\\nDAYS=5\\nKEEP=30\\nDIR=%s/rong' \"$tmp\")\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"$exp\" ] || [ -s \"$tmp/e3\" ]; then\n  echo \"Gọi hợp lệ với -d5 trên thư mục rỗng chưa cho đúng giá trị hoặc giá trị mặc định.\"\n  err=1\nfi\n\n# 4. Các ca lỗi phải thoát mã 2, stdout rỗng, stderr có thông báo\nkiem_loi() {\n  local mo_ta=$1; shift\n  local o rc=0\n  o=$(./bai.sh \"$@\" 2>\"$tmp/err_case\") || rc=$?\n  if [ \"$rc\" -ne 2 ] || [ -n \"$o\" ] || [ ! -s \"$tmp/err_case\" ]; then\n    echo \"Ca lỗi ($mo_ta) phải thoát mã 2, stdout rỗng và ghi lỗi ra stderr.\"\n    err=1\n  fi\n}\n\nkiem_loi \"thiếu tham số thư mục\"\nkiem_loi \"cờ dài thiếu =N không được lấy tên thư mục làm giá trị\" --days \"$tmp/anh co dau cach\"\nkiem_loi \"cờ -d thiếu giá trị\" -d\nkiem_loi \"cờ lạ --xoa-het\" --xoa-het \"$tmp/rong\"\nkiem_loi \"giá trị --keep không phải số\" --keep=abc \"$tmp/rong\"\nkiem_loi \"thư mục không tồn tại\" \"$tmp/khong-ton-tai\"\nkiem_loi \"thừa tham số vị trí\" \"$tmp/rong\" \"$tmp/anh co dau cach\"\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# bai.sh — phân tích cờ ngắn và cờ dài cho công cụ dọn ảnh.\n# Cách dùng: bai.sh [-n|--dry-run] [-v|--verbose] [-d N|--days=N] [--keep=M] [-h|--help] THU_MUC\nset -euo pipefail\n\nDRY_RUN=0\nVERBOSE=0\nDAYS=7\nKEEP=30\n\ndie() {\n  printf 'ERROR %s\\n' \"$1\" >&2\n  exit \"${2:-1}\"\n}\n\nusage() {\n  sed -n '2,3s/^# \\{0,1\\}//p' \"$0\"\n}\n\nparse_args() {\n  local opt\n  # Chuỗi cờ bắt đầu bằng ':' để tự xử lý lỗi; '-:' giúp nhận cờ dài --ten=gia_tri\n  while getopts ':nvd:h-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n      [[ $OPTARG == *=* ]] && OPTARG=${OPTARG#*=} || OPTARG=''\n    fi\n    case $opt in\n      n|dry-run) DRY_RUN=1 ;;\n      v|verbose) VERBOSE=1 ;;\n      d|days)    [[ -n $OPTARG ]] || die \"cần -d N hoặc --days=N\" 2; DAYS=$OPTARG ;;\n      keep)      [[ -n $OPTARG ]] || die \"cần --keep=M\" 2; KEEP=$OPTARG ;;\n      h|help)    usage; exit 0 ;;\n      :)         die \"cờ -$OPTARG cần giá trị\" 2 ;;\n      *)         die \"cờ lạ: ${OPTARG:-$opt}\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một THU_MUC\" 2\n  DIR=$1\n  [[ $DAYS =~ ^[0-9]+$ && $KEEP =~ ^[0-9]+$ ]] || die \"--days/--keep phải là số\" 2\n  [[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n  printf 'DRY_RUN=%s\\nVERBOSE=%s\\nDAYS=%s\\nKEEP=%s\\nDIR=%s\\n' \\\n    \"$DRY_RUN\" \"$VERBOSE\" \"$DAYS\" \"$KEEP\" \"$DIR\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The parser separates names from attached values. Validation catches missing operands and malformed limits.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nDRY_RUN=0\nVERBOSE=0\nDAYS=7\nKEEP=30\n\ndie() {\n  printf 'ERROR %s\\n' \"$1\" &gt;&amp;2\n  exit \"${2:-1}\"\n}\n\nusage() {\n  sed -n '2,3s/^# \\{0,1\\}//p' \"$0\"\n}\n\nparse_args() {\n  local opt\n  # Chuỗi cờ bắt đầu bằng ':' để tự xử lý lỗi; '-:' giúp nhận cờ dài --ten=gia_tri\n  while getopts ':nvd:h-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n      [[ $OPTARG == *=* ]] &amp;&amp; OPTARG=${OPTARG#*=} || OPTARG=''\n    fi\n    case $opt in\n      n|dry-run) DRY_RUN=1 ;;\n      v|verbose) VERBOSE=1 ;;\n      d|days)    [[ -n $OPTARG ]] || die \"cần -d N hoặc --days=N\" 2; DAYS=$OPTARG ;;\n      keep)      [[ -n $OPTARG ]] || die \"cần --keep=M\" 2; KEEP=$OPTARG ;;\n      h|help)    usage; exit 0 ;;\n      :)         die \"cờ -$OPTARG cần giá trị\" 2 ;;\n      *)         die \"cờ lạ: ${OPTARG:-$opt}\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một THU_MUC\" 2\n  DIR=$1\n  [[ $DAYS =~ ^[0-9]+$ &amp;&amp; $KEEP =~ ^[0-9]+$ ]] || die \"--days/--keep phải là số\" 2\n  [[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n  printf 'DRY_RUN=%s\\nVERBOSE=%s\\nDAYS=%s\\nKEEP=%s\\nDIR=%s\\n' \\\n    \"$DRY_RUN\" \"$VERBOSE\" \"$DAYS\" \"$KEEP\" \"$DIR\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Đặt <code>-:</code> trong <code>getopts</code> biến dấu <code>-</code> thứ hai của cờ dài thành một cờ có giá trị (<code>--days=14</code> thành <code>opt=-</code> và <code>OPTARG=days=14</code>). Ba dòng tách <code>=</code> biến nó về cùng dạng với cờ ngắn để xử lý chung một <code>case</code>, vẫn giữ được khả năng gộp cờ <code>-nv</code> và <code>-d5</code>. Lỗi hay gặp là quên gán <code>OPTARG=''</code> khi không có dấu <code>=</code> (làm <code>--days</code> giữ lại chuỗi <code>days</code> làm giá trị) hoặc thoát mã <code>1</code> thay vì mã <code>2</code> cho lỗi tham số.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# bai.sh — phân tích cờ ngắn và cờ dài cho công cụ dọn ảnh.\n# Cách dùng: bai.sh [-n|--dry-run] [-v|--verbose] [-d N|--days=N] [--keep=M] [-h|--help] THU_MUC\nset -euo pipefail\n\nDRY_RUN=0\nVERBOSE=0\nDAYS=7\nKEEP=30\n\ndie() {\n  printf 'ERROR %s\\n' \"$1\" &gt;&amp;2\n  exit \"${2:-1}\"\n}\n\nusage() {\n  sed -n '2,3s/^# \\{0,1\\}//p' \"$0\"\n}\n\nparse_args() {\n  local opt\n  # Chuỗi cờ bắt đầu bằng ':' để tự xử lý lỗi; '-:' giúp nhận cờ dài --ten=gia_tri\n  while getopts ':nvd:h-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n      [[ $OPTARG == *=* ]] &amp;&amp; OPTARG=${OPTARG#*=} || OPTARG=''\n    fi\n    case $opt in\n      n|dry-run) DRY_RUN=1 ;;\n      v|verbose) VERBOSE=1 ;;\n      d|days)    [[ -n $OPTARG ]] || die \"cần -d N hoặc --days=N\" 2; DAYS=$OPTARG ;;\n      keep)      [[ -n $OPTARG ]] || die \"cần --keep=M\" 2; KEEP=$OPTARG ;;\n      h|help)    usage; exit 0 ;;\n      :)         die \"cờ -$OPTARG cần giá trị\" 2 ;;\n      *)         die \"cờ lạ: ${OPTARG:-$opt}\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một THU_MUC\" 2\n  DIR=$1\n  [[ $DAYS =~ ^[0-9]+$ &amp;&amp; $KEEP =~ ^[0-9]+$ ]] || die \"--days/--keep phải là số\" 2\n  [[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n}\n\nmain() {\n  parse_args ${1+\"$@\"}\n  printf 'DRY_RUN=%s\\nVERBOSE=%s\\nDAYS=%s\\nKEEP=%s\\nDIR=%s\\n' \\\n    \"$DRY_RUN\" \"$VERBOSE\" \"$DAYS\" \"$KEEP\" \"$DIR\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.4 Add levelled stderr logging and an ERR trap stack trace",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team needs a config-checking script with levelled logging and an automatic stack trace whenever an inner command fails.</p><p>Write an executable script <code>bai.sh</code> (<code>#!/usr/bin/env bash</code>, <code>chmod +x bai.sh</code>) using <code>set -Eeuo pipefail</code> with the following requirements:</p><ol><li><b>Invocation</b>: <code>./bai.sh [-v|--verbose] TEP</code><ul><li>Missing/extra <code>TEP</code> arguments or unknown flags: log an <code>ERROR</code> line to <code>stderr</code> and exit <b><code>2</code></b>.</li></ul></li><li><b>Levelled logging to <code>stderr</code></b>:<ul><li>Format each line as <code>&lt;LEVEL&gt; &lt;message&gt;</code> with <code>&lt;LEVEL&gt;</code> left-aligned to 5 characters (<code>%-5s</code>), e.g. <code>DEBUG ...</code>, <code>INFO  ...</code>, <code>WARN  ...</code>, <code>ERROR ...</code>.</li><li>Emit ANSI colour codes for <code>WARN</code>/<code>ERROR</code> only when <code>[[ -t 2 ]]</code> is true (never emit colour codes when <code>stderr</code> is redirected to a file).</li><li><code>debug</code> prints only when <code>-v</code>/<code>--verbose</code> is set, and must end with <code>return 0</code> so <code>set -e</code> does not abort when verbose is off.</li></ul></li><li><b>Call chain and <code>trap on_err ERR</code></b>:<ul><li>Script body calls <code>main</code>; <code>main</code> calls <code>debug \"bat dau: $tep\"</code> then <code>xu_ly \"$tep\"</code>.</li><li><code>xu_ly</code> calls <code>info \"dang kiem tra: $1\"</code>, calls <code>kiem_tra \"$1\"</code>, then calls <code>info \"hoan tat: $1\"</code>.</li><li><code>kiem_tra</code> runs <code>cat -- \"$1\" &gt;/dev/null</code> (succeeds even on an empty file and exits <code>0</code>; fails on a missing file, firing <code>trap on_err ERR</code>).</li><li>When <code>on_err</code> fires, log at <code>ERROR</code> level to <code>stderr</code>: the failed command and exit code (<code>lệnh hỏng (mã &lt;rc&gt;): ...</code>), followed by stack frames from <code>FUNCNAME</code>, <code>BASH_LINENO</code>, <code>BASH_SOURCE</code> formatted as:<br><code>ERROR   tại &lt;func&gt;() &lt;file&gt;:&lt;line&gt;</code> (with the outermost frame written as <code>tại (thân script) &lt;file&gt;:&lt;line&gt;</code>).</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow cần một script kiểm tra tệp cấu hình có nhật ký phân mức và tự in dấu vết ngăn xếp (stack trace) khi lệnh bên trong thất bại.</p><p>Hãy viết tệp thực thi <code>bai.sh</code> (<code>#!/usr/bin/env bash</code>, <code>chmod +x bai.sh</code>) dùng <code>set -Eeuo pipefail</code> với các yêu cầu sau:</p><ol><li><b>Cách gọi</b>: <code>./bai.sh [-v|--verbose] TEP</code><ul><li>Nếu thiếu hoặc thừa đối số <code>TEP</code>, hoặc có cờ lạ: ghi dòng <code>ERROR</code> ra <code>stderr</code> và thoát mã <b><code>2</code></b>.</li></ul></li><li><b>Nhật ký có mức ra <code>stderr</code></b>:<ul><li>Định dạng mỗi dòng: <code>&lt;MUC&gt; &lt;noi_dung&gt;</code> với <code>&lt;MUC&gt;</code> căn trái 5 ký tự (<code>%-5s</code>), ví dụ <code>DEBUG ...</code>, <code>INFO  ...</code>, <code>WARN  ...</code>, <code>ERROR ...</code>.</li><li>Chỉ thêm mã màu ANSI cho <code>WARN</code>/<code>ERROR</code> khi <code>[[ -t 2 ]]</code> đúng (khi chuyển hướng <code>stderr</code> ra tệp thì tuyệt đối không có mã màu).</li><li>Hàm <code>debug</code> chỉ in khi có <code>-v</code>/<code>--verbose</code>, và phải kết thúc bằng <code>return 0</code> để không làm <code>set -e</code> dừng script khi tắt verbose.</li></ul></li><li><b>Chuỗi gọi hàm và <code>trap on_err ERR</code></b>:<ul><li>Thân script gọi <code>main</code>, <code>main</code> gọi <code>debug \"bat dau: $tep\"</code> rồi gọi <code>xu_ly \"$tep\"</code>.</li><li><code>xu_ly</code> gọi <code>info \"dang kiem tra: $1\"</code>, gọi <code>kiem_tra \"$1\"</code>, rồi gọi <code>info \"hoan tat: $1\"</code>.</li><li><code>kiem_tra</code> chạy <code>cat -- \"$1\" &gt;/dev/null</code> (tệp tồn tại kể cả tệp rỗng sẽ thành công và thoát <code>0</code>; tệp không tồn tại sẽ làm lệnh hỏng và kích hoạt <code>trap on_err ERR</code>).</li><li>Khi <code>on_err</code> chạy, in ra <code>stderr</code> mức <code>ERROR</code>: dòng báo lệnh hỏng kèm mã thoát (<code>lệnh hỏng (mã &lt;rc&gt;): ...</code>) và các khung ngăn xếp từ <code>FUNCNAME</code>, <code>BASH_LINENO</code>, <code>BASH_SOURCE</code> theo dạng:<br><code>ERROR   tại &lt;ten_ham&gt;() &lt;ten_tep&gt;:&lt;so_dong&gt;</code> (khung cuối cùng ghi <code>tại (thân script) &lt;ten_tep&gt;:&lt;so_dong&gt;</code>).</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Enable error inheritance and test whether stderr is a terminal.|||Nhớ bật cờ `-E` trong `set -Eeuo pipefail` để `trap on_err ERR` chạy được bên trong hàm, và thêm `return 0` ở cuối hàm `debug`.",
+        "Read calling functions and their corresponding source lines.|||Trong `on_err`, duyệt `for (( i = 1; i < ${#FUNCNAME[@]}; i++ ))` (bỏ qua `i = 0` là chính `on_err`) và lấy dòng gọi từ `${BASH_LINENO[i-1]}`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-134-add-levelled-stderr-logging-and-an-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'env=staging\\nport=8080\\n' > \"cau hinh labflow.txt\"\n: > tep-rong.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-134-add-levelled-stderr-logging-and-an-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\ntmp=\".kiem_b4\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp\"\nprintf 'ok\\n' > \"$tmp/tep co cach.txt\"\n: > \"$tmp/rong.txt\"\n\nif [ ! -f bai.sh ] || [ ! -x bai.sh ]; then\n  echo \"Chưa có tệp thực thi bai.sh.\"\n  exit 1\nfi\n\n# 1. Bộ dữ liệu 1: tệp có dấu cách, KHÔNG có -v (kiểm tra debug không làm chết script)\nout=$(./bai.sh \"$tmp/tep co cach.txt\" 2>\"$tmp/e1\"); rc=$?\nif [ \"$rc\" -ne 0 ] || [ -n \"$out\" ]; then\n  echo \"Chạy không có -v trên tệp hợp lệ phải thoát mã 0 và không in ra stdout (kiểm tra return 0 trong debug).\"\n  err=1\nfi\nif ! grep -Fq \"INFO  dang kiem tra: $tmp/tep co cach.txt\" \"$tmp/e1\" || ! grep -Fq \"INFO  hoan tat: $tmp/tep co cach.txt\" \"$tmp/e1\"; then\n  echo \"Thiếu dòng INFO đúng định dạng căn 5 ký tự trên stderr.\"\n  err=1\nfi\nif grep -q '^DEBUG ' \"$tmp/e1\"; then\n  echo \"Không được in dòng DEBUG khi không bật -v.\"\n  err=1\nfi\nif LC_ALL=C grep -q $'\\033' \"$tmp/e1\"; then\n  echo \"Không được in mã màu ANSI khi stderr đã chuyển hướng vào tệp.\"\n  err=1\nfi\n\n# 2. Bộ dữ liệu 2: tệp rỗng CÓ -v\nout=$(./bai.sh -v \"$tmp/rong.txt\" 2>\"$tmp/e2\"); rc=$?\nif [ \"$rc\" -ne 0 ] || [ -n \"$out\" ]; then\n  echo \"Chạy với -v trên tệp rỗng phải thoát mã 0 và stdout rỗng.\"\n  err=1\nfi\nif ! grep -Fq \"DEBUG bat dau: $tmp/rong.txt\" \"$tmp/e2\"; then\n  echo \"Thiếu dòng DEBUG khi bật cờ -v.\"\n  err=1\nfi\n\n# 3. Ca thiếu tham số: phải thoát mã 2 và không có mã màu\nout=$(./bai.sh 2>\"$tmp/e3\"); rc=$?\nif [ \"$rc\" -ne 2 ] || [ -n \"$out\" ] || ! grep -q '^ERROR ' \"$tmp/e3\"; then\n  echo \"Thiếu tham số phải ghi dòng ERROR ra stderr, stdout rỗng và thoát mã 2.\"\n  err=1\nfi\nif LC_ALL=C grep -q $'\\033' \"$tmp/e3\"; then\n  echo \"Thông báo ERROR không được chứa mã màu ANSI khi chuyển hướng ra tệp.\"\n  err=1\nfi\n\n# 4. Ca tệp không tồn tại: phải kích hoạt ERR trap và in stack trace đủ 3 hàm\nrc=0\nout=$(./bai.sh \"$tmp/khong-ton-tai.txt\" 2>\"$tmp/e4\") || rc=$?\nif [ \"$rc\" -eq 0 ] || [ \"$rc\" -eq 2 ]; then\n  echo \"Khi lệnh bên trong hỏng (tệp không tồn tại), script phải thoát mã khác 0 và khác 2.\"\n  err=1\nfi\nif ! grep -q 'lệnh hỏng (mã ' \"$tmp/e4\"; then\n  echo \"Thiếu dòng báo 'lệnh hỏng (mã ...)' từ trap ERR trong stderr.\"\n  err=1\nfi\nif ! grep -Eq 'tại kiem_tra\\(\\) bai\\.sh:[0-9]+' \"$tmp/e4\" \\\n  || ! grep -Eq 'tại xu_ly\\(\\) bai\\.sh:[0-9]+' \"$tmp/e4\" \\\n  || ! grep -Eq 'tại main\\(\\) bai\\.sh:[0-9]+' \"$tmp/e4\" \\\n  || ! grep -Eq 'tại \\(thân script\\) bai\\.sh:[0-9]+' \"$tmp/e4\"; then\n  echo \"Stack trace thiếu khung kiem_tra(), xu_ly(), main() hoặc (thân script) kèm bai.sh:<dòng> (kiểm tra lại set -E).\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nVERBOSE=0\nif [[ -t 2 ]]; then\n  C_ERR=$'\\e[31m' C_WARN=$'\\e[33m' C_OFF=$'\\e[0m'\nelse\n  C_ERR='' C_WARN='' C_OFF=''\nfi\n\nlog()   { printf '%-5s %s\\n' \"$1\" \"${*:2}\" >&2; }\n# Phải có return 0 để khi VERBOSE=0, lệnh && trả 1 không làm set -e dừng script\ndebug() { (( VERBOSE )) && log DEBUG \"$@\"; return 0; }\ninfo()  { log INFO \"$@\"; }\nwarn()  { log \"${C_WARN}WARN${C_OFF}\" \"$@\"; }\ndie()   { log \"${C_ERR}ERROR${C_OFF}\" \"$1\"; exit \"${2:-1}\"; }\n\non_err() {\n  local rc=$? i n=${#FUNCNAME[@]}\n  log ERROR \"lệnh hỏng (mã $rc): $BASH_COMMAND\"\n  for (( i = 1; i < n; i++ )); do\n    local ham=\"${FUNCNAME[i]}()\"\n    (( i == n - 1 )) && ham='(thân script)'\n    log ERROR \"  tại $ham ${BASH_SOURCE[i]##*/}:${BASH_LINENO[i-1]}\"\n  done\n}\ntrap on_err ERR\n\nkiem_tra() {\n  cat -- \"$1\" >/dev/null\n}\n\nxu_ly() {\n  info \"dang kiem tra: $1\"\n  kiem_tra \"$1\"\n  info \"hoan tat: $1\"\n}\n\nmain() {\n  local opt\n  while getopts ':v-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n    fi\n    case $opt in\n      v|verbose) VERBOSE=1 ;;\n      *) die \"cờ lạ: ${OPTARG:-$opt}\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một TEP\" 2\n  local tep=$1\n  debug \"bat dau: $tep\"\n  xu_ly \"$tep\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A stack trace identifies the failing command and its callers. Terminal-only coloring keeps redirected logs readable.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\n\nVERBOSE=0\nif [[ -t 2 ]]; then\n  C_ERR=$'\\e[31m' C_WARN=$'\\e[33m' C_OFF=$'\\e[0m'\nelse\n  C_ERR='' C_WARN='' C_OFF=''\nfi\n\nlog()   { printf '%-5s %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\ndebug() { (( VERBOSE )) &amp;&amp; log DEBUG \"$@\"; return 0; }\ninfo()  { log INFO \"$@\"; }\nwarn()  { log \"${C_WARN}WARN${C_OFF}\" \"$@\"; }\ndie()   { log \"${C_ERR}ERROR${C_OFF}\" \"$1\"; exit \"${2:-1}\"; }\n\non_err() {\n  local rc=$? i n=${#FUNCNAME[@]}\n  log ERROR \"lệnh hỏng (mã $rc): $BASH_COMMAND\"\n  for (( i = 1; i &lt; n; i++ )); do\n    local ham=\"${FUNCNAME[i]}()\"\n    (( i == n - 1 )) &amp;&amp; ham='(thân script)'\n    log ERROR \"  tại $ham ${BASH_SOURCE[i]##*/}:${BASH_LINENO[i-1]}\"\n  done\n}\ntrap on_err ERR\n\nkiem_tra() {\n  cat -- \"$1\" &gt;/dev/null\n}\n\nxu_ly() {\n  info \"dang kiem tra: $1\"\n  kiem_tra \"$1\"\n  info \"hoan tat: $1\"\n}\n\nmain() {\n  local opt\n  while getopts ':v-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n    fi\n    case $opt in\n      v|verbose) VERBOSE=1 ;;\n      *) die \"cờ lạ: ${OPTARG:-$opt}\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một TEP\" 2\n  local tep=$1\n  debug \"bat dau: $tep\"\n  xu_ly \"$tep\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Có hai cái bẫy lớn trong bài học này: thứ nhất, dưới <code>set -e</code>, hàm <code>debug</code> chỉ gồm <code>(( VERBOSE )) &amp;&amp; log ...</code> sẽ trả về mã <code>1</code> khi <code>VERBOSE=0</code> và làm script chết im lặng nếu thiếu <code>return 0</code>; thứ hai, nếu thiếu cờ <code>-E</code> trong <code>set -Eeuo pipefail</code>, <code>trap ... ERR</code> sẽ không kích hoạt bên trong hàm <code>kiem_tra()</code>. Ngoài ra, kiểm tra <code>[[ -t 2 ]]</code> giúp log gọn sạch khi ghi vào tệp hoặc chạy trên CI.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nVERBOSE=0\nif [[ -t 2 ]]; then\n  C_ERR=$'\\e[31m' C_WARN=$'\\e[33m' C_OFF=$'\\e[0m'\nelse\n  C_ERR='' C_WARN='' C_OFF=''\nfi\n\nlog()   { printf '%-5s %s\\n' \"$1\" \"${*:2}\" &gt;&amp;2; }\n# Phải có return 0 để khi VERBOSE=0, lệnh &amp;&amp; trả 1 không làm set -e dừng script\ndebug() { (( VERBOSE )) &amp;&amp; log DEBUG \"$@\"; return 0; }\ninfo()  { log INFO \"$@\"; }\nwarn()  { log \"${C_WARN}WARN${C_OFF}\" \"$@\"; }\ndie()   { log \"${C_ERR}ERROR${C_OFF}\" \"$1\"; exit \"${2:-1}\"; }\n\non_err() {\n  local rc=$? i n=${#FUNCNAME[@]}\n  log ERROR \"lệnh hỏng (mã $rc): $BASH_COMMAND\"\n  for (( i = 1; i &lt; n; i++ )); do\n    local ham=\"${FUNCNAME[i]}()\"\n    (( i == n - 1 )) &amp;&amp; ham='(thân script)'\n    log ERROR \"  tại $ham ${BASH_SOURCE[i]##*/}:${BASH_LINENO[i-1]}\"\n  done\n}\ntrap on_err ERR\n\nkiem_tra() {\n  cat -- \"$1\" &gt;/dev/null\n}\n\nxu_ly() {\n  info \"dang kiem tra: $1\"\n  kiem_tra \"$1\"\n  info \"hoan tat: $1\"\n}\n\nmain() {\n  local opt\n  while getopts ':v-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n    fi\n    case $opt in\n      v|verbose) VERBOSE=1 ;;\n      *) die \"cờ lạ: ${OPTARG:-$opt}\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một TEP\" 2\n  local tep=$1\n  debug \"bat dau: $tep\"\n  xu_ly \"$tep\"\n}\n\nmain ${1+\"$@\"}\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.4 Fix Bash array bugs and delegate decimal aggregation to Python",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a broken script <code>bai.sh</code> meant to aggregate order revenue from <code>*.log</code> files (each line <code>&lt;category&gt; &lt;amount&gt;</code>, e.g. <code>sach 12.50</code>), along with sample folders <code>don-hang/</code> (files with spaces in their names) and <code>don-rong/</code>.</p><p>Right now <code>bai.sh</code> has classic ShellCheck array mistakes (SC2207, SC2128, SC2068) and tries to sum decimals with Bash's integer-only <code>$(( ))</code>.</p><p>Fix <code>bai.sh</code> (keep it executable) using the split \"Bash orchestrates files safely, Python computes\":</p><ul><li>Usage: <code>./bai.sh THU_MUC</code>. If arguments are missing/extra or <code>THU_MUC</code> does not exist, print an error to <code>stderr</code> and exit <b><code>2</code></b>.</li><li>Bash finds all <code>*.log</code> files under <code>THU_MUC</code> safely with spaces in filenames (<code>find ... -print0</code> + <code>while IFS= read -r -d ''</code>), never relying on unquoted command substitution or unquoted array expansion.</li><li>Print to <code>stdout</code>:<ul><li>First line: <code>SO_TEP=&lt;number of .log files found&gt;</code> (using <code>${#files[@]}</code>).</li><li>Following lines (if any data): <code>&lt;category&gt; &lt;total&gt;</code> computed by <code>python3</code>, formatted to 2 decimal places (e.g. <code>20.00</code>), sorted by total descending and then category name ascending (A→Z). Ignore blank lines.</li><li>If there are 0 <code>.log</code> files (or only empty files), print only <code>SO_TEP=...</code> and exit <code>0</code>.</li></ul></li></ul><p>Example output for <code>don-hang</code>:</p><pre>SO_TEP=2\nsach 20.00\nbanh 10.10\ncafe 10.00</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có sẵn tệp <code>bai.sh</code> dùng để tổng hợp doanh thu từ các tệp log đơn hàng (<code>*.log</code>, mỗi dòng dạng <code>&lt;nhom&gt; &lt;so_tien&gt;</code>, ví dụ <code>sach 12.50</code>), cùng hai thư mục mẫu <code>don-hang/</code> (chứa tệp có dấu cách trong tên) và <code>don-rong/</code>.</p><p>Tuy nhiên <code>bai.sh</code> hiện đang mắc hàng loạt lỗi mảng kinh điển (giống cảnh báo ShellCheck SC2207, SC2128, SC2068) và cố cộng số thập phân bằng <code>$(( ))</code> trong Bash.</p><p>Hãy sửa <code>bai.sh</code> (giữ quyền thực thi) theo đúng nguyên tắc \"Bash điều phối tệp an toàn, Python tính toán\":</p><ul><li>Cách gọi: <code>./bai.sh THU_MUC</code>. Nếu thiếu/thừa tham số hoặc <code>THU_MUC</code> không tồn tại: ghi lỗi ra <code>stderr</code> và thoát mã <b><code>2</code></b>.</li><li>Bash tìm tất cả tệp <code>*.log</code> trong <code>THU_MUC</code> một cách an toàn với tên có dấu cách (<code>find ... -print0</code> + <code>while IFS= read -r -d ''</code>), không để shell tự tách từ.</li><li>In ra <code>stdout</code>:<ul><li>Dòng đầu: <code>SO_TEP=&lt;số tệp .log tìm thấy&gt;</code> (dùng <code>${#files[@]}</code>).</li><li>Các dòng tiếp theo (nếu có dữ liệu): <code>&lt;nhom&gt; &lt;tong&gt;</code> đã tính bằng <code>python3</code>, làm tròn đúng 2 chữ số thập phân (ví dụ <code>20.00</code>), sắp xếp theo tổng giảm dần; nếu bằng nhau thì xếp theo tên <code>&lt;nhom&gt;</code> tăng dần (A→Z). Bỏ qua dòng trống.</li><li>Nếu thư mục không có tệp <code>.log</code> nào (hoặc toàn tệp rỗng), chỉ in dòng <code>SO_TEP=...</code> và thoát mã <code>0</code>.</li></ul></li></ul><p>Ví dụ đầu ra với <code>don-hang</code>:</p><pre>SO_TEP=2\nsach 20.00\nbanh 10.10\ncafe 10.00</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Expand the file array with quoted @.|||Đọc danh sách tệp bằng vòng `while IFS= read -r -d '' f; do files+=(\"$f\"); done < <(find \"$DIR\" -type f -name '*.log' -print0)`, và kiểm tra `(( ${#files[@]} == 0 ))` trước khi mở rộng `\"${files[@]}\"` (tránh lỗi mảng rỗng dưới `set -u` trên bash 3.2).",
+        "Pass the paths to Python and use Decimal for currency.|||Gọi `python3 - \"${files[@]}\" <<'PY'` và dùng `decimal.Decimal` để cộng tiền chính xác rồi sắp xếp với `key=lambda kv: (-kv[1], kv[0])`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-134-fix-bash-array-bugs-and-delegate-de.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang don-rong\ncat <<'EOF' > \"don-hang/ca sang.log\"\nsach 12.50\ncafe 3.25\nsach 7.50\nEOF\ncat <<'EOF' > \"don-hang/ca chieu.log\"\ncafe 4.75\nbanh 10.10\ncafe 2.00\nEOF\n\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# Script cũ có nhiều lỗi mảng (SC2207/SC2128/SC2068) và dùng $(( )) cho số thập phân\nset -euo pipefail\nDIR=$1\nfiles=( $(find \"$DIR\" -type f -name '*.log') )\necho \"SO_TEP=$files\"\ntong=0\nfor f in ${files[@]}; do\n  while read -r nhom tien; do\n    tong=$((tong + tien))\n  done < \"$f\"\ndone\necho \"TONG $tong\"\nEOF\nchmod +x bai.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-134-fix-bash-array-bugs-and-delegate-de.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\ntmp=\".kiem_b5\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp/bo1\" \"$tmp/bo_rong\" \"$tmp/bo_hoa\"\n\ncat <<'EOF' > \"$tmp/bo1/ca sang 1.log\"\nsach 12.50\ncafe 3.25\n\nsach 7.50\nEOF\ncat <<'EOF' > \"$tmp/bo1/ca chieu 2.log\"\ncafe 4.75\nbanh 10.10\ncafe 2.00\nEOF\n\n: > \"$tmp/bo_hoa/tep rong.log\"\ncat <<'EOF' > \"$tmp/bo_hoa/don 2.log\"\ntra 1.20\nbanh 1.20\nEOF\n\nif [ ! -f bai.sh ] || [ ! -x bai.sh ]; then\n  echo \"Chưa có tệp thực thi bai.sh.\"\n  exit 1\nfi\n\n# 1. Bộ dữ liệu 1: tệp có dấu cách, số thập phân, dòng trống\nout=$(./bai.sh \"$tmp/bo1\" 2>\"$tmp/e1\"); rc=$?\nexp=$(printf 'SO_TEP=2\\nsach 20.00\\nbanh 10.10\\ncafe 10.00')\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"$exp\" ] || [ -s \"$tmp/e1\" ]; then\n  echo \"Kết quả tổng hợp trên thư mục có tệp chứa dấu cách chưa đúng (hoặc còn lỗi trên stderr).\"\n  err=1\nfi\n\n# 2. Bộ dữ liệu 2: thư mục rỗng (0 tệp .log)\nout=$(./bai.sh \"$tmp/bo_rong\" 2>\"$tmp/e2\"); rc=$?\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"SO_TEP=0\" ] || [ -s \"$tmp/e2\" ]; then\n  echo \"Thư mục không có tệp .log phải in 'SO_TEP=0' và thoát mã 0.\"\n  err=1\nfi\n\n# 3. Bộ dữ liệu 3: có tệp rỗng và hai nhóm bằng tiền (kiểm tra tie-break A->Z)\nout=$(./bai.sh \"$tmp/bo_hoa\" 2>\"$tmp/e3\"); rc=$?\nexp=$(printf 'SO_TEP=2\\nbanh 1.20\\ntra 1.20')\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"$exp\" ]; then\n  echo \"Chưa xử lý đúng tệp rỗng hoặc thứ tự sắp xếp khi hai nhóm bằng tiền.\"\n  err=1\nfi\n\n# 4. Ca thiếu tham số và thư mục không tồn tại -> mã 2\nrc=0\nout=$(./bai.sh 2>\"$tmp/e4\") || rc=$?\nif [ \"$rc\" -ne 2 ] || [ -n \"$out\" ] || [ ! -s \"$tmp/e4\" ]; then\n  echo \"Thiếu tham số phải ghi lỗi ra stderr, stdout rỗng và thoát mã 2.\"\n  err=1\nfi\nrc=0\nout=$(./bai.sh \"$tmp/khong-co\" 2>\"$tmp/e5\") || rc=$?\nif [ \"$rc\" -ne 2 ] || [ -n \"$out\" ] || [ ! -s \"$tmp/e5\" ]; then\n  echo \"Thư mục không tồn tại phải ghi lỗi ra stderr, stdout rỗng và thoát mã 2.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# Bash tìm tệp an toàn bằng -print0; Python tính tổng tiền thập phân chính xác\nset -euo pipefail\n\ndie() {\n  printf 'ERROR %s\\n' \"$1\" >&2\n  exit \"${2:-1}\"\n}\n\n(( $# == 1 )) || die \"cần đúng một THU_MUC\" 2\nDIR=$1\n[[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n\nfiles=()\nwhile IFS= read -r -d '' f; do\n  files+=(\"$f\")\ndone < <(find \"$DIR\" -type f -name '*.log' -print0)\n\necho \"SO_TEP=${#files[@]}\"\nif (( ${#files[@]} == 0 )); then\n  exit 0\nfi\n\npython3 - \"${files[@]}\" <<'PY'\nimport sys\nfrom decimal import Decimal\n\ntong = {}\nfor path in sys.argv[1:]:\n    with open(path, encoding=\"utf-8\") as fh:\n        for line in fh:\n            parts = line.split()\n            if len(parts) < 2:\n                continue\n            nhom, tien = parts[0], Decimal(parts[1])\n            tong[nhom] = tong.get(nhom, Decimal(\"0\")) + tien\n\nfor nhom, val in sorted(tong.items(), key=lambda kv: (-kv[1], kv[0])):\n    print(f\"{nhom} {val:.2f}\")\nPY\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Quoted array expansion preserves each path. Decimal arithmetic avoids binary rounding errors in money totals.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\ndie() {\n  printf 'ERROR %s\\n' \"$1\" &gt;&amp;2\n  exit \"${2:-1}\"\n}\n\n(( $# == 1 )) || die \"cần đúng một THU_MUC\" 2\nDIR=$1\n[[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n\nfiles=()\nwhile IFS= read -r -d '' f; do\n  files+=(\"$f\")\ndone &lt; &lt;(find \"$DIR\" -type f -name '*.log' -print0)\n\necho \"SO_TEP=${#files[@]}\"\nif (( ${#files[@]} == 0 )); then\n  exit 0\nfi\n\npython3 - \"${files[@]}\" &lt;&lt;'PY'\nimport sys\nfrom decimal import Decimal\n\ntong = {}\nfor path in sys.argv[1:]:\n    with open(path, encoding=\"utf-8\") as fh:\n        for line in fh:\n            parts = line.split()\n            if len(parts) &lt; 2:\n                continue\n            nhom, tien = parts[0], Decimal(parts[1])\n            tong[nhom] = tong.get(nhom, Decimal(\"0\")) + tien\n\nfor nhom, val in sorted(tong.items(), key=lambda kv: (-kv[1], kv[0])):\n    print(f\"{nhom} {val:.2f}\")\nPY\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>files=( $(find ...) )</code> (SC2207) và <code>${files[@]}</code> không ngoặc kép (SC2068) làm vỡ mọi tên tệp chứa dấu cách, còn <code>$files</code> không chỉ số (SC2128) chỉ trả về phần tử đầu thay vì số lượng <code>${#files[@]}</code>. Kết hợp <code>find -print0</code> + <code>read -d ''</code> ở Bash với <code>Decimal</code> ở <code>python3</code> giúp vừa giữ nguyên tên tệp có dấu cách vừa tránh hoàn toàn giới hạn số nguyên của <code>$(( ))</code>.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# Bash tìm tệp an toàn bằng -print0; Python tính tổng tiền thập phân chính xác\nset -euo pipefail\n\ndie() {\n  printf 'ERROR %s\\n' \"$1\" &gt;&amp;2\n  exit \"${2:-1}\"\n}\n\n(( $# == 1 )) || die \"cần đúng một THU_MUC\" 2\nDIR=$1\n[[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n\nfiles=()\nwhile IFS= read -r -d '' f; do\n  files+=(\"$f\")\ndone &lt; &lt;(find \"$DIR\" -type f -name '*.log' -print0)\n\necho \"SO_TEP=${#files[@]}\"\nif (( ${#files[@]} == 0 )); then\n  exit 0\nfi\n\npython3 - \"${files[@]}\" &lt;&lt;'PY'\nimport sys\nfrom decimal import Decimal\n\ntong = {}\nfor path in sys.argv[1:]:\n    with open(path, encoding=\"utf-8\") as fh:\n        for line in fh:\n            parts = line.split()\n            if len(parts) &lt; 2:\n                continue\n            nhom, tien = parts[0], Decimal(parts[1])\n            tong[nhom] = tong.get(nhom, Decimal(\"0\")) + tien\n\nfor nhom, val in sorted(tong.items(), key=lambda kv: (-kv[1], kv[0])):\n    print(f\"{nhom} {val:.2f}\")\nPY\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.4 Array expansion in a loop",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "parameter expansion",
+        "loops",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>files=(\"a 1.log\" \"b.log\")\necho \"1:$files\"\nfor f in ${files[@]}; do echo \"2:$f\"; done</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>files=(\"a 1.log\" \"b.log\")\necho \"1:$files\"\nfor f in ${files[@]}; do echo \"2:$f\"; done</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.4 Array expansion in a loop\n\nAnswer in the answer panel (no code needed).\n\n1. What does this snippet with two classic ShellCheck array mistakes (SC2128 and SC2068) print?Đoạn lệnh mắc hai lỗi mảng hay bị ShellCheck cảnh báo (SC2128 và SC2068) sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n1:a 1.log\n2:a\n2:1.log\n2:b.log\n\nA bare array name selects element zero. Unquoted array expansion then splits the filename at its space.\n\nGọi `$files` không có chỉ số (lỗi `SC2128`) chỉ lấy phần tử đầu tiên `a 1.log` chứ không phải cả mảng hay độ dài mảng. Tiếp theo, vòng lặp dùng `${files[@]}` không bọc ngoặc kép (lỗi `SC2068`) khiến shell tách từ ở dấu cách trong `\"a 1.log\"` thành hai vòng riêng `a` và `1.log`, rồi mới tới `b.log`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1:a 1.log\n2:a\n2:1.log\n2:b.log</pre><p>A bare array name selects element zero. Unquoted array expansion then splits the filename at its space.</p>",
+      "solutionExplanationHtmlVi": "<pre>1:a 1.log\n2:a\n2:1.log\n2:b.log</pre><p>Gọi <code>$files</code> không có chỉ số (lỗi <code>SC2128</code>) chỉ lấy phần tử đầu tiên <code>a 1.log</code> chứ không phải cả mảng hay độ dài mảng. Tiếp theo, vòng lặp dùng <code>${files[@]}</code> không bọc ngoặc kép (lỗi <code>SC2068</code>) khiến shell tách từ ở dấu cách trong <code>\"a 1.log\"</code> thành hai vòng riêng <code>a</code> và <code>1.log</code>, rồi mới tới <code>b.log</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this snippet with two classic ShellCheck array mistakes (<code>SC2128</code> and <code>SC2068</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh mắc hai lỗi mảng hay bị ShellCheck cảnh báo (<code>SC2128</code> và <code>SC2068</code>) sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1:2\n2:a 1.log\n2:b.log</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1:a 1.log\n2:a 1.log\n2:b.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1:a 1.log b.log\n2:a 1.log\n2:b.log</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1:a 1.log\n2:a\n2:1.log\n2:b.log</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>A bare array name selects element zero. Unquoted array expansion then splits the filename at its space.</p><p><i>VI: Gọi <code>$files</code> không có chỉ số (lỗi <code>SC2128</code>) chỉ lấy phần tử đầu tiên <code>a 1.log</code> chứ không phải cả mảng hay độ dài mảng. Tiếp theo, vòng lặp dùng <code>${files[@]}</code> không bọc ngoặc kép (lỗi <code>SC2068</code>) khiến shell tách từ ở dấu cách trong <code>\"a 1.log\"</code> thành hai vòng riêng <code>a</code> và <code>1.log</code>, rồi mới tới <code>b.log</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.4 Build a production cron log-cleanup script for Linux (bash 5)",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "shopt"
+      ],
+      "prerequisites": [
+        "lnx-13-4-script-chuyen-nghiep"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team is putting a log-cleanup script into cron every 5 minutes on a Linux web server (bash 5). Write the production script <code>bai.sh</code> (<code>#!/usr/bin/env bash</code>, <code>chmod +x bai.sh</code>) combining all five expert layers:</p><ol><li><b>Strict mode for bash 5</b>: enable <code>set -Eeuo pipefail</code> and <code>shopt -s inherit_errexit</code>.</li><li><b>Short &amp; long option parser via <code>getopts</code> with <code>-:</code></b>:<ul><li><code>-n</code> / <code>--dry-run</code> (default <code>0</code>), <code>-v</code> / <code>--verbose</code> (default <code>0</code>),</li><li><code>-d N</code> / <code>--days=N</code> (default <code>7</code>), <code>--keep=M</code> (default <code>30</code>),</li><li><code>-h</code> / <code>--help</code> (prints a usage line containing <code>Cách dùng:</code> to <code>stdout</code> and exits <code>0</code>),</li><li>Exactly 1 positional argument <code>THU_MUC</code> (existing directory), with non-negative integers for <code>DAYS</code> and <code>KEEP</code>.</li><li>Any bad invocation logs <code>ERROR</code> to <code>stderr</code> and exits <b><code>2</code></b>.</li></ul></li><li><b>Levelled <code>stderr</code> logging without forking <code>date</code></b>:<ul><li>Use <code>printf '%(%F %T)T %-5s %s\\n' -1 \"$1\" \"${*:2}\" &gt;&amp;2</code>.</li><li>Add ANSI colour codes only when <code>[[ -t 2 ]]</code> is true.</li><li><code>debug</code> prints only when <code>-v</code>/<code>--verbose</code> is enabled and ends with <code>return 0</code>.</li></ul></li><li><b>Stack trace on command failure</b>:<ul><li>Register <code>trap on_err ERR</code> using <code>FUNCNAME</code>, <code>BASH_LINENO</code>, <code>BASH_SOURCE</code>, and <code>$BASH_COMMAND</code>, logging <code>ERROR lệnh hỏng (mã &lt;rc&gt;): ...</code> and lines <code>ERROR   tại &lt;func&gt;() bai.sh:&lt;line&gt;</code> (outermost frame <code>tại (thân script) bai.sh:&lt;line&gt;</code>).</li></ul></li><li><b>Concurrency lock on a self-allocated file descriptor</b>:<ul><li>Open <code>./bai.lock</code> (in the current working directory, never <code>/tmp</code>) via <code>exec {lock}&gt;./bai.lock</code> and acquire a non-blocking lock with <code>flock -n \"$lock\"</code>. If already locked, log <code>ERROR</code> to <code>stderr</code> and exit <b><code>3</code></b>.</li></ul></li><li><b>Work execution through <code>run()</code></b>:<ul><li>When <code>DRY_RUN=1</code>, <code>run</code> logs <code>INFO  [dry-run] $*</code>; otherwise it logs <code>DEBUG chạy: $*</code> and executes <code>\"$@\"</code>.</li><li>Find all <code>*.log</code> files under <code>THU_MUC</code> with <code>-mtime +\"$DAYS\"</code> via <code>-print0</code> and <code>while IFS= read -r -d '' f</code>, run <code>run gzip -- \"$f\"</code>, count <code>$n</code>, and log <code>info \"đã nén $n file cũ hơn $DAYS ngày\"</code>.</li><li>Prune <code>*.log.gz</code> files older than <code>KEEP</code> days with <code>run find \"$DIR\" -type f -name '*.log.gz' -mtime +\"$KEEP\" -delete</code>.</li><li>Exit <b><code>0</code></b> on success.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow chuẩn bị đưa script dọn log vào cron chạy mỗi 5 phút trên máy chủ web Linux (bash 5). Bạn hãy viết script hoàn chỉnh <code>bai.sh</code> (<code>#!/usr/bin/env bash</code>, <code>chmod +x bai.sh</code>) kết hợp đủ 5 lớp của một script chuyên nghiệp:</p><ol><li><b>Chế độ nghiêm ngặt cho bash 5</b>: bật <code>set -Eeuo pipefail</code> và <code>shopt -s inherit_errexit</code>.</li><li><b>Phân tích cờ ngắn và cờ dài bằng <code>getopts</code> với mẹo <code>-:</code></b>:<ul><li><code>-n</code> / <code>--dry-run</code> (mặc định <code>0</code>), <code>-v</code> / <code>--verbose</code> (mặc định <code>0</code>),</li><li><code>-d N</code> / <code>--days=N</code> (mặc định <code>7</code>), <code>--keep=M</code> (mặc định <code>30</code>),</li><li><code>-h</code> / <code>--help</code> (in dòng chứa <code>Cách dùng:</code> ra <code>stdout</code>, thoát mã <code>0</code>),</li><li>Đúng 1 đối số vị trí <code>THU_MUC</code> (thư mục đang tồn tại), <code>DAYS</code> và <code>KEEP</code> là số nguyên không âm.</li><li>Mọi lỗi gọi sai tham số phải ghi <code>ERROR</code> ra <code>stderr</code> và thoát mã <b><code>2</code></b>.</li></ul></li><li><b>Nhật ký phân mức ra <code>stderr</code> không gọi <code>date</code></b>:<ul><li>Dùng <code>printf '%(%F %T)T %-5s %s\\n' -1 \"$1\" \"${*:2}\" &gt;&amp;2</code>.</li><li>Chỉ thêm mã màu ANSI khi <code>[[ -t 2 ]]</code> đúng.</li><li><code>debug</code> chỉ in khi bật <code>-v</code>/<code>--verbose</code> và luôn kết thúc bằng <code>return 0</code>.</li></ul></li><li><b>Stack trace khi có lệnh hỏng</b>:<ul><li>Đăng ký <code>trap on_err ERR</code> dùng <code>FUNCNAME</code>, <code>BASH_LINENO</code>, <code>BASH_SOURCE</code>, <code>$BASH_COMMAND</code>, in <code>ERROR lệnh hỏng (mã &lt;rc&gt;): ...</code> và từng dòng <code>ERROR   tại &lt;ham&gt;() bai.sh:&lt;dong&gt;</code> (khung cuối <code>tại (thân script) bai.sh:&lt;dong&gt;</code>).</li></ul></li><li><b>Khoá chống chạy chồng bằng fd tự cấp phát</b>:<ul><li>Mở tệp khoá <code>./bai.lock</code> (ngay trong thư mục hiện tại, không dùng <code>/tmp</code>) bằng <code>exec {lock}&gt;./bai.lock</code> và khoá không chặn <code>flock -n \"$lock\"</code>. Nếu đang có bản khác giữ khoá: ghi <code>ERROR</code> ra <code>stderr</code> và thoát mã <b><code>3</code></b>.</li></ul></li><li><b>Xử lý công việc qua hàm <code>run</code></b>:<ul><li>Khi <code>DRY_RUN=1</code>, <code>run</code> chỉ ghi <code>INFO  [dry-run] $*</code>; khi chạy thật, <code>run</code> ghi <code>DEBUG chạy: $*</code> rồi thực thi <code>\"$@\"</code>.</li><li>Tìm mọi tệp <code>*.log</code> trong <code>THU_MUC</code> có <code>-mtime +\"$DAYS\"</code> bằng <code>-print0</code> và <code>while IFS= read -r -d '' f</code>, gọi <code>run gzip -- \"$f\"</code>, đếm <code>$n</code>, rồi ghi <code>info \"đã nén $n file cũ hơn $DAYS ngày\"</code>.</li><li>Xoá mọi tệp <code>*.log.gz</code> trong <code>THU_MUC</code> có <code>-mtime +\"$KEEP\"</code> bằng <code>run find \"$DIR\" -type f -name '*.log.gz' -mtime +\"$KEEP\" -delete</code>.</li><li>Thoát mã <b><code>0</code></b> khi hoàn tất.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Combine strict mode, cleanup and locking.|||Đặt thứ tự trong `main`: gọi `parse_args \"$@\"` trước, sau đó mới mở khoá `exec {lock}>./bai.lock` và `flock -n \"$lock\" || die \"...\" 3` để lệnh gọi sai tham số luôn thoát mã 2 ngay lập tức.",
+        "Distinguish success, command failure, bad arguments and lock contention.|||Kiểm tra lại bốn mã thoát: `0` (thành công hoặc `--help`), `1` (lệnh thật như `gzip` hỏng kèm stack trace), `2` (sai tham số/thư mục), `3` (đang có bản khác giữ `./bai.lock`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-134-build-a-production-cron-log-cleanup.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs\nprintf 'moi\\n' > logs/app-moi.log\nprintf 'cu\\n' > \"logs/app cu.log\"\nprintf 'rat cu\\n' > logs/cu-40.log\ngzip -- logs/cu-40.log\ntouch -d '-2 days' logs/app-moi.log\ntouch -d '-10 days' \"logs/app cu.log\"\ntouch -d '-40 days' logs/cu-40.log.gz\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-134-build-a-production-cron-log-cleanup.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\ntmp=\".kiem_b6\"\nhad_lock=0\n[ -e ./bai.lock ] && had_lock=1\ncleanup() {\n  rm -rf \"$tmp\"\n  if [ \"$had_lock\" -eq 0 ]; then\n    rm -f ./bai.lock\n  fi\n}\ntrap cleanup EXIT\n\nif [ ! -f bai.sh ] || [ ! -x bai.sh ]; then\n  echo \"Chưa có tệp thực thi bai.sh.\"\n  exit 1\nfi\nif ! grep -q 'inherit_errexit' bai.sh; then\n  echo \"Chưa bật shopt -s inherit_errexit trong bai.sh.\"\n  err=1\nfi\n\ntao_fixture() {\n  local d=$1\n  mkdir -p \"$d\"\n  printf 'moi\\n' > \"$d/app-moi.log\"\n  printf 'cu\\n' > \"$d/app cu.log\"\n  printf 'rat cu\\n' > \"$d/cu-40.log\"\n  gzip -- \"$d/cu-40.log\"\n  touch -d '-2 days' \"$d/app-moi.log\"\n  touch -d '-10 days' \"$d/app cu.log\"\n  touch -d '-40 days' \"$d/cu-40.log.gz\"\n}\n\nmkdir -p \"$tmp/logs_rong\" \"$tmp/bin\"\ntao_fixture \"$tmp/logs1\"\ntao_fixture \"$tmp/logs2\"\n\n# 1. --help -> mã 0\nout=$(./bai.sh --help 2>\"$tmp/e_help\"); rc=$?\nif [ \"$rc\" -ne 0 ] || ! printf '%s\\n' \"$out\" | grep -q 'Cách dùng:'; then\n  echo \"Cờ --help phải in hướng dẫn chứa 'Cách dùng:' ra stdout và thoát mã 0.\"\n  err=1\nfi\n\n# 2. Ca sai tham số -> mã 2\nfor ca in \"--xoa-het\" \"--days\" \"--keep=abc\"; do\n  rc=0\n  out=$(./bai.sh \"$ca\" \"$tmp/logs1\" 2>\"$tmp/e_bad\") || rc=$?\n  if [ \"$rc\" -ne 2 ] || [ -n \"$out\" ] || ! grep -q 'ERROR' \"$tmp/e_bad\"; then\n    echo \"Gọi sai tham số ($ca) phải ghi ERROR ra stderr, stdout rỗng và thoát mã 2.\"\n    err=1\n  fi\ndone\nrc=0\nout=$(./bai.sh 2>\"$tmp/e_noarg\") || rc=$?\nif [ \"$rc\" -ne 2 ] || [ -n \"$out\" ] || ! grep -q 'ERROR' \"$tmp/e_noarg\"; then\n  echo \"Thiếu tham số thư mục phải ghi ERROR ra stderr và thoát mã 2.\"\n  err=1\nfi\n\n# 3. Chạy thử -nv --days=7 --keep=30 -> mã 0, không đụng file, có timestamp & DEBUG, không mã màu\nout=$(./bai.sh -nv --days=7 --keep=30 \"$tmp/logs1\" 2>\"$tmp/e_dry\"); rc=$?\nif [ \"$rc\" -ne 0 ] || [ -n \"$out\" ]; then\n  echo \"Chạy thử (-nv) phải thoát mã 0 và không in ra stdout.\"\n  err=1\nfi\nif [ ! -f \"$tmp/logs1/app cu.log\" ] || [ -e \"$tmp/logs1/app cu.log.gz\" ] || [ ! -f \"$tmp/logs1/cu-40.log.gz\" ]; then\n  echo \"Chế độ --dry-run không được nén hoặc xoá tệp nào.\"\n  err=1\nfi\nif ! grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} INFO  \\[dry-run\\]' \"$tmp/e_dry\"; then\n  echo \"Nhật ký chạy thử thiếu mốc thời gian YYYY-MM-DD HH:MM:SS hoặc dòng INFO  [dry-run].\"\n  err=1\nfi\nif LC_ALL=C grep -q $'\\033' \"$tmp/e_dry\"; then\n  echo \"Nhật ký ghi ra tệp không được chứa mã màu ANSI.\"\n  err=1\nfi\n\n# 4. Chạy thật KHÔNG có -v trên bộ dữ liệu 1 (có dấu cách trong tên tệp)\nout=$(./bai.sh --days=7 --keep=30 \"$tmp/logs1\" 2>\"$tmp/e_real\"); rc=$?\nif [ \"$rc\" -ne 0 ] || [ -n \"$out\" ]; then\n  echo \"Chạy thật không có -v phải thoát mã 0 và stdout rỗng (kiểm tra return 0 trong debug).\"\n  err=1\nfi\nif [ -e \"$tmp/logs1/app cu.log\" ] || [ ! -f \"$tmp/logs1/app cu.log.gz\" ]; then\n  echo \"Tệp 'app cu.log' (cũ hơn 7 ngày, tên có dấu cách) phải được nén thành 'app cu.log.gz'.\"\n  err=1\nfi\nif [ ! -f \"$tmp/logs1/app-moi.log\" ] || [ -e \"$tmp/logs1/app-moi.log.gz\" ]; then\n  echo \"Tệp mới (2 ngày) không được bị nén.\"\n  err=1\nfi\nif [ -e \"$tmp/logs1/cu-40.log.gz\" ]; then\n  echo \"Tệp nén cũ hơn 30 ngày (cu-40.log.gz) phải bị xoá.\"\n  err=1\nfi\nif ! grep -q 'đã nén 1 file cũ hơn 7 ngày' \"$tmp/e_real\"; then\n  echo \"Thiếu dòng INFO báo 'đã nén 1 file cũ hơn 7 ngày'.\"\n  err=1\nfi\n\n# 5. Bộ dữ liệu 2: thư mục rỗng -> mã 0, 0 file\nout=$(./bai.sh --days=7 --keep=30 \"$tmp/logs_rong\" 2>\"$tmp/e_empty\"); rc=$?\nif [ \"$rc\" -ne 0 ] || ! grep -q 'đã nén 0 file cũ hơn 7 ngày' \"$tmp/e_empty\"; then\n  echo \"Thư mục rỗng phải thoát mã 0 và ghi 'đã nén 0 file cũ hơn 7 ngày'.\"\n  err=1\nfi\n\n# 6. Kiểm tra khoá flock -> mã 3\nrc=0\n(\n  exec {k}>./bai.lock\n  flock -n \"$k\"\n  ./bai.sh -n \"$tmp/logs2\" >/dev/null 2>\"$tmp/e_lock\"\n) || rc=$?\nif [ \"$rc\" -ne 3 ] || ! grep -q 'ERROR' \"$tmp/e_lock\"; then\n  echo \"Khi ./bai.lock đang bị bản khác giữ, script phải ghi ERROR và thoát mã 3.\"\n  err=1\nfi\n\n# 7. Giả lập gzip hỏng qua PATH -> mã 1 và có stack trace\nprintf '#!/bin/sh\\nexit 1\\n' > \"$tmp/bin/gzip\"\nchmod +x \"$tmp/bin/gzip\"\nrc=0\nPATH=\"$tmp/bin:$PATH\" ./bai.sh --days=7 \"$tmp/logs2\" >/dev/null 2>\"$tmp/e_fail\" || rc=$?\nif [ \"$rc\" -ne 1 ]; then\n  echo \"Khi lệnh gzip hỏng, script phải thoát mã 1.\"\n  err=1\nfi\nif ! grep -q 'lệnh hỏng (mã 1)' \"$tmp/e_fail\" || ! grep -Eq 'tại [a-zA-Z0-9_]+\\(\\) bai\\.sh:[0-9]+' \"$tmp/e_fail\"; then\n  echo \"Khi gzip hỏng, stderr phải có dòng lệnh hỏng và stack trace dạng 'tại <ham>() bai.sh:<dong>'.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\n# bai.sh — nén log cũ hơn N ngày, xoá bản nén cũ hơn M ngày.\n# Cách dùng: bai.sh [-n|--dry-run] [-v|--verbose] [-d N|--days=N] [--keep=M] [-h|--help] THU_MUC\nset -Eeuo pipefail\nshopt -s inherit_errexit\n\nDRY_RUN=0 VERBOSE=0 DAYS=7 KEEP=30\n\nif [[ -t 2 ]]; then C_ERR=$'\\e[31m' C_WARN=$'\\e[33m' C_OFF=$'\\e[0m'; else C_ERR='' C_WARN='' C_OFF=''; fi\nlog()   { printf '%(%F %T)T %-5s %s\\n' -1 \"$1\" \"${*:2}\" >&2; }\ndebug() { (( VERBOSE )) && log DEBUG \"$@\"; return 0; }\ninfo()  { log INFO \"$@\"; }\nwarn()  { log \"${C_WARN}WARN${C_OFF}\" \"$@\"; }\ndie()   { log \"${C_ERR}ERROR${C_OFF}\" \"$1\"; exit \"${2:-1}\"; }\n\non_err() {\n  local rc=$? i n=${#FUNCNAME[@]}\n  log ERROR \"lệnh hỏng (mã $rc): $BASH_COMMAND\"\n  for (( i = 1; i < n; i++ )); do\n    local ham=\"${FUNCNAME[i]}()\"\n    (( i == n - 1 )) && ham='(thân script)'\n    log ERROR \"  tại $ham ${BASH_SOURCE[i]##*/}:${BASH_LINENO[i-1]}\"\n  done\n}\ntrap on_err ERR\n\nusage() { sed -n '2,3s/^# \\{0,1\\}//p' \"$0\"; }\n\nparse_args() {\n  local opt\n  while getopts ':nvd:h-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n      [[ $OPTARG == *=* ]] && OPTARG=${OPTARG#*=} || OPTARG=''\n    fi\n    case $opt in\n      n|dry-run) DRY_RUN=1 ;;\n      v|verbose) VERBOSE=1 ;;\n      d|days)    [[ -n $OPTARG ]] || die \"cần -d N hoặc --days=N\" 2; DAYS=$OPTARG ;;\n      keep)      [[ -n $OPTARG ]] || die \"cần --keep=M\" 2; KEEP=$OPTARG ;;\n      h|help)    usage; exit 0 ;;\n      :)         die \"cờ -$OPTARG cần giá trị\" 2 ;;\n      *)         die \"cờ lạ: ${OPTARG:-$opt} (xem --help)\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một THU_MUC (xem --help)\" 2\n  DIR=$1\n  [[ $DAYS =~ ^[0-9]+$ && $KEEP =~ ^[0-9]+$ ]] || die \"--days/--keep phải là số\" 2\n  [[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n}\n\nrun() { if (( DRY_RUN )); then info \"[dry-run] $*\"; else debug \"chạy: $*\"; \"$@\"; fi; }\n\nmain() {\n  parse_args \"$@\"\n  exec {lock}>./bai.lock\n  flock -n \"$lock\" || die \"đang có một bản khác chạy\" 3\n  local f n=0\n  while IFS= read -r -d '' f; do\n    run gzip -- \"$f\"\n    n=$((n + 1))\n  done < <(find \"$DIR\" -type f -name '*.log' -mtime +\"$DAYS\" -print0)\n  info \"đã nén $n file cũ hơn $DAYS ngày\"\n  run find \"$DIR\" -type f -name '*.log.gz' -mtime +\"$KEEP\" -delete\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A nonblocking lock prevents overlap. Dry-run logging and distinct statuses make scheduled cleanup easier to audit.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\nshopt -s inherit_errexit\n\nDRY_RUN=0 VERBOSE=0 DAYS=7 KEEP=30\n\nif [[ -t 2 ]]; then C_ERR=$'\\e[31m' C_WARN=$'\\e[33m' C_OFF=$'\\e[0m'; else C_ERR='' C_WARN='' C_OFF=''; fi\nlog()   { printf '%(%F %T)T %-5s %s\\n' -1 \"$1\" \"${*:2}\" &gt;&amp;2; }\ndebug() { (( VERBOSE )) &amp;&amp; log DEBUG \"$@\"; return 0; }\ninfo()  { log INFO \"$@\"; }\nwarn()  { log \"${C_WARN}WARN${C_OFF}\" \"$@\"; }\ndie()   { log \"${C_ERR}ERROR${C_OFF}\" \"$1\"; exit \"${2:-1}\"; }\n\non_err() {\n  local rc=$? i n=${#FUNCNAME[@]}\n  log ERROR \"lệnh hỏng (mã $rc): $BASH_COMMAND\"\n  for (( i = 1; i &lt; n; i++ )); do\n    local ham=\"${FUNCNAME[i]}()\"\n    (( i == n - 1 )) &amp;&amp; ham='(thân script)'\n    log ERROR \"  tại $ham ${BASH_SOURCE[i]##*/}:${BASH_LINENO[i-1]}\"\n  done\n}\ntrap on_err ERR\n\nusage() { sed -n '2,3s/^# \\{0,1\\}//p' \"$0\"; }\n\nparse_args() {\n  local opt\n  while getopts ':nvd:h-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n      [[ $OPTARG == *=* ]] &amp;&amp; OPTARG=${OPTARG#*=} || OPTARG=''\n    fi\n    case $opt in\n      n|dry-run) DRY_RUN=1 ;;\n      v|verbose) VERBOSE=1 ;;\n      d|days)    [[ -n $OPTARG ]] || die \"cần -d N hoặc --days=N\" 2; DAYS=$OPTARG ;;\n      keep)      [[ -n $OPTARG ]] || die \"cần --keep=M\" 2; KEEP=$OPTARG ;;\n      h|help)    usage; exit 0 ;;\n      :)         die \"cờ -$OPTARG cần giá trị\" 2 ;;\n      *)         die \"cờ lạ: ${OPTARG:-$opt} (xem --help)\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một THU_MUC (xem --help)\" 2\n  DIR=$1\n  [[ $DAYS =~ ^[0-9]+$ &amp;&amp; $KEEP =~ ^[0-9]+$ ]] || die \"--days/--keep phải là số\" 2\n  [[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n}\n\nrun() { if (( DRY_RUN )); then info \"[dry-run] $*\"; else debug \"chạy: $*\"; \"$@\"; fi; }\n\nmain() {\n  parse_args \"$@\"\n  exec {lock}&gt;./bai.lock\n  flock -n \"$lock\" || die \"đang có một bản khác chạy\" 3\n  local f n=0\n  while IFS= read -r -d '' f; do\n    run gzip -- \"$f\"\n    n=$((n + 1))\n  done &lt; &lt;(find \"$DIR\" -type f -name '*.log' -mtime +\"$DAYS\" -print0)\n  info \"đã nén $n file cũ hơn $DAYS ngày\"\n  run find \"$DIR\" -type f -name '*.log.gz' -mtime +\"$KEEP\" -delete\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script chạy cron phải tự trả lời được ba câu hỏi: hỏng ở đâu (<code>set -E</code> + <code>trap on_err ERR</code>), đang làm gì (log phân mức có mốc thời gian bằng <code>printf '%(%F %T)T'</code> không fork <code>date</code>, tự tắt màu khi không phải terminal), và không chạy chồng (khoá <code>flock -n</code> trên fd tự cấp phát <code>exec {lock}&gt;</code>, trả mã <code>3</code>). <code>shopt -s inherit_errexit</code> ngăn lỗi bên trong <code>$(...)</code> bị nuốt lặng trên bash 4.4+. Lỗi hay gặp là thiếu <code>return 0</code> trong <code>debug()</code>, quên khoá <code>flock</code>, hoặc không tách rõ mã thoát 0/1/2/3.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\n# bai.sh — nén log cũ hơn N ngày, xoá bản nén cũ hơn M ngày.\n# Cách dùng: bai.sh [-n|--dry-run] [-v|--verbose] [-d N|--days=N] [--keep=M] [-h|--help] THU_MUC\nset -Eeuo pipefail\nshopt -s inherit_errexit\n\nDRY_RUN=0 VERBOSE=0 DAYS=7 KEEP=30\n\nif [[ -t 2 ]]; then C_ERR=$'\\e[31m' C_WARN=$'\\e[33m' C_OFF=$'\\e[0m'; else C_ERR='' C_WARN='' C_OFF=''; fi\nlog()   { printf '%(%F %T)T %-5s %s\\n' -1 \"$1\" \"${*:2}\" &gt;&amp;2; }\ndebug() { (( VERBOSE )) &amp;&amp; log DEBUG \"$@\"; return 0; }\ninfo()  { log INFO \"$@\"; }\nwarn()  { log \"${C_WARN}WARN${C_OFF}\" \"$@\"; }\ndie()   { log \"${C_ERR}ERROR${C_OFF}\" \"$1\"; exit \"${2:-1}\"; }\n\non_err() {\n  local rc=$? i n=${#FUNCNAME[@]}\n  log ERROR \"lệnh hỏng (mã $rc): $BASH_COMMAND\"\n  for (( i = 1; i &lt; n; i++ )); do\n    local ham=\"${FUNCNAME[i]}()\"\n    (( i == n - 1 )) &amp;&amp; ham='(thân script)'\n    log ERROR \"  tại $ham ${BASH_SOURCE[i]##*/}:${BASH_LINENO[i-1]}\"\n  done\n}\ntrap on_err ERR\n\nusage() { sed -n '2,3s/^# \\{0,1\\}//p' \"$0\"; }\n\nparse_args() {\n  local opt\n  while getopts ':nvd:h-:' opt; do\n    if [[ $opt == - ]]; then\n      opt=${OPTARG%%=*}\n      [[ $OPTARG == *=* ]] &amp;&amp; OPTARG=${OPTARG#*=} || OPTARG=''\n    fi\n    case $opt in\n      n|dry-run) DRY_RUN=1 ;;\n      v|verbose) VERBOSE=1 ;;\n      d|days)    [[ -n $OPTARG ]] || die \"cần -d N hoặc --days=N\" 2; DAYS=$OPTARG ;;\n      keep)      [[ -n $OPTARG ]] || die \"cần --keep=M\" 2; KEEP=$OPTARG ;;\n      h|help)    usage; exit 0 ;;\n      :)         die \"cờ -$OPTARG cần giá trị\" 2 ;;\n      *)         die \"cờ lạ: ${OPTARG:-$opt} (xem --help)\" 2 ;;\n    esac\n  done\n  shift $((OPTIND - 1))\n  (( $# == 1 )) || die \"cần đúng một THU_MUC (xem --help)\" 2\n  DIR=$1\n  [[ $DAYS =~ ^[0-9]+$ &amp;&amp; $KEEP =~ ^[0-9]+$ ]] || die \"--days/--keep phải là số\" 2\n  [[ -d $DIR ]] || die \"không có thư mục: $DIR\" 2\n}\n\nrun() { if (( DRY_RUN )); then info \"[dry-run] $*\"; else debug \"chạy: $*\"; \"$@\"; fi; }\n\nmain() {\n  parse_args \"$@\"\n  exec {lock}&gt;./bai.lock\n  flock -n \"$lock\" || die \"đang có một bản khác chạy\" 3\n  local f n=0\n  while IFS= read -r -d '' f; do\n    run gzip -- \"$f\"\n    n=$((n + 1))\n  done &lt; &lt;(find \"$DIR\" -type f -name '*.log' -mtime +\"$DAYS\" -print0)\n  info \"đã nén $n file cũ hơn $DAYS ngày\"\n  run find \"$DIR\" -type f -name '*.log.gz' -mtime +\"$KEEP\" -delete\n}\n\nmain \"$@\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

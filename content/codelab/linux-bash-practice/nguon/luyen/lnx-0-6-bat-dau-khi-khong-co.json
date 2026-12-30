@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Kiểm tra lệnh xoá bị thừa dấu cách bằng printf",
+   "TEN_EN": "Inspect an extra-space delete command with printf",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục hiện tại có thư mục ảnh `anh/` (chứa `chinh.jpg` và thư mục con `cu/`). Một đồng đội định xoá `anh/cu` nhưng gõ thừa một dấu cách thành:\n\n`rm -rf anh /cu`\n\nGiống sự cố Bumblebee 2011, một dấu cách thừa khiến shell tách từ (word splitting) thành hai đường dẫn riêng.\n\nHãy chạy **một lệnh `printf`** (tuyệt đối KHÔNG chạy `rm`) để in ra từng đối số mà `rm` sẽ nhận, mỗi đối số nằm trong ngoặc vuông `[...]` trên một dòng, và ghi kết quả vào tệp `ket-qua.txt` (thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp).\n\nĐịnh dạng kết quả trong `ket-qua.txt` gồm 4 dòng:\n\n```\n[rm]\n[-rf]\n[anh]\n[/cu]\n```",
+   "DE_EN": "The current folder contains an image directory `anh/` (with `chinh.jpg` and a subfolder `cu/`). A teammate meant to delete `anh/cu` but typed an extra space:\n\n`rm -rf anh /cu`\n\nJust like the 2011 Bumblebee incident, one extra space causes word splitting into two separate paths.\n\nRun **one `printf` command** (do NOT run `rm`) to print each argument that `rm` would receive, each wrapped in square brackets `[...]` on its own line, and save the output to `ket-qua.txt` (append `> ket-qua.txt` to the end of the command to write output to a file).\n\nExpected format in `ket-qua.txt` (4 lines):\n\n```\n[rm]\n[-rf]\n[anh]\n[/cu]\n```",
+   "GOI_Y1": "Trong bài học có mẫu `printf \"[%s]\\n\"` đứng trước toàn bộ lệnh cần kiểm tra để in từng đối số trong ngoặc vuông.",
+   "GOI_Y2": "Gõ `printf \"[%s]\\n\" rm -rf anh /cu > ket-qua.txt` — giữ nguyên dấu cách thừa giữa `anh` và `/cu` để thấy đúng 4 đối số shell tách ra.",
+   "CHUAN_BI": "mkdir -p anh/cu\nprintf 'anh-chinh\\n' > anh/chinh.jpg\nprintf 'anh-cu\\n' > anh/cu/nhap.jpg",
+   "KIEM": "if [ ! -d anh ] || [ ! -f anh/chinh.jpg ] || [ ! -f anh/cu/nhap.jpg ]; then\n  echo \"Thư mục ảnh đã bị xoá hoặc thay đổi, không được chạy lệnh rm.\"\n  exit 1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 4 ]; then\n  echo \"ket-qua.txt cần có đúng 4 dòng tương ứng 4 đối số, hiện có $so_dong dòng.\"\n  exit 1\nfi\nchuan=$(printf '[rm]\\n[-rf]\\n[anh]\\n[/cu]')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Nội dung ket-qua.txt chưa đúng định dạng từng đối số trong ngoặc vuông.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng printf \"[%s]\\n\" trước câu lệnh để xem từng đối số mà không chạy rm\nprintf \"[%s]\\n\" rm -rf anh /cu > ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: gộp sẵn anh/cu nên không nhìn thấy shell tách đường dẫn làm hai\nprintf \"[%s]\\n\" rm -rf anh/cu > ket-qua.txt",
+   "GIAI_THICH": "`printf \"[%s]\\n\"` lặp lại khuôn `[...]` cho từng đối số phía sau. Nhờ đó bạn thấy rõ dấu cách thừa biến `anh/cu` thành hai đối số `[anh]` và `[/cu]`, tức `rm` sẽ xoá toàn bộ thư mục `anh` trước. Lỗi hay gặp là chạy thẳng `rm` hoặc vô tình sửa mất dấu cách khi kiểm tra."
+  },
+  {
+   "TEN_VI": "Xem trước lệnh xoá khi biến rỗng bằng echo",
+   "TEN_EN": "Preview a delete command with an empty variable using echo",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Thư mục log đơn hàng `kho/` đang chứa `bao-cao.csv`, `du-lieu.db` và thư mục tạm `tam/` (`r1.tmp`). Một dòng dọn dẹp viết là:\n\n`rm -rf \"kho/$THU_MUC\"*`\n\nKhi `THU_MUC` bị rỗng (giống sự cố Steam 2015), phép mở rộng biến (variable expansion) sẽ biến dòng này thành xoá sạch cả `kho/`.\n\nHãy đặt `THU_MUC=\"\"` rồi chạy dòng lệnh trên **có thêm `echo` ở đầu** để xem trước danh sách sẽ bị xoá mà không xoá gì cả. Lưu kết quả vào tệp `xem-truoc.txt` (thêm `> xem-truoc.txt` vào cuối lệnh để ghi kết quả vào tệp).\n\nĐịnh dạng trong `xem-truoc.txt` là 1 dòng bắt đầu bằng `rm -rf` kèm danh sách các mục trong `kho/`.",
+   "DE_EN": "The order log folder `kho/` contains `bao-cao.csv`, `du-lieu.db`, and a temp subfolder `tam/` (`r1.tmp`). A cleanup line reads:\n\n`rm -rf \"kho/$THU_MUC\"*`\n\nWhen `THU_MUC` becomes empty (like the 2015 Steam incident), variable expansion turns this line into wiping all of `kho/`.\n\nSet `THU_MUC=\"\"` and run that line **with `echo` in front** to preview what would be deleted without deleting anything. Save the output to `xem-truoc.txt` (append `> xem-truoc.txt` to the end of the command to write output to a file).\n\n`xem-truoc.txt` should have 1 line starting with `rm -rf` followed by the expanded entries inside `kho/`.",
+   "GOI_Y1": "Đặt biến rỗng bằng `THU_MUC=\"\"` trước, sau đó đặt `echo` ngay trước `rm -rf \"kho/$THU_MUC\"*`.",
+   "GOI_Y2": "Gõ `THU_MUC=\"\"; echo rm -rf \"kho/$THU_MUC\"* > xem-truoc.txt` (dùng ngoặc kép `\"kho/$THU_MUC\"` để shell mở rộng biến, không dùng ngoặc đơn).",
+   "CHUAN_BI": "mkdir -p kho/tam\nprintf 'id,tong\\n1,50000\\n' > kho/bao-cao.csv\nprintf 'du-lieu-chinh\\n' > kho/du-lieu.db\nprintf 'tam\\n' > kho/tam/r1.tmp",
+   "KIEM": "if [ ! -f kho/bao-cao.csv ] || [ ! -f kho/du-lieu.db ] || [ ! -f kho/tam/r1.tmp ]; then\n  echo \"Dữ liệu trong kho/ đã bị xoá hoặc sửa, không được chạy lệnh rm thật.\"\n  exit 1\nfi\nif [ ! -f xem-truoc.txt ]; then\n  echo \"Chưa có tệp xem-truoc.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < xem-truoc.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"xem-truoc.txt cần có đúng 1 dòng xem trước, hiện có $so_dong dòng.\"\n  exit 1\nfi\nnoi_dung=$(cat xem-truoc.txt)\ncase \"$noi_dung\" in\n  *'$THU_MUC'*|*'*'*)\n    echo \"xem-truoc.txt vẫn còn tên biến hoặc dấu sao chưa được shell mở rộng.\"\n    exit 1\n    ;;\nesac\nif ! grep -q '^rm -rf ' xem-truoc.txt; then\n  echo \"Dòng xem trước cần bắt đầu bằng rm -rf.\"\n  exit 1\nfi\nif ! grep -q 'kho/bao-cao.csv' xem-truoc.txt || ! grep -q 'kho/du-lieu.db' xem-truoc.txt || ! grep -q 'kho/tam' xem-truoc.txt; then\n  echo \"xem-truoc.txt chưa liệt kê đầy đủ các mục trong kho/ khi biến rỗng.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Đặt biến rỗng và thêm echo phía trước để chỉ in ra danh sách, không xoá tệp thật\nTHU_MUC=\"\"\necho rm -rf \"kho/$THU_MUC\"* > xem-truoc.txt",
+   "SAI": "# Lỗi hay gặp: bọc cả lệnh trong ngoặc đơn nên shell không mở rộng biến và dấu sao\nTHU_MUC=\"\"\necho 'rm -rf \"kho/$THU_MUC\"*' > xem-truoc.txt",
+   "GIAI_THICH": "Trong ngoặc kép, shell thay `$THU_MUC` bằng chuỗi rỗng nên `\"kho/$THU_MUC\"*` trở thành `kho/*` và mở rộng ra mọi tệp trong `kho/`. Đặt `echo` ở đầu giúp bạn thấy rõ hậu quả mà không làm mất dữ liệu. Lỗi hay gặp là dùng ngoặc đơn khiến biến và `*` bị giữ nguyên như chữ thường."
+  },
+  {
+   "TEN_VI": "So sánh set -u và ${VAR:?} khi gặp biến rỗng",
+   "TEN_EN": "Compare set -u and ${VAR:?} on an empty variable",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục máy chủ web `web/` chứa `index.html` và `tam/cache.tmp`. Bạn cần tự kiểm chứng hai lớp phòng thủ trong bài học khi biến `APP_DIR` **đã được đặt nhưng mang chuỗi rỗng** (`APP_DIR=\"\"`):\n\n1. Chạy thử với `set -u` (dùng `echo` để không xoá tệp):\n   `bash -uc 'APP_DIR=\"\"; echo rm -rf \"web/$APP_DIR\"*'`\n   Ngay sau đó ghi mã thoát (`$?`) vào dòng 1 của `ket-qua.txt` theo đúng mẫu `set-u: <mã thoát>` (thêm `> ket-qua.txt` để tạo tệp).\n\n2. Chạy thử với `${APP_DIR:?thieu APP_DIR}` và lưu dòng báo lỗi vào `loi.txt` (thêm `2> loi.txt` vào cuối lệnh để chuyển thông báo lỗi vào tệp):\n   `bash -c 'APP_DIR=\"\"; echo rm -rf \"web/${APP_DIR:?thieu APP_DIR}\"*' 2> loi.txt`\n   Ngay sau đó nối thêm mã thoát (`$?`) vào dòng 2 của `ket-qua.txt` theo đúng mẫu `kiem-rong: <mã thoát>` (dùng `>> ket-qua.txt` để nối thêm vào cuối tệp).\n\nVí dụ định dạng của `ket-qua.txt` (2 dòng):\n\n```\nset-u: 0\nkiem-rong: 1\n```",
+   "DE_EN": "The web server folder `web/` contains `index.html` and `tam/cache.tmp`. Verify the two lines of defence from the lesson when `APP_DIR` is **set to an empty string** (`APP_DIR=\"\"`):\n\n1. Test with `set -u` (using `echo` so nothing is deleted):\n   `bash -uc 'APP_DIR=\"\"; echo rm -rf \"web/$APP_DIR\"*'`\n   Immediately write its exit code (`$?`) to line 1 of `ket-qua.txt` in the exact format `set-u: <exit code>` (use `> ket-qua.txt` to create the file).\n\n2. Test with `${APP_DIR:?thieu APP_DIR}` and save its error message to `loi.txt` (append `2> loi.txt` to redirect the error output into a file):\n   `bash -c 'APP_DIR=\"\"; echo rm -rf \"web/${APP_DIR:?thieu APP_DIR}\"*' 2> loi.txt`\n   Immediately append its exit code (`$?`) to line 2 of `ket-qua.txt` in the exact format `kiem-rong: <exit code>` (use `>> ket-qua.txt` to append to the file).\n\nExample format for `ket-qua.txt` (2 lines):\n\n```\nset-u: 0\nkiem-rong: 1\n```",
+   "GOI_Y1": "Sau mỗi lệnh `bash ...`, hãy dùng ngay `echo \"set-u: $?\" > ket-qua.txt` ở bước 1 và `echo \"kiem-rong: $?\" >> ket-qua.txt` ở bước 2 để không làm đổi giá trị `$?`.",
+   "GOI_Y2": "Chú ý dấu hai chấm và dấu hỏi chấm trong `\"web/${APP_DIR:?thieu APP_DIR}\"*`, kèm `2> loi.txt` ở cuối lệnh bước 2 để hứng thông báo lỗi.",
+   "CHUAN_BI": "mkdir -p web/tam\nprintf '<h1>Trang chu</h1>\\n' > web/index.html\nprintf 'cache\\n' > web/tam/cache.tmp",
+   "KIEM": "if [ ! -f web/index.html ] || [ ! -f web/tam/cache.tmp ]; then\n  echo \"Tệp trong web/ đã bị xoá hoặc sửa.\"\n  exit 1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -f loi.txt ]; then\n  echo \"Chưa có tệp loi.txt chứa thông báo lỗi.\"\n  exit 1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"ket-qua.txt cần có đúng 2 dòng, hiện có $so_dong dòng.\"\n  exit 1\nfi\ndong1=$(sed -n '1p' ket-qua.txt)\ndong2=$(sed -n '2p' ket-qua.txt)\nif [ \"$dong1\" != \"set-u: 0\" ]; then\n  echo \"Dòng 1 của ket-qua.txt chưa đúng mã thoát khi chạy set -u với biến rỗng.\"\n  exit 1\nfi\ncase \"$dong2\" in\n  \"kiem-rong: 0\")\n    echo \"Dòng 2 cho thấy lệnh kiểm tra biến rỗng vẫn thoát 0 thay vì dừng báo lỗi.\"\n    exit 1\n    ;;\n  \"kiem-rong: \"[1-9]*)\n    ;;\n  *)\n    echo \"Dòng 2 của ket-qua.txt chưa đúng định dạng hoặc thiếu mã thoát.\"\n    exit 1\n    ;;\nesac\nif ! grep -q 'APP_DIR: thieu APP_DIR' loi.txt; then\n  echo \"loi.txt chưa chứa thông báo lỗi từ cú pháp kiểm tra biến rỗng.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bước 1: set -u không chặn biến đã đặt bằng chuỗi rỗng nên trả mã thoát 0\nbash -uc 'APP_DIR=\"\"; echo rm -rf \"web/$APP_DIR\"*' > /dev/null\necho \"set-u: $?\" > ket-qua.txt\n\n# Bước 2: ${APP_DIR:?...} chặn cả biến rỗng, ghi lỗi vào loi.txt và trả mã thoát khác 0\nbash -c 'APP_DIR=\"\"; echo rm -rf \"web/${APP_DIR:?thieu APP_DIR}\"*' 2> loi.txt\necho \"kiem-rong: $?\" >> ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: tưởng set -u đã chặn được biến rỗng nên dùng lại bash -uc cho bước 2\nbash -uc 'APP_DIR=\"\"; echo rm -rf \"web/$APP_DIR\"*' > /dev/null\necho \"set-u: $?\" > ket-qua.txt\nbash -uc 'APP_DIR=\"\"; echo rm -rf \"web/$APP_DIR\"*' > /dev/null 2> loi.txt\necho \"kiem-rong: $?\" >> ket-qua.txt",
+   "GIAI_THICH": "`set -u` chỉ báo lỗi khi biến chưa từng được đặt (unbound variable), nên `APP_DIR=\"\"` vẫn chạy tiếp và thoát `0`. Ngược lại, `${APP_DIR:?thieu APP_DIR}` kiểm tra cả chưa đặt lẫn rỗng, dừng ngay với mã thoát `1` và in thông báo lỗi trước khi lệnh chạy."
+  },
+  {
+   "TEN_VI": "Tạo lỗi có chủ đích và ghi mã thoát $?",
+   "TEN_EN": "Trigger errors on purpose and record $? exit codes",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục đồ án LabFlow hiện có sẵn hai tệp: `ghi-chu.txt` (tệp văn bản thường, không có quyền chạy) và `chay.sh` (tệp có quyền chạy).\n\nHãy chủ động chạy lần lượt 3 lệnh sau để quen đọc thông báo lỗi và ghi lại mã thoát (exit code) `$?` vào `ma-thoat.txt` (mỗi dòng 1 con số; dòng đầu dùng `> ma-thoat.txt`, hai dòng sau dùng `>> ma-thoat.txt` để nối thêm vào cuối tệp):\n\n1. Gõ lệnh không tồn tại `labflow-khong-co` rồi ghi `$?` vào dòng 1.\n2. Thử chạy trực tiếp `./ghi-chu.txt` rồi ghi `$?` vào dòng 2.\n3. Chạy `./chay.sh` rồi ghi `$?` vào dòng 3.\n\nLưu ý: phải đọc `$?` **ngay sau mỗi lệnh**, không chạy lệnh khác chen vào giữa.\n\nVí dụ cấu trúc `ma-thoat.txt` (3 dòng, mỗi dòng 1 số):\n\n```\n<mã thoát bước 1>\n<mã thoát bước 2>\n<mã thoát bước 3>\n```",
+   "DE_EN": "The LabFlow project folder contains two files: `ghi-chu.txt` (a plain text file without execute permission) and `chay.sh` (an executable script).\n\nRun the following 3 commands in order to practise reading errors and record each exit code `$?` in `ma-thoat.txt` (one number per line; use `> ma-thoat.txt` for the first line and `>> ma-thoat.txt` to append the next two lines):\n\n1. Run the nonexistent command `labflow-khong-co`, then save `$?` on line 1.\n2. Try running `./ghi-chu.txt` directly, then save `$?` on line 2.\n3. Run `./chay.sh`, then save `$?` on line 3.\n\nNote: read `$?` **immediately after each command**, with no other command in between.\n\nExpected structure of `ma-thoat.txt` (3 lines, one number per line):\n\n```\n<exit code of step 1>\n<exit code of step 2>\n<exit code of step 3>\n```",
+   "GOI_Y1": "Sau lệnh đầu tiên gõ `echo $? > ma-thoat.txt`; sau lệnh thứ hai và thứ ba gõ `echo $? >> ma-thoat.txt` (dùng hai dấu `>>` để không ghi đè mất các dòng trước).",
+   "GOI_Y2": "Khi shell không tìm thấy lệnh thì `$?` là `127`, khi tệp không có quyền chạy (`Permission denied`) thì `$?` là `126`, và khi lệnh thành công thì `$?` là `0`.",
+   "CHUAN_BI": "printf 'Ghi chu hop nhom LabFlow\\n' > ghi-chu.txt\nchmod 644 ghi-chu.txt\nprintf '#!/bin/bash\\necho \"LabFlow san sang\"\\n' > chay.sh\nchmod 755 chay.sh",
+   "KIEM": "if [ ! -f ma-thoat.txt ]; then\n  echo \"Chưa có tệp ma-thoat.txt.\"\n  exit 1\nfi\nso_dong=$(wc -l < ma-thoat.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"ma-thoat.txt cần có đúng 3 dòng mã thoát, hiện có $so_dong dòng (kiểm tra lại > và >>).\"\n  exit 1\nfi\nd1=$(sed -n '1p' ma-thoat.txt)\nd2=$(sed -n '2p' ma-thoat.txt)\nd3=$(sed -n '3p' ma-thoat.txt)\nif [ \"$d1\" != \"127\" ]; then\n  echo \"Dòng 1 chưa đúng mã thoát của lệnh không tồn tại.\"\n  exit 1\nfi\nif [ \"$d2\" != \"126\" ]; then\n  echo \"Dòng 2 chưa đúng mã thoát khi tệp không có quyền thực thi.\"\n  exit 1\nfi\nif [ \"$d3\" != \"0\" ]; then\n  echo \"Dòng 3 chưa đúng mã thoát khi lệnh chạy thành công.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bước 1: lệnh không tồn tại -> mã thoát 127\nlabflow-khong-co 2>/dev/null\necho $? > ma-thoat.txt\n\n# Bước 2: tệp không có quyền chạy -> mã thoát 126\n./ghi-chu.txt 2>/dev/null\necho $? >> ma-thoat.txt\n\n# Bước 3: tệp chạy thành công -> mã thoát 0\n./chay.sh > /dev/null\necho $? >> ma-thoat.txt",
+   "SAI": "# Lỗi hay gặp: dùng > ở cả 3 bước khiến các dòng trước bị ghi đè, chỉ còn dòng cuối\nlabflow-khong-co 2>/dev/null\necho $? > ma-thoat.txt\n./ghi-chu.txt 2>/dev/null\necho $? > ma-thoat.txt\n./chay.sh > /dev/null\necho $? > ma-thoat.txt",
+   "GIAI_THICH": "`$?` luôn giữ mã thoát của lệnh vừa chạy ngay trước đó: `127` là không tìm thấy lệnh, `126` là tìm thấy nhưng không có quyền thực thi, `0` là thành công. Hai lỗi người mới hay gặp nhất là dùng `>` thay vì `>>` làm mất dòng cũ, hoặc gõ thêm lệnh khác trước khi gọi `echo $?`."
+  },
+  {
+   "TEN_VI": "Phát hiện và sửa lỗi kết thúc dòng Windows (CRLF)",
+   "TEN_EN": "Detect and fix Windows CRLF line endings",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Một đồng đội viết tệp `trien-khai.sh` cho máy chủ web bằng Notepad trên Windows. Khi chạy trên Linux hoặc macOS, ký tự ẩn `\\r` (CRLF) khiến bash báo lỗi `$'\\r': command not found`.\n\nHãy thực hiện lần lượt 3 bước sau:\n\n1. Kiểm tra định dạng tệp gốc bằng `file trien-khai.sh` và lưu kết quả vào `kiem-tra.txt` (thêm `> kiem-tra.txt` vào cuối lệnh) để thấy dấu hiệu `CRLF`.\n2. Tạo bản sạch `trien-khai-lf.sh` đã bỏ hết ký tự `\\r` bằng cách chép nguyên dòng sau (lệnh `tr` sẽ học ở chương sau):\n   `tr -d '\\r' < trien-khai.sh > trien-khai-lf.sh`\n3. Chạy tệp đã sửa bằng `bash trien-khai-lf.sh` và lưu đầu ra vào `ket-qua.txt` (`> ket-qua.txt`).\n\nKết quả trong `ket-qua.txt` phải là đúng 1 dòng sạch: `May chu web san sang` (không còn ký tự `\\r`).",
+   "DE_EN": "A teammate wrote `trien-khai.sh` for the web server in Windows Notepad. When run on Linux or macOS, the hidden `\\r` (CRLF) characters cause bash to fail with `$'\\r': command not found`.\n\nComplete these 3 steps in order:\n\n1. Inspect the original file with `file trien-khai.sh` and save the output to `kiem-tra.txt` (append `> kiem-tra.txt`) to confirm it has `CRLF`.\n2. Create a clean LF copy named `trien-khai-lf.sh` by stripping `\\r` with this exact command (`tr` is covered in a later chapter):\n   `tr -d '\\r' < trien-khai.sh > trien-khai-lf.sh`\n3. Run the fixed file with `bash trien-khai-lf.sh` and save its output to `ket-qua.txt` (`> ket-qua.txt`).\n\n`ket-qua.txt` must contain 1 clean line: `May chu web san sang` (with no `\\r` characters).",
+   "GOI_Y1": "Chạy `file trien-khai.sh > kiem-tra.txt` trước khi sửa để giữ lại bằng chứng tệp gốc mang kết thúc dòng CRLF.",
+   "GOI_Y2": "Sau khi chạy `tr -d '\\r' < trien-khai.sh > trien-khai-lf.sh`, chạy `bash trien-khai-lf.sh > ket-qua.txt` để kiểm chứng tệp mới chạy êm không báo lỗi.",
+   "CHUAN_BI": "printf '#!/bin/bash\\r\\n\\r\\necho \"May chu web san sang\"\\r\\n' > trien-khai.sh\nchmod 755 trien-khai.sh",
+   "KIEM": "if [ ! -f kiem-tra.txt ]; then\n  echo \"Chưa có tệp kiem-tra.txt từ lệnh file.\"\n  exit 1\nfi\nif ! grep -q 'CRLF' kiem-tra.txt; then\n  echo \"kiem-tra.txt chưa ghi nhận dấu hiệu CRLF của tệp gốc.\"\n  exit 1\nfi\nif [ ! -f trien-khai-lf.sh ]; then\n  echo \"Chưa có tệp đã sửa trien-khai-lf.sh.\"\n  exit 1\nfi\nso_cr=$(LC_ALL=C tr -cd '\\r' < trien-khai-lf.sh | wc -c | tr -d ' ')\nif [ \"$so_cr\" -ne 0 ]; then\n  echo \"trien-khai-lf.sh vẫn còn ký tự kết thúc dòng Windows (CRLF).\"\n  exit 1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt từ lần chạy trien-khai-lf.sh.\"\n  exit 1\nfi\nso_cr_kq=$(LC_ALL=C tr -cd '\\r' < ket-qua.txt | wc -c | tr -d ' ')\nif [ \"$so_cr_kq\" -ne 0 ]; then\n  echo \"ket-qua.txt vẫn còn ký tự ẩn từ kết thúc dòng Windows.\"\n  exit 1\nfi\nif [ \"$(cat ket-qua.txt)\" != \"May chu web san sang\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp đầu ra sạch của trien-khai-lf.sh.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bước 1: dùng file để phát hiện kết thúc dòng CRLF\nfile trien-khai.sh > kiem-tra.txt\n\n# Bước 2: xoá ký tự \\r để chuyển sang LF\ntr -d '\\r' < trien-khai.sh > trien-khai-lf.sh\n\n# Bước 3: chạy tệp sạch bằng bash và lưu kết quả\nbash trien-khai-lf.sh > ket-qua.txt",
+   "SAI": "# Lỗi hay gặp: chỉ chép sang tên mới mà không xoá ký tự \\r nên lỗi CRLF vẫn còn\nfile trien-khai.sh > kiem-tra.txt\ncp trien-khai.sh trien-khai-lf.sh\nbash trien-khai-lf.sh > ket-qua.txt 2>/dev/null",
+   "GIAI_THICH": "Windows kết thúc dòng bằng `\\r\\n` (CRLF), còn Linux và macOS dùng `\\n` (LF). Lệnh `file` giúp nhìn thấy ngay `CRLF` mà mắt thường không thấy, còn `tr -d '\\r'` loại bỏ `\\r` để bash chạy tệp không bị lỗi dòng trống hay ký tự thừa ở cuối chuỗi."
+  },
+  {
+   "TEN_VI": "Kiểm tra an toàn trước khi triển khai LabFlow",
+   "TEN_EN": "Pre-deployment safety checks for LabFlow",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Nhóm đồ án **LabFlow** chuẩn bị phát hành bản mới vào thư mục `ban-phat-hanh/` (đã có sẵn tệp `app.js`). Trước khi triển khai, bạn gõ lần lượt chuỗi lệnh kiểm tra an toàn trực tiếp trên terminal:\n\n1. **Nối lệnh an toàn bằng `&&` (không dùng `;`)**:\n   - Thử vào thư mục gõ sai tên `ban-phat-hanh-sai` rồi ghi `da-trien-khai` vào `trang-thai.txt`, nối bằng `&&` để bước sau bị bỏ qua khi `cd` thất bại (nhờ vậy `trang-thai.txt` **không** bị tạo nhầm ở thư mục hiện tại):\n     `cd ban-phat-hanh-sai && echo \"da-trien-khai\" > trang-thai.txt`\n   - Sau đó vào đúng thư mục `ban-phat-hanh`, ghi dòng `san-sang` vào `trang-thai.txt`, rồi quay lại thư mục ban đầu bằng `cd ..`:\n     `cd ban-phat-hanh && echo \"san-sang\" > trang-thai.txt && cd ..`\n\n2. **Kiểm tra lỗ hổng Shellshock (CVE-2014-6271)** trên bản bash của máy này và lưu kết quả vào `shellshock.txt` bằng dòng lệnh sau:\n   `env x='() { :;}; echo vulnerable' bash -c \"echo bash-an-toan\" > shellshock.txt`\n\n3. **Ghi thông tin máy cho quy tắc 20 phút** vào `thong-tin-may.txt` bằng lệnh `uname -srm` (thêm `> thong-tin-may.txt` vào cuối lệnh).\n\nKết thúc, thư mục hiện tại có `shellshock.txt`, `thong-tin-may.txt`, `ban-phat-hanh/trang-thai.txt`, và **không** có tệp `trang-thai.txt` nằm lạc ở ngoài `ban-phat-hanh/`.",
+   "DE_EN": "The **LabFlow** team is preparing to deploy a new release into `ban-phat-hanh/` (which already contains `app.js`). Before deploying, run the following pre-flight checklist commands directly in the terminal:\n\n1. **Chain commands safely with `&&` (not `;`)**:\n   - Try entering the misspelled folder `ban-phat-hanh-sai` and writing `da-trien-khai` to `trang-thai.txt` using `&&` so the second step is skipped when `cd` fails (`trang-thai.txt` must **not** be created in the current folder):\n     `cd ban-phat-hanh-sai && echo \"da-trien-khai\" > trang-thai.txt`\n   - Then enter the real folder `ban-phat-hanh`, write `san-sang` to `trang-thai.txt`, and return to the starting folder with `cd ..`:\n     `cd ban-phat-hanh && echo \"san-sang\" > trang-thai.txt && cd ..`\n\n2. **Test bash for Shellshock (CVE-2014-6271)** and save the output to `shellshock.txt`:\n   `env x='() { :;}; echo vulnerable' bash -c \"echo bash-an-toan\" > shellshock.txt`\n\n3. **Record machine info for the 20-minute rule** into `thong-tin-may.txt` using `uname -srm` (append `> thong-tin-may.txt`).\n\nWhen finished, the current folder should contain `shellshock.txt`, `thong-tin-may.txt`, and `ban-phat-hanh/trang-thai.txt`, with **no** stray `trang-thai.txt` outside `ban-phat-hanh/`.",
+   "GOI_Y1": "Dấu `&&` chỉ chạy lệnh phía sau khi lệnh phía trước thoát `0`, nên khi `cd ban-phat-hanh-sai` lỗi thì `echo` bị bỏ qua hoàn toàn. Nếu bạn lỡ chạy vào `ban-phat-hanh` mà quên `cd ..`, các tệp ở bước 2 và 3 sẽ bị tạo sai chỗ.",
+   "GOI_Y2": "Chạy đúng 4 lệnh theo thứ tự: thử `cd ban-phat-hanh-sai && ...`, rồi `cd ban-phat-hanh && echo \"san-sang\" > trang-thai.txt && cd ..`, rồi lệnh `env x=... > shellshock.txt`, cuối cùng `uname -srm > thong-tin-may.txt`.",
+   "CHUAN_BI": "mkdir -p ban-phat-hanh\nprintf 'console.log(\"LabFlow v1\");\\n' > ban-phat-hanh/app.js",
+   "KIEM": "if [ -e trang-thai.txt ]; then\n  echo \"Xuất hiện trang-thai.txt ở thư mục hiện tại: bạn đã dùng ; thay vì && khi vào thư mục sai.\"\n  exit 1\nfi\nif [ ! -f ban-phat-hanh/app.js ]; then\n  echo \"Tệp ban-phat-hanh/app.js đã bị xoá hoặc di chuyển.\"\n  exit 1\nfi\nif [ ! -f ban-phat-hanh/trang-thai.txt ]; then\n  echo \"Chưa có tệp ban-phat-hanh/trang-thai.txt.\"\n  exit 1\nfi\nif [ \"$(cat ban-phat-hanh/trang-thai.txt)\" != \"san-sang\" ]; then\n  echo \"Nội dung ban-phat-hanh/trang-thai.txt chưa đúng.\"\n  exit 1\nfi\nif [ ! -f shellshock.txt ]; then\n  echo \"Chưa có tệp shellshock.txt.\"\n  exit 1\nfi\nif grep -q 'vulnerable' shellshock.txt; then\n  echo \"shellshock.txt chứa chuỗi vulnerable, kết quả kiểm tra chưa đạt.\"\n  exit 1\nfi\nif [ \"$(cat shellshock.txt)\" != \"bash-an-toan\" ]; then\n  echo \"Nội dung shellshock.txt chưa khớp đầu ra mong đợi.\"\n  exit 1\nfi\nif [ ! -f thong-tin-may.txt ]; then\n  echo \"Chưa có tệp thong-tin-may.txt.\"\n  exit 1\nfi\nmay_chuan=$(uname -srm)\nif [ \"$(cat thong-tin-may.txt)\" != \"$may_chuan\" ]; then\n  echo \"thong-tin-may.txt chưa khớp đầu ra của lệnh uname -srm trên máy này.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bước 1a: dùng && để không ghi nhầm trang-thai.txt khi cd vào thư mục sai thất bại\ncd ban-phat-hanh-sai 2>/dev/null && echo \"da-trien-khai\" > trang-thai.txt\n\n# Bước 1b: vào đúng thư mục thật, ghi trạng thái rồi quay về thư mục gốc\ncd ban-phat-hanh && echo \"san-sang\" > trang-thai.txt && cd ..\n\n# Bước 2: kiểm tra Shellshock trên bản bash hiện tại\nenv x='() { :;}; echo vulnerable' bash -c \"echo bash-an-toan\" > shellshock.txt\n\n# Bước 3: ghi thông tin hệ điều hành và kiến trúc máy theo quy tắc 20 phút\nuname -srm > thong-tin-may.txt",
+   "SAI": "# Lỗi hay gặp: dùng ; thay cho && nên lệnh ghi tệp vẫn chạy ở thư mục hiện tại dù cd lỗi\ncd ban-phat-hanh-sai 2>/dev/null ; echo \"da-trien-khai\" > trang-thai.txt\ncd ban-phat-hanh && echo \"san-sang\" > trang-thai.txt && cd ..\nenv x='() { :;}; echo vulnerable' bash -c \"echo bash-an-toan\" > shellshock.txt\nuname -srm > thong-tin-may.txt",
+   "GIAI_THICH": "Dùng `&&` giúp dừng chuỗi lệnh ngay khi `cd` sai thư mục, tránh chạy nhầm thao tác ở thư mục hiện tại (còn `;` vẫn chạy tiếp bất chấp lỗi). Lệnh kiểm tra Shellshock xác nhận bash đã được vá (không in `vulnerable`), và `uname -srm` cung cấp dòng thông tin máy đầu tiên khi cần hỏi lỗi theo quy tắc 20 phút."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "printf \"[%s]\\n\" rm -rf /du-an /tam",
+   "SAI1": "[rm]\n[-rf]\n[/du-an /tam]",
+   "SAI2": "[rm -rf /du-an /tam]",
+   "SAI3": "[rm]",
+   "GIAI_THICH": "Shell tách dòng lệnh tại mọi dấu cách trước khi truyền đối số cho `printf`, nên `/du-an` và `/tam` trở thành hai đối số tách biệt. `printf \"[%s]\\n\"` lặp khuôn cho từng đối số và in ra đủ 4 dòng.",
+   "DUNG": "[rm]\n[-rf]\n[/du-an]\n[/tam]"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "bash -uc 'THU_MUC=\"\"; echo \"xoa: $THU_MUC/tat-ca\"'\necho $?",
+   "SAI1": "1",
+   "SAI2": "xoa: $THU_MUC/tat-ca\n0",
+   "SAI3": "127",
+   "GIAI_THICH": "`set -u` (`bash -u`) chỉ báo lỗi khi biến chưa từng được đặt. Ở đây `THU_MUC=\"\"` đã được đặt bằng chuỗi rỗng nên shell không dừng, thay biến bằng rỗng thành `xoa: /tat-ca` và thoát với mã `0`.",
+   "DUNG": "xoa: /tat-ca\n0"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "cd khong-ton-tai 2>/dev/null && echo \"A\"\ncd khong-ton-tai 2>/dev/null ; echo \"B\"\necho \"C\"",
+   "SAI1": "A\nB\nC",
+   "SAI2": "A\nC",
+   "SAI3": "C",
+   "GIAI_THICH": "Ở dòng 1, `cd khong-ton-tai` thất bại nên `&&` bỏ qua `echo \"A\"`. Ở dòng 2, dấu `;` luôn chạy lệnh kế tiếp bất chấp lệnh trước lỗi nên `B` vẫn được in ra, sau đó dòng 3 in tiếp `C`.",
+   "DUNG": "B\nC"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following command print?",
+   "LENH": "lenh-khong-co-123 2>/dev/null\necho $?\necho $?",
+   "SAI1": "127\n127",
+   "SAI2": "1\n0",
+   "SAI3": "126\n0",
+   "GIAI_THICH": "Lệnh không tồn tại khiến shell trả mã thoát `127`, nên lệnh `echo $?` đầu tiên in `127`. Ngay sau đó, chính lệnh `echo $?` đầu tiên chạy thành công nên `$?` bị cập nhật thành `0`, khiến dòng `echo $?` thứ hai in `0`.",
+   "DUNG": "127\n0"
+  }
+ ],
+ "slug": "lnx-0-6-bat-dau-khi-khong-co",
+ "loi": []
+}

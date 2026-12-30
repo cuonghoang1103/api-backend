@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-6-doc-log-ba-he",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-6-doc-log-ba-he"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.6 Crossing midnight",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "printf",
+        "conditions",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-21-6-doc-log-ba-he"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>awk 'BEGIN { h = 18 + 7; if (h &gt;= 24) { h -= 24; them = 1 } printf \"%02d:00, them %d ngay\\n\", h, them }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>awk 'BEGIN { h = 18 + 7; if (h &gt;= 24) { h -= 24; them = 1 } printf \"%02d:00, them %d ngay\\n\", h, them }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.6 Crossing midnight\n\nAnswer in the answer panel (no code needed).\n\n1. What time is 18:00 UTC in Vietnam? What does this print?18 giờ UTC là mấy giờ ở Việt Nam? Phép tính này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n01:00, them 1 ngay\n\nAdding seven hours crosses midnight. Subtracting a day leaves one o’clock on the following date.\n\n18 cộng 7 là 25, tức 1 giờ sáng hôm sau. `%02d` in đủ hai chữ số nên ra `01`. Khi nhật ký lệch đúng 7 giờ so với đồng hồ, gần như chắc chắn nó đang ghi theo UTC.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>01:00, them 1 ngay</pre><p>Adding seven hours crosses midnight. Subtracting a day leaves one o’clock on the following date.</p>",
+      "solutionExplanationHtmlVi": "<pre>01:00, them 1 ngay</pre><p>18 cộng 7 là 25, tức 1 giờ sáng hôm sau. <code>%02d</code> in đủ hai chữ số nên ra <code>01</code>. Khi nhật ký lệch đúng 7 giờ so với đồng hồ, gần như chắc chắn nó đang ghi theo UTC.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What time is 18:00 UTC in Vietnam? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>18 giờ UTC là mấy giờ ở Việt Nam? Phép tính này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1:00, them 1 ngay</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>11:00, them 0 ngay</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>25:00, them 0 ngay</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>01:00, them 1 ngay</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Adding seven hours crosses midnight. Subtracting a day leaves one o’clock on the following date.</p><p><i>VI: 18 cộng 7 là 25, tức 1 giờ sáng hôm sau. <code>%02d</code> in đủ hai chữ số nên ra <code>01</code>. Khi nhật ký lệch đúng 7 giờ so với đồng hồ, gần như chắc chắn nó đang ghi theo UTC.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.6 When did the computer die without warning?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-21-6-doc-log-ba-he"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An's laptop dies in the middle of homework. The shop asks: \"How many sudden shutdowns, and when?\" An exported the Windows log to <code>su-kien.csv</code>, with comma-separated columns: time, event id, source, text.</p><p>The sign of a machine <b>losing power or freezing hard</b> is id <code>41</code> from the source <code>Kernel-Power</code>. Careful: other programs also use the number <code>41</code> for something unrelated. Id <code>1074</code> means someone pressed shut down, which is normal.</p><p>Write the time of each sudden shutdown to <code>tat-dot-ngot.txt</code>, one per line, in file order:</p><pre>2026-12-01 08:00:00</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Laptop của An hay tắt phụt khi đang làm bài. Cửa hàng hỏi: \"Tắt đột ngột mấy lần, lúc nào?\" An xuất nhật ký Windows ra <code>su-kien.csv</code>, các cột cách nhau bằng dấu phẩy: thời gian, mã sự kiện, nguồn, nội dung.</p><p>Dấu hiệu máy <b>mất điện hoặc treo cứng</b> là mã <code>41</code> từ nguồn <code>Kernel-Power</code>. Coi chừng: số <code>41</code> cũng được chương trình khác dùng cho việc khác hẳn. Mã <code>1074</code> là có người bấm tắt máy, bình thường.</p><p>Ghi vào <code>tat-dot-ngot.txt</code> thời gian của từng lần tắt đột ngột, mỗi dòng một lần, đúng thứ tự trong tệp:</p><pre>2026-12-01 08:00:00</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the CSV separator.|||Lọc theo hai cột cùng lúc: cột 2 bằng `41` và cột 3 bằng `Kernel-Power`.",
+        "Match both event number and provider.|||`awk -F, '$2 == 41 && $3 == \"Kernel-Power\" {print $1}' su-kien.csv`. Cờ `-F,` bảo awk tách cột theo dấu phẩy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-216-when-did-the-computer-die-without-w.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > su-kien.csv <<'EOF'\nthoi_gian,ma,nguon,noi_dung\n2026-12-18 09:12:40,6005,EventLog,dich vu nhat ky bat dau\n2026-12-18 14:41:07,41,Kernel-Power,may khoi dong lai ma khong tat dung cach\n2026-12-19 08:00:12,41,May-In,da nap 41 trang giay\n2026-12-19 22:30:01,1074,User32,nguoi dung chon tat may\n2026-12-20 10:05:33,7001,Service,ma loi con 41\n2026-12-21 19:20:55,41,Kernel-Power,may khoi dong lai ma khong tat dung cach\n2026-12-21 19:58:02,109,Kernel-Power,chuyen sang nguon pin\n2026-12-22 07:41:41,6005,EventLog,dich vu nhat ky bat dau\n2026-12-23 16:02:19,41,Kernel-Power,may khoi dong lai ma khong tat dung cach\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-216-when-did-the-computer-die-without-w.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s tat-dot-ngot.txt ]; then echo \"Chưa có tệp tat-dot-ngot.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < tat-dot-ngot.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -q ','; then echo \"Chỉ ghi thời gian, bỏ các cột phía sau.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q '2026-12-19 08:00'; then echo \"Có một sự kiện mã 41 của nguồn khác lọt vào. Xem kỹ cột nguồn.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q '2026-12-22\\|2026-12-20\\|19:58\\|22:30'; then echo \"Có sự kiện không phải tắt đột ngột lọt vào. Chỉ xét đúng cột mã.\"; exit 1; fi\nif [ \"$co\" != '2026-12-18 14:41:07\n2026-12-21 19:20:55\n2026-12-23 16:02:19' ]; then echo \"Chưa đủ các lần tắt đột ngột, hoặc thứ tự khác trong tệp.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Mã sự kiện chỉ có nghĩa khi đi cùng nguồn\nawk -F, '$2 == 41 && $3 == \"Kernel-Power\" {print $1}' su-kien.csv > tat-dot-ngot.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two fields identify the relevant shutdown records. The timestamp shows when the unexpected shutdown was recorded.</p><pre>awk -F, '$2 == 41 &amp;&amp; $3 == \"Kernel-Power\" {print $1}' su-kien.csv &gt; tat-dot-ngot.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Cùng con số nhưng khác nguồn thì là hai chuyện khác nhau. Ba lần tắt đều có mã 41 và không có <code>1074</code> đi trước, tức là không ai bấm tắt. Mã 41 chỉ nói \"máy đã tắt không đúng cách\", chưa nói vì sao: nóng quá, pin lỏng hay treo đều ra mã này. Cửa hàng cần thêm việc An đang làm lúc đó.</p><pre># Mã sự kiện chỉ có nghĩa khi đi cùng nguồn\nawk -F, '$2 == 41 &amp;&amp; $3 == \"Kernel-Power\" {print $1}' su-kien.csv &gt; tat-dot-ngot.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.6 Comparing daily records",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "comm",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-21-6-doc-log-ba-he"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'an\\nbep\\nmay\\n' &gt; tot.txt\nprintf 'an\\nlua\\nmay\\n' &gt; hong.txt\ncomm -13 tot.txt hong.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'an\\nbep\\nmay\\n' &gt; tot.txt\nprintf 'an\\nlua\\nmay\\n' &gt; hong.txt\ncomm -13 tot.txt hong.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.6 Comparing daily records\n\nAnswer in the answer panel (no code needed).\n\n1. Which part of the two files does comm -13 keep?comm -13 giữ lại phần nào của hai tệp?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nlua\n\nThe selected column contains lines present only in the second sorted file.\n\n`comm` có ba cột: chỉ ở tệp một, chỉ ở tệp hai, và có ở cả hai. `-13` giấu cột 1 và cột 3, còn lại cột 2: những dòng chỉ có ở tệp thứ hai. Hai tệp phải được xếp sẵn.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>lua</pre><p>The selected column contains lines present only in the second sorted file.</p>",
+      "solutionExplanationHtmlVi": "<pre>lua</pre><p><code>comm</code> có ba cột: chỉ ở tệp một, chỉ ở tệp hai, và có ở cả hai. <code>-13</code> giấu cột 1 và cột 3, còn lại cột 2: những dòng chỉ có ở tệp thứ hai. Hai tệp phải được xếp sẵn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Which part of the two files does <code>comm -13</code> keep?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>comm -13</code> giữ lại phần nào của hai tệp?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>lua</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>bep\nlua</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>bep</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>an\nmay</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The selected column contains lines present only in the second sorted file.</p><p><i>VI: <code>comm</code> có ba cột: chỉ ở tệp một, chỉ ở tệp hai, và có ở cả hai. <code>-13</code> giấu cột 1 và cột 3, còn lại cột 2: những dòng chỉ có ở tệp thứ hai. Hai tệp phải được xếp sẵn.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.6 What does the bad day have that the good day lacks?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sed",
+        "sort",
+        "comm",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-21-6-doc-log-ba-he"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The club's server ran fine yesterday and is slow today. Each daily log has more than a hundred lines, too many to read by eye. May suggests: \"Take the bad day and subtract the good one.\"</p><p>The files <code>ngay-tot.log</code> and <code>ngay-hong.log</code> contain lines like:</p><pre>08:15:02 may-chu quet-tep[4312]: bat dau quet</pre><p>The time and the number in square brackets (the PID) differ every day, so strip them before comparing.</p><p>Write to <code>la.txt</code> the lines found <b>only on the bad day</b>, without the time, the machine name <code>may-chu</code>, and <code>[number]</code>, each kind once, sorted (<code>sort</code>). The line above becomes:</p><pre>quet-tep: bat dau quet</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hôm qua máy chủ của câu lạc bộ chạy tốt, hôm nay chậm. Nhật ký mỗi ngày hơn trăm dòng, đọc bằng mắt thì mỏi. May gợi ý: \"Lấy ngày hỏng trừ ngày tốt đi.\"</p><p>Hai tệp <code>ngay-tot.log</code> và <code>ngay-hong.log</code> có dòng dạng:</p><pre>08:15:02 may-chu quet-tep[4312]: bat dau quet</pre><p>Giờ và số trong ngoặc vuông (PID) ngày nào cũng khác, nên phải bỏ chúng đi mới so được.</p><p>Ghi vào <code>la.txt</code> những dòng <b>chỉ có ở ngày hỏng</b>, đã bỏ giờ, bỏ tên máy <code>may-chu</code> và bỏ <code>[số]</code>, mỗi loại một lần, xếp theo thứ tự chữ (<code>sort</code>). Dòng trên khi gọn lại thành:</p><pre>quet-tep: bat dau quet</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Remove timestamps and process IDs.|||Dọn cả hai tệp theo cùng một cách trước: bỏ hai cột đầu, rồi thay `[số]` bằng rỗng. Sau đó `sort -u` từng tệp.",
+        "Sort and deduplicate each day, then select entries unique to the bad day.|||`sed -e 's/^[^ ]* may-chu //' -e 's/\\[[0-9]*\\]//'` lo phần dọn. `comm -13 tot.txt hong.txt` in những dòng chỉ có ở tệp thứ hai, và cần cả hai tệp đã xếp sẵn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-216-what-does-the-bad-day-have-that-the.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nawk 'BEGIN {\n  split(\"quet-tep: bat dau quet|quet-tep: quet xong|web: tra loi 200|web: mo ket noi|sao-luu: chep xong|dong-ho: chinh gio xong\", v, \"|\")\n  for (n = 1; n <= 2; n++) {\n    f = n == 1 ? \"ngay-tot.log\" : \"ngay-hong.log\"\n    for (i = 0; i < 120; i++) {\n      d = v[1 + (i * 5 + n) % 6]; p = index(d, \":\")\n      if (n == 2 && i % 40 == 20) d = \"web: hang doi day, cho 1200 ms\"\n      if (n == 2 && i == 33) d = \"o-dia: doc cham o sdb\"\n      if (n == 2 && i > 33 && i % 30 == 7) d = \"o-dia: thu doc lai o sdb\"\n      if (n == 1 && i == 50) d = \"cap-nhat: khong co ban moi\"\n      p = index(d, \":\")\n      printf \"%02d:%02d:%02d may-chu %s[%d]%s\\n\", 8 + int(i / 20), (i * 3) % 60, (i * 7 + n) % 60, substr(d, 1, p - 1), 1000 * n + i * 13, substr(d, p) > f\n    }\n  }\n}'\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-216-what-does-the-bad-day-have-that-the.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s la.txt ]; then echo \"Chưa có tệp la.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < la.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -qE '\\[[0-9]+\\]|^[0-9][0-9]:|may-chu'; then echo \"Các dòng còn dính giờ, tên máy hoặc số PID, nên phép so chưa đúng.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'cap-nhat'; then echo \"Có dòng chỉ xuất hiện ở ngày tốt. Bạn đang trừ ngược chiều.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'quet-tep\\|sao-luu\\|dong-ho\\|tra loi 200'; then echo \"Có dòng ngày nào cũng có. Chỉ giữ dòng riêng của ngày hỏng.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | sort | uniq -d | head -1)\" != \"\" ]; then echo \"Mỗi loại dòng chỉ ghi một lần.\"; exit 1; fi\nif [ \"$co\" != 'o-dia: doc cham o sdb\no-dia: thu doc lai o sdb\nweb: hang doi day, cho 1200 ms' ]; then echo \"Chưa đủ các dòng riêng của ngày hỏng, nội dung bị cắt, hoặc chưa xếp theo thứ tự chữ.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dọn hai tệp theo cùng một cách, rồi mới trừ\ndon() { sed -e 's/^[^ ]* may-chu //' -e 's/\\[[0-9]*\\]//' \"$1\" | LC_ALL=C sort -u; }\ndon ngay-tot.log > tot.txt\ndon ngay-hong.log > hong.txt\nLC_ALL=C comm -13 tot.txt hong.txt > la.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Normalizing incidental differences makes the comparison focus on new messages.</p><pre>don() { sed -e 's/^[^ ]* may-chu //' -e 's/\\[[0-9]*\\]//' \"$1\" | LC_ALL=C sort -u; }\ndon ngay-tot.log &gt; tot.txt\ndon ngay-hong.log &gt; hong.txt\nLC_ALL=C comm -13 tot.txt hong.txt &gt; la.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Từ 120 dòng còn 3, và chúng kể một câu chuyện: ổ <code>sdb</code> đọc chậm, nên hàng đợi của trang web đầy lên. Cách này không cần bạn hiểu mọi dòng nhật ký, chỉ cần có một ngày tốt để so. Vì vậy hãy lưu lại nhật ký vào lúc máy còn khoẻ.</p><pre># Dọn hai tệp theo cùng một cách, rồi mới trừ\ndon() { sed -e 's/^[^ ]* may-chu //' -e 's/\\[[0-9]*\\]//' \"$1\" | LC_ALL=C sort -u; }\ndon ngay-tot.log &gt; tot.txt\ndon ngay-hong.log &gt; hong.txt\nLC_ALL=C comm -13 tot.txt hong.txt &gt; la.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.6 Merge three logs from different time zones into one timeline",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "sed",
+        "awk",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-21-6-doc-log-ba-he"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Orders went missing last night, and the meeting to find out why starts in an hour. There are three logs, each writing time its own way:</p><ul><li><code>may.log</code>: Vietnam time, <code>2026-12-20 23:58:10 text</code>.</li><li><code>ung-dung.log</code>: UTC, marked by the final <code>Z</code>, <code>2026-12-20T16:58:12Z text</code>. Vietnam time = UTC <b>plus 7 hours</b>.</li><li><code>csdl.log</code>: also UTC, but it does not say so, <code>20/12/2026 16:58:11 text</code>.</li></ul><p>Create <code>dong-thoi-gian.txt</code> with every line of all three, converted to <b>Vietnam time</b>, earliest first, as:</p><pre>2026-12-20 23:58:10 [may] text\n2026-12-20 23:58:11 [csdl] text\n2026-12-20 23:58:12 [ung-dung] text</pre><p>Adding 7 hours may land on <b>the next day</b>. Everything happened on 20 and 21 December, so you need not worry about month ends.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đêm qua đơn hàng bị mất, và cuộc họp tìm nguyên nhân bắt đầu sau một giờ nữa. Có ba nhật ký, mỗi cái ghi giờ một kiểu:</p><ul><li><code>may.log</code>: giờ Việt Nam, <code>2026-12-20 23:58:10 noi dung</code>.</li><li><code>ung-dung.log</code>: giờ quốc tế UTC, có chữ <code>Z</code> ở cuối, <code>2026-12-20T16:58:12Z noi dung</code>. Giờ Việt Nam = UTC <b>cộng 7 giờ</b>.</li><li><code>csdl.log</code>: cũng UTC, nhưng không ghi rõ, <code>20/12/2026 16:58:11 noi dung</code>.</li></ul><p>Tạo <code>dong-thoi-gian.txt</code> gồm mọi dòng của cả ba, đổi hết về <b>giờ Việt Nam</b>, xếp từ sớm tới muộn, dạng:</p><pre>2026-12-20 23:58:10 [may] noi dung\n2026-12-20 23:58:11 [csdl] noi dung\n2026-12-20 23:58:12 [ung-dung] noi dung</pre><p>Cộng 7 giờ có thể <b>sang ngày hôm sau</b>. Mọi việc xảy ra trong hai ngày 20 và 21 tháng 12, nên không phải lo sang tháng.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Normalize all timestamps before combining the logs.|||Đưa từng tệp về cùng một dạng trước, rồi `sort` cả ba. Dạng `năm-tháng-ngày giờ:phút:giây` xếp theo chữ cũng là xếp theo thời gian.",
+        "Adjust the hour and day and pad single-digit fields.|||Trong awk: `split` tách ngày và giờ, `h += 7; if (h >= 24) { h -= 24; ngay++ }`, rồi in bằng `printf \"%s-%s-%02d %02d:%s:%s\"`. Dùng `%02d` để giờ `7` thành `07`, nếu không `sort` sẽ sai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-216-merge-three-logs-from-different-tim.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > may.log <<'EOF'\n2026-12-20 23:58:10 o dia con trong 0 MB\n2026-12-21 00:03:30 don tep tam, o dia con trong 900 MB\n2026-12-21 07:30:00 may khoi dong lai\nEOF\ncat > ung-dung.log <<'EOF'\n2026-12-20T16:57:40Z nhan don DH-77\n2026-12-20T16:58:12Z luu don DH-77 that bai\n2026-12-20T17:00:05Z bao khach: thanh cong\n2026-12-21T00:31:20Z san sang\nEOF\ncat > csdl.log <<'EOF'\n20/12/2026 16:58:11 khong ghi duoc: het cho\n20/12/2026 17:03:31 ghi lai binh thuong\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-216-merge-three-logs-from-different-tim.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s dong-thoi-gian.txt ]; then echo \"Chưa có tệp dong-thoi-gian.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < dong-thoi-gian.txt | sed 's/[[:space:]]*$//')\nn=$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\nif [ \"$n\" != 9 ]; then echo \"Ba nhật ký có tất cả 9 dòng, dòng thời gian đang có $n.\"; exit 1; fi\nsai=$(printf '%s\\n' \"$co\" | grep -vE '^2026-12-[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9] \\[(may|ung-dung|csdl)\\] ' | head -1)\nif [ -n \"$sai\" ]; then echo \"Có dòng chưa đúng dạng: $sai\"; exit 1; fi\ndong() { printf '%s\\n' \"$co\" | grep -qxF \"$1\"; }\nif ! dong '2026-12-20 23:58:10 [may] o dia con trong 0 MB'; then echo \"may.log đã là giờ Việt Nam, đừng cộng thêm giờ cho nó.\"; exit 1; fi\nif ! dong '2026-12-20 23:58:11 [csdl] khong ghi duoc: het cho'; then echo \"Dòng của csdl.log chưa đổi đúng. Nó cũng là UTC, dù không ghi rõ.\"; exit 1; fi\nif ! dong '2026-12-21 00:00:05 [ung-dung] bao khach: thanh cong'; then echo \"Có dòng cộng 7 giờ xong phải sang ngày hôm sau mà ngày hoặc giờ chưa đúng.\"; exit 1; fi\nif ! dong '2026-12-21 07:31:20 [ung-dung] san sang'; then echo \"Dòng lúc 00:31:20Z chưa đổi đúng sang giờ Việt Nam.\"; exit 1; fi\nif [ \"$co\" != '2026-12-20 23:57:40 [ung-dung] nhan don DH-77\n2026-12-20 23:58:10 [may] o dia con trong 0 MB\n2026-12-20 23:58:11 [csdl] khong ghi duoc: het cho\n2026-12-20 23:58:12 [ung-dung] luu don DH-77 that bai\n2026-12-21 00:00:05 [ung-dung] bao khach: thanh cong\n2026-12-21 00:03:30 [may] don tep tam, o dia con trong 900 MB\n2026-12-21 00:03:31 [csdl] ghi lai binh thuong\n2026-12-21 07:30:00 [may] may khoi dong lai\n2026-12-21 07:31:20 [ung-dung] san sang' ]; then echo \"Các dòng đã đổi giờ đúng gần hết, nhưng thứ tự hoặc nội dung vẫn còn chỗ lệch.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đưa cả ba về cùng dạng ngày giờ rồi mới xếp\ndoi='function vn(nam, thang, ngay, gio) {\n  split(gio, t, \":\"); h = t[1] + 7\n  if (h >= 24) { h -= 24; ngay++ }\n  return sprintf(\"%s-%s-%02d %02d:%s:%s\", nam, thang, ngay, h, t[2], t[3])\n}'\n{\n  sed 's/^\\([^ ]* [^ ]*\\) /\\1 [may] /' may.log\n  awk \"$doi\"' { split($1, a, /[-TZ]/); g = vn(a[1], a[2], a[3], a[4]); sub(/^[^ ]+ /, \"\"); print g, \"[ung-dung]\", $0 }' ung-dung.log\n  awk \"$doi\"' { split($1, a, \"/\"); g = vn(a[3], a[2], a[1], $2); sub(/^[^ ]+ [^ ]+ /, \"\"); print g, \"[csdl]\", $0 }' csdl.log\n} | LC_ALL=C sort > dong-thoi-gian.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A common fixed-width format sorts chronologically. This sample crosses midnight without crossing a month boundary.</p><pre>doi='function vn(nam, thang, ngay, gio) {\n  split(gio, t, \":\"); h = t[1] + 7\n  if (h &gt;= 24) { h -= 24; ngay++ }\n  return sprintf(\"%s-%s-%02d %02d:%s:%s\", nam, thang, ngay, h, t[2], t[3])\n}'\n{\n  sed 's/^\\([^ ]* [^ ]*\\) /\\1 [may] /' may.log\n  awk \"$doi\"' { split($1, a, /[-TZ]/); g = vn(a[1], a[2], a[3], a[4]); sub(/^[^ ]+ /, \"\"); print g, \"[ung-dung]\", $0 }' ung-dung.log\n  awk \"$doi\"' { split($1, a, \"/\"); g = vn(a[3], a[2], a[1], $2); sub(/^[^ ]+ [^ ]+ /, \"\"); print g, \"[csdl]\", $0 }' csdl.log\n} | LC_ALL=C sort &gt; dong-thoi-gian.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Đọc từ trên xuống giờ thấy rõ: ổ đầy, cơ sở dữ liệu không ghi được, lưu đơn thất bại, rồi ứng dụng vẫn báo khách \"thành công\". Đó mới là lỗi nặng nhất. Nếu không đổi múi giờ, thứ tự đảo lộn và bạn sẽ kết luận ngược. Khi tự viết nhật ký, hãy ghi rõ múi giờ, chẳng hạn chữ <code>Z</code> ở cuối.</p><pre># Đưa cả ba về cùng dạng ngày giờ rồi mới xếp\ndoi='function vn(nam, thang, ngay, gio) {\n  split(gio, t, \":\"); h = t[1] + 7\n  if (h &gt;= 24) { h -= 24; ngay++ }\n  return sprintf(\"%s-%s-%02d %02d:%s:%s\", nam, thang, ngay, h, t[2], t[3])\n}'\n{\n  sed 's/^\\([^ ]* [^ ]*\\) /\\1 [may] /' may.log\n  awk \"$doi\"' { split($1, a, /[-TZ]/); g = vn(a[1], a[2], a[3], a[4]); sub(/^[^ ]+ /, \"\"); print g, \"[ung-dung]\", $0 }' ung-dung.log\n  awk \"$doi\"' { split($1, a, \"/\"); g = vn(a[3], a[2], a[1], $2); sub(/^[^ ]+ [^ ]+ /, \"\"); print g, \"[csdl]\", $0 }' csdl.log\n} | LC_ALL=C sort &gt; dong-thoi-gian.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

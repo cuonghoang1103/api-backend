@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Tìm tệp log nặng nhất trên máy chủ web",
+   "TEN_EN": "Find the largest web server log file",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Thư mục `logs` chứa các tệp nhật ký của máy chủ web và ổ đĩa đang đầy dần. Hãy dùng **một lệnh** để liệt kê chi tiết (`ls -l`) các tệp trong `logs`, sắp xếp theo kích thước từ **lớn đến nhỏ**, hiển thị dung lượng ở dạng **dễ đọc** (human-readable, ví dụ `K`, `M`), rồi ghi kết quả vào tệp `ket-qua.txt`.\n\nNhắc: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp.",
+   "DE_EN": "The `logs` directory holds web server log files and disk space is filling up. Use **one command** to list `logs` in long format (`ls -l`), sorted by size from **largest to smallest**, with **human-readable** sizes (such as `K`, `M`), and save the output to `ket-qua.txt`.\n\nReminder: append `> ket-qua.txt` to the end of your command to write the output to a file.",
+   "GOI_Y1": "Kết hợp ba cờ của `ls`: `-l` để xem chi tiết, `-h` để đổi kích thước sang dạng dễ đọc, và `-S` để xếp theo kích thước.",
+   "GOI_Y2": "Chạy `ls -lhS logs > ket-qua.txt`.",
+   "CHUAN_BI": "mkdir -p logs\npython3 -c \"open('logs/access.log','w').write('GET /index.html 200\\n'*1200)\"\npython3 -c \"open('logs/app.log','w').write('INFO server started\\n'*15)\"\npython3 -c \"open('logs/error.log','w').write('ERROR upstream timeout 504\\n'*6000)\"",
+   "KIEM": "err=0\nif [ ! -f ket-qua.txt ] || [ ! -s ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nerr_line=$(grep -n 'error\\.log' ket-qua.txt | head -n 1 | cut -d: -f1)\nacc_line=$(grep -n 'access\\.log' ket-qua.txt | head -n 1 | cut -d: -f1)\napp_line=$(grep -n 'app\\.log' ket-qua.txt | head -n 1 | cut -d: -f1)\nif [ -z \"$err_line\" ] || [ -z \"$acc_line\" ] || [ -z \"$app_line\" ]; then\n  echo \"Tệp ket-qua.txt bị thiếu một hoặc nhiều tệp log trong thư mục logs.\"\n  exit 1\nfi\nif ! grep -Eq '^-.*error\\.log' ket-qua.txt || ! grep -Eq '^-.*access\\.log' ket-qua.txt || ! grep -Eq '^-.*app\\.log' ket-qua.txt; then\n  echo \"Danh sách chưa ở dạng chi tiết (thiếu các cột của danh sách dài).\"\n  err=1\nfi\nif ! grep 'error\\.log' ket-qua.txt | grep -Eq '[0-9]K'; then\n  echo \"Cột kích thước chưa ở dạng dễ đọc (human-readable).\"\n  err=1\nfi\nif [ \"$err_line\" -ge \"$acc_line\" ] || [ \"$acc_line\" -ge \"$app_line\" ]; then\n  echo \"Thứ tự các tệp chưa đúng chiều kích thước từ lớn đến nhỏ.\"\n  err=1\nfi\nexit $err",
+   "LOI_GIAI": "# -l hiện danh sách dài 7 cột, -h đổi byte sang đơn vị dễ đọc, -S xếp tệp lớn nhất lên đầu\nls -lhS logs > ket-qua.txt",
+   "SAI": "# Quên cờ -S nên kết quả chỉ xếp theo bảng chữ cái, không xếp theo kích thước\nls -lh logs > ket-qua.txt",
+   "GIAI_THICH": "`ls -lhS` gộp ba cờ quen dùng khi điều tra ổ đĩa: `-l` hiển thị đủ cột chi tiết, `-h` đổi số byte khó nhìn sang `K`/`M`, và `-S` (chữ S viết hoa) đưa tệp nặng nhất lên đầu. Lỗi hay gặp là gõ `-s` viết thường (in số khối thay vì sắp xếp) hoặc quên `-S` khiến danh sách vẫn xếp theo tên."
+  },
+  {
+   "TEN_VI": "Kiểm tra loại tệp thật trong thư mục ảnh",
+   "TEN_EN": "Inspect true file types in a photo folder",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Một người gửi ba tệp vào thư mục `anh-nhom` (`anh-ky-niem.jpg`, `mo-ta.txt`, `bia.pdf`), nhưng tên đuôi trên Linux không đảm bảo nội dung thật bên trong. Trước khi mở chúng bằng `cat` hay trình xem ảnh, hãy dùng **một lệnh** để nhận dạng loại nội dung thật của mọi tệp trong `anh-nhom` và lưu kết quả vào `ket-qua.txt`.\n\nNhắc: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả vào tệp.",
+   "DE_EN": "Someone placed three files in the `anh-nhom` folder (`anh-ky-niem.jpg`, `mo-ta.txt`, `bia.pdf`), but extensions on Linux do not guarantee real content. Before opening them with `cat` or an image viewer, use **one command** to identify the true content type of every file in `anh-nhom` and save the output to `ket-qua.txt`.\n\nReminder: append `> ket-qua.txt` to the end of your command to write the output to a file.",
+   "GOI_Y1": "Lệnh `file` đọc các byte đầu (magic number) của tệp thay vì tin vào phần đuôi tên.",
+   "GOI_Y2": "Chạy `file anh-nhom/* > ket-qua.txt`.",
+   "CHUAN_BI": "mkdir -p anh-nhom\nprintf '#!/bin/sh\\necho xin chao\\n' > anh-nhom/anh-ky-niem.jpg\nprintf 'du lieu nen bi giau duoi duoi txt\\n' | gzip > anh-nhom/mo-ta.txt\nprintf '%%PDF-1.7\\n%%EOF\\n' > anh-nhom/bia.pdf",
+   "KIEM": "err=0\nif [ ! -f ket-qua.txt ] || [ ! -s ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nif ! grep -i 'anh-ky-niem\\.jpg:' ket-qua.txt | grep -iq 'script'; then\n  echo \"Chưa có kết quả nhận dạng đúng nội dung thật của anh-ky-niem.jpg.\"\n  err=1\nfi\nif ! grep -i 'mo-ta\\.txt:' ket-qua.txt | grep -iq 'gzip'; then\n  echo \"Chưa có kết quả nhận dạng đúng nội dung thật của mo-ta.txt.\"\n  err=1\nfi\nif ! grep -i 'bia\\.pdf:' ket-qua.txt | grep -iq 'pdf'; then\n  echo \"Chưa có kết quả nhận dạng đúng nội dung thật của bia.pdf.\"\n  err=1\nfi\nexit $err",
+   "LOI_GIAI": "# file kiểm tra byte đặc trưng ở đầu tệp để báo đúng định dạng thật của từng tệp\nfile anh-nhom/* > ket-qua.txt",
+   "SAI": "# Dùng ls -l chỉ hiện tên và quyền chứ không đọc nội dung để phân biệt loại tệp thật\nls -l anh-nhom > ket-qua.txt",
+   "GIAI_THICH": "Lệnh `file anh-nhom/*` đọc vài byte đầu của từng tệp nên phát hiện ngay `anh-ky-niem.jpg` thật ra là kịch bản shell và `mo-ta.txt` là dữ liệu nén `gzip`. Người mới hay tin vào phần đuôi tệp hoặc chỉ chạy `ls -l`, dẫn tới việc `cat` nhầm tệp nhị phân làm loạn màn hình terminal."
+  },
+  {
+   "TEN_VI": "Lấy 3 tệp log đơn hàng mới sửa nhất ở cuối danh sách",
+   "TEN_EN": "Get the 3 most recently modified order logs at the bottom",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Thư mục `don-hang` chứa 6 tệp log đơn hàng có thời gian sửa đổi (`mtime`) khác nhau. Hãy liệt kê chi tiết (`ls -l`) các tệp trong `don-hang` theo thời gian sửa đổi sao cho tệp **mới nhất nằm ở dưới cùng**, rồi nối sang lệnh cắt để chỉ giữ lại đúng **3 dòng cuối cùng** và ghi vào tệp `moi-nhat.txt`.\n\nNhắc: dùng dấu ống `|` để nối hai lệnh, rồi thêm `> moi-nhat.txt` vào cuối để ghi ra tệp.",
+   "DE_EN": "The `don-hang` directory contains 6 order log files with different modification times (`mtime`). List `don-hang` in long format (`ls -l`) sorted by modification time so the **newest file is at the bottom**, then pipe it to keep only the **last 3 lines** and write the result to `moi-nhat.txt`.\n\nReminder: use a pipe `|` to chain the two commands, then append `> moi-nhat.txt` to save the output.",
+   "GOI_Y1": "`ls -ltr` xếp theo thời gian sửa đổi nhưng đảo ngược chiều để tệp mới nhất nằm ở đáy danh sách.",
+   "GOI_Y2": "Nối `ls -ltr don-hang` với `tail -n 3` bằng dấu `|`, rồi chuyển hướng vào `moi-nhat.txt`.",
+   "CHUAN_BI": "mkdir -p don-hang\nprintf \"don 901\\n\" > don-hang/dh-901.log\nprintf \"don 805\\n\" > don-hang/dh-805.log\nprintf \"don 740\\n\" > don-hang/dh-740.log\nprintf \"don 612\\n\" > don-hang/dh-612.log\nprintf \"don 204\\n\" > don-hang/dh-204.log\nprintf \"don 508\\n\" > don-hang/dh-508.log\ntouch -t 202501100800 don-hang/dh-901.log\ntouch -t 202503151000 don-hang/dh-805.log\ntouch -t 202506201400 don-hang/dh-740.log\ntouch -t 202509050900 don-hang/dh-612.log\ntouch -t 202511121630 don-hang/dh-204.log\ntouch -t 202601181145 don-hang/dh-508.log",
+   "KIEM": "err=0\nif [ ! -f moi-nhat.txt ] || [ ! -s moi-nhat.txt ]; then\n  echo \"Chưa có tệp moi-nhat.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nlines=$(wc -l < moi-nhat.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Tệp moi-nhat.txt phải có đúng 3 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nl1=$(sed -n '1p' moi-nhat.txt)\nl2=$(sed -n '2p' moi-nhat.txt)\nl3=$(sed -n '3p' moi-nhat.txt)\nif ! printf '%s\\n' \"$l1\" | grep -Eq '^-' || ! printf '%s\\n' \"$l2\" | grep -Eq '^-' || ! printf '%s\\n' \"$l3\" | grep -Eq '^-'; then\n  echo \"Các dòng trong moi-nhat.txt chưa ở dạng danh sách chi tiết.\"\n  err=1\nfi\nif ! printf '%s\\n' \"$l1\" | grep -q 'dh-612\\.log' || ! printf '%s\\n' \"$l2\" | grep -q 'dh-204\\.log' || ! printf '%s\\n' \"$l3\" | grep -q 'dh-508\\.log'; then\n  echo \"Ba tệp hoặc thứ tự trong moi-nhat.txt chưa đúng (cần 3 tệp mới nhất, mới nhất nằm ở dòng cuối).\"\n  err=1\nfi\nexit $err",
+   "LOI_GIAI": "# -ltr đưa tệp mới sửa nhất xuống dưới cùng; tail -n 3 giữ đúng 3 tệp mới nhất\nls -ltr don-hang | tail -n 3 > moi-nhat.txt",
+   "SAI": "# Quên -r nên ls -lt xếp tệp mới nhất lên đầu; ghép với tail -n 3 lại lấy nhầm 3 tệp cũ nhất\nls -lt don-hang | tail -n 3 > moi-nhat.txt",
+   "GIAI_THICH": "`ls -lt` xếp mới nhất lên đầu, còn thêm `-r` (`ls -ltr`) đảo ngược để tệp mới nhất nằm ngay cuối danh sách, kết hợp tự nhiên với `tail -n 3`. Lỗi hay gặp là quên `-r` khi dùng cùng `tail` nên lấy nhầm các tệp cũ nhất."
+  },
+  {
+   "TEN_VI": "Tạo đủ các loại tệp cho đồ án LabFlow và xuất danh sách có ký hiệu",
+   "TEN_EN": "Create every file type for LabFlow and save a classified listing",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục `labflow` có sẵn, hãy tự tay tạo đủ 5 loại mục sau để quan sát ký tự đầu và ký hiệu loại của `ls`:\n\n1. Tệp thường ẩn `.env` chứa đúng một dòng `PORT=3000`.\n2. Tệp kịch bản `chay.sh` chứa `#!/bin/sh` và `echo ok`, có quyền chạy (`chmod +x`).\n3. Thư mục con `nhat-ky`.\n4. Liên kết tượng trưng (symbolic link) `moi-nhat` trỏ tới `nhat-ky/app.log` (tệp đích chưa cần tồn tại).\n5. Ống có tên (named pipe) `ong` tạo bằng `mkfifo`.\n\nSau khi tạo xong, chạy `ls` ở dạng chi tiết, hiển thị cả tệp ẩn và gắn ký hiệu phân loại (`*`, `/`, `|`, `@`) cho thư mục `labflow`, rồi ghi kết quả vào `danh-sach.txt` ở thư mục hiện tại (bên ngoài `labflow`).\n\nNhắc: thêm `> danh-sach.txt` vào cuối lệnh `ls` để lưu kết quả.",
+   "DE_EN": "Inside the existing `labflow` directory, create all 5 kinds of entries to inspect the first-column type letter and type indicators of `ls`:\n\n1. Hidden regular file `.env` containing the single line `PORT=3000`.\n2. Script file `chay.sh` containing `#!/bin/sh` and `echo ok`, marked executable (`chmod +x`).\n3. Subdirectory `nhat-ky`.\n4. Symbolic link `moi-nhat` pointing to `nhat-ky/app.log` (the target does not need to exist yet).\n5. Named pipe `ong` created with `mkfifo`.\n\nFinally, run a long listing of `labflow` that includes hidden files and appends type indicators (`*`, `/`, `|`, `@`), and save it to `danh-sach.txt` in the current directory (outside `labflow`).\n\nReminder: append `> danh-sach.txt` to the end of your `ls` command to save the output.",
+   "GOI_Y1": "Dùng `printf` hoặc `echo` để tạo tệp, `chmod +x` để cấp quyền chạy, `mkdir` tạo thư mục, `ln -s` tạo liên kết tượng trưng và `mkfifo` tạo ống có tên.",
+   "GOI_Y2": "Kết hợp cờ `-l`, `-a` (hiện tệp ẩn) và `-F` (gắn ký hiệu loại): `ls -laF labflow > danh-sach.txt`.",
+   "CHUAN_BI": "mkdir -p labflow",
+   "KIEM": "err=0\nif [ ! -f labflow/.env ] || [ -L labflow/.env ] || ! grep -qx 'PORT=3000' labflow/.env; then\n  echo \"Thiếu tệp thường labflow/.env hoặc nội dung chưa đúng PORT=3000.\"\n  err=1\nfi\nif [ ! -f labflow/chay.sh ] || [ -L labflow/chay.sh ] || [ ! -x labflow/chay.sh ] || [ ! -s labflow/chay.sh ]; then\n  echo \"Thiếu tệp labflow/chay.sh, tệp rỗng hoặc chưa được cấp quyền chạy.\"\n  err=1\nfi\nif [ ! -d labflow/nhat-ky ] || [ -L labflow/nhat-ky ]; then\n  echo \"Thiếu thư mục con labflow/nhat-ky.\"\n  err=1\nfi\nif [ ! -L labflow/moi-nhat ] || ! ls -ld labflow/moi-nhat | grep -q ' -> nhat-ky/app\\.log$'; then\n  echo \"Thiếu liên kết tượng trưng labflow/moi-nhat hoặc đường dẫn đích chưa đúng.\"\n  err=1\nfi\nif [ ! -p labflow/ong ]; then\n  echo \"Thiếu ống có tên (named pipe) labflow/ong.\"\n  err=1\nfi\nif [ ! -f danh-sach.txt ] || [ ! -s danh-sach.txt ]; then\n  echo \"Chưa có tệp danh-sach.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nif ! grep -Eq '^-.*[[:space:]]\\.env$' danh-sach.txt; then\n  echo \"Tệp danh-sach.txt chưa hiện tệp ẩn .env ở dạng danh sách chi tiết.\"\n  err=1\nfi\nif ! grep -Eq '^-.*[[:space:]]chay\\.sh[*]$' danh-sach.txt || ! grep -Eq '^d.*[[:space:]]nhat-ky/$' danh-sach.txt || ! grep -Eq '^p.*[[:space:]]ong[|]$' danh-sach.txt || ! grep -Eq '^l.*[[:space:]]moi-nhat@? -> nhat-ky/app\\.log$' danh-sach.txt; then\n  echo \"Tệp danh-sach.txt chưa đủ các mục kèm ký hiệu phân loại ở dạng chi tiết.\"\n  err=1\nfi\nexit $err",
+   "LOI_GIAI": "# Tạo 5 loại mục trong labflow\nprintf \"PORT=3000\\n\" > labflow/.env\nprintf '#!/bin/sh\\necho ok\\n' > labflow/chay.sh\nchmod +x labflow/chay.sh\nmkdir labflow/nhat-ky\nln -s nhat-ky/app.log labflow/moi-nhat\nmkfifo labflow/ong\n# -l hiện cột loại đầu dòng, -a hiện tệp ẩn (.env), -F gắn ký hiệu (*, /, |, @)\nls -laF labflow > danh-sach.txt",
+   "SAI": "# Tạo đủ mục nhưng quên -a khi liệt kê nên danh-sach.txt bị thiếu tệp ẩn .env\nprintf \"PORT=3000\\n\" > labflow/.env\nprintf '#!/bin/sh\\necho ok\\n' > labflow/chay.sh\nchmod +x labflow/chay.sh\nmkdir labflow/nhat-ky\nln -s nhat-ky/app.log labflow/moi-nhat\nmkfifo labflow/ong\nls -lF labflow > danh-sach.txt",
+   "GIAI_THICH": "Trong `ls -laF`, ký tự đầu tiên cho biết loại tệp (`-`, `d`, `l`, `p`), `-a` giúp không bỏ sót tệp bắt đầu bằng dấu chấm như `.env`, còn `-F` thêm ký hiệu cuối tên (`*` cho tệp chạy được, `/` cho thư mục, `|` cho ống). Lỗi phổ biến là quên `-a` nên thiếu tệp ẩn hoặc đảo ngược thứ tự đích và tên liên kết trong `ln -s`."
+  },
+  {
+   "TEN_VI": "Siết quyền tệp cấu hình LabFlow và kiểm tra dấu thời gian nào đổi",
+   "TEN_EN": "Tighten LabFlow config permissions and check which timestamp moved",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Tệp `bi-mat.env` của đồ án LabFlow được sửa nội dung từ ngày `01/03/2025 09:00`, nhưng hiện đang để quyền `644` (ai cũng đọc được). Hãy làm theo các bước sau:\n\n1. Xem các dấu thời gian của tệp bằng `stat bi-mat.env` (trên Mac dùng `stat -x bi-mat.env`).\n2. Đổi quyền tệp `bi-mat.env` sang `600` bằng `chmod 600 bi-mat.env` — không sửa nội dung và không tạo lại tệp.\n3. Chạy lại `stat` một lần nữa để so sánh hai dòng `Modify` (`mtime`) và `Change` (`ctime`).\n4. Ghi đúng tên dấu thời gian vừa thay đổi — chỉ đúng một từ là `mtime` hoặc `ctime` — vào tệp `ket-qua.txt`.\n\nNhắc: có thể dùng `echo <tên> > ket-qua.txt` để ghi kết quả vào tệp.",
+   "DE_EN": "The LabFlow config file `bi-mat.env` was last modified on `2025-03-01 09:00`, but currently has `644` permissions (readable by everyone). Follow these steps:\n\n1. Inspect the file timestamps with `stat bi-mat.env` (on Mac use `stat -x bi-mat.env`).\n2. Change `bi-mat.env` permissions to `600` using `chmod 600 bi-mat.env` — do not edit or recreate the file.\n3. Run `stat` again to compare `Modify` (`mtime`) and `Change` (`ctime`).\n4. Write the name of the timestamp that changed — just a single word, either `mtime` or `ctime` — to `ket-qua.txt`.\n\nReminder: you can use `echo <name> > ket-qua.txt` to save your answer to the file.",
+   "GOI_Y1": "`mtime` theo dõi lần sửa nội dung tệp, còn `ctime` theo dõi lần đổi siêu dữ liệu trên inode (quyền, chủ sở hữu, tên).",
+   "GOI_Y2": "Chạy `chmod 600 bi-mat.env`, xem lại `stat`, rồi ghi câu trả lời bằng `echo ... > ket-qua.txt`.",
+   "CHUAN_BI": "printf \"API_KEY=labflow-demo\\n\" > bi-mat.env\nchmod 644 bi-mat.env\ntouch -t 202503010900 bi-mat.env",
+   "KIEM": "err=0\nif [ ! -f bi-mat.env ] || ! grep -qx 'API_KEY=labflow-demo' bi-mat.env; then\n  echo \"Tệp bi-mat.env bị thiếu hoặc nội dung đã bị thay đổi.\"\n  exit 1\nfi\nif ! python3 -c '\nimport os, stat, sys, time\nst = os.stat(\"bi-mat.env\")\nif stat.S_IMODE(st.st_mode) != 0o600:\n    print(\"Quyền của bi-mat.env chưa được đổi thành 600.\")\n    sys.exit(1)\nmt = time.localtime(st.st_mtime)\nif (mt.tm_year, mt.tm_mon, mt.tm_mday, mt.tm_hour, mt.tm_min) != (2025, 3, 1, 9, 0):\n    print(\"Thời gian sửa đổi (mtime) của bi-mat.env đã bị đổi; chỉ nên đổi quyền mà không sửa hay tạo lại tệp.\")\n    sys.exit(1)\nif st.st_ctime <= st.st_mtime:\n    print(\"Không thấy ctime mới hơn mtime trên bi-mat.env.\")\n    sys.exit(1)\n'; then\n  err=1\nfi\nif [ ! -f ket-qua.txt ] || [ ! -s ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nans=$(tr -d '[:space:]' < ket-qua.txt | tr '[:upper:]' '[:lower:]')\nif [ \"$ans\" != \"ctime\" ]; then\n  echo \"Tên dấu thời gian trong ket-qua.txt chưa đúng; hãy đối chiếu lại dòng Modify và Change trong stat.\"\n  err=1\nfi\nexit $err",
+   "LOI_GIAI": "# Đổi quyền chỉ thay đổi thông tin trong inode, không chạm vào nội dung tệp\nchmod 600 bi-mat.env\n# Vì vậy ctime cập nhật lên hiện tại còn mtime vẫn giữ mốc 2025-03-01 09:00\necho ctime > ket-qua.txt",
+   "SAI": "# Đổi quyền đúng nhưng hiểu nhầm rằng chmod cập nhật mtime\nchmod 600 bi-mat.env\necho mtime > ket-qua.txt",
+   "GIAI_THICH": "`chmod` chỉ cập nhật phần quyền lưu trong inode nên chỉ làm thay đổi `ctime` (change time), còn `mtime` (modify time) giữ nguyên vì nội dung tệp không đổi. Lỗi hay gặp là tưởng `ctime` là thời gian tạo tệp (creation time) hoặc nghĩ mọi thao tác trên tệp đều đổi `mtime`."
+  },
+  {
+   "TEN_VI": "Xử lý sự cố máy chủ web đầy đĩa: đo dung lượng thật và làm rỗng log tại chỗ",
+   "TEN_EN": "Web server disk-full triage: measure real usage and truncate log in place",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Máy chủ web báo đầy đĩa. Thư mục hiện tại mô phỏng hiện trường với ba nguồn thông tin:\n- `du-lieu/`: gồm ba thư mục con `anh`, `cau-hinh`, `tam`. Cột kích thước của `ls -l` chỉ cho biết kích thước bản thân danh sách thư mục; bạn cần đo dung lượng thật bên trong (`du`).\n- `nhat-ky/access.log`: tệp log đang có dịch vụ giữ mở để ghi. Cần đếm số dòng hiện có **trước khi** làm rỗng, rồi **làm rỗng tại chỗ** về 0 byte mà không xoá tệp.\n- `lsof-mo.txt`: kết quả chụp lại từ lệnh `lsof +L1` trên máy chủ, liệt kê các tệp đã xoá (`(deleted)`) nhưng còn tiến trình mở giữ chỗ (`NLINK` bằng `0`).\n\nHãy thực hiện chuỗi lệnh để hoàn thành hai việc:\n1. Kiểm tra dữ liệu và ghi báo cáo vào tệp `bao-cao.txt` gồm đúng **3 dòng** theo định dạng:\n```\nTHU_MUC_NANG: <tên thư mục con nặng nhất trong du-lieu>\nSO_DONG_LOG: <số dòng của nhat-ky/access.log trước khi làm rỗng>\nTIEN_TRINH_GIU_DIA: <COMMAND và PID giữ tệp đã xoá lớn nhất trong lsof-mo.txt>\n```\nVí dụ định dạng (giá trị minh hoạ):\n```\nTHU_MUC_NANG: tam\nSO_DONG_LOG: 10\nTIEN_TRINH_GIU_DIA: app 999\n```\n2. Làm rỗng `nhat-ky/access.log` tại chỗ về đúng `0` byte mà vẫn giữ nguyên tệp.\n\nNhắc: có thể dùng `printf` hoặc `echo` kèm `>` và `>>` để ghi từng dòng vào `bao-cao.txt`.",
+   "DE_EN": "The web server reports a full disk. The current directory simulates the incident with three sources:\n- `du-lieu/`: contains three subdirectories (`anh`, `cau-hinh`, `tam`). The size column of `ls -l` only shows the directory listing metadata; measure the actual disk usage inside (`du`).\n- `nhat-ky/access.log`: an active log file held open by a service. Count its current lines **before** emptying it, then **truncate it in place** to 0 bytes without deleting the file.\n- `lsof-mo.txt`: saved output from `lsof +L1` on the server, listing deleted files (`(deleted)`) still held open by processes (`NLINK` is `0`).\n\nRun a sequence of commands to complete two tasks:\n1. Inspect everything and write a 3-line report to `bao-cao.txt` in this exact format:\n```\nTHU_MUC_NANG: <name of the heaviest subdirectory inside du-lieu>\nSO_DONG_LOG: <line count of nhat-ky/access.log before truncating>\nTIEN_TRINH_GIU_DIA: <COMMAND and PID holding the largest deleted file in lsof-mo.txt>\n```\nFormat example (sample values):\n```\nTHU_MUC_NANG: tam\nSO_DONG_LOG: 10\nTIEN_TRINH_GIU_DIA: app 999\n```\n2. Truncate `nhat-ky/access.log` in place to `0` bytes without deleting the file.\n\nReminder: you can use `printf` or `echo` with `>` and `>>` to write lines to `bao-cao.txt`.",
+   "GOI_Y1": "Dùng `du -sh du-lieu/*` để xem thư mục nặng nhất, `wc -l nhat-ky/access.log` để đếm dòng trước khi làm rỗng, và `cat lsof-mo.txt` để xem cột `COMMAND`, `PID`, `SIZE/OFF`.",
+   "GOI_Y2": "Để làm rỗng tệp tại chỗ mà không xoá tên tệp, dùng `: > nhat-ky/access.log` (sau khi đã đếm dòng xong).",
+   "CHUAN_BI": "mkdir -p du-lieu/anh du-lieu/cau-hinh du-lieu/tam nhat-ky\npython3 -c \"open('du-lieu/anh/banner.dat','wb').write(b'A'*262144)\"\npython3 -c \"open('du-lieu/cau-hinh/site.conf','w').write('server_name labflow.local;\\n')\"\npython3 -c \"open('du-lieu/tam/cache.tmp','w').write('ok\\n')\"\npython3 -c \"open('nhat-ky/access.log','w').write('2026-08-21 14:20:01 GET /api/orders 200\\n'*48)\"\ncat <<'EOF' > lsof-mo.txt\nCOMMAND   PID   USER  FD   TYPE  DEVICE     SIZE/OFF NLINK    NODE NAME\nnginx    1284   root  12w   REG     8,1  42949672960     0 1049612 /var/log/nginx/error.log (deleted)\nworker   2091   app    4w   REG     8,1        16384     0 1049880 /var/tmp/upload.tmp (deleted)\nEOF",
+   "KIEM": "err=0\nif [ ! -f bao-cao.txt ] || [ ! -s bao-cao.txt ]; then\n  echo \"Chưa có tệp bao-cao.txt hoặc tệp đang rỗng.\"\n  exit 1\nfi\nlines=$(grep -c '[^[:space:]]' bao-cao.txt || true)\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Tệp bao-cao.txt phải có đúng 3 dòng nội dung theo mẫu (hiện có $lines dòng).\"\n  err=1\nfi\nif ! grep -Eq '^THU_MUC_NANG:[[:space:]]*(du-lieu/)?anh/?[[:space:]]*$' bao-cao.txt; then\n  echo \"Dòng THU_MUC_NANG chưa đúng; hãy dùng du đo dung lượng thật của các thư mục con trong du-lieu.\"\n  err=1\nfi\nif ! grep -Eq '^SO_DONG_LOG:[[:space:]]*48[[:space:]]*$' bao-cao.txt; then\n  echo \"Dòng SO_DONG_LOG chưa đúng; cần đếm số dòng của nhat-ky/access.log trước khi làm rỗng.\"\n  err=1\nfi\nif ! grep -Eq '^TIEN_TRINH_GIU_DIA:[[:space:]]*nginx[[:space:]]+1284[[:space:]]*$' bao-cao.txt; then\n  echo \"Dòng TIEN_TRINH_GIU_DIA chưa đúng; hãy kiểm tra lại tiến trình giữ tệp đã xoá lớn nhất trong lsof-mo.txt.\"\n  err=1\nfi\nif [ ! -f nhat-ky/access.log ]; then\n  echo \"Tệp nhat-ky/access.log đã bị xoá; cần làm rỗng tại chỗ chứ không dùng rm.\"\n  err=1\nelse\n  bytes=$(wc -c < nhat-ky/access.log | tr -d ' ')\n  if [ \"$bytes\" -ne 0 ]; then\n    echo \"Tệp nhat-ky/access.log chưa rỗng hoàn toàn (phải còn đúng 0 byte).\"\n    err=1\n  fi\nfi\nexit $err",
+   "LOI_GIAI": "# Đo dung lượng thật bên trong từng thư mục con (du-lieu/anh nặng nhất: ~256K)\ndu -sh du-lieu/*\n# Đếm số dòng log trước khi làm rỗng (48 dòng)\nwc -l nhat-ky/access.log\n# Đọc kết quả lsof +L1 để tìm tiến trình giữ tệp đã xoá nặng nhất (nginx 1284 giữ 40 GB)\ncat lsof-mo.txt\n# Ghi báo cáo đúng 3 dòng theo định dạng\nprintf \"THU_MUC_NANG: anh\\nSO_DONG_LOG: 48\\nTIEN_TRINH_GIU_DIA: nginx 1284\\n\" > bao-cao.txt\n# Làm rỗng tệp log tại chỗ về 0 byte thay vì rm để giải phóng đĩa ngay cả khi dịch vụ đang mở\n: > nhat-ky/access.log",
+   "SAI": "# Lỗi thường gặp khi đi làm: xoá thẳng tệp log bằng rm thay vì làm rỗng tại chỗ\nprintf \"THU_MUC_NANG: anh\\nSO_DONG_LOG: 48\\nTIEN_TRINH_GIU_DIA: nginx 1284\\n\" > bao-cao.txt\nrm nhat-ky/access.log",
+   "GIAI_THICH": "`du -sh du-lieu/*` cộng dung lượng thật bên trong từng thư mục thay vì tin cột size nhỏ xíu của `ls -l`. Với log đang có dịch vụ mở, `: > nhat-ky/access.log` cắt ngắn dữ liệu của inode về 0 byte ngay lập tức; còn dùng `rm` chỉ gỡ tên tệp khỏi thư mục và nếu tiến trình vẫn giữ inode mở (như ca `nginx 1284` trong `lsof-mo.txt`), đĩa sẽ không trống ra cho tới khi khởi động lại tiến trình đó."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau chạy trong một thư mục trống sẽ in ra kết quả nào?",
+   "HOI_EN": "What will the following commands print when run in an empty directory?",
+   "LENH": "mkdir thu\nprintf '#!/bin/sh\\n' > chay.sh && chmod +x chay.sh\nln -s thu/app.log lien-ket\nmkfifo ong\nls -1F",
+   "SAI1": "chay.sh\nlien-ket\nong\nthu",
+   "SAI2": "chay.sh*\nlien-ket -> thu/app.log\nong|\nthu/",
+   "SAI3": "chay.sh/\nlien-ket*\nong@\nthu|",
+   "GIAI_THICH": "Cờ `-1` in mỗi mục trên một dòng theo thứ tự bảng chữ cái, còn `-F` gắn ký hiệu phân loại ngay sau tên: `*` cho tệp có quyền chạy (`chay.sh*`), `@` cho liên kết tượng trưng (`lien-ket@`), `|` cho ống có tên (`ong|`), và `/` cho thư mục (`thu/`). Không có cờ `-l` nên `ls -1F` không in mũi tên `->`.",
+   "DUNG": "chay.sh*\nlien-ket@\nong|\nthu/"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau chạy trong một thư mục trống sẽ in ra thứ tự nào?",
+   "HOI_EN": "In what order will the following commands print the files in an empty directory?",
+   "LENH": "printf '123456789012345678' > bao-cao.txt\nprintf '12345678901' > anh.txt\nprintf '12345' > ghi-chu.txt\nls -1Sr",
+   "SAI1": "bao-cao.txt\nanh.txt\nghi-chu.txt",
+   "SAI2": "anh.txt\nbao-cao.txt\nghi-chu.txt",
+   "SAI3": "ghi-chu.txt\nbao-cao.txt\nanh.txt",
+   "GIAI_THICH": "Cờ `-S` sắp xếp theo kích thước từ lớn đến nhỏ (`bao-cao.txt` 18 byte, `anh.txt` 11 byte, `ghi-chu.txt` 5 byte). Thêm cờ `-r` đảo ngược thứ tự đó lại thành từ nhỏ đến lớn: `ghi-chu.txt`, `anh.txt`, rồi `bao-cao.txt`.",
+   "DUNG": "ghi-chu.txt\nanh.txt\nbao-cao.txt"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau đặt mốc thời gian cho 3 tệp, đổi quyền tệp cũ nhất rồi chạy `ls -1tr`. Kết quả in ra là gì?",
+   "HOI_EN": "The commands below set timestamps on 3 files, change permissions on the oldest one, and run `ls -1tr`. What is printed?",
+   "LENH": "touch -t 202501010800 nhat-ky.txt\ntouch -t 202506010800 bao-cao.txt\ntouch -t 202601010800 anh.txt\nchmod 600 nhat-ky.txt\nls -1tr",
+   "SAI1": "bao-cao.txt\nanh.txt\nnhat-ky.txt",
+   "SAI2": "anh.txt\nbao-cao.txt\nnhat-ky.txt",
+   "SAI3": "nhat-ky.txt\nanh.txt\nbao-cao.txt",
+   "GIAI_THICH": "`chmod 600 nhat-ky.txt` chỉ cập nhật `ctime` (thời gian đổi inode), không thay đổi `mtime` (thời gian sửa nội dung). Vì `ls -t` sắp xếp theo `mtime` và `-r` đảo chiều để cũ nhất ở trên, mới nhất ở dưới, `nhat-ky.txt` vẫn đứng đầu, tiếp theo là `bao-cao.txt`, và `anh.txt` đứng cuối.",
+   "DUNG": "nhat-ky.txt\nbao-cao.txt\nanh.txt"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau chạy trong một thư mục trống sẽ in ra hai số nào?",
+   "HOI_EN": "What two numbers will the following commands print when run in an empty directory?",
+   "LENH": "printf 'loi 1\\nloi 2\\n' > app.log\nwc -l < app.log | tr -d ' '\n: > app.log\nwc -c < app.log | tr -d ' '",
+   "SAI1": "2\n1",
+   "SAI2": "2\n12",
+   "SAI3": "12\n0",
+   "GIAI_THICH": "Ban đầu `app.log` có 2 dòng nên `wc -l` in ra `2` (phần `tr -d ' '` chỉ bỏ khoảng trắng thừa của `wc` trên macOS). Sau đó lệnh `: > app.log` không in gì mà cắt ngắn tệp tại chỗ về đúng `0` byte, nên `wc -c` in ra `0`.",
+   "DUNG": "2\n0"
+  }
+ ],
+ "slug": "lnx-1-4-nhin-ky-mot-file",
+ "loi": []
+}

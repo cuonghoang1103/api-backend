@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-2-nano-vim",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-2-nano-vim"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.2 Git editor precedence",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "env",
+        "git",
+        "variables",
+        "version control"
+      ],
+      "prerequisites": [
+        "lnx-19-2-nano-vim"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>env -u GIT_EDITOR TERM=xterm GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null VISUAL=vim EDITOR=nano git var GIT_EDITOR</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>env -u GIT_EDITOR TERM=xterm GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null VISUAL=vim EDITOR=nano git var GIT_EDITOR</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.2 Git editor precedence\n\nAnswer in the answer panel (no code needed).\n\n1. Assume TERM=xterm, no core.editor setting at any level and no GIT_EDITOR. Which editor does Git choose?Giả sử TERM=xterm, Git không có cấu hình core.editor ở bất kỳ cấp nào và không có biến GIT_EDITOR. Git chọn trình soạn thảo nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nvim\n\nGit checks GIT_EDITOR and core.editor before VISUAL and EDITOR. In this terminal VISUAL wins. With TERM=dumb or no TERM, Git can skip VISUAL and choose EDITOR instead.\n\nGit hỏi lần lượt `GIT_EDITOR`, `core.editor`, `VISUAL`, rồi mới tới `EDITOR`. `VISUAL` đứng trước nên `vim` thắng. Vì vậy có người đặt `EDITOR=nano` mà Git vẫn mở `vim`. Với TERM=dumb hoặc khi thiếu TERM, Git có thể bỏ qua VISUAL và chọn EDITOR.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>vim</pre><p>Git checks GIT_EDITOR and core.editor before VISUAL and EDITOR. In this terminal VISUAL wins. With TERM=dumb or no TERM, Git can skip VISUAL and choose EDITOR instead.</p>",
+      "solutionExplanationHtmlVi": "<pre>vim</pre><p>Git hỏi lần lượt <code>GIT_EDITOR</code>, <code>core.editor</code>, <code>VISUAL</code>, rồi mới tới <code>EDITOR</code>. <code>VISUAL</code> đứng trước nên <code>vim</code> thắng. Vì vậy có người đặt <code>EDITOR=nano</code> mà Git vẫn mở <code>vim</code>. Với TERM=dumb hoặc khi thiếu TERM, Git có thể bỏ qua VISUAL và chọn EDITOR.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Assume TERM=xterm, no core.editor setting at any level and no GIT_EDITOR. Which editor does Git choose?</p><p style=\"opacity:.75;font-size:.92em\"><i>Giả sử TERM=xterm, Git không có cấu hình core.editor ở bất kỳ cấp nào và không có biến GIT_EDITOR. Git chọn trình soạn thảo nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>vim</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>vim nano</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>vi</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>nano</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Git checks GIT_EDITOR and core.editor before VISUAL and EDITOR. In this terminal VISUAL wins. With TERM=dumb or no TERM, Git can skip VISUAL and choose EDITOR instead.</p><p><i>VI: Git hỏi lần lượt <code>GIT_EDITOR</code>, <code>core.editor</code>, <code>VISUAL</code>, rồi mới tới <code>EDITOR</code>. <code>VISUAL</code> đứng trước nên <code>vim</code> thắng. Vì vậy có người đặt <code>EDITOR=nano</code> mà Git vẫn mở <code>vim</code>. Với TERM=dumb hoặc khi thiếu TERM, Git có thể bỏ qua VISUAL và chọn EDITOR.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.2 Change the port in a config file and keep a way back",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "sed",
+        "cp",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-2-nano-vim"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An is about to present the project, but port <code>21510</code> is taken by another program. An asks you to switch to port <code>21512</code> in <code>config.json</code>.</p><p>Do it the safe way:</p><ol><li>Copy the original to <code>config.json.bak</code>.</li><li>Open <code>config.json</code> in <code>nano</code> or <code>vim</code>, change <code>port</code> from <code>21510</code> to <code>21512</code>, and save.</li><li>Compare with <code>diff -u config.json.bak config.json</code>: only one line should differ.</li></ol><p><code>config.json</code> must still be valid JSON.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An sắp trình bày đồ án mà cổng <code>21510</code> đã có chương trình khác dùng. An nhờ bạn đổi sang cổng <code>21512</code> trong <code>config.json</code>.</p><p>Làm theo thứ tự an toàn:</p><ol><li>Chép bản gốc thành <code>config.json.bak</code>.</li><li>Mở <code>config.json</code> bằng <code>nano</code> hoặc <code>vim</code>, đổi <code>port</code> từ <code>21510</code> thành <code>21512</code>, rồi lưu.</li><li>So lại bằng <code>diff -u config.json.bak config.json</code>: chỉ một dòng được đổi.</li></ol><p><code>config.json</code> phải vẫn là JSON đúng cú pháp.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Save the original configuration.|||Chép trước khi mở: `cp config.json config.json.bak`. Trong `nano`, `Ctrl+O` rồi `Enter` để lưu, `Ctrl+X` để thoát.",
+        "Read from the backup while writing the corrected file.|||Lưu xong thì kiểm cú pháp bằng `jq . config.json`. Máy kêu lỗi nghĩa là bạn lỡ xoá hoặc thêm một dấu phẩy, dấu ngoặc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-192-change-the-port-in-a-config-file-an.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > config.json <<'EOF'\n{\n  \"appName\": \"gio-hang\",\n  \"port\": 21510,\n  \"timeoutMs\": 3000,\n  \"maxItems\": 20\n}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-192-change-the-port-in-a-config-file-an.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\ngoc='{\n  \"appName\": \"gio-hang\",\n  \"port\": 21510,\n  \"timeoutMs\": 3000,\n  \"maxItems\": 20\n}'\nif [ ! -f config.json.bak ]; then echo \"Chưa có bản lưu config.json.bak.\"; exit 1; fi\nif [ \"$(tr -d '\\r' < config.json.bak)\" != \"$goc\" ]; then echo \"config.json.bak không còn giống bản gốc. Bản lưu phải được chép TRƯỚC khi sửa.\"; exit 1; fi\nif ! jq -e . config.json > /dev/null 2>&1; then echo \"config.json không còn đúng cú pháp JSON. Xem lại dấu phẩy và dấu ngoặc.\"; exit 1; fi\nif [ \"$(jq -r .port config.json)\" != 21512 ]; then echo \"port trong config.json chưa phải 21512.\"; exit 1; fi\nif [ \"$(jq -r '.port | type' config.json)\" != number ]; then echo \"port phải là số như cũ, không đặt trong dấu ngoặc kép.\"; exit 1; fi\nif [ \"$(jq -S -c 'del(.port)' config.json)\" != '{\"appName\":\"gio-hang\",\"maxItems\":20,\"timeoutMs\":3000}' ]; then echo \"Ngoài port ra, các mục khác phải giữ nguyên.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Khi làm tay, bạn mở nano config.json. Ở đây dùng sed để viết gọn thành lệnh.\ncp config.json config.json.bak\nsed 's/21510/21512/' config.json.bak > config.json\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Using a separate input avoids truncation. The backup provides a direct way back if the new setting fails.</p><pre>cp config.json config.json.bak\nsed 's/21510/21512/' config.json.bak &gt; config.json</pre>",
+      "solutionExplanationHtmlVi": "<p>Bản lưu chỉ có ích khi được chép <b>trước</b> lần sửa đầu tiên. Thứ tự chép, sửa, kiểm cú pháp, so <code>diff</code> giúp bạn phát hiện một dấu phẩy thừa trước khi chương trình khởi động lại và chết. Có thư mục mà chương trình đọc mọi tệp bên trong, ở đó hãy để bản lưu ra chỗ khác.</p><pre># Khi làm tay, bạn mở nano config.json. Ở đây dùng sed để viết gọn thành lệnh.\ncp config.json config.json.bak\nsed 's/21510/21512/' config.json.bak &gt; config.json</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.2 Line numbers after deletion",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "sed",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-2-nano-vim"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'mot\\nhai\\nba\\nbon\\n' &gt; a.txt\nsed '2d' a.txt &gt; b.txt\nsed -n '3p' b.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'mot\\nhai\\nba\\nbon\\n' &gt; a.txt\nsed '2d' a.txt &gt; b.txt\nsed -n '3p' b.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.2 Line numbers after deletion\n\nAnswer in the answer panel (no code needed).\n\n1. If you delete a line above, do the line numbers below change? What does this print?Xoá một dòng ở phía trên thì số dòng phía dưới có đổi không? Lệnh này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nbon\n\nThe second line disappears from the copy. Its third line is now the original fourth line.\n\nSau khi xoá dòng 2, mọi dòng bên dưới dồn lên một nấc, nên dòng 3 bây giờ là `bon`. Trong `vim` cũng vậy: gõ `dd` xong thì số dòng trong câu báo lỗi cũ có thể đã lệch.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>bon</pre><p>The second line disappears from the copy. Its third line is now the original fourth line.</p>",
+      "solutionExplanationHtmlVi": "<pre>bon</pre><p>Sau khi xoá dòng 2, mọi dòng bên dưới dồn lên một nấc, nên dòng 3 bây giờ là <code>bon</code>. Trong <code>vim</code> cũng vậy: gõ <code>dd</code> xong thì số dòng trong câu báo lỗi cũ có thể đã lệch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>If you delete a line above, do the line numbers below change? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Xoá một dòng ở phía trên thì số dòng phía dưới có đổi không? Lệnh này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ba</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>mot</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>hai</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>bon</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The second line disappears from the copy. Its third line is now the original fourth line.</p><p><i>VI: Sau khi xoá dòng 2, mọi dòng bên dưới dồn lên một nấc, nên dòng 3 bây giờ là <code>bon</code>. Trong <code>vim</code> cũng vậy: gõ <code>dd</code> xong thì số dòng trong câu báo lỗi cũ có thể đã lệch.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.2 Keep two good edits, undo one typo",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "diff",
+        "sed",
+        "mv",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-19-2-nano-vim"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last night An edited <code>dich-vu.conf</code> in <code>vim</code>, and this morning the site shows no images. May is waiting to continue.</p><p>Luckily there is a backup, <code>dich-vu.conf.bak</code>. The file <code>yeu-cau.txt</code> says exactly what An was asked to change.</p><p>Compare the two versions to see what An changed. Keep the changes that were <b>requested</b>, and restore the <b>typo</b> to its backup value. Edit <code>dich-vu.conf</code> directly and leave the <code>.bak</code> file alone.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đêm qua An sửa <code>dich-vu.conf</code> bằng <code>vim</code>, và sáng nay trang không hiện ảnh. May đang chờ để làm tiếp.</p><p>May mắn là có bản lưu <code>dich-vu.conf.bak</code>. Tệp <code>yeu-cau.txt</code> ghi rõ An được nhờ đổi những gì.</p><p>Hãy so hai bản để thấy An đã đổi gì. Chỗ nào <b>đúng yêu cầu</b> thì giữ, chỗ nào <b>gõ nhầm</b> thì trả về như bản lưu. Sửa thẳng trong <code>dich-vu.conf</code>, không đổi tệp <code>.bak</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare both versions before editing.|||`diff -u dich-vu.conf.bak dich-vu.conf`: dòng có dấu `-` là bản cũ, dấu `+` là bản An sửa.",
+        "Replace only the misspelled fragment through a temporary file.|||Có ba chỗ khác nhau mà yêu cầu chỉ nhắc hai. Mở `dich-vu.conf` bằng `nano` hoặc `vim` và sửa đúng dòng thứ ba đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-192-keep-two-good-edits-undo-one-typo.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > dich-vu.conf.bak <<'EOF'\n# cau hinh cua hang\ncong=8080\nthoi_gian_cho=30\ntoi_da_san_pham=20\nthu_muc_anh=/srv/anh-san-pham\nghi_nhat_ky=co\nten_mien=shop.vi-du.example\nEOF\ncat > dich-vu.conf <<'EOF'\n# cau hinh cua hang\ncong=8081\nthoi_gian_cho=60\ntoi_da_san_pham=20\nthu_muc_anh=/srv/anh-sna-pham\nghi_nhat_ky=co\nten_mien=shop.vi-du.example\nEOF\ncat > yeu-cau.txt <<'EOF'\nNho An doi giup:\n- cong sang 8081\n- thoi gian cho sang 60 giay\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-192-keep-two-good-edits-undo-one-typo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s dich-vu.conf ]; then echo \"Không thấy dich-vu.conf, hoặc tệp đang trống.\"; exit 1; fi\nif ! grep -qx 'cong=8080' dich-vu.conf.bak 2>/dev/null; then echo \"Bản lưu dich-vu.conf.bak phải giữ nguyên.\"; exit 1; fi\nlay() { tr -d '\\r' < dich-vu.conf | sed -n \"s/^$1=//p\"; }\nif [ \"$(lay cong)\" = 8080 ] || [ \"$(lay thoi_gian_cho)\" = 30 ]; then echo \"Bạn đã lùi luôn cả phần An sửa đúng yêu cầu. Xem lại yeu-cau.txt.\"; exit 1; fi\nif [ \"$(lay cong)\" != 8081 ]; then echo \"Giá trị cong chưa đúng yêu cầu.\"; exit 1; fi\nif [ \"$(lay thoi_gian_cho)\" != 60 ]; then echo \"Giá trị thoi_gian_cho chưa đúng yêu cầu.\"; exit 1; fi\nif [ \"$(lay thu_muc_anh)\" != /srv/anh-san-pham ]; then echo \"Vẫn còn một chỗ khác bản lưu mà yêu cầu không hề nhắc tới.\"; exit 1; fi\nmong='# cau hinh cua hang\ncong=8081\nthoi_gian_cho=60\ntoi_da_san_pham=20\nthu_muc_anh=/srv/anh-san-pham\nghi_nhat_ky=co\nten_mien=shop.vi-du.example'\nif [ \"$(tr -d '\\r' < dich-vu.conf | sed 's/[[:space:]]*$//')\" != \"$mong\" ]; then echo \"Các dòng còn lại của dich-vu.conf phải giữ nguyên như cũ.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# diff cho thấy ba chỗ khác nhau, chỉ dòng thu_muc_anh là không ai nhờ đổi\ndiff -u dich-vu.conf.bak dich-vu.conf || true\nsed 's/anh-sna-pham/anh-san-pham/' dich-vu.conf > dich-vu.conf.moi\nmv dich-vu.conf.moi dich-vu.conf\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The diff identifies the unwanted change. A targeted substitution preserves the other two edits.</p><pre>diff -u dich-vu.conf.bak dich-vu.conf || true\nsed 's/anh-sna-pham/anh-san-pham/' dich-vu.conf &gt; dich-vu.conf.moi\nmv dich-vu.conf.moi dich-vu.conf</pre>",
+      "solutionExplanationHtmlVi": "<p>Chép đè bản lưu là cách nhanh nhất để trang chạy lại, nhưng việc An được nhờ cũng mất theo. Đọc <code>diff</code> cùng với yêu cầu thì tách được \"cố ý đổi\" và \"lỡ tay\". Thói quen so <code>diff</code> ngay sau khi sửa sẽ bắt được lỗi gõ nhầm này từ đêm qua.</p><pre># diff cho thấy ba chỗ khác nhau, chỉ dòng thu_muc_anh là không ai nhờ đổi\ndiff -u dich-vu.conf.bak dich-vu.conf || true\nsed 's/anh-sna-pham/anh-san-pham/' dich-vu.conf &gt; dich-vu.conf.moi\nmv dich-vu.conf.moi dich-vu.conf</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.2 Change a server address across twelve files at once",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "sed",
+        "mv",
+        "loops",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-19-2-nano-vim"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The team moves servers tonight. The lead needs every file in <code>conf/</code> to point from <code>api-cu.example</code> to <code>api-moi.example</code> before 22:00. There are twelve files, so opening each in <code>nano</code> invites mistakes.</p><p>Requirements:</p><ul><li>Change <b>every <code>.conf</code> file</b> in <code>conf/</code>, including one with a space in its name.</li><li>Comment lines (starting with <code>#</code>) are history: <b>leave them alone</b>.</li><li>The name <code>anh.api-cu.example.org</code> in a few files is another company's machine. <b>Do not change it.</b></li><li><code>conf/</code> must still contain exactly twelve <code>.conf</code> files at the end.</li></ul><p>Remember that <code>sed -i</code> differs between Mac and Linux. What works on both: write to a temporary file, then <code>mv</code> it back.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tối nay nhóm chuyển máy chủ. Trưởng nhóm cần mọi tệp trong <code>conf/</code> trỏ từ <code>api-cu.example</code> sang <code>api-moi.example</code> trước 22 giờ. Có mười hai tệp, mở <code>nano</code> từng tệp thì dễ sót.</p><p>Yêu cầu:</p><ul><li>Đổi trong <b>mọi tệp <code>.conf</code></b> của thư mục <code>conf/</code>, kể cả tệp có dấu cách trong tên.</li><li>Dòng ghi chú (bắt đầu bằng <code>#</code>) là lịch sử, <b>giữ nguyên</b>.</li><li>Tên <code>anh.api-cu.example.org</code> trong vài tệp là máy khác, thuộc bên khác. <b>Đừng đổi nó.</b></li><li>Trong <code>conf/</code> cuối cùng vẫn đúng mười hai tệp <code>.conf</code>.</li></ul><p>Nhớ là <code>sed -i</code> trên Mac và Linux viết khác nhau. Cách chạy được ở cả hai: ghi ra tệp tạm rồi <code>mv</code> đè lại.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Preview the affected lines.|||Xem trước đã: `grep -n 'api-cu' conf/*.conf`. Dòng cần đổi luôn có dạng `may_chu=api-cu.example`, và hết dòng ở đó.",
+        "Anchor the complete assignment and quote each path in the loop.|||Vòng lặp: `for f in conf/*.conf; do sed 's/^may_chu=api-cu\\.example$/may_chu=api-moi.example/' \"$f\" > tam && mv tam \"$f\"; done`. Dấu `^` và `$` giữ cho lệnh chỉ khớp trọn dòng, còn `\"$f\"` cần ngoặc kép vì tên tệp có dấu cách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-192-change-a-server-address-across-twel.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p conf\ni=0\nfor t in kho don-hang thanh-toan giao-hang khach-hang bao-cao tim-kiem anh-bia thong-bao dang-nhap danh-gia 'cua hang'; do\n  i=$((i + 1))\n  { echo \"# $t\"; echo \"# 2025: api-cu.example dat o phong may cu\"; echo \"cong=$((8000 + i))\"; echo \"may_chu=api-cu.example\"; if [ $((i % 4)) = 0 ]; then echo \"may_anh=anh.api-cu.example.org\"; fi; } > \"conf/$t.conf\"\ndone\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-192-change-a-server-address-across-twel.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nso=$(ls conf/*.conf 2>/dev/null | wc -l | tr -d ' ')\nif [ \"$so\" != 12 ]; then echo \"Trong conf/ phải có đúng 12 tệp .conf, hiện có $so.\"; exit 1; fi\ni=0; sot=0\nfor t in kho don-hang thanh-toan giao-hang khach-hang bao-cao tim-kiem anh-bia thong-bao dang-nhap danh-gia 'cua hang'; do\n  i=$((i + 1)); f=\"conf/$t.conf\"\n  if [ ! -s \"$f\" ]; then echo \"Tệp $f bị mất hoặc trống.\"; exit 1; fi\n  if ! grep -q '^# 2025: api-cu\\.example dat o phong may cu' \"$f\"; then echo \"Dòng ghi chú trong $f đã bị đổi. Hãy giữ nguyên các dòng bắt đầu bằng #.\"; exit 1; fi\n  if [ $((i % 4)) = 0 ] && ! grep -q '^may_anh=anh\\.api-cu\\.example\\.org' \"$f\"; then echo \"Địa chỉ của bên khác trong $f đã bị đổi theo.\"; exit 1; fi\n  if ! grep -q '^may_chu=api-moi\\.example$' \"$f\"; then sot=$((sot + 1)); fi\n  if ! grep -qx \"cong=$((8000 + i))\" \"$f\"; then echo \"Dòng cong trong $f không còn như cũ.\"; exit 1; fi\ndone\nif [ $sot -gt 0 ]; then echo \"Còn $sot tệp chưa trỏ sang máy chủ mới.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# ^ và $ giữ cho sed chỉ đụng đúng dòng may_chu; \"$f\" có ngoặc kép vì tên tệp có dấu cách\nfor f in conf/*.conf; do\n  sed 's/^may_chu=api-cu\\.example$/may_chu=api-moi.example/' \"$f\" > tam && mv tam \"$f\"\ndone\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The exact match avoids changing comments and similar hostnames. A temporary output preserves the input during the edit.</p><pre>for f in conf/*.conf; do\n  sed 's/^may_chu=api-cu\\.example$/may_chu=api-moi.example/' \"$f\" &gt; tam &amp;&amp; mv tam \"$f\"\ndone</pre>",
+      "solutionExplanationHtmlVi": "<p>Một hai tệp thì mở trình soạn thảo, cùng một chỗ trên cả chục tệp thì để lệnh làm. Bí quyết là mẫu tìm phải đủ hẹp: neo <code>^</code> và <code>$</code> khiến lệnh chỉ chạm dòng đang có hiệu lực. Trong kho Git, xem <code>git diff</code> sau khi chạy là cách kiểm nhanh nhất.</p><pre># ^ và $ giữ cho sed chỉ đụng đúng dòng may_chu; \"$f\" có ngoặc kép vì tên tệp có dấu cách\nfor f in conf/*.conf; do\n  sed 's/^may_chu=api-cu\\.example$/may_chu=api-moi.example/' \"$f\" &gt; tam &amp;&amp; mv tam \"$f\"\ndone</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

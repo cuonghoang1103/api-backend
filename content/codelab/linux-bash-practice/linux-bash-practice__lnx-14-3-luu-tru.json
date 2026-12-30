@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-14-3-luu-tru",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-14-3-luu-tru"
+  },
+  "exercises": [
+    {
+      "title": "Linux 14.3 Rsync quick checks",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "printf",
+        "rsync",
+        "touch"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p a b &amp;&amp; printf 'PORT=3000\\n' &gt; a/app.env &amp;&amp; rsync -a a/ b/\nprintf 'PORT=4000\\n' &gt; a/app.env &amp;&amp; touch -r b/app.env a/app.env\nrsync -a a/ b/ &amp;&amp; cat b/app.env\nrsync -ac a/ b/ &amp;&amp; cat b/app.env</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p a b &amp;&amp; printf 'PORT=3000\\n' &gt; a/app.env &amp;&amp; rsync -a a/ b/\nprintf 'PORT=4000\\n' &gt; a/app.env &amp;&amp; touch -r b/app.env a/app.env\nrsync -a a/ b/ &amp;&amp; cat b/app.env\nrsync -ac a/ b/ &amp;&amp; cat b/app.env</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.3 Rsync quick checks\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nPORT=3000\nPORT=4000\n\nThe first pass sees identical size and time. Checksums reveal the changed contents on the second pass.\n\nSau khi đổi `PORT=3000` thành `PORT=4000` (cùng số byte) và chép lại `mtime` bằng `touch -r`, lần `rsync -a` chỉ kiểm tra kích thước và `mtime` nên bỏ qua `app.env`, khiến `b/app.env` vẫn là `PORT=3000`. Lần `rsync -ac` dùng mã băm (`-c`) nên phát hiện sai khác và cập nhật thành `PORT=4000` (và không có `-v` nên không in tên tệp `app.env`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>PORT=3000\nPORT=4000</pre><p>The first pass sees identical size and time. Checksums reveal the changed contents on the second pass.</p>",
+      "solutionExplanationHtmlVi": "<pre>PORT=3000\nPORT=4000</pre><p>Sau khi đổi <code>PORT=3000</code> thành <code>PORT=4000</code> (cùng số byte) và chép lại <code>mtime</code> bằng <code>touch -r</code>, lần <code>rsync -a</code> chỉ kiểm tra kích thước và <code>mtime</code> nên bỏ qua <code>app.env</code>, khiến <code>b/app.env</code> vẫn là <code>PORT=3000</code>. Lần <code>rsync -ac</code> dùng mã băm (<code>-c</code>) nên phát hiện sai khác và cập nhật thành <code>PORT=4000</code> (và không có <code>-v</code> nên không in tên tệp <code>app.env</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>PORT=3000\nPORT=3000</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>PORT=4000\nPORT=4000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>PORT=3000\napp.env\nPORT=4000</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>PORT=3000\nPORT=4000</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first pass sees identical size and time. Checksums reveal the changed contents on the second pass.</p><p><i>VI: Sau khi đổi <code>PORT=3000</code> thành <code>PORT=4000</code> (cùng số byte) và chép lại <code>mtime</code> bằng <code>touch -r</code>, lần <code>rsync -a</code> chỉ kiểm tra kích thước và <code>mtime</code> nên bỏ qua <code>app.env</code>, khiến <code>b/app.env</code> vẫn là <code>PORT=3000</code>. Lần <code>rsync -ac</code> dùng mã băm (<code>-c</code>) nên phát hiện sai khác và cập nhật thành <code>PORT=4000</code> (và không có <code>-v</code> nên không in tên tệp <code>app.env</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.3 Extract a partition UUID from blkid output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "sed",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The storage server for the <b>LabFlow</b> team project just got a new data disk attached. A teammate saved the output of <code>blkid</code> into <code>blkid.txt</code> in the current directory.</p><p>You are about to add an <code>/etc/fstab</code> entry for <code>/dev/sdb1</code>, but you must not use the device name <code>/dev/sdb1</code> (which can shift when disks are added) and you must not grab <code>PARTUUID</code> by mistake.</p><p>Read <code>blkid.txt</code>, extract <b>only the <code>UUID</code> value</b> for the <code>/dev/sdb1</code> line (no <code>UUID=</code> prefix, no quotes), and write it to <code>uuid.txt</code> (exactly 1 line).</p><p>Example <code>uuid.txt</code> format:</p><p>12345678-1234-1234-1234-123456789abc</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ lưu trữ của đồ án nhóm <b>LabFlow</b> vừa gắn thêm một đĩa dữ liệu mới. Đồng đội đã lưu đầu ra của lệnh <code>blkid</code> vào tệp <code>blkid.txt</code> trong thư mục hiện tại.</p><p>Bạn sắp thêm dòng gắn tự động vào <code>/etc/fstab</code> cho phân vùng <code>/dev/sdb1</code>, nhưng không được ghi <code>/dev/sdb1</code> (tên thiết bị có thể đổi khi gắn thêm đĩa) và cũng không được lấy nhầm <code>PARTUUID</code>.</p><p>Hãy dùng một chuỗi lệnh đọc <code>blkid.txt</code>, rút ra <b>duy nhất giá trị <code>UUID</code></b> của dòng <code>/dev/sdb1</code> (không kèm <code>UUID=</code>, không có dấu ngoặc kép) và ghi vào tệp <code>uuid.txt</code> (đúng 1 dòng).</p><p>Ví dụ định dạng của <code>uuid.txt</code>:</p><p>12345678-1234-1234-1234-123456789abc</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select the exact partition row.|||Lọc đúng dòng bắt đầu bằng `/dev/sdb1:` trước, rồi mới tách trường `UUID=\"...\"`.",
+        "Match a space before UUID=.|||Cẩn thận: trong cùng một dòng có cả `UUID=\"...\"` lẫn `PARTUUID=\"...\"` ở cuối. Nếu dùng `sed` với `.*UUID=`, dấu `.*` tham lam sẽ khớp nhầm sang `PARTUUID=`. Hãy thêm một dấu cách phía trước: ` UUID=`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-143-extract-a-partition-uuid-from-blkid.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > blkid.txt\n/dev/sda1: UUID=\"4A22-94E0\" BLOCK_SIZE=\"512\" TYPE=\"vfat\" PARTLABEL=\"EFI\" PARTUUID=\"10a10a10-01\"\n/dev/sda2: LABEL=\"boot\" UUID=\"47e89fa2-98ff-48b5-a59a-c59507667285\" BLOCK_SIZE=\"4096\" TYPE=\"ext4\" PARTUUID=\"10a10a10-02\"\n/dev/sdb1: LABEL=\"du-lieu\" UUID=\"a48bb7be-b8c1-4bd7-b05f-86148d1b37f8\" BLOCK_SIZE=\"4096\" TYPE=\"ext4\" PARTLABEL=\"du-lieu\" PARTUUID=\"20860cca-cd95-4f8b-8ad0-d53c014881de\"\n/dev/mapper/vg_app-lv_db: LABEL=\"labflow-db\" UUID=\"88f2f4b2-c815-454a-89ca-a73980d20cce\" BLOCK_SIZE=\"4096\" TYPE=\"xfs\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-143-extract-a-partition-uuid-from-blkid.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f uuid.txt ]; then\n  echo \"Thiếu tệp uuid.txt.\"\n  exit 1\nfi\nlines=$(awk 'END { print NR }' uuid.txt)\nif [ \"$lines\" -ne 1 ]; then\n  echo \"Tệp uuid.txt phải có đúng 1 dòng, hiện đang có $lines dòng.\"\n  exit 1\nfi\ngot=$(tr -d '\\r' < uuid.txt)\nif [ \"$got\" = \"20860cca-cd95-4f8b-8ad0-d53c014881de\" ]; then\n  echo \"Bạn lấy nhầm PARTUUID thay vì UUID của hệ thống file.\"\n  exit 1\nfi\ncase \"$got\" in\n  UUID=*|\\\"*\\\" )\n    echo \"Chỉ ghi giá trị UUID thuần, không giữ tiền tố UUID= hay dấu ngoặc kép.\"\n    exit 1\n    ;;\nesac\nif [ \"$got\" != \"a48bb7be-b8c1-4bd7-b05f-86148d1b37f8\" ]; then\n  echo \"Giá trị trong uuid.txt chưa khớp UUID của /dev/sdb1 trong blkid.txt.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng dòng /dev/sdb1 rồi khớp \" UUID=\" có dấu cách phía trước để tránh dính PARTUUID=\ngrep '^/dev/sdb1:' blkid.txt | sed 's/.* UUID=\"\\([^\"]*\\)\".*/\\1/' > uuid.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The space distinguishes the filesystem identifier from PARTUUID. The capture extracts the quoted value.</p><pre>grep '^/dev/sdb1:' blkid.txt | sed 's/.* UUID=\"\\([^\"]*\\)\".*/\\1/' &gt; uuid.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>blkid</code>, mỗi phân vùng GPT có hai mã định danh khác nhau: <code>UUID</code> (của hệ thống file, do <code>mkfs</code> tạo) và <code>PARTUUID</code> (của mục phân vùng GPT). Khi tách bằng <code>sed</code>, biểu thức <code>.*UUID=</code> khớp tham lam tới tận <code>PARTUUID=</code> ở cuối dòng; thêm dấu cách <code> UUID=</code> buộc biểu thức chỉ khớp đúng trường <code>UUID</code>.</p><pre># Lọc đúng dòng /dev/sdb1 rồi khớp \" UUID=\" có dấu cách phía trước để tránh dính PARTUUID=\ngrep '^/dev/sdb1:' blkid.txt | sed 's/.* UUID=\"\\([^\"]*\\)\".*/\\1/' &gt; uuid.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.3 A changed byte",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "command",
+        "printf",
+        "echo",
+        "dd"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>H=\"sha256sum\"; command -v sha256sum &gt;/dev/null 2&gt;&amp;1 || H=\"shasum -a 256\"\nprintf 'AAAAAA\\n' &gt; data.bin &amp;&amp; $H data.bin &gt; data.sha256\n$H -c data.sha256 &gt;/dev/null 2&gt;&amp;1; echo \"lan1=$?\"\nprintf 'B' | dd of=data.bin bs=1 seek=2 conv=notrunc 2&gt;/dev/null\n$H -c data.sha256 &gt;/dev/null 2&gt;&amp;1; echo \"lan2=$? $(cat data.bin)\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>H=\"sha256sum\"; command -v sha256sum &gt;/dev/null 2&gt;&amp;1 || H=\"shasum -a 256\"\nprintf 'AAAAAA\\n' &gt; data.bin &amp;&amp; $H data.bin &gt; data.sha256\n$H -c data.sha256 &gt;/dev/null 2&gt;&amp;1; echo \"lan1=$?\"\nprintf 'B' | dd of=data.bin bs=1 seek=2 conv=notrunc 2&gt;/dev/null\n$H -c data.sha256 &gt;/dev/null 2&gt;&amp;1; echo \"lan2=$? $(cat data.bin)\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.3 A changed byte\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nlan1=0\nlan2=1 AABAAA\n\nThe initial file matches the manifest. The single-byte overwrite preserves length but changes the checksum.\n\nLần kiểm tra đầu tiên khớp mã băm nên mã thoát là `0`. Tiếp đó, `dd` với `bs=1 seek=2 conv=notrunc` bỏ qua 2 byte đầu (vị trí 0 và 1), ghi đè chữ `B` vào vị trí thứ 3 (offset 2) mà không cắt cụt phần còn lại nên tệp thành `AABAAA`. Chỉ đổi 1 byte đã làm mã băm sai hoàn toàn, nên lần kiểm tra thứ hai thoát mã `1`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>lan1=0\nlan2=1 AABAAA</pre><p>The initial file matches the manifest. The single-byte overwrite preserves length but changes the checksum.</p>",
+      "solutionExplanationHtmlVi": "<pre>lan1=0\nlan2=1 AABAAA</pre><p>Lần kiểm tra đầu tiên khớp mã băm nên mã thoát là <code>0</code>. Tiếp đó, <code>dd</code> với <code>bs=1 seek=2 conv=notrunc</code> bỏ qua 2 byte đầu (vị trí 0 và 1), ghi đè chữ <code>B</code> vào vị trí thứ 3 (offset 2) mà không cắt cụt phần còn lại nên tệp thành <code>AABAAA</code>. Chỉ đổi 1 byte đã làm mã băm sai hoàn toàn, nên lần kiểm tra thứ hai thoát mã <code>1</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>lan1=0\nlan2=1 AABAAA</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>lan1=0\nlan2=1 ABAAAA</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>lan1=0\nlan2=0 AABAAA</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>lan1=0\nlan2=1 AAB</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The initial file matches the manifest. The single-byte overwrite preserves length but changes the checksum.</p><p><i>VI: Lần kiểm tra đầu tiên khớp mã băm nên mã thoát là <code>0</code>. Tiếp đó, <code>dd</code> với <code>bs=1 seek=2 conv=notrunc</code> bỏ qua 2 byte đầu (vị trí 0 và 1), ghi đè chữ <code>B</code> vào vị trí thứ 3 (offset 2) mà không cắt cụt phần còn lại nên tệp thành <code>AABAAA</code>. Chỉ đổi 1 byte đã làm mã băm sai hoàn toàn, nên lần kiểm tra thứ hai thoát mã <code>1</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.3 Detect a 1-byte corrupted backup using SHA-256 checksums",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "cd",
+        "command",
+        "awk",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The product photo directory has been archived into backup files under <code>backups/</code> along with a checksum manifest <code>backups/sha256sums.txt</code>. Before deleting the originals, verify whether any archive was corrupted in transit (even if its size did not change).</p><p>Verify <code>backups/sha256sums.txt</code> using <code>sha256sum -c</code> (on older Macs without <code>sha256sum</code>, use <code>shasum -a 256 -c</code> — both print the same output format). Write the <b>names of the files reported as <code>FAILED</code></b> into <code>hong.txt</code> in the current directory (filenames only, one per line, sorted alphabetically).</p><p>Example <code>hong.txt</code> format:</p><p>anh-q9.tar</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh sản phẩm đã được đóng gói thành các tệp sao lưu trong <code>backups/</code> kèm tệp danh sách mã băm <code>backups/sha256sums.txt</code>. Trước khi xoá bản gốc, bạn cần kiểm tra xem có tệp nào bị hỏng trong quá trình chép hay không (dù kích thước không đổi).</p><p>Hãy kiểm tra toàn vẹn bằng <code>sha256sum -c</code> (trên máy Mac chưa có <code>sha256sum</code> thì dùng <code>shasum -a 256 -c</code> — cả hai cho cùng định dạng đầu ra) đối với <code>backups/sha256sums.txt</code>. Sau đó ghi <b>tên các tệp bị báo <code>FAILED</code></b> vào tệp <code>hong.txt</code> ở thư mục hiện tại (chỉ ghi tên tệp, mỗi dòng một tệp, sắp xếp theo bảng chữ cái).</p><p>Ví dụ định dạng của <code>hong.txt</code>:</p><p>anh-q9.tar</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Run the verification inside the backup directory.|||Tệp `sha256sums.txt` lưu tên tệp tương đối bên trong `backups/`, vì vậy hãy `cd backups` (trong subshell `(cd backups && ...)`) trước khi chạy cờ `-c`.",
+        "Choose sha256sum or shasum according to availability.|||Kết quả của cờ `-c` có dạng `<tên_tệp>: OK` hoặc `<tên_tệp>: FAILED` trên `stdout` (cảnh báo đi ra `stderr`). Hãy lọc dòng có `: FAILED`, lấy phần tên tệp trước dấu `: ` rồi chuyển hướng vào `hong.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-143-detect-a-1-byte-corrupted-backup-us.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p backups\nprintf 'anh-san-pham-quy-1-0001\\nanh-san-pham-quy-1-0002\\n' > backups/anh-q1.tar\nprintf 'anh-san-pham-quy-2-0001\\nanh-san-pham-quy-2-0002\\n' > backups/anh-q2.tar\nprintf 'anh-san-pham-quy-3-0001\\nanh-san-pham-quy-3-0002\\n' > backups/anh-q3.tar\n(\n  cd backups\n  if command -v sha256sum >/dev/null 2>&1; then\n    sha256sum anh-q1.tar anh-q2.tar anh-q3.tar > sha256sums.txt\n  else\n    shasum -a 256 anh-q1.tar anh-q2.tar anh-q3.tar > sha256sums.txt\n  fi\n)\n# Đổi đúng 1 byte trong anh-q2.tar nhưng giữ nguyên kích thước tệp\nprintf 'X' | dd of=backups/anh-q2.tar bs=1 seek=5 conv=notrunc 2>/dev/null\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-143-detect-a-1-byte-corrupted-backup-us.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f hong.txt ]; then\n  echo \"Thiếu tệp hong.txt ở thư mục hiện tại.\"\n  exit 1\nfi\nif [ ! -f backups/sha256sums.txt ]; then\n  echo \"Không được xoá tệp backups/sha256sums.txt.\"\n  exit 1\nfi\nlines=$(awk 'END { print NR }' hong.txt)\nif [ \"$lines\" -eq 0 ]; then\n  echo \"Tệp hong.txt đang rỗng, chưa phát hiện bản sao lưu bị hỏng.\"\n  exit 1\nfi\nif [ \"$lines\" -gt 1 ]; then\n  echo \"Tệp hong.txt có nhiều hơn 1 tên tệp (kiểm tra bạn đã vào thư mục backups trước khi chạy -c chưa).\"\n  exit 1\nfi\ngot=$(tr -d '\\r' < hong.txt)\nif [ \"$got\" != \"anh-q2.tar\" ]; then\n  echo \"Nội dung hong.txt chưa đúng (chỉ ghi tên tệp bị hỏng, không kèm FAILED hay đường dẫn).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Vào backups trong subshell để tên tệp trong sha256sums.txt khớp, rồi lọc các dòng FAILED\n(\n  cd backups\n  if command -v sha256sum >/dev/null 2>&1; then\n    sha256sum -c sha256sums.txt\n  else\n    shasum -a 256 -c sha256sums.txt\n  fi\n) 2>/dev/null | awk -F': ' '$2 == \"FAILED\" { print $1 }' | sort > hong.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The manifest uses relative paths. A one-byte change produces a mismatch even when the file size stays constant.</p><pre>(\n  cd backups\n  if command -v sha256sum &gt;/dev/null 2&gt;&amp;1; then\n    sha256sum -c sha256sums.txt\n  else\n    shasum -a 256 -c sha256sums.txt\n  fi\n) 2&gt;/dev/null | awk -F': ' '$2 == \"FAILED\" { print $1 }' | sort &gt; hong.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Chỉ một byte bị lật trong bản sao lưu cũng làm mã băm SHA-256 thay đổi hoàn toàn dù kích thước tệp giữ nguyên. Lỗi hay gặp là chạy <code>sha256sum -c backups/sha256sums.txt</code> ngay từ thư mục ngoài: lệnh sẽ tìm <code>anh-q1.tar</code> ở thư mục hiện tại, không thấy và báo <code>FAILED open or read</code> cho toàn bộ tệp. Chạy trong subshell <code>(cd backups &amp;&amp; ...)</code> vừa tìm đúng tệp vừa giữ nguyên thư mục làm việc để ghi <code>hong.txt</code> ra ngoài.</p><pre># Vào backups trong subshell để tên tệp trong sha256sums.txt khớp, rồi lọc các dòng FAILED\n(\n  cd backups\n  if command -v sha256sum &gt;/dev/null 2&gt;&amp;1; then\n    sha256sum -c sha256sums.txt\n  else\n    shasum -a 256 -c sha256sums.txt\n  fi\n) 2&gt;/dev/null | awk -F': ' '$2 == \"FAILED\" { print $1 }' | sort &gt; hong.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.3 Two UUID fields",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "sed",
+        "pipelines",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>LINE='/dev/loop0p1: LABEL=\"data\" UUID=\"a48b-1111\" TYPE=\"ext4\" PARTUUID=\"2086-9999\"'\nprintf '%s\\n' \"$LINE\" | sed 's/.*UUID=\"\\([^\"]*\\)\".*/\\1/'\nprintf '%s\\n' \"$LINE\" | sed 's/.* UUID=\"\\([^\"]*\\)\".*/\\1/'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>LINE='/dev/loop0p1: LABEL=\"data\" UUID=\"a48b-1111\" TYPE=\"ext4\" PARTUUID=\"2086-9999\"'\nprintf '%s\\n' \"$LINE\" | sed 's/.*UUID=\"\\([^\"]*\\)\".*/\\1/'\nprintf '%s\\n' \"$LINE\" | sed 's/.* UUID=\"\\([^\"]*\\)\".*/\\1/'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.3 Two UUID fields\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n2086-9999\na48b-1111\n\nThe greedy pattern reaches the later identifier. Requiring a space before UUID selects the filesystem field.\n\nTrong `sed`, biểu thức `.*` khớp tham lam (lấy dài nhất có thể), nên `.*UUID=` khớp tới tận `PARTUUID=` ở cuối dòng và in ra `2086-9999`. Thêm một dấu cách trước `UUID=` buộc biểu thức chỉ khớp trường `UUID=` của hệ thống file nên lệnh thứ hai in ra `a48b-1111`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2086-9999\na48b-1111</pre><p>The greedy pattern reaches the later identifier. Requiring a space before UUID selects the filesystem field.</p>",
+      "solutionExplanationHtmlVi": "<pre>2086-9999\na48b-1111</pre><p>Trong <code>sed</code>, biểu thức <code>.*</code> khớp tham lam (lấy dài nhất có thể), nên <code>.*UUID=</code> khớp tới tận <code>PARTUUID=</code> ở cuối dòng và in ra <code>2086-9999</code>. Thêm một dấu cách trước <code>UUID=</code> buộc biểu thức chỉ khớp trường <code>UUID=</code> của hệ thống file nên lệnh thứ hai in ra <code>a48b-1111</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2086-9999\na48b-1111</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>a48b-1111\na48b-1111</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>a48b-1111\n2086-9999</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>UUID=\"a48b-1111\"\na48b-1111</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The greedy pattern reaches the later identifier. Requiring a space before UUID selects the filesystem field.</p><p><i>VI: Trong <code>sed</code>, biểu thức <code>.*</code> khớp tham lam (lấy dài nhất có thể), nên <code>.*UUID=</code> khớp tới tận <code>PARTUUID=</code> ở cuối dòng và in ra <code>2086-9999</code>. Thêm một dấu cách trước <code>UUID=</code> buộc biểu thức chỉ khớp trường <code>UUID=</code> của hệ thống file nên lệnh thứ hai in ra <code>a48b-1111</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.3 Repair silently diverged files with rsync -c",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "rsync",
+        "file synchronization",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server configuration directory (<code>cau-hinh-goc/</code>) was synced to <code>ban-sao/</code>. Later, some files in <code>cau-hinh-goc/</code> were modified while keeping the exact same byte size and modification time (<code>mtime</code>) as the older copies in <code>ban-sao/</code>.</p><p>A plain <code>rsync -a</code> relies on its quick check (size and <code>mtime</code> only) and silently skips those files.</p><p>Sync <code>cau-hinh-goc/</code> to <code>ban-sao/</code> using <code>rsync</code> so every file in <code>ban-sao/</code> matches <code>cau-hinh-goc/</code> byte-for-byte, without creating a nested <code>ban-sao/cau-hinh-goc/</code> directory and without modifying <code>cau-hinh-goc/</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục cấu hình của máy chủ web (<code>cau-hinh-goc/</code>) đã được đồng bộ sang <code>ban-sao/</code>. Sau đó một số tệp trong <code>cau-hinh-goc/</code> bị sửa giá trị nhưng vô tình giữ nguyên đúng kích thước (số byte) và thời gian sửa (<code>mtime</code>) giống hệt bản cũ trong <code>ban-sao/</code>.</p><p>Nếu chỉ chạy <code>rsync -a</code>, lệnh sẽ dùng kiểm tra nhanh (chỉ so kích thước và <code>mtime</code>) và âm thầm bỏ qua các tệp này.</p><p>Hãy đồng bộ <code>cau-hinh-goc/</code> sang <code>ban-sao/</code> bằng <code>rsync</code> sao cho mọi tệp trong <code>ban-sao/</code> khớp từng byte với <code>cau-hinh-goc/</code>, không tạo thư mục lồng <code>ban-sao/cau-hinh-goc/</code>, và không sửa đổi bất kỳ tệp nào trong <code>cau-hinh-goc/</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use archive mode with checksums.|||Thêm cờ `-c` (`--checksum`) vào `rsync` để buộc nó băm và so nội dung thay vì tin vào kích thước và `mtime`.",
+        "Copy the contents of the source directory.|||Nhớ đặt dấu `/` ở cuối đường dẫn nguồn (`cau-hinh-goc/`) để chép nội dung bên trong vào `ban-sao/`, tránh tạo thư mục lồng `ban-sao/cau-hinh-goc/`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-143-repair-silently-diverged-files-with.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cau-hinh-goc/nginx ban-sao\ncat <<'EOF' > cau-hinh-goc/app.env\nAPP_ENV=prod\nPORT=3000\nEOF\ncat <<'EOF' > cau-hinh-goc/db.env\nDB_HOST=10.0.1.5\nPOOL_SIZE=10\nEOF\ncat <<'EOF' > cau-hinh-goc/nginx/upstream.conf\nserver 127.0.0.1:3000;\nEOF\nrsync -a cau-hinh-goc/ ban-sao/\n# Sửa nội dung ở nguồn nhưng giữ nguyên đúng kích thước và đặt lại mtime giống hệt ban-sao/\ncat <<'EOF' > cau-hinh-goc/app.env\nAPP_ENV=prod\nPORT=4000\nEOF\ncat <<'EOF' > cau-hinh-goc/nginx/upstream.conf\nserver 127.0.0.1:4000;\nEOF\ntouch -r ban-sao/app.env cau-hinh-goc/app.env\ntouch -r ban-sao/nginx/upstream.conf cau-hinh-goc/nginx/upstream.conf\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-143-repair-silently-diverged-files-with.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ -d ban-sao/cau-hinh-goc ]; then\n  echo \"Bị lồng thư mục ban-sao/cau-hinh-goc do thiếu dấu / ở cuối thư mục nguồn.\"\n  exit 1\nfi\nif ! grep -q '^PORT=4000$' cau-hinh-goc/app.env || ! grep -q '127\\.0\\.0\\.1:4000;' cau-hinh-goc/nginx/upstream.conf; then\n  echo \"Không được sửa nội dung trong thư mục cau-hinh-goc.\"\n  exit 1\nfi\nfor f in app.env db.env nginx/upstream.conf; do\n  if [ ! -f \"ban-sao/$f\" ]; then\n    echo \"Thiếu tệp ban-sao/$f.\"\n    exit 1\n  fi\n  if ! cmp -s \"cau-hinh-goc/$f\" \"ban-sao/$f\"; then\n    echo \"Tệp ban-sao/$f vẫn còn nội dung cũ (rsync mặc định bỏ qua tệp cùng kích thước và mtime).\"\n    exit 1\n  fi\ndone\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -c (--checksum) để so nội dung theo mã băm, và dấu / cuối nguồn để không lồng thư mục\nrsync -ac cau-hinh-goc/ ban-sao/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A checksum comparison detects differences invisible to the default size and timestamp check.</p><pre>rsync -ac cau-hinh-goc/ ban-sao/</pre>",
+      "solutionExplanationHtmlVi": "<p>Mặc định <code>rsync</code> chỉ kiểm tra kích thước tệp và thời gian sửa (<code>mtime</code>) để chạy nhanh, nên sẽ bỏ qua tệp bị thay đổi nếu hai thông số đó trùng khớp. Cờ <code>-c</code> (<code>--checksum</code>) buộc <code>rsync</code> tính mã băm của cả hai phía để phát hiện lệch nội dung; tuy chậm hơn nhưng rất cần khi xác minh bản sao hoặc đồng bộ cây cấu hình nhỏ.</p><pre># Dùng -c (--checksum) để so nội dung theo mã băm, và dấu / cuối nguồn để không lồng thư mục\nrsync -ac cau-hinh-goc/ ban-sao/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.3 Harden an fstab file with UUIDs and nofail",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "conditions",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before rebooting the order-log server, you review the draft <code>fstab.moi</code> alongside <code>blkid.txt</code> in the current directory. <code>fstab.moi</code> contains several mistakes that could drop a VPS into emergency mode at boot.</p><p>Read <code>blkid.txt</code> and <code>fstab.moi</code>, then generate <code>fstab.chuan</code> with all entries fixed in standard 6-field <code>/etc/fstab</code> format (<code>&lt;device&gt; &lt;mount_point&gt; &lt;fstype&gt; &lt;options&gt; &lt;dump&gt; &lt;fsck&gt;</code>):</p><ol><li>Replace every <code>/dev/...</code> device with <code>UUID=&lt;UUID_value&gt;</code> from <code>blkid.txt</code> (keep <code>/swapfile</code> as <code>/swapfile</code>).</li><li>For every non-essential mount (not <code>/</code>, <code>/boot</code>, <code>/boot/efi</code>, and not <code>swap</code>): keep existing options and ensure field 4 includes both <code>nofail</code> and <code>x-systemd.device-timeout=10</code> (without duplicating options already present).</li><li>Field 5 (<code>dump</code>) is always <code>0</code>.</li><li>Field 6 (<code>fsck order</code>): <code>1</code> for <code>/</code>, <code>2</code> for other <code>ext4</code> filesystems, and <code>0</code> for <code>xfs</code>, <code>btrfs</code>, <code>vfat</code>, and <code>swap</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi khởi động lại máy chủ xử lý log đơn hàng, bạn kiểm tra tệp nháp <code>fstab.moi</code> kèm đầu ra <code>blkid.txt</code> hiện có trong thư mục. Tệp <code>fstab.moi</code> đang mắc nhiều lỗi nguy hiểm có thể khiến VPS rơi vào emergency mode khi khởi động.</p><p>Hãy đọc <code>blkid.txt</code> và <code>fstab.moi</code>, rồi tạo tệp <code>fstab.chuan</code> đã sửa sạch mọi dòng theo đúng 6 cột của <code>/etc/fstab</code> (<code>&lt;thiết_bị&gt; &lt;điểm_gắn&gt; &lt;loại_fs&gt; &lt;tuỳ_chọn&gt; &lt;dump&gt; &lt;fsck&gt;</code>):</p><ol><li>Đổi mọi thiết bị dạng <code>/dev/...</code> sang <code>UUID=&lt;giá_trị_UUID&gt;</code> lấy từ <code>blkid.txt</code> (riêng dòng <code>/swapfile</code> giữ nguyên <code>/swapfile</code>).</li><li>Với mọi ổ phụ (không phải <code>/</code>, <code>/boot</code>, <code>/boot/efi</code>, và không phải <code>swap</code>): giữ nguyên các tuỳ chọn cũ, đồng thời đảm bảo cột 4 có cả <code>nofail</code> và <code>x-systemd.device-timeout=10</code> (không lặp lại tuỳ chọn đã có).</li><li>Cột 5 (<code>dump</code>) luôn là <code>0</code>.</li><li>Cột 6 (<code>fsck order</code>): <code>/</code> là <code>1</code>; các hệ thống file <code>ext4</code> khác là <code>2</code>; còn <code>xfs</code>, <code>btrfs</code>, <code>vfat</code> và <code>swap</code> đều là <code>0</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read device identifiers before processing the mount table.|||Đọc `blkid.txt` trước để tạo bảng tra cứu từ `/dev/...` sang `UUID=...`, rồi duyệt từng dòng của `fstab.moi` bằng `awk` (hoặc `python3`).",
+        "Match complete options and preserve unrelated fields.|||Kiểm tra kỹ dòng `/mnt/logs` trong `fstab.moi`: nó đã có sẵn `nofail` rồi nên đừng nối thêm `nofail` lần thứ hai, và hãy chú ý đặt cột 6 bằng `0` cho `vfat`, `btrfs`, `xfs`, `swap`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-143-harden-an-fstab-file-with-uuids-and.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > blkid.txt\n/dev/nvme0n1p1: UUID=\"4A22-94E0\" BLOCK_SIZE=\"512\" TYPE=\"vfat\" PARTUUID=\"11111111-01\"\n/dev/nvme0n1p2: UUID=\"47e89fa2-98ff-48b5-a59a-c59507667285\" BLOCK_SIZE=\"4096\" TYPE=\"ext4\" PARTUUID=\"11111111-02\"\n/dev/sdb1: LABEL=\"backup\" UUID=\"88f2f4b2-c815-454a-89ca-a73980d20cce\" TYPE=\"btrfs\" PARTUUID=\"22222222-01\"\n/dev/sdc1: LABEL=\"orders-db\" UUID=\"a48bb7be-b8c1-4bd7-b05f-86148d1b37f8\" BLOCK_SIZE=\"4096\" TYPE=\"xfs\" PARTUUID=\"33333333-01\"\n/dev/sdd1: LABEL=\"app-logs\" UUID=\"9c1d3e5f-1234-4abc-9def-0123456789ab\" BLOCK_SIZE=\"4096\" TYPE=\"ext4\" PARTUUID=\"44444444-01\"\nEOF\ncat <<'EOF' > fstab.moi\n/dev/nvme0n1p2 / ext4 defaults 1 1\n/dev/nvme0n1p1 /boot/efi vfat defaults 0 2\n/dev/sdb1 /mnt/backup btrfs defaults,compress=zstd:1 0 2\n/dev/sdc1 /srv/db xfs defaults,noatime 0 2\n/dev/sdd1 /mnt/logs ext4 defaults,nofail 1 1\n/swapfile none swap sw 0 0\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-143-harden-an-fstab-file-with-uuids-and.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f fstab.chuan ]; then\n  echo \"Thiếu tệp fstab.chuan.\"\n  exit 1\nfi\nawk '\nBEGIN {\n  exp_dev[\"/\"] = \"UUID=47e89fa2-98ff-48b5-a59a-c59507667285\"\n  exp_dev[\"/boot/efi\"] = \"UUID=4A22-94E0\"\n  exp_dev[\"/mnt/backup\"] = \"UUID=88f2f4b2-c815-454a-89ca-a73980d20cce\"\n  exp_dev[\"/srv/db\"] = \"UUID=a48bb7be-b8c1-4bd7-b05f-86148d1b37f8\"\n  exp_dev[\"/mnt/logs\"] = \"UUID=9c1d3e5f-1234-4abc-9def-0123456789ab\"\n  exp_dev[\"none\"] = \"/swapfile\"\n\n  exp_fs[\"/\"] = \"ext4\"\n  exp_fs[\"/boot/efi\"] = \"vfat\"\n  exp_fs[\"/mnt/backup\"] = \"btrfs\"\n  exp_fs[\"/srv/db\"] = \"xfs\"\n  exp_fs[\"/mnt/logs\"] = \"ext4\"\n  exp_fs[\"none\"] = \"swap\"\n\n  exp_pass[\"/\"] = \"1\"\n  exp_pass[\"/boot/efi\"] = \"0\"\n  exp_pass[\"/mnt/backup\"] = \"0\"\n  exp_pass[\"/srv/db\"] = \"0\"\n  exp_pass[\"/mnt/logs\"] = \"2\"\n  exp_pass[\"none\"] = \"0\"\n\n  need_nofail[\"/mnt/backup\"] = 1\n  need_nofail[\"/srv/db\"] = 1\n  need_nofail[\"/mnt/logs\"] = 1\n  err = 0\n}\n/^[[:space:]]*$/ || /^[[:space:]]*#/ { next }\n{\n  if (NF != 6) {\n    print \"Dòng \" NR \" không có đủ đúng 6 trường chuẩn của fstab.\"\n    err = 1\n    next\n  }\n  dev = $1; mp = $2; fst = $3; opts = $4; dump = $5; pass = $6\n  if (!(mp in exp_dev)) {\n    print \"Điểm gắn không hợp lệ ở dòng \" NR \": \" mp\n    err = 1\n    next\n  }\n  seen[mp]++\n  if (dev != exp_dev[mp]) {\n    print \"Thiết bị cho \" mp \" chưa đúng (phải dùng đúng UUID= từ blkid.txt, riêng swap giữ /swapfile).\"\n    err = 1\n  }\n  if (fst != exp_fs[mp]) {\n    print \"Loại hệ thống file cho \" mp \" bị sửa sai.\"\n    err = 1\n  }\n  if (dump != \"0\") {\n    print \"Cột dump (cột 5) cho \" mp \" phải là 0.\"\n    err = 1\n  }\n  if (pass != exp_pass[mp]) {\n    print \"Cột thứ tự fsck (cột 6) cho \" mp \" (\" fst \") chưa đúng quy tắc.\"\n    err = 1\n  }\n  n = split(opts, a, \",\")\n  for (k in opt_cnt) delete opt_cnt[k]\n  for (i = 1; i <= n; i++) {\n    opt_cnt[a[i]]++\n    if (opt_cnt[a[i]] > 1) {\n      print \"Tuỳ chọn \" a[i] \" bị lặp lại ở mục \" mp \".\"\n      err = 1\n    }\n  }\n  if (mp in need_nofail) {\n    if (!(\"nofail\" in opt_cnt)) {\n      print \"Ổ phụ \" mp \" còn thiếu tuỳ chọn nofail.\"\n      err = 1\n    }\n    if (!(\"x-systemd.device-timeout=10\" in opt_cnt)) {\n      print \"Ổ phụ \" mp \" còn thiếu tuỳ chọn x-systemd.device-timeout=10.\"\n      err = 1\n    }\n  }\n  if (mp == \"/mnt/backup\" && !(\"compress=zstd:1\" in opt_cnt)) {\n    print \"Mục /mnt/backup bị mất tuỳ chọn gốc compress=zstd:1.\"\n    err = 1\n  }\n  if (mp == \"/srv/db\" && !(\"noatime\" in opt_cnt)) {\n    print \"Mục /srv/db bị mất tuỳ chọn gốc noatime.\"\n    err = 1\n  }\n  if (mp == \"none\" && !(\"sw\" in opt_cnt)) {\n    print \"Mục swap bị mất tuỳ chọn sw.\"\n    err = 1\n  }\n}\nEND {\n  for (k in exp_dev) {\n    if (seen[k] != 1) {\n      print \"Thiếu hoặc bị lặp mục mount: \" k\n      err = 1\n    }\n  }\n  exit err\n}\n' fstab.chuan\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đọc ánh xạ thiết bị -> UUID từ blkid.txt, sau đó chuẩn hoá đủ 6 cột cho từng dòng fstab.moi\nawk '\nNR == FNR {\n  dev = $1\n  sub(/:$/, \"\", dev)\n  for (i = 2; i <= NF; i++) {\n    if ($i ~ /^UUID=/) {\n      u = $i\n      gsub(/^UUID=\"|\"/, \"\", u)\n      uuid[dev] = \"UUID=\" u\n    }\n  }\n  next\n}\n{\n  dev = ($1 in uuid) ? uuid[$1] : $1\n  mp = $2\n  fst = $3\n  opts = $4\n  if (mp != \"/\" && mp != \"/boot\" && mp != \"/boot/efi\" && fst != \"swap\") {\n    if (opts !~ /(^|,)nofail(,|$)/) opts = opts \",nofail\"\n    if (opts !~ /(^|,)x-systemd\\.device-timeout=10(,|$)/) opts = opts \",x-systemd.device-timeout=10\"\n  }\n  dump = 0\n  if (mp == \"/\") pass = 1\n  else if (fst == \"ext4\") pass = 2\n  else pass = 0\n  print dev, mp, fst, opts, dump, pass\n}\n' blkid.txt fstab.moi > fstab.chuan\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>UUID references avoid reliance on device ordering. The nofail option is appropriate only for the specified optional mounts.</p><pre>awk '\nNR == FNR {\n  dev = $1\n  sub(/:$/, \"\", dev)\n  for (i = 2; i &lt;= NF; i++) {\n    if ($i ~ /^UUID=/) {\n      u = $i\n      gsub(/^UUID=\"|\"/, \"\", u)\n      uuid[dev] = \"UUID=\" u\n    }\n  }\n  next\n}\n{\n  dev = ($1 in uuid) ? uuid[$1] : $1\n  mp = $2\n  fst = $3\n  opts = $4\n  if (mp != \"/\" &amp;&amp; mp != \"/boot\" &amp;&amp; mp != \"/boot/efi\" &amp;&amp; fst != \"swap\") {\n    if (opts !~ /(^|,)nofail(,|$)/) opts = opts \",nofail\"\n    if (opts !~ /(^|,)x-systemd\\.device-timeout=10(,|$)/) opts = opts \",x-systemd.device-timeout=10\"\n  }\n  dump = 0\n  if (mp == \"/\") pass = 1\n  else if (fst == \"ext4\") pass = 2\n  else pass = 0\n  print dev, mp, fst, opts, dump, pass\n}\n' blkid.txt fstab.moi &gt; fstab.chuan</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>/etc/fstab</code>, dùng <code>UUID=</code> giúp không bị gắn nhầm khi thứ tự đĩa đổi; thêm <code>nofail</code> và <code>x-systemd.device-timeout=10</code> trên các ổ phụ ngăn máy bị treo ở chế độ cứu hộ khi ổ đó mất kết nối; cột <code>dump</code> luôn là <code>0</code>; cột <code>fsck</code> chỉ đặt <code>1</code> cho <code>/</code>, <code>2</code> cho các <code>ext4</code> khác, còn <code>xfs</code> và <code>btrfs</code> đặt <code>0</code> vì chúng có công cụ kiểm tra riêng. Trên máy thật, sau khi sửa bạn luôn kiểm tra lại bằng <code>findmnt --verify --tab-file /etc/fstab</code> và <code>mount -a</code>.</p><pre># Đọc ánh xạ thiết bị -&gt; UUID từ blkid.txt, sau đó chuẩn hoá đủ 6 cột cho từng dòng fstab.moi\nawk '\nNR == FNR {\n  dev = $1\n  sub(/:$/, \"\", dev)\n  for (i = 2; i &lt;= NF; i++) {\n    if ($i ~ /^UUID=/) {\n      u = $i\n      gsub(/^UUID=\"|\"/, \"\", u)\n      uuid[dev] = \"UUID=\" u\n    }\n  }\n  next\n}\n{\n  dev = ($1 in uuid) ? uuid[$1] : $1\n  mp = $2\n  fst = $3\n  opts = $4\n  if (mp != \"/\" &amp;&amp; mp != \"/boot\" &amp;&amp; mp != \"/boot/efi\" &amp;&amp; fst != \"swap\") {\n    if (opts !~ /(^|,)nofail(,|$)/) opts = opts \",nofail\"\n    if (opts !~ /(^|,)x-systemd\\.device-timeout=10(,|$)/) opts = opts \",x-systemd.device-timeout=10\"\n  }\n  dump = 0\n  if (mp == \"/\") pass = 1\n  else if (fst == \"ext4\") pass = 2\n  else pass = 0\n  print dev, mp, fst, opts, dump, pass\n}\n' blkid.txt fstab.moi &gt; fstab.chuan</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.3 Write a script to diagnose LVM volumes extended without -r",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The most common LVM mistake is running <code>lvextend</code> without <code>-r</code>: the logical volume (<code>LV</code>) grows, but the filesystem inside stays at the old size so <code>df</code> still reports 100% full.</p><p><code>bao-cao.txt</code> contains <code>LV</code> and filesystem (<code>FS</code>) sizes in a 5-column pipe-delimited format:</p><p>LV_PATH|MOUNT|FSTYPE|LV_MIB|FS_MIB</p><p>Write an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) taking exactly 1 argument (the path to a report file):</p><ul><li>If the argument is missing (not 1 arg) or the file does not exist: print an error to <code>stderr</code> and exit non-zero.</li><li>Ignore blank lines and comment lines starting with <code>#</code>. If the file is empty or no volume is mismatched, print nothing to <code>stdout</code> and exit <code>0</code>.</li><li>A volume is considered <b>missing filesystem resize</b> when <code>FS_MIB * 100 &lt; LV_MIB * 85</code> (integer arithmetic). For each matching row (preserving file order):<ul><li>If <code>FSTYPE</code> is <code>ext4</code>: print <code>resize2fs &lt;LV_PATH&gt;</code></li><li>If <code>FSTYPE</code> is <code>xfs</code>: print <code>xfs_growfs &lt;MOUNT&gt;</code> (note: <code>xfs_growfs</code> takes the <b>mount point</b>, not the device path)</li><li>Other filesystem types: skip.</li></ul></li></ul><p>Example output:</p><p>resize2fs /dev/vg_app/lv_db<br>xfs_growfs /srv/orders</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Lỗi LVM phổ biến nhất khi vận hành là chạy <code>lvextend</code> mà quên cờ <code>-r</code>: volume logic (<code>LV</code>) đã lớn thêm nhưng hệ thống file bên trong vẫn giữ kích thước cũ nên <code>df</code> vẫn báo đầy.</p><p>Tệp <code>bao-cao.txt</code> trong thư mục chứa thống kê kích thước <code>LV</code> và hệ thống file (<code>FS</code>) theo định dạng 5 cột ngăn bởi dấu <code>|</code>:</p><p>LV_PATH|MOUNT|FSTYPE|LV_MIB|FS_MIB</p><p>Hãy viết script <code>bai.sh</code> (cấp quyền thực thi <code>chmod +x bai.sh</code>) nhận đúng 1 tham số là đường dẫn tệp báo cáo:</p><ul><li>Nếu thiếu tham số (không đúng 1 tham số) hoặc tệp không tồn tại: in thông báo lỗi ra <code>stderr</code> và thoát mã khác <code>0</code>.</li><li>Bỏ qua dòng trống và dòng chú thích (bắt đầu bằng <code>#</code>). Nếu tệp rỗng hoặc không có volume nào lệch, không in gì ra <code>stdout</code> và thoát <code>0</code>.</li><li>Một volume bị xem là <b>quên mở rộng hệ thống file</b> khi kích thước hệ thống file nhỏ hơn 85% kích thước LV (<code>FS_MIB * 100 &lt; LV_MIB * 85</code>, tính theo số nguyên). Với mỗi dòng thoả điều kiện (giữ đúng thứ tự trong tệp):<ul><li>Nếu <code>FSTYPE</code> là <code>ext4</code>: in <code>resize2fs &lt;LV_PATH&gt;</code></li><li>Nếu <code>FSTYPE</code> là <code>xfs</code>: in <code>xfs_growfs &lt;MOUNT&gt;</code> (chú ý: <code>xfs_growfs</code> nhận <b>điểm gắn</b>, không phải đường dẫn thiết bị)</li><li>Loại hệ thống file khác: bỏ qua.</li></ul></li></ul><p>Ví dụ đầu ra:</p><p>resize2fs /dev/vg_app/lv_db<br>xfs_growfs /srv/orders</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare the filesystem size with its logical volume.|||Đọc từng dòng bằng `while IFS='|' read -r lv mp fst lv_mib fs_mib || [ -n \"$lv\" ]; do ... done < \"$1\"` để không làm vỡ các điểm gắn và tên tệp có dấu cách.",
+        "Use a strict threshold and distinguish a device path from a mount point.|||Nhớ dùng phép so sánh nhỏ hơn hẳn `-lt` cho `$((fs_mib * 100))` và `$((lv_mib * 85))`, và nhớ phân biệt: `resize2fs` nhận `$lv`, còn `xfs_growfs` nhận `$mp`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-143-write-a-script-to-diagnose-lvm-volu.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > bao-cao.txt\n# LV_PATH|MOUNT|FSTYPE|LV_MIB|FS_MIB\n/dev/vg_app/lv_db|/srv/db|ext4|652|359\n/dev/vg_app/lv_web|/var/www|ext4|500|465\n/dev/vg_orders/lv_data|/srv/orders|xfs|1024|512\n/dev/vg_bak/lv_bak|/mnt/backup|btrfs|2048|2040\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-143-write-a-script-to-diagnose-lvm-volu.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f bai.sh ]; then\n  echo \"Thiếu tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x bai.sh).\"\n  exit 1\nfi\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\nout1=$(./bai.sh bao-cao.txt 2>.kiem_tmp/err1)\nrc1=$?\nexp1=$(printf 'resize2fs /dev/vg_app/lv_db\\nxfs_growfs /srv/orders')\nif [ \"$rc1\" -ne 0 ]; then\n  echo \"bai.sh thoát mã $rc1 trên bao-cao.txt dù tệp hợp lệ.\"\n  exit 1\nfi\nif printf '%s\\n' \"$out1\" | grep -q '^xfs_growfs /dev/'; then\n  echo \"Sai tham số cho xfs_growfs: phải truyền điểm gắn (mount point), không phải đường dẫn thiết bị.\"\n  exit 1\nfi\nif [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả trên bao-cao.txt chưa đúng định dạng hoặc sai điều kiện lọc 85%.\"\n  exit 1\nfi\n\ncat <<'EOF' > \".kiem_tmp/ca kho.txt\"\n# dữ liệu có khoảng trắng và giá trị biên\n/dev/vg_shop/lv_ord|/srv/don hang/data|xfs|1200|600\n/dev/vg_shop/lv_ok|/srv/bien 85|ext4|1000|850\n/dev/vg_shop/lv_low|/srv/duoi 85|ext4|1000|840\nEOF\nout2=$(./bai.sh \".kiem_tmp/ca kho.txt\" 2>.kiem_tmp/err2)\nrc2=$?\nexp2=$(printf 'xfs_growfs /srv/don hang/data\\nresize2fs /dev/vg_shop/lv_low')\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"bai.sh xử lý sai ca khó (tên tệp hoặc điểm gắn có dấu cách, hoặc biên đúng 85%).\"\n  exit 1\nfi\n\nprintf '# chỉ có chú thích\\n\\n' > .kiem_tmp/rong.txt\nout3=$(./bai.sh .kiem_tmp/rong.txt 2>.kiem_tmp/err3)\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ -n \"$out3\" ]; then\n  echo \"Với tệp rỗng hoặc chỉ có chú thích, bai.sh phải không in gì và thoát 0.\"\n  exit 1\nfi\n\nif ./bai.sh >/dev/null 2>.kiem_tmp/err4; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\nif [ ! -s .kiem_tmp/err4 ]; then\n  echo \"Khi thiếu tham số, bai.sh phải in thông báo lỗi ra stderr.\"\n  exit 1\nfi\nif ./bai.sh .kiem_tmp/khong-ton-tai.txt >/dev/null 2>.kiem_tmp/err5; then\n  echo \"Khi tệp không tồn tại, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 <tệp_báo_cáo>\" >&2\n  exit 1\nfi\n\n# Đọc từng dòng phân tách bằng | để giữ nguyên dấu cách trong điểm gắn\nwhile IFS='|' read -r lv mp fst lv_mib fs_mib || [ -n \"${lv:-}\" ]; do\n  case \"$lv\" in\n    \"\"|\\#*) continue ;;\n  esac\n  if [ $((fs_mib * 100)) -lt $((lv_mib * 85)) ]; then\n    if [ \"$fst\" = \"ext4\" ]; then\n      printf 'resize2fs %s\\n' \"$lv\"\n    elif [ \"$fst\" = \"xfs\" ]; then\n      printf 'xfs_growfs %s\\n' \"$mp\"\n    fi\n  fi\ndone < \"$1\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The report identifies volumes whose filesystems lag behind their allocation. The appropriate tool depends on filesystem type.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tệp_báo_cáo&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nwhile IFS='|' read -r lv mp fst lv_mib fs_mib || [ -n \"${lv:-}\" ]; do\n  case \"$lv\" in\n    \"\"|\\#*) continue ;;\n  esac\n  if [ $((fs_mib * 100)) -lt $((lv_mib * 85)) ]; then\n    if [ \"$fst\" = \"ext4\" ]; then\n      printf 'resize2fs %s\\n' \"$lv\"\n    elif [ \"$fst\" = \"xfs\" ]; then\n      printf 'xfs_growfs %s\\n' \"$mp\"\n    fi\n  fi\ndone &lt; \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi mở rộng LV bằng <code>lvextend</code> mà quên <code>-r</code>, bạn phải tự mở rộng hệ thống file ở bước sau: <code>resize2fs</code> nhận đường dẫn thiết bị (<code>/dev/vg/lv</code>), còn <code>xfs_growfs</code> bắt buộc nhận điểm gắn (<code>/srv/orders</code>). Dùng <code>IFS='|' read -r</code> cùng dấu ngoặc kép quanh <code>\"$1\"</code> giúp script không vỡ khi tên tệp hoặc điểm gắn có khoảng trắng.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tệp_báo_cáo&gt;\" &gt;&amp;2\n  exit 1\nfi\n\n# Đọc từng dòng phân tách bằng | để giữ nguyên dấu cách trong điểm gắn\nwhile IFS='|' read -r lv mp fst lv_mib fs_mib || [ -n \"${lv:-}\" ]; do\n  case \"$lv\" in\n    \"\"|\\#*) continue ;;\n  esac\n  if [ $((fs_mib * 100)) -lt $((lv_mib * 85)) ]; then\n    if [ \"$fst\" = \"ext4\" ]; then\n      printf 'resize2fs %s\\n' \"$lv\"\n    elif [ \"$fst\" = \"xfs\" ]; then\n      printf 'xfs_growfs %s\\n' \"$mp\"\n    fi\n  fi\ndone &lt; \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.3 Mount options and filesystem checks",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>cat &lt;&lt;'EOF' | awk '$2 != \"/\" &amp;&amp; $3 != \"swap\" &amp;&amp; $4 !~ /(^|,)nofail(,|$)/ { print $2, $6 }'\nUUID=111 / ext4 defaults 0 1\nUUID=222 /mnt/bak btrfs defaults,nofail 0 0\nUUID=333 /srv/db xfs defaults,noatime 0 0\n/swapfile none swap sw 0 0\nUUID=444 /mnt/data ext4 defaults,nofail_old 0 2\nEOF</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>cat &lt;&lt;'EOF' | awk '$2 != \"/\" &amp;&amp; $3 != \"swap\" &amp;&amp; $4 !~ /(^|,)nofail(,|$)/ { print $2, $6 }'\nUUID=111 / ext4 defaults 0 1\nUUID=222 /mnt/bak btrfs defaults,nofail 0 0\nUUID=333 /srv/db xfs defaults,noatime 0 0\n/swapfile none swap sw 0 0\nUUID=444 /mnt/data ext4 defaults,nofail_old 0 2\nEOF</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.3 Mount options and filesystem checks\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command sequence print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n/srv/db 0\n/mnt/data 2\n\nThe test checks complete option names. The longer nofail_old token does not satisfy it.\n\nLệnh `awk` bỏ qua `/` (`$2 != \"/\"`), bỏ qua `swap` (`$3 != \"swap\"`), và lọc các dòng mà cột tuỳ chọn `$4` không chứa tuỳ chọn riêng lẻ `nofail`. Dòng `/mnt/bak` có `nofail` nên bị loại; dòng `/srv/db` không có `nofail` nên được in (`$2` là `/srv/db`, `$6` là thứ tự `fsck` bằng `0`); dòng `/mnt/data` chỉ có `nofail_old` (không khớp ranh giới `(,|$)`) nên cũng được in cùng cột `$6` là `2`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>/srv/db 0\n/mnt/data 2</pre><p>The test checks complete option names. The longer nofail_old token does not satisfy it.</p>",
+      "solutionExplanationHtmlVi": "<pre>/srv/db 0\n/mnt/data 2</pre><p>Lệnh <code>awk</code> bỏ qua <code>/</code> (<code>$2 != \"/\"</code>), bỏ qua <code>swap</code> (<code>$3 != \"swap\"</code>), và lọc các dòng mà cột tuỳ chọn <code>$4</code> không chứa tuỳ chọn riêng lẻ <code>nofail</code>. Dòng <code>/mnt/bak</code> có <code>nofail</code> nên bị loại; dòng <code>/srv/db</code> không có <code>nofail</code> nên được in (<code>$2</code> là <code>/srv/db</code>, <code>$6</code> là thứ tự <code>fsck</code> bằng <code>0</code>); dòng <code>/mnt/data</code> chỉ có <code>nofail_old</code> (không khớp ranh giới <code>(,|$)</code>) nên cũng được in cùng cột <code>$6</code> là <code>2</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command sequence print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>/srv/db xfs\n/mnt/data ext4</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>/srv/db 0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>/srv/db 0\n/mnt/data 2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>/ 1\n/srv/db 0\n/mnt/data 2</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The test checks complete option names. The longer nofail_old token does not satisfy it.</p><p><i>VI: Lệnh <code>awk</code> bỏ qua <code>/</code> (<code>$2 != \"/\"</code>), bỏ qua <code>swap</code> (<code>$3 != \"swap\"</code>), và lọc các dòng mà cột tuỳ chọn <code>$4</code> không chứa tuỳ chọn riêng lẻ <code>nofail</code>. Dòng <code>/mnt/bak</code> có <code>nofail</code> nên bị loại; dòng <code>/srv/db</code> không có <code>nofail</code> nên được in (<code>$2</code> là <code>/srv/db</code>, <code>$6</code> là thứ tự <code>fsck</code> bằng <code>0</code>); dòng <code>/mnt/data</code> chỉ có <code>nofail_old</code> (không khớp ranh giới <code>(,|$)</code>) nên cũng được in cùng cột <code>$6</code> là <code>2</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.3 Write a pre-flight safety auditor for a storage runbook script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-14-3-luu-tru"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before the <b>LabFlow</b> team project defence, the team drafted a disk and LVM runbook (<code>runbook.sh</code>) for a new server. Because storage commands can destroy data or detach active system devices, write an executable pre-flight auditor <code>bai.sh</code> (<code>chmod +x bai.sh</code>) that scans a runbook script and flags dangerous operations.</p><p><code>bai.sh</code> takes exactly 1 argument: the path to a runbook file (one simple command per line, whitespace-separated tokens; skip blank lines and comment lines whose first non-whitespace character is <code>#</code>).</p><p>Check these 6 rules (line numbers are 1-based physical line numbers in the file):</p><ol><li><code>MBR_TABLE</code>: a <code>parted</code> command with <code>mklabel</code> immediately followed by <code>msdos</code> or <code>mbr</code> (must use <code>gpt</code>).</li><li><code>LVEXTEND_NO_R</code>: an <code>lvextend</code> command missing both <code>-r</code> and <code>--resizefs</code>.</li><li><code>XFS_SHRINK</code>: an <code>lvreduce</code> command with any argument containing <code>xfs</code> (XFS can never be shrunk).</li><li><code>SWAP_TRUNCATE</code>: a <code>truncate</code> command with any argument containing <code>swap</code> (swap files must not be sparse; use <code>fallocate</code> or <code>dd</code>).</li><li><code>SWAP_NO_CHMOD600</code>: a <code>mkswap &lt;file&gt;</code> command (last argument is <code>&lt;file&gt;</code>) with no earlier <code>chmod 600 &lt;file&gt;</code> line for that exact <code>&lt;file&gt;</code>.</li><li><code>LOSETUP_DETACH_ALL</code>: a <code>losetup</code> command with the <code>-D</code> flag (detaches every loop device on the host instead of <code>-d &lt;DEV&gt;</code>).</li></ol><p>Output and exit code contract for <code>bai.sh</code>:</p><ul><li>Missing argument (not 1 arg) or nonexistent file: print an error to <code>stderr</code> and exit <code>2</code>.</li><li>No violations (including an empty file): print <code>OK</code> to <code>stdout</code> and exit <code>0</code>.</li><li>Violations found: print each finding on its own line as <code>&lt;line_number&gt;:&lt;CODE&gt;</code> in ascending line order and exit <code>1</code>.</li></ul><p>Example output when violations are found:</p><p>4:MBR_TABLE<br>7:LVEXTEND_NO_R</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước ngày bảo vệ đồ án nhóm <b>LabFlow</b>, nhóm chuẩn bị một kịch bản thao tác đĩa và LVM (<code>runbook.sh</code>) để chạy trên máy chủ mới. Vì các lệnh về đĩa rất dễ phá hỏng dữ liệu hoặc gỡ nhầm thiết bị đang dùng, bạn cần viết script kiểm toán <code>bai.sh</code> (<code>chmod +x bai.sh</code>) duyệt trước kịch bản và bắt toàn bộ thao tác nguy hiểm.</p><p><code>bai.sh</code> nhận đúng 1 tham số là đường dẫn tới một tệp kịch bản (mỗi dòng là một lệnh đơn, các đối số cách nhau bằng khoảng trắng; bỏ qua dòng trống và dòng chú thích bắt đầu bằng <code>#</code>, kể cả có khoảng trắng đầu dòng).</p><p>Kiểm tra 6 quy tắc sau (số dòng là số dòng thực tế tính từ 1 trong tệp):</p><ol><li><code>MBR_TABLE</code>: lệnh <code>parted</code> có <code>mklabel</code> đi ngay sau là <code>msdos</code> hoặc <code>mbr</code> (phải dùng <code>gpt</code>).</li><li><code>LVEXTEND_NO_R</code>: lệnh <code>lvextend</code> thiếu cả <code>-r</code> lẫn <code>--resizefs</code>.</li><li><code>XFS_SHRINK</code>: lệnh <code>lvreduce</code> có tham số chứa chuỗi <code>xfs</code> (XFS không bao giờ thu nhỏ được).</li><li><code>SWAP_TRUNCATE</code>: lệnh <code>truncate</code> có tham số chứa chuỗi <code>swap</code> (tệp swap không được là sparse file; phải dùng <code>fallocate</code> hoặc <code>dd</code>).</li><li><code>SWAP_NO_CHMOD600</code>: lệnh <code>mkswap &lt;tệp&gt;</code> (tham số cuối cùng là <code>&lt;tệp&gt;</code>) mà <b>trước dòng đó</b> chưa có dòng <code>chmod 600 &lt;tệp&gt;</code> cho đúng <code>&lt;tệp&gt;</code> ấy.</li><li><code>LOSETUP_DETACH_ALL</code>: lệnh <code>losetup</code> dùng cờ <code>-D</code> (gỡ toàn bộ thiết bị loop của cả máy thay vì <code>-d &lt;DEV&gt;</code>).</li></ol><p>Quy ước đầu ra và mã thoát của <code>bai.sh</code>:</p><ul><li>Thiếu tham số (không đúng 1 tham số) hoặc tệp không tồn tại: in thông báo lỗi ra <code>stderr</code> và thoát mã <code>2</code>.</li><li>Không có vi phạm (kể cả tệp rỗng): in đúng một dòng <code>OK</code> ra <code>stdout</code> và thoát mã <code>0</code>.</li><li>Có vi phạm: in mỗi vi phạm trên một dòng theo định dạng <code>&lt;số_dòng&gt;:&lt;MÃ_LỖI&gt;</code> (theo thứ tự dòng tăng dần) và thoát mã <code>1</code>.</li></ul><p>Ví dụ đầu ra khi có vi phạm:</p><p>4:MBR_TABLE<br>7:LVEXTEND_NO_R</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the runbook as text.|||Dùng `awk` xử lý tệp `\"$1\"` trong `bai.sh`: `NR` cho sẵn số dòng thực tế, `cmd = $1` lấy tên lệnh, còn mảng `chmod600[target] = 1` giúp ghi nhớ các tệp swap đã được `chmod 600` trước dòng `mkswap` (chạy được trên cả macOS lẫn Linux mà không cần `declare -A`).",
+        "Ignore comments and distinguish findings from invalid input.|||Nhớ bỏ qua dòng trống và dòng bắt đầu bằng `#` bằng `/^[[:space:]]*$/ || /^[[:space:]]*#/ { next }`, và nhớ phân biệt mã thoát: `0` khi sạch (`OK`), `1` khi có vi phạm, `2` khi sai tham số hoặc tệp không tồn tại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-143-write-a-pre-flight-safety-auditor-f.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > runbook.sh\n#!/usr/bin/env bash\ntruncate -s 1G dia1.img\nL=$(losetup -fP --show dia1.img)\nparted -s \"$L\" mklabel msdos mkpart data ext4 1MiB 500MiB\n# lvextend -L +10G vg_app/lv_old\nlvextend -r -L +10G vg_app/lv_ok\nlvextend -L +20G vg_app/lv_db\nlvreduce -r -y -L 200M vg_data/lv_xfs_orders\ntruncate -s 2G /swapfile\nmkswap /swapfile\nfallocate -l 1G /srv/swap2\nchmod 600 /srv/swap2\nmkswap /srv/swap2\nlosetup -d \"$L\"\nlosetup -D\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-143-write-a-pre-flight-safety-auditor-f.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f bai.sh ]; then\n  echo \"Thiếu tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x bai.sh).\"\n  exit 1\nfi\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n# Ca 1: runbook.sh có đủ 6 loại lỗi và các lệnh an toàn đối chứng\nout1=$(./bai.sh runbook.sh 2>.kiem_tmp/err1)\nrc1=$?\nexp1=$(printf '4:MBR_TABLE\\n7:LVEXTEND_NO_R\\n8:XFS_SHRINK\\n9:SWAP_TRUNCATE\\n10:SWAP_NO_CHMOD600\\n15:LOSETUP_DETACH_ALL')\nif [ \"$rc1\" -ne 1 ]; then\n  echo \"Khi phát hiện vi phạm trong runbook.sh, bai.sh phải thoát mã 1 (hiện là $rc1).\"\n  exit 1\nfi\nif [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Danh sách vi phạm trên runbook.sh chưa khớp (kiểm tra đủ 6 quy tắc, số dòng, và việc bỏ qua dòng chú thích).\"\n  exit 1\nfi\n\n# Ca 2: tên tệp có dấu cách, kịch bản hoàn toàn sạch\ncat <<'EOF' > \".kiem_tmp/ke hoach sach.sh\"\n#!/usr/bin/env bash\ntruncate -s 1G disk.img\nparted -s /dev/loop0 mklabel gpt mkpart data ext4 1MiB 100%\n# parted -s /dev/loop0 mklabel mbr\nlvextend --resizefs -l +100%FREE vg_app/lv_db\nfallocate -l 2G /swapfile\nchmod 600 /swapfile\nmkswap /swapfile\nlosetup -d /dev/loop0\nEOF\nout2=$(./bai.sh \".kiem_tmp/ke hoach sach.sh\" 2>.kiem_tmp/err2)\nrc2=$?\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"OK\" ]; then\n  echo \"Với kịch bản sạch (tên tệp có dấu cách), bai.sh phải in OK và thoát 0.\"\n  exit 1\nfi\n\n# Ca 3: chmod 600 đứng SAU mkswap vẫn phải bị bắt\ncat <<'EOF' > \".kiem_tmp/sai thu tu.sh\"\nfallocate -l 1G /srv/swap3\nmkswap /srv/swap3\nchmod 600 /srv/swap3\nEOF\nout3=$(./bai.sh \".kiem_tmp/sai thu tu.sh\" 2>.kiem_tmp/err3)\nrc3=$?\nif [ \"$rc3\" -ne 1 ] || [ \"$out3\" != \"2:SWAP_NO_CHMOD600\" ]; then\n  echo \"Nếu chmod 600 xuất hiện sau mkswap, bai.sh vẫn phải báo SWAP_NO_CHMOD600 ở dòng mkswap.\"\n  exit 1\nfi\n\n# Ca 4: tệp rỗng\n: > .kiem_tmp/rong.sh\nout4=$(./bai.sh .kiem_tmp/rong.sh 2>.kiem_tmp/err4)\nrc4=$?\nif [ \"$rc4\" -ne 0 ] || [ \"$out4\" != \"OK\" ]; then\n  echo \"Với tệp rỗng, bai.sh phải in OK và thoát 0.\"\n  exit 1\nfi\n\n# Ca 5: thiếu tham số và tệp không tồn tại phải thoát mã 2\n./bai.sh >/dev/null 2>.kiem_tmp/err5\nrc5=$?\nif [ \"$rc5\" -ne 2 ] || [ ! -s .kiem_tmp/err5 ]; then\n  echo \"Khi thiếu tham số, bai.sh phải in lỗi ra stderr và thoát mã 2.\"\n  exit 1\nfi\n./bai.sh .kiem_tmp/khong-ton-tai.sh >/dev/null 2>.kiem_tmp/err6\nrc6=$?\nif [ \"$rc6\" -ne 2 ] || [ ! -s .kiem_tmp/err6 ]; then\n  echo \"Khi tệp không tồn tại, bai.sh phải in lỗi ra stderr và thoát mã 2.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 <tệp_kịch_bản>\" >&2\n  exit 2\nfi\n\n# Dùng awk duyệt tuần tự để giữ đúng số dòng (NR) và theo dõi thứ tự chmod 600 trước mkswap\nawk '\nBEGIN { err = 0 }\n/^[[:space:]]*$/ || /^[[:space:]]*#/ { next }\n{\n  cmd = $1\n  if (cmd == \"chmod\" && $2 == \"600\" && NF >= 3) {\n    for (i = 3; i <= NF; i++) chmod600[$i] = 1\n    next\n  }\n  if (cmd == \"parted\") {\n    for (i = 2; i < NF; i++) {\n      if ($i == \"mklabel\" && ($(i + 1) == \"msdos\" || $(i + 1) == \"mbr\")) {\n        print NR \":MBR_TABLE\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"lvextend\") {\n    has_r = 0\n    for (i = 2; i <= NF; i++) {\n      if ($i == \"-r\" || $i == \"--resizefs\") has_r = 1\n    }\n    if (!has_r) {\n      print NR \":LVEXTEND_NO_R\"\n      err = 1\n    }\n  } else if (cmd == \"lvreduce\") {\n    for (i = 2; i <= NF; i++) {\n      if (index($i, \"xfs\") > 0) {\n        print NR \":XFS_SHRINK\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"truncate\") {\n    for (i = 2; i <= NF; i++) {\n      if (index($i, \"swap\") > 0) {\n        print NR \":SWAP_TRUNCATE\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"mkswap\") {\n    target = $NF\n    if (!(target in chmod600)) {\n      print NR \":SWAP_NO_CHMOD600\"\n      err = 1\n    }\n  } else if (cmd == \"losetup\") {\n    for (i = 2; i <= NF; i++) {\n      if ($i == \"-D\") {\n        print NR \":LOSETUP_DETACH_ALL\"\n        err = 1\n        break\n      }\n    }\n  }\n}\nEND {\n  if (err == 0) {\n    print \"OK\"\n    exit 0\n  }\n  exit 1\n}\n' \"$1\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An audit reports dangerous patterns without running the script. Separate statuses distinguish a clean scan from findings or usage errors.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tệp_kịch_bản&gt;\" &gt;&amp;2\n  exit 2\nfi\n\nawk '\nBEGIN { err = 0 }\n/^[[:space:]]*$/ || /^[[:space:]]*#/ { next }\n{\n  cmd = $1\n  if (cmd == \"chmod\" &amp;&amp; $2 == \"600\" &amp;&amp; NF &gt;= 3) {\n    for (i = 3; i &lt;= NF; i++) chmod600[$i] = 1\n    next\n  }\n  if (cmd == \"parted\") {\n    for (i = 2; i &lt; NF; i++) {\n      if ($i == \"mklabel\" &amp;&amp; ($(i + 1) == \"msdos\" || $(i + 1) == \"mbr\")) {\n        print NR \":MBR_TABLE\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"lvextend\") {\n    has_r = 0\n    for (i = 2; i &lt;= NF; i++) {\n      if ($i == \"-r\" || $i == \"--resizefs\") has_r = 1\n    }\n    if (!has_r) {\n      print NR \":LVEXTEND_NO_R\"\n      err = 1\n    }\n  } else if (cmd == \"lvreduce\") {\n    for (i = 2; i &lt;= NF; i++) {\n      if (index($i, \"xfs\") &gt; 0) {\n        print NR \":XFS_SHRINK\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"truncate\") {\n    for (i = 2; i &lt;= NF; i++) {\n      if (index($i, \"swap\") &gt; 0) {\n        print NR \":SWAP_TRUNCATE\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"mkswap\") {\n    target = $NF\n    if (!(target in chmod600)) {\n      print NR \":SWAP_NO_CHMOD600\"\n      err = 1\n    }\n  } else if (cmd == \"losetup\") {\n    for (i = 2; i &lt;= NF; i++) {\n      if ($i == \"-D\") {\n        print NR \":LOSETUP_DETACH_ALL\"\n        err = 1\n        break\n      }\n    }\n  }\n}\nEND {\n  if (err == 0) {\n    print \"OK\"\n    exit 0\n  }\n  exit 1\n}\n' \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Sáu quy tắc gói gọn những lỗi đắt giá nhất khi quản trị đĩa trên Linux: bảng phân vùng MBR cũ, <code>lvextend</code> quên <code>-r</code>, thu nhỏ XFS (không được hỗ trợ), dùng <code>truncate</code> tạo sparse file cho swap (swap phải cấp phát đủ block bằng <code>fallocate</code>/<code>dd</code>), quên <code>chmod 600</code> trước <code>mkswap</code>, và <code>losetup -D</code> gỡ toàn bộ thiết bị loop của hệ thống. Duyệt tuần tự bằng <code>awk</code> giúp bắt đúng số dòng, bỏ qua chú thích và kiểm tra được thứ tự <code>chmod 600</code> cho từng tệp swap riêng biệt.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tệp_kịch_bản&gt;\" &gt;&amp;2\n  exit 2\nfi\n\n# Dùng awk duyệt tuần tự để giữ đúng số dòng (NR) và theo dõi thứ tự chmod 600 trước mkswap\nawk '\nBEGIN { err = 0 }\n/^[[:space:]]*$/ || /^[[:space:]]*#/ { next }\n{\n  cmd = $1\n  if (cmd == \"chmod\" &amp;&amp; $2 == \"600\" &amp;&amp; NF &gt;= 3) {\n    for (i = 3; i &lt;= NF; i++) chmod600[$i] = 1\n    next\n  }\n  if (cmd == \"parted\") {\n    for (i = 2; i &lt; NF; i++) {\n      if ($i == \"mklabel\" &amp;&amp; ($(i + 1) == \"msdos\" || $(i + 1) == \"mbr\")) {\n        print NR \":MBR_TABLE\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"lvextend\") {\n    has_r = 0\n    for (i = 2; i &lt;= NF; i++) {\n      if ($i == \"-r\" || $i == \"--resizefs\") has_r = 1\n    }\n    if (!has_r) {\n      print NR \":LVEXTEND_NO_R\"\n      err = 1\n    }\n  } else if (cmd == \"lvreduce\") {\n    for (i = 2; i &lt;= NF; i++) {\n      if (index($i, \"xfs\") &gt; 0) {\n        print NR \":XFS_SHRINK\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"truncate\") {\n    for (i = 2; i &lt;= NF; i++) {\n      if (index($i, \"swap\") &gt; 0) {\n        print NR \":SWAP_TRUNCATE\"\n        err = 1\n        break\n      }\n    }\n  } else if (cmd == \"mkswap\") {\n    target = $NF\n    if (!(target in chmod600)) {\n      print NR \":SWAP_NO_CHMOD600\"\n      err = 1\n    }\n  } else if (cmd == \"losetup\") {\n    for (i = 2; i &lt;= NF; i++) {\n      if ($i == \"-D\") {\n        print NR \":LOSETUP_DETACH_ALL\"\n        err = 1\n        break\n      }\n    }\n  }\n}\nEND {\n  if (err == 0) {\n    print \"OK\"\n    exit 0\n  }\n  exit 1\n}\n' \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Mạng hỏng ở tầng nào?",
+   "TEN_EN": "Which layer of the network is broken?",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Bốn bạn trong ký túc xá cùng nhắn \"mất mạng\", nhưng mỗi người hỏng một kiểu. Bạn đã nhờ từng người chạy một loạt phép thử và lưu vào `ca-1.txt` tới `ca-4.txt`.\n\nKiểm **từ dưới lên**, tầng đầu tiên hỏng là chỗ cần sửa. Tên các tầng, theo thứ tự:\n- `dia-chi-ip`: máy không có địa chỉ thật (địa chỉ bắt đầu bằng `169.254` là máy tự đặt đại).\n- `router`: có địa chỉ nhưng không gọi tới được cục phát Wi-Fi.\n- `internet`: tới được router nhưng không ra được ngoài.\n- `dns`: ra ngoài được bằng số, nhưng không đổi được **tên trang** thành số.\n- `web`: mọi thứ trên đều tốt, chỉ riêng trang web đó hỏng.\n\nGhi `ket-luan.txt` bốn dòng, dạng `ca-1 ten-tang`:\n```text\nca-1 dns\n```\n(ví dụ trên chỉ là mẫu cách viết).",
+   "DE_EN": "Four people in the dorm all say \"no internet\", but each one is broken in a different way. You had each of them run a set of checks, saved as `ca-1.txt` to `ca-4.txt`.\n\nCheck **from the bottom up**; the first broken layer is the one to fix. Layer names, in order:\n- `dia-chi-ip`: the machine has no real address (one starting with `169.254` was made up by the machine itself).\n- `router`: it has an address but cannot reach the Wi-Fi box.\n- `internet`: the router answers but nothing beyond it does.\n- `dns`: numbers work outside, but **site names** cannot be turned into numbers.\n- `web`: everything above works, only that one site is broken.\n\nWrite four lines to `ket-luan.txt`, as `ca-1 layer-name`:\n```text\nca-1 dns\n```\n(that line only shows the format).",
+   "GOI_Y1": "Đọc mỗi tệp từ trên xuống và dừng ở dòng hỏng đầu tiên. Các dòng hỏng phía sau thường chỉ là hậu quả.",
+   "GOI_Y2": "Để ý một ca có `ping router` hỏng nhưng địa chỉ lại là `169.254...`: chỗ hỏng nằm trước cả router. Một ca khác có đủ mọi thứ tốt nhưng trang trả `503`.",
+   "CHUAN_BI": "viet() { printf 'wifi: da ket noi\\ndia chi ip: %s\\nping router (192.0.2.1): %s\\nping 203.0.113.53: %s\\nhoi ten shop.vi-du.example: %s\\ncurl https://shop.vi-du.example: %s\\n' \"$2\" \"$3\" \"$4\" \"$5\" \"$6\" > \"$1\"; }\nviet ca-1.txt 192.0.2.34 \"tra loi, 4 ms\" \"tra loi, 21 ms\" \"khong tim thay\" \"loi 6: Could not resolve host\"\nviet ca-2.txt 169.254.18.7 \"khong tra loi\" \"khong tra loi\" \"khong tim thay\" \"loi 6: Could not resolve host\"\nviet ca-3.txt 192.0.2.61 \"tra loi, 5 ms\" \"tra loi, 19 ms\" \"203.0.113.80\" \"HTTP 503\"\nviet ca-4.txt 192.0.2.77 \"tra loi, 3 ms\" \"khong tra loi\" \"khong tim thay\" \"loi 6: Could not resolve host\"",
+   "KIEM": "if [ ! -s ket-luan.txt ]; then echo \"Chưa có tệp ket-luan.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < ket-luan.txt | awk '{$1 = $1; print}')\nhong=0\nxet() {\n  tra=$(printf '%s\\n' \"$co\" | sed -n \"s/^$1 //p\" | head -1)\n  if [ -z \"$tra\" ]; then echo \"Thiếu dòng của $1, hoặc dòng chưa đúng dạng \\\"$1 ten-tang\\\".\"; hong=1\n  elif [ \"$tra\" != \"$2\" ]; then echo \"$1 chưa đúng: $3\"; hong=1; fi\n}\nxet ca-1 dns \"đọc lại từ trên xuống và dừng ở dòng hỏng đầu tiên.\"\nxet ca-2 dia-chi-ip \"nhìn kỹ dòng địa chỉ, đó có phải địa chỉ được cấp không?\"\nxet ca-3 web \"máy này gọi được mọi thứ, chỉ có câu trả lời của trang là lạ.\"\nxet ca-4 internet \"có tầng hỏng trước cả tầng bạn chọn, hoặc tầng bạn chọn vẫn tốt.\"\nexit $hong",
+   "LOI_GIAI": "# Dừng ở dòng hỏng đầu tiên của từng ca\ncat > ket-luan.txt <<'EOF'\nca-1 dns\nca-2 dia-chi-ip\nca-3 web\nca-4 internet\nEOF",
+   "SAI": "# Nhìn câu lỗi cuối cùng: ba ca có cùng câu \"Could not resolve host\" nên tưởng đều do DNS\nprintf 'ca-1 dns\\nca-2 dns\\nca-3 web\\nca-4 dns\\n' > ket-luan.txt",
+   "GIAI_THICH": "Ba ca hiện cùng một câu lỗi ở dòng cuối nhưng hỏng ở ba tầng khác nhau. Đó là lý do phải kiểm từ dưới lên. `ca-2` cần nối lại Wi-Fi để được cấp địa chỉ, `ca-4` là việc của nhà mạng hoặc router, `ca-1` thử đổi máy chủ DNS, còn `ca-3` thì chỉ có thể đợi trang đó sửa."
+  },
+  {
+   "TEN_VI": "Mạng hay rớt vào giờ nào?",
+   "TEN_EN": "At what hour does the network drop?",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "May nói Wi-Fi \"tối nào cũng rớt\", nhà mạng bảo \"đường truyền tốt\". Để khỏi cãi nhau, bạn đã cho máy thử mạng mỗi phút một lần trong hai ngày và ghi vào `do-mang.log`:\n```text\n2026-12-20 19:03 ok 12ms\n2026-12-20 19:04 mat\n```\nGom hai ngày lại theo **giờ trong ngày**, tính phần trăm số lần `mat` trên tổng số lần thử của giờ đó (bỏ phần lẻ). Ghi vào `gio-xau.txt` những giờ có từ `10` phần trăm trở lên, **tệ nhất lên đầu**, dạng `giờ phần-trăm%`:\n```text\n07 15%\n```\nGiờ viết hai chữ số như trong tệp.",
+   "DE_EN": "May says the Wi-Fi \"drops every evening\"; the provider says \"the line is fine\". To settle it, you tested the network once a minute for two days and logged it in `do-mang.log`:\n```text\n2026-12-20 19:03 ok 12ms\n2026-12-20 19:04 mat\n```\nGroup both days by **hour of the day** and compute the percentage of `mat` (lost) tests out of all tests in that hour, without decimals. Write to `gio-xau.txt` the hours with `10` percent or more, **worst first**, as `hour percent%`:\n```text\n07 15%\n```\nKeep the hour as two digits, like in the file.",
+   "GOI_Y1": "Giờ là hai ký tự đầu của cột 2: `substr($2, 1, 2)`. Đếm hai thứ cho mỗi giờ: tổng số lần, và số lần `mat`.",
+   "GOI_Y2": "`tong[g]++; if ($3 == \"mat\") mat[g]++`, rồi ở `END` tính `int(mat[g] * 100 / tong[g])`. Đừng cộng thêm gì vào `g`, nếu không `07` sẽ thành `7`. Xếp bằng `sort -k2,2nr`.",
+   "CHUAN_BI": "awk 'BEGIN {\n  for (n = 20; n <= 21; n++) for (g = 0; g < 24; g++) for (p = 0; p < 60; p++) {\n    if (g == 3 && p >= 10) continue\n    m = 0\n    if (g == 21 && p % 3 == 0) m = 1\n    if (g == 20 && p % 8 == 1) m = 1\n    if (g == 7 && n == 20 && p >= 30 && p < 45) m = 1\n    if (g == 3 && p == 4 && n == 21) m = 1\n    if (g == 12 && p % 11 == 0) m = 1\n    printf \"2026-12-%d %02d:%02d %s\\n\", n, g, p, (m ? \"mat\" : \"ok \" (8 + (p * 7 + g) % 23) \"ms\")\n  }\n}' > do-mang.log",
+   "KIEM": "if [ ! -s gio-xau.txt ]; then echo \"Chưa có tệp gio-xau.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < gio-xau.txt | awk '{$1 = $1; print}')\nif printf '%s\\n' \"$co\" | grep -qE '^[0-9] '; then echo \"Giờ cần đủ hai chữ số, ví dụ 07 chứ không phải 7.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qv '%$'; then echo \"Mỗi dòng cần kết thúc bằng dấu %, ví dụ 07 15%.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | sed -n 's/^21 //p')\" != '33%' ]; then echo \"Phần trăm của giờ 21 chưa đúng. Nhớ gộp cả hai ngày, và chia cho số lần thử của chính giờ đó.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | sed -n 's/^07 //p')\" != '12%' ]; then echo \"Giờ 07 thiếu hoặc chưa đúng: nó chỉ rớt ở một trong hai ngày, nhưng vẫn phải chia cho cả hai ngày.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | sed -n 's/^12 //p')\" != '10%' ]; then echo \"Giờ 12 thiếu hoặc chưa đúng. Mức 10 phần trăm vẫn được tính.\"; exit 1; fi\nif [ \"$co\" != '21 33%\n20 13%\n07 12%\n12 10%' ]; then echo \"Có giờ dưới 10 phần trăm lọt vào, hoặc giờ tệ nhất chưa nằm trên đầu.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Chia cho số lần thử của chính giờ đó, vì có giờ máy ngủ nên đo được ít hơn\nawk '{ g = substr($2, 1, 2); tong[g]++; if ($3 == \"mat\") mat[g]++ }\nEND { for (g in tong) { k = int(mat[g] * 100 / tong[g]); if (k >= 10) print g, k \"%\" } }' do-mang.log | sort -k2,2nr > gio-xau.txt",
+   "SAI": "# Đếm số lần mất chứ không tính tỉ lệ, rồi coi số đếm là phần trăm\ngrep mat do-mang.log | awk '{print substr($2, 1, 2)}' | sort | uniq -c | sort -rn | awk '$1 >= 10 {print $2, $1 \"%\"}' > gio-xau.txt",
+   "GIAI_THICH": "Giờ May có bằng chứng: 21 giờ mất một phần ba số lần thử, đúng lúc cả khu cùng xem phim. Phải tính tỉ lệ chứ không chỉ đếm, vì giờ 03 máy ngủ nên đo được rất ít. Lưu ý: \"rớt vào buổi tối\" mới là **trùng thời điểm**, muốn biết nguyên nhân thì đổi một thứ (như kênh Wi-Fi) rồi đo lại y hệt."
+  },
+  {
+   "TEN_VI": "Mỗi lần rớt kéo dài bao lâu?",
+   "TEN_EN": "How long did each drop last?",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Nhà mạng chỉ chịu cử người tới nếu bạn nộp danh sách những lần rớt **từ 30 giây trở lên**. Máy đã ghi lại lúc rớt và lúc nối lại trong `wifi.log`:\n```text\n2026-12-20 19:03:10 ngat ly-do=mat-song\n2026-12-20 19:03:55 noi\n```\nViết `bai.sh` nhận một tệp nhật ký như vậy, in mỗi lần rớt đủ dài một dòng `lúc rớt|số giây`:\n```text\n2026-12-20 19:03:10|45\n```\nVài chuyện có thật trong nhật ký:\n- Có lần rớt trước nửa đêm và nối lại **sau nửa đêm**.\n- Có khi máy ghi `ngat` hai lần liền rồi mới `noi`: tính từ lần `ngat` **đầu tiên**.\n- Lần cuối có thể chưa kịp nối lại: in `lúc rớt|chua noi lai`, dù mới rớt.\n- Có dòng khác xen vào (`quet`, `doi-kenh`): bỏ qua.\n\nKhông lần rớt nào dài hơn một ngày.",
+   "DE_EN": "The provider will only send someone if you hand in a list of drops lasting **30 seconds or more**. The machine logged each drop and reconnect in `wifi.log`:\n```text\n2026-12-20 19:03:10 ngat ly-do=mat-song\n2026-12-20 19:03:55 noi\n```\nWrite `bai.sh` that takes such a log and prints one line per long-enough drop, `drop time|seconds`:\n```text\n2026-12-20 19:03:10|45\n```\nReal-life quirks in the log:\n- One drop starts before midnight and reconnects **after midnight**.\n- Sometimes `ngat` is logged twice in a row before `noi`: count from the **first** `ngat`.\n- The last drop may not have reconnected: print `drop time|chua noi lai`, even if it just happened.\n- Other lines (`quet`, `doi-kenh`) are mixed in: ignore them.\n\nNo drop lasts longer than a day.",
+   "GOI_Y1": "Đổi giờ thành số giây trong ngày: `split($2, t, \":\"); s = t[1] * 3600 + t[2] * 60 + t[3]`. Hiệu ra số âm nghĩa là đã qua nửa đêm, khi đó cộng thêm `86400`.",
+   "GOI_Y2": "Giữ một biến `luc` là lần rớt đang mở. Gặp `ngat` mà `luc` rỗng thì ghi vào. Gặp `noi` mà `luc` có giá trị thì tính hiệu, in nếu từ 30 trở lên, rồi cho `luc` rỗng lại. Ở `END`, `luc` còn giá trị là chưa nối lại.",
+   "CHUAN_BI": "cat > wifi.log <<'EOF'\n2026-12-20 18:59:58 noi\n2026-12-20 19:03:10 ngat ly-do=mat-song\n2026-12-20 19:03:20 quet\n2026-12-20 19:03:55 noi\n2026-12-20 20:15:00 ngat ly-do=router-duoi\n2026-12-20 20:15:06 noi\n2026-12-20 21:40:12 ngat ly-do=mat-song\n2026-12-20 21:40:30 ngat ly-do=mat-song\n2026-12-20 21:41:02 doi-kenh 6->11\n2026-12-20 21:42:12 noi\n2026-12-20 23:59:20 ngat ly-do=mat-song\n2026-12-21 00:01:05 noi\n2026-12-21 08:30:00 ngat ly-do=router-duoi\nEOF",
+   "KIEM": "if [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nra=$(bash bai.sh wifi.log 2>&1)\nco() { printf '%s\\n' \"$ra\" | grep -qxF \"$1\"; }\nif [ -z \"$ra\" ]; then echo \"bai.sh wifi.log không in ra gì.\"; exit 1; fi\nif printf '%s\\n' \"$ra\" | grep -q -- '|-'; then echo \"Có số giây âm. Lần rớt đó đi qua nửa đêm.\"; exit 1; fi\nif ! co '2026-12-20 19:03:10|45'; then echo \"Lần rớt lúc 19:03:10 chưa đúng dạng hoặc chưa đúng số giây.\"; exit 1; fi\nif printf '%s\\n' \"$ra\" | grep -q '20:15:00'; then echo \"Lần rớt lúc 20:15 quá ngắn, không đưa vào danh sách.\"; exit 1; fi\nif ! co '2026-12-20 21:40:12|120'; then echo \"Lần rớt lúc 21:40 chưa đúng: máy ghi ngat hai lần, hãy tính từ lần đầu.\"; exit 1; fi\nif ! co '2026-12-20 23:59:20|105'; then echo \"Lần rớt lúc 23:59:20 đi qua nửa đêm chưa được tính đúng.\"; exit 1; fi\nif ! co '2026-12-21 08:30:00|chua noi lai'; then echo \"Lần rớt cuối chưa nối lại, hãy ghi rõ điều đó.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$ra\" | wc -l | tr -d ' ')\" != 4 ]; then echo \"Danh sách có dòng thừa.\"; exit 1; fi\ntrap 'rm -f .kiem-tam.log' EXIT\nprintf '2026-11-01 09:00:00 noi\\n2026-11-01 10:00:00 ngat\\n2026-11-01 10:00:30 noi\\n2026-11-01 10:05:00 noi\\n2026-11-01 11:08:09 ngat x\\n2026-11-01 11:08:38 noi\\n' > .kiem-tam.log\nra=$(bash bai.sh .kiem-tam.log 2>&1)\nif [ \"$ra\" != '2026-11-01 10:00:00|30' ]; then echo \"Với một nhật ký khác (rớt đúng 30 giây, rớt 29 giây, và nối hai lần liền), script in: ${ra:-không có gì}. Chưa đúng.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Biến luc giữ lần rớt đang mở; rỗng nghĩa là mạng đang thông\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nawk '\n{ split($2, t, \":\"); s = t[1] * 3600 + t[2] * 60 + t[3] }\n$3 == \"ngat\" && luc == \"\" { luc = $1 \" \" $2; bd = s }\n$3 == \"noi\" && luc != \"\" {\n  dai = s - bd\n  if (dai < 0) dai += 86400\n  if (dai >= 30) print luc \"|\" dai\n  luc = \"\"\n}\nEND { if (luc != \"\") print luc \"|chua noi lai\" }' \"$1\"\nEOF",
+   "SAI": "# Lần ngat sau đè lên lần trước, và không xử lý lúc qua nửa đêm\ncat > bai.sh <<'EOF'\nawk '{ split($2, t, \":\"); s = t[1]*3600 + t[2]*60 + t[3] }\n$3 == \"ngat\" { luc = $1 \" \" $2; bd = s }\n$3 == \"noi\" && luc != \"\" { if (s - bd >= 30) print luc \"|\" s - bd; luc = \"\" }\nEND { if (luc != \"\") print luc \"|chua noi lai\" }' \"$1\"\nEOF",
+   "GIAI_THICH": "Bài này là một chiếc \"đồng hồ bấm giờ\": gặp `ngat` thì bấm, gặp `noi` thì dừng, đang chạy rồi thì không bấm lại. Lỗi nửa đêm rất hay bị bỏ sót, vì khi thử ban ngày thì mọi thứ đều đúng. Danh sách này kèm bảng theo giờ ở bài trước là đủ để nhà mạng không còn lý do từ chối. Thư mục đích tồn tại chưa chứng minh ổ ngoài đã được gắn, nên cần kiểm tra điểm gắn trên máy thật."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Sóng Wi-Fi đo bằng số âm. Xếp thế này thì mạng mạnh nhất là mạng nào?",
+   "HOI_EN": "Wi-Fi strength is a negative number. Sorted this way, which network is strongest?",
+   "LENH": "printf 'quan-ca-phe -71\\nphong-hoc -48\\nhang-xom -88\\n' | sort -k2,2nr | head -1",
+   "SAI1": "hang-xom -88",
+   "SAI2": "quan-ca-phe -71",
+   "SAI3": "phong-hoc 48",
+   "GIAI_THICH": "Với số âm, càng gần 0 càng lớn. `-48` lớn hơn `-71` và `-88`, nên `phong-hoc` mạnh nhất. Nhìn nhanh dễ tưởng 88 là to nhất.",
+   "DUNG": "phong-hoc -48"
+  },
+  {
+   "HOI_VI": "Ba lần thử mạng, hai lần hỏng. Đoạn này in ra gì?",
+   "HOI_EN": "Three network tests, two failures. What does this print?",
+   "LENH": "printf 'ok\\nmat\\nmat\\n' > a.log\necho \"$(grep -c mat a.log)/$(wc -l < a.log | tr -d ' ')\"",
+   "SAI1": "3/2",
+   "SAI2": "2/2",
+   "SAI3": "1/3",
+   "GIAI_THICH": "`grep -c` đếm dòng khớp, được 2. `wc -l` đếm mọi dòng, được 3. Có cả hai số thì câu \"hay rớt mạng\" biến thành \"rớt 2 trong 3 lần\", nghe rõ hơn nhiều.",
+   "DUNG": "2/3"
+  }
+ ],
+ "slug": "lnx-21-5-mat-mang-wifi",
+ "loi": []
+}

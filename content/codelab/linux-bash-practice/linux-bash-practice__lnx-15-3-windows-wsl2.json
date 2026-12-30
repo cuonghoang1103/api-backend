@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-15-3-windows-wsl2",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-15-3-windows-wsl2"
+  },
+  "exercises": [
+    {
+      "title": "Linux 15.3 Carriage returns in assignments",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "cat",
+        "parameter expansion",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'PORT=3000\\r\\n' &gt; app.env\n. ./app.env\nprintf '[%s]\\n' \"$PORT\" | cat -v\nPORT=${PORT%$'\\r'}\nprintf '[%s]\\n' \"$PORT\" | cat -v</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'PORT=3000\\r\\n' &gt; app.env\n. ./app.env\nprintf '[%s]\\n' \"$PORT\" | cat -v\nPORT=${PORT%$'\\r'}\nprintf '[%s]\\n' \"$PORT\" | cat -v</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.3 Carriage returns in assignments\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n[3000^M]\n[3000]\n\nSourcing retains the carriage return in the value. Suffix removal strips that final byte.\n\nKhi nạp `.env` có kết thúc dòng CRLF bằng `. ./app.env`, ký tự `\\r` dính vào cuối giá trị `PORT` và `cat -v` hiển thị nó thành `^M` (khác với `cat -A` chỉ có trên GNU vốn in thêm `$` ở cuối dòng). Sau dòng `PORT=${PORT%$'\\r'}`, ký tự `\\r` ở cuối bị cắt bỏ nên chỉ còn `[3000]`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>[3000^M]\n[3000]</pre><p>Sourcing retains the carriage return in the value. Suffix removal strips that final byte.</p>",
+      "solutionExplanationHtmlVi": "<pre>[3000^M]\n[3000]</pre><p>Khi nạp <code>.env</code> có kết thúc dòng CRLF bằng <code>. ./app.env</code>, ký tự <code>\\r</code> dính vào cuối giá trị <code>PORT</code> và <code>cat -v</code> hiển thị nó thành <code>^M</code> (khác với <code>cat -A</code> chỉ có trên GNU vốn in thêm <code>$</code> ở cuối dòng). Sau dòng <code>PORT=${PORT%$'\\r'}</code>, ký tự <code>\\r</code> ở cuối bị cắt bỏ nên chỉ còn <code>[3000]</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>[3000]\n[3000]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>[3000\\r]\n[3000]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>[3000^M]\n[3000]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>[3000^M]$\n[3000]$</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Sourcing retains the carriage return in the value. Suffix removal strips that final byte.</p><p><i>VI: Khi nạp <code>.env</code> có kết thúc dòng CRLF bằng <code>. ./app.env</code>, ký tự <code>\\r</code> dính vào cuối giá trị <code>PORT</code> và <code>cat -v</code> hiển thị nó thành <code>^M</code> (khác với <code>cat -A</code> chỉ có trên GNU vốn in thêm <code>$</code> ở cuối dòng). Sau dòng <code>PORT=${PORT%$'\\r'}</code>, ký tự <code>\\r</code> ở cuối bị cắt bỏ nên chỉ còn <code>[3000]</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.3 Strip CRLF line endings from a deploy script",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "tr",
+        "redirection",
+        "quoting",
+        "shell execution"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A Windows teammate sent the <b>LabFlow</b> team <code>deploy.sh</code>, but it was saved with Windows line endings (CRLF — <code>\\r\\n</code>), which breaks on Linux with <code>$'\\r': command not found</code>.</p><p>Run <b>one command</b> to remove all <code>\\r</code> characters from <code>deploy.sh</code> and write the clean Unix (LF) version to <code>deploy-unix.sh</code>.</p><p>Requirements:</p><ul><li>Leave the original <code>deploy.sh</code> untouched.</li><li><code>deploy-unix.sh</code> must contain no <code>\\r</code> bytes while preserving all lines, and running <code>bash deploy-unix.sh</code> must print <code>LabFlow ready</code>.</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồng đội dùng Windows vừa gửi cho nhóm <b>LabFlow</b> tệp <code>deploy.sh</code>, nhưng tệp bị lưu theo kiểu xuống dòng Windows (CRLF — kết thúc mỗi dòng bằng <code>\\r\\n</code>) nên chạy trên Linux sẽ báo lỗi <code>$'\\r': command not found</code>.</p><p>Hãy dùng <b>một lệnh</b> để xoá toàn bộ ký tự <code>\\r</code> trong <code>deploy.sh</code> và ghi bản sạch chuẩn Unix (LF) sang tệp mới <code>deploy-unix.sh</code>.</p><p>Yêu cầu:</p><ul><li>Giữ nguyên tệp gốc <code>deploy.sh</code>.</li><li>Tệp <code>deploy-unix.sh</code> không còn ký tự <code>\\r</code> nào nhưng giữ nguyên đủ các dòng, chạy được bằng <code>bash deploy-unix.sh</code> ra <code>LabFlow ready</code>.</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use tr to remove carriage returns.|||Lệnh `tr -d` dùng để xoá một ký tự khỏi luồng đầu vào chuẩn và chạy giống nhau trên cả macOS lẫn Linux.",
+        "Write the result to deploy-unix.sh.|||Đọc từ tệp bằng `< deploy.sh`, xoá đúng `'\\r'` (không xoá `'\\n'`), rồi chuyển hướng ra `> deploy-unix.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-153-strip-crlf-line-endings-from-a-depl.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '#!/bin/bash\\r\\n\\r\\nAPP=LabFlow\\r\\necho \"$APP ready\"\\r\\n' > deploy.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-153-strip-crlf-line-endings-from-a-depl.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f deploy.sh ]; then\n  echo \"Không được xoá tệp gốc deploy.sh.\"\n  exit 1\nfi\nif ! LC_ALL=C grep -q $'\\r' deploy.sh; then\n  echo \"Tệp gốc deploy.sh đã bị sửa đổi, hãy giữ nguyên tệp gốc.\"\n  exit 1\nfi\nif [ ! -f deploy-unix.sh ]; then\n  echo \"Chưa tạo tệp deploy-unix.sh.\"\n  exit 1\nfi\nif LC_ALL=C grep -q $'\\r' deploy-unix.sh; then\n  echo \"Tệp deploy-unix.sh vẫn còn ký tự xuống dòng kiểu Windows (\\\\r).\"\n  exit 1\nfi\nif ! tr -d '\\r' < deploy.sh | cmp -s - deploy-unix.sh; then\n  echo \"Nội dung deploy-unix.sh chưa khớp với bản sạch LF của deploy.sh (kiểm tra xem có bị mất ký tự xuống dòng \\\\n không).\"\n  exit 1\nfi\nout=$(bash deploy-unix.sh 2>&1)\nrc=$?\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"LabFlow ready\" ]; then\n  echo \"Chạy bash deploy-unix.sh chưa ra kết quả mong đợi.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Xoá toàn bộ byte \\r (carriage return) nhưng giữ nguyên \\n, chạy được trên cả macOS và Linux\ntr -d '\\r' < deploy.sh > deploy-unix.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Removing the CR byte converts CRLF endings to LF without modifying the original.</p><pre>tr -d '\\r' &lt; deploy.sh &gt; deploy-unix.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tr -d '\\r'</code> chỉ loại bỏ byte carriage return (<code>0x0d</code>) và giữ nguyên line feed (<code>0x0a</code>), nên chuyển tệp từ CRLF sang LF mà không cần cài thêm <code>dos2unix</code> và không gặp khác biệt giữa BSD <code>sed</code> với GNU <code>sed</code>. Lỗi phổ biến là xoá luôn <code>\\n</code>, khiến cả script bị gộp thành một dòng.</p><pre># Xoá toàn bộ byte \\r (carriage return) nhưng giữ nguyên \\n, chạy được trên cả macOS và Linux\ntr -d '\\r' &lt; deploy.sh &gt; deploy-unix.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.3 Reading a CRLF record",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "read",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ok\\r\\n' &gt; kq.txt\nread -r s &lt; kq.txt\necho \"${#s}\"\n[ \"$s\" = \"ok\" ] &amp;&amp; echo \"KHOP\" || echo \"LECH\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ok\\r\\n' &gt; kq.txt\nread -r s &lt; kq.txt\necho \"${#s}\"\n[ \"$s\" = \"ok\" ] &amp;&amp; echo \"KHOP\" || echo \"LECH\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.3 Reading a CRLF record\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n3\nLECH\n\nread removes the newline but leaves the carriage return, which adds a byte and prevents equality.\n\n`read -r` chỉ dừng và bỏ ký tự `\\n` ở cuối dòng, không bỏ `\\r` (vì `\\r` không nằm trong `IFS` mặc định). Do đó biến `s` thực chất chứa 3 ký tự (`o`, `k`, `\\r`), nên `${#s}` bằng `3` và phép so sánh `[ \"$s\" = \"ok\" ]` bị sai, in ra `LECH`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3\nLECH</pre><p>read removes the newline but leaves the carriage return, which adds a byte and prevents equality.</p>",
+      "solutionExplanationHtmlVi": "<pre>3\nLECH</pre><p><code>read -r</code> chỉ dừng và bỏ ký tự <code>\\n</code> ở cuối dòng, không bỏ <code>\\r</code> (vì <code>\\r</code> không nằm trong <code>IFS</code> mặc định). Do đó biến <code>s</code> thực chất chứa 3 ký tự (<code>o</code>, <code>k</code>, <code>\\r</code>), nên <code>${#s}</code> bằng <code>3</code> và phép so sánh <code>[ \"$s\" = \"ok\" ]</code> bị sai, in ra <code>LECH</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2\nKHOP</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>4\nLECH</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3\nKHOP</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3\nLECH</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>read removes the newline but leaves the carriage return, which adds a byte and prevents equality.</p><p><i>VI: <code>read -r</code> chỉ dừng và bỏ ký tự <code>\\n</code> ở cuối dòng, không bỏ <code>\\r</code> (vì <code>\\r</code> không nằm trong <code>IFS</code> mặc định). Do đó biến <code>s</code> thực chất chứa 3 ký tự (<code>o</code>, <code>k</code>, <code>\\r</code>), nên <code>${#s}</code> bằng <code>3</code> và phép so sánh <code>[ \"$s\" = \"ok\" ]</code> bị sai, in ra <code>LECH</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.3 Find shell scripts with CRLF line endings in the hooks folder",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "sort",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web server has a <code>hooks/</code> directory containing shell scripts (<code>.sh</code>) and an image <code>logo.png</code> (PNG headers legitimately contain <code>\\r\\n</code> bytes).</p><p>Run <b>one command</b> (piped to <code>sort</code> if needed) to find all <code>.sh</code> files inside <code>hooks/</code> that contain a <code>\\r</code> character, sorted alphabetically, and write the list to <code>ket-qua.txt</code>.</p><p>Expected format per line in <code>ket-qua.txt</code> (excluding the image file):</p><pre>hooks/filename.sh</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web có thư mục <code>hooks/</code> chứa các script shell (<code>.sh</code>) và một tệp ảnh <code>logo.png</code> (định dạng PNG vốn có sẵn byte <code>\\r\\n</code> trong phần đầu tệp).</p><p>Hãy dùng <b>một lệnh</b> (có thể kết hợp <code>sort</code>) để tìm các tệp <code>.sh</code> trong <code>hooks/</code> đang chứa ký tự <code>\\r</code>, sắp xếp tăng dần theo bảng chữ cái và ghi vào <code>ket-qua.txt</code>.</p><p>Định dạng mỗi dòng trong <code>ket-qua.txt</code> (không chứa tệp ảnh):</p><pre>hooks/ten-tep.sh</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Limit the search to shell scripts.|||Trong bash, bạn truyền ký tự carriage return cho `grep` bằng cú pháp `$'\\r'`.",
+        "Match the carriage return byte and sort the filenames.|||Kết hợp `grep -rlI $'\\r' --include='*.sh' hooks` (hoặc `grep -l $'\\r' hooks/*.sh`) với `sort` rồi ghi vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-153-find-shell-scripts-with-crlf-line-e.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p hooks\nprintf '#!/bin/bash\\necho \"check ok\"\\n' > hooks/check.sh\nprintf '#!/bin/bash\\r\\necho \"deploying\"\\r\\n' > hooks/deploy.sh\nprintf '#!/bin/bash\\necho \"health ok\"\\n' > hooks/health.sh\nprintf '#!/bin/bash\\r\\necho \"reloading\"\\r\\n' > hooks/reload.sh\nprintf '\\211PNG\\r\\n\\032\\n\\000\\000\\000\\rIHDR' > hooks/logo.png\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-153-find-shell-scripts-with-crlf-line-e.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nif LC_ALL=C grep -q $'\\r' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt không được chứa ký tự \\\\r.\"\n  exit 1\nfi\nif grep -q 'logo\\.png' ket-qua.txt; then\n  echo \"Kết quả bị lẫn tệp ảnh nhị phân, chỉ được liệt kê tệp .sh.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 2 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng với số script .sh bị dính CRLF.\"\n  exit 1\nfi\nexpected=$(printf 'hooks/deploy.sh\\nhooks/reload.sh')\nactual=$(sed 's|^\\./||' ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách đường dẫn trong ket-qua.txt chưa đúng hoặc chưa sắp xếp tăng dần.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Quét đệ quy chỉ các tệp *.sh, bỏ qua tệp nhị phân (-I), tìm ký tự \\r và sắp xếp chuẩn ASCII\ngrep -rlI $'\\r' --include='*.sh' hooks | LC_ALL=C sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The byte survives ordinary text display. Filtering by file type avoids unrelated matches.</p><pre>grep -rlI $'\\r' --include='*.sh' hooks | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Cú pháp <code>$'\\r'</code> giúp bash truyền đúng byte carriage return (<code>0x0d</code>) cho <code>grep</code>, còn <code>-I</code> bỏ qua tệp nhị phân và <code>--include='*.sh'</code> giới hạn đúng script shell. Tệp PNG thật luôn bắt đầu bằng chuỗi byte <code>89 50 4E 47 0D 0A 1A 0A</code>, nên quét bừa không lọc loại tệp sẽ báo nhầm.</p><pre># Quét đệ quy chỉ các tệp *.sh, bỏ qua tệp nhị phân (-I), tìm ký tự \\r và sắp xếp chuẩn ASCII\ngrep -rlI $'\\r' --include='*.sh' hooks | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.3 Git line-ending attributes",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "git",
+        "cd",
+        "printf",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>git -c init.defaultBranch=main init -q repo &amp;&amp; cd repo\nprintf '* text=auto\\n*.sh text eol=lf\\n*.ps1 text eol=crlf\\n' &gt; .gitattributes\ngit check-attr eol deploy.sh setup.ps1 README.md</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>git -c init.defaultBranch=main init -q repo &amp;&amp; cd repo\nprintf '* text=auto\\n*.sh text eol=lf\\n*.ps1 text eol=crlf\\n' &gt; .gitattributes\ngit check-attr eol deploy.sh setup.ps1 README.md</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.3 Git line-ending attributes\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\ndeploy.sh: eol: lf\nsetup.ps1: eol: crlf\nREADME.md: eol: unspecified\n\nThe explicit rules assign LF and CRLF to the two script types. The general rule leaves the README eol attribute unspecified.\n\n`git check-attr eol` tra cứu đúng thuộc tính `eol` áp dụng cho từng đường dẫn: `deploy.sh` khớp `*.sh` nên là `lf`, `setup.ps1` khớp `*.ps1` nên là `crlf`, còn `README.md` chỉ khớp `* text=auto` (đặt thuộc tính `text`, không đặt `eol`) nên `eol` là `unspecified`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>deploy.sh: eol: lf\nsetup.ps1: eol: crlf\nREADME.md: eol: unspecified</pre><p>The explicit rules assign LF and CRLF to the two script types. The general rule leaves the README eol attribute unspecified.</p>",
+      "solutionExplanationHtmlVi": "<pre>deploy.sh: eol: lf\nsetup.ps1: eol: crlf\nREADME.md: eol: unspecified</pre><p><code>git check-attr eol</code> tra cứu đúng thuộc tính <code>eol</code> áp dụng cho từng đường dẫn: <code>deploy.sh</code> khớp <code>*.sh</code> nên là <code>lf</code>, <code>setup.ps1</code> khớp <code>*.ps1</code> nên là <code>crlf</code>, còn <code>README.md</code> chỉ khớp <code>* text=auto</code> (đặt thuộc tính <code>text</code>, không đặt <code>eol</code>) nên <code>eol</code> là <code>unspecified</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>deploy.sh: eol: lf\nsetup.ps1: eol: crlf\nREADME.md: eol: auto</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>deploy.sh: eol: lf\nsetup.ps1: eol: crlf\nREADME.md: eol: unspecified</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>deploy.sh: eol: lf\nsetup.ps1: eol: lf\nREADME.md: eol: unspecified</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>deploy.sh: eol: lf\nsetup.ps1: eol: crlf\nREADME.md: eol: lf</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The explicit rules assign LF and CRLF to the two script types. The general rule leaves the README eol attribute unspecified.</p><p><i>VI: <code>git check-attr eol</code> tra cứu đúng thuộc tính <code>eol</code> áp dụng cho từng đường dẫn: <code>deploy.sh</code> khớp <code>*.sh</code> nên là <code>lf</code>, <code>setup.ps1</code> khớp <code>*.ps1</code> nên là <code>crlf</code>, còn <code>README.md</code> chỉ khớp <code>* text=auto</code> (đặt thuộc tính <code>text</code>, không đặt <code>eol</code>) nên <code>eol</code> là <code>unspecified</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.3 Fix per-distro wsl.conf and VM-wide .wslconfig settings",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A teammate configured WSL2 on Windows but mixed up the two configuration files:</p><ul><li><code>etc/wsl.conf</code>: simulates <code>/etc/wsl.conf</code> inside a single Linux distribution.</li><li><code>win/.wslconfig</code>: simulates <code>%UserProfile%\\.wslconfig</code> on Windows for the entire WSL2 VM.</li></ul><p>Fix both files according to their proper scope:</p><ol><li>In <code>etc/wsl.conf</code> (LF line endings):<ul><li><code>[boot]</code>: set <code>systemd=true</code></li><li><code>[interop]</code>: set <code>appendWindowsPath=false</code></li><li><code>[automount]</code>: set <code>options=\"metadata,umask=022\"</code></li><li><code>[user]</code>: keep <code>default=an</code></li><li>Remove VM-wide sections/keys (<code>[wsl2]</code>, <code>memory</code>, <code>processors</code>, <code>networkingMode</code>).</li></ul></li><li>In <code>win/.wslconfig</code>:<ul><li><code>[wsl2]</code>: set <code>memory=4GB</code>, <code>processors=2</code>, <code>networkingMode=mirrored</code></li><li>Remove per-distro sections/keys (<code>[boot]</code>, <code>systemd</code>, <code>appendWindowsPath</code>).</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồng đội cài WSL2 cho máy Windows nhưng cấu hình nhầm lẫn giữa hai tệp:</p><ul><li><code>etc/wsl.conf</code>: mô phỏng <code>/etc/wsl.conf</code> bên trong một phân phối (distribution) Linux.</li><li><code>win/.wslconfig</code>: mô phỏng <code>%UserProfile%\\.wslconfig</code> phía Windows cho toàn bộ máy ảo (VM) WSL2.</li></ul><p>Hậu quả là <code>systemd</code> chưa bật, <code>PATH</code> bị lẫn công cụ Windows, <code>chmod +x</code> trên <code>/mnt/c</code> không lưu được, còn RAM máy ảo bị cấp quá lớn.</p><p>Hãy chỉnh lại đúng cả hai tệp:</p><ol><li>Trong <code>etc/wsl.conf</code> (chuẩn xuống dòng LF):<ul><li>Mục <code>[boot]</code>: đặt <code>systemd=true</code></li><li>Mục <code>[interop]</code>: đặt <code>appendWindowsPath=false</code></li><li>Mục <code>[automount]</code>: đặt <code>options=\"metadata,umask=022\"</code></li><li>Mục <code>[user]</code>: giữ <code>default=an</code></li><li>Bỏ các mục/khoá thuộc về máy ảo VM (<code>[wsl2]</code>, <code>memory</code>, <code>processors</code>, <code>networkingMode</code>).</li></ul></li><li>Trong <code>win/.wslconfig</code>:<ul><li>Mục <code>[wsl2]</code>: đặt <code>memory=4GB</code>, <code>processors=2</code>, <code>networkingMode=mirrored</code></li><li>Bỏ các mục/khoá thuộc về phân phối (<code>[boot]</code>, <code>systemd</code>, <code>appendWindowsPath</code>).</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Separate distribution settings from VM settings.|||`/etc/wsl.conf` chỉ quản lý từng phân phối (`[boot]`, `[interop]`, `[automount]`, `[user]`), còn `.wslconfig` chỉ quản lý tài nguyên và mạng của máy ảo VM (`[wsl2]`).",
+        "Place boot, interop and mount options in the distribution file.|||Bạn có thể ghi lại gọn gàng cả hai tệp bằng heredoc `cat > etc/wsl.conf <<'EOF'` và `cat > win/.wslconfig <<'EOF'`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-153-fix-per-distro-wslconf-and-vm-wide-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc win\ncat > etc/wsl.conf <<'EOF'\n# Cau hinh WSL cho phan phoi Ubuntu\n[boot]\nsystemd=false\n\n[interop]\nappendWindowsPath=true\n\n[user]\ndefault=an\n\n[wsl2]\nmemory=4GB\nEOF\n\ncat > win/.wslconfig <<'EOF'\n# Cau hinh may ao WSL2 phia Windows\n[wsl2]\nmemory=12GB\n\n[boot]\nsystemd=true\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-153-fix-per-distro-wslconf-and-vm-wide-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f etc/wsl.conf ] || [ ! -f win/.wslconfig ]; then\n  echo \"Thiếu tệp etc/wsl.conf hoặc win/.wslconfig.\"\n  exit 1\nfi\nif LC_ALL=C grep -q $'\\r' etc/wsl.conf; then\n  echo \"Tệp etc/wsl.conf (bên trong Linux) không được chứa ký tự CRLF (\\\\r).\"\n  exit 1\nfi\n\nget_ini() {\n  awk -v target_sec=\"$1\" -v target_key=\"$2\" '\n    {\n      sub(/\\r$/, \"\")\n      sub(/[[:space:]]*#.*/, \"\")\n      gsub(/^[[:space:]]+|[[:space:]]+$/, \"\")\n      if ($0 == \"\") next\n      if ($0 ~ /^\\[.*\\]$/) {\n        sec = substr($0, 2, length($0) - 2)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", sec)\n        next\n      }\n      eq = index($0, \"=\")\n      if (eq > 0) {\n        k = substr($0, 1, eq - 1)\n        v = substr($0, eq + 1)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", k)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", v)\n        if (sec == target_sec && k == target_key) val = v\n      }\n    }\n    END { print val }\n  ' \"$3\"\n}\n\nhas_bad_ini() {\n  awk -v bad_secs=\"$1\" -v bad_keys=\"$2\" '\n    BEGIN {\n      n = split(bad_secs, sarr, \",\")\n      for (i = 1; i <= n; i++) if (sarr[i] != \"\") bsec[sarr[i]] = 1\n      m = split(bad_keys, karr, \",\")\n      for (i = 1; i <= m; i++) if (karr[i] != \"\") bkey[karr[i]] = 1\n    }\n    {\n      sub(/\\r$/, \"\")\n      sub(/[[:space:]]*#.*/, \"\")\n      gsub(/^[[:space:]]+|[[:space:]]+$/, \"\")\n      if ($0 == \"\") next\n      if ($0 ~ /^\\[.*\\]$/) {\n        sec = substr($0, 2, length($0) - 2)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", sec)\n        if (sec in bsec) found = 1\n        next\n      }\n      eq = index($0, \"=\")\n      if (eq > 0) {\n        k = substr($0, 1, eq - 1)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", k)\n        if (k in bkey) found = 1\n      }\n    }\n    END { exit !found }\n  ' \"$3\"\n}\n\nif [ \"$(get_ini boot systemd etc/wsl.conf)\" != \"true\" ]; then\n  echo \"etc/wsl.conf chưa bật systemd=true trong mục [boot].\"\n  exit 1\nfi\nif [ \"$(get_ini interop appendWindowsPath etc/wsl.conf)\" != \"false\" ]; then\n  echo \"etc/wsl.conf chưa đặt appendWindowsPath=false trong mục [interop].\"\n  exit 1\nfi\nopt=$(get_ini automount options etc/wsl.conf)\nif [ \"$opt\" != '\"metadata,umask=022\"' ] && [ \"$opt\" != \"metadata,umask=022\" ]; then\n  echo \"etc/wsl.conf chưa đặt đúng options trong mục [automount].\"\n  exit 1\nfi\nif [ \"$(get_ini user default etc/wsl.conf)\" != \"an\" ]; then\n  echo \"etc/wsl.conf bị thay đổi hoặc thiếu default=an trong mục [user].\"\n  exit 1\nfi\nif has_bad_ini \"wsl2\" \"memory,processors,networkingMode\" etc/wsl.conf; then\n  echo \"etc/wsl.conf vẫn còn chứa thiết lập thuộc về máy ảo VM (.wslconfig).\"\n  exit 1\nfi\n\nif [ \"$(get_ini wsl2 memory win/.wslconfig)\" != \"4GB\" ]; then\n  echo \"win/.wslconfig chưa đặt memory=4GB trong mục [wsl2].\"\n  exit 1\nfi\nif [ \"$(get_ini wsl2 processors win/.wslconfig)\" != \"2\" ]; then\n  echo \"win/.wslconfig chưa đặt processors=2 trong mục [wsl2].\"\n  exit 1\nfi\nif [ \"$(get_ini wsl2 networkingMode win/.wslconfig)\" != \"mirrored\" ]; then\n  echo \"win/.wslconfig chưa đặt networkingMode=mirrored trong mục [wsl2].\"\n  exit 1\nfi\nif has_bad_ini \"boot,interop,automount,user\" \"systemd,appendWindowsPath\" win/.wslconfig; then\n  echo \"win/.wslconfig vẫn còn chứa thiết lập thuộc về phân phối (wsl.conf).\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Ghi etc/wsl.conf chỉ gồm các thiết lập ở mức phân phối Linux\ncat > etc/wsl.conf <<'EOF'\n[boot]\nsystemd=true\n\n[interop]\nappendWindowsPath=false\n\n[automount]\noptions=\"metadata,umask=022\"\n\n[user]\ndefault=an\nEOF\n\n# Ghi win/.wslconfig chỉ gồm thiết lập [wsl2] cho toàn bộ máy ảo VM\ncat > win/.wslconfig <<'EOF'\n[wsl2]\nmemory=4GB\nprocessors=2\nnetworkingMode=mirrored\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two configuration files have different scopes. The virtual machine’s resource limits apply across distributions.</p><pre>cat &gt; etc/wsl.conf &lt;&lt;'EOF'\n[boot]\nsystemd=true\n\n[interop]\nappendWindowsPath=false\n\n[automount]\noptions=\"metadata,umask=022\"\n\n[user]\ndefault=an\nEOF\n\ncat &gt; win/.wslconfig &lt;&lt;'EOF'\n[wsl2]\nmemory=4GB\nprocessors=2\nnetworkingMode=mirrored\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>WSL2 tách rõ hai cấp cấu hình: <code>/etc/wsl.conf</code> áp dụng cho từng phân phối (<code>systemd</code>, <code>appendWindowsPath</code>, <code>automount</code>, <code>user</code>), còn <code>%UserProfile%\\.wslconfig</code> áp dụng cho cả máy ảo VM (<code>memory</code>, <code>processors</code>, <code>networkingMode</code>). Trên máy Windows thật, sau khi sửa hai tệp này bạn cần chờ quy tắc 8 giây sau khi đóng mọi cửa sổ WSL hoặc chạy <code>wsl --shutdown</code> để cấu hình mới có hiệu lực.</p><pre># Ghi etc/wsl.conf chỉ gồm các thiết lập ở mức phân phối Linux\ncat &gt; etc/wsl.conf &lt;&lt;'EOF'\n[boot]\nsystemd=true\n\n[interop]\nappendWindowsPath=false\n\n[automount]\noptions=\"metadata,umask=022\"\n\n[user]\ndefault=an\nEOF\n\n# Ghi win/.wslconfig chỉ gồm thiết lập [wsl2] cho toàn bộ máy ảo VM\ncat &gt; win/.wslconfig &lt;&lt;'EOF'\n[wsl2]\nmemory=4GB\nprocessors=2\nnetworkingMode=mirrored\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.3 Write a script to parse CRLF-tainted .env and order CSV files",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An <b>order log</b> pipeline receives a <code>.env</code> file edited on Windows and an order CSV exported from Excel — both using CRLF (<code>\\r\\n</code>) line endings. CRLF in data files is sneaky because nothing crashes immediately: it silently corrupts URLs and breaks equality checks on the last CSV column.</p><p>Write an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) taking 2 arguments:</p><ul><li><code>$1</code>: path to a <code>.env</code> file (<code>KEY=VALUE</code> lines including <code>HOST</code> and <code>PORT</code>, CRLF or LF).</li><li><code>$2</code>: path to an order CSV file (header <code>order_id,amount,status</code>, comma-separated, CRLF or LF).</li></ul><p>Requirements:</p><ol><li>If arguments are missing or either file does not exist, print an error to <code>stderr</code> and exit non-zero.</li><li>Do not modify the input files.</li><li>Read <code>HOST</code> and <code>PORT</code> from <code>$1</code> (stripping any <code>\\r</code>) and sum <code>amount</code> for all rows where <code>status</code> is exactly <code>PAID</code> in <code>$2</code> (output <code>0</code> if the CSV is empty or has no <code>PAID</code> rows).</li><li>Print exactly 2 LF lines to <code>stdout</code> (no <code>\\r</code> bytes):<pre>URL=http://&lt;HOST&gt;:&lt;PORT&gt;/api\nPAID_TOTAL=&lt;total&gt;</pre></li><li>Handle file paths containing spaces safely.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý <b>log đơn hàng</b> nhận tệp cấu hình <code>.env</code> do đồng đội sửa trên Windows và tệp CSV đơn hàng xuất từ Excel — cả hai đều kết thúc dòng bằng CRLF (<code>\\r\\n</code>). Lỗi CRLF trong tệp dữ liệu rất khó thấy vì không báo crash ngay mà lặng lẽ làm hỏng URL và khiến phép so sánh chuỗi ở cột cuối bị sai.</p><p>Hãy viết script <code>bai.sh</code> (cấp quyền thực thi <code>chmod +x bai.sh</code>) nhận 2 tham số:</p><ul><li><code>$1</code>: đường dẫn tệp <code>.env</code> (chứa các dòng <code>KEY=VALUE</code>, gồm <code>HOST</code> và <code>PORT</code>, có thể là CRLF hoặc LF).</li><li><code>$2</code>: đường dẫn tệp CSV đơn hàng (dòng đầu là tiêu đề <code>order_id,amount,status</code>, các dòng sau gồm 3 cột phân cách bởi dấu phẩy, có thể là CRLF hoặc LF).</li></ul><p>Yêu cầu:</p><ol><li>Nếu thiếu tham số hoặc một trong hai tệp không tồn tại: in lỗi ra <code>stderr</code> và thoát mã khác 0.</li><li>Không sửa đổi các tệp đầu vào.</li><li>Đọc <code>HOST</code> và <code>PORT</code> từ <code>$1</code> (loại bỏ <code>\\r</code> nếu có) và cộng tổng cột <code>amount</code> của các dòng có <code>status</code> đúng bằng <code>PAID</code> trong <code>$2</code> (nếu tệp rỗng hoặc không có đơn <code>PAID</code> nào thì tổng bằng <code>0</code>).</li><li>In ra <code>stdout</code> đúng 2 dòng chuẩn LF (không chứa <code>\\r</code>):<pre>URL=http://&lt;HOST&gt;:&lt;PORT&gt;/api\nPAID_TOTAL=&lt;tong&gt;</pre></li><li>Chạy an toàn cả khi đường dẫn tệp có dấu cách.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate both inputs.|||Khi đọc từng dòng `.env` bằng `while IFS= read -r line`, hãy cắt `\\r` ở cuối bằng khai triển tham số `${line%$'\\r'}`.",
+        "Remove carriage returns before comparing the final CSV field.|||Với tệp CSV, bạn có thể đẩy qua `tr -d '\\r' < \"$2\" | awk -F',' ...` để loại bỏ `\\r` dính vào cột cuối `$3` trước khi so sánh `$3 == \"PAID\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-153-write-a-script-to-parse-crlf-tainte.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'HOST=orders.internal\\r\\nPORT=8080\\r\\nENV=prod\\r\\n' > app.env\nprintf 'order_id,amount,status\\r\\nORD01,150,PAID\\r\\nORD02,90,CANCELLED\\r\\nORD03,250,PAID\\r\\n' > orders.csv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-153-write-a-script-to-parse-crlf-tainte.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x bai.sh).\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp_b4' EXIT\nmkdir -p \".kiem_tmp_b4/don hang\"\n\n# Kiểm tra thiếu tham số và tệp không tồn tại\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Script phải thoát mã khác 0 khi thiếu tham số.\"\n  exit 1\nfi\nif ./bai.sh app.env .kiem_tmp_b4/khong-ton-tai.csv >/dev/null 2>&1; then\n  echo \"Script phải thoát mã khác 0 khi tệp đầu vào không tồn tại.\"\n  exit 1\nfi\n\n# Bộ dữ liệu 1: app.env và orders.csv có CRLF\nout1=$(./bai.sh app.env orders.csv)\nrc1=$?\nif [ \"$rc1\" -ne 0 ]; then\n  echo \"Chạy bai.sh với app.env và orders.csv thất bại.\"\n  exit 1\nfi\nif printf '%s\\n' \"$out1\" | LC_ALL=C grep -q $'\\r'; then\n  echo \"Đầu ra của bai.sh vẫn còn chứa ký tự \\\\r.\"\n  exit 1\nfi\nexp1=$(printf 'URL=http://orders.internal:8080/api\\nPAID_TOTAL=400')\nif [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả trên bộ dữ liệu app.env và orders.csv chưa đúng (kiểm tra xử lý \\\\r ở URL và cột status).\"\n  exit 1\nfi\nif ! LC_ALL=C grep -q $'\\r' app.env || ! LC_ALL=C grep -q $'\\r' orders.csv; then\n  echo \"Script không được sửa đổi tệp đầu vào app.env hoặc orders.csv.\"\n  exit 1\nfi\n\n# Bộ dữ liệu 2: ca khó có dấu cách trong đường dẫn và tệp CSV rỗng\nprintf 'HOST=api.local\\r\\nPORT=9000\\r\\n' > \".kiem_tmp_b4/don hang/cau hinh.env\"\n: > \".kiem_tmp_b4/don hang/rong.csv\"\nout2=$(./bai.sh \".kiem_tmp_b4/don hang/cau hinh.env\" \".kiem_tmp_b4/don hang/rong.csv\")\nrc2=$?\nif [ \"$rc2\" -ne 0 ]; then\n  echo \"Script gặp lỗi khi đường dẫn chứa dấu cách hoặc tệp CSV rỗng.\"\n  exit 1\nfi\nif printf '%s\\n' \"$out2\" | LC_ALL=C grep -q $'\\r'; then\n  echo \"Đầu ra vẫn còn ký tự \\\\r ở bộ kiểm thử có dấu cách.\"\n  exit 1\nfi\nexp2=$(printf 'URL=http://api.local:9000/api\\nPAID_TOTAL=0')\nif [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Kết quả với tệp CSV rỗng và đường dẫn có dấu cách chưa đúng.\"\n  exit 1\nfi\n\n# Bộ dữ liệu 3: dữ liệu sạch chuẩn LF có dấu cách trong tên tệp\nprintf 'HOST=shop.vn\\nPORT=443\\n' > \".kiem_tmp_b4/don hang/sach.env\"\nprintf 'order_id,amount,status\\nA1,75,PAID\\nA2,25,PAID\\nA3,50,PENDING\\n' > \".kiem_tmp_b4/don hang/sach.csv\"\nout3=$(./bai.sh \".kiem_tmp_b4/don hang/sach.env\" \".kiem_tmp_b4/don hang/sach.csv\")\nrc3=$?\nexp3=$(printf 'URL=http://shop.vn:443/api\\nPAID_TOTAL=100')\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Kết quả trên dữ liệu chuẩn LF chưa đúng.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ] || [ ! -f \"$1\" ] || [ ! -f \"$2\" ]; then\n  echo \"Cach dung: $0 <tep.env> <tep.csv>\" >&2\n  exit 1\nfi\n\nenv_file=\"$1\"\ncsv_file=\"$2\"\n\nHOST=\"\"\nPORT=\"\"\n# Đọc từng dòng .env và bỏ \\r ở cuối bằng ${line%$'\\r'} mà không sửa tệp gốc\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  line=\"${line%$'\\r'}\"\n  case \"$line\" in\n    HOST=*) HOST=\"${line#HOST=}\" ;;\n    PORT=*) PORT=\"${line#PORT=}\" ;;\n  esac\ndone < \"$env_file\"\n\n# Xoá \\r trên luồng đọc để cột cuối $3 khớp đúng \"PAID\" kể cả khi CSV xuất từ Excel\ntotal=$(tr -d '\\r' < \"$csv_file\" | awk -F',' 'NR > 1 && $3 == \"PAID\" { sum += $2 } END { print sum + 0 }')\n\nprintf 'URL=http://%s:%s/api\\n' \"$HOST\" \"$PORT\"\nprintf 'PAID_TOTAL=%s\\n' \"$total\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A trailing CR changes the status string. Cleaning the stream allows an exact comparison.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ] || [ ! -f \"$1\" ] || [ ! -f \"$2\" ]; then\n  echo \"Cach dung: $0 &lt;tep.env&gt; &lt;tep.csv&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nenv_file=\"$1\"\ncsv_file=\"$2\"\n\nHOST=\"\"\nPORT=\"\"\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  line=\"${line%$'\\r'}\"\n  case \"$line\" in\n    HOST=*) HOST=\"${line#HOST=}\" ;;\n    PORT=*) PORT=\"${line#PORT=}\" ;;\n  esac\ndone &lt; \"$env_file\"\n\ntotal=$(tr -d '\\r' &lt; \"$csv_file\" | awk -F',' 'NR &gt; 1 &amp;&amp; $3 == \"PAID\" { sum += $2 } END { print sum + 0 }')\n\nprintf 'URL=http://%s:%s/api\\n' \"$HOST\" \"$PORT\"\nprintf 'PAID_TOTAL=%s\\n' \"$total\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi tệp <code>.env</code> chứa CRLF, nạp trực tiếp bằng <code>source</code> hoặc <code>.</code> sẽ giữ nguyên <code>\\r</code> ở cuối giá trị biến (<code>8080\\r</code>), làm hỏng URL. Tương tự, trong CSV có CRLF thì cột cuối mang giá trị <code>\"PAID\\r\"</code> nên phép so sánh <code>$3 == \"PAID\"</code> trả về sai. Xử lý bằng <code>${line%$'\\r'}</code> và <code>tr -d '\\r'</code> trên luồng đọc giúp giữ nguyên tệp gốc và cho kết quả đúng ở cả dữ liệu LF lẫn CRLF.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ] || [ ! -f \"$1\" ] || [ ! -f \"$2\" ]; then\n  echo \"Cach dung: $0 &lt;tep.env&gt; &lt;tep.csv&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nenv_file=\"$1\"\ncsv_file=\"$2\"\n\nHOST=\"\"\nPORT=\"\"\n# Đọc từng dòng .env và bỏ \\r ở cuối bằng ${line%$'\\r'} mà không sửa tệp gốc\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  line=\"${line%$'\\r'}\"\n  case \"$line\" in\n    HOST=*) HOST=\"${line#HOST=}\" ;;\n    PORT=*) PORT=\"${line#PORT=}\" ;;\n  esac\ndone &lt; \"$env_file\"\n\n# Xoá \\r trên luồng đọc để cột cuối $3 khớp đúng \"PAID\" kể cả khi CSV xuất từ Excel\ntotal=$(tr -d '\\r' &lt; \"$csv_file\" | awk -F',' 'NR &gt; 1 &amp;&amp; $3 == \"PAID\" { sum += $2 } END { print sum + 0 }')\n\nprintf 'URL=http://%s:%s/api\\n' \"$HOST\" \"$PORT\"\nprintf 'PAID_TOTAL=%s\\n' \"$total\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.3 Working tree conversion",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "git",
+        "cd",
+        "printf",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>git -c init.defaultBranch=main init -q goc &amp;&amp; (cd goc &amp;&amp; printf 'a\\n' &gt; f.sh &amp;&amp; git -c core.autocrlf=false add . &amp;&amp; git -c user.name=A -c user.email=a@b commit -qm c1)\ngit -c core.autocrlf=true clone -q goc ban-sao\ngit -C ban-sao ls-files --eol | awk '{print $1, $2}'\ngrep -c $'\\r' ban-sao/f.sh</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>git -c init.defaultBranch=main init -q goc &amp;&amp; (cd goc &amp;&amp; printf 'a\\n' &gt; f.sh &amp;&amp; git -c core.autocrlf=false add . &amp;&amp; git -c user.name=A -c user.email=a@b commit -qm c1)\ngit -c core.autocrlf=true clone -q goc ban-sao\ngit -C ban-sao ls-files --eol | awk '{print $1, $2}'\ngrep -c $'\\r' ban-sao/f.sh</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.3 Working tree conversion\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\ni/lf w/crlf\n1\n\nThe index stores normalized LF text. The simulated checkout converts it to CRLF under the clone setting.\n\nKho gốc `goc` lưu `f.sh` dạng LF nên trong index vẫn là `i/lf`. Tuy nhiên, vì không có `.gitattributes`, khi clone với `core.autocrlf=true` (giả lập máy Windows), Git tự đổi tệp trong thư mục làm việc sang CRLF (`w/crlf`), nên `grep -c $'\\r'` đếm được `1` dòng chứa `\\r`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>i/lf w/crlf\n1</pre><p>The index stores normalized LF text. The simulated checkout converts it to CRLF under the clone setting.</p>",
+      "solutionExplanationHtmlVi": "<pre>i/lf w/crlf\n1</pre><p>Kho gốc <code>goc</code> lưu <code>f.sh</code> dạng LF nên trong index vẫn là <code>i/lf</code>. Tuy nhiên, vì không có <code>.gitattributes</code>, khi clone với <code>core.autocrlf=true</code> (giả lập máy Windows), Git tự đổi tệp trong thư mục làm việc sang CRLF (<code>w/crlf</code>), nên <code>grep -c $'\\r'</code> đếm được <code>1</code> dòng chứa <code>\\r</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>i/lf w/lf\n0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>i/lf w/crlf\n1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>i/crlf w/lf\n0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>i/crlf w/crlf\n1</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The index stores normalized LF text. The simulated checkout converts it to CRLF under the clone setting.</p><p><i>VI: Kho gốc <code>goc</code> lưu <code>f.sh</code> dạng LF nên trong index vẫn là <code>i/lf</code>. Tuy nhiên, vì không có <code>.gitattributes</code>, khi clone với <code>core.autocrlf=true</code> (giả lập máy Windows), Git tự đổi tệp trong thư mục làm việc sang CRLF (<code>w/crlf</code>), nên <code>grep -c $'\\r'</code> đếm được <code>1</code> dòng chứa <code>\\r</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.3 Enforce LF with .gitattributes, renormalize, and verify a Windows clone",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "git",
+        "redirection",
+        "globbing"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> Git repository in <code>repo/</code> had four important files committed by a Windows teammate (<code>core.autocrlf=false</code>) with CRLF stored directly in the index (<code>i/crlf</code>), alongside a PowerShell script and an image:</p><ul><li><code>scripts/deploy.sh</code>, <code>scripts/seed.sh</code>, <code>Dockerfile</code>, <code>.env.example</code> (must enforce <code>LF</code>)</li><li><code>win/setup.ps1</code> (PowerShell script, must enforce <code>CRLF</code>)</li><li><code>assets/logo.png</code> (binary image)</li></ul><p>(Local <code>user.name</code> and <code>user.email</code> are already configured in <code>repo/.git/config</code>.)</p><p>Complete these 3 steps:</p><ol><li>Create <code>repo/.gitattributes</code> configuring:<ul><li><code>* text=auto</code></li><li><code>*.sh</code>, <code>Dockerfile</code>, <code>.env*</code> as <code>text eol=lf</code></li><li><code>*.ps1</code> as <code>text eol=crlf</code></li><li><code>*.png</code> as <code>binary</code></li></ul></li><li>Renormalize tracked files in <code>repo/</code> (<code>git add --renormalize .</code>), stage <code>.gitattributes</code>, and commit all changes (working tree must be clean).</li><li>From the current workspace directory, clone <code>repo</code> into <code>may-win</code> simulating a Windows machine:<pre>   git -c core.autocrlf=true clone repo may-win</pre></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Kho Git của nhóm <b>LabFlow</b> nằm trong thư mục <code>repo/</code> đã bị một thành viên dùng Windows (<code>core.autocrlf=false</code>) commit sẵn 4 tệp quan trọng với CRLF nằm thẳng trong lịch sử (<code>i/crlf</code>), kèm một script PowerShell và một tệp ảnh:</p><ul><li><code>scripts/deploy.sh</code>, <code>scripts/seed.sh</code>, <code>Dockerfile</code>, <code>.env.example</code> (cần ép chuẩn <code>LF</code>)</li><li><code>win/setup.ps1</code> (script PowerShell, cần giữ chuẩn <code>CRLF</code>)</li><li><code>assets/logo.png</code> (tệp ảnh nhị phân)</li></ul><p>(Thông tin <code>user.name</code> và <code>user.email</code> đã được cấu hình sẵn cục bộ trong <code>repo/.git/config</code>.)</p><p>Hãy thực hiện đủ 3 bước sau:</p><ol><li>Tạo tệp <code>repo/.gitattributes</code> thiết lập:<ul><li><code>* text=auto</code></li><li><code>*.sh</code>, <code>Dockerfile</code>, <code>.env*</code> dùng <code>text eol=lf</code></li><li><code>*.ps1</code> dùng <code>text eol=crlf</code></li><li><code>*.png</code> là <code>binary</code></li></ul></li><li>Chuẩn hoá lại toàn bộ tệp đang theo dõi trong <code>repo/</code> (<code>git add --renormalize .</code>), thêm <code>.gitattributes</code> và commit thay đổi (không để thay đổi chưa commit).</li><li>Từ thư mục làm việc hiện tại, clone kho <code>repo</code> sang thư mục <code>may-win</code> với cấu hình giả lập máy Windows:<pre>   git -c core.autocrlf=true clone repo may-win</pre></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Define line endings in repository attributes.|||Chỉ thêm `.gitattributes` và commit là chưa đủ: những tệp đã lỡ lưu `i/crlf` trong lịch sử cần chạy `git add --renormalize .` trước khi commit.",
+        "Check both the index and the simulated Windows working tree.|||Kiểm chứng kết quả bằng `git -C repo ls-files --eol`, `git -C repo check-attr -a scripts/deploy.sh` và `git -C may-win ls-files --eol`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-153-enforce-lf-with-gitattributes-renor.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ngit -c init.defaultBranch=main init -q repo\ngit -C repo config user.name \"LabFlow Dev\"\ngit -C repo config user.email \"dev@labflow.local\"\ngit -C repo config core.autocrlf false\n\nmkdir -p repo/scripts repo/win repo/assets\nprintf '#!/bin/bash\\r\\necho \"deploy labflow ok\"\\r\\n' > repo/scripts/deploy.sh\nprintf '#!/bin/bash\\r\\necho \"seed db ok\"\\r\\n' > repo/scripts/seed.sh\nprintf 'FROM alpine:3.20\\r\\nCMD [\"sh\"]\\r\\n' > repo/Dockerfile\nprintf 'PORT=3000\\r\\nDB_HOST=db\\r\\n' > repo/.env.example\nprintf 'Write-Host \"Windows setup\"\\r\\n' > repo/win/setup.ps1\nprintf '\\211PNG\\r\\n\\032\\n\\000\\000\\000\\rIHDR' > repo/assets/logo.png\n\ngit -C repo add .\ngit -C repo commit -qm \"Initial commit from Windows\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-153-enforce-lf-with-gitattributes-renor.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f repo/.gitattributes ]; then\n  echo \"Chưa tạo tệp repo/.gitattributes.\"\n  exit 1\nfi\nif [ -n \"$(git -C repo status --porcelain)\" ]; then\n  echo \"Kho repo vẫn còn thay đổi chưa được commit.\"\n  exit 1\nfi\n\nfor f in scripts/deploy.sh scripts/seed.sh Dockerfile .env.example; do\n  attr=$(git -C repo check-attr eol -- \"$f\")\n  case \"$attr\" in\n    *\": lf\") ;;\n    *)\n      echo \"Quy tắc .gitattributes chưa áp dụng eol=lf cho $f.\"\n      exit 1\n      ;;\n  esac\n  idx_eol=$(git -C repo ls-files --eol -- \"$f\" | awk '{print $1}')\n  if [ \"$idx_eol\" != \"i/lf\" ]; then\n    echo \"Tệp $f trong kho repo vẫn chưa được chuẩn hoá về i/lf (kiểm tra bước git add --renormalize .).\"\n    exit 1\n  fi\ndone\n\nps_attr=$(git -C repo check-attr eol -- win/setup.ps1)\ncase \"$ps_attr\" in\n  *\": crlf\") ;;\n  *)\n    echo \"Quy tắc .gitattributes chưa áp dụng eol=crlf cho win/setup.ps1.\"\n    exit 1\n    ;;\nesac\n\npng_attr=$(git -C repo check-attr text -- assets/logo.png)\ncase \"$png_attr\" in\n  *\": unset\") ;;\n  *)\n    echo \"Quy tắc .gitattributes chưa đánh dấu binary cho tệp *.png.\"\n    exit 1\n    ;;\nesac\n\nif [ ! -d may-win/.git ]; then\n  echo \"Chưa clone kho repo sang thư mục may-win.\"\n  exit 1\nfi\nif [ \"$(git -C repo rev-parse HEAD)\" != \"$(git -C may-win rev-parse HEAD)\" ]; then\n  echo \"Thư mục may-win chưa được clone từ commit mới nhất của repo.\"\n  exit 1\nfi\n\nfor f in scripts/deploy.sh scripts/seed.sh Dockerfile .env.example; do\n  if LC_ALL=C grep -q $'\\r' \"may-win/$f\"; then\n    echo \"Trong bản clone may-win, tệp $f vẫn còn ký tự CRLF (\\\\r).\"\n    exit 1\n  fi\ndone\n\nout=$(bash may-win/scripts/deploy.sh 2>&1)\nif [ \"$out\" != \"deploy labflow ok\" ]; then\n  echo \"Chạy may-win/scripts/deploy.sh không ra kết quả mong đợi.\"\n  exit 1\nfi\nif ! LC_ALL=C grep -q $'\\r' may-win/win/setup.ps1; then\n  echo \"Tệp may-win/win/setup.ps1 phải giữ xuống dòng kiểu CRLF.\"\n  exit 1\nfi\nif ! cmp -s repo/assets/logo.png may-win/assets/logo.png; then\n  echo \"Tệp ảnh may-win/assets/logo.png bị biến đổi.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Tạo tệp .gitattributes ở gốc kho để áp dụng chung cho cả nhóm\ncat > repo/.gitattributes <<'EOF'\n* text=auto\n*.sh text eol=lf\nDockerfile text eol=lf\n.env* text eol=lf\n*.ps1 text eol=crlf\n*.png binary\nEOF\n\n# 2. Chuẩn hoá lại tệp đang bị i/crlf trong index và commit\ngit -C repo add .gitattributes\ngit -C repo add --renormalize .\ngit -C repo commit -qm \"Enforce line endings via .gitattributes\"\n\n# 3. Clone giả lập máy Windows để chứng minh .gitattributes thắng core.autocrlf=true\ngit -c core.autocrlf=true clone -q repo may-win\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Renormalization applies the rules to tracked text. Explicit eol settings control checkout behavior for the selected files.</p><pre>cat &gt; repo/.gitattributes &lt;&lt;'EOF'\n* text=auto\n*.sh text eol=lf\nDockerfile text eol=lf\n.env* text eol=lf\n*.ps1 text eol=crlf\n*.png binary\nEOF\n\ngit -C repo add .gitattributes\ngit -C repo add --renormalize .\ngit -C repo commit -qm \"Enforce line endings via .gitattributes\"\n\ngit -c core.autocrlf=true clone -q repo may-win</pre>",
+      "solutionExplanationHtmlVi": "<p><code>core.autocrlf</code> chỉ là cấu hình riêng của từng máy, nên một người quên bật vẫn có thể đẩy CRLF vào kho. <code>.gitattributes</code> nằm ngay trong kho nên ghi đè cấu hình từng máy, còn <code>git add --renormalize .</code> ép Git chuyển các tệp đã lỡ commit dạng <code>i/crlf</code> về <code>i/lf</code> để mọi bản clone sau đó trên Windows đều lấy về <code>w/lf</code>.</p><pre># 1. Tạo tệp .gitattributes ở gốc kho để áp dụng chung cho cả nhóm\ncat &gt; repo/.gitattributes &lt;&lt;'EOF'\n* text=auto\n*.sh text eol=lf\nDockerfile text eol=lf\n.env* text eol=lf\n*.ps1 text eol=crlf\n*.png binary\nEOF\n\n# 2. Chuẩn hoá lại tệp đang bị i/crlf trong index và commit\ngit -C repo add .gitattributes\ngit -C repo add --renormalize .\ngit -C repo commit -qm \"Enforce line endings via .gitattributes\"\n\n# 3. Clone giả lập máy Windows để chứng minh .gitattributes thắng core.autocrlf=true\ngit -c core.autocrlf=true clone -q repo may-win</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.3 Build a cross-platform pre-deploy CRLF, .gitattributes, and WSL PATH gate",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "shift"
+      ],
+      "prerequisites": [
+        "lnx-15-3-windows-wsl2"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web operations team works across Windows (WSL2), macOS, and Linux. Before pushing or deploying, everyone runs a shared gate script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) with the usage:</p><pre>./bai.sh [--fix] &lt;project_dir&gt;</pre><p>Requirements for <code>bai.sh</code>:</p><ol><li><b>Arguments</b>: if <code>&lt;project_dir&gt;</code> is missing, an unknown flag is given, or <code>&lt;project_dir&gt;</code> is not an existing directory, print an error to <code>stderr</code> and exit non-zero.</li><li><b>WSL PATH warning</b>: if the <code>PATH</code> environment variable contains any entry starting with <code>/mnt/</code> (caused by <code>appendWindowsPath=true</code> in WSL2), print:<pre>   WARN_WIN_PATH</pre><br>(Warning only — does not cause a non-zero exit if all other checks pass.)</li><li><b>Scan CRLF-sensitive files</b>: recursively find all regular files under <code>&lt;project_dir&gt;</code> (skipping <code>.git</code> if present) matching <code>*.sh</code> or <code>.env*</code> (e.g., <code>.env</code>, <code>.env.example</code>, <code>.env.prod</code>). Ignore other files (<code>.png</code>, <code>.ps1</code>, <code>.md</code>, etc.).<ul><li>Use relative paths inside <code>&lt;project_dir&gt;</code> (e.g., <code>scripts/deploy.sh</code>, without leading <code>./</code>), sorted in <code>LC_ALL=C</code> order.</li><li>For each file containing <code>\\r</code>:<ul><li>Without <code>--fix</code>: print <code>CRLF: &lt;relative_path&gt;</code>.</li><li>With <code>--fix</code>: strip all <code>\\r</code> from the file (<b>preserving its <code>+x</code> executable permission</b> if set, and without creating temp files in <code>/tmp</code>), then print <code>FIXED: &lt;relative_path&gt;</code>.</li></ul></li></ul></li><li><b>Check <code>.gitattributes</code></b>: <code>&lt;project_dir&gt;/.gitattributes</code> must exist and contain at least one non-comment (<code>#</code>) line with both <code>*.sh</code> and <code>eol=lf</code>. Otherwise print:<pre>   MISSING_GITATTRIBUTES</pre></li><li><b>Exit code</b>:<ul><li>Without <code>--fix</code>: exit <code>0</code> if no <code>CRLF:</code> findings and no <code>MISSING_GITATTRIBUTES</code>; otherwise exit <code>1</code>.</li><li>With <code>--fix</code>: exit <code>0</code> if no <code>MISSING_GITATTRIBUTES</code>; otherwise exit <code>1</code>.</li></ul></li><li>Safely handle directory/file names with spaces and empty directories.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đội vận hành máy chủ web có thành viên dùng cả Windows (WSL2), macOS và Linux. Trước khi đẩy mã hoặc triển khai, cả nhóm cần chạy một script kiểm tra chung <code>bai.sh</code> (cấp quyền thực thi <code>chmod +x bai.sh</code>) theo cú pháp:</p><pre>./bai.sh [--fix] &lt;thu_muc_du_an&gt;</pre><p>Yêu cầu hoạt động của <code>bai.sh</code>:</p><ol><li><b>Tham số</b>: nếu thiếu <code>&lt;thu_muc_du_an&gt;</code>, truyền sai cờ, hoặc <code>&lt;thu_muc_du_an&gt;</code> không phải thư mục tồn tại -&gt; in lỗi ra <code>stderr</code> và thoát mã khác 0.</li><li><b>Cảnh báo WSL PATH</b>: nếu biến môi trường <code>PATH</code> có mục nào bắt đầu bằng <code>/mnt/</code> (dấu hiệu <code>appendWindowsPath=true</code> trong WSL2), in dòng:<pre>   WARN_WIN_PATH</pre><br>(Đây chỉ là cảnh báo, không tự làm script thoát lỗi nếu mọi mục khác đều đạt.)</li><li><b>Quét tệp nhạy cảm với CRLF</b>: tìm đệ quy mọi tệp thường trong <code>&lt;thu_muc_du_an&gt;</code> (bỏ qua thư mục <code>.git</code> nếu có) có tên khớp <code>*.sh</code> hoặc <code>.env*</code> (như <code>.env</code>, <code>.env.example</code>, <code>.env.prod</code>). Không đụng tới các tệp khác (<code>.png</code>, <code>.ps1</code>, <code>.md</code>...).<ul><li>Lấy đường dẫn tương đối bên trong <code>&lt;thu_muc_du_an&gt;</code> (ví dụ <code>scripts/deploy.sh</code>, không có <code>./</code> ở đầu) và sắp xếp theo bảng chữ cái (<code>LC_ALL=C</code>).</li><li>Với mỗi tệp có chứa <code>\\r</code>:<ul><li>Khi <b>không</b> có <code>--fix</code>: in <code>CRLF: &lt;duong_dan_tuong_doi&gt;</code>.</li><li>Khi <b>có</b> <code>--fix</code>: xoá hết <code>\\r</code> trong tệp đó (phải <b>giữ nguyên quyền thực thi <code>+x</code></b> nếu tệp đang có, và không tạo tệp tạm ở <code>/tmp</code>), rồi in <code>FIXED: &lt;duong_dan_tuong_doi&gt;</code>.</li></ul></li></ul></li><li><b>Kiểm tra <code>.gitattributes</code></b>: tệp <code>&lt;thu_muc_du_an&gt;/.gitattributes</code> phải tồn tại và có ít nhất một dòng không phải chú thích (<code>#</code>) chứa cả <code>*.sh</code> lẫn <code>eol=lf</code>. Nếu thiếu, in dòng:<pre>   MISSING_GITATTRIBUTES</pre></li><li><b>Mã thoát</b>:<ul><li>Không có <code>--fix</code>: thoát <code>0</code> nếu không có lỗi <code>CRLF:</code> nào và không có <code>MISSING_GITATTRIBUTES</code>; ngược lại thoát <code>1</code>.</li><li>Có <code>--fix</code>: thoát <code>0</code> nếu không có <code>MISSING_GITATTRIBUTES</code>; ngược lại thoát <code>1</code>.</li></ul></li><li>Chạy đúng với đường dẫn hoặc tên tệp chứa dấu cách và thư mục rỗng.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Handle the optional fix flag separately.|||Để giữ nguyên quyền thực thi `+x` khi sửa tệp bằng `tr -d '\\r'` mà không cần cờ phụ thuộc hệ điều hành, hãy ghi ra tệp tạm ngay cạnh tệp gốc rồi chép nội dung đè ngược lại bằng `cat \"$tmp\" > \"$full\"` thay vì `mv`.",
+        "Inspect PATH components and prune the Git directory during the file scan.|||Kiểm tra `PATH` bằng `case \":$PATH:\" in *:/mnt/*) ... ;; esac`, và dùng `find . -path './.git' -prune -o -type f \\( -name '*.sh' -o -name '.env*' \\) -print` kèm `while IFS= read -r` để an toàn với dấu cách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-153-build-a-cross-platform-pre-deploy-c.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p sample_app/scripts sample_app/assets\nprintf '#!/bin/bash\\r\\necho \"start web\"\\r\\n' > sample_app/scripts/start.sh\nchmod +x sample_app/scripts/start.sh\nprintf 'PORT=8080\\r\\n' > sample_app/.env.example\nprintf '\\211PNG\\r\\n\\032\\n\\000\\000\\000\\rIHDR' > sample_app/assets/icon.png\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-153-build-a-cross-platform-pre-deploy-c.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x bai.sh).\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp_b6' EXIT\n\n# Tạo PATH sạch không chứa /mnt/ phòng trường hợp máy chấm đang chạy trên WSL2\nclean_path=\"\"\nold_ifs=\"$IFS\"\nIFS=':'\nfor p in $PATH; do\n  case \"$p\" in\n    /mnt/*|\"\") ;;\n    *) clean_path=\"${clean_path:+$clean_path:}$p\" ;;\n  esac\ndone\nIFS=\"$old_ifs\"\n\n# 1. Kiểm tra tham số sai / thư mục không tồn tại\nif PATH=\"$clean_path\" ./bai.sh >/dev/null 2>&1; then\n  echo \"Script phải thoát mã khác 0 khi thiếu tham số thư mục.\"\n  exit 1\nfi\nif PATH=\"$clean_path\" ./bai.sh .kiem_tmp_b6/khong-ton-tai >/dev/null 2>&1; then\n  echo \"Script phải thoát mã khác 0 khi thư mục không tồn tại.\"\n  exit 1\nfi\nif PATH=\"$clean_path\" ./bai.sh --sai-co sample_app >/dev/null 2>&1; then\n  echo \"Script phải thoát mã khác 0 khi nhận cờ không hợp lệ.\"\n  exit 1\nfi\n\n# 2. Bộ dữ liệu có dấu cách, tệp .git, ảnh PNG và PATH lẫn /mnt/c\nproj=\".kiem_tmp_b6/du an web\"\nmkdir -p \"$proj/scripts\" \"$proj/assets\" \"$proj/.git/hooks\"\nprintf '#!/bin/bash\\r\\necho \"deploy ok\"\\r\\n' > \"$proj/scripts/deploy app.sh\"\nchmod +x \"$proj/scripts/deploy app.sh\"\nprintf '#!/bin/bash\\necho \"clean\"\\n' > \"$proj/scripts/ok.sh\"\nprintf 'PORT=3000\\r\\n' > \"$proj/.env.prod\"\nprintf '\\211PNG\\r\\n\\032\\n\\000\\000\\000\\rIHDR' > \"$proj/assets/banner.png\"\ncp \"$proj/assets/banner.png\" .kiem_tmp_b6/banner.orig.png\nprintf '#!/bin/bash\\r\\necho \"ignored\"\\r\\n' > \"$proj/.git/hooks/pre-commit.sh\"\n\nout1=$(PATH=\"/mnt/c/Windows/System32:$clean_path\" ./bai.sh \"$proj\")\nrc1=$?\nif [ \"$rc1\" -ne 1 ]; then\n  echo \"Khi phát hiện CRLF hoặc thiếu .gitattributes, bai.sh phải thoát mã 1.\"\n  exit 1\nfi\nlines1=$(printf '%s\\n' \"$out1\" | wc -l | tr -d ' ')\nif [ \"$lines1\" -ne 4 ]; then\n  echo \"Số dòng báo cáo ở chế độ kiểm tra chưa đúng (kiểm tra việc bỏ qua .git và tệp không phải .sh/.env*).\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$out1\" | grep -qx 'WARN_WIN_PATH'; then\n  echo \"Chưa in WARN_WIN_PATH khi PATH có đường dẫn bắt đầu bằng /mnt/.\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$out1\" | grep -qx 'CRLF: \\.env\\.prod' || ! printf '%s\\n' \"$out1\" | grep -qx 'CRLF: scripts/deploy app\\.sh'; then\n  echo \"Chưa báo đúng các tệp CRLF (kiểm tra đường dẫn tương đối và tên tệp có dấu cách).\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$out1\" | grep -qx 'MISSING_GITATTRIBUTES'; then\n  echo \"Chưa báo MISSING_GITATTRIBUTES khi thiếu tệp .gitattributes.\"\n  exit 1\nfi\ncrlf_only=$(printf '%s\\n' \"$out1\" | grep '^CRLF: ')\nexp_crlf=$(printf 'CRLF: .env.prod\\nCRLF: scripts/deploy app.sh')\nif [ \"$crlf_only\" != \"$exp_crlf\" ]; then\n  echo \"Danh sách các dòng CRLF chưa được sắp xếp theo thứ tự bảng chữ cái.\"\n  exit 1\nfi\n\n# 3. Chạy --fix trên bộ dữ liệu trên\nout2=$(PATH=\"$clean_path\" ./bai.sh --fix \"$proj\")\nrc2=$?\nif [ \"$rc2\" -ne 1 ]; then\n  echo \"Chạy --fix khi vẫn thiếu .gitattributes phải thoát mã 1.\"\n  exit 1\nfi\nif printf '%s\\n' \"$out2\" | grep -qx 'WARN_WIN_PATH'; then\n  echo \"Không được in WARN_WIN_PATH khi PATH không chứa /mnt/.\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$out2\" | grep -qx 'FIXED: \\.env\\.prod' || ! printf '%s\\n' \"$out2\" | grep -qx 'FIXED: scripts/deploy app\\.sh'; then\n  echo \"Chế độ --fix chưa in đúng các dòng FIXED: cho tệp đã sửa.\"\n  exit 1\nfi\nif LC_ALL=C grep -q $'\\r' \"$proj/.env.prod\" || LC_ALL=C grep -q $'\\r' \"$proj/scripts/deploy app.sh\"; then\n  echo \"Sau khi chạy --fix, tệp vẫn còn ký tự \\\\r.\"\n  exit 1\nfi\nif [ ! -x \"$proj/scripts/deploy app.sh\" ]; then\n  echo \"Chế độ --fix đã làm mất quyền thực thi (+x) của script.\"\n  exit 1\nfi\nif ! cmp -s .kiem_tmp_b6/banner.orig.png \"$proj/assets/banner.png\"; then\n  echo \"Chế độ --fix đã làm hỏng tệp ảnh nhị phân.\"\n  exit 1\nfi\n\n# 4. Bổ sung .gitattributes hợp lệ và kiểm tra thoát 0 (kể cả khi chỉ có WARN_WIN_PATH)\nprintf '# rules\\n*.sh text eol=lf\\n' > \"$proj/.gitattributes\"\nout3=$(PATH=\"$clean_path\" ./bai.sh \"$proj\")\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ -n \"$out3\" ]; then\n  echo \"Dự án đã sạch và đủ .gitattributes phải thoát mã 0 và không in lỗi.\"\n  exit 1\nfi\nout4=$(PATH=\"/mnt/c/Windows/System32:$clean_path\" ./bai.sh \"$proj\")\nrc4=$?\nif [ \"$rc4\" -ne 0 ] || [ \"$out4\" != \"WARN_WIN_PATH\" ]; then\n  echo \"Cảnh báo WARN_WIN_PATH không được làm bai.sh thoát lỗi khi dự án đã sạch.\"\n  exit 1\nfi\n\n# 5. Bộ dữ liệu 2: thư mục rỗng chỉ có .gitattributes hợp lệ\nmkdir -p .kiem_tmp_b6/rong\nprintf '*.sh text eol=lf\\n' > .kiem_tmp_b6/rong/.gitattributes\nout5=$(PATH=\"$clean_path\" ./bai.sh .kiem_tmp_b6/rong)\nrc5=$?\nif [ \"$rc5\" -ne 0 ] || [ -n \"$out5\" ]; then\n  echo \"Script chưa xử lý đúng thư mục rỗng có .gitattributes hợp lệ.\"\n  exit 1\nfi\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nfix=0\nif [ \"$#\" -ge 1 ] && [ \"$1\" = \"--fix\" ]; then\n  fix=1\n  shift\nfi\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 [--fix] <thu_muc_du_an>\" >&2\n  exit 2\nfi\n\ndir=\"$1\"\nhas_error=0\n\n# 1. Cảnh báo nếu PATH bị rò rỉ đường dẫn Windows /mnt/\ncase \":$PATH:\" in\n  *:/mnt/*) echo \"WARN_WIN_PATH\" ;;\nesac\n\n# 2. Quét đệ quy *.sh và .env*, bỏ qua .git, lưu danh sách tạm trong thư mục hiện tại\nlist_tmp=\".bai_list.$$\"\ntrap 'rm -f \"$list_tmp\"' EXIT\n\n(\n  cd \"$dir\"\n  find . -path './.git' -prune -o -type f \\( -name '*.sh' -o -name '.env*' \\) -print\n) | sed 's|^\\./||' | LC_ALL=C sort > \"$list_tmp\"\n\nwhile IFS= read -r rel; do\n  [ -z \"$rel\" ] && continue\n  full=\"$dir/$rel\"\n  if LC_ALL=C grep -q $'\\r' \"$full\"; then\n    if [ \"$fix\" -eq 1 ]; then\n      tmp_f=\"${full}.lf_tmp.$$\"\n      tr -d '\\r' < \"$full\" > \"$tmp_f\"\n      # Ghi đè nội dung vào tệp cũ thay vì mv để bảo toàn quyền thực thi (+x)\n      cat \"$tmp_f\" > \"$full\"\n      rm -f \"$tmp_f\"\n      echo \"FIXED: $rel\"\n    else\n      echo \"CRLF: $rel\"\n      has_error=1\n    fi\n  fi\ndone < \"$list_tmp\"\n\n# 3. Kiểm tra quy tắc *.sh với eol=lf trong .gitattributes (bỏ qua dòng chú thích)\nga=\"$dir/.gitattributes\"\nif [ ! -f \"$ga\" ] || ! awk '!/^[[:space:]]*#/ && /\\*\\.sh/ && /eol=lf/ { ok=1 } END { exit !ok }' \"$ga\"; then\n  echo \"MISSING_GITATTRIBUTES\"\n  has_error=1\nfi\n\nexit \"$has_error\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The gate detects Windows paths and inconsistent line endings. Keeping preview and repair separate avoids unexpected edits.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -euo pipefail\n\nfix=0\nif [ \"$#\" -ge 1 ] &amp;&amp; [ \"$1\" = \"--fix\" ]; then\n  fix=1\n  shift\nfi\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 [--fix] &lt;thu_muc_du_an&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ndir=\"$1\"\nhas_error=0\n\ncase \":$PATH:\" in\n  *:/mnt/*) echo \"WARN_WIN_PATH\" ;;\nesac\n\nlist_tmp=\".bai_list.$$\"\ntrap 'rm -f \"$list_tmp\"' EXIT\n\n(\n  cd \"$dir\"\n  find . -path './.git' -prune -o -type f \\( -name '*.sh' -o -name '.env*' \\) -print\n) | sed 's|^\\./||' | LC_ALL=C sort &gt; \"$list_tmp\"\n\nwhile IFS= read -r rel; do\n  [ -z \"$rel\" ] &amp;&amp; continue\n  full=\"$dir/$rel\"\n  if LC_ALL=C grep -q $'\\r' \"$full\"; then\n    if [ \"$fix\" -eq 1 ]; then\n      tmp_f=\"${full}.lf_tmp.$$\"\n      tr -d '\\r' &lt; \"$full\" &gt; \"$tmp_f\"\n      # Ghi đè nội dung vào tệp cũ thay vì mv để bảo toàn quyền thực thi (+x)\n      cat \"$tmp_f\" &gt; \"$full\"\n      rm -f \"$tmp_f\"\n      echo \"FIXED: $rel\"\n    else\n      echo \"CRLF: $rel\"\n      has_error=1\n    fi\n  fi\ndone &lt; \"$list_tmp\"\n\nga=\"$dir/.gitattributes\"\nif [ ! -f \"$ga\" ] || ! awk '!/^[[:space:]]*#/ &amp;&amp; /\\*\\.sh/ &amp;&amp; /eol=lf/ { ok=1 } END { exit !ok }' \"$ga\"; then\n  echo \"MISSING_GITATTRIBUTES\"\n  has_error=1\nfi\n\nexit \"$has_error\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script gộp các tuyến phòng thủ thực tế cho nhóm đa nền tảng: cảnh báo rò rỉ <code>/mnt/</code> trong <code>PATH</code> của WSL2, quét CRLF an toàn với tên tệp có dấu cách (bỏ qua <code>.git</code> và tệp nhị phân), sửa tại chỗ bằng <code>cat \"$tmp\" &gt; \"$full\"</code> để không làm rơi bit thực thi <code>+x</code>, và buộc dự án phải có quy tắc <code>*.sh</code> dùng <code>eol=lf</code> trong <code>.gitattributes</code>.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\n\nfix=0\nif [ \"$#\" -ge 1 ] &amp;&amp; [ \"$1\" = \"--fix\" ]; then\n  fix=1\n  shift\nfi\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 [--fix] &lt;thu_muc_du_an&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ndir=\"$1\"\nhas_error=0\n\n# 1. Cảnh báo nếu PATH bị rò rỉ đường dẫn Windows /mnt/\ncase \":$PATH:\" in\n  *:/mnt/*) echo \"WARN_WIN_PATH\" ;;\nesac\n\n# 2. Quét đệ quy *.sh và .env*, bỏ qua .git, lưu danh sách tạm trong thư mục hiện tại\nlist_tmp=\".bai_list.$$\"\ntrap 'rm -f \"$list_tmp\"' EXIT\n\n(\n  cd \"$dir\"\n  find . -path './.git' -prune -o -type f \\( -name '*.sh' -o -name '.env*' \\) -print\n) | sed 's|^\\./||' | LC_ALL=C sort &gt; \"$list_tmp\"\n\nwhile IFS= read -r rel; do\n  [ -z \"$rel\" ] &amp;&amp; continue\n  full=\"$dir/$rel\"\n  if LC_ALL=C grep -q $'\\r' \"$full\"; then\n    if [ \"$fix\" -eq 1 ]; then\n      tmp_f=\"${full}.lf_tmp.$$\"\n      tr -d '\\r' &lt; \"$full\" &gt; \"$tmp_f\"\n      # Ghi đè nội dung vào tệp cũ thay vì mv để bảo toàn quyền thực thi (+x)\n      cat \"$tmp_f\" &gt; \"$full\"\n      rm -f \"$tmp_f\"\n      echo \"FIXED: $rel\"\n    else\n      echo \"CRLF: $rel\"\n      has_error=1\n    fi\n  fi\ndone &lt; \"$list_tmp\"\n\n# 3. Kiểm tra quy tắc *.sh với eol=lf trong .gitattributes (bỏ qua dòng chú thích)\nga=\"$dir/.gitattributes\"\nif [ ! -f \"$ga\" ] || ! awk '!/^[[:space:]]*#/ &amp;&amp; /\\*\\.sh/ &amp;&amp; /eol=lf/ { ok=1 } END { exit !ok }' \"$ga\"; then\n  echo \"MISSING_GITATTRIBUTES\"\n  has_error=1\nfi\n\nexit \"$has_error\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

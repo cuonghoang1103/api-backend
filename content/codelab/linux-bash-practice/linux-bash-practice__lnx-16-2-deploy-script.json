@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-16-2-deploy-script",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-16-2-deploy-script"
+  },
+  "exercises": [
+    {
+      "title": "Linux 16.2 Updating a release symlink",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "ln",
+        "readlink",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p r1 r2\nln -s r1 cur\nln -sf r2 cur\nreadlink cur\nls r1</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p r1 r2\nln -s r1 cur\nln -sf r2 cur\nreadlink cur\nls r1</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.2 Updating a release symlink\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print to the terminal?Đoạn lệnh sau in ra gì trên terminal?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nr1\nr2\n\nThe existing link points to a directory. Without -n the command places a new link inside that directory.\n\nVì `cur` đang là symlink trỏ tới thư mục `r1`, lệnh `ln -sf r2 cur` **thiếu cờ `-n`** sẽ đi theo `cur` vào bên trong `r1` và tạo một symlink `r1/r2 -> r2`, còn chính `cur` vẫn trỏ tới `r1`. Do đó `readlink cur` in `r1` và `ls r1` in `r2`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>r1\nr2</pre><p>The existing link points to a directory. Without -n the command places a new link inside that directory.</p>",
+      "solutionExplanationHtmlVi": "<pre>r1\nr2</pre><p>Vì <code>cur</code> đang là symlink trỏ tới thư mục <code>r1</code>, lệnh <code>ln -sf r2 cur</code> <b>thiếu cờ <code>-n</code></b> sẽ đi theo <code>cur</code> vào bên trong <code>r1</code> và tạo một symlink <code>r1/r2 -&gt; r2</code>, còn chính <code>cur</code> vẫn trỏ tới <code>r1</code>. Do đó <code>readlink cur</code> in <code>r1</code> và <code>ls r1</code> in <code>r2</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print to the terminal?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì trên terminal?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>r1\nr2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>r2\nr2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>r1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>r2</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The existing link points to a directory. Without -n the command places a new link inside that directory.</p><p><i>VI: Vì <code>cur</code> đang là symlink trỏ tới thư mục <code>r1</code>, lệnh <code>ln -sf r2 cur</code> <b>thiếu cờ <code>-n</code></b> sẽ đi theo <code>cur</code> vào bên trong <code>r1</code> và tạo một symlink <code>r1/r2 -&gt; r2</code>, còn chính <code>cur</code> vẫn trỏ tới <code>r1</code>. Do đó <code>readlink cur</code> in <code>r1</code> và <code>ls r1</code> in <code>r2</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.2 Repoint the current symlink to a new release",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "ln",
+        "links",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>datlich</code> booking server stores each release in its own directory under <code>releases/</code>, while <code>current</code> is a symbolic link pointing to the active release.</p><p>Right now <code>current</code> points to <code>releases/20240101-100500</code> (version <code>1.1.0</code>). Run <b>one command</b> to repoint <code>current</code> to <code>releases/20240101-101000</code> (version <code>1.2.0</code>) without modifying the contents of any directory inside <code>releases/</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ đặt lịch <code>datlich</code> lưu mỗi bản phát hành trong một thư mục riêng dưới <code>releases/</code>, còn <code>current</code> là liên kết tượng trưng (symlink) trỏ tới bản đang chạy.</p><p>Hiện tại <code>current</code> đang trỏ tới <code>releases/20240101-100500</code> (bản <code>1.1.0</code>). Hãy chạy <b>một lệnh</b> để đổi <code>current</code> sang trỏ tới <code>releases/20240101-101000</code> (bản <code>1.2.0</code>) mà không làm thay đổi nội dung bên trong bất kỳ thư mục nào của <code>releases/</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use a relative symlink target.|||Dùng lệnh `ln` với cờ `-s` (tạo symlink) và `-f` (ghi đè đích cũ), nhưng nhớ thêm cờ ngăn `ln` đi vào trong thư mục mà `current` đang trỏ tới.",
+        "Prevent following the existing directory link.|||Cờ `-n` (trên cả Linux và macOS) bảo `ln` coi symlink đích như một tệp thường thay vì thư mục: `ln -sfn <đích> current`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-162-repoint-the-current-symlink-to-a-ne.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p releases/20240101-100000 releases/20240101-100500 releases/20240101-101000\nprintf '1.0.0\\n' > releases/20240101-100000/VERSION\nprintf '1.1.0\\n' > releases/20240101-100500/VERSION\nprintf '1.2.0\\n' > releases/20240101-101000/VERSION\nln -s releases/20240101-100500 current\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-162-repoint-the-current-symlink-to-a-ne.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -L current ]; then\n  echo \"current phải là liên kết tượng trưng (symlink), không phải thư mục hay tệp thường.\"\n  err=1\nelse\n  if [ ! -d current ]; then\n    echo \"Liên kết current đang trỏ tới đích không tồn tại hoặc không phải thư mục.\"\n    err=1\n  else\n    actual=$(cd current && pwd -P)\n    expected=$(cd releases/20240101-101000 && pwd -P)\n    if [ \"$actual\" != \"$expected\" ]; then\n      echo \"current chưa trỏ đúng tới thư mục bản phát hành 1.2.0.\"\n      err=1\n    fi\n  fi\nfi\nif [ -e releases/20240101-100500/20240101-101000 ] || [ -L releases/20240101-100500/20240101-101000 ]; then\n  echo \"Phát hiện liên kết bị tạo lồng bên trong thư mục bản cũ (thiếu cờ không đi theo symlink đích).\"\n  err=1\nfi\nif [ ! -f releases/20240101-100500/VERSION ] || [ ! -f releases/20240101-101000/VERSION ]; then\n  echo \"Nội dung thư mục trong releases/ đã bị sửa hoặc xoá.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -s tạo symlink, -f thay thế đích cũ, -n không đi vào thư mục mà current đang trỏ tới\nln -sfn releases/20240101-101000 current\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The replacement must update current itself. Following it would create a link inside the old release.</p><pre>ln -sfn releases/20240101-101000 current</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi <code>current</code> là symlink trỏ tới một thư mục, lệnh <code>ln -sf</code> không có <code>-n</code> sẽ đi theo <code>current</code> vào thư mục cũ rồi tạo một symlink lồng bên trong đó, trong khi bản thân <code>current</code> không hề đổi. Thêm <code>-n</code> giúp thay thế chính mũi tên <code>current</code>. Trên máy chủ Linux triển khai thật (đặc biệt Alpine/BusyBox), người ta còn tạo symlink tạm <code>.current.moi</code> rồi dùng <code>mv -T .current.moi current</code> để bảo đảm thao tác đổi mũi tên là nguyên tử (atomic).</p><pre># -s tạo symlink, -f thay thế đích cũ, -n không đi vào thư mục mà current đang trỏ tới\nln -sfn releases/20240101-101000 current</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.2 Cleanup after failure",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "mkdir",
+        "trap",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>bash -c '\n  TAM=tam_1; mkdir -p \"$TAM\"\n  trap \"rm -rf $TAM; echo don\" EXIT\n  exit 2; mv \"$TAM\" rel_1\n' || echo \"ma:$?\"\n[ -d tam_1 ] &amp;&amp; echo \"con\" || echo \"sach\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>bash -c '\n  TAM=tam_1; mkdir -p \"$TAM\"\n  trap \"rm -rf $TAM; echo don\" EXIT\n  exit 2; mv \"$TAM\" rel_1\n' || echo \"ma:$?\"\n[ -d tam_1 ] &amp;&amp; echo \"con\" || echo \"sach\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.2 Cleanup after failure\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print to the terminal?Đoạn lệnh sau in ra gì trên terminal?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ndon\nma:2\nsach\n\nThe explicit exit prevents the move. The exit handler removes the temporary directory and the parent sees status two.\n\nKhi `exit 2` chạy bên trong tiến trình bash con, `trap ... EXIT` luôn được thực thi trước khi tiến trình kết thúc: nó xoá `tam_1` và in `don`, nhưng **không ghi đè** mã thoát `2` (trừ khi tự gọi `exit` khác). Vì thế sau đó nhánh `||` in `ma:2`, và kiểm tra cuối cùng thấy `tam_1` đã bị xoá nên in `sach`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>don\nma:2\nsach</pre><p>The explicit exit prevents the move. The exit handler removes the temporary directory and the parent sees status two.</p>",
+      "solutionExplanationHtmlVi": "<pre>don\nma:2\nsach</pre><p>Khi <code>exit 2</code> chạy bên trong tiến trình bash con, <code>trap ... EXIT</code> luôn được thực thi trước khi tiến trình kết thúc: nó xoá <code>tam_1</code> và in <code>don</code>, nhưng <b>không ghi đè</b> mã thoát <code>2</code> (trừ khi tự gọi <code>exit</code> khác). Vì thế sau đó nhánh <code>||</code> in <code>ma:2</code>, và kiểm tra cuối cùng thấy <code>tam_1</code> đã bị xoá nên in <code>sach</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print to the terminal?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì trên terminal?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>don\nma:2\nsach</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>don\nsach</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>ma:2\ncon</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>ma:2\ndon\nsach</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The explicit exit prevents the move. The exit handler removes the temporary directory and the parent sees status two.</p><p><i>VI: Khi <code>exit 2</code> chạy bên trong tiến trình bash con, <code>trap ... EXIT</code> luôn được thực thi trước khi tiến trình kết thúc: nó xoá <code>tam_1</code> và in <code>don</code>, nhưng <b>không ghi đè</b> mã thoát <code>2</code> (trừ khi tự gọi <code>exit</code> khác). Vì thế sau đó nhánh <code>||</code> in <code>ma:2</code>, và kiểm tra cuối cùng thấy <code>tam_1</code> đã bị xoá nên in <code>sach</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.2 Filter logs for a failed deploy and StartLimitBurst lockout",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A new release of the order server (<code>donhang</code>) crashed on startup, and even the rollback restart was refused by systemd after hitting <code>StartLimitBurst</code>. The file <code>journal.log</code> in the current directory contains output from <code>journalctl -u donhang -o short-iso</code>.</p><p>Run <b>one command</b> to extract all lines from <code>journal.log</code> containing either <code>KeyError</code> <b>or</b> <code>Start request repeated too quickly</code> (preserving original order) and save them to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bản phát hành mới của máy chủ đơn hàng (<code>donhang</code>) bị chết ngay khi khởi động, thậm chí lệnh quay lui cũng bị systemd từ chối chạy lại vì chạm ngưỡng <code>StartLimitBurst</code>. Tệp <code>journal.log</code> trong thư mục hiện tại là nhật ký trích từ <code>journalctl -u donhang -o short-iso</code>.</p><p>Hãy chạy <b>một lệnh</b> để lọc ra tất cả các dòng trong <code>journal.log</code> có chứa <code>KeyError</code> <b>hoặc</b> <code>Start request repeated too quickly</code> (giữ nguyên thứ tự gốc) và ghi kết quả vào <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Search for both the application error and the restart limit message.|||Dùng `grep -E` với toán tử `|` để khớp một trong hai chuỗi lỗi trong cùng một lần quét.",
+        "Use extended alternation to retain both records.|||Cú pháp: `grep -E 'chuỗi_1|chuỗi_2' journal.log > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-162-filter-logs-for-a-failed-deploy-and.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat << 'EOF' > journal.log\n2024-01-01T10:10:01+00:00 web-vps systemd[1]: Started donhang.service - API don hang.\n2024-01-01T10:10:02+00:00 web-vps python3[2304]: Starting donhang 1.2.0\n2024-01-01T10:10:02+00:00 web-vps python3[2304]: KeyError: 'SMS_API_KEY'\n2024-01-01T10:10:02+00:00 web-vps systemd[1]: donhang.service: Main process exited, code=exited, status=1/FAILURE\n2024-01-01T10:10:04+00:00 web-vps systemd[1]: donhang.service: Scheduled restart job, restart counter is at 1.\n2024-01-01T10:10:04+00:00 web-vps python3[2317]: KeyError: 'SMS_API_KEY'\n2024-01-01T10:10:06+00:00 web-vps systemd[1]: donhang.service: Scheduled restart job, restart counter is at 2.\n2024-01-01T10:10:06+00:00 web-vps systemd[1]: donhang.service: Start request repeated too quickly.\n2024-01-01T10:10:06+00:00 web-vps systemd[1]: Failed to start donhang.service - API don hang.\n2024-01-01T10:10:12+00:00 web-vps systemd[1]: donhang.service: Start request repeated too quickly.\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-162-filter-logs-for-a-failed-deploy-and.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(grep -E 'KeyError|Start request repeated too quickly' journal.log)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  n_act=$(wc -l < ket-qua.txt | tr -d ' ')\n  n_exp=$(printf '%s\\n' \"$expected\" | wc -l | tr -d ' ')\n  if [ \"$n_act\" -lt \"$n_exp\" ]; then\n    echo \"ket-qua.txt bị thiếu dòng lỗi cần lọc.\"\n  elif [ \"$n_act\" -gt \"$n_exp\" ]; then\n    echo \"ket-qua.txt chứa thừa dòng không thuộc hai mẫu lỗi yêu cầu.\"\n  else\n    echo \"Nội dung hoặc thứ tự dòng trong ket-qua.txt chưa khớp với journal.log.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng grep -E để lọc đồng thời nguyên nhân ứng dụng chết (KeyError) và lúc systemd khoá khởi động lại\ngrep -E 'KeyError|Start request repeated too quickly' journal.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The exception explains the first failure. Repeated attempts can then trigger the service manager’s start limit.</p><pre>grep -E 'KeyError|Start request repeated too quickly' journal.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi deploy hỏng và tự quay lui thất bại, nhật ký thường chứa hai lớp sự kiện: lỗi gốc từ ứng dụng (<code>KeyError</code> do thiếu biến môi trường trên máy chủ) và lỗi thứ phát từ systemd (<code>Start request repeated too quickly</code>) do chạm <code>StartLimitBurst</code>. Đây cũng là lý do script deploy phải gọi <code>systemctl reset-failed</code> trước mỗi lần <code>systemctl restart</code>.</p><pre># Dùng grep -E để lọc đồng thời nguyên nhân ứng dụng chết (KeyError) và lúc systemd khoá khởi động lại\ngrep -E 'KeyError|Start request repeated too quickly' journal.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.2 Excluding an exact release name",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' 2026-01 2026-01.hong 2026-02 2026-03 | grep -vxF \"2026-01\" | head -n 2</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' 2026-01 2026-01.hong 2026-02 2026-03 | grep -vxF \"2026-01\" | head -n 2</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.2 Excluding an exact release name\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print to the terminal?Đoạn lệnh sau in ra gì trên terminal?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n2026-01.hong\n2026-02\n\nThe fixed whole-line exclusion removes only the exact name. The longer name remains eligible.\n\n`grep -vxF \"2026-01\"` đảo kết quả khớp (`-v`) với điều kiện phải khớp **nguyên cả dòng** (`-x`) theo chuỗi cố định (`-F`). Vì vậy chỉ dòng `2026-01` bị loại bỏ; `2026-01.hong` không khớp nguyên dòng nên vẫn được giữ lại. `head -n 2` lấy 2 dòng đầu còn lại là `2026-01.hong` và `2026-02`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2026-01.hong\n2026-02</pre><p>The fixed whole-line exclusion removes only the exact name. The longer name remains eligible.</p>",
+      "solutionExplanationHtmlVi": "<pre>2026-01.hong\n2026-02</pre><p><code>grep -vxF \"2026-01\"</code> đảo kết quả khớp (<code>-v</code>) với điều kiện phải khớp <b>nguyên cả dòng</b> (<code>-x</code>) theo chuỗi cố định (<code>-F</code>). Vì vậy chỉ dòng <code>2026-01</code> bị loại bỏ; <code>2026-01.hong</code> không khớp nguyên dòng nên vẫn được giữ lại. <code>head -n 2</code> lấy 2 dòng đầu còn lại là <code>2026-01.hong</code> và <code>2026-02</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print to the terminal?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì trên terminal?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2026-01\n2026-01.hong</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2026-02\n2026-03</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2026-01\n2026-02</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2026-01.hong\n2026-02</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The fixed whole-line exclusion removes only the exact name. The longer name remains eligible.</p><p><i>VI: <code>grep -vxF \"2026-01\"</code> đảo kết quả khớp (<code>-v</code>) với điều kiện phải khớp <b>nguyên cả dòng</b> (<code>-x</code>) theo chuỗi cố định (<code>-F</code>). Vì vậy chỉ dòng <code>2026-01</code> bị loại bỏ; <code>2026-01.hong</code> không khớp nguyên dòng nên vẫn được giữ lại. <code>head -n 2</code> lấy 2 dòng đầu còn lại là <code>2026-01.hong</code> và <code>2026-02</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.2 Harden the systemd unit file and environment file for LabFlow",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "chmod",
+        "redirection",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team drafted <code>labflow.service</code> and <code>labflow.env</code> in the current directory, but both contain production mistakes.</p><p>Fix both files to meet these requirements:</p><ol><li>File <code>labflow.env</code>:<ul><li>Remove the <code>export</code> keywords (systemd's <code>EnvironmentFile=</code> is not a shell script), keeping only 3 plain <code>KEY=value</code> lines:<ul><li><code>PORT=8080</code></li><li><code>DB_PATH=/var/lib/labflow/app.db</code></li><li><code>SMS_API_KEY=demo-key-42</code></li></ul></li><li>Set file permissions to <code>640</code>.</li></ul></li></ol><ol><li>File <code>labflow.service</code>:<ul><li><code>[Unit]</code> section: keep <code>Description</code>, <code>After=network-online.target</code>, <code>Wants=network-online.target</code>; set <code>StartLimitIntervalSec=60</code> and <code>StartLimitBurst=5</code> here (remove from <code>[Service]</code>).</li><li><code>[Service]</code> section:<ul><li><code>Type=simple</code></li><li><code>User=labflow</code> and <code>Group=labflow</code></li><li><code>EnvironmentFile=/etc/labflow/labflow.env</code></li><li><code>WorkingDirectory=/opt/labflow/current</code></li><li><code>ExecStart=/usr/bin/python3 /opt/labflow/current/app.py</code></li><li><code>Restart=on-failure</code> and <code>RestartSec=2</code></li><li><code>MemoryMax=150M</code> and <code>MemorySwapMax=0</code></li><li><code>NoNewPrivileges=yes</code>, <code>ProtectSystem=strict</code>, <code>ProtectHome=yes</code>, <code>PrivateTmp=yes</code></li><li><code>ReadWritePaths=/var/lib/labflow /var/log/labflow</code></li></ul></li><li><code>[Install]</code> section: keep <code>WantedBy=multi-user.target</code>.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> vừa viết nháp <code>labflow.service</code> và <code>labflow.env</code> trong thư mục hiện tại, nhưng cả hai còn nhiều lỗi nguy hiểm khi đưa lên máy chủ thật.</p><p>Hãy sửa hai tệp này theo đúng yêu cầu sau:</p><ol><li>Tệp <code>labflow.env</code>:<ul><li>Bỏ từ khoá <code>export</code> (vì <code>EnvironmentFile=</code> của systemd không chạy qua shell), chỉ giữ 3 dòng <code>KEY=value</code> thuần:<ul><li><code>PORT=8080</code></li><li><code>DB_PATH=/var/lib/labflow/app.db</code></li><li><code>SMS_API_KEY=demo-key-42</code></li></ul></li><li>Đặt quyền tệp là <code>640</code>.</li></ul></li></ol><ol><li>Tệp <code>labflow.service</code>:<ul><li>Mục <code>[Unit]</code>: giữ nguyên <code>Description</code>, <code>After=network-online.target</code>, <code>Wants=network-online.target</code>; thêm <code>StartLimitIntervalSec=60</code> và <code>StartLimitBurst=5</code> (đặt đúng trong <code>[Unit]</code>, xoá khỏi <code>[Service]</code>).</li><li>Mục <code>[Service]</code>:<ul><li><code>Type=simple</code></li><li><code>User=labflow</code> và <code>Group=labflow</code></li><li><code>EnvironmentFile=/etc/labflow/labflow.env</code></li><li><code>WorkingDirectory=/opt/labflow/current</code></li><li><code>ExecStart=/usr/bin/python3 /opt/labflow/current/app.py</code></li><li><code>Restart=on-failure</code> và <code>RestartSec=2</code></li><li><code>MemoryMax=150M</code> và <code>MemorySwapMax=0</code></li><li><code>NoNewPrivileges=yes</code>, <code>ProtectSystem=strict</code>, <code>ProtectHome=yes</code>, <code>PrivateTmp=yes</code></li><li><code>ReadWritePaths=/var/lib/labflow /var/log/labflow</code></li></ul></li><li>Mục <code>[Install]</code>: giữ nguyên <code>WantedBy=multi-user.target</code>.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Keep environment values in the separate file.|||Bạn có thể dùng `cat << 'EOF' > labflow.env` và `cat << 'EOF' > labflow.service` để ghi lại sạch sẽ cả hai tệp, rồi dùng `chmod 640 labflow.env`.",
+        "Restrict its permissions and reference it from the unit.|||Kiểm tra kỹ hai chi tiết hay nhầm: `StartLimitIntervalSec`/`StartLimitBurst` nằm trong `[Unit]`, và `MemoryMax` luôn đi kèm `MemorySwapMax=0` để giới hạn RAM không bị rò sang swap."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-162-harden-the-systemd-unit-file-and-en.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat << 'EOF' > labflow.env\nexport PORT=8080\nexport DB_PATH=/var/lib/labflow/app.db\nexport SMS_API_KEY=demo-key-42\nEOF\nchmod 644 labflow.env\n\ncat << 'EOF' > labflow.service\n[Unit]\nDescription=LabFlow API\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nUser=root\nGroup=root\nEnvironmentFile=/etc/labflow/labflow.env\nExecStart=python3 /opt/labflow/current/app.py\nRestart=always\nStartLimitBurst=5\n\n[Install]\nWantedBy=multi-user.target\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-162-harden-the-systemd-unit-file-and-en.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\npython3 - << 'PY'\nimport os, sys\n\nerr = 0\ndef fail(msg):\n    global err\n    print(msg)\n    err = 1\n\nif not os.path.isfile(\"labflow.env\"):\n    fail(\"Thiếu tệp labflow.env.\")\nelse:\n    mode = os.stat(\"labflow.env\").st_mode & 0o777\n    if mode != 0o640:\n        fail(\"Quyền của labflow.env chưa đúng 640.\")\n    with open(\"labflow.env\", \"r\", encoding=\"utf-8\") as f:\n        lines = [ln.strip() for ln in f if ln.strip() and not ln.strip().startswith(\"#\")]\n    if any(ln.startswith(\"export \") for ln in lines):\n        fail(\"labflow.env vẫn còn từ khoá export (EnvironmentFile không chạy qua shell).\")\n    env_map = {}\n    for ln in lines:\n        if \"=\" in ln:\n            k, v = ln.split(\"=\", 1)\n            env_map[k.strip()] = v.strip()\n    want_env = {\n        \"PORT\": \"8080\",\n        \"DB_PATH\": \"/var/lib/labflow/app.db\",\n        \"SMS_API_KEY\": \"demo-key-42\",\n    }\n    if env_map != want_env:\n        fail(\"Các cặp KEY=value trong labflow.env chưa đầy đủ hoặc chưa chính xác.\")\n\nif not os.path.isfile(\"labflow.service\"):\n    fail(\"Thiếu tệp labflow.service.\")\nelse:\n    sections = {}\n    cur = None\n    with open(\"labflow.service\", \"r\", encoding=\"utf-8\") as f:\n        for raw in f:\n            ln = raw.strip()\n            if not ln or ln.startswith(\"#\") or ln.startswith(\";\"):\n                continue\n            if ln.startswith(\"[\") and ln.endswith(\"]\"):\n                cur = ln[1:-1].strip()\n                sections.setdefault(cur, {})\n            elif \"=\" in ln and cur is not None:\n                k, v = ln.split(\"=\", 1)\n                sections[cur][k.strip()] = v.strip()\n\n    unit = sections.get(\"Unit\", {})\n    svc = sections.get(\"Service\", {})\n    inst = sections.get(\"Install\", {})\n\n    if \"StartLimitBurst\" in svc or \"StartLimitIntervalSec\" in svc:\n        fail(\"StartLimitIntervalSec và StartLimitBurst phải đặt trong mục [Unit], không đặt trong [Service].\")\n\n    for k, v in [\n        (\"After\", \"network-online.target\"),\n        (\"Wants\", \"network-online.target\"),\n        (\"StartLimitIntervalSec\", \"60\"),\n        (\"StartLimitBurst\", \"5\"),\n    ]:\n        if unit.get(k) != v:\n            fail(f\"Mục [Unit] thiếu hoặc sai chỉ thị {k}.\")\n\n    if not unit.get(\"Description\"):\n        fail(\"Mục [Unit] bị thiếu Description.\")\n\n    rw_actual = set(svc.get(\"ReadWritePaths\", \"\").split())\n    rw_want = {\"/var/lib/labflow\", \"/var/log/labflow\"}\n    if rw_actual != rw_want:\n        fail(\"Mục [Service] chưa khai báo đúng các đường dẫn trong ReadWritePaths.\")\n\n    for k, v in [\n        (\"Type\", \"simple\"),\n        (\"User\", \"labflow\"),\n        (\"Group\", \"labflow\"),\n        (\"EnvironmentFile\", \"/etc/labflow/labflow.env\"),\n        (\"WorkingDirectory\", \"/opt/labflow/current\"),\n        (\"ExecStart\", \"/usr/bin/python3 /opt/labflow/current/app.py\"),\n        (\"Restart\", \"on-failure\"),\n        (\"RestartSec\", \"2\"),\n        (\"MemoryMax\", \"150M\"),\n        (\"MemorySwapMax\", \"0\"),\n        (\"NoNewPrivileges\", \"yes\"),\n        (\"ProtectSystem\", \"strict\"),\n        (\"ProtectHome\", \"yes\"),\n        (\"PrivateTmp\", \"yes\"),\n    ]:\n        if svc.get(k) != v:\n            fail(f\"Mục [Service] thiếu hoặc sai chỉ thị {k}.\")\n\n    if inst.get(\"WantedBy\") != \"multi-user.target\":\n        fail(\"Mục [Install] thiếu hoặc sai WantedBy.\")\n\nsys.exit(err)\nPY\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Ghi lại labflow.env chỉ gồm KEY=value thuần, không dùng export, đặt quyền 640\ncat << 'EOF' > labflow.env\nPORT=8080\nDB_PATH=/var/lib/labflow/app.db\nSMS_API_KEY=demo-key-42\nEOF\nchmod 640 labflow.env\n\n# Sửa labflow.service với StartLimit* ở [Unit], quyền thấp, đường dẫn tuyệt đối, trần RAM và sandboxing\ncat << 'EOF' > labflow.service\n[Unit]\nDescription=LabFlow API\nAfter=network-online.target\nWants=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nEnvironmentFile=/etc/labflow/labflow.env\nWorkingDirectory=/opt/labflow/current\nExecStart=/usr/bin/python3 /opt/labflow/current/app.py\nRestart=on-failure\nRestartSec=2\nMemoryMax=150M\nMemorySwapMax=0\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nReadWritePaths=/var/lib/labflow /var/log/labflow\n\n[Install]\nWantedBy=multi-user.target\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Separating configuration prevents exposing values in command arguments. The unit should load the settings with the expected access controls.</p><pre>cat &lt;&lt; 'EOF' &gt; labflow.env\nPORT=8080\nDB_PATH=/var/lib/labflow/app.db\nSMS_API_KEY=demo-key-42\nEOF\nchmod 640 labflow.env\n\ncat &lt;&lt; 'EOF' &gt; labflow.service\n[Unit]\nDescription=LabFlow API\nAfter=network-online.target\nWants=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nEnvironmentFile=/etc/labflow/labflow.env\nWorkingDirectory=/opt/labflow/current\nExecStart=/usr/bin/python3 /opt/labflow/current/app.py\nRestart=on-failure\nRestartSec=2\nMemoryMax=150M\nMemorySwapMax=0\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nReadWritePaths=/var/lib/labflow /var/log/labflow\n\n[Install]\nWantedBy=multi-user.target\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>File unit chuẩn tách rõ phần giới hạn khởi động lại (<code>StartLimit*</code> trong <code>[Unit]</code>), chạy bằng tài khoản riêng (<code>User</code>/<code>Group</code>), dùng đường dẫn tuyệt đối cho <code>ExecStart</code>, chặn tràn RAM lẫn swap (<code>MemoryMax</code> + <code>MemorySwapMax=0</code>), và khoá hệ thống tệp ở chế độ chỉ đọc ngoại trừ <code>ReadWritePaths</code>. Tệp <code>.env</code> cho systemd phải là <code>KEY=value</code> thuần (không có <code>export</code> hay <code>$(...)</code>) và chỉ nên mở quyền <code>640</code>. Trên máy thật, sau mỗi lần sửa unit bạn luôn phải chạy <code>systemctl daemon-reload</code>.</p><pre># Ghi lại labflow.env chỉ gồm KEY=value thuần, không dùng export, đặt quyền 640\ncat &lt;&lt; 'EOF' &gt; labflow.env\nPORT=8080\nDB_PATH=/var/lib/labflow/app.db\nSMS_API_KEY=demo-key-42\nEOF\nchmod 640 labflow.env\n\n# Sửa labflow.service với StartLimit* ở [Unit], quyền thấp, đường dẫn tuyệt đối, trần RAM và sandboxing\ncat &lt;&lt; 'EOF' &gt; labflow.service\n[Unit]\nDescription=LabFlow API\nAfter=network-online.target\nWants=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nEnvironmentFile=/etc/labflow/labflow.env\nWorkingDirectory=/opt/labflow/current\nExecStart=/usr/bin/python3 /opt/labflow/current/app.py\nRestart=on-failure\nRestartSec=2\nMemoryMax=150M\nMemorySwapMax=0\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nReadWritePaths=/var/lib/labflow /var/log/labflow\n\n[Install]\nWantedBy=multi-user.target\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.2 Write a safe release staging and syntax validation script",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "trap",
+        "cat",
+        "bash",
+        "set"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The photo gallery app (<code>khoanh</code>) needs to stage and validate every release in a temporary directory before moving it into <code>releases/</code>, ensuring broken packages never leave junk behind. Sample inputs (<code>goi-hop-le/</code>, <code>goi-nen.tar.gz</code>, <code>goi-loi-cuphap.tar.gz</code>) are provided for manual testing.</p><p>Write an executable script <code>bai.sh</code> taking 2 arguments: <code>./bai.sh &lt;source&gt; &lt;release_name&gt;</code> with these requirements:</p><ol><li>If argument count is not 2, <code>&lt;source&gt;</code> does not exist, <code>&lt;release_name&gt;</code> is empty, or <code>releases/&lt;release_name&gt;</code> already exists: print an error to <code>stderr</code> and exit <code>2</code>.</li><li>Create a temporary directory inside <code>releases/</code> using <code>mktemp -d releases/.tam.XXXXXX</code> and set an <code>EXIT</code> <code>trap</code> to delete it automatically on early exit.</li><li>If <code>&lt;source&gt;</code> is a directory, copy its contents into the temporary directory (handling spaces in paths); if it is a <code>.tar.gz</code>/<code>.tgz</code> file, extract it into the temporary directory.</li><li>Verify both regular files <code>app.py</code> and <code>VERSION</code> exist inside the temporary directory (otherwise print an error to <code>stderr</code> and exit <code>2</code>).</li><li>Validate <code>app.py</code> syntax <b>without executing it</b> using <code>python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"&lt;path&gt;\"</code> (if invalid, print an error to <code>stderr</code> and exit <code>2</code>).</li><li>If all checks pass, rename the temporary directory to <code>releases/&lt;release_name&gt;</code>, leave no <code>.tam.*</code> directories behind, and exit <code>0</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Ứng dụng quản lý thư mục ảnh (<code>khoanh</code>) cần kiểm tra gói phát hành trong một thư mục tạm trước khi đưa vào <code>releases/</code>, sao cho gói lỗi hoặc sai cú pháp không bao giờ để lại rác. Trong thư mục hiện tại có sẵn một số gói mẫu (<code>goi-hop-le/</code>, <code>goi-nen.tar.gz</code>, <code>goi-loi-cuphap.tar.gz</code>) để bạn tự chạy thử.</p><p>Hãy viết script có quyền thực thi <code>bai.sh</code> nhận đúng 2 tham số: <code>./bai.sh &lt;nguon&gt; &lt;ten_ban&gt;</code> với các yêu cầu:</p><ol><li>Nếu không đủ 2 tham số, <code>&lt;nguon&gt;</code> không tồn tại, <code>&lt;ten_ban&gt;</code> rỗng, hoặc <code>releases/&lt;ten_ban&gt;</code> đã tồn tại: in thông báo lỗi ra <code>stderr</code> và thoát mã <code>2</code>.</li><li>Tạo thư mục tạm bên trong <code>releases/</code> bằng <code>mktemp -d releases/.tam.XXXXXX</code> và gắn <code>trap</code> cho <code>EXIT</code> để luôn xoá thư mục tạm nếu script dừng giữa chừng.</li><li>Nếu <code>&lt;nguon&gt;</code> là thư mục thì chép toàn bộ nội dung của nó vào thư mục tạm (xử lý được đường dẫn có dấu cách); nếu là tệp <code>.tar.gz</code>/<code>.tgz</code> thì giải nén vào thư mục tạm.</li><li>Kiểm tra thư mục tạm phải có đủ hai tệp thường <code>app.py</code> và <code>VERSION</code> (nếu thiếu -&gt; báo lỗi ra <code>stderr</code>, thoát mã <code>2</code>).</li><li>Kiểm tra cú pháp Python của <code>app.py</code> <b>mà không thực thi mã bên trong</b> bằng <code>python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"&lt;duong_dan&gt;\"</code> (nếu sai cú pháp -&gt; báo lỗi ra <code>stderr</code>, thoát mã <code>2</code>).</li><li>Nếu mọi kiểm tra đều đạt, đổi tên thư mục tạm thành <code>releases/&lt;ten_ban&gt;</code>, không để sót thư mục <code>.tam.*</code> nào trong <code>releases/</code>, rồi thoát mã <code>0</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the two arguments and stage the copy.|||Khai báo biến `TAM=\"\"` trước hàm dọn dẹp gắn với `trap ... EXIT`. Sau khi `mv \"$TAM\" \"$moi\"` thành công, gán lại `TAM=\"\"` để `trap` không xoá nhầm thư mục vừa chuyển.",
+        "Copy the source contents with quoted paths and check syntax before publishing.|||Khi chép nội dung thư mục nguồn vào thư mục tạm, dùng `cp -Rp \"$nguon/.\" \"$TAM/\"` (nhớ bọc dấu nháy kép quanh biến để không vỡ khi tên có dấu cách)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-162-write-a-safe-release-staging-and-sy.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p releases goi-hop-le _tmp_a _tmp_b\nprintf 'print(\"ok\")\\n' > goi-hop-le/app.py\nprintf '2.0.0\\n' > goi-hop-le/VERSION\n\nprintf 'print(\"v2.1\")\\n' > _tmp_a/app.py\nprintf '2.1.0\\n' > _tmp_a/VERSION\nCOPYFILE_DISABLE=1 tar -czf goi-nen.tar.gz -C _tmp_a .\n\nprintf 'def hong(:\\n' > _tmp_b/app.py\nprintf '2.2.0\\n' > _tmp_b/VERSION\nCOPYFILE_DISABLE=1 tar -czf goi-loi-cuphap.tar.gz -C _tmp_b .\n\nrm -rf _tmp_a _tmp_b\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-162-write-a-safe-release-staging-and-sy.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -x bai.sh ]; then\n  echo \"Chưa có tệp bai.sh hoặc tệp chưa có quyền thực thi (chmod +x).\"\n  exit 1\nfi\n\nTROOT=\".kiem_b4_$$\"\ntrap 'rm -rf \"$TROOT\"' EXIT\nmkdir -p \"$TROOT\"\nerr=0\n\n# Ca 1: Thư mục hợp lệ có dấu cách trong tên\nmkdir -p \"$TROOT/c1/releases\" \"$TROOT/c1/goi anh moi\"\nprintf 'x = 1 + 1\\n' > \"$TROOT/c1/goi anh moi/app.py\"\nprintf '3.0.0\\n' > \"$TROOT/c1/goi anh moi/VERSION\"\nrc=0\n(cd \"$TROOT/c1\" && ../../bai.sh \"goi anh moi\" 20240101-120000 >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 0 ] || [ ! -f \"$TROOT/c1/releases/20240101-120000/VERSION\" ]; then\n  echo \"Thất bại khi triển khai từ thư mục có dấu cách trong tên.\"\n  err=1\nfi\nleft=$(find \"$TROOT/c1/releases\" -mindepth 1 -maxdepth 1 -name '.tam.*')\nif [ -n \"$left\" ]; then\n  echo \"Còn sót thư mục tạm .tam.* sau khi chạy thành công.\"\n  err=1\nfi\n\n# Ca 2: Tệp .tar.gz hợp lệ nhưng app.py có tác dụng phụ nếu bị chạy thật\nmkdir -p \"$TROOT/c2/releases\" \"$TROOT/c2/_pkg\"\nprintf 'open(\"BI_CHAY\", \"w\").write(\"1\")\\n' > \"$TROOT/c2/_pkg/app.py\"\nprintf '3.1.0\\n' > \"$TROOT/c2/_pkg/VERSION\"\nCOPYFILE_DISABLE=1 tar -czf \"$TROOT/c2/pkg.tar.gz\" -C \"$TROOT/c2/_pkg\" .\nrm -rf \"$TROOT/c2/_pkg\"\nrc=0\n(cd \"$TROOT/c2\" && ../../bai.sh pkg.tar.gz 20240101-120500 >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 0 ] || [ ! -f \"$TROOT/c2/releases/20240101-120500/app.py\" ]; then\n  echo \"Thất bại khi giải nén và kiểm tra gói .tar.gz hợp lệ.\"\n  err=1\nfi\nif [ -e \"$TROOT/c2/BI_CHAY\" ] || [ -e \"$TROOT/c2/releases/20240101-120500/BI_CHAY\" ]; then\n  echo \"Script đã thực thi app.py thay vì chỉ kiểm tra cú pháp bằng ast.parse.\"\n  err=1\nfi\n\n# Ca 3: Gói sai cú pháp Python -> phải thoát 2 và dọn sạch thư mục tạm\nmkdir -p \"$TROOT/c3/releases\" \"$TROOT/c3/_pkg\"\nprintf 'def hong(:\\n' > \"$TROOT/c3/_pkg/app.py\"\nprintf '3.2.0\\n' > \"$TROOT/c3/_pkg/VERSION\"\nCOPYFILE_DISABLE=1 tar -czf \"$TROOT/c3/bad.tar.gz\" -C \"$TROOT/c3/_pkg\" .\nrm -rf \"$TROOT/c3/_pkg\"\nrc=0\n(cd \"$TROOT/c3\" && ../../bai.sh bad.tar.gz 20240101-121000 >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 2 ]; then\n  echo \"Gói sai cú pháp Python phải thoát với mã 2.\"\n  err=1\nfi\nif [ -e \"$TROOT/c3/releases/20240101-121000\" ]; then\n  echo \"Gói sai cú pháp không được phép tạo thư mục đích trong releases/.\"\n  err=1\nfi\nleft=$(find \"$TROOT/c3/releases\" -mindepth 1 -maxdepth 1 -name '.tam.*')\nif [ -n \"$left\" ]; then\n  echo \"Chưa dọn thư mục tạm .tam.* khi kiểm tra cú pháp thất bại.\"\n  err=1\nfi\n\n# Ca 4: Gói thiếu tệp VERSION -> thoát 2 và dọn sạch\nmkdir -p \"$TROOT/c4/releases\" \"$TROOT/c4/thieu\"\nprintf 'x = 1\\n' > \"$TROOT/c4/thieu/app.py\"\nrc=0\n(cd \"$TROOT/c4\" && ../../bai.sh thieu 20240101-121500 >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 2 ] || [ -e \"$TROOT/c4/releases/20240101-121500\" ]; then\n  echo \"Gói thiếu VERSION phải thoát mã 2 và không tạo bản phát hành.\"\n  err=1\nfi\nleft=$(find \"$TROOT/c4/releases\" -mindepth 1 -maxdepth 1 -name '.tam.*')\nif [ -n \"$left\" ]; then\n  echo \"Chưa dọn thư mục tạm .tam.* khi gói thiếu tệp bắt buộc.\"\n  err=1\nfi\n\n# Ca 5: Thiếu tham số hoặc bản phát hành đã tồn tại -> thoát 2\nmkdir -p \"$TROOT/c5/releases/20240101-122000\" \"$TROOT/c5/ok\"\nprintf 'x = 1\\n' > \"$TROOT/c5/ok/app.py\"\nprintf '1.0\\n' > \"$TROOT/c5/ok/VERSION\"\nrc1=0\n(cd \"$TROOT/c5\" && ../../bai.sh >/dev/null 2>&1) || rc1=$?\nrc2=0\n(cd \"$TROOT/c5\" && ../../bai.sh ok 20240101-122000 >/dev/null 2>&1) || rc2=$?\nif [ \"$rc1\" -ne 2 ] || [ \"$rc2\" -ne 2 ]; then\n  echo \"Thiếu tham số hoặc tên bản đã tồn tại phải thoát với mã 2.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo script bai.sh giải nén vào thư mục tạm có trap dọn dẹp và kiểm cú pháp bằng ast.parse\ncat << 'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" >&2; exit \"${2:-1}\"; }\n\nif [[ $# -ne 2 ]] || [[ -z $1 ]] || [[ -z $2 ]]; then\n  die \"Cần đúng 2 tham số: <nguon> <ten_ban>\" 2\nfi\n\nnguon=$1\nten_ban=$2\nmoi=\"releases/$ten_ban\"\n\n[[ -e $nguon ]] || die \"Không tồn tại nguồn: $nguon\" 2\n[[ ! -e $moi ]] || die \"Bản đã tồn tại: $moi\" 2\nmkdir -p releases\n\nTAM=\"\"\ndon_dep() {\n  if [[ -n $TAM && -d $TAM ]]; then\n    rm -rf -- \"$TAM\"\n  fi\n}\ntrap don_dep EXIT\n\n# Tạo thư mục tạm ngay trong releases/ (cùng ổ đĩa) để đổi tên nhanh và nguyên tử\nTAM=$(mktemp -d releases/.tam.XXXXXX)\n\nif [[ -d $nguon ]]; then\n  cp -Rp \"$nguon/.\" \"$TAM/\"\nelse\n  tar -xzf \"$nguon\" -C \"$TAM\" 2>/dev/null || die \"Không giải nén được tệp: $nguon\" 2\nfi\n\n[[ -f $TAM/app.py && -f $TAM/VERSION ]] || die \"Gói thiếu app.py hoặc VERSION\" 2\n\n# Kiểm tra cú pháp bằng ast.parse để không chạy bất kỳ mã nào bên trong app.py\npython3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"$TAM/app.py\" 2>/dev/null \\\n  || die \"app.py sai cú pháp\" 2\n\nmv \"$TAM\" \"$moi\"\nTAM=\"\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Staging keeps unfinished releases away from the live path. Parsing catches syntax errors without executing the application.</p><pre>cat &lt;&lt; 'EOF' &gt; bai.sh\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" &gt;&amp;2; exit \"${2:-1}\"; }\n\nif [[ $# -ne 2 ]] || [[ -z $1 ]] || [[ -z $2 ]]; then\n  die \"Cần đúng 2 tham số: &lt;nguon&gt; &lt;ten_ban&gt;\" 2\nfi\n\nnguon=$1\nten_ban=$2\nmoi=\"releases/$ten_ban\"\n\n[[ -e $nguon ]] || die \"Không tồn tại nguồn: $nguon\" 2\n[[ ! -e $moi ]] || die \"Bản đã tồn tại: $moi\" 2\nmkdir -p releases\n\nTAM=\"\"\ndon_dep() {\n  if [[ -n $TAM &amp;&amp; -d $TAM ]]; then\n    rm -rf -- \"$TAM\"\n  fi\n}\ntrap don_dep EXIT\n\nTAM=$(mktemp -d releases/.tam.XXXXXX)\n\nif [[ -d $nguon ]]; then\n  cp -Rp \"$nguon/.\" \"$TAM/\"\nelse\n  tar -xzf \"$nguon\" -C \"$TAM\" 2&gt;/dev/null || die \"Không giải nén được tệp: $nguon\" 2\nfi\n\n[[ -f $TAM/app.py &amp;&amp; -f $TAM/VERSION ]] || die \"Gói thiếu app.py hoặc VERSION\" 2\n\npython3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"$TAM/app.py\" 2&gt;/dev/null \\\n  || die \"app.py sai cú pháp\" 2\n\nmv \"$TAM\" \"$moi\"\nTAM=\"\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Gói phát hành phải được giải nén vào thư mục tạm <code>.tam.*</code> cùng hệ thống tệp rồi kiểm tra đủ <code>app.py</code>, <code>VERSION</code> và cú pháp Python trước khi <code>mv</code> vào tên chính thức. Dùng <code>ast.parse</code> giúp phát hiện lỗi cú pháp mà không chạy mã trong <code>app.py</code> (tránh gây tác dụng phụ hay lỗi thiếu biến môi trường). Gắn <code>trap don_dep EXIT</code> bảo đảm bất kể bước nào hỏng cũng không để sót thư mục tạm.</p><pre># Tạo script bai.sh giải nén vào thư mục tạm có trap dọn dẹp và kiểm cú pháp bằng ast.parse\ncat &lt;&lt; 'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" &gt;&amp;2; exit \"${2:-1}\"; }\n\nif [[ $# -ne 2 ]] || [[ -z $1 ]] || [[ -z $2 ]]; then\n  die \"Cần đúng 2 tham số: &lt;nguon&gt; &lt;ten_ban&gt;\" 2\nfi\n\nnguon=$1\nten_ban=$2\nmoi=\"releases/$ten_ban\"\n\n[[ -e $nguon ]] || die \"Không tồn tại nguồn: $nguon\" 2\n[[ ! -e $moi ]] || die \"Bản đã tồn tại: $moi\" 2\nmkdir -p releases\n\nTAM=\"\"\ndon_dep() {\n  if [[ -n $TAM &amp;&amp; -d $TAM ]]; then\n    rm -rf -- \"$TAM\"\n  fi\n}\ntrap don_dep EXIT\n\n# Tạo thư mục tạm ngay trong releases/ (cùng ổ đĩa) để đổi tên nhanh và nguyên tử\nTAM=$(mktemp -d releases/.tam.XXXXXX)\n\nif [[ -d $nguon ]]; then\n  cp -Rp \"$nguon/.\" \"$TAM/\"\nelse\n  tar -xzf \"$nguon\" -C \"$TAM\" 2&gt;/dev/null || die \"Không giải nén được tệp: $nguon\" 2\nfi\n\n[[ -f $TAM/app.py &amp;&amp; -f $TAM/VERSION ]] || die \"Gói thiếu app.py hoặc VERSION\" 2\n\n# Kiểm tra cú pháp bằng ast.parse để không chạy bất kỳ mã nào bên trong app.py\npython3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"$TAM/app.py\" 2&gt;/dev/null \\\n  || die \"app.py sai cú pháp\" 2\n\nmv \"$TAM\" \"$moi\"\nTAM=\"\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.2 List releases and prune old ones without deleting the running release",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>datlich</code> booking server accumulates release directories under <code>releases/</code>. Write an executable script <code>bai.sh</code> supporting two modes:</p><ol><li><code>./bai.sh --list</code>:<ul><li>Find level-1 directories in <code>releases/</code> matching <code>20??????-??????</code>, sorted ascending by name (ignoring <code>.hong</code>, <code>.tam.*</code>, and regular files).</li><li>Print one release per line using this exact format (<b>2 spaces</b> between release name and <code>VERSION</code>):<ul><li>Currently active release (<code>current</code> target): <code>* 20240101-100100  1.1.0</code></li><li>Other releases: <code>  20240101-100000  1.0.0</code> (2 leading spaces).</li></ul></li><li>If <code>current</code> does not exist yet, list all valid releases with no <code>*</code> and exit <code>0</code>.</li></ul></li></ol><ol><li><code>./bai.sh --prune &lt;N&gt;</code>:<ul><li><code>&lt;N&gt;</code> must be a positive integer (<code>&gt;= 1</code>); otherwise print an error to <code>stderr</code> and exit <code>2</code>.</li><li>Only prune valid <code>20??????-??????</code> directories (<b>never delete</b> <code>.hong</code> directories).</li><li>Keep at most <code>N</code> valid releases and <b>never delete the release <code>current</code> points to</b>, even after a rollback to an older release:<ul><li>If <code>current</code> points to a valid release: keep <code>current</code> plus the <code>N - 1</code> newest other valid releases, deleting older ones.</li><li>If <code>current</code> does not exist: keep the <code>N</code> newest valid releases, deleting older ones.</li></ul></li><li>Exit <code>0</code>.</li></ul></li></ol><ol><li>Missing arguments or unknown flags -&gt; print an error to <code>stderr</code> and exit <code>2</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ đặt lịch <code>datlich</code> tích luỹ dần nhiều bản phát hành trong <code>releases/</code>. Hãy viết script có quyền thực thi <code>bai.sh</code> hỗ trợ 2 chế độ:</p><ol><li><code>./bai.sh --list</code>:<ul><li>Tìm các thư mục hợp lệ ở tầng 1 của <code>releases/</code> có tên đúng mẫu <code>20??????-??????</code>, sắp xếp tăng dần theo tên (bỏ qua <code>.hong</code>, <code>.tam.*</code>, tệp thường).</li><li>In mỗi bản trên một dòng theo đúng định dạng sau (giữa tên bản và <code>VERSION</code> có <b>2 dấu cách</b>):<ul><li>Bản mà <code>current</code> đang trỏ tới: <code>* 20240101-100100  1.1.0</code></li><li>Các bản khác: <code>  20240101-100000  1.0.0</code> (2 dấu cách đầu dòng).</li></ul></li><li>Nếu <code>current</code> chưa tồn tại, vẫn liệt kê bình thường không có dấu <code>*</code> và thoát <code>0</code>.</li></ul></li></ol><ol><li><code>./bai.sh --prune &lt;N&gt;</code>:<ul><li><code>&lt;N&gt;</code> phải là số nguyên dương (<code>&gt;= 1</code>); nếu thiếu hoặc không hợp lệ -&gt; báo lỗi ra <code>stderr</code>, thoát mã <code>2</code>.</li><li>Chỉ dọn các thư mục hợp lệ <code>20??????-??????</code> (tuyệt đối <b>không xoá</b> thư mục <code>.hong</code>).</li><li>Giữ tối đa <code>N</code> bản hợp lệ và <b>không bao giờ xoá bản <code>current</code> đang trỏ tới</b>, kể cả khi <code>current</code> là bản cũ sau một lần quay lui:<ul><li>Nếu <code>current</code> trỏ tới một bản hợp lệ: giữ <code>current</code> cùng <code>N - 1</code> bản hợp lệ mới nhất khác <code>current</code>, xoá các bản hợp lệ cũ hơn.</li><li>Nếu <code>current</code> không tồn tại: giữ <code>N</code> bản hợp lệ mới nhất, xoá các bản cũ hơn.</li></ul></li><li>Thoát mã <code>0</code>.</li></ul></li></ol><ol><li>Thiếu tham số hoặc cờ lạ -&gt; báo lỗi ra <code>stderr</code>, thoát mã <code>2</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Identify the currently selected release.|||Trước khi gọi `readlink current`, hãy kiểm tra `[[ -L current ]]` để tránh lỗi khi chưa có symlink `current`.",
+        "Exclude it exactly before calculating how many older entries to remove.|||Khi dọn bản cũ, lọc bỏ bản `current` bằng `grep -vxF` trước rồi đếm tổng số bản còn lại `tong`; nếu `tong > giu_khac` thì dùng `head -n \"$((tong - giu_khac))\"` để lấy đúng các bản cần xoá (chạy được trên cả macOS lẫn Linux)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-162-list-releases-and-prune-old-ones-wi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p releases/20240101-100000 releases/20240101-100100 releases/20240101-100200 \\\n         releases/20240101-100300 releases/20240101-100400 releases/20240101-100500 \\\n         releases/20240101-100250.hong\nprintf '1.0.0\\n' > releases/20240101-100000/VERSION\nprintf '1.1.0\\n' > releases/20240101-100100/VERSION\nprintf '1.2.0\\n' > releases/20240101-100200/VERSION\nprintf '1.3.0\\n' > releases/20240101-100300/VERSION\nprintf '1.4.0\\n' > releases/20240101-100400/VERSION\nprintf '1.5.0\\n' > releases/20240101-100500/VERSION\nprintf '1.2.1\\n' > releases/20240101-100250.hong/VERSION\nln -sfn releases/20240101-100100 current\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-162-list-releases-and-prune-old-ones-wi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -x bai.sh ]; then\n  echo \"Chưa có tệp bai.sh hoặc tệp chưa có quyền thực thi (chmod +x).\"\n  exit 1\nfi\n\nTROOT=\".kiem_b5_$$\"\ntrap 'rm -rf \"$TROOT\"' EXIT\nmkdir -p \"$TROOT\"\nerr=0\n\nmake_releases() {\n  local d=$1\n  mkdir -p \"$d/releases/20240101-100000\" \"$d/releases/20240101-100100\" \\\n           \"$d/releases/20240101-100200\" \"$d/releases/20240101-100300\" \\\n           \"$d/releases/20240101-100400\" \"$d/releases/20240101-100500\" \\\n           \"$d/releases/20240101-100250.hong\" \"$d/releases/.tam.abc123\"\n  printf '1.0.0\\n' > \"$d/releases/20240101-100000/VERSION\"\n  printf '1.1.0\\n' > \"$d/releases/20240101-100100/VERSION\"\n  printf '1.2.0\\n' > \"$d/releases/20240101-100200/VERSION\"\n  printf '1.3.0\\n' > \"$d/releases/20240101-100300/VERSION\"\n  printf '1.4.0\\n' > \"$d/releases/20240101-100400/VERSION\"\n  printf '1.5.0\\n' > \"$d/releases/20240101-100500/VERSION\"\n  printf '1.2.1\\n' > \"$d/releases/20240101-100250.hong/VERSION\"\n  printf 'ghi chu\\n' > \"$d/releases/README.txt\"\n}\n\n# Ca 1: --list khi current trỏ tới bản cũ 100100 (bỏ qua .hong, .tam.*, tệp thường)\nmake_releases \"$TROOT/c1\"\nln -sfn releases/20240101-100100 \"$TROOT/c1/current\"\nout1=\"\"\nrc=0\nout1=$(cd \"$TROOT/c1\" && ../../bai.sh --list) || rc=$?\nexp1=$(cat << 'EOF'\n  20240101-100000  1.0.0\n* 20240101-100100  1.1.0\n  20240101-100200  1.2.0\n  20240101-100300  1.3.0\n  20240101-100400  1.4.0\n  20240101-100500  1.5.0\nEOF\n)\nif [ \"$rc\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả --list chưa đúng định dạng hoặc chưa lọc đúng các bản hợp lệ.\"\n  err=1\nfi\n\n# Ca 2: --prune 3 khi current là bản cũ 100100 -> giữ 100100, 100400, 100500 và giữ .hong\nrc=0\n(cd \"$TROOT/c1\" && ../../bai.sh --prune 3 >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"Lệnh --prune 3 phải thoát với mã 0.\"\n  err=1\nfi\nif [ ! -d \"$TROOT/c1/releases/20240101-100100\" ]; then\n  echo \"--prune đã xoá nhầm bản mà current đang trỏ tới.\"\n  err=1\nfi\nif [ ! -d \"$TROOT/c1/releases/20240101-100400\" ] || [ ! -d \"$TROOT/c1/releases/20240101-100500\" ]; then\n  echo \"--prune đã xoá nhầm các bản mới nhất cần giữ lại.\"\n  err=1\nfi\nif [ -d \"$TROOT/c1/releases/20240101-100000\" ] || [ -d \"$TROOT/c1/releases/20240101-100200\" ] || [ -d \"$TROOT/c1/releases/20240101-100300\" ]; then\n  echo \"--prune chưa xoá đủ các bản hợp lệ cũ vượt quá giới hạn N.\"\n  err=1\nfi\nif [ ! -d \"$TROOT/c1/releases/20240101-100250.hong\" ]; then\n  echo \"--prune không được xoá thư mục .hong.\"\n  err=1\nfi\n\n# Ca 3: Khi chưa có symlink current (--list và --prune vẫn hoạt động)\nmake_releases \"$TROOT/c2\"\nout2=\"\"\nrc=0\nout2=$(cd \"$TROOT/c2\" && ../../bai.sh --list) || rc=$?\nif [ \"$rc\" -ne 0 ] || printf '%s\\n' \"$out2\" | grep -q '^\\*'; then\n  echo \"--list bị lỗi hoặc gắn dấu * sai khi chưa có symlink current.\"\n  err=1\nfi\nrc=0\n(cd \"$TROOT/c2\" && ../../bai.sh --prune 2 >/dev/null 2>&1) || rc=$?\nkept=$(find \"$TROOT/c2/releases\" -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | wc -l | tr -d ' ')\nif [ \"$rc\" -ne 0 ] || [ \"$kept\" -ne 2 ] || [ ! -d \"$TROOT/c2/releases/20240101-100400\" ] || [ ! -d \"$TROOT/c2/releases/20240101-100500\" ]; then\n  echo \"--prune không giữ đúng N bản mới nhất khi chưa có current.\"\n  err=1\nfi\n\n# Ca 4: Tham số sai -> thoát 2\nmkdir -p \"$TROOT/c3/releases\"\nrc1=0; (cd \"$TROOT/c3\" && ../../bai.sh --prune 0 >/dev/null 2>&1) || rc1=$?\nrc2=0; (cd \"$TROOT/c3\" && ../../bai.sh --prune abc >/dev/null 2>&1) || rc2=$?\nrc3=0; (cd \"$TROOT/c3\" && ../../bai.sh --sai >/dev/null 2>&1) || rc3=$?\nif [ \"$rc1\" -ne 2 ] || [ \"$rc2\" -ne 2 ] || [ \"$rc3\" -ne 2 ]; then\n  echo \"Tham số sai hoặc cờ lạ phải thoát với mã 2.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo script bai.sh liệt kê bản hợp lệ và dọn bản cũ mà luôn giữ lại bản current\ncat << 'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" >&2; exit \"${2:-1}\"; }\n\n# Chỉ đọc symlink khi current thật sự tồn tại là liên kết tượng trưng\nhien_tai() {\n  if [[ -L current ]]; then\n    local dich\n    dich=$(readlink current)\n    dich=${dich%/}\n    printf '%s\\n' \"releases/${dich##*/}\"\n  fi\n}\n\ncac_ban() {\n  if [[ -d releases ]]; then\n    find releases -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | sort\n  fi\n}\n\nliet_ke() {\n  local b cu mark ver\n  cu=$(hien_tai)\n  while IFS= read -r b; do\n    [[ -n $b ]] || continue\n    if [[ $b == \"$cu\" ]]; then mark='*'; else mark=' '; fi\n    ver=$(cat \"$b/VERSION\")\n    printf '%s %s  %s\\n' \"$mark\" \"${b##*/}\" \"$ver\"\n  done < <(cac_ban)\n}\n\ndon_cu() {\n  local giu=${1:-}\n  case $giu in\n    ''|*[!0-9]*) die \"N phải là số nguyên dương\" 2 ;;\n  esac\n  giu=$((10#$giu))\n  if [[ $giu -lt 1 ]]; then\n    die \"N phải >= 1\" 2\n  fi\n\n  local cu tat_ca danh_sach tong giu_khac can_xoa b\n  cu=$(hien_tai)\n  tat_ca=$(cac_ban)\n  [[ -n $tat_ca ]] || return 0\n\n  # Loại trừ bản đang chạy trước khi chọn các bản cũ để xoá\n  if [[ -n $cu ]] && grep -qxF \"$cu\" <<< \"$tat_ca\"; then\n    danh_sach=$(grep -vxF \"$cu\" <<< \"$tat_ca\" || true)\n    giu_khac=$((giu - 1))\n  else\n    danh_sach=$tat_ca\n    giu_khac=$giu\n  fi\n\n  [[ -n $danh_sach ]] || return 0\n  tong=$(printf '%s\\n' \"$danh_sach\" | wc -l | tr -d ' ')\n  can_xoa=$((tong - giu_khac))\n  if [[ $can_xoa -gt 0 ]]; then\n    while IFS= read -r b; do\n      [[ -n $b ]] || continue\n      rm -rf -- \"$b\"\n    done < <(printf '%s\\n' \"$danh_sach\" | head -n \"$can_xoa\")\n  fi\n}\n\ncase ${1:-} in\n  --list)  liet_ke ;;\n  --prune) don_cu \"${2:-}\" ;;\n  *)       die \"Cách dùng: $0 --list | --prune <N>\" 2 ;;\nesac\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The active release must remain protected even if it falls outside the newest group.</p><pre>cat &lt;&lt; 'EOF' &gt; bai.sh\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" &gt;&amp;2; exit \"${2:-1}\"; }\n\nhien_tai() {\n  if [[ -L current ]]; then\n    local dich\n    dich=$(readlink current)\n    dich=${dich%/}\n    printf '%s\\n' \"releases/${dich##*/}\"\n  fi\n}\n\ncac_ban() {\n  if [[ -d releases ]]; then\n    find releases -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | sort\n  fi\n}\n\nliet_ke() {\n  local b cu mark ver\n  cu=$(hien_tai)\n  while IFS= read -r b; do\n    [[ -n $b ]] || continue\n    if [[ $b == \"$cu\" ]]; then mark='*'; else mark=' '; fi\n    ver=$(cat \"$b/VERSION\")\n    printf '%s %s  %s\\n' \"$mark\" \"${b##*/}\" \"$ver\"\n  done &lt; &lt;(cac_ban)\n}\n\ndon_cu() {\n  local giu=${1:-}\n  case $giu in\n    ''|*[!0-9]*) die \"N phải là số nguyên dương\" 2 ;;\n  esac\n  giu=$((10#$giu))\n  if [[ $giu -lt 1 ]]; then\n    die \"N phải &gt;= 1\" 2\n  fi\n\n  local cu tat_ca danh_sach tong giu_khac can_xoa b\n  cu=$(hien_tai)\n  tat_ca=$(cac_ban)\n  [[ -n $tat_ca ]] || return 0\n\n  # Loại trừ bản đang chạy trước khi chọn các bản cũ để xoá\n  if [[ -n $cu ]] &amp;&amp; grep -qxF \"$cu\" &lt;&lt;&lt; \"$tat_ca\"; then\n    danh_sach=$(grep -vxF \"$cu\" &lt;&lt;&lt; \"$tat_ca\" || true)\n    giu_khac=$((giu - 1))\n  else\n    danh_sach=$tat_ca\n    giu_khac=$giu\n  fi\n\n  [[ -n $danh_sach ]] || return 0\n  tong=$(printf '%s\\n' \"$danh_sach\" | wc -l | tr -d ' ')\n  can_xoa=$((tong - giu_khac))\n  if [[ $can_xoa -gt 0 ]]; then\n    while IFS= read -r b; do\n      [[ -n $b ]] || continue\n      rm -rf -- \"$b\"\n    done &lt; &lt;(printf '%s\\n' \"$danh_sach\" | head -n \"$can_xoa\")\n  fi\n}\n\ncase ${1:-} in\n  --list)  liet_ke ;;\n  --prune) don_cu \"${2:-}\" ;;\n  *)       die \"Cách dùng: $0 --list | --prune &lt;N&gt;\" 2 ;;\nesac\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Sau khi quay lui về một bản cũ, bản đang chạy không còn là bản mới nhất theo tên nữa. Nếu dọn bản cũ bằng cách lấy thẳng đầu danh sách, bạn sẽ xoá mất chính bản đang phục vụ người dùng. Lọc loại trừ bản <code>current</code> bằng <code>grep -vxF</code> trước khi chọn số bản cần xoá (và chỉ quét thư mục khớp <code>20??????-??????</code>) giúp tránh cả lỗi xoá bản đang chạy lẫn lỗi xoá nhầm <code>.hong</code>.</p><pre># Tạo script bai.sh liệt kê bản hợp lệ và dọn bản cũ mà luôn giữ lại bản current\ncat &lt;&lt; 'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" &gt;&amp;2; exit \"${2:-1}\"; }\n\n# Chỉ đọc symlink khi current thật sự tồn tại là liên kết tượng trưng\nhien_tai() {\n  if [[ -L current ]]; then\n    local dich\n    dich=$(readlink current)\n    dich=${dich%/}\n    printf '%s\\n' \"releases/${dich##*/}\"\n  fi\n}\n\ncac_ban() {\n  if [[ -d releases ]]; then\n    find releases -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | sort\n  fi\n}\n\nliet_ke() {\n  local b cu mark ver\n  cu=$(hien_tai)\n  while IFS= read -r b; do\n    [[ -n $b ]] || continue\n    if [[ $b == \"$cu\" ]]; then mark='*'; else mark=' '; fi\n    ver=$(cat \"$b/VERSION\")\n    printf '%s %s  %s\\n' \"$mark\" \"${b##*/}\" \"$ver\"\n  done &lt; &lt;(cac_ban)\n}\n\ndon_cu() {\n  local giu=${1:-}\n  case $giu in\n    ''|*[!0-9]*) die \"N phải là số nguyên dương\" 2 ;;\n  esac\n  giu=$((10#$giu))\n  if [[ $giu -lt 1 ]]; then\n    die \"N phải &gt;= 1\" 2\n  fi\n\n  local cu tat_ca danh_sach tong giu_khac can_xoa b\n  cu=$(hien_tai)\n  tat_ca=$(cac_ban)\n  [[ -n $tat_ca ]] || return 0\n\n  # Loại trừ bản đang chạy trước khi chọn các bản cũ để xoá\n  if [[ -n $cu ]] &amp;&amp; grep -qxF \"$cu\" &lt;&lt;&lt; \"$tat_ca\"; then\n    danh_sach=$(grep -vxF \"$cu\" &lt;&lt;&lt; \"$tat_ca\" || true)\n    giu_khac=$((giu - 1))\n  else\n    danh_sach=$tat_ca\n    giu_khac=$giu\n  fi\n\n  [[ -n $danh_sach ]] || return 0\n  tong=$(printf '%s\\n' \"$danh_sach\" | wc -l | tr -d ' ')\n  can_xoa=$((tong - giu_khac))\n  if [[ $can_xoa -gt 0 ]]; then\n    while IFS= read -r b; do\n      [[ -n $b ]] || continue\n      rm -rf -- \"$b\"\n    done &lt; &lt;(printf '%s\\n' \"$danh_sach\" | head -n \"$can_xoa\")\n  fi\n}\n\ncase ${1:-} in\n  --list)  liet_ke ;;\n  --prune) don_cu \"${2:-}\" ;;\n  *)       die \"Cách dùng: $0 --list | --prune &lt;N&gt;\" 2 ;;\nesac\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.2 Parsing Python without execution",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "python3",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'print(\"DA_CHAY\")\\nx = 1 + 2\\n' &gt; app.py\npython3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read()); print(\"HOP_LE\")' app.py</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'print(\"DA_CHAY\")\\nx = 1 + 2\\n' &gt; app.py\npython3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read()); print(\"HOP_LE\")' app.py</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.2 Parsing Python without execution\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print to the terminal?Đoạn lệnh sau in ra gì trên terminal?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nHOP_LE\n\nThe parser builds a syntax tree without running the print statement. Only the confirmation appears.\n\n`ast.parse()` chỉ đọc và phân tích cây cú pháp của `app.py` chứ **không thực thi** mã bên trong tệp, nên `print(\"DA_CHAY\")` không bao giờ chạy. Cú pháp của `app.py` hợp lệ nên lệnh tiếp tục in ra `HOP_LE`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>HOP_LE</pre><p>The parser builds a syntax tree without running the print statement. Only the confirmation appears.</p>",
+      "solutionExplanationHtmlVi": "<pre>HOP_LE</pre><p><code>ast.parse()</code> chỉ đọc và phân tích cây cú pháp của <code>app.py</code> chứ <b>không thực thi</b> mã bên trong tệp, nên <code>print(\"DA_CHAY\")</code> không bao giờ chạy. Cú pháp của <code>app.py</code> hợp lệ nên lệnh tiếp tục in ra <code>HOP_LE</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print to the terminal?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì trên terminal?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>DA_CHAY\nHOP_LE</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>HOP_LE\nDA_CHAY</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>HOP_LE</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>DA_CHAY</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The parser builds a syntax tree without running the print statement. Only the confirmation appears.</p><p><i>VI: <code>ast.parse()</code> chỉ đọc và phân tích cây cú pháp của <code>app.py</code> chứ <b>không thực thi</b> mã bên trong tệp, nên <code>print(\"DA_CHAY\")</code> không bao giờ chạy. Cú pháp của <code>app.py</code> hợp lệ nên lệnh tiếp tục in ra <code>HOP_LE</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.2 Real-world scenario: Build a production deploy script with locking, health checks, and auto-rollback",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-2-deploy-script"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are building <code>bai.sh</code> (the local equivalent of <code>deploy.sh</code>) for the <code>datlich</code> booking server. The workspace already contains:</p><ul><li><code>releases/</code> (versions <code>1.0.0</code> and <code>1.1.0</code>) and <code>current</code> pointing to <code>1.1.0</code>.</li><li><code>goi/</code> with 3 sample packages for manual testing (<code>datlich-1.2.0.tgz</code>, <code>datlich-hong-health.tgz</code>, <code>datlich-sai-cuphap.tgz</code>).</li><li><code>./dich-vu.sh</code>: a local mock of <code>systemctl</code> and <code>/health</code> with 3 subcommands:<ul><li><code>./dich-vu.sh reset-failed</code> — resets the <code>StartLimitBurst</code> counter (calling <code>restart</code> more than 5 times without <code>reset-failed</code> fails).</li><li><code>./dich-vu.sh restart</code> — restarts the service using the current target of <code>current</code>.</li><li><code>./dich-vu.sh health</code> — queries <code>/health</code> of the running release (note: a broken release may still exit <code>0</code> while returning an HTML error page instead of JSON containing <code>\"status\": \"ok\"</code>).</li></ul></li></ul><p>Write an executable script <code>bai.sh</code> implementing all modes and exit codes:</p><ol><li><code>./bai.sh --list</code>:<ul><li>List valid <code>20??????-??????</code> releases in <code>releases/</code> sorted ascending (<code>* &lt;name&gt;  &lt;VERSION&gt;</code> for <code>current</code>, <code>  &lt;name&gt;  &lt;VERSION&gt;</code> otherwise), exit <code>0</code>. No lock required.</li></ul></li><li>Concurrency lock (for <code>--rollback</code> and deploys):<ul><li>Acquire an atomic lock with <code>mkdir .deploy.lock 2&gt;/dev/null</code>. If <code>.deploy.lock</code> already exists -&gt; print error to <code>stderr</code>, exit <code>3</code>, and <b>do not delete</b> the existing lock.</li><li>If this run acquired the lock -&gt; remove <code>.deploy.lock</code> in an <code>EXIT</code> <code>trap</code>.</li></ul></li><li><code>./bai.sh --rollback</code>:<ul><li>Find the valid release (<code>20??????-??????</code>) immediately preceding <code>current</code> (skipping <code>.hong</code>). If none -&gt; print error to <code>stderr</code>, exit <code>2</code>.</li><li>Repoint <code>current</code> to it, run <code>./dich-vu.sh reset-failed</code>, then <code>./dich-vu.sh restart</code>, then verify <code>./dich-vu.sh health</code> exits <code>0</code> and outputs <code>\"status\": \"ok\"</code>. If unhealthy -&gt; exit <code>4</code>; if healthy -&gt; exit <code>0</code>.</li></ul></li><li><code>./bai.sh &lt;source&gt;</code> (directory or <code>.tar.gz</code>/<code>.tgz</code> archive):<ul><li>If <code>&lt;source&gt;</code> does not exist -&gt; print error to <code>stderr</code>, exit <code>2</code>.</li><li>Stage into <code>releases/.tam.XXXXXX</code> (cleaned up on <code>EXIT</code>), copying directory contents (supporting spaces in names) or extracting the archive.</li><li>Verify <code>app.py</code> and <code>VERSION</code> exist and <code>app.py</code> passes <code>ast.parse</code> (without running it). If invalid -&gt; exit <code>2</code> (do not touch <code>current</code> or call <code>dich-vu.sh</code>).</li><li>Rename temp dir to <code>releases/$(date +%Y%m%d-%H%M%S)</code>, repoint <code>current</code>, run <code>./dich-vu.sh reset-failed</code> then <code>./dich-vu.sh restart</code>.</li><li>Check health (<code>./dich-vu.sh health</code> exits <code>0</code> <b>and</b> stdout contains <code>\"status\": \"ok\"</code>):<ul><li>If healthy -&gt; exit <code>0</code>.</li><li>If unhealthy -&gt; <b>auto-rollback</b>: if no previous <code>current</code> -&gt; exit <code>4</code>; otherwise repoint <code>current</code> to the previous release, run <code>./dich-vu.sh reset-failed</code>, <code>./dich-vu.sh restart</code>, re-check health (if still unhealthy -&gt; exit <code>4</code>); rename the failed release to <code>&lt;new_name&gt;.hong</code> and exit <code>1</code>.</li></ul></li></ul></li><li>Missing arguments or unknown flags (<code>-*</code>) -&gt; print error to <code>stderr</code>, exit <code>2</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn phụ trách viết <code>bai.sh</code> (tương đương <code>deploy.sh</code>) để triển khai máy chủ đặt lịch <code>datlich</code>. Thư mục hiện tại đã chuẩn bị sẵn:</p><ul><li><code>releases/</code> (gồm bản <code>1.0.0</code> và <code>1.1.0</code>) cùng <code>current</code> đang trỏ tới <code>1.1.0</code>.</li><li><code>goi/</code> chứa 3 gói mẫu để bạn tự chạy thử (<code>datlich-1.2.0.tgz</code>, <code>datlich-hong-health.tgz</code>, <code>datlich-sai-cuphap.tgz</code>).</li><li><code>./dich-vu.sh</code>: công cụ mô phỏng <code>systemctl</code> và kiểm sức khoẻ <code>/health</code> tại chỗ với 3 lệnh con:<ul><li><code>./dich-vu.sh reset-failed</code> — xoá bộ đếm <code>StartLimitBurst</code> (nếu gọi <code>restart</code> quá 5 lần mà không <code>reset-failed</code>, <code>restart</code> sẽ lỗi).</li><li><code>./dich-vu.sh restart</code> — khởi động lại dịch vụ theo đích hiện tại của <code>current</code>.</li><li><code>./dich-vu.sh health</code> — gọi <code>/health</code> của bản đang chạy (lưu ý: bản lỗi có thể vẫn thoát <code>0</code> nhưng trả về trang lỗi HTML thay vì JSON chứa <code>\"status\": \"ok\"</code>).</li></ul></li></ul><p>Hãy viết script có quyền thực thi <code>bai.sh</code> đáp ứng đủ các chế độ và mã thoát:</p><ol><li><code>./bai.sh --list</code>:<ul><li>Liệt kê các bản hợp lệ <code>20??????-??????</code> trong <code>releases/</code> theo thứ tự tăng dần (<code>* &lt;ten_ban&gt;  &lt;VERSION&gt;</code> cho bản <code>current</code>, <code>  &lt;ten_ban&gt;  &lt;VERSION&gt;</code> cho bản khác), thoát <code>0</code>. Không cần lấy khoá.</li></ul></li><li>Khoá chống chạy chồng (cho <code>--rollback</code> và triển khai bản mới):<ul><li>Lấy khoá nguyên tử bằng <code>mkdir .deploy.lock 2&gt;/dev/null</code>. Nếu <code>.deploy.lock</code> đã tồn tại -&gt; in lỗi ra <code>stderr</code>, thoát mã <code>3</code> và <b>không được xoá</b> khoá đang có.</li><li>Nếu chính lượt chạy này lấy được khoá -&gt; gắn <code>trap ... EXIT</code> để luôn xoá <code>.deploy.lock</code> khi kết thúc.</li></ul></li><li><code>./bai.sh --rollback</code>:<ul><li>Tìm bản hợp lệ (<code>20??????-??????</code>) đứng ngay trước <code>current</code> (bỏ qua <code>.hong</code>). Nếu không có -&gt; báo lỗi ra <code>stderr</code>, thoát <code>2</code>.</li><li>Đổi <code>current</code> sang bản đó, chạy <code>./dich-vu.sh reset-failed</code>, rồi <code>./dich-vu.sh restart</code>, rồi kiểm sức khoẻ bằng <code>./dich-vu.sh health</code> (phải thoát <code>0</code> và stdout chứa <code>\"status\": \"ok\"</code>). Nếu không khoẻ -&gt; thoát <code>4</code>; nếu khoẻ -&gt; thoát <code>0</code>.</li></ul></li><li><code>./bai.sh &lt;nguon&gt;</code> (thư mục hoặc tệp <code>.tar.gz</code>/<code>.tgz</code>):<ul><li>Nếu <code>&lt;nguon&gt;</code> không tồn tại -&gt; báo lỗi ra <code>stderr</code>, thoát <code>2</code>.</li><li>Chuẩn bị trong thư mục tạm <code>releases/.tam.XXXXXX</code> (có <code>trap ... EXIT</code> dọn dẹp), chép thư mục (hỗ trợ tên có dấu cách) hoặc giải nén tệp.</li><li>Kiểm tra có đủ <code>app.py</code>, <code>VERSION</code> và <code>app.py</code> qua được <code>ast.parse</code> (không chạy <code>app.py</code>). Nếu hỏng -&gt; thoát <code>2</code> (không đụng <code>current</code>, không gọi <code>dich-vu.sh</code>).</li><li>Đổi tên thư mục tạm thành <code>releases/$(date +%Y%m%d-%H%M%S)</code>, đổi <code>current</code> sang bản mới, chạy <code>./dich-vu.sh reset-failed</code> rồi <code>./dich-vu.sh restart</code>.</li><li>Kiểm sức khoẻ (<code>./dich-vu.sh health</code> thoát <code>0</code> <b>và</b> stdout chứa <code>\"status\": \"ok\"</code>):<ul><li>Nếu khoẻ -&gt; thoát <code>0</code>.</li><li>Nếu không khoẻ -&gt; <b>tự quay lui</b>: nếu trước đó không có <code>current</code> -&gt; thoát <code>4</code>; ngược lại đổi <code>current</code> về bản cũ, chạy <code>./dich-vu.sh reset-failed</code>, <code>./dich-vu.sh restart</code>, kiểm lại sức khoẻ (nếu vẫn hỏng -&gt; thoát <code>4</code>); đổi tên thư mục bản mới hỏng thành <code>&lt;ten_moi&gt;.hong</code> và thoát <code>1</code>.</li></ul></li></ul></li><li>Thiếu tham số hoặc cờ lạ (<code>-*</code>) -&gt; báo lỗi ra <code>stderr</code>, thoát <code>2</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Acquire the lock before staging changes.|||Dùng biến cờ `GIU_KHOA=0` và chỉ đặt `GIU_KHOA=1` sau khi `mkdir .deploy.lock` thành công, để hàm `don_dep` trong `trap ... EXIT` chỉ xoá khoá khi chính lượt chạy này đang giữ nó.",
+        "Treat restart and health verification as one condition with a rollback branch.|||Khi kiểm sức khoẻ, lưu đầu ra vào biến `out=$(./dich-vu.sh health 2>/dev/null) || return 1` rồi kiểm tra `grep -qF '\"status\": \"ok\"' <<< \"$out\"`. Bọc bước khởi động lại và kiểm sức khoẻ trong `if khoi_dong_lai && kiem_suc_khoe; then ... else ... fi` để `set -e` không cắt ngang trước khi script kịp quay lui."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-162-real-world-scenario-build-a-product.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p releases/20240101-100000 releases/20240101-100500 goi .state _p1 _p2 _p3\n\ncat << 'EOF' > dich-vu.sh\n#!/usr/bin/env bash\nset -euo pipefail\nmkdir -p .state\ncase ${1:-} in\n  reset-failed)\n    printf '0\\n' > .state/burst\n    printf 'reset-failed\\n' >> .state/actions.log\n    ;;\n  restart)\n    burst=0\n    [[ -f .state/burst ]] && burst=$(cat .state/burst)\n    burst=$((burst + 1))\n    printf '%s\\n' \"$burst\" > .state/burst\n    printf 'restart\\n' >> .state/actions.log\n    if [[ $burst -gt 5 ]]; then\n      echo \"datlich.service: Start request repeated too quickly.\" >&2\n      exit 1\n    fi\n    if [[ ! -d current ]]; then\n      echo \"current không tồn tại\" >&2\n      exit 1\n    fi\n    (cd current && pwd -P) > .state/running\n    ;;\n  health)\n    if [[ ! -f .state/running ]]; then\n      echo \"dịch vụ chưa chạy\" >&2\n      exit 1\n    fi\n    running=$(cat .state/running)\n    if [[ ! -f \"$running/app.py\" ]]; then\n      echo \"thiếu app.py\" >&2\n      exit 1\n    fi\n    python3 \"$running/app.py\" --health\n    ;;\n  *)\n    echo \"Cách dùng: $0 reset-failed | restart | health\" >&2\n    exit 2\n    ;;\nesac\nEOF\nchmod +x dich-vu.sh\n\ncat << 'PY' > releases/20240101-100000/app.py\nimport sys\nif \"--health\" in sys.argv:\n    print('{\"status\": \"ok\", \"version\": \"1.0.0\"}')\nPY\nprintf '1.0.0\\n' > releases/20240101-100000/VERSION\n\ncat << 'PY' > releases/20240101-100500/app.py\nimport sys\nif \"--health\" in sys.argv:\n    print('{\"status\": \"ok\", \"version\": \"1.1.0\"}')\nPY\nprintf '1.1.0\\n' > releases/20240101-100500/VERSION\n\nln -sfn releases/20240101-100500 current\n(cd releases/20240101-100500 && pwd -P) > .state/running\nprintf '0\\n' > .state/burst\n\ncat << 'PY' > _p1/app.py\nimport sys\nif \"--health\" in sys.argv:\n    print('{\"status\": \"ok\", \"version\": \"1.2.0\"}')\nPY\nprintf '1.2.0\\n' > _p1/VERSION\nCOPYFILE_DISABLE=1 tar -czf goi/datlich-1.2.0.tgz -C _p1 .\n\ncat << 'PY' > _p2/app.py\nimport sys\nif \"--health\" in sys.argv:\n    print('<html><body>502 Bad Gateway</body></html>')\nPY\nprintf '1.2.1\\n' > _p2/VERSION\nCOPYFILE_DISABLE=1 tar -czf goi/datlich-hong-health.tgz -C _p2 .\n\nprintf 'def hong(:\\n' > _p3/app.py\nprintf '1.2.2\\n' > _p3/VERSION\nCOPYFILE_DISABLE=1 tar -czf goi/datlich-sai-cuphap.tgz -C _p3 .\n\nrm -rf _p1 _p2 _p3\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-162-real-world-scenario-build-a-product.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -x bai.sh ]; then\n  echo \"Chưa có tệp bai.sh hoặc tệp chưa có quyền thực thi (chmod +x).\"\n  exit 1\nfi\n\nTROOT=\".kiem_b6_$$\"\ntrap 'rm -rf \"$TROOT\"' EXIT\nmkdir -p \"$TROOT\"\nerr=0\n\nsetup_env() {\n  local d=$1\n  mkdir -p \"$d/releases/20240101-100000\" \"$d/releases/20240101-100500\" \"$d/.state\"\n  cp dich-vu.sh \"$d/dich-vu.sh\"\n  chmod +x \"$d/dich-vu.sh\"\n  cat << 'PY' > \"$d/releases/20240101-100000/app.py\"\nimport sys\nif \"--health\" in sys.argv:\n    print('{\"status\": \"ok\", \"version\": \"1.0.0\"}')\nPY\n  printf '1.0.0\\n' > \"$d/releases/20240101-100000/VERSION\"\n  cat << 'PY' > \"$d/releases/20240101-100500/app.py\"\nimport sys\nif \"--health\" in sys.argv:\n    print('{\"status\": \"ok\", \"version\": \"1.1.0\"}')\nPY\n  printf '1.1.0\\n' > \"$d/releases/20240101-100500/VERSION\"\n  ln -sfn releases/20240101-100500 \"$d/current\"\n  (cd \"$d/releases/20240101-100500\" && pwd -P) > \"$d/.state/running\"\n  printf '0\\n' > \"$d/.state/burst\"\n}\n\n# Ca 1: Đang có khoá .deploy.lock -> phải thoát 3 và giữ nguyên khoá của người khác\nsetup_env \"$TROOT/c1\"\nmkdir \"$TROOT/c1/.deploy.lock\"\ncp goi/datlich-1.2.0.tgz \"$TROOT/c1/ok.tgz\"\nrc=0\n(cd \"$TROOT/c1\" && ../../bai.sh ok.tgz >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 3 ]; then\n  echo \"Khi đã có .deploy.lock, script phải từ chối và thoát mã 3.\"\n  err=1\nfi\nif [ ! -d \"$TROOT/c1/.deploy.lock\" ]; then\n  echo \"Script không được xoá .deploy.lock của tiến trình khác.\"\n  err=1\nfi\nif [ \"$(cat \"$TROOT/c1/current/VERSION\")\" != \"1.1.0\" ]; then\n  echo \"Khi bị chặn bởi khoá, không được làm thay đổi bản đang chạy.\"\n  err=1\nfi\n\n# Ca 2: Gói sai cú pháp -> thoát 2, không chạm current, không gọi dich-vu.sh, dọn khoá & .tam.*\nsetup_env \"$TROOT/c2\"\ncp goi/datlich-sai-cuphap.tgz \"$TROOT/c2/bad.tgz\"\nrc=0\n(cd \"$TROOT/c2\" && ../../bai.sh bad.tgz >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 2 ]; then\n  echo \"Gói sai cú pháp phải thoát mã 2.\"\n  err=1\nfi\nif [ -f \"$TROOT/c2/.state/actions.log\" ] || [ \"$(cat \"$TROOT/c2/current/VERSION\")\" != \"1.1.0\" ]; then\n  echo \"Gói sai cú pháp không được chạm vào current hay khởi động lại dịch vụ.\"\n  err=1\nfi\nleft=$(find \"$TROOT/c2/releases\" -mindepth 1 -maxdepth 1 -name '.tam.*')\nif [ -n \"$left\" ] || [ -e \"$TROOT/c2/.deploy.lock\" ]; then\n  echo \"Chưa dọn sạch thư mục tạm hoặc .deploy.lock sau khi gói sai cú pháp bị từ chối.\"\n  err=1\nfi\n\n# Ca 3: Deploy thành công từ thư mục có dấu cách khi burst đang ở 5 (kiểm tra reset-failed)\nsetup_env \"$TROOT/c3\"\nprintf '5\\n' > \"$TROOT/c3/.state/burst\"\nmkdir -p \"$TROOT/c3/goi moi 1.2\"\ncat << 'PY' > \"$TROOT/c3/goi moi 1.2/app.py\"\nimport sys\nif \"--health\" in sys.argv:\n    print('{\"status\": \"ok\", \"version\": \"1.2.0\"}')\nPY\nprintf '1.2.0\\n' > \"$TROOT/c3/goi moi 1.2/VERSION\"\nrc=0\n(cd \"$TROOT/c3\" && ../../bai.sh \"goi moi 1.2\" >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 0 ]; then\n  echo \"Deploy bản hợp lệ thất bại (kiểm tra gọi reset-failed trước restart và xử lý dấu cách).\"\n  err=1\nelse\n  h3=$(cd \"$TROOT/c3\" && ./dich-vu.sh health 2>/dev/null || true)\n  if [ \"$(cat \"$TROOT/c3/current/VERSION\")\" != \"1.2.0\" ] || ! printf '%s\\n' \"$h3\" | grep -qF '\"1.2.0\"'; then\n    echo \"Sau khi deploy thành công, current hoặc dịch vụ đang chạy chưa chuyển sang 1.2.0.\"\n    err=1\n  fi\nfi\nif [ -e \"$TROOT/c3/.deploy.lock\" ]; then\n  echo \"Chưa xoá .deploy.lock sau khi deploy thành công.\"\n  err=1\nfi\n\n# Ca 4: Gói trả HTML 502 (thoát 0 nhưng thiếu \"status\": \"ok\") -> tự quay lui, đổi tên .hong, thoát 1\nsetup_env \"$TROOT/c4\"\ncp goi/datlich-hong-health.tgz \"$TROOT/c4/html502.tgz\"\nrc=0\n(cd \"$TROOT/c4\" && ../../bai.sh html502.tgz >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 1 ]; then\n  echo \"Bản trả về trang lỗi HTML (không chứa \\\"status\\\": \\\"ok\\\") phải bị quay lui và thoát mã 1.\"\n  err=1\nfi\nh4=$(cd \"$TROOT/c4\" && ./dich-vu.sh health 2>/dev/null || true)\nif [ \"$(cat \"$TROOT/c4/current/VERSION\")\" != \"1.1.0\" ] || ! printf '%s\\n' \"$h4\" | grep -qF '\"1.1.0\"'; then\n  echo \"Sau khi tự quay lui, dịch vụ chưa trở về bản cũ 1.1.0.\"\n  err=1\nfi\nhong_cnt=$(find \"$TROOT/c4/releases\" -mindepth 1 -maxdepth 1 -type d -name '20??????-??????.hong' | wc -l | tr -d ' ')\nif [ \"$hong_cnt\" -ne 1 ]; then\n  echo \"Bản lỗi sau khi quay lui phải được đổi tên thêm hậu tố .hong.\"\n  err=1\nfi\nif [ -e \"$TROOT/c4/.deploy.lock\" ]; then\n  echo \"Chưa xoá .deploy.lock sau khi tự quay lui.\"\n  err=1\nfi\n\n# Ca 5: Deploy lần đầu (chưa có current) mà gói hỏng health -> không có bản cũ để về -> thoát 4\nsetup_env \"$TROOT/c5\"\nrm -rf \"$TROOT/c5/current\" \"$TROOT/c5/releases/20240101-100000\" \"$TROOT/c5/releases/20240101-100500\" \"$TROOT/c5/.state/running\"\ncp goi/datlich-hong-health.tgz \"$TROOT/c5/html502.tgz\"\nrc=0\n(cd \"$TROOT/c5\" && ../../bai.sh html502.tgz >/dev/null 2>&1) || rc=$?\nif [ \"$rc\" -ne 4 ]; then\n  echo \"Khi health hỏng mà không có bản cũ để quay lui, phải thoát mã 4.\"\n  err=1\nfi\nif [ -e \"$TROOT/c5/.deploy.lock\" ]; then\n  echo \"Chưa xoá .deploy.lock khi thoát mã 4.\"\n  err=1\nfi\n\n# Ca 6: --rollback (bỏ qua .hong, vượt qua burst=5), rồi --rollback tiếp khi ở bản đầu -> thoát 2\nsetup_env \"$TROOT/c6\"\nmkdir -p \"$TROOT/c6/releases/20240101-100250.hong\"\nprintf '5\\n' > \"$TROOT/c6/.state/burst\"\nrc=0\n(cd \"$TROOT/c6\" && ../../bai.sh --rollback >/dev/null 2>&1) || rc=$?\nh6=$(cd \"$TROOT/c6\" && ./dich-vu.sh health 2>/dev/null || true)\nif [ \"$rc\" -ne 0 ] || [ \"$(cat \"$TROOT/c6/current/VERSION\")\" != \"1.0.0\" ] || ! printf '%s\\n' \"$h6\" | grep -qF '\"1.0.0\"'; then\n  echo \"Lệnh --rollback chưa quay về đúng bản hợp lệ liền trước (bỏ qua .hong).\"\n  err=1\nfi\nrc2=0\n(cd \"$TROOT/c6\" && ../../bai.sh --rollback >/dev/null 2>&1) || rc2=$?\nif [ \"$rc2\" -ne 2 ]; then\n  echo \"Khi đang ở bản đầu tiên mà gọi --rollback, phải thoát mã 2.\"\n  err=1\nfi\n\n# Ca 7: --list và cờ lạ\nsetup_env \"$TROOT/c7\"\nmkdir -p \"$TROOT/c7/releases/20240101-100250.hong\"\nout7=\"\"\nrc=0\nout7=$(cd \"$TROOT/c7\" && ../../bai.sh --list) || rc=$?\nexp7=$(cat << 'EOF'\n  20240101-100000  1.0.0\n* 20240101-100500  1.1.0\nEOF\n)\nif [ \"$rc\" -ne 0 ] || [ \"$out7\" != \"$exp7\" ]; then\n  echo \"Chế độ --list chưa in đúng định dạng hoặc chưa bỏ qua .hong.\"\n  err=1\nfi\nrc_bad=0\n(cd \"$TROOT/c7\" && ../../bai.sh --co-la >/dev/null 2>&1) || rc_bad=$?\nif [ \"$rc_bad\" -ne 2 ]; then\n  echo \"Cờ lạ phải thoát mã 2.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo script bai.sh triển khai hoàn chỉnh có khoá, kiểm sức khoẻ và tự quay lui\ncat << 'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" >&2; exit \"${2:-1}\"; }\n\nTAM=\"\"\nGIU_KHOA=0\ndon_dep() {\n  if [[ -n $TAM && -d $TAM ]]; then\n    rm -rf -- \"$TAM\"\n  fi\n  if [[ $GIU_KHOA -eq 1 ]]; then\n    rmdir .deploy.lock 2>/dev/null || rm -rf .deploy.lock\n  fi\n}\ntrap don_dep EXIT\n\nlay_khoa() {\n  mkdir .deploy.lock 2>/dev/null || die \"Đang có một deploy khác chạy\" 3\n  GIU_KHOA=1\n}\n\nhien_tai() {\n  if [[ -L current ]]; then\n    local dich\n    dich=$(readlink current)\n    dich=${dich%/}\n    printf '%s\\n' \"releases/${dich##*/}\"\n  fi\n}\n\ncac_ban() {\n  if [[ -d releases ]]; then\n    find releases -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | sort\n  fi\n}\n\ndoi_symlink() {\n  ln -sfn \"$1\" current\n}\n\nkhoi_dong_lai() {\n  # Luôn xoá bộ đếm StartLimitBurst trước khi restart để không chặn cả lượt quay lui\n  ./dich-vu.sh reset-failed\n  ./dich-vu.sh restart\n}\n\nkiem_suc_khoe() {\n  local out\n  out=$(./dich-vu.sh health 2>/dev/null) || return 1\n  grep -qF '\"status\": \"ok\"' <<< \"$out\"\n}\n\nliet_ke() {\n  local b cu mark ver\n  cu=$(hien_tai)\n  while IFS= read -r b; do\n    [[ -n $b ]] || continue\n    if [[ $b == \"$cu\" ]]; then mark='*'; else mark=' '; fi\n    ver=$(cat \"$b/VERSION\")\n    printf '%s %s  %s\\n' \"$mark\" \"${b##*/}\" \"$ver\"\n  done < <(cac_ban)\n}\n\nquay_lui() {\n  local cu prev truoc b\n  cu=$(hien_tai)\n  [[ -n $cu ]] || die \"Chưa có bản nào đang chạy\" 2\n\n  prev=\"\"\n  truoc=\"\"\n  while IFS= read -r b; do\n    if [[ $b == \"$cu\" ]]; then\n      truoc=$prev\n      break\n    fi\n    prev=$b\n  done < <(cac_ban)\n\n  [[ -n $truoc ]] || die \"Không có bản nào trước ${cu##*/}\" 2\n  doi_symlink \"$truoc\"\n  khoi_dong_lai && kiem_suc_khoe || die \"Bản ${truoc##*/} không khoẻ\" 4\n}\n\ntrien_khai() {\n  local nguon=$1 cu moi\n  [[ -e $nguon ]] || die \"Không có nguồn: $nguon\" 2\n  mkdir -p releases\n  cu=$(hien_tai)\n  moi=\"releases/$(date +%Y%m%d-%H%M%S)\"\n  [[ ! -e $moi ]] || die \"$moi đã tồn tại\" 2\n\n  TAM=$(mktemp -d releases/.tam.XXXXXX)\n  if [[ -d $nguon ]]; then\n    cp -Rp \"$nguon/.\" \"$TAM/\"\n  else\n    tar -xzf \"$nguon\" -C \"$TAM\" 2>/dev/null || die \"Không giải nén được: $nguon\" 2\n  fi\n\n  [[ -f $TAM/app.py && -f $TAM/VERSION ]] || die \"Gói thiếu app.py hoặc VERSION\" 2\n  python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"$TAM/app.py\" 2>/dev/null \\\n    || die \"app.py sai cú pháp\" 2\n\n  mv \"$TAM\" \"$moi\"\n  TAM=\"\"\n\n  doi_symlink \"$moi\"\n  if khoi_dong_lai && kiem_suc_khoe; then\n    return 0\n  fi\n\n  # Tự quay lui khi bản mới không khoẻ\n  [[ -n $cu ]] || die \"Không có bản cũ để quay lui\" 4\n  doi_symlink \"$cu\"\n  if khoi_dong_lai && kiem_suc_khoe; then\n    mv \"$moi\" \"$moi.hong\"\n    die \"Deploy thất bại, đã quay về ${cu##*/}\" 1\n  else\n    die \"Quay lui xong vẫn không khoẻ\" 4\n  fi\n}\n\ncase ${1:-} in\n  --list)\n    liet_ke\n    exit 0\n    ;;\n  '')\n    die \"Thiếu tham số\" 2\n    ;;\nesac\n\nlay_khoa\ncase $1 in\n  --rollback) quay_lui ;;\n  -*)         die \"Cờ lạ: $1\" 2 ;;\n  *)          trien_khai \"$1\" ;;\nesac\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A failed health check must reach rollback before strict mode exits. The cleanup handler releases temporary resources.</p><pre>cat &lt;&lt; 'EOF' &gt; bai.sh\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" &gt;&amp;2; exit \"${2:-1}\"; }\n\nTAM=\"\"\nGIU_KHOA=0\ndon_dep() {\n  if [[ -n $TAM &amp;&amp; -d $TAM ]]; then\n    rm -rf -- \"$TAM\"\n  fi\n  if [[ $GIU_KHOA -eq 1 ]]; then\n    rmdir .deploy.lock 2&gt;/dev/null || rm -rf .deploy.lock\n  fi\n}\ntrap don_dep EXIT\n\nlay_khoa() {\n  mkdir .deploy.lock 2&gt;/dev/null || die \"Đang có một deploy khác chạy\" 3\n  GIU_KHOA=1\n}\n\nhien_tai() {\n  if [[ -L current ]]; then\n    local dich\n    dich=$(readlink current)\n    dich=${dich%/}\n    printf '%s\\n' \"releases/${dich##*/}\"\n  fi\n}\n\ncac_ban() {\n  if [[ -d releases ]]; then\n    find releases -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | sort\n  fi\n}\n\ndoi_symlink() {\n  ln -sfn \"$1\" current\n}\n\nkhoi_dong_lai() {\n  # Luôn xoá bộ đếm StartLimitBurst trước khi restart để không chặn cả lượt quay lui\n  ./dich-vu.sh reset-failed\n  ./dich-vu.sh restart\n}\n\nkiem_suc_khoe() {\n  local out\n  out=$(./dich-vu.sh health 2&gt;/dev/null) || return 1\n  grep -qF '\"status\": \"ok\"' &lt;&lt;&lt; \"$out\"\n}\n\nliet_ke() {\n  local b cu mark ver\n  cu=$(hien_tai)\n  while IFS= read -r b; do\n    [[ -n $b ]] || continue\n    if [[ $b == \"$cu\" ]]; then mark='*'; else mark=' '; fi\n    ver=$(cat \"$b/VERSION\")\n    printf '%s %s  %s\\n' \"$mark\" \"${b##*/}\" \"$ver\"\n  done &lt; &lt;(cac_ban)\n}\n\nquay_lui() {\n  local cu prev truoc b\n  cu=$(hien_tai)\n  [[ -n $cu ]] || die \"Chưa có bản nào đang chạy\" 2\n\n  prev=\"\"\n  truoc=\"\"\n  while IFS= read -r b; do\n    if [[ $b == \"$cu\" ]]; then\n      truoc=$prev\n      break\n    fi\n    prev=$b\n  done &lt; &lt;(cac_ban)\n\n  [[ -n $truoc ]] || die \"Không có bản nào trước ${cu##*/}\" 2\n  doi_symlink \"$truoc\"\n  khoi_dong_lai &amp;&amp; kiem_suc_khoe || die \"Bản ${truoc##*/} không khoẻ\" 4\n}\n\ntrien_khai() {\n  local nguon=$1 cu moi\n  [[ -e $nguon ]] || die \"Không có nguồn: $nguon\" 2\n  mkdir -p releases\n  cu=$(hien_tai)\n  moi=\"releases/$(date +%Y%m%d-%H%M%S)\"\n  [[ ! -e $moi ]] || die \"$moi đã tồn tại\" 2\n\n  TAM=$(mktemp -d releases/.tam.XXXXXX)\n  if [[ -d $nguon ]]; then\n    cp -Rp \"$nguon/.\" \"$TAM/\"\n  else\n    tar -xzf \"$nguon\" -C \"$TAM\" 2&gt;/dev/null || die \"Không giải nén được: $nguon\" 2\n  fi\n\n  [[ -f $TAM/app.py &amp;&amp; -f $TAM/VERSION ]] || die \"Gói thiếu app.py hoặc VERSION\" 2\n  python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"$TAM/app.py\" 2&gt;/dev/null \\\n    || die \"app.py sai cú pháp\" 2\n\n  mv \"$TAM\" \"$moi\"\n  TAM=\"\"\n\n  doi_symlink \"$moi\"\n  if khoi_dong_lai &amp;&amp; kiem_suc_khoe; then\n    return 0\n  fi\n\n  # Tự quay lui khi bản mới không khoẻ\n  [[ -n $cu ]] || die \"Không có bản cũ để quay lui\" 4\n  doi_symlink \"$cu\"\n  if khoi_dong_lai &amp;&amp; kiem_suc_khoe; then\n    mv \"$moi\" \"$moi.hong\"\n    die \"Deploy thất bại, đã quay về ${cu##*/}\" 1\n  else\n    die \"Quay lui xong vẫn không khoẻ\" 4\n  fi\n}\n\ncase ${1:-} in\n  --list)\n    liet_ke\n    exit 0\n    ;;\n  '')\n    die \"Thiếu tham số\" 2\n    ;;\nesac\n\nlay_khoa\ncase $1 in\n  --rollback) quay_lui ;;\n  -*)         die \"Cờ lạ: $1\" 2 ;;\n  *)          trien_khai \"$1\" ;;\nesac\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script deploy hoàn chỉnh gom đủ 4 lời hứa vận hành: (1) khoá chống hai người deploy cùng lúc với mã thoát <code>3</code>; (2) giải nén và kiểm tra <code>ast.parse</code> trong thư mục tạm trước khi chạm vào bản đang chạy; (3) luôn gọi <code>reset-failed</code> trước <code>restart</code> để không bị <code>StartLimitBurst</code> khoá luôn lượt quay lui; và (4) kiểm tra đúng nội dung <code>\"status\": \"ok\"</code> của <code>/health</code> để tự quay lui, gắn đuôi <code>.hong</code> cho bản hỏng và báo đúng mã thoát (<code>0</code>/<code>1</code>/<code>2</code>/<code>3</code>/<code>4</code>).</p><pre># Tạo script bai.sh triển khai hoàn chỉnh có khoá, kiểm sức khoẻ và tự quay lui\ncat &lt;&lt; 'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\ndie() { echo \"LỖI: $1\" &gt;&amp;2; exit \"${2:-1}\"; }\n\nTAM=\"\"\nGIU_KHOA=0\ndon_dep() {\n  if [[ -n $TAM &amp;&amp; -d $TAM ]]; then\n    rm -rf -- \"$TAM\"\n  fi\n  if [[ $GIU_KHOA -eq 1 ]]; then\n    rmdir .deploy.lock 2&gt;/dev/null || rm -rf .deploy.lock\n  fi\n}\ntrap don_dep EXIT\n\nlay_khoa() {\n  mkdir .deploy.lock 2&gt;/dev/null || die \"Đang có một deploy khác chạy\" 3\n  GIU_KHOA=1\n}\n\nhien_tai() {\n  if [[ -L current ]]; then\n    local dich\n    dich=$(readlink current)\n    dich=${dich%/}\n    printf '%s\\n' \"releases/${dich##*/}\"\n  fi\n}\n\ncac_ban() {\n  if [[ -d releases ]]; then\n    find releases -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | sort\n  fi\n}\n\ndoi_symlink() {\n  ln -sfn \"$1\" current\n}\n\nkhoi_dong_lai() {\n  # Luôn xoá bộ đếm StartLimitBurst trước khi restart để không chặn cả lượt quay lui\n  ./dich-vu.sh reset-failed\n  ./dich-vu.sh restart\n}\n\nkiem_suc_khoe() {\n  local out\n  out=$(./dich-vu.sh health 2&gt;/dev/null) || return 1\n  grep -qF '\"status\": \"ok\"' &lt;&lt;&lt; \"$out\"\n}\n\nliet_ke() {\n  local b cu mark ver\n  cu=$(hien_tai)\n  while IFS= read -r b; do\n    [[ -n $b ]] || continue\n    if [[ $b == \"$cu\" ]]; then mark='*'; else mark=' '; fi\n    ver=$(cat \"$b/VERSION\")\n    printf '%s %s  %s\\n' \"$mark\" \"${b##*/}\" \"$ver\"\n  done &lt; &lt;(cac_ban)\n}\n\nquay_lui() {\n  local cu prev truoc b\n  cu=$(hien_tai)\n  [[ -n $cu ]] || die \"Chưa có bản nào đang chạy\" 2\n\n  prev=\"\"\n  truoc=\"\"\n  while IFS= read -r b; do\n    if [[ $b == \"$cu\" ]]; then\n      truoc=$prev\n      break\n    fi\n    prev=$b\n  done &lt; &lt;(cac_ban)\n\n  [[ -n $truoc ]] || die \"Không có bản nào trước ${cu##*/}\" 2\n  doi_symlink \"$truoc\"\n  khoi_dong_lai &amp;&amp; kiem_suc_khoe || die \"Bản ${truoc##*/} không khoẻ\" 4\n}\n\ntrien_khai() {\n  local nguon=$1 cu moi\n  [[ -e $nguon ]] || die \"Không có nguồn: $nguon\" 2\n  mkdir -p releases\n  cu=$(hien_tai)\n  moi=\"releases/$(date +%Y%m%d-%H%M%S)\"\n  [[ ! -e $moi ]] || die \"$moi đã tồn tại\" 2\n\n  TAM=$(mktemp -d releases/.tam.XXXXXX)\n  if [[ -d $nguon ]]; then\n    cp -Rp \"$nguon/.\" \"$TAM/\"\n  else\n    tar -xzf \"$nguon\" -C \"$TAM\" 2&gt;/dev/null || die \"Không giải nén được: $nguon\" 2\n  fi\n\n  [[ -f $TAM/app.py &amp;&amp; -f $TAM/VERSION ]] || die \"Gói thiếu app.py hoặc VERSION\" 2\n  python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' \"$TAM/app.py\" 2&gt;/dev/null \\\n    || die \"app.py sai cú pháp\" 2\n\n  mv \"$TAM\" \"$moi\"\n  TAM=\"\"\n\n  doi_symlink \"$moi\"\n  if khoi_dong_lai &amp;&amp; kiem_suc_khoe; then\n    return 0\n  fi\n\n  # Tự quay lui khi bản mới không khoẻ\n  [[ -n $cu ]] || die \"Không có bản cũ để quay lui\" 4\n  doi_symlink \"$cu\"\n  if khoi_dong_lai &amp;&amp; kiem_suc_khoe; then\n    mv \"$moi\" \"$moi.hong\"\n    die \"Deploy thất bại, đã quay về ${cu##*/}\" 1\n  else\n    die \"Quay lui xong vẫn không khoẻ\" 4\n  fi\n}\n\ncase ${1:-} in\n  --list)\n    liet_ke\n    exit 0\n    ;;\n  '')\n    die \"Thiếu tham số\" 2\n    ;;\nesac\n\nlay_khoa\ncase $1 in\n  --rollback) quay_lui ;;\n  -*)         die \"Cờ lạ: $1\" 2 ;;\n  *)          trien_khai \"$1\" ;;\nesac\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

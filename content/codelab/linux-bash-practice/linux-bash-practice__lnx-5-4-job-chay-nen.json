@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-5-4-job-chay-nen",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-5-4-job-chay-nen"
+  },
+  "exercises": [
+    {
+      "title": "Linux 5.4 Waiting for all jobs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "wait",
+        "echo",
+        "exit status",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>( exit 0 ) &amp; p1=$!\n( exit 5 ) &amp; p2=$!\nwait; echo \"wait-tran:$?\"\nwait \"$p1\" 2&gt;/dev/null\necho \"p1:$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>( exit 0 ) &amp; p1=$!\n( exit 5 ) &amp; p2=$!\nwait; echo \"wait-tran:$?\"\nwait \"$p1\" 2&gt;/dev/null\necho \"p1:$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.4 Waiting for all jobs\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet runs a bare wait before waiting on the first PID again. What does it print?Đoạn lệnh dưới đây gọi một lệnh wait trần trước khi wait lại PID đầu tiên. Nó in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nwait-tran:0\np1:127\n\nA bare wait returns zero after collecting all jobs. The later wait no longer has a saved status for the first PID.\n\nLệnh `wait` trần (không truyền PID) luôn trả về `0` bất kể `p2` thoát với mã `5`, đồng thời nó thu dọn và làm bash quên luôn các job trước đó. Vì vậy khi gọi `wait \"$p1\"` ngay sau đó, bash không còn biết `p1` nữa và trả về mã `127`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>wait-tran:0\np1:127</pre><p>A bare wait returns zero after collecting all jobs. The later wait no longer has a saved status for the first PID.</p>",
+      "solutionExplanationHtmlVi": "<pre>wait-tran:0\np1:127</pre><p>Lệnh <code>wait</code> trần (không truyền PID) luôn trả về <code>0</code> bất kể <code>p2</code> thoát với mã <code>5</code>, đồng thời nó thu dọn và làm bash quên luôn các job trước đó. Vì vậy khi gọi <code>wait \"$p1\"</code> ngay sau đó, bash không còn biết <code>p1</code> nữa và trả về mã <code>127</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet runs a bare <code>wait</code> before waiting on the first PID again. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây gọi một lệnh <code>wait</code> trần trước khi <code>wait</code> lại PID đầu tiên. Nó in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>wait-tran:0\np1:127</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>wait-tran:5\np1:127</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>wait-tran:0\np1:0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>wait-tran:5\np1:0</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A bare wait returns zero after collecting all jobs. The later wait no longer has a saved status for the first PID.</p><p><i>VI: Lệnh <code>wait</code> trần (không truyền PID) luôn trả về <code>0</code> bất kể <code>p2</code> thoát với mã <code>5</code>, đồng thời nó thu dọn và làm bash quên luôn các job trước đó. Vì vậy khi gọi <code>wait \"$p1\"</code> ngay sau đó, bash không còn biết <code>p1</code> nữa và trả về mã <code>127</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.4 Run an image compression job in the background with full log redirection",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "wait",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The product photo folder contains a prepared script <code>./nen-anh.sh</code>. It prints progress to standard output (stdout) and an EXIF warning to standard error (stderr).</p><p>Complete the following steps:</p><ol><li>Run <code>./nen-anh.sh</code> in the background with <code>&amp;</code>, redirecting <b>both stdout and stderr</b> into <code>nen-anh.log</code>.</li><li>Save the PID of the newly started background job (<code>$!</code>) into <code>pid.txt</code> (a single line containing only the numeric PID).</li><li>Wait for that job to finish using <code>wait</code>.</li></ol><p>Example <code>pid.txt</code>:</p><pre>48215</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục ảnh sản phẩm hiện có sẵn script <code>./nen-anh.sh</code>. Script này in tiến độ ra đầu ra chuẩn (stdout) và in cảnh báo thiếu dữ liệu EXIF ra luồng lỗi chuẩn (stderr).</p><p>Hãy thực hiện:</p><ol><li>Chạy <code>./nen-anh.sh</code> ở hậu cảnh (background) bằng <code>&amp;</code>, đồng thời chuyển hướng <b>cả stdout lẫn stderr</b> vào tệp <code>nen-anh.log</code>.</li><li>Lưu PID của job nền vừa khởi động (<code>$!</code>) vào tệp <code>pid.txt</code> (đúng một dòng chỉ gồm con số PID).</li><li>Chờ job đó chạy xong bằng <code>wait</code> trước khi kết thúc.</li></ol><p>Ví dụ nội dung <code>pid.txt</code>:</p><pre>48215</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Place > nen-anh.log 2>&1 before the final ampersand.|||Khi chuyển hướng đầu ra cho job chạy nền, đặt `> nen-anh.log 2>&1` rồi mới đặt `&` ở cuối dòng lệnh.",
+        "Capture $! immediately and wait for that PID.|||Ngay sau lệnh có dấu `&`, biến `$!` giữ PID của job nền gần nhất; dùng `echo \"$!\" > pid.txt` rồi `wait \"$!\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-54-run-an-image-compression-job-in-the-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > nen-anh.sh\n#!/usr/bin/env bash\necho \"Dang nen anh: san-pham-01.jpg\"\necho \"Canh bao: san-pham-02.jpg thieu du lieu EXIF\" >&2\nsleep 1\necho \"Hoan tat nen 3 anh\"\nEOF\nchmod +x nen-anh.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-54-run-an-image-compression-job-in-the-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f nen-anh.log ]; then\n  echo \"Chưa tạo tệp nen-anh.log.\"\n  loi=1\nelse\n  if ! grep -Fq \"Dang nen anh: san-pham-01.jpg\" nen-anh.log; then\n    echo \"Tệp nen-anh.log thiếu dòng tiến độ từ luồng đầu ra chuẩn (stdout).\"\n    loi=1\n  fi\n  if ! grep -Fq \"Canh bao: san-pham-02.jpg thieu du lieu EXIF\" nen-anh.log; then\n    echo \"Tệp nen-anh.log thiếu dòng cảnh báo từ luồng lỗi chuẩn (stderr).\"\n    loi=1\n  fi\n  if ! grep -Fq \"Hoan tat nen 3 anh\" nen-anh.log; then\n    echo \"Tệp nen-anh.log chưa có dòng hoàn tất (job có thể chưa chạy xong).\"\n    loi=1\n  fi\nfi\n\nif [ ! -f pid.txt ]; then\n  echo \"Chưa tạo tệp pid.txt.\"\n  loi=1\nelse\n  so_dong=$(wc -l < pid.txt | tr -d ' ')\n  if [ \"$so_dong\" -ne 1 ] || ! grep -Eq '^[1-9][0-9]*$' pid.txt; then\n    echo \"Tệp pid.txt phải chứa đúng một dòng là PID hợp lệ của job chạy nền.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chạy nền và chuyển hướng cả stdout lẫn stderr vào nen-anh.log (2>&1 đứng trước &)\n./nen-anh.sh > nen-anh.log 2>&1 &\n# Ghi PID của job nền gần nhất vào pid.txt\necho \"$!\" > pid.txt\n# Chờ job chạy xong để bảo đảm log đã ghi đủ\nwait \"$!\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first redirection selects the log and the second sends errors to the same destination. Waiting prevents premature completion.</p><pre>./nen-anh.sh &gt; nen-anh.log 2&gt;&amp;1 &amp;\necho \"$!\" &gt; pid.txt\nwait \"$!\"</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu <code>&amp;</code> khởi động tiến trình ở hậu cảnh để trả lại dấu nhắc ngay, đồng thời shell gán PID của nó cho <code>$!</code>. Muốn cả stdout và stderr đều vào <code>nen-anh.log</code>, phải viết <code>&gt; nen-anh.log 2&gt;&amp;1</code> rồi mới đặt <code>&amp;</code> ở cuối cùng. Lỗi hay gặp là quên <code>2&gt;&amp;1</code> (hoặc đặt <code>2&gt;&amp;1</code> trước <code>&gt; nen-anh.log</code>), khiến dòng cảnh báo trên stderr lọt ra terminal thay vì nằm trong tệp log.</p><pre># Chạy nền và chuyển hướng cả stdout lẫn stderr vào nen-anh.log (2&gt;&amp;1 đứng trước &amp;)\n./nen-anh.sh &gt; nen-anh.log 2&gt;&amp;1 &amp;\n# Ghi PID của job nền gần nhất vào pid.txt\necho \"$!\" &gt; pid.txt\n# Chờ job chạy xong để bảo đảm log đã ghi đủ\nwait \"$!\"</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.4 Waiting by PID",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "sleep",
+        "wait",
+        "echo",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>( sleep 1; exit 4 ) &amp; p1=$!\n( exit 0 ) &amp; p2=$!\nwait \"$p1\"; echo \"p1:$?\"\nwait \"$p2\"; echo \"p2:$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>( sleep 1; exit 4 ) &amp; p1=$!\n( exit 0 ) &amp; p2=$!\nwait \"$p1\"; echo \"p1:$?\"\nwait \"$p2\"; echo \"p2:$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.4 Waiting by PID\n\nAnswer in the answer panel (no code needed).\n\n1. Two background jobs run in parallel, and p2 finishes before wait \"$p1\" completes. What does this print?Hai job nền chạy song song, trong đó p2 kết thúc trước khi lệnh wait \"$p1\" chạy xong. Đoạn lệnh in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\np1:4\np2:0\n\nWaiting by PID retrieves each child’s own status, even if the second child finished earlier.\n\n`wait \"$p1\"` chặn shell chờ đúng `p1` hoàn tất (1 giây) rồi trả về mã thoát thật là `4`, nên dòng `p1:4` luôn in trước. Dù `p2` đã kết thúc sớm hơn, bash vẫn giữ nguyên mã thoát của nó cho tới khi được `wait \"$p2\"` thu về (miễn bạn không gọi `wait` trần), nên `wait \"$p2\"` trả đúng `0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>p1:4\np2:0</pre><p>Waiting by PID retrieves each child’s own status, even if the second child finished earlier.</p>",
+      "solutionExplanationHtmlVi": "<pre>p1:4\np2:0</pre><p><code>wait \"$p1\"</code> chặn shell chờ đúng <code>p1</code> hoàn tất (1 giây) rồi trả về mã thoát thật là <code>4</code>, nên dòng <code>p1:4</code> luôn in trước. Dù <code>p2</code> đã kết thúc sớm hơn, bash vẫn giữ nguyên mã thoát của nó cho tới khi được <code>wait \"$p2\"</code> thu về (miễn bạn không gọi <code>wait</code> trần), nên <code>wait \"$p2\"</code> trả đúng <code>0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Two background jobs run in parallel, and <code>p2</code> finishes before <code>wait \"$p1\"</code> completes. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai job nền chạy song song, trong đó <code>p2</code> kết thúc trước khi lệnh <code>wait \"$p1\"</code> chạy xong. Đoạn lệnh in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>p2:0\np1:4</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>p1:4\np2:127</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>p1:0\np2:0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>p1:4\np2:0</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Waiting by PID retrieves each child’s own status, even if the second child finished earlier.</p><p><i>VI: <code>wait \"$p1\"</code> chặn shell chờ đúng <code>p1</code> hoàn tất (1 giây) rồi trả về mã thoát thật là <code>4</code>, nên dòng <code>p1:4</code> luôn in trước. Dù <code>p2</code> đã kết thúc sớm hơn, bash vẫn giữ nguyên mã thoát của nó cho tới khi được <code>wait \"$p2\"</code> thu về (miễn bạn không gọi <code>wait</code> trần), nên <code>wait \"$p2\"</code> trả đúng <code>0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.4 Inspect running jobs with PIDs and terminate them by job number %N",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "sleep",
+        "jobs",
+        "kill",
+        "wait"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> group project, two mock background workers are ready: <code>./worker-sync.sh</code> and <code>./worker-mail.sh</code>. While running, they write <code>running</code> to <code>sync.status</code> and <code>mail.status</code>; when they receive the default termination signal (<code>SIGTERM</code>), they clean up and write <code>stopped</code>.</p><p>Complete the following steps:</p><ol><li>Start <code>./worker-sync.sh</code> and <code>./worker-mail.sh</code> in the background (redirect output to <code>/dev/null</code>).</li><li>While both are running, save the job list <b>including PIDs</b> into <code>danh-sach-job.txt</code>.</li><li>Stop both jobs by job number (<code>%1</code>, <code>%2</code>) with the default signal (do not use <code>-9</code>), then run <code>wait</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm <b>LabFlow</b>, có sẵn hai tiến trình nền giả lập: <code>./worker-sync.sh</code> và <code>./worker-mail.sh</code>. Khi đang chạy, chúng ghi <code>running</code> vào <code>sync.status</code> và <code>mail.status</code>; khi nhận tín hiệu dừng mặc định (<code>SIGTERM</code>), chúng tự dọn dẹp rồi ghi <code>stopped</code>.</p><p>Hãy thực hiện:</p><ol><li>Chạy <code>./worker-sync.sh</code> và <code>./worker-mail.sh</code> ở hậu cảnh (chuyển hướng đầu ra về <code>/dev/null</code> để khỏi rối màn hình).</li><li>Khi cả hai đang chạy, lưu danh sách job <b>kèm cột PID</b> vào tệp <code>danh-sach-job.txt</code>.</li><li>Dừng cả hai job bằng số hiệu job (<code>%1</code>, <code>%2</code>) với tín hiệu mặc định (không dùng <code>-9</code>), rồi chờ chúng thoát hẳn bằng <code>wait</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look for the jobs flag that includes process IDs.|||Lệnh `jobs` có một tuỳ chọn giúp hiển thị thêm cột PID của từng job; bạn có thể chuyển hướng đầu ra của nó bằng `> danh-sach-job.txt`.",
+        "Use %1 and %2 to identify jobs in the current shell.|||Để gửi `SIGTERM` tới job theo số hiệu trong shell thay vì PID, dùng `kill %1` và `kill %2` (đừng quên dấu `%`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-54-inspect-running-jobs-with-pids-and-t.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > worker-sync.sh\n#!/usr/bin/env bash\necho \"running\" > sync.status\nsleep 120 &\nspid=$!\ntrap 'kill \"$spid\" 2>/dev/null; echo \"stopped\" > sync.status; exit 0' TERM\nwait \"$spid\"\n:\nEOF\n\ncat <<'EOF' > worker-mail.sh\n#!/usr/bin/env bash\necho \"running\" > mail.status\nsleep 120 &\nspid=$!\ntrap 'kill \"$spid\" 2>/dev/null; echo \"stopped\" > mail.status; exit 0' TERM\nwait \"$spid\"\n:\nEOF\n\nchmod +x worker-sync.sh worker-mail.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-54-inspect-running-jobs-with-pids-and-t.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f danh-sach-job.txt ]; then\n  echo \"Chưa tạo tệp danh-sach-job.txt.\"\n  loi=1\nelse\n  if ! grep -Eiq '^\\[[0-9]+\\][[:space:]+-]+[0-9]+[[:space:]]+running.*worker-sync\\.sh' danh-sach-job.txt; then\n    echo \"Tệp danh-sach-job.txt thiếu dòng job đang chạy kèm PID của worker-sync.sh.\"\n    loi=1\n  fi\n  if ! grep -Eiq '^\\[[0-9]+\\][[:space:]+-]+[0-9]+[[:space:]]+running.*worker-mail\\.sh' danh-sach-job.txt; then\n    echo \"Tệp danh-sach-job.txt thiếu dòng job đang chạy kèm PID của worker-mail.sh.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f sync.status ] || ! grep -Fxq \"stopped\" sync.status; then\n  echo \"Tiến trình worker-sync.sh chưa được dừng gọn bằng tín hiệu mặc định.\"\n  loi=1\nfi\n\nif [ ! -f mail.status ] || ! grep -Fxq \"stopped\" mail.status; then\n  echo \"Tiến trình worker-mail.sh chưa được dừng gọn bằng tín hiệu mặc định.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Khởi động cả hai worker ở hậu cảnh\n./worker-sync.sh > /dev/null 2>&1 &\n./worker-mail.sh > /dev/null 2>&1 &\n# Chờ 1 giây để cả hai worker kịp khởi động và đăng ký bẫy tín hiệu\nsleep 1\n# Lưu danh sách job kèm cột PID\njobs -l > danh-sach-job.txt\n# Dừng từng job theo số hiệu %N bằng tín hiệu mặc định (SIGTERM)\nkill %1\nkill %2\nwait\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Job numbers belong to the shell’s job table. The percent prefix distinguishes them from operating-system PIDs.</p><pre>./worker-sync.sh &gt; /dev/null 2&gt;&amp;1 &amp;\n./worker-mail.sh &gt; /dev/null 2&gt;&amp;1 &amp;\nsleep 1\njobs -l &gt; danh-sach-job.txt\nkill %1\nkill %2\nwait</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>jobs -l</code> liệt kê toàn bộ job shell đang quản lý kèm số hiệu <code>[1]</code>, <code>[2]</code>, dấu <code>+</code>/<code>-</code> và PID của từng tiến trình. Dùng <code>kill %1</code> và <code>kill %2</code> gửi <code>SIGTERM</code> theo số hiệu job mà không cần gõ PID. Lỗi hay gặp là chạy <code>jobs</code> thiếu <code>-l</code> (không có PID), quên dấu <code>%</code> (ví dụ gõ <code>kill 1</code> thay vì <code>kill %1</code>), hoặc dùng <code>-9</code> khiến worker không kịp dọn dẹp.</p><pre># Khởi động cả hai worker ở hậu cảnh\n./worker-sync.sh &gt; /dev/null 2&gt;&amp;1 &amp;\n./worker-mail.sh &gt; /dev/null 2&gt;&amp;1 &amp;\n# Chờ 1 giây để cả hai worker kịp khởi động và đăng ký bẫy tín hiệu\nsleep 1\n# Lưu danh sách job kèm cột PID\njobs -l &gt; danh-sach-job.txt\n# Dừng từng job theo số hiệu %N bằng tín hiệu mặc định (SIGTERM)\nkill %1\nkill %2\nwait</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.4 Redirecting background jobs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "wait",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>( echo \"A\"; echo \"B\" &gt;&amp;2 ) &gt; f1.txt 2&gt;&amp;1 &amp;\nwait \"$!\"\n( echo \"C\"; echo \"D\" &gt;&amp;2 ) 2&gt;&amp;1 &gt; f2.txt &amp;\nwait \"$!\"\nwc -l &lt; f1.txt | tr -d ' '; wc -l &lt; f2.txt | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>( echo \"A\"; echo \"B\" &gt;&amp;2 ) &gt; f1.txt 2&gt;&amp;1 &amp;\nwait \"$!\"\n( echo \"C\"; echo \"D\" &gt;&amp;2 ) 2&gt;&amp;1 &gt; f2.txt &amp;\nwait \"$!\"\nwc -l &lt; f1.txt | tr -d ' '; wc -l &lt; f2.txt | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.4 Redirecting background jobs\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet compares two orderings of 2>&1 with background jobs. What is printed to stdout?Đoạn lệnh sau so sánh hai thứ tự đặt 2>&1 với job chạy nền. Kết quả in ra màn hình là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nD\n2\n1\n\nThe first job redirects both streams to its file. The second duplicates the original stdout before redirecting it, leaving D on screen.\n\nỞ lệnh đầu, `> f1.txt` đổi stdout sang `f1.txt` trước rồi `2>&1` trỏ stderr theo vào `f1.txt`, nên `f1.txt` có đủ 2 dòng (`A`, `B`). Ở lệnh thứ hai, `2>&1` chạy trước nên trỏ stderr ra màn hình (stdout hiện tại), sau đó `> f2.txt` mới đổi stdout sang `f2.txt` — vì vậy `D` in thẳng ra màn hình ngay trước khi `wait \"$!\"` kết thúc, còn `f2.txt` chỉ chứa 1 dòng (`C`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>D\n2\n1</pre><p>The first job redirects both streams to its file. The second duplicates the original stdout before redirecting it, leaving D on screen.</p>",
+      "solutionExplanationHtmlVi": "<pre>D\n2\n1</pre><p>Ở lệnh đầu, <code>&gt; f1.txt</code> đổi stdout sang <code>f1.txt</code> trước rồi <code>2&gt;&amp;1</code> trỏ stderr theo vào <code>f1.txt</code>, nên <code>f1.txt</code> có đủ 2 dòng (<code>A</code>, <code>B</code>). Ở lệnh thứ hai, <code>2&gt;&amp;1</code> chạy trước nên trỏ stderr ra màn hình (stdout hiện tại), sau đó <code>&gt; f2.txt</code> mới đổi stdout sang <code>f2.txt</code> — vì vậy <code>D</code> in thẳng ra màn hình ngay trước khi <code>wait \"$!\"</code> kết thúc, còn <code>f2.txt</code> chỉ chứa 1 dòng (<code>C</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet compares two orderings of <code>2&gt;&amp;1</code> with background jobs. What is printed to stdout?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau so sánh hai thứ tự đặt <code>2&gt;&amp;1</code> với job chạy nền. Kết quả in ra màn hình là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>D\n2\n1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>B\nD\n1\n1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2\n1</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first job redirects both streams to its file. The second duplicates the original stdout before redirecting it, leaving D on screen.</p><p><i>VI: Ở lệnh đầu, <code>&gt; f1.txt</code> đổi stdout sang <code>f1.txt</code> trước rồi <code>2&gt;&amp;1</code> trỏ stderr theo vào <code>f1.txt</code>, nên <code>f1.txt</code> có đủ 2 dòng (<code>A</code>, <code>B</code>). Ở lệnh thứ hai, <code>2&gt;&amp;1</code> chạy trước nên trỏ stderr ra màn hình (stdout hiện tại), sau đó <code>&gt; f2.txt</code> mới đổi stdout sang <code>f2.txt</code> — vì vậy <code>D</code> in thẳng ra màn hình ngay trước khi <code>wait \"$!\"</code> kết thúc, còn <code>f2.txt</code> chỉ chứa 1 dòng (<code>C</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.4 Run three order-check jobs in parallel and avoid the bare wait trap",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "wait",
+        "echo",
+        "exit status",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-log pipeline has three independent check scripts: <code>./kiem-ton-kho.sh</code>, <code>./kiem-thanh-toan.sh</code>, and <code>./kiem-van-chuyen.sh</code>. One of them detects an error and exits with a non-zero status.</p><p>Complete the following steps:</p><ol><li>Run all three scripts <b>in parallel</b> in the background, redirecting both stdout and stderr of each script into <code>ton-kho.log</code>, <code>thanh-toan.log</code>, and <code>van-chuyen.log</code>. Save each job's PID right after starting it (e.g. <code>p1=$!</code>, <code>p2=$!</code>, <code>p3=$!</code>).</li><li>Wait on <b>each PID individually</b> (do not call a bare <code>wait</code> beforehand) to capture each script's real exit code (<code>$?</code>), and write 3 lines to <code>ma-thoat.txt</code> in this exact format:<pre>ton-kho:&lt;code&gt;\nthanh-toan:&lt;code&gt;\nvan-chuyen:&lt;code&gt;</pre></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý log đơn hàng có ba bước kiểm tra độc lập: <code>./kiem-ton-kho.sh</code>, <code>./kiem-thanh-toan.sh</code>, và <code>./kiem-van-chuyen.sh</code>. Trong đó có một bước đang phát hiện lỗi và thoát với mã khác <code>0</code>.</p><p>Hãy thực hiện:</p><ol><li>Chạy <b>song song</b> cả ba script ở hậu cảnh, gom cả stdout lẫn stderr của từng script vào ba tệp log tương ứng: <code>ton-kho.log</code>, <code>thanh-toan.log</code>, <code>van-chuyen.log</code>. Lưu PID của từng job ngay sau mỗi lệnh bằng gán biến (ví dụ <code>p1=$!</code>, <code>p2=$!</code>, <code>p3=$!</code>).</li><li>Chờ <b>từng PID riêng</b> (không gọi <code>wait</code> trần trước đó) để thu đúng mã thoát thật (<code>$?</code>) của từng script, rồi ghi vào <code>ma-thoat.txt</code> gồm đúng 3 dòng theo định dạng:<pre>ton-kho:&lt;mã&gt;\nthanh-toan:&lt;mã&gt;\nvan-chuyen:&lt;mã&gt;</pre></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Store each PID immediately after launching the job.|||Gán PID ngay trên cùng dòng khởi chạy, ví dụ `./kiem-ton-kho.sh > ton-kho.log 2>&1 & p1=$!`, rồi làm tương tự cho `p2` và `p3`.",
+        "Wait for each PID and record its status before running another command.|||Sau khi khởi chạy cả ba, chờ riêng từng cái: `wait \"$p1\"; echo \"ton-kho:$?\" > ma-thoat.txt`, và nối tiếp (`>>`) cho `p2`, `p3`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-54-run-three-order-check-jobs-in-parall.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > kiem-ton-kho.sh\n#!/usr/bin/env bash\nsleep 1\necho \"ton-kho: 450 san pham hop le\"\nexit 0\nEOF\n\ncat <<'EOF' > kiem-thanh-toan.sh\n#!/usr/bin/env bash\nsleep 1\necho \"thanh-toan: phat hien 2 giao dich loi\" >&2\nexit 3\nEOF\n\ncat <<'EOF' > kiem-van-chuyen.sh\n#!/usr/bin/env bash\nsleep 1\necho \"van-chuyen: 120 don san sang\"\nexit 0\nEOF\n\nchmod +x kiem-ton-kho.sh kiem-thanh-toan.sh kiem-van-chuyen.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-54-run-three-order-check-jobs-in-parall.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f ton-kho.log ] || ! grep -Fq \"ton-kho: 450 san pham hop le\" ton-kho.log; then\n  echo \"Tệp ton-kho.log chưa có đủ đầu ra của kiem-ton-kho.sh.\"\n  loi=1\nfi\nif [ ! -f thanh-toan.log ] || ! grep -Fq \"thanh-toan: phat hien 2 giao dich loi\" thanh-toan.log; then\n  echo \"Tệp thanh-toan.log thiếu đầu ra (hoặc thiếu luồng lỗi stderr) của kiem-thanh-toan.sh.\"\n  loi=1\nfi\nif [ ! -f van-chuyen.log ] || ! grep -Fq \"van-chuyen: 120 don san sang\" van-chuyen.log; then\n  echo \"Tệp van-chuyen.log chưa có đủ đầu ra của kiem-van-chuyen.sh.\"\n  loi=1\nfi\n\nif [ ! -f ma-thoat.txt ]; then\n  echo \"Chưa tạo tệp ma-thoat.txt.\"\n  loi=1\nelse\n  so_dong=$(wc -l < ma-thoat.txt | tr -d ' ')\n  if [ \"$so_dong\" -ne 3 ]; then\n    echo \"Tệp ma-thoat.txt phải có đúng 3 dòng.\"\n    loi=1\n  fi\n  if ! grep -Fxq \"ton-kho:0\" ma-thoat.txt; then\n    echo \"Mã thoát của ton-kho trong ma-thoat.txt chưa đúng.\"\n    loi=1\n  fi\n  if ! grep -Fxq \"thanh-toan:3\" ma-thoat.txt; then\n    echo \"Mã thoát của thanh-toan trong ma-thoat.txt chưa đúng (cẩn thận bẫy wait trần).\"\n    loi=1\n  fi\n  if ! grep -Fxq \"van-chuyen:0\" ma-thoat.txt; then\n    echo \"Mã thoát của van-chuyen trong ma-thoat.txt chưa đúng.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Khởi động cả 3 tác vụ song song, gom đủ stdout+stderr và lưu PID từng cái\n./kiem-ton-kho.sh > ton-kho.log 2>&1 & p1=$!\n./kiem-thanh-toan.sh > thanh-toan.log 2>&1 & p2=$!\n./kiem-van-chuyen.sh > van-chuyen.log 2>&1 & p3=$!\n\n# Chờ từng PID riêng để lấy đúng mã thoát thật của từng tác vụ\nwait \"$p1\"; echo \"ton-kho:$?\" > ma-thoat.txt\nwait \"$p2\"; echo \"thanh-toan:$?\" >> ma-thoat.txt\nwait \"$p3\"; echo \"van-chuyen:$?\" >> ma-thoat.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A bare wait loses individual exit statuses. Separate waits preserve the outcome of each parallel check.</p><pre>./kiem-ton-kho.sh &gt; ton-kho.log 2&gt;&amp;1 &amp; p1=$!\n./kiem-thanh-toan.sh &gt; thanh-toan.log 2&gt;&amp;1 &amp; p2=$!\n./kiem-van-chuyen.sh &gt; van-chuyen.log 2&gt;&amp;1 &amp; p3=$!\n\nwait \"$p1\"; echo \"ton-kho:$?\" &gt; ma-thoat.txt\nwait \"$p2\"; echo \"thanh-toan:$?\" &gt;&gt; ma-thoat.txt\nwait \"$p3\"; echo \"van-chuyen:$?\" &gt;&gt; ma-thoat.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Một lệnh <code>wait</code> trần luôn trả về <code>0</code> bất kể các job nền thành công hay thất bại, đồng thời làm bash quên trạng thái của các job đã thu về (khiến <code>wait \"$p1\"</code> và <code>wait \"$p2\"</code> sau đó báo mã <code>127</code>). Muốn chạy song song mà vẫn biết chính xác việc nào lỗi, phải thu từng PID (<code>$!</code>) và <code>wait</code> trực tiếp lên từng PID đó.</p><pre># Khởi động cả 3 tác vụ song song, gom đủ stdout+stderr và lưu PID từng cái\n./kiem-ton-kho.sh &gt; ton-kho.log 2&gt;&amp;1 &amp; p1=$!\n./kiem-thanh-toan.sh &gt; thanh-toan.log 2&gt;&amp;1 &amp; p2=$!\n./kiem-van-chuyen.sh &gt; van-chuyen.log 2&gt;&amp;1 &amp; p3=$!\n\n# Chờ từng PID riêng để lấy đúng mã thoát thật của từng tác vụ\nwait \"$p1\"; echo \"ton-kho:$?\" &gt; ma-thoat.txt\nwait \"$p2\"; echo \"thanh-toan:$?\" &gt;&gt; ma-thoat.txt\nwait \"$p3\"; echo \"van-chuyen:$?\" &gt;&gt; ma-thoat.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.4 Survive SIGHUP with nohup and start a new session with setsid",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "nohup",
+        "setsid",
+        "wait",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a Linux web server, you have two maintenance tasks that must survive closing the terminal:</p><ul><li><code>./nap-du-lieu.sh</code>: simulates a dropped SSH connection midway by sending <code>SIGHUP</code> to itself.</li><li><code>./dong-bo-phien.sh</code>: checks whether it is still in the old session or detached into its own new session (<code>PID == SID</code>) and prints the result to stdout.</li></ul><p>Complete the following steps (this exercise uses Linux's <code>setsid</code>):</p><ol><li>Run <code>./nap-du-lieu.sh</code> in the background with <code>nohup</code> so it ignores <code>SIGHUP</code>, redirecting both stdout and stderr into <code>nap.log</code> (do not let <code>nohup.out</code> be created), and save its PID (e.g. <code>p_nap=$!</code>).</li><li>Run <code>./dong-bo-phien.sh</code> in a <b>brand-new session</b> using <code>setsid</code>, redirecting both stdout and stderr into <code>dong-bo.log</code> and stdin from <code>/dev/null</code> (<code>&lt; /dev/null</code>) in the background (<code>&amp;</code>).</li><li>Wait for <code>./nap-du-lieu.sh</code> using <code>wait \"$p_nap\"</code> and write its exit code (<code>$?</code>) to <code>ma-thoat.txt</code> (a single line). If you launch <code>setsid</code> after <code>wait</code>, run <code>sleep 1</code> so <code>dong-bo.log</code> finishes writing.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web Linux, bạn có hai tác vụ bảo trì cần sống sót khi đóng terminal:</p><ul><li><code>./nap-du-lieu.sh</code>: giữa chừng tự mô phỏng tình huống rớt SSH bằng cách gửi <code>SIGHUP</code> cho chính nó.</li><li><code>./dong-bo-phien.sh</code>: tự kiểm tra xem nó đang nằm trong phiên cũ hay đã tách sang một phiên mới riêng (<code>PID == SID</code>) rồi ghi kết quả ra stdout.</li></ul><p>Hãy thực hiện (bài này dùng <code>setsid</code> của Linux):</p><ol><li>Chạy <code>./nap-du-lieu.sh</code> ở hậu cảnh bằng <code>nohup</code> để tiến trình lờ đi <code>SIGHUP</code>, chuyển hướng cả stdout lẫn stderr vào <code>nap.log</code> (không để sinh <code>nohup.out</code>), lưu PID của nó (ví dụ <code>p_nap=$!</code>).</li><li>Chạy <code>./dong-bo-phien.sh</code> trong một <b>phiên hoàn toàn mới</b> bằng <code>setsid</code>, chuyển hướng cả stdout lẫn stderr vào <code>dong-bo.log</code> và chuyển hướng đầu vào chuẩn từ <code>/dev/null</code> (<code>&lt; /dev/null</code>) rồi chạy nền <code>&amp;</code>.</li><li>Chờ <code>./nap-du-lieu.sh</code> hoàn tất bằng <code>wait \"$p_nap\"</code> rồi ghi mã thoát (<code>$?</code>) vào <code>ma-thoat.txt</code> (một dòng duy nhất). Nếu bạn chạy <code>setsid</code> sau bước <code>wait</code>, hãy chờ thêm <code>sleep 1</code> để <code>dong-bo.log</code> kịp ghi xong.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use nohup before the first command and capture its PID.|||Đặt `nohup` trước `./nap-du-lieu.sh` rồi chuyển hướng `> nap.log 2>&1 &`, sau đó gán `p_nap=$!`.",
+        "Start the second with setsid and redirect all three streams.|||Với tác vụ thứ hai, dùng dạng chuẩn trong bài học: `setsid ./dong-bo-phien.sh > dong-bo.log 2>&1 < /dev/null &`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-54-survive-sighup-with-nohup-and-start-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > nap-du-lieu.sh\n#!/usr/bin/env bash\necho \"Bat dau nap du lieu may chu web\"\necho \"Canh bao: bo qua 2 ban ghi trung lap\" >&2\nsleep 1\n# Mo phong tinh huong terminal dong va gui SIGHUP\nkill -HUP $$\necho \"Hoan tat nap 1200 ban ghi\"\nEOF\n\ncat <<'EOF' > dong-bo-phien.sh\n#!/usr/bin/env bash\nmy_pid=\"$$\"\nmy_sid=$(ps -o sid= -p \"$$\" | tr -d ' ')\nif [ \"$my_pid\" = \"$my_sid\" ]; then\n  echo \"phien=moi\"\nelse\n  echo \"phien=cu\"\nfi\necho \"Hoan tat dong bo\"\nEOF\n\nchmod +x nap-du-lieu.sh dong-bo-phien.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-54-survive-sighup-with-nohup-and-start-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ -e nohup.out ]; then\n  echo \"Không được để phát sinh tệp nohup.out; hãy chuyển hướng đầy đủ đầu ra vào nap.log.\"\n  loi=1\nfi\n\nif [ ! -f nap.log ]; then\n  echo \"Chưa tạo tệp nap.log.\"\n  loi=1\nelse\n  if ! grep -Fq \"Bat dau nap du lieu may chu web\" nap.log; then\n    echo \"Tệp nap.log thiếu dòng bắt đầu từ stdout.\"\n    loi=1\n  fi\n  if ! grep -Fq \"Canh bao: bo qua 2 ban ghi trung lap\" nap.log; then\n    echo \"Tệp nap.log thiếu dòng cảnh báo từ stderr.\"\n    loi=1\n  fi\n  if ! grep -Fq \"Hoan tat nap 1200 ban ghi\" nap.log; then\n    echo \"Tệp nap.log thiếu dòng hoàn tất; tiến trình đã bị dừng bởi SIGHUP.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f ma-thoat.txt ]; then\n  echo \"Chưa tạo tệp ma-thoat.txt.\"\n  loi=1\nelse\n  so_dong=$(wc -l < ma-thoat.txt | tr -d ' ')\n  if [ \"$so_dong\" -ne 1 ] || ! grep -Fxq \"0\" ma-thoat.txt; then\n    echo \"Tệp ma-thoat.txt chưa ghi đúng mã thoát thành công của tác vụ nạp dữ liệu.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f dong-bo.log ]; then\n  echo \"Chưa tạo tệp dong-bo.log.\"\n  loi=1\nelse\n  if ! grep -Fxq \"phien=moi\" dong-bo.log; then\n    echo \"Tác vụ dong-bo-phien.sh chưa được tách sang phiên mới riêng (cần dùng setsid).\"\n    loi=1\n  fi\n  if ! grep -Fxq \"Hoan tat dong bo\" dong-bo.log; then\n    echo \"Tệp dong-bo.log thiếu dòng hoàn tất.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng nohup để tiến trình lờ đi SIGHUP trong phiên hiện tại, gom đủ stdout và stderr\nnohup ./nap-du-lieu.sh > nap.log 2>&1 &\np_nap=$!\n# Dùng setsid để khởi động tiến trình trong một phiên mới hoàn toàn không gắn terminal\nsetsid ./dong-bo-phien.sh > dong-bo.log 2>&1 < /dev/null &\n# Chờ đúng PID của nap-du-lieu.sh và lưu mã thoát (đủ thời gian để dong-bo-phien.sh ghi xong)\nwait \"$p_nap\"\necho \"$?\" > ma-thoat.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>nohup ignores hangups. setsid creates a new session, and explicit redirections keep the job independent of the terminal.</p><pre>nohup ./nap-du-lieu.sh &gt; nap.log 2&gt;&amp;1 &amp;\np_nap=$!\nsetsid ./dong-bo-phien.sh &gt; dong-bo.log 2&gt;&amp;1 &lt; /dev/null &amp;\nwait \"$p_nap\"\necho \"$?\" &gt; ma-thoat.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Chạy nền bằng <code>&amp;</code> không tách tiến trình khỏi phiên hiện tại nên nó vẫn chết khi nhận <code>SIGHUP</code> (mã thoát <code>129 = 128 + 1</code>) và vẫn mang <code>SID</code> của shell cha. <code>nohup</code> làm tiến trình lờ đi <code>SIGHUP</code> trong phiên hiện tại (và không tạo <code>nohup.out</code> khi bạn tự chuyển hướng <code>&gt; nap.log 2&gt;&amp;1</code>), còn <code>setsid</code> tạo một phiên hoàn toàn mới không có terminal điều khiển (<code>PID == SID</code>).</p><pre># Dùng nohup để tiến trình lờ đi SIGHUP trong phiên hiện tại, gom đủ stdout và stderr\nnohup ./nap-du-lieu.sh &gt; nap.log 2&gt;&amp;1 &amp;\np_nap=$!\n# Dùng setsid để khởi động tiến trình trong một phiên mới hoàn toàn không gắn terminal\nsetsid ./dong-bo-phien.sh &gt; dong-bo.log 2&gt;&amp;1 &lt; /dev/null &amp;\n# Chờ đúng PID của nap-du-lieu.sh và lưu mã thoát (đủ thời gian để dong-bo-phien.sh ghi xong)\nwait \"$p_nap\"\necho \"$?\" &gt; ma-thoat.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.4 Run a build inside a named tmux session and clean it up",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "tmux",
+        "sleep",
+        "ls",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>To protect a long <b>LabFlow</b> build from Wi-Fi drops while still being able to reattach, run <code>./build-labflow.sh</code> inside a <code>tmux</code> session named <code>labflow-build</code>. The script automatically records the name of the <code>tmux</code> session it runs in to <code>build.log</code>. (macOS does not include <code>tmux</code> by default; this exercise requires Linux or a machine with <code>tmux</code> installed.)</p><p>Complete the following steps:</p><ol><li>Create a <code>tmux</code> session named <code>labflow-build</code> and run <code>./build-labflow.sh</code> inside it (either detached with <code>-d</code>, or interactively and detach with <code>Ctrl-B d</code>).</li><li>While the session is active (wait ~1 second so <code>build.log</code> is written), save the list of running <code>tmux</code> sessions into <code>phien-tmux.txt</code>.</li><li>Close the <code>labflow-build</code> session when finished.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Để bản dựng dài của đồ án nhóm <b>LabFlow</b> không bị đứt khi rớt Wi-Fi và bạn vẫn có thể quay lại xem màn hình, cần chạy <code>./build-labflow.sh</code> bên trong một phiên <code>tmux</code> có tên <code>labflow-build</code>. Script này sẽ tự ghi tên phiên <code>tmux</code> đang chứa nó vào tệp <code>build.log</code>. (Trên macOS không có sẵn <code>tmux</code> mặc định; bài này yêu cầu môi trường Linux hoặc máy đã cài <code>tmux</code>.)</p><p>Hãy thực hiện:</p><ol><li>Tạo phiên <code>tmux</code> mang tên <code>labflow-build</code> và chạy <code>./build-labflow.sh</code> bên trong phiên đó (có thể tạo phiên tách sẵn bằng <code>-d</code>, hoặc vào phiên chạy rồi tách ra bằng <code>Ctrl-B d</code>).</li><li>Khi phiên đang chạy (chờ khoảng 1 giây để script kịp ghi <code>build.log</code>), lưu danh sách các phiên <code>tmux</code> đang tồn tại vào tệp <code>phien-tmux.txt</code>.</li><li>Đóng phiên <code>labflow-build</code> sau khi kiểm tra xong.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Start a detached named session with tmux new -d -s.|||Bạn có thể khởi chạy phiên tách sẵn trong một dòng bằng `tmux new -d -s <tên-phiên> <lệnh>`, rồi dùng `tmux ls > phien-tmux.txt`.",
+        "List sessions and close the named one with kill-session -t.|||Để đóng một phiên `tmux` theo tên từ bên ngoài, dùng `tmux kill-session -t <tên-phiên>`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-54-run-a-build-inside-a-named-tmux-sess.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ntmux kill-session -t labflow-build 2>/dev/null || true\n\ncat <<'EOF' > build-labflow.sh\n#!/usr/bin/env bash\nif [ -n \"${TMUX:-}\" ] && [ -n \"${TMUX_PANE:-}\" ]; then\n  ten_phien=$(tmux display-message -t \"$TMUX_PANE\" -p '#S' 2>/dev/null || echo \"KHONG_RO\")\nelse\n  ten_phien=\"KHONG_CO_TMUX\"\nfi\necho \"phien=$ten_phien\" > build.log\necho \"buoc=dang-dung-labflow\" >> build.log\nsleep 120 &\nspid=$!\ntrap 'kill \"$spid\" 2>/dev/null; exit 0' TERM HUP\nwait \"$spid\"\n:\nEOF\nchmod +x build-labflow.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-54-run-a-build-inside-a-named-tmux-sess.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f build.log ]; then\n  echo \"Chưa có tệp build.log; có vẻ ./build-labflow.sh chưa được chạy.\"\n  loi=1\nelse\n  if ! grep -Fxq \"phien=labflow-build\" build.log; then\n    echo \"Script ./build-labflow.sh chưa được chạy bên trong phiên tmux có đúng tên yêu cầu.\"\n    loi=1\n  fi\n  if ! grep -Fxq \"buoc=dang-dung-labflow\" build.log; then\n    echo \"Tệp build.log thiếu thông tin bước dựng.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f phien-tmux.txt ]; then\n  echo \"Chưa tạo tệp phien-tmux.txt.\"\n  loi=1\nelse\n  if ! grep -Eq '^labflow-build:' phien-tmux.txt; then\n    echo \"Tệp phien-tmux.txt không ghi nhận phiên labflow-build đang hoạt động.\"\n    loi=1\n  fi\nfi\n\nif tmux has-session -t labflow-build 2>/dev/null; then\n  echo \"Phiên tmux labflow-build vẫn còn mở; hãy đóng phiên này lại.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo phiên tmux tách sẵn mang tên labflow-build và chạy script bên trong\ntmux new -d -s labflow-build ./build-labflow.sh\n# Chờ 1 giây để script kịp ghi thông tin phiên vào build.log\nsleep 1\n# Lưu danh sách phiên tmux đang hoạt động\ntmux ls > phien-tmux.txt\n# Đóng phiên tmux sau khi kiểm tra xong\ntmux kill-session -t labflow-build\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A detached session keeps its process running after the client leaves. The target name limits cleanup to that session.</p><pre>tmux new -d -s labflow-build ./build-labflow.sh\nsleep 1\ntmux ls &gt; phien-tmux.txt\ntmux kill-session -t labflow-build</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tmux new -d -s labflow-build ./build-labflow.sh</code> tạo một phiên terminal ảo đặt tên rõ ràng chạy ở chế độ tách sẵn (detached), sống sót khi rớt mạng và cho phép <code>tmux attach -t labflow-build</code> để quay lại bất cứ lúc nào. <code>tmux ls</code> liệt kê các phiên đang chạy, và <code>tmux kill-session -t labflow-build</code> dọn phiên khi xong việc. Lỗi hay gặp là chạy thẳng bằng <code>&amp;</code> ngoài <code>tmux</code> hoặc quên đặt tên phiên với <code>-s</code>.</p><pre># Tạo phiên tmux tách sẵn mang tên labflow-build và chạy script bên trong\ntmux new -d -s labflow-build ./build-labflow.sh\n# Chờ 1 giây để script kịp ghi thông tin phiên vào build.log\nsleep 1\n# Lưu danh sách phiên tmux đang hoạt động\ntmux ls &gt; phien-tmux.txt\n# Đóng phiên tmux sau khi kiểm tra xong\ntmux kill-session -t labflow-build</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.4 Disowning jobs",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "sleep",
+        "jobs",
+        "wait",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>sleep 1 &gt;/dev/null 2&gt;&amp;1 &amp; sleep 1 &gt;/dev/null 2&gt;&amp;1 &amp;\njobs &gt; a.txt\ndisown -h %1; jobs &gt; b.txt\ndisown %1; jobs &gt; c.txt\nwait; wc -l &lt; a.txt | tr -d ' '; wc -l &lt; b.txt | tr -d ' '; wc -l &lt; c.txt | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>sleep 1 &gt;/dev/null 2&gt;&amp;1 &amp; sleep 1 &gt;/dev/null 2&gt;&amp;1 &amp;\njobs &gt; a.txt\ndisown -h %1; jobs &gt; b.txt\ndisown %1; jobs &gt; c.txt\nwait; wc -l &lt; a.txt | tr -d ' '; wc -l &lt; b.txt | tr -d ' '; wc -l &lt; c.txt | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.4 Disowning jobs\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet starts two background jobs, then runs disown -h %1 followed by disown %1, counting how many jobs remain visible to jobs at each step. What does it print?Đoạn lệnh dưới đây khởi chạy hai job nền rồi lần lượt dùng disown -h %1 và disown %1, mỗi bước đếm số job mà lệnh jobs còn nhìn thấy. Nó in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n2\n2\n1\n\nThe -h option protects a job from hangups while keeping it listed. Plain disown removes it from the table.\n\nLúc đầu có 2 job nền nên `a.txt` có `2` dòng. Lệnh `disown -h %1` chỉ đánh dấu để shell không gửi `SIGHUP` tới `%1` khi thoát chứ vẫn giữ nó trong bảng job, nên `b.txt` vẫn có `2` dòng. Khi chạy `disown %1` (không có `-h`), shell gỡ hẳn `%1` khỏi bảng job nên `jobs` chỉ còn thấy job `%2`, tức `c.txt` còn `1` dòng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2\n2\n1</pre><p>The -h option protects a job from hangups while keeping it listed. Plain disown removes it from the table.</p>",
+      "solutionExplanationHtmlVi": "<pre>2\n2\n1</pre><p>Lúc đầu có 2 job nền nên <code>a.txt</code> có <code>2</code> dòng. Lệnh <code>disown -h %1</code> chỉ đánh dấu để shell không gửi <code>SIGHUP</code> tới <code>%1</code> khi thoát chứ vẫn giữ nó trong bảng job, nên <code>b.txt</code> vẫn có <code>2</code> dòng. Khi chạy <code>disown %1</code> (không có <code>-h</code>), shell gỡ hẳn <code>%1</code> khỏi bảng job nên <code>jobs</code> chỉ còn thấy job <code>%2</code>, tức <code>c.txt</code> còn <code>1</code> dòng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet starts two background jobs, then runs <code>disown -h %1</code> followed by <code>disown %1</code>, counting how many jobs remain visible to <code>jobs</code> at each step. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dưới đây khởi chạy hai job nền rồi lần lượt dùng <code>disown -h %1</code> và <code>disown %1</code>, mỗi bước đếm số job mà lệnh <code>jobs</code> còn nhìn thấy. Nó in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2\n2\n1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2\n2\n2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n1\n0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2\n1\n1</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The -h option protects a job from hangups while keeping it listed. Plain disown removes it from the table.</p><p><i>VI: Lúc đầu có 2 job nền nên <code>a.txt</code> có <code>2</code> dòng. Lệnh <code>disown -h %1</code> chỉ đánh dấu để shell không gửi <code>SIGHUP</code> tới <code>%1</code> khi thoát chứ vẫn giữ nó trong bảng job, nên <code>b.txt</code> vẫn có <code>2</code> dòng. Khi chạy <code>disown %1</code> (không có <code>-h</code>), shell gỡ hẳn <code>%1</code> khỏi bảng job nên <code>jobs</code> chỉ còn thấy job <code>%2</code>, tức <code>c.txt</code> còn <code>1</code> dòng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.4 Investigate an SSH disconnect incident and safely re-run failed jobs",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "awk",
+        "tr",
+        "sort",
+        "setsid"
+      ],
+      "prerequisites": [
+        "lnx-5-4-job-chay-nen"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last night an engineer SSH'd into the web server (old shell session <code>SID = 4100</code>) to run maintenance tasks, then the network dropped and <code>SIGHUP</code> hit session <code>4100</code>. You are given <code>ps-sau-su-co.txt</code> (snapshot of <code>PID PPID SID TTY STAT CMD</code>) and a <code>tac-vu/</code> folder containing the scripts to re-run.</p><p>Handle the incident in two stages:</p><p><b>Stage 1 — Analyze <code>ps-sau-su-co.txt</code>:</b></p><ol><li>Extract the names of scripts that <b>died from <code>SIGHUP</code></b> (<code>STAT</code> is <code>Z</code>, name wrapped in <code>[...]</code>), strip the square brackets <code>[</code> <code>]</code>, sort alphabetically (A–Z), and save to <code>da-chet.txt</code> (one script name per line, e.g. <code>deploy-api.sh</code>).</li><li>Extract the <b>living</b> <code>./...</code> tasks that detached into their <b>own new session</b> (<code>PID</code> equals <code>SID</code>, <code>STAT</code> is not <code>Z</code>, and <code>CMD</code> starts with <code>./</code>), writing <code>PID</code> and <code>CMD</code> separated by one space into <code>phien-rieng.txt</code>.</li></ol><p>Example <code>phien-rieng.txt</code>:</p><pre>4112 ./log-shipper.sh</pre><p><b>Stage 2 — Safely re-run the two dead jobs:</b></p><ol><li>In <code>tac-vu/</code>, <code>./tac-vu/deploy-api.sh</code> and <code>./tac-vu/rebuild-index.sh</code> both send <code>SIGHUP</code> to themselves midway. Run both <b>in parallel</b> with <code>nohup</code>, redirecting both stdout and stderr to <code>deploy-api.log</code> and <code>rebuild-index.log</code> (do not create <code>nohup.out</code>), saving their PIDs (e.g. <code>p1=$!</code>, <code>p2=$!</code>).</li><li>Wait on <b>each PID individually</b> (no bare <code>wait</code>) and record their real exit codes in <code>trang-thai-chay-lai.txt</code>:<pre>deploy-api.sh:&lt;code&gt;\nrebuild-index.sh:&lt;code&gt;</pre></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đêm qua một kỹ sư SSH vào máy chủ web (phiên shell cũ có <code>SID = 4100</code>) để chạy vài tác vụ bảo trì rồi mạng rớt, khiến <code>SIGHUP</code> được gửi tới cả phiên <code>4100</code>. Sáng nay bạn có tệp <code>ps-sau-su-co.txt</code> chụp lại bảng tiến trình (<code>PID PPID SID TTY STAT CMD</code>) và thư mục <code>tac-vu/</code> chứa các script cần chạy lại.</p><p>Hãy xử lý sự cố theo hai bước:</p><p><b>Bước 1 — Phân tích <code>ps-sau-su-co.txt</code>:</b></p><ol><li>Lọc ra tên các script <b>đã chết vì <code>SIGHUP</code></b> (cột <code>STAT</code> là <code>Z</code>, tên nằm trong dấu <code>[...]</code>), bỏ dấu ngoặc vuông <code>[</code> <code>]</code>, sắp xếp theo thứ tự chữ cái (A–Z) và ghi vào <code>da-chet.txt</code> (mỗi dòng một tên, ví dụ <code>deploy-api.sh</code>).</li><li>Lọc ra các tác vụ <code>./...</code> <b>còn sống</b> đã tách sang <b>phiên mới riêng</b> (cột <code>PID</code> bằng cột <code>SID</code>, <code>STAT</code> khác <code>Z</code>, và cột <code>CMD</code> bắt đầu bằng <code>./</code>), ghi <code>PID</code> và <code>CMD</code> cách nhau bởi một dấu cách vào <code>phien-rieng.txt</code>.</li></ol><p>Ví dụ định dạng <code>phien-rieng.txt</code>:</p><pre>4112 ./log-shipper.sh</pre><p><b>Bước 2 — Chạy lại an toàn hai tác vụ đã chết:</b></p><ol><li>Trong <code>tac-vu/</code> có sẵn <code>./tac-vu/deploy-api.sh</code> và <code>./tac-vu/rebuild-index.sh</code> (cả hai đều tự gửi <code>SIGHUP</code> giữa chừng để kiểm chứng). Hãy chạy <b>song song</b> cả hai bằng <code>nohup</code>, chuyển hướng cả stdout lẫn stderr vào <code>deploy-api.log</code> và <code>rebuild-index.log</code> (không để sinh <code>nohup.out</code>), lưu PID vào hai biến (ví dụ <code>p1=$!</code>, <code>p2=$!</code>).</li><li>Chờ <b>từng PID riêng</b> (không dùng <code>wait</code> trần) rồi ghi mã thoát thật vào <code>trang-thai-chay-lai.txt</code> theo đúng định dạng:<pre>deploy-api.sh:&lt;mã&gt;\nrebuild-index.sh:&lt;mã&gt;</pre></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check state and session IDs in the snapshot.|||Với `ps-sau-su-co.txt`, dùng `awk` để lọc theo cột (`$5 == \"Z\"` cho tiến trình chết; `NR > 1 && $1 == $3 && $5 != \"Z\" && $6 ~ /^\\.\\//` cho tiến trình đứng đầu phiên riêng), kết hợp `tr -d '[]'` và `sort`.",
+        "Rerun the failed scripts with separate logs and wait for their individual PIDs.|||Khi chạy lại hai script trong `tac-vu/`, ghép `nohup ./tac-vu/... > ...log 2>&1 & p1=$!` cho từng script, rồi `wait \"$p1\"` và `wait \"$p2\"` riêng biệt để giữ đúng mã thoát thật của cả hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-54-investigate-an-ssh-disconnect-incide.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p tac-vu\n\ncat <<'EOF' > ps-sau-su-co.txt\n  PID  PPID   SID TTY      STAT CMD\n 4102     1  4100 ?        Z    [deploy-api.sh] <defunct>\n 4105     1  4100 ?        S    ./sync-cache.sh\n 4108     1  4100 ?        S    ./backup-db.sh\n 4112     1  4112 ?        Ss   ./log-shipper.sh\n 4115     1  4100 ?        Z    [rebuild-index.sh] <defunct>\n 4120     1  4120 ?        Ss   tmux new -s ops\nEOF\n\ncat <<'EOF' > tac-vu/deploy-api.sh\n#!/usr/bin/env bash\necho \"Bat dau deploy-api\"\necho \"Canh bao: bo qua cache cu\" >&2\nsleep 1\nkill -HUP $$\necho \"Hoan tat deploy-api\"\nexit 0\nEOF\n\ncat <<'EOF' > tac-vu/rebuild-index.sh\n#!/usr/bin/env bash\necho \"Bat dau rebuild-index\"\necho \"Canh bao: 1 bang can kiem tra lai\" >&2\nsleep 1\nkill -HUP $$\necho \"Hoan tat rebuild-index\"\nexit 2\nEOF\n\nchmod +x tac-vu/deploy-api.sh tac-vu/rebuild-index.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-54-investigate-an-ssh-disconnect-incide.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\n\nif [ ! -f da-chet.txt ]; then\n  echo \"Chưa tạo tệp da-chet.txt.\"\n  loi=1\nelse\n  n1=$(wc -l < da-chet.txt | tr -d ' ')\n  d1=$(sed -n '1p' da-chet.txt)\n  d2=$(sed -n '2p' da-chet.txt)\n  if [ \"$n1\" -ne 2 ] || [ \"$d1\" != \"deploy-api.sh\" ] || [ \"$d2\" != \"rebuild-index.sh\" ]; then\n    echo \"Nội dung tệp da-chet.txt chưa đúng danh sách (hoặc thứ tự A–Z) các tác vụ đã chết.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f phien-rieng.txt ]; then\n  echo \"Chưa tạo tệp phien-rieng.txt.\"\n  loi=1\nelse\n  n2=$(wc -l < phien-rieng.txt | tr -d ' ')\n  if [ \"$n2\" -ne 1 ] || ! grep -Eq '^4112[[:space:]]+\\./log-shipper\\.sh$' phien-rieng.txt; then\n    echo \"Tệp phien-rieng.txt chưa lọc đúng tác vụ ./ còn sống đứng đầu phiên mới riêng.\"\n    loi=1\n  fi\nfi\n\nif [ -e nohup.out ]; then\n  echo \"Không được để sinh tệp nohup.out khi chạy lại tác vụ.\"\n  loi=1\nfi\n\nif [ ! -f deploy-api.log ] \\\n   || ! grep -Fq \"Bat dau deploy-api\" deploy-api.log \\\n   || ! grep -Fq \"Canh bao: bo qua cache cu\" deploy-api.log \\\n   || ! grep -Fq \"Hoan tat deploy-api\" deploy-api.log; then\n  echo \"Tệp deploy-api.log thiếu log stdout/stderr hoặc tác vụ chưa vượt qua SIGHUP.\"\n  loi=1\nfi\n\nif [ ! -f rebuild-index.log ] \\\n   || ! grep -Fq \"Bat dau rebuild-index\" rebuild-index.log \\\n   || ! grep -Fq \"Canh bao: 1 bang can kiem tra lai\" rebuild-index.log \\\n   || ! grep -Fq \"Hoan tat rebuild-index\" rebuild-index.log; then\n  echo \"Tệp rebuild-index.log thiếu log stdout/stderr hoặc tác vụ chưa vượt qua SIGHUP.\"\n  loi=1\nfi\n\nif [ ! -f trang-thai-chay-lai.txt ]; then\n  echo \"Chưa tạo tệp trang-thai-chay-lai.txt.\"\n  loi=1\nelse\n  n3=$(wc -l < trang-thai-chay-lai.txt | tr -d ' ')\n  if [ \"$n3\" -ne 2 ] \\\n     || ! grep -Fxq \"deploy-api.sh:0\" trang-thai-chay-lai.txt \\\n     || ! grep -Fxq \"rebuild-index.sh:2\" trang-thai-chay-lai.txt; then\n    echo \"Tệp trang-thai-chay-lai.txt chưa ghi đúng mã thoát thật của từng tác vụ chạy lại.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: lọc tác vụ đã chết (STAT=Z), bỏ dấu ngoặc vuông và sắp xếp A-Z\nawk '$5 == \"Z\" { print $6 }' ps-sau-su-co.txt | tr -d '[]' | sort > da-chet.txt\n\n# Lọc tác vụ ./ còn sống tự làm trưởng phiên mới (PID == SID, như tiến trình tạo bằng setsid)\nawk 'NR > 1 && $1 == $3 && $5 != \"Z\" && $6 ~ /^\\.\\// { print $1, $6 }' ps-sau-su-co.txt > phien-rieng.txt\n\n# Bước 2: chạy lại song song hai tác vụ đã chết bằng nohup, gom đủ stdout và stderr\nnohup ./tac-vu/deploy-api.sh > deploy-api.log 2>&1 & p1=$!\nnohup ./tac-vu/rebuild-index.sh > rebuild-index.log 2>&1 & p2=$!\n\n# Chờ từng PID riêng để lấy đúng mã thoát thật (rebuild-index.sh thoát mã 2)\nwait \"$p1\"; echo \"deploy-api.sh:$?\" > trang-thai-chay-lai.txt\nwait \"$p2\"; echo \"rebuild-index.sh:$?\" >> trang-thai-chay-lai.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A zombie has already exited. A session leader has matching PID and session ID. Separate waits retain each new result.</p><pre>awk '$5 == \"Z\" { print $6 }' ps-sau-su-co.txt | tr -d '[]' | sort &gt; da-chet.txt\n\nawk 'NR &gt; 1 &amp;&amp; $1 == $3 &amp;&amp; $5 != \"Z\" &amp;&amp; $6 ~ /^\\.\\// { print $1, $6 }' ps-sau-su-co.txt &gt; phien-rieng.txt\n\nnohup ./tac-vu/deploy-api.sh &gt; deploy-api.log 2&gt;&amp;1 &amp; p1=$!\nnohup ./tac-vu/rebuild-index.sh &gt; rebuild-index.log 2&gt;&amp;1 &amp; p2=$!\n\nwait \"$p1\"; echo \"deploy-api.sh:$?\" &gt; trang-thai-chay-lai.txt\nwait \"$p2\"; echo \"rebuild-index.sh:$?\" &gt;&gt; trang-thai-chay-lai.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bảng <code>ps</code>, các job chỉ dùng <code>&amp;</code> chết khi phiên <code>4100</code> nhận <code>SIGHUP</code> (<code>STAT=Z</code>), các job dùng <code>nohup</code>/<code>disown -h</code> sống sót nhưng vẫn giữ <code>SID=4100</code>, còn tiến trình tách bằng <code>setsid</code> có <code>PID == SID</code> và cờ <code>s</code> (<code>Ss</code>, trưởng phiên mới). Khi tái chạy hai tác vụ đã chết, kết hợp <code>nohup ... &gt; ...log 2&gt;&amp;1 &amp;</code> với <code>wait</code> lên từng PID riêng vừa giúp chúng vượt qua <code>SIGHUP</code>, vừa giữ đủ log, vừa không bỏ lọt mã thoát lỗi <code>2</code> của <code>rebuild-index.sh</code>.</p><pre># Bước 1: lọc tác vụ đã chết (STAT=Z), bỏ dấu ngoặc vuông và sắp xếp A-Z\nawk '$5 == \"Z\" { print $6 }' ps-sau-su-co.txt | tr -d '[]' | sort &gt; da-chet.txt\n\n# Lọc tác vụ ./ còn sống tự làm trưởng phiên mới (PID == SID, như tiến trình tạo bằng setsid)\nawk 'NR &gt; 1 &amp;&amp; $1 == $3 &amp;&amp; $5 != \"Z\" &amp;&amp; $6 ~ /^\\.\\// { print $1, $6 }' ps-sau-su-co.txt &gt; phien-rieng.txt\n\n# Bước 2: chạy lại song song hai tác vụ đã chết bằng nohup, gom đủ stdout và stderr\nnohup ./tac-vu/deploy-api.sh &gt; deploy-api.log 2&gt;&amp;1 &amp; p1=$!\nnohup ./tac-vu/rebuild-index.sh &gt; rebuild-index.log 2&gt;&amp;1 &amp; p2=$!\n\n# Chờ từng PID riêng để lấy đúng mã thoát thật (rebuild-index.sh thoát mã 2)\nwait \"$p1\"; echo \"deploy-api.sh:$?\" &gt; trang-thai-chay-lai.txt\nwait \"$p2\"; echo \"rebuild-index.sh:$?\" &gt;&gt; trang-thai-chay-lai.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

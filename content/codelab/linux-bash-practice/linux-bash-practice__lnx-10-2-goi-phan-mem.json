@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-10-2-goi-phan-mem",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-10-2-goi-phan-mem"
+  },
+  "exercises": [
+    {
+      "title": "Linux 10.2 Package status codes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "curl",
+        "awk",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ii  rclone       1.60  amd64 sync\\nrc  nginx-common 1.24  all   web\\niU  curl         8.5   amd64 http\\nrc  php-fpm      8.3   amd64 fpm\\n' \\\n  | awk '/^rc/ {print $2}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ii  rclone       1.60  amd64 sync\\nrc  nginx-common 1.24  all   web\\niU  curl         8.5   amd64 http\\nrc  php-fpm      8.3   amd64 fpm\\n' \\\n  | awk '/^rc/ {print $2}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.2 Package status codes\n\nAnswer in the answer panel (no code needed).\n\n1. The following command filters simulated dpkg -l output. What will it print?Đoạn lệnh sau lọc đầu ra mô phỏng của dpkg -l. Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nnginx-common\nphp-fpm\n\nThe prefix rc identifies the two removed packages whose configuration remains.\n\nBiểu thức `/^rc/` chỉ khớp những dòng bắt đầu bằng `rc` ở cột trạng thái đầu tiên, nên bỏ qua `ii  rclone` và `iU  curl`. Cột `$1` là `rc`, còn `$2` là tên gói (`nginx-common` và `php-fpm`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>nginx-common\nphp-fpm</pre><p>The prefix rc identifies the two removed packages whose configuration remains.</p>",
+      "solutionExplanationHtmlVi": "<pre>nginx-common\nphp-fpm</pre><p>Biểu thức <code>/^rc/</code> chỉ khớp những dòng bắt đầu bằng <code>rc</code> ở cột trạng thái đầu tiên, nên bỏ qua <code>ii  rclone</code> và <code>iU  curl</code>. Cột <code>$1</code> là <code>rc</code>, còn <code>$2</code> là tên gói (<code>nginx-common</code> và <code>php-fpm</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following command filters simulated <code>dpkg -l</code> output. What will it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc đầu ra mô phỏng của <code>dpkg -l</code>. Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1.24\n8.3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>rclone\nnginx-common\nphp-fpm</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>nginx-common\nphp-fpm</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>rc nginx-common\nrc php-fpm</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The prefix rc identifies the two removed packages whose configuration remains.</p><p><i>VI: Biểu thức <code>/^rc/</code> chỉ khớp những dòng bắt đầu bằng <code>rc</code> ở cột trạng thái đầu tiên, nên bỏ qua <code>ii  rclone</code> và <code>iU  curl</code>. Cột <code>$1</code> là <code>rc</code>, còn <code>$2</code> là tên gói (<code>nginx-common</code> và <code>php-fpm</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.2 Find packages with leftover config files after apt remove",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the LabFlow web server, a teammate ran <code>apt remove</code> to uninstall unused services, which left configuration files behind in <code>/etc</code>. The current directory contains <code>dpkg-list.txt</code>, captured from <code>dpkg -l</code>.</p><p>Extract the names of all packages in the <b><code>rc</code></b> state (removed, config files remain) and write them to <code>ket-qua.txt</code>, one package name per line.</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>pkg-a\npkg-b</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web nhóm LabFlow, một thành viên vừa chạy <code>apt remove</code> để gỡ vài dịch vụ không còn dùng, nhưng lệnh <code>remove</code> vẫn giữ lại tệp cấu hình trong <code>/etc</code>. Thư mục hiện tại đã có tệp <code>dpkg-list.txt</code> lưu đầu ra của lệnh <code>dpkg -l</code>.</p><p>Hãy lọc ra tên tất cả các gói đang ở trạng thái <b><code>rc</code></b> (đã gỡ gói nhưng còn sót tệp cấu hình) và ghi vào tệp <code>ket-qua.txt</code>, mỗi tên gói một dòng.</p><p>Ví dụ định dạng của <code>ket-qua.txt</code>:</p><pre>goi-a\ngoi-b</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look for records beginning with rc.|||Hai chữ cái đầu dòng của đầu ra `dpkg -l` là mã trạng thái (`ii`, `rc`, `un`, `iF`, `iU`). Cần neo biểu thức vào đầu dòng (`^rc`) thay vì tìm chuỗi `rc` ở bất kỳ đâu.",
+        "Extract the package name in field two.|||Dùng `awk '/^rc/ {print $2}' dpkg-list.txt` rồi chuyển hướng vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-102-find-packages-with-leftover-config-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > dpkg-list.txt\nDesired=Unknown/Install/Remove/Purge/Hold\n| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend\n|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)\n||/ Name                  Version               Architecture Description\n+++-=====================-=====================-============-==========================================\nii  curl                  8.5.0-2ubuntu10.4     amd64        command line tool for transferring data\niF  docker-ce-cli         5:27.1.1-1~ubuntu     amd64        Docker CLI: the open-source application\nrc  nginx-common          1.24.0-2ubuntu7.18    all          web server - common files\nrc  php8.3-fpm            8.3.6-0maysync1       amd64        server-side scripting language (FPM)\nii  procps                2:4.0.4-4ubuntu3      amd64        /proc file system utilities (uses sysctl.rc)\nii  rclone                1.60.1+dfsg-3ubuntu1  amd64        rsync for commercial cloud storage\nrc  redis-server          5:7.0.15-1build2      amd64        Persistent key-value database\nun  systemd-sysv          <none>                <none>       (no description available)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-102-find-packages-with-leftover-config-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '[[:blank:]]' ket-qua.txt; then\n  echo \"Mỗi dòng trong ket-qua.txt chỉ được ghi tên gói, không kèm khoảng trắng hay cột khác.\"\n  exit 1\nfi\nif grep -qx 'rclone' ket-qua.txt || grep -qx 'procps' ket-qua.txt; then\n  echo \"Bạn đang khớp nhầm chữ 'rc' trong tên gói hoặc mô tả thay vì kiểm tra cột trạng thái ở đầu dòng.\"\n  exit 1\nfi\nif grep -qx 'docker-ce-cli' ket-qua.txt || grep -qx 'systemd-sysv' ket-qua.txt; then\n  echo \"Danh sách có gói không ở trạng thái rc.\"\n  exit 1\nfi\nexpected=$(printf 'nginx-common\\nphp8.3-fpm\\nredis-server\\n')\nactual=$(sort ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  n=$(wc -l < ket-qua.txt | tr -d ' ')\n  echo \"Danh sách gói trong ket-qua.txt chưa đúng (đang có $n dòng).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cột 1 của dpkg -l là mã trạng thái 2 ký tự; /^rc/ chỉ khớp các gói còn sót tệp cấu hình\nawk '/^rc/ {print $2}' dpkg-list.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The status indicates a removed package with configuration files remaining.</p><pre>awk '/^rc/ {print $2}' dpkg-list.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong đầu ra <code>dpkg -l</code>, hai ký tự đầu dòng cho biết trạng thái gói: <code>ii</code> (đang cài bình thường), <code>rc</code> (đã gỡ bằng <code>remove</code> nhưng còn tệp cấu hình, cần <code>purge</code> để dọn sạch), <code>iF</code>/<code>iU</code> (cài hoặc cấu hình dở), <code>un</code> (chưa cài). Nếu dùng <code>grep 'rc'</code> không có dấu <code>^</code>, lệnh sẽ khớp nhầm tên gói như <code>rclone</code> hoặc mô tả chứa <code>sysctl.rc</code>. Dùng <code>awk '/^rc/ {print $2}'</code> vừa kiểm tra đúng đầu dòng vừa lấy chính xác cột tên gói.</p><pre># Cột 1 của dpkg -l là mã trạng thái 2 ký tự; /^rc/ chỉ khớp các gói còn sót tệp cấu hình\nawk '/^rc/ {print $2}' dpkg-list.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.2 Installed and candidate versions",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'curl:\\n  Installed: 8.5\\n  Candidate: 8.5\\nnginx:\\n  Installed: 1.24.0\\n  Candidate: 1.24.7\\n' \\\n  | awk '/^[^ ]/{p=$1} /Installed:/{i=$2} /Candidate:/{if (i!=$2) print p, $2}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'curl:\\n  Installed: 8.5\\n  Candidate: 8.5\\nnginx:\\n  Installed: 1.24.0\\n  Candidate: 1.24.7\\n' \\\n  | awk '/^[^ ]/{p=$1} /Installed:/{i=$2} /Candidate:/{if (i!=$2) print p, $2}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.2 Installed and candidate versions\n\nAnswer in the answer panel (no code needed).\n\n1. The following command parses simulated apt policy output. What will it print?Đoạn lệnh sau đọc đầu ra mô phỏng của apt policy. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nnginx: 1.24.7\n\nOnly nginx has a different candidate version. The script prints the package label and that candidate.\n\n`curl:` có `Installed` bằng `Candidate` (`8.5`) nên điều kiện `i!=$2` sai và không in gì. Với `nginx:`, `1.24.0 != 1.24.7` nên lệnh in `p` (vẫn giữ dấu `:` ở cuối vì `$1` là `nginx:`) cùng `$2` của dòng `Candidate:` (`1.24.7`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>nginx: 1.24.7</pre><p>Only nginx has a different candidate version. The script prints the package label and that candidate.</p>",
+      "solutionExplanationHtmlVi": "<pre>nginx: 1.24.7</pre><p><code>curl:</code> có <code>Installed</code> bằng <code>Candidate</code> (<code>8.5</code>) nên điều kiện <code>i!=$2</code> sai và không in gì. Với <code>nginx:</code>, <code>1.24.0 != 1.24.7</code> nên lệnh in <code>p</code> (vẫn giữ dấu <code>:</code> ở cuối vì <code>$1</code> là <code>nginx:</code>) cùng <code>$2</code> của dòng <code>Candidate:</code> (<code>1.24.7</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following command parses simulated <code>apt policy</code> output. What will it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau đọc đầu ra mô phỏng của <code>apt policy</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>nginx: 1.24.0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>nginx 1.24.7</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>nginx: 1.24.7</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>curl: 8.5\nnginx: 1.24.7</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Only nginx has a different candidate version. The script prints the package label and that candidate.</p><p><i>VI: <code>curl:</code> có <code>Installed</code> bằng <code>Candidate</code> (<code>8.5</code>) nên điều kiện <code>i!=$2</code> sai và không in gì. Với <code>nginx:</code>, <code>1.24.0 != 1.24.7</code> nên lệnh in <code>p</code> (vẫn giữ dấu <code>:</code> ở cuối vì <code>$1</code> là <code>nginx:</code>) cùng <code>$2</code> của dòng <code>Candidate:</code> (<code>1.24.7</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.2 Verify SHA-256 checksums of downloaded binaries",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "redirection",
+        "checksums",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team downloaded two binaries (<code>labflow-cli-linux-amd64</code> and <code>labflow-agent-linux-amd64</code>) from a release page along with <code>sha256sum.txt</code>, which lists checksums for 5 platforms.</p><p>Use <code>sha256sum</code> to verify the downloaded files against <code>sha256sum.txt</code> while <b>ignoring files not present in the directory</b> (do not edit <code>sha256sum.txt</code>), and redirect standard output to <code>ket-qua.txt</code>.</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>file-a: OK\nfile-b: OK</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow vừa tải hai tệp nhị phân (<code>labflow-cli-linux-amd64</code> và <code>labflow-agent-linux-amd64</code>) từ trang phát hành kèm tệp <code>sha256sum.txt</code> chứa mã băm (checksum) của cả 5 nền tảng khác nhau.</p><p>Hãy dùng <code>sha256sum</code> để kiểm tra hai tệp đã tải dựa trên <code>sha256sum.txt</code> mà <b>bỏ qua các tệp không có trong thư mục</b> (không sửa tệp <code>sha256sum.txt</code>), rồi ghi đầu ra chuẩn vào <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng của <code>ket-qua.txt</code>:</p><pre>tep-a: OK\ntep-b: OK</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the checksum manifest in verification mode.|||Cờ `-c` dùng để đối chiếu danh sách checksum, nhưng mặc định sẽ báo lỗi nếu thiếu bất kỳ tệp nào trong danh sách.",
+        "Add --ignore-missing for absent files.|||Thêm tuỳ chọn `--ignore-missing` cùng với `-c` khi chạy `sha256sum`, rồi chuyển hướng vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-102-verify-sha-256-checksums-of-downloa.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'labflow-cli binary v1.4.2 linux-amd64\\n' > labflow-cli-linux-amd64\nprintf 'labflow-agent binary v1.4.2 linux-amd64\\n' > labflow-agent-linux-amd64\n{\n  sha256sum labflow-cli-linux-amd64\n  echo \"1111111111111111111111111111111111111111111111111111111111111111  labflow-cli-darwin-arm64\"\n  echo \"2222222222222222222222222222222222222222222222222222222222222222  labflow-cli-windows-amd64.exe\"\n  sha256sum labflow-agent-linux-amd64\n  echo \"3333333333333333333333333333333333333333333333333333333333333333  labflow-agent-linux-arm64\"\n} > sha256sum.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-102-verify-sha-256-checksums-of-downloa.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines_sum=$(wc -l < sha256sum.txt | tr -d ' ')\nif [ \"$lines_sum\" -ne 5 ]; then\n  echo \"Không được chỉnh sửa tệp sha256sum.txt; hãy dùng tuỳ chọn bỏ qua tệp chưa tải.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng (kiểm tra xem bạn có dùng --quiet hoặc --status không).\"\n  exit 1\nfi\nif grep -q 'FAILED' ket-qua.txt; then\n  echo \"Kết quả có dòng FAILED vì chưa bỏ qua các tệp nền tảng khác chưa tải về.\"\n  exit 1\nfi\nexpected=$(printf 'labflow-cli-linux-amd64: OK\\nlabflow-agent-linux-amd64: OK\\n')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp đầu ra chuẩn của lệnh sha256sum -c --ignore-missing.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# --ignore-missing giúp bỏ qua 3 nền tảng chưa tải về mà vẫn kiểm đủ 2 tệp hiện có\nsha256sum -c --ignore-missing sha256sum.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The check compares present files against the manifest. A mismatch differs from a missing file.</p><pre>sha256sum -c --ignore-missing sha256sum.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Các trang phát hành phần mềm thường gộp mã băm của mọi hệ điều hành vào chung một tệp <code>sha256sum.txt</code>. Nếu chỉ chạy <code>sha256sum -c</code>, lệnh sẽ báo <code>FAILED</code> và thoát mã <code>1</code> vì các nền tảng bạn không tải bị coi là thiếu tệp. Thêm <code>--ignore-missing</code> sẽ chỉ kiểm tra các tệp có mặt trên đĩa. Trong thực tế, sau bước kiểm tra checksum bạn nên xác minh thêm chữ ký GPG của tệp <code>sha256sum.txt</code> nếu nhà phát hành cung cấp.</p><pre># --ignore-missing giúp bỏ qua 3 nền tảng chưa tải về mà vẫn kiểm đủ 2 tệp hiện có\nsha256sum -c --ignore-missing sha256sum.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.2 Indented comments",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '// comment\\n  // indented\\n\\nUnattended-Upgrade::AutoFixInterruptedDpkg \"true\";\\n' \\\n  | grep -v '^//' | grep -v '^$'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '// comment\\n  // indented\\n\\nUnattended-Upgrade::AutoFixInterruptedDpkg \"true\";\\n' \\\n  | grep -v '^//' | grep -v '^$'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.2 Indented comments\n\nAnswer in the answer panel (no code needed).\n\n1. When filtering a 50unattended-upgrades snippet with the two grep -v commands below, what is printed?Khi lọc tệp cấu hình 50unattended-upgrades bằng hai lệnh grep -v như dưới đây, kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n  // indented\nUnattended-Upgrade::AutoFixInterruptedDpkg \"true\";\n\nThe pattern requires the comment marker in column one. The indented comment therefore survives.\n\n`grep -v '^//'` chỉ loại bỏ các dòng bắt đầu bằng `//` ngay từ cột đầu tiên, nên dòng `  // indented` có hai dấu cách thụt lề vẫn được giữ lại. `grep -v '^$'` loại bỏ dòng trống, để lại 2 dòng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>  // indented\nUnattended-Upgrade::AutoFixInterruptedDpkg \"true\";</pre><p>The pattern requires the comment marker in column one. The indented comment therefore survives.</p>",
+      "solutionExplanationHtmlVi": "<pre>  // indented\nUnattended-Upgrade::AutoFixInterruptedDpkg \"true\";</pre><p><code>grep -v '^//'</code> chỉ loại bỏ các dòng bắt đầu bằng <code>//</code> ngay từ cột đầu tiên, nên dòng <code>  // indented</code> có hai dấu cách thụt lề vẫn được giữ lại. <code>grep -v '^$'</code> loại bỏ dòng trống, để lại 2 dòng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>When filtering a <code>50unattended-upgrades</code> snippet with the two <code>grep -v</code> commands below, what is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi lọc tệp cấu hình <code>50unattended-upgrades</code> bằng hai lệnh <code>grep -v</code> như dưới đây, kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>// indented\n\nUnattended-Upgrade::AutoFixInterruptedDpkg \"true\";</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>  // indented\nUnattended-Upgrade::AutoFixInterruptedDpkg \"true\";</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>// comment</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>Unattended-Upgrade::AutoFixInterruptedDpkg \"true\";</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The pattern requires the comment marker in column one. The indented comment therefore survives.</p><p><i>VI: <code>grep -v '^//'</code> chỉ loại bỏ các dòng bắt đầu bằng <code>//</code> ngay từ cột đầu tiên, nên dòng <code>  // indented</code> có hai dấu cách thụt lề vẫn được giữ lại. <code>grep -v '^$'</code> loại bỏ dòng trống, để lại 2 dòng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.2 Audit APT repositories missing signed-by key scoping",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "basename",
+        "sort",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You inherited an order-processing server. The directory <code>sources.list.d/</code> contains copies of APT repository definitions in both the legacy <code>.list</code> format and the newer <code>deb822</code> (<code>.sources</code>) format.</p><p>Find all <b>active</b> (uncommented) repository files that <b>do not scope their signing key</b>:</p><ul><li>For <code>.list</code> files: has at least one line starting with <code>deb </code> that does not contain <code>signed-by=</code>.</li><li>For <code>.sources</code> files: has an active <code>Types:</code> field but no <code>Signed-By:</code> field.</li></ul><p>Write <b>only the filenames</b> (basenames, without <code>sources.list.d/</code>), sorted alphabetically, one per line into <code>ket-qua.txt</code>.</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>repo-a.list\nrepo-b.sources</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa nhận bàn giao một máy chủ xử lý đơn hàng. Thư mục <code>sources.list.d/</code> chứa bản sao các tệp khai báo kho phần mềm ở cả định dạng <code>.list</code> cũ lẫn định dạng <code>deb822</code> (<code>.sources</code>) mới.</p><p>Hãy tìm tất cả các tệp kho <b>đang bật</b> (không bị chú thích bằng <code>#</code>) nhưng <b>chưa giới hạn khoá ký</b>:</p><ul><li>Với tệp <code>.list</code>: có ít nhất một dòng bắt đầu bằng <code>deb </code> nhưng dòng đó không chứa <code>signed-by=</code>.</li><li>Với tệp <code>.sources</code>: có trường <code>Types:</code> (không bị chú thích) nhưng không có trường <code>Signed-By:</code>.</li></ul><p>Ghi <b>chỉ tên tệp</b> (basename, không kèm <code>sources.list.d/</code>), sắp xếp theo thứ tự bảng chữ cái, mỗi tên một dòng vào <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng của <code>ket-qua.txt</code>:</p><pre>kho-a.list\nkho-b.sources</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check both legacy lists and deb822 sources.|||Duyệt riêng nhóm tệp `sources.list.d/*.list` và `sources.list.d/*.sources`. Với `.list`, lọc các dòng bắt đầu bằng `deb ` trước rồi mới kiểm tra xem có dòng nào thiếu `signed-by=` hay không.",
+        "Look for signed-by on deb lines and Signed-By in source records.|||Với tệp `.list`, kết hợp `grep '^deb ' \"$f\" | grep -qv 'signed-by='`; với tệp `.sources`, kiểm tra `grep -q '^Types:' \"$f\" && ! grep -q '^Signed-By:' \"$f\"`. Dùng `basename` để lấy tên tệp và `sort` kết quả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-102-audit-apt-repositories-missing-sign.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p sources.list.d\n\ncat <<'EOF' > sources.list.d/ubuntu.sources\nTypes: deb\nURIs: http://archive.ubuntu.com/ubuntu/\nSuites: noble noble-updates noble-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\nEOF\n\ncat <<'EOF' > sources.list.d/docker.list\n# Kho chính thức của Docker\ndeb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu noble stable\nEOF\n\ncat <<'EOF' > sources.list.d/legacy-metrics.list\n# Từng thêm tay từ hướng dẫn cũ\ndeb https://packages.oldmetrics.example/ubuntu noble main\nEOF\n\ncat <<'EOF' > sources.list.d/disabled-tool.list\n# Đã tắt vì không còn dùng\n# deb https://old-tool.example/apt noble main\nEOF\n\ncat <<'EOF' > sources.list.d/vendor-agent.sources\nTypes: deb\nURIs: https://pkg.vendor-agent.example/ubuntu\nSuites: noble\nComponents: main\nEOF\n\ncat <<'EOF' > sources.list.d/custom-cli.list\ndeb [arch=amd64] https://cli.example.org/deb noble main\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-102-audit-apt-repositories-missing-sign.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '/' ket-qua.txt; then\n  echo \"Chỉ ghi tên tệp (basename), không kèm đường dẫn thư mục.\"\n  exit 1\nfi\nif grep -qx 'disabled-tool.list' ket-qua.txt; then\n  echo \"Bạn đang tính nhầm cả tệp kho đã bị vô hiệu hoá bằng dấu #.\"\n  exit 1\nfi\nif grep -qx 'docker.list' ket-qua.txt || grep -qx 'ubuntu.sources' ket-qua.txt; then\n  echo \"Danh sách có chứa tệp kho đã khai báo khoá ký hợp lệ.\"\n  exit 1\nfi\nif ! grep -qx 'vendor-agent.sources' ket-qua.txt; then\n  echo \"Thiếu tệp kho định dạng deb822 (.sources) không có trường Signed-By.\"\n  exit 1\nfi\nexpected=$(printf 'custom-cli.list\\nlegacy-metrics.list\\nvendor-agent.sources\\n')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  if [ \"$(sort ket-qua.txt)\" = \"$expected\" ]; then\n    echo \"Các tên tệp đã đúng nhưng chưa được sắp xếp theo bảng chữ cái.\"\n    exit 1\n  fi\n  echo \"Danh sách tệp kho trong ket-qua.txt chưa chính xác.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Kiểm tra từng định dạng kho: .list dùng signed-by= trên dòng deb đang bật; .sources dùng Signed-By:\n: > ket-qua.txt\nfor f in sources.list.d/*.list; do\n  if grep '^deb ' \"$f\" | grep -qv 'signed-by='; then\n    basename \"$f\" >> ket-qua.txt\n  fi\ndone\nfor f in sources.list.d/*.sources; do\n  if grep -q '^Types:' \"$f\" && ! grep -q '^Signed-By:' \"$f\"; then\n    basename \"$f\" >> ket-qua.txt\n  fi\ndone\nsort -o ket-qua.txt ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The two formats express key scoping differently. A missing setting can leave a repository using broadly trusted keys.</p><pre>: &gt; ket-qua.txt\nfor f in sources.list.d/*.list; do\n  if grep '^deb ' \"$f\" | grep -qv 'signed-by='; then\n    basename \"$f\" &gt;&gt; ket-qua.txt\n  fi\ndone\nfor f in sources.list.d/*.sources; do\n  if grep -q '^Types:' \"$f\" &amp;&amp; ! grep -q '^Signed-By:' \"$f\"; then\n    basename \"$f\" &gt;&gt; ket-qua.txt\n  fi\ndone\nsort -o ket-qua.txt ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi kho APT đang bật là một nguồn có quyền cài phần mềm với quyền <code>root</code>. Nếu thiếu <code>signed-by=</code> (hoặc <code>Signed-By:</code> trong định dạng <code>deb822</code>), kho phụ thuộc vào kho khoá tin cậy toàn cục kiểu <code>apt-key</code> cũ, khiến một khoá bị lộ có thể ký giả gói hệ thống khác. Lời giải lọc riêng dòng <code>^deb </code> đang bật để tránh báo nhầm <code>disabled-tool.list</code>, và kiểm tra thêm các tệp <code>.sources</code> để không bỏ sót <code>vendor-agent.sources</code>.</p><pre># Kiểm tra từng định dạng kho: .list dùng signed-by= trên dòng deb đang bật; .sources dùng Signed-By:\n: &gt; ket-qua.txt\nfor f in sources.list.d/*.list; do\n  if grep '^deb ' \"$f\" | grep -qv 'signed-by='; then\n    basename \"$f\" &gt;&gt; ket-qua.txt\n  fi\ndone\nfor f in sources.list.d/*.sources; do\n  if grep -q '^Types:' \"$f\" &amp;&amp; ! grep -q '^Signed-By:' \"$f\"; then\n    basename \"$f\" &gt;&gt; ket-qua.txt\n  fi\ndone\nsort -o ket-qua.txt ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.2 Detect held packages blocking security updates",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>During an audit of an Ubuntu 24.04 (<code>noble</code>) photo server, you collected two files:</p><ul><li><code>hold.txt</code>: packages currently held (from <code>apt-mark showhold</code>).</li><li><code>policy.txt</code>: version policy output (from <code>apt policy</code>).</li></ul><p>Find all packages that satisfy <b>all 3 conditions</b>:</p><ol><li>Listed in <code>hold.txt</code>.</li><li><code>Candidate</code> differs from <code>Installed</code> in <code>policy.txt</code> (an upgrade is waiting).</li><li>That <code>Candidate</code> version in <code>Version table:</code> is offered by a <code>-security</code> pocket.</li></ol><p>Write the result to <code>ket-qua.txt</code>, sorted alphabetically by package name, with each line in the exact format:</p><pre>&lt;package&gt; &lt;installed&gt; -&gt; &lt;candidate&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi kiểm toán máy chủ lưu trữ ảnh chạy Ubuntu 24.04 (<code>noble</code>), bạn thu được hai tệp:</p><ul><li><code>hold.txt</code>: danh sách gói đang bị ghim phiên bản (từ <code>apt-mark showhold</code>).</li><li><code>policy.txt</code>: bảng chính sách phiên bản (từ <code>apt policy</code>).</li></ul><p>Hãy tìm tất cả các gói thoả mãn <b>đồng thời cả 3 điều kiện</b>:</p><ol><li>Có mặt trong <code>hold.txt</code>.</li><li>Phiên bản <code>Candidate</code> khác với <code>Installed</code> trong <code>policy.txt</code> (đang có bản cập nhật chờ cài).</li><li>Phiên bản <code>Candidate</code> đó trong <code>Version table:</code> được cung cấp bởi nhánh bảo mật (<code>-security</code>).</li></ol><p>Ghi kết quả vào <code>ket-qua.txt</code>, sắp xếp tăng dần theo tên gói, mỗi dòng theo đúng định dạng:</p><pre>&lt;ten-goi&gt; &lt;installed&gt; -&gt; &lt;candidate&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Load the held names first.|||Đọc `hold.txt` trước để đánh dấu gói bị giữ, rồi duyệt từng khối gói trong `policy.txt` theo dòng tiêu đề kết thúc bằng dấu `:` để lấy `Installed` và `Candidate`.",
+        "Check security repositories under the candidate version only.|||Trong `Version table:`, chỉ kiểm tra chuỗi `-security` ở các dòng kho nằm ngay dưới mục phiên bản khớp với `Candidate`, và nhớ bỏ qua gói có `Installed == Candidate` (như `curl`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-102-detect-held-packages-blocking-secur.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > hold.txt\ncurl\njq\nnginx\nopenssl\nEOF\n\ncat <<'EOF' > policy.txt\ncurl:\n  Installed: 8.5.0-2ubuntu10.4\n  Candidate: 8.5.0-2ubuntu10.4\n  Version table:\n *** 8.5.0-2ubuntu10.4 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages\n        100 /var/lib/dpkg/status\n     8.5.0-2ubuntu10 500\n        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\njq:\n  Installed: 1.7.1-3ubuntu0.24.04.1\n  Candidate: 1.7.1-3ubuntu0.24.04.2\n  Version table:\n     1.7.1-3ubuntu0.24.04.2 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages\n *** 1.7.1-3ubuntu0.24.04.1 100\n        100 /var/lib/dpkg/status\nlibssl3t64:\n  Installed: 3.0.13-0ubuntu3.1\n  Candidate: 3.0.13-0ubuntu3.4\n  Version table:\n     3.0.13-0ubuntu3.4 500\n        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages\n *** 3.0.13-0ubuntu3.1 100\n        100 /var/lib/dpkg/status\nnginx:\n  Installed: 1.24.0-2ubuntu7\n  Candidate: 1.24.0-2ubuntu7.18\n  Version table:\n     1.24.0-2ubuntu7.18 500\n        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages\n        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages\n *** 1.24.0-2ubuntu7 100\n        100 /var/lib/dpkg/status\nopenssl:\n  Installed: 3.0.13-0ubuntu3.1\n  Candidate: 3.0.13-0ubuntu3.4\n  Version table:\n     3.0.13-0ubuntu3.4 500\n        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages\n *** 3.0.13-0ubuntu3.1 100\n        100 /var/lib/dpkg/status\npostgresql-16:\n  Installed: 16.4-0ubuntu0.24.04.1\n  Candidate: 16.4-0ubuntu0.24.04.2\n  Version table:\n     16.4-0ubuntu0.24.04.2 500\n        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages\n *** 16.4-0ubuntu0.24.04.1 100\n        100 /var/lib/dpkg/status\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-102-detect-held-packages-blocking-secur.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '^curl ' ket-qua.txt; then\n  echo \"Có gói đã ở phiên bản mới nhất (Installed trùng Candidate), không phải bản vá đang chờ.\"\n  exit 1\nfi\nif grep -q '^jq ' ket-qua.txt; then\n  echo \"Có gói chỉ có bản cập nhật ở nhánh -updates, không có ở nhánh -security.\"\n  exit 1\nfi\nif grep -q '^libssl3t64 ' ket-qua.txt || grep -q '^postgresql-16 ' ket-qua.txt; then\n  echo \"Có gói không nằm trong danh sách hold.txt.\"\n  exit 1\nfi\nexpected=$(printf 'nginx 1.24.0-2ubuntu7 -> 1.24.0-2ubuntu7.18\\nopenssl 3.0.13-0ubuntu3.1 -> 3.0.13-0ubuntu3.4\\n')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc định dạng trong ket-qua.txt chưa đúng (cần: <ten-goi> <installed> -> <candidate>).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Nạp hold.txt vào mảng held, sau đó chỉ in gói bị hold có Candidate khác Installed và thuộc nhánh -security\nawk '\nNR==FNR {\n  if ($1 != \"\") held[$1] = 1\n  next\n}\n/^[^ ]+:/ {\n  pkg = $1\n  sub(/:$/, \"\", pkg)\n  inst = \"\"; cand = \"\"; in_cand = 0; printed = 0\n  next\n}\n/^  Installed:/ { inst = $2; next }\n/^  Candidate:/ { cand = $2; next }\n/Version table:/ { next }\n{\n  if ($1 == \"***\") {\n    in_cand = ($2 == cand)\n  } else if (NF == 2) {\n    in_cand = ($1 == cand)\n  } else if (in_cand && index($0, \"-security\") > 0 && !printed) {\n    if ((pkg in held) && inst != cand) {\n      print pkg, inst, \"->\", cand\n      printed = 1\n    }\n  }\n}\n' hold.txt policy.txt | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A held package matters here when a newer security candidate exists. A security entry for another version does not qualify.</p><pre>awk '\nNR==FNR {\n  if ($1 != \"\") held[$1] = 1\n  next\n}\n/^[^ ]+:/ {\n  pkg = $1\n  sub(/:$/, \"\", pkg)\n  inst = \"\"; cand = \"\"; in_cand = 0; printed = 0\n  next\n}\n/^  Installed:/ { inst = $2; next }\n/^  Candidate:/ { cand = $2; next }\n/Version table:/ { next }\n{\n  if ($1 == \"***\") {\n    in_cand = ($2 == cand)\n  } else if (NF == 2) {\n    in_cand = ($1 == cand)\n  } else if (in_cand &amp;&amp; index($0, \"-security\") &gt; 0 &amp;&amp; !printed) {\n    if ((pkg in held) &amp;&amp; inst != cand) {\n      print pkg, inst, \"-&gt;\", cand\n      printed = 1\n    }\n  }\n}\n' hold.txt policy.txt | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Gói bị ghim bằng <code>apt-mark hold</code> sẽ âm thầm bị bỏ qua ngay cả khi có bản vá bảo mật từ nhánh <code>-security</code>. Trong <code>apt policy</code>, dòng <code>Installed</code> là phiên bản đang cài và <code>Candidate</code> là phiên bản sẽ được chọn khi nâng cấp. <code>curl</code> đã ở bản mới nhất (<code>Installed == Candidate</code>), <code>jq</code> chỉ có bản cập nhật ở <code>-updates</code>, còn <code>libssl3t64</code> và <code>postgresql-16</code> không bị ghim nên không nằm trong danh sách cảnh báo.</p><pre># Nạp hold.txt vào mảng held, sau đó chỉ in gói bị hold có Candidate khác Installed và thuộc nhánh -security\nawk '\nNR==FNR {\n  if ($1 != \"\") held[$1] = 1\n  next\n}\n/^[^ ]+:/ {\n  pkg = $1\n  sub(/:$/, \"\", pkg)\n  inst = \"\"; cand = \"\"; in_cand = 0; printed = 0\n  next\n}\n/^  Installed:/ { inst = $2; next }\n/^  Candidate:/ { cand = $2; next }\n/Version table:/ { next }\n{\n  if ($1 == \"***\") {\n    in_cand = ($2 == cand)\n  } else if (NF == 2) {\n    in_cand = ($1 == cand)\n  } else if (in_cand &amp;&amp; index($0, \"-security\") &gt; 0 &amp;&amp; !printed) {\n    if ((pkg in held) &amp;&amp; inst != cand) {\n      print pkg, inst, \"-&gt;\", cand\n      printed = 1\n    }\n  }\n}\n' hold.txt policy.txt | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.2 Find unmanaged executables placed in /usr/bin and /usr/sbin",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Every file installed by <code>apt</code>/<code>dpkg</code> is recorded in <code>/var/lib/dpkg/info/&lt;pkg&gt;.list</code> (the database read by <code>dpkg -L</code> and <code>dpkg -S</code>). On the LabFlow web server, <code>/usr/local/bin</code> is meant for manually installed binaries, while unmanaged files dropped into <code>/usr/bin</code> or <code>/usr/sbin</code> should be flagged.</p><p>The current directory contains:</p><ul><li><code>dpkg-info/*.list</code>: file lists of installed packages.</li><li><code>bin-files.txt</code>: executable paths found on the server.</li></ul><p>Find all paths in <code>bin-files.txt</code> under <code>/usr/bin/</code> or <code>/usr/sbin/</code> (ignoring <code>/usr/local/...</code>) that do <b>not</b> appear in any <code>dpkg-info/*.list</code> file. Write them to <code>ket-qua.txt</code>, sorted alphabetically, one path per line.</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>/usr/bin/stray-bin</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Mọi tệp do <code>apt</code>/<code>dpkg</code> cài đều được ghi lại trong <code>/var/lib/dpkg/info/&lt;ten-goi&gt;.list</code> (cơ sở dữ liệu mà <code>dpkg -L</code> và <code>dpkg -S</code> đọc). Trên máy chủ web LabFlow, thư mục <code>/usr/local/bin</code> là nơi hợp lệ cho tệp cài tay, còn tệp đặt lạc vào <code>/usr/bin</code> hoặc <code>/usr/sbin</code> mà không thuộc gói nào cần bị phát hiện.</p><p>Thư mục hiện tại có:</p><ul><li><code>dpkg-info/*.list</code>: danh sách tệp thuộc các gói đã cài.</li><li><code>bin-files.txt</code>: danh sách đường dẫn tệp thực thi quét được trên máy chủ.</li></ul><p>Hãy tìm tất cả các đường dẫn trong <code>bin-files.txt</code> nằm dưới <code>/usr/bin/</code> hoặc <code>/usr/sbin/</code> (bỏ qua <code>/usr/local/...</code>) và <b>không xuất hiện</b> trong bất kỳ tệp <code>dpkg-info/*.list</code> nào. Ghi kết quả vào <code>ket-qua.txt</code>, sắp xếp tăng dần, mỗi đường dẫn một dòng.</p><p>Ví dụ định dạng của <code>ket-qua.txt</code>:</p><pre>/usr/bin/tep-la</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Build a set of package-owned paths.|||Trước hết lọc `bin-files.txt` để chỉ giữ các đường dẫn bắt đầu bằng `/usr/bin/` hoặc `/usr/sbin/`, loại bỏ `/usr/local/`.",
+        "Distinguish the inventory by FILENAME.|||Khi truyền nhiều tệp `.list` cùng `bin-files.txt` vào `awk`, đừng dùng `NR==FNR` (chỉ đúng với tệp đầu tiên); hãy kiểm tra `FILENAME != \"bin-files.txt\"` để nạp toàn bộ danh sách tệp thuộc gói."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-102-find-unmanaged-executables-placed-i.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p dpkg-info\n\ncat <<'EOF' > dpkg-info/coreutils.list\n/usr/bin/ls\n/usr/bin/cp\n/usr/bin/mv\n/usr/bin/sha256sum\nEOF\n\ncat <<'EOF' > dpkg-info/curl.list\n/usr/bin/curl\n/usr/share/doc/curl/README\nEOF\n\ncat <<'EOF' > dpkg-info/jq.list\n/usr/bin/jq\nEOF\n\ncat <<'EOF' > dpkg-info/nginx.list\n/usr/sbin/nginx\n/etc/nginx/nginx.conf\nEOF\n\ncat <<'EOF' > bin-files.txt\n/usr/bin/curl\n/usr/bin/custom-sync\n/usr/bin/jq\n/usr/bin/ls\n/usr/local/bin/backup-orders\n/usr/local/bin/labflow-ctl\n/usr/sbin/hotfix-proxy\n/usr/sbin/nginx\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-102-find-unmanaged-executables-placed-i.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '^/usr/local/' ket-qua.txt; then\n  echo \"Không được báo lỗi các tệp dưới /usr/local/ vì thư mục này vốn dành cho tệp cài đặt tay.\"\n  exit 1\nfi\nif grep -qx '/usr/bin/curl' ket-qua.txt || grep -qx '/usr/sbin/nginx' ket-qua.txt || grep -qx '/usr/bin/jq' ket-qua.txt; then\n  echo \"Danh sách vẫn còn tệp đã thuộc một gói trong dpkg-info/*.list.\"\n  exit 1\nfi\nexpected=$(printf '/usr/bin/custom-sync\\n/usr/sbin/hotfix-proxy\\n')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  if [ \"$(sort ket-qua.txt)\" = \"$expected\" ]; then\n    echo \"Đúng danh sách tệp nhưng chưa sắp xếp tăng dần.\"\n    exit 1\n  fi\n  echo \"Danh sách tệp không thuộc gói nào trong ket-qua.txt chưa chính xác.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Nạp mọi đường dẫn từ tất cả tệp dpkg-info/*.list, rồi lọc các tệp dưới /usr/bin hoặc /usr/sbin chưa có chủ sở hữu\nawk '\nFILENAME != \"bin-files.txt\" { owned[$0] = 1; next }\n($0 ~ /^\\/usr\\/bin\\// || $0 ~ /^\\/usr\\/sbin\\//) && !($0 in owned) { print }\n' dpkg-info/*.list bin-files.txt | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>NR equals FNR only for the first input. Multiple package lists must all contribute to the ownership set.</p><pre>awk '\nFILENAME != \"bin-files.txt\" { owned[$0] = 1; next }\n($0 ~ /^\\/usr\\/bin\\// || $0 ~ /^\\/usr\\/sbin\\//) &amp;&amp; !($0 in owned) { print }\n' dpkg-info/*.list bin-files.txt | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Rắc rối với gói phần mềm thường bắt nguồn từ việc cài tệp ra ngoài trình quản lý gói mà không tách vào <code>/usr/local</code>. Trên máy thật, lệnh <code>dpkg -S &lt;duong-dan&gt;</code> trả mã thoát <code>1</code> nếu không gói nào sở hữu tệp đó. Trong bài này, ta tra cứu trực tiếp trên các tệp <code>.list</code> tương đương <code>/var/lib/dpkg/info/*.list</code>, đồng thời chú ý dùng <code>FILENAME != \"bin-files.txt\"</code> vì <code>NR==FNR</code> chỉ đúng với tệp đầu tiên trong danh sách đối số.</p><pre># Nạp mọi đường dẫn từ tất cả tệp dpkg-info/*.list, rồi lọc các tệp dưới /usr/bin hoặc /usr/sbin chưa có chủ sở hữu\nawk '\nFILENAME != \"bin-files.txt\" { owned[$0] = 1; next }\n($0 ~ /^\\/usr\\/bin\\// || $0 ~ /^\\/usr\\/sbin\\//) &amp;&amp; !($0 in owned) { print }\n' dpkg-info/*.list bin-files.txt | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 10.2 APT source prefixes",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "grep",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '# deb https://old.example noble main\\ndeb-src https://src.example noble main\\ndeb [signed-by=/etc/apt/keyrings/app.gpg] https://app.example noble main\\n' \\\n  | grep '^deb' | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '# deb https://old.example noble main\\ndeb-src https://src.example noble main\\ndeb [signed-by=/etc/apt/keyrings/app.gpg] https://app.example noble main\\n' \\\n  | grep '^deb' | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 10.2 APT source prefixes\n\nAnswer in the answer panel (no code needed).\n\n1. What number will the following APT repository check command print?Lệnh kiểm tra các dòng kho APT dưới đây sẽ in ra con số nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n2\n\nThe prefix alone also matches deb-src. A space after deb would narrow the selection.\n\nDòng đầu bắt đầu bằng `#` nên bị loại. Tuy nhiên mẫu `^deb` không có dấu cách phía sau nên khớp cả `deb-src ...` lẫn `deb [signed-by=...] ...`, tổng cộng `2` dòng. Nếu chỉ muốn đếm kho nhị phân `deb`, cần dùng `^deb `.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2</pre><p>The prefix alone also matches deb-src. A space after deb would narrow the selection.</p>",
+      "solutionExplanationHtmlVi": "<pre>2</pre><p>Dòng đầu bắt đầu bằng <code>#</code> nên bị loại. Tuy nhiên mẫu <code>^deb</code> không có dấu cách phía sau nên khớp cả <code>deb-src ...</code> lẫn <code>deb [signed-by=...] ...</code>, tổng cộng <code>2</code> dòng. Nếu chỉ muốn đếm kho nhị phân <code>deb</code>, cần dùng <code>^deb </code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What number will the following APT repository check command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh kiểm tra các dòng kho APT dưới đây sẽ in ra con số nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The prefix alone also matches deb-src. A space after deb would narrow the selection.</p><p><i>VI: Dòng đầu bắt đầu bằng <code>#</code> nên bị loại. Tuy nhiên mẫu <code>^deb</code> không có dấu cách phía sau nên khớp cả <code>deb-src ...</code> lẫn <code>deb [signed-by=...] ...</code>, tổng cộng <code>2</code> dòng. Nếu chỉ muốn đếm kho nhị phân <code>deb</code>, cần dùng <code>^deb </code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 10.2 Write bai.sh for a pre-upgrade apt/dpkg health check",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-10-2-goi-phan-mem"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before every package upgrade on the production order server, ops collects a snapshot directory (such as <code>snap-prod/</code>) containing 4 files:</p><ul><li><code>lock-holders.txt</code>: processes holding <code>/var/lib/dpkg/lock-frontend</code> (from <code>fuser</code>/<code>ps</code>; empty if none).</li><li><code>dpkg-status.txt</code>: output of <code>dpkg -l</code>.</li><li><code>hold.txt</code>: output of <code>apt-mark showhold</code> (may be empty).</li><li><code>50unattended-upgrades</code>: unattended-upgrades config file (comments start with <code>//</code>, possibly indented).</li></ul><p>Write a script <code>bai.sh</code> that takes the snapshot directory path as <code>$1</code>:</p><ul><li>If <code>$1</code> is missing or not an existing directory: write an error to <code>stderr</code> and exit non-zero.</li><li>Otherwise, print exactly <b>6 lines</b> to <code>stdout</code> in this order and exit <code>0</code>:<ol><li><code>LOCK: BUSY (&lt;count&gt;)</code> if <code>lock-holders.txt</code> has at least 1 non-empty line; otherwise <code>LOCK: FREE</code>.</li><li><code>BROKEN: &lt;count&gt;</code> — number of packages in state <code>iU</code> or <code>iF</code> in <code>dpkg-status.txt</code>.</li><li><code>RESIDUAL_CONFIG: &lt;count&gt;</code> — number of packages in state <code>rc</code> in <code>dpkg-status.txt</code>.</li><li><code>HELD: &lt;count&gt;</code> — number of non-empty lines in <code>hold.txt</code>.</li><li><code>AUTO_REMOVE_KERNELS: YES</code> if <code>50unattended-upgrades</code> has an <b>uncommented</b> line containing <code>Unattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";</code>; otherwise <code>AUTO_REMOVE_KERNELS: NO</code>.</li><li><code>ACTION: WAIT_LOCK</code> if the lock is busy (never remove a lock file held by a live process); else if <code>BROKEN &gt; 0</code>, <code>ACTION: FIX_DPKG</code> (run <code>dpkg --configure -a</code> first); otherwise <code>ACTION: READY</code>.</li></ol></li></ul><p>Example output for <code>bash bai.sh snap-prod</code>:</p><pre>LOCK: BUSY (1)\nBROKEN: 1\nRESIDUAL_CONFIG: 2\nHELD: 2\nAUTO_REMOVE_KERNELS: NO\nACTION: WAIT_LOCK</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước mỗi đợt nâng cấp gói trên máy chủ sản phẩm xử lý đơn hàng, đội vận hành thu thập một thư mục ảnh chụp (ví dụ <code>snap-prod/</code>) gồm 4 tệp:</p><ul><li><code>lock-holders.txt</code>: tiến trình đang giữ <code>/var/lib/dpkg/lock-frontend</code> (từ <code>fuser</code>/<code>ps</code>; tệp rỗng nếu không có tiến trình nào).</li><li><code>dpkg-status.txt</code>: đầu ra của <code>dpkg -l</code>.</li><li><code>hold.txt</code>: đầu ra của <code>apt-mark showhold</code> (có thể rỗng).</li><li><code>50unattended-upgrades</code>: tệp cấu hình nâng cấp tự động (dòng chú thích bắt đầu bằng <code>//</code>, có thể có khoảng trắng thụt đầu dòng).</li></ul><p>Hãy viết script <code>bai.sh</code> nhận đường dẫn thư mục ảnh chụp ở tham số <code>$1</code>:</p><ul><li>Nếu thiếu <code>$1</code> hoặc <code>$1</code> không phải thư mục tồn tại: ghi lỗi ra <code>stderr</code> và thoát mã khác <code>0</code>.</li><li>Nếu hợp lệ: in ra <code>stdout</code> đúng <b>6 dòng</b> theo thứ tự sau và thoát <code>0</code>:<ol><li><code>LOCK: BUSY (&lt;so-tien-trinh&gt;)</code> nếu <code>lock-holders.txt</code> có ít nhất 1 dòng không rỗng; ngược lại <code>LOCK: FREE</code>.</li><li><code>BROKEN: &lt;so-goi&gt;</code> — số gói ở trạng thái <code>iU</code> hoặc <code>iF</code> trong <code>dpkg-status.txt</code>.</li><li><code>RESIDUAL_CONFIG: &lt;so-goi&gt;</code> — số gói ở trạng thái <code>rc</code> trong <code>dpkg-status.txt</code>.</li><li><code>HELD: &lt;so-goi&gt;</code> — số dòng không rỗng trong <code>hold.txt</code>.</li><li><code>AUTO_REMOVE_KERNELS: YES</code> nếu <code>50unattended-upgrades</code> có dòng <b>không bị chú thích</b> chứa <code>Unattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";</code>; ngược lại <code>AUTO_REMOVE_KERNELS: NO</code>.</li><li><code>ACTION: WAIT_LOCK</code> nếu khoá đang bận (tuyệt đối không xoá tệp khoá khi tiến trình còn chạy); nếu khoá rảnh nhưng <code>BROKEN &gt; 0</code> thì <code>ACTION: FIX_DPKG</code> (cần chạy <code>dpkg --configure -a</code> trước); ngược lại <code>ACTION: READY</code>.</li></ol></li></ul><p>Ví dụ đầu ra khi chạy <code>bash bai.sh snap-prod</code>:</p><pre>LOCK: BUSY (1)\nBROKEN: 1\nRESIDUAL_CONFIG: 2\nHELD: 2\nAUTO_REMOVE_KERNELS: NO\nACTION: WAIT_LOCK</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the snapshots before deciding the result.|||Luôn bọc dấu nháy kép quanh `\"$1\"` và `\"$dir/...\"` để script không vỡ khi tên thư mục có dấu cách. Dùng `awk 'NF > 0 {c++} END {print c + 0}'` để đếm dòng không rỗng an toàn ngay cả với tệp rỗng.",
+        "Ignore indented comments and check WAIT_LOCK before FIX_DPKG.|||Khi kiểm tra `50unattended-upgrades`, loại bỏ các dòng bắt đầu bằng khoảng trắng tuỳ chọn rồi tới `//` (`!/^[ \\t]*\\/\\//`) trước khi khớp `Unattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";`. Nhớ xét nhánh `WAIT_LOCK` trước `FIX_DPKG`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-102-write-baish-for-a-pre-upgrade-aptdp.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p snap-prod\n\ncat <<'EOF' > snap-prod/lock-holders.txt\nroot 1842 F.... unattended-upgr\nEOF\n\ncat <<'EOF' > snap-prod/dpkg-status.txt\nDesired=Unknown/Install/Remove/Purge/Hold\n| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend\n|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)\n||/ Name               Version             Architecture Description\n+++-==================-===================-============-==============================\nii  curl               8.5.0-2ubuntu10.4   amd64        command line tool\niF  docker-ce          5:27.1.1-1~ubuntu   amd64        Docker: open-source container\nii  iftop              1.0~pre4-9          amd64        displays bandwidth usage\nrc  nginx-common       1.24.0-2ubuntu7.18  all          web server - common files\nrc  php8.3-fpm         8.3.6-0maysync1     amd64        server-side scripting language\nEOF\n\ncat <<'EOF' > snap-prod/hold.txt\ndocker-ce\nnginx\nEOF\n\ncat <<'EOF' > snap-prod/50unattended-upgrades\nUnattended-Upgrade::Allowed-Origins {\n    \"${distro_id}:${distro_codename}-security\";\n};\n// Automatically remove unused kernel packages\n// Unattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";\nUnattended-Upgrade::Automatic-Reboot \"false\";\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-102-write-baish-for-a-pre-upgrade-aptdp.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nset -u\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\n\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số đầu vào, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\nif bash bai.sh thu-muc-khong-ton-tai >/dev/null 2>&1; then\n  echo \"Khi thư mục tham số không tồn tại, bai.sh phải thoát với mã khác 0.\"\n  exit 1\nfi\n\nout1=$(bash bai.sh snap-prod)\nrc1=$?\nif [ \"$rc1\" -ne 0 ]; then\n  echo \"bai.sh thoát mã lỗi ($rc1) khi chạy trên thư mục hợp lệ snap-prod.\"\n  exit 1\nfi\nexp1=$(printf 'LOCK: BUSY (1)\\nBROKEN: 1\\nRESIDUAL_CONFIG: 2\\nHELD: 2\\nAUTO_REMOVE_KERNELS: NO\\nACTION: WAIT_LOCK\\n')\nif [ \"$out1\" != \"$exp1\" ]; then\n  if printf '%s\\n' \"$out1\" | grep -qx 'AUTO_REMOVE_KERNELS: YES'; then\n    echo \"Ở snap-prod, dòng Remove-Unused-Kernel-Packages đang bị chú thích bằng // nên phải báo NO.\"\n    exit 1\n  fi\n  if printf '%s\\n' \"$out1\" | grep -qx 'ACTION: FIX_DPKG'; then\n    echo \"Khi đang có tiến trình giữ khoá, phải ưu tiên ACTION: WAIT_LOCK trước FIX_DPKG.\"\n    exit 1\n  fi\n  echo \"Đầu ra của bai.sh trên snap-prod chưa đúng định dạng hoặc số liệu.\"\n  exit 1\nfi\n\ntrap 'rm -rf .kiem_tmp' EXIT\nmkdir -p \".kiem_tmp/snap co dau cach\" \".kiem_tmp/snap-broken\"\n\n: > \".kiem_tmp/snap co dau cach/lock-holders.txt\"\n: > \".kiem_tmp/snap co dau cach/hold.txt\"\ncat <<'EOF' > \".kiem_tmp/snap co dau cach/dpkg-status.txt\"\nii  curl         8.5   amd64  http\nii  iucode-tool  2.3   amd64  microcode\nrc  old-cache    1.0   all    cache\nEOF\ncat <<'EOF' > \".kiem_tmp/snap co dau cach/50unattended-upgrades\"\nUnattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";\nEOF\n\nout2=$(bash bai.sh \".kiem_tmp/snap co dau cach\" 2>/dev/null)\nrc2=$?\nif [ \"$rc2\" -ne 0 ]; then\n  echo \"bai.sh bị lỗi khi đường dẫn thư mục chứa dấu cách hoặc khi tệp lock/hold rỗng.\"\n  exit 1\nfi\nexp2=$(printf 'LOCK: FREE\\nBROKEN: 0\\nRESIDUAL_CONFIG: 1\\nHELD: 0\\nAUTO_REMOVE_KERNELS: YES\\nACTION: READY\\n')\nif [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Đầu ra chưa đúng ở ca khó (thư mục có dấu cách, tệp lock/hold rỗng, không có gói hỏng).\"\n  exit 1\nfi\n\n: > \".kiem_tmp/snap-broken/lock-holders.txt\"\n: > \".kiem_tmp/snap-broken/hold.txt\"\ncat <<'EOF' > \".kiem_tmp/snap-broken/dpkg-status.txt\"\niU  nginx        1.24  amd64  web server\niF  postgresql   16.4  amd64  database\nii  curl         8.5   amd64  http\nEOF\ncat <<'EOF' > \".kiem_tmp/snap-broken/50unattended-upgrades\"\n  // Unattended-Upgrade::Remove-Unused-Kernel-Packages \"true\";\nUnattended-Upgrade::Automatic-Reboot \"false\";\nEOF\n\nout3=$(bash bai.sh \".kiem_tmp/snap-broken\" 2>/dev/null)\nrc3=$?\nif [ \"$rc3\" -ne 0 ]; then\n  echo \"bai.sh bị lỗi khi kiểm tra bộ dữ liệu có gói cài dở iU/iF.\"\n  exit 1\nfi\nexp3=$(printf 'LOCK: FREE\\nBROKEN: 2\\nRESIDUAL_CONFIG: 0\\nHELD: 0\\nAUTO_REMOVE_KERNELS: NO\\nACTION: FIX_DPKG\\n')\nif [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Đầu ra chưa đúng khi khoá rảnh, có gói iU/iF hoặc dòng chú thích // bị thụt đầu dòng.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo script bai.sh kiểm tra khoá dpkg, gói cài dở, cấu hình sót, gói hold và cấu hình dọn kernel\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào trước khi đọc tệp\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thu-muc-anh-chup>\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\n\n# 1. Đếm tiến trình đang giữ khoá dpkg (bỏ dòng trống)\nlock_count=$(awk 'NF > 0 {c++} END {print c + 0}' \"$dir/lock-holders.txt\")\nif [ \"$lock_count\" -gt 0 ]; then\n  echo \"LOCK: BUSY ($lock_count)\"\nelse\n  echo \"LOCK: FREE\"\nfi\n\n# 2. Đếm gói cài dở (iU, iF) và gói còn sót cấu hình (rc) theo đúng cột trạng thái đầu dòng\nbroken_count=$(awk '/^(iU|iF)[ \\t]/ {c++} END {print c + 0}' \"$dir/dpkg-status.txt\")\nrc_count=$(awk '/^rc[ \\t]/ {c++} END {print c + 0}' \"$dir/dpkg-status.txt\")\necho \"BROKEN: $broken_count\"\necho \"RESIDUAL_CONFIG: $rc_count\"\n\n# 3. Đếm số gói đang bị hold\nheld_count=$(awk 'NF > 0 {c++} END {print c + 0}' \"$dir/hold.txt\")\necho \"HELD: $held_count\"\n\n# 4. Kiểm tra tuỳ chọn dọn kernel cũ, bỏ qua mọi dòng chú thích // kể cả khi thụt lề\nif awk '!/^[ \\t]*\\/\\// && /Unattended-Upgrade::Remove-Unused-Kernel-Packages[ \\t]+\"true\";/ {found=1} END {exit !found}' \"$dir/50unattended-upgrades\"; then\n  echo \"AUTO_REMOVE_KERNELS: YES\"\nelse\n  echo \"AUTO_REMOVE_KERNELS: NO\"\nfi\n\n# 5. Quyết định hành động: ưu tiên đợi tiến trình giữ khoá trước, rồi mới chạy dpkg --configure -a\nif [ \"$lock_count\" -gt 0 ]; then\n  echo \"ACTION: WAIT_LOCK\"\nelif [ \"$broken_count\" -gt 0 ]; then\n  echo \"ACTION: FIX_DPKG\"\nelse\n  echo \"ACTION: READY\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A busy package manager takes priority over repair. Commented settings do not describe active configuration.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-anh-chup&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\nlock_count=$(awk 'NF &gt; 0 {c++} END {print c + 0}' \"$dir/lock-holders.txt\")\nif [ \"$lock_count\" -gt 0 ]; then\n  echo \"LOCK: BUSY ($lock_count)\"\nelse\n  echo \"LOCK: FREE\"\nfi\n\nbroken_count=$(awk '/^(iU|iF)[ \\t]/ {c++} END {print c + 0}' \"$dir/dpkg-status.txt\")\nrc_count=$(awk '/^rc[ \\t]/ {c++} END {print c + 0}' \"$dir/dpkg-status.txt\")\necho \"BROKEN: $broken_count\"\necho \"RESIDUAL_CONFIG: $rc_count\"\n\nheld_count=$(awk 'NF &gt; 0 {c++} END {print c + 0}' \"$dir/hold.txt\")\necho \"HELD: $held_count\"\n\nif awk '!/^[ \\t]*\\/\\// &amp;&amp; /Unattended-Upgrade::Remove-Unused-Kernel-Packages[ \\t]+\"true\";/ {found=1} END {exit !found}' \"$dir/50unattended-upgrades\"; then\n  echo \"AUTO_REMOVE_KERNELS: YES\"\nelse\n  echo \"AUTO_REMOVE_KERNELS: NO\"\nfi\n\nif [ \"$lock_count\" -gt 0 ]; then\n  echo \"ACTION: WAIT_LOCK\"\nelif [ \"$broken_count\" -gt 0 ]; then\n  echo \"ACTION: FIX_DPKG\"\nelse\n  echo \"ACTION: READY\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script gộp các bước kiểm tra an toàn trước khi nâng cấp trên máy thật: không bao giờ xoá tệp khoá khi tiến trình như <code>unattended-upgrades</code> còn chạy (<code>WAIT_LOCK</code>), sửa gói cài dở bằng <code>dpkg --configure -a</code> trước (<code>FIX_DPKG</code>), theo dõi gói <code>hold</code>/<code>rc</code>, và kiểm tra tuỳ chọn dọn kernel cũ để tránh đầy <code>/boot</code>. Về mặt viết script, việc bọc nháy kép <code>\"$dir/...\"</code> giữ script chạy ổn với tên thư mục có dấu cách, còn <code>awk</code> giúp đếm dòng không rỗng và bỏ qua dòng chú thích <code>//</code> thụt đầu dòng chính xác trên cả BSD và GNU.</p><pre># Tạo script bai.sh kiểm tra khoá dpkg, gói cài dở, cấu hình sót, gói hold và cấu hình dọn kernel\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào trước khi đọc tệp\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-anh-chup&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\n# 1. Đếm tiến trình đang giữ khoá dpkg (bỏ dòng trống)\nlock_count=$(awk 'NF &gt; 0 {c++} END {print c + 0}' \"$dir/lock-holders.txt\")\nif [ \"$lock_count\" -gt 0 ]; then\n  echo \"LOCK: BUSY ($lock_count)\"\nelse\n  echo \"LOCK: FREE\"\nfi\n\n# 2. Đếm gói cài dở (iU, iF) và gói còn sót cấu hình (rc) theo đúng cột trạng thái đầu dòng\nbroken_count=$(awk '/^(iU|iF)[ \\t]/ {c++} END {print c + 0}' \"$dir/dpkg-status.txt\")\nrc_count=$(awk '/^rc[ \\t]/ {c++} END {print c + 0}' \"$dir/dpkg-status.txt\")\necho \"BROKEN: $broken_count\"\necho \"RESIDUAL_CONFIG: $rc_count\"\n\n# 3. Đếm số gói đang bị hold\nheld_count=$(awk 'NF &gt; 0 {c++} END {print c + 0}' \"$dir/hold.txt\")\necho \"HELD: $held_count\"\n\n# 4. Kiểm tra tuỳ chọn dọn kernel cũ, bỏ qua mọi dòng chú thích // kể cả khi thụt lề\nif awk '!/^[ \\t]*\\/\\// &amp;&amp; /Unattended-Upgrade::Remove-Unused-Kernel-Packages[ \\t]+\"true\";/ {found=1} END {exit !found}' \"$dir/50unattended-upgrades\"; then\n  echo \"AUTO_REMOVE_KERNELS: YES\"\nelse\n  echo \"AUTO_REMOVE_KERNELS: NO\"\nfi\n\n# 5. Quyết định hành động: ưu tiên đợi tiến trình giữ khoá trước, rồi mới chạy dpkg --configure -a\nif [ \"$lock_count\" -gt 0 ]; then\n  echo \"ACTION: WAIT_LOCK\"\nelif [ \"$broken_count\" -gt 0 ]; then\n  echo \"ACTION: FIX_DPKG\"\nelse\n  echo \"ACTION: READY\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

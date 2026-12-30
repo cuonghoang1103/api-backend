@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Kiểm tra nhân hệ điều hành và kiến trúc máy",
+   "TEN_EN": "Check the OS kernel and machine architecture",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trước khi dựng môi trường chạy cho một **máy chủ web**, bạn cần biết máy hiện tại đang chạy nhân (kernel) nào, phiên bản bao nhiêu và kiến trúc CPU gì (`x86_64` hay `arm64`/`aarch64`).\n\nYêu cầu:\n- Dùng lệnh `uname` với bộ cờ `-srm` để lấy đúng 3 thông tin đó trên một dòng.\n- Thêm `> he-thong.txt` vào cuối lệnh để ghi kết quả vào tệp `he-thong.txt`.\n\nVí dụ định dạng 1 dòng trong `he-thong.txt` (giá trị thật tuỳ máy của bạn):\n```\nLinux 6.8.0-45-generic x86_64\n```",
+   "DE_EN": "Before setting up a **web server** environment, you need to know which kernel the current machine runs, its release version, and its CPU architecture (`x86_64` or `arm64`/`aarch64`).\n\nRequirements:\n- Run `uname` with the `-srm` flags to print those three fields on a single line.\n- Append `> he-thong.txt` to the end of the command to write the output into `he-thong.txt`.\n\nExample format of the single line in `he-thong.txt` (actual values depend on your machine):\n```\nLinux 6.8.0-45-generic x86_64\n```",
+   "GOI_Y1": "Lệnh xem thông tin hệ thống trong bài học là `uname`, kết hợp ba cờ `-s`, `-r`, `-m` viết gọn thành `-srm`.",
+   "GOI_Y2": "Gõ `uname -srm > he-thong.txt` rồi xem lại nội dung tệp bằng `cat he-thong.txt`.",
+   "CHUAN_BI": "# Không cần tạo tệp dữ liệu trước cho bài này.\n:",
+   "KIEM": "loi=0\nif [ ! -f he-thong.txt ]; then\n  echo \"Thiếu tệp he-thong.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nso_dong=$(wc -l < he-thong.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"Tệp he-thong.txt cần có đúng 1 dòng (hiện có $so_dong dòng).\"\n  loi=1\nfi\nmong_doi=$(uname -srm)\nthuc_te=$(cat he-thong.txt)\nchi_ten=$(uname -s)\nday_du=$(uname -a)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  if [ \"$thuc_te\" = \"$chi_ten\" ]; then\n    echo \"Tệp he-thong.txt mới chỉ có tên nhân, còn thiếu phiên bản và kiến trúc máy.\"\n  elif [ \"$thuc_te\" = \"$day_du\" ]; then\n    echo \"Tệp he-thong.txt chứa quá nhiều thông tin, đề chỉ cần đúng 3 trường: tên nhân, phiên bản và kiến trúc.\"\n  else\n    echo \"Nội dung he-thong.txt chưa khớp thông tin nhân, phiên bản và kiến trúc của máy hiện tại.\"\n  fi\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# In tên nhân (-s), phiên bản phát hành (-r), kiến trúc máy (-m) rồi ghi vào he-thong.txt\nuname -srm > he-thong.txt",
+   "SAI": "# Quên bộ cờ -srm nên chỉ in ra tên nhân mà thiếu phiên bản và kiến trúc\nuname > he-thong.txt",
+   "GIAI_THICH": "`uname -srm` in đúng ba thông tin cốt lõi: tên nhân (`-s`), phiên bản phát hành (`-r`) và kiến trúc phần cứng (`-m`). Dấu `>` chuyển đầu ra vào tệp `he-thong.txt`. Lỗi hay gặp là chạy `uname` không cờ (chỉ ra tên nhân) hoặc `uname -a` (in thừa tên máy và ngày biên dịch)."
+  },
+  {
+   "TEN_VI": "Lọc danh sách shell hợp lệ",
+   "TEN_EN": "Filter valid shell paths",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Nhóm đồ án **LabFlow** đang rà soát các shell đã đăng ký trên máy (tương tự tệp `/etc/shells` trong bài học). Thư mục hiện tại có sẵn tệp `shells.txt` chứa cả dòng chú thích `#`, dòng trống và đường dẫn các shell.\n\nYêu cầu:\n- Lọc đúng các dòng bắt đầu bằng ký tự `/` từ tệp `shells.txt` bằng `grep '^/'`.\n- Thêm `> danh-sach-shell.txt` vào cuối lệnh để ghi kết quả vào tệp `danh-sach-shell.txt`.\n\nVí dụ 2 dòng đầu trong `danh-sach-shell.txt`:\n```\n/bin/bash\n/bin/dash\n```",
+   "DE_EN": "The **LabFlow** project team is checking which shells are registered on a machine (just like `/etc/shells` in the lesson). The current directory contains `shells.txt` with `#` comments, a blank line, and shell paths.\n\nRequirements:\n- Filter only the lines starting with `/` from `shells.txt` using `grep '^/'`.\n- Append `> danh-sach-shell.txt` to the end of the command to save the output to `danh-sach-shell.txt`.\n\nExample of the first 2 lines in `danh-sach-shell.txt`:\n```\n/bin/bash\n/bin/dash\n```",
+   "GOI_Y1": "Trong `grep '^/'`, dấu `^` yêu cầu ký tự `/` phải nằm ngay đầu dòng.",
+   "GOI_Y2": "Bạn có thể chạy `grep '^/' shells.txt > danh-sach-shell.txt` hoặc `cat shells.txt | grep '^/' > danh-sach-shell.txt`.",
+   "CHUAN_BI": "cat > shells.txt <<'EOF'\n# Danh sach shell hop le (xem /etc/shells hoac chsh -s /bin/zsh)\n# Cac dong bat dau bang # la chu thich\n\n/bin/bash\n/bin/dash\n/bin/sh\n/bin/zsh\n/opt/homebrew/bin/bash\nEOF",
+   "KIEM": "if [ ! -f danh-sach-shell.txt ]; then\n  echo \"Thiếu tệp danh-sach-shell.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nif grep -q '^#' danh-sach-shell.txt; then\n  echo \"Tệp danh-sach-shell.txt vẫn còn chứa dòng chú thích bắt đầu bằng #.\"\n  exit 1\nfi\nif grep -q '^$' danh-sach-shell.txt; then\n  echo \"Tệp danh-sach-shell.txt vẫn còn chứa dòng trống.\"\n  exit 1\nfi\nmong_doi=$(printf '/bin/bash\\n/bin/dash\\n/bin/sh\\n/bin/zsh\\n/opt/homebrew/bin/bash\\n')\nthuc_te=$(cat danh-sach-shell.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  echo \"Nội dung danh-sach-shell.txt chưa khớp danh sách đường dẫn shell trong shells.txt.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Chỉ lấy các dòng bắt đầu bằng / để bỏ dòng chú thích và dòng trống\ngrep '^/' shells.txt > danh-sach-shell.txt",
+   "SAI": "# Quên dấu ^ nên dòng chú thích chứa /etc/shells cũng bị lọc vào kết quả\ngrep '/' shells.txt > danh-sach-shell.txt",
+   "GIAI_THICH": "Dấu `^` trong biểu thức `'^/'` neo mẫu tìm kiếm vào đầu dòng, nên các dòng chú thích `#` (dù bên trong có chứa `/etc/shells` hay `/bin/zsh`) và dòng trống đều bị loại bỏ. Lỗi phổ biến là viết `grep '/'` không có `^`, làm lọt dòng chú thích vào kết quả."
+  },
+  {
+   "TEN_VI": "Nối cấu hình lịch sử lệnh vào tệp bashrc",
+   "TEN_EN": "Append shell history settings to bashrc",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Bạn đang thiết lập môi trường terminal để quản lý **thư mục ảnh** cá nhân. Thư mục hiện tại đã có sẵn tệp `bashrc` chứa hai dòng cấu hình ban đầu của thư mục ảnh. Bạn cần bổ sung cấu hình lưu lịch sử lệnh (history) như trong bài học mà **không làm mất** nội dung cũ.\n\nYêu cầu:\n- Nối thêm (append) đúng 4 dòng sau vào cuối tệp `bashrc`:\n```\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize\n```\n- Nhắc lại: dùng `>>` (như `cat >> bashrc <<'EOF'`) để nối vào cuối tệp; dùng một dấu `>` sẽ ghi đè mất các dòng cũ.",
+   "DE_EN": "You are setting up a terminal environment to manage your personal **photo folder**. The current directory already has a `bashrc` file with two initial configuration lines. You need to add the shell history configuration from the lesson **without erasing** the existing lines.\n\nRequirements:\n- Append the exact 4 lines below to the end of `bashrc`:\n```\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize\n```\n- Reminder: use `>>` (such as `cat >> bashrc <<'EOF'`) to append; a single `>` will overwrite and erase the existing lines.",
+   "GOI_Y1": "Kiểm tra nội dung hiện có bằng `cat bashrc` trước, rồi dùng `cat >> bashrc <<'EOF'` để gõ thêm 4 dòng và kết thúc bằng một dòng chỉ có `EOF`.",
+   "GOI_Y2": "Sau khi chạy xong, gõ `cat bashrc` để chắc chắn tệp có đủ 6 dòng: 2 dòng cũ ở trên và 4 dòng mới ở dưới.",
+   "CHUAN_BI": "cat > bashrc <<'EOF'\n# Cau hinh mac dinh cho thu muc anh\nPHOTOS_DIR=\"anh-goc\"\nEOF",
+   "KIEM": "loi=0\nif [ ! -f bashrc ]; then\n  echo \"Không tìm thấy tệp bashrc.\"\n  exit 1\nfi\nif ! grep -Fxq '# Cau hinh mac dinh cho thu muc anh' bashrc || ! grep -Fxq 'PHOTOS_DIR=\"anh-goc\"' bashrc; then\n  echo \"Nội dung cấu hình cũ trong tệp bashrc đã bị mất hoặc bị sửa.\"\n  loi=1\nfi\nif ! grep -Fxq 'HISTSIZE=100000' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập HISTSIZE trong bashrc.\"\n  loi=1\nfi\nif ! grep -Fxq 'HISTFILESIZE=200000' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập HISTFILESIZE trong bashrc.\"\n  loi=1\nfi\nif ! grep -Fxq 'HISTCONTROL=ignoreboth:erasedups' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập HISTCONTROL trong bashrc.\"\n  loi=1\nfi\nif ! grep -Fxq 'shopt -s histappend cmdhist checkwinsize' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập shopt trong bashrc.\"\n  loi=1\nfi\ndong1=$(head -n 1 bashrc)\nif [ \"$loi\" -eq 0 ] && [ \"$dong1\" != '# Cau hinh mac dinh cho thu muc anh' ]; then\n  echo \"Các dòng mới cần được nối vào cuối tệp, giữ nguyên các dòng cũ ở đầu tệp.\"\n  loi=1\nfi\nso_dong=$(wc -l < bashrc | tr -d ' ')\nif [ \"$loi\" -eq 0 ] && [ \"$so_dong\" -ne 6 ]; then\n  echo \"Số dòng trong bashrc chưa đúng (cần đúng 6 dòng, hiện có $so_dong dòng).\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Dùng >> cùng khối văn bản <<'EOF' để nối 4 dòng vào cuối tệp mà giữ nguyên nội dung cũ\ncat >> bashrc <<'EOF'\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize\nEOF",
+   "SAI": "# Dùng một dấu > nên ghi đè làm mất sạch cấu hình thư mục ảnh có sẵn\ncat > bashrc <<'EOF'\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize\nEOF",
+   "GIAI_THICH": "`>>` mở tệp ở chế độ nối tiếp nên giữ lại nguyên vẹn 2 dòng cấu hình cũ ở đầu tệp `bashrc`, còn `<<'EOF'` giúp ghi nhiều dòng mà không bị shell diễn giải ký tự đặc biệt. Lỗi thường gặp nhất của người mới là gõ nhầm `>` thay vì `>>`, làm xoá sạch cấu hình cũ."
+  },
+  {
+   "TEN_VI": "Chuyển chữ hoa chạy được trên cả Mac và Linux",
+   "TEN_EN": "Convert text to uppercase portably across macOS and Linux",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Hệ thống xuất ra một tệp **log đơn hàng** `ma-don.txt` chứa 5 mã đơn viết chữ thường. Một đồng nghiệp từng dùng `${x^^}` (tính năng của bash 4+) nhưng lệnh đó hỏng ngay với lỗi `bad substitution` khi chạy trên `/bin/bash` 3.2 của macOS. Bạn cần xử lý tệp theo cách khả chuyển chạy được trên cả Mac và Linux.\n\nYêu cầu:\n- Đọc tệp `ma-don.txt` và đổi toàn bộ chữ thường sang CHỮ HOA bằng `tr '[:lower:]' '[:upper:]'`.\n- Chỉ lấy đúng **3 dòng đầu tiên** bằng `head -n 3` (tương tự `head -2` trong bài học).\n- Ghép các lệnh qua dấu ống dẫn `|` và thêm `> top3-hoa.txt` ở cuối để ghi kết quả vào tệp `top3-hoa.txt`.\n\nVí dụ dòng đầu tiên trong `top3-hoa.txt`:\n```\nORD-2026-001\n```",
+   "DE_EN": "The system exported an **order log** file `ma-don.txt` containing 5 lowercase order IDs. A teammate used `${x^^}` (a bash 4+ feature), which immediately fails with `bad substitution` on macOS `/bin/bash` 3.2. Process the file using the portable approach from the lesson.\n\nRequirements:\n- Read `ma-don.txt` and convert all lowercase letters to UPPERCASE using `tr '[:lower:]' '[:upper:]'`.\n- Keep only the **first 3 lines** using `head -n 3` (similar to `head -2` in the lesson).\n- Connect the commands with pipes `|` and add `> top3-hoa.txt` at the end to save the result in `top3-hoa.txt`.\n\nExample of the first line in `top3-hoa.txt`:\n```\nORD-2026-001\n```",
+   "GOI_Y1": "Dùng ống dẫn `|` để đưa đầu ra của `cat ma-don.txt` qua `tr '[:lower:]' '[:upper:]'`, rồi qua `head -n 3`.",
+   "GOI_Y2": "Cấu trúc hoàn chỉnh có dạng `cat ma-don.txt | tr '[:lower:]' '[:upper:]' | head -n 3 > top3-hoa.txt`.",
+   "CHUAN_BI": "cat > ma-don.txt <<'EOF'\nord-2026-001\nord-2026-002\nord-2026-003\nord-2026-004\nord-2026-005\nEOF",
+   "KIEM": "if [ ! -f top3-hoa.txt ]; then\n  echo \"Thiếu tệp top3-hoa.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nso_dong=$(wc -l < top3-hoa.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp top3-hoa.txt cần có đúng 3 dòng (hiện có $so_dong dòng).\"\n  exit 1\nfi\nif LC_ALL=C grep -q '[a-z]' top3-hoa.txt; then\n  echo \"Tệp top3-hoa.txt vẫn còn chữ thường, chưa đổi hết sang chữ hoa.\"\n  exit 1\nfi\nmong_doi=$(printf 'ORD-2026-001\\nORD-2026-002\\nORD-2026-003\\n')\nthuc_te=$(cat top3-hoa.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  echo \"Nội dung top3-hoa.txt chưa khớp 3 mã đơn hàng đầu tiên viết hoa.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Dùng tr để đổi chữ hoa khả chuyển trên cả bash 3.2 (Mac) và bash 5 (Linux), rồi cắt 3 dòng đầu\ncat ma-don.txt | tr '[:lower:]' '[:upper:]' | head -n 3 > top3-hoa.txt",
+   "SAI": "# Đã đổi sang chữ hoa nhưng quên cắt lấy 3 dòng đầu tiên bằng head -n 3\ncat ma-don.txt | tr '[:lower:]' '[:upper:]' > top3-hoa.txt",
+   "GIAI_THICH": "`tr '[:lower:]' '[:upper:]'` hoạt động giống nhau trên cả công cụ BSD của macOS và GNU của Linux, không phụ thuộc phiên bản bash như `${x^^}`. Nối thêm `| head -n 3` cắt đúng 3 dòng đầu trước khi ghi vào `top3-hoa.txt`. Lỗi thường gặp là quên bước `head -n 3` nên ghi thừa cả 5 dòng, hoặc đổi ngược thứ tự lớp chữ trong `tr`."
+  },
+  {
+   "TEN_VI": "Kiểm tra độ sẵn sàng của công cụ trên máy",
+   "TEN_EN": "Verify CLI tool readiness on your machine",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Giống bước kiểm tra độ sẵn sàng trên một **máy chủ web** hay container Ubuntu tối giản trong bài học, bạn cần ghi lại đường dẫn của `bash` đang đứng đầu trong `PATH`, đồng thời kiểm tra xem `grep` và lệnh giả định `cong-cu-chua-cai` có sẵn trên máy hay không.\n\nYêu cầu: Tạo tệp `kiem-tra.txt` gồm đúng **3 dòng** theo đúng thứ tự:\n1. Dòng 1: dùng `command -v bash > kiem-tra.txt` để ghi đường dẫn của `bash` đầu tiên trong `PATH`.\n2. Dòng 2: kiểm tra lệnh `grep` theo mẫu trong bài học (chép nguyên dòng dưới đây để ghi vào đúng tệp ở cả hai nhánh `&&` và `||`):\n```\ncommand -v grep >/dev/null && echo \"ok grep\" >> kiem-tra.txt || echo \"MISSING grep\" >> kiem-tra.txt\n```\n3. Dòng 3: chạy tương tự bước 2 nhưng thay `grep` bằng `cong-cu-chua-cai`, vẫn nối vào `kiem-tra.txt` bằng `>>`.\n\nVí dụ 3 dòng trong `kiem-tra.txt` (dòng 1 tuỳ đường dẫn `bash` trên máy bạn):\n```\n/bin/bash\nok grep\nMISSING cong-cu-chua-cai\n```",
+   "DE_EN": "Just like the readiness check on a **web server** or minimal Ubuntu container in the lesson, record which `bash` comes first in `PATH` and check whether `grep` and a nonexistent command `cong-cu-chua-cai` are available.\n\nRequirements: Create `kiem-tra.txt` with exactly **3 lines** in this order:\n1. Line 1: run `command -v bash > kiem-tra.txt` to record the first `bash` found in `PATH`.\n2. Line 2: check `grep` using the lesson's pattern (copy this exact line so both `&&` and `||` branches append to the file):\n```\ncommand -v grep >/dev/null && echo \"ok grep\" >> kiem-tra.txt || echo \"MISSING grep\" >> kiem-tra.txt\n```\n3. Line 3: run the same pattern as step 2, replacing `grep` with `cong-cu-chua-cai`, still appending to `kiem-tra.txt` with `>>`.\n\nExample of the 3 lines in `kiem-tra.txt` (line 1 depends on your machine's `bash` path):\n```\n/bin/bash\nok grep\nMISSING cong-cu-chua-cai\n```",
+   "GOI_Y1": "Bước 1 dùng `>` để tạo mới `kiem-tra.txt`, còn bước 2 và bước 3 đều phải dùng `>>` để không ghi đè dòng trước.",
+   "GOI_Y2": "Hãy đặt `>> kiem-tra.txt` sau cả lệnh `echo \"ok ...\"` lẫn `echo \"MISSING ...\"`; nếu chỉ đặt ở cuối dòng thì dòng `ok grep` sẽ in ra màn hình thay vì vào tệp.",
+   "CHUAN_BI": "# Không cần tạo tệp dữ liệu mẫu; lệnh kiểm tra trực tiếp công cụ trên máy hiện tại.\n:",
+   "KIEM": "loi=0\nif [ ! -f kiem-tra.txt ]; then\n  echo \"Thiếu tệp kiem-tra.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nso_dong=$(wc -l < kiem-tra.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp kiem-tra.txt cần có đúng 3 dòng (hiện có $so_dong dòng).\"\n  loi=1\nfi\ndong1=$(sed -n '1p' kiem-tra.txt)\ndong2=$(sed -n '2p' kiem-tra.txt)\ndong3=$(sed -n '3p' kiem-tra.txt)\nbash_path=$(command -v bash)\nif [ \"$dong1\" != \"$bash_path\" ]; then\n  echo \"Dòng 1 chưa phải là đường dẫn bash đầu tiên trong PATH của máy hiện tại.\"\n  loi=1\nfi\nif [ \"$dong2\" != \"ok grep\" ]; then\n  echo \"Dòng 2 chưa đúng định dạng kết quả kiểm tra lệnh grep.\"\n  loi=1\nfi\nif [ \"$dong3\" != \"MISSING cong-cu-chua-cai\" ]; then\n  echo \"Dòng 3 chưa đúng định dạng kết quả kiểm tra lệnh cong-cu-chua-cai.\"\n  loi=1\nfi\nexit \"$loi\"",
+   "LOI_GIAI": "# Dòng 1: ghi đường dẫn bash đầu tiên trong PATH\ncommand -v bash > kiem-tra.txt\n# Dòng 2 và 3: kiểm tra công cụ có sẵn hay không và nối kết quả vào tệp bằng >>\ncommand -v grep >/dev/null && echo \"ok grep\" >> kiem-tra.txt || echo \"MISSING grep\" >> kiem-tra.txt\ncommand -v cong-cu-chua-cai >/dev/null && echo \"ok cong-cu-chua-cai\" >> kiem-tra.txt || echo \"MISSING cong-cu-chua-cai\" >> kiem-tra.txt",
+   "SAI": "# Quên gắn >> kiem-tra.txt cho nhánh echo đầu tiên nên dòng \"ok grep\" đi ra màn hình thay vì vào tệp\ncommand -v bash > kiem-tra.txt\ncommand -v grep >/dev/null && echo \"ok grep\" || echo \"MISSING grep\" >> kiem-tra.txt\ncommand -v cong-cu-chua-cai >/dev/null && echo \"ok cong-cu-chua-cai\" || echo \"MISSING cong-cu-chua-cai\" >> kiem-tra.txt",
+   "GIAI_THICH": "`command -v` tìm lệnh trong `PATH` và trả về mã thoát thành công khi thấy, thất bại khi không thấy. Kết hợp `>/dev/null` để ẩn đường dẫn thô, `&&` chạy nhánh khi có lệnh và `||` chạy nhánh khi thiếu lệnh. Lỗi rất hay gặp là chỉ đặt `>> kiem-tra.txt` ở cuối cả dòng — khi đó dấu `>>` chỉ gắn vào lệnh `echo` phía sau `||`, làm nhánh `ok grep` in ra màn hình mà không vào tệp."
+  },
+  {
+   "TEN_VI": "Chuẩn bị gói môi trường lab đa nền tảng cho LabFlow",
+   "TEN_EN": "Prepare a cross-platform lab kit for LabFlow",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Nhóm **LabFlow** có người dùng Windows (WSL2), người dùng macOS (`/bin/bash` 3.2), còn máy chủ chạy Ubuntu 24.04 (dùng kèm container Docker gắn thư mục chia sẻ qua cờ `-v`). Trong thư mục hiện tại có sẵn 2 tệp đồng nghiệp gửi sang:\n- `server-os-release.txt`: bản sao `/etc/os-release` của máy chủ.\n- `win-deploy.sh`: script triển khai soạn trên Windows nên mắc 2 lỗi kinh điển của bài 0.3: dòng đầu ghi cứng `#!/bin/bash` (trên Mac luôn chạy bash 3.2) và cuối mỗi dòng dính ký tự `\\r` (CRLF) khiến Linux báo lỗi `$'\\r': command not found`.\n\nYêu cầu: Gõ một chuỗi lệnh để chuẩn bị trọn bộ thư mục `lab` gồm đúng 4 phần sau:\n1. Tạo thư mục lồng nhau `lab/chia-se` (thư mục chia sẻ sẽ gắn vào container bằng `-v`) bằng `mkdir -p`.\n2. Tạo tệp cấu hình WSL `lab/wsl.conf` bật `systemd` theo đúng định dạng trong bài học, gồm 2 dòng:\n```\n[boot]\nsystemd=true\n```\n3. Trích đúng 2 dòng đầu tiên (`PRETTY_NAME` và `NAME`) từ `server-os-release.txt` rồi lưu vào `lab/chia-se/he-dieu-hanh.txt`.\n4. Tạo tệp `lab/chia-se/deploy.sh` sạch từ `win-deploy.sh`:\n   - Dòng 1 phải là `#!/usr/bin/env bash` (tìm `bash` mới trong `PATH`).\n   - Từ dòng 2 trở đi lấy phần thân của `win-deploy.sh` nhưng đã xoá ký tự `\\r` (CRLF sang LF). Vì bài 0.3 chưa dạy `tail` và `tr -d`, bạn dùng nguyên đoạn sau rồi nối vào tệp bằng `>>`:\n```\ntail -n +2 win-deploy.sh | tr -d '\\r'\n```",
+   "DE_EN": "The **LabFlow** team includes developers on Windows (WSL2) and macOS (`/bin/bash` 3.2), while production runs Ubuntu 24.04 (paired with a Docker container sharing a host folder via `-v`). The current directory has two files from a teammate:\n- `server-os-release.txt`: a copy of the server's `/etc/os-release`.\n- `win-deploy.sh`: a deploy script edited on Windows with two classic Lesson 0.3 bugs: line 1 hardcodes `#!/bin/bash` (which always hits bash 3.2 on macOS), and lines end with `\\r\\n` (CRLF), causing `$'\\r': command not found` on Linux.\n\nRequirements: Run a sequence of commands to build the `lab` workspace with these 4 parts:\n1. Create the nested directory `lab/chia-se` (the folder to bind-mount into a container with `-v`) using `mkdir -p`.\n2. Create the WSL config file `lab/wsl.conf` enabling `systemd` with these exact 2 lines:\n```\n[boot]\nsystemd=true\n```\n3. Extract the first 2 lines (`PRETTY_NAME` and `NAME`) from `server-os-release.txt` into `lab/chia-se/he-dieu-hanh.txt`.\n4. Create a clean `lab/chia-se/deploy.sh` from `win-deploy.sh`:\n   - Line 1 must be `#!/usr/bin/env bash` (picks the first `bash` in `PATH`).\n   - Lines 2 onward must keep the body of `win-deploy.sh` with `\\r` removed (CRLF to LF). Since `tail` and `tr -d` are not taught yet, copy this snippet and append it with `>>`:\n```\ntail -n +2 win-deploy.sh | tr -d '\\r'\n```",
+   "GOI_Y1": "Làm lần lượt từng bước: tạo thư mục `lab/chia-se` bằng `mkdir -p`, viết `lab/wsl.conf` bằng `cat > lab/wsl.conf <<'EOF'`, rồi lấy 2 dòng đầu `server-os-release.txt` bằng `head -n 2`.",
+   "GOI_Y2": "Với `lab/chia-se/deploy.sh`, ghi dòng shebang bằng `echo '#!/usr/bin/env bash' > lab/chia-se/deploy.sh`, sau đó nối phần thân đã sạch `\\r` bằng `tail -n +2 win-deploy.sh | tr -d '\\r' >> lab/chia-se/deploy.sh`.",
+   "CHUAN_BI": "cat > server-os-release.txt <<'EOF'\nPRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nID=ubuntu\nEOF\n\nprintf '#!/bin/bash\\r\\necho \"LabFlow deploy start\"\\r\\nuname -srm\\r\\n' > win-deploy.sh",
+   "KIEM": "loi=0\nif [ ! -d lab/chia-se ]; then\n  echo \"Thiếu thư mục lab/chia-se.\"\n  loi=1\nfi\n\nif [ ! -f lab/wsl.conf ]; then\n  echo \"Thiếu tệp lab/wsl.conf.\"\n  loi=1\nelse\n  so_cr_wsl=$(LC_ALL=C tr -cd '\\r' < lab/wsl.conf | wc -c | tr -d ' ')\n  mong_wsl=$(printf '[boot]\\nsystemd=true\\n')\n  thuc_wsl=$(cat lab/wsl.conf)\n  if [ \"$so_cr_wsl\" -ne 0 ]; then\n    echo \"Tệp lab/wsl.conf đang chứa ký tự xuống dòng Windows (CRLF).\"\n    loi=1\n  elif [ \"$thuc_wsl\" != \"$mong_wsl\" ]; then\n    echo \"Nội dung lab/wsl.conf chưa đúng cấu hình bật systemd cho WSL.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f lab/chia-se/he-dieu-hanh.txt ]; then\n  echo \"Thiếu tệp lab/chia-se/he-dieu-hanh.txt.\"\n  loi=1\nelse\n  mong_os=$(head -n 2 server-os-release.txt)\n  thuc_os=$(cat lab/chia-se/he-dieu-hanh.txt)\n  so_dong_os=$(wc -l < lab/chia-se/he-dieu-hanh.txt | tr -d ' ')\n  if [ \"$so_dong_os\" -ne 2 ] || [ \"$thuc_os\" != \"$mong_os\" ]; then\n    echo \"Tệp lab/chia-se/he-dieu-hanh.txt chưa khớp đúng 2 dòng đầu của server-os-release.txt.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f lab/chia-se/deploy.sh ]; then\n  echo \"Thiếu tệp lab/chia-se/deploy.sh.\"\n  loi=1\nelse\n  so_cr=$(LC_ALL=C tr -cd '\\r' < lab/chia-se/deploy.sh | wc -c | tr -d ' ')\n  if [ \"$so_cr\" -ne 0 ]; then\n    echo \"Tệp lab/chia-se/deploy.sh vẫn còn ký tự xuống dòng Windows (CRLF).\"\n    loi=1\n  fi\n  dong1=$(head -n 1 lab/chia-se/deploy.sh | LC_ALL=C tr -d '\\r')\n  if [ \"$dong1\" != '#!/usr/bin/env bash' ]; then\n    echo \"Dòng shebang đầu tiên của lab/chia-se/deploy.sh chưa dùng dạng tìm bash theo PATH.\"\n    loi=1\n  fi\n  mong_than=$(tail -n +2 win-deploy.sh | LC_ALL=C tr -d '\\r')\n  thuc_than=$(tail -n +2 lab/chia-se/deploy.sh | LC_ALL=C tr -d '\\r')\n  if [ \"$thuc_than\" != \"$mong_than\" ]; then\n    echo \"Phần thân từ dòng 2 trở đi của lab/chia-se/deploy.sh chưa khớp win-deploy.sh.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"",
+   "LOI_GIAI": "# 1. Tạo thư mục lồng nhau lab/chia-se\nmkdir -p lab/chia-se\n\n# 2. Tạo cấu hình bật systemd cho WSL2\ncat > lab/wsl.conf <<'EOF'\n[boot]\nsystemd=true\nEOF\n\n# 3. Trích 2 dòng đầu của os-release máy chủ\nhead -n 2 server-os-release.txt > lab/chia-se/he-dieu-hanh.txt\n\n# 4. Đổi shebang sang #!/usr/bin/env bash và xoá ký tự \\r (CRLF -> LF)\necho '#!/usr/bin/env bash' > lab/chia-se/deploy.sh\ntail -n +2 win-deploy.sh | tr -d '\\r' >> lab/chia-se/deploy.sh",
+   "SAI": "# Đã tạo thư mục, cấu hình và đổi shebang nhưng quên xoá ký tự \\r (CRLF) từ bản Windows\nmkdir -p lab/chia-se\ncat > lab/wsl.conf <<'EOF'\n[boot]\nsystemd=true\nEOF\nhead -n 2 server-os-release.txt > lab/chia-se/he-dieu-hanh.txt\necho '#!/usr/bin/env bash' > lab/chia-se/deploy.sh\ntail -n +2 win-deploy.sh >> lab/chia-se/deploy.sh",
+   "GIAI_THICH": "Chuỗi lệnh trên giải quyết đồng thời bốn việc thực tế khi làm việc đa nền tảng: `mkdir -p` tạo cả thư mục cha lẫn con; `wsl.conf` bật `systemd` cho bản WSL; `head -n 2` lấy tên bản phân phối từ `os-release`; và đổi shebang thành `#!/usr/bin/env bash` kèm `tr -d '\\r'` để script chạy sạch trên cả Mac (Homebrew bash) lẫn Linux. Lỗi kinh điển khi chép script từ Windows là quên loại bỏ `\\r`, nhìn bằng `cat` rất giống bình thường nhưng chạy trên Linux sẽ báo `$'\\r': command not found`."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "echo \"dong 1\" > ghi-chu.txt\necho \"dong 2\" > ghi-chu.txt\necho \"dong 3\" >> ghi-chu.txt\ncat ghi-chu.txt",
+   "SAI1": "dong 1\ndong 2\ndong 3",
+   "SAI2": "dong 3",
+   "SAI3": "dong 1\ndong 3",
+   "GIAI_THICH": "Lệnh thứ hai dùng một dấu `>` nên ghi đè toàn bộ tệp `ghi-chu.txt`, làm mất `dong 1` và chỉ còn `dong 2`. Lệnh thứ ba dùng `>>` nên nối thêm `dong 3` vào cuối tệp. Vì vậy `cat ghi-chu.txt` in ra `dong 2` rồi `dong 3`.",
+   "DUNG": "dong 2\ndong 3"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "command -v bash >/dev/null && echo \"co bash\" || echo \"thieu bash\"\ncommand -v lenh-ao-khong-co >/dev/null && echo \"co lenh-ao\" || echo \"thieu lenh-ao\"",
+   "SAI1": "/bin/bash\nco bash\nthieu lenh-ao",
+   "SAI2": "co bash\nthieu bash\nthieu lenh-ao",
+   "SAI3": "co bash\nco lenh-ao",
+   "GIAI_THICH": "`>/dev/null` ẩn đường dẫn mà `command -v bash` in ra, nên dòng 1 chỉ chạy nhánh `&&` và in `co bash`. Ở dòng 2, `lenh-ao-khong-co` không tồn tại nên `command -v` trả về lỗi, bỏ qua nhánh `&&` và chạy nhánh `||` để in `thieu lenh-ao`.",
+   "DUNG": "co bash\nthieu lenh-ao"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "printf '# danh sach /bin/cu\\n\\n/bin/bash\\n/bin/zsh\\n/bin/sh\\n' > s.txt\ngrep '^/' s.txt | head -n 2",
+   "SAI1": "# danh sach /bin/cu\n/bin/bash",
+   "SAI2": "/bin/bash\n/bin/zsh\n/bin/sh",
+   "SAI3": "# danh sach /bin/cu",
+   "GIAI_THICH": "`grep '^/' s.txt` chỉ giữ các dòng bắt đầu bằng `/`, nên bỏ qua dòng chú thích `# danh sach /bin/cu` (vì `/` không ở đầu dòng) và dòng trống, còn lại 3 dòng `/bin/bash`, `/bin/zsh`, `/bin/sh`. Sau đó `head -n 2` cắt lấy đúng 2 dòng đầu là `/bin/bash` và `/bin/zsh`.",
+   "DUNG": "/bin/bash\n/bin/zsh"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau chạy trong bash sẽ in ra gì?",
+   "HOI_EN": "What does the following snippet print when run in bash?",
+   "LENH": "echo \"ubuntu 24.04\" | tr '[:lower:]' '[:upper:]' # doi chu hoa\necho \"lab #1\" # ky tu # trong ngoac kep",
+   "SAI1": "UBUNTU 24.04\nlab",
+   "SAI2": "UBUNTU 24.04 # DOI CHU HOA\nlab #1 # ky tu # trong ngoac kep",
+   "SAI3": "ubuntu 24.04\nLAB #1",
+   "GIAI_THICH": "Trong bash, `#` đứng ngoài dấu ngoặc (và sau khoảng trắng) luôn bắt đầu phần chú thích nên bị bỏ qua — khác với `zsh` tương tác mặc định khi chưa bật `interactivecomments`. Dòng 1 đổi `ubuntu 24.04` thành `UBUNTU 24.04` qua `tr`. Dòng 2 giữ nguyên `#1` vì nằm bên trong dấu ngoặc kép `\"lab #1\"`, và chỉ bỏ phần chú thích phía sau.",
+   "DUNG": "UBUNTU 24.04\nlab #1"
+  }
+ ],
+ "slug": "lnx-0-3-cai-dat",
+ "loi": []
+}

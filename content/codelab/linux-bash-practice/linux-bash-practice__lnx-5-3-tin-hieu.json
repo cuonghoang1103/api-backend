@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-5-3-tin-hieu",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-5-3-tin-hieu"
+  },
+  "exercises": [
+    {
+      "title": "Linux 5.3 Decoding signal numbers",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "kill",
+        "command substitution",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo \"130=$(kill -l 130)\"\necho \"137=$(kill -l 137)\"\necho \"143=$(kill -l 143)\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo \"130=$(kill -l 130)\"\necho \"137=$(kill -l 137)\"\necho \"143=$(kill -l 143)\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.3 Decoding signal numbers\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print to the terminal?Đoạn lệnh sau in ra gì trên terminal?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n130=INT\n137=KILL\n143=TERM\n\nBash subtracts 128 and looks up signals 2, 9 and 15.\n\nLệnh `kill -l` trong bash hiểu trực tiếp mã thoát `128 + N` và in tên tín hiệu rút gọn (không kèm tiền tố `SIG`): `130 = 128 + 2` (`INT`), `137 = 128 + 9` (`KILL`), và `143 = 128 + 15` (`TERM`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>130=INT\n137=KILL\n143=TERM</pre><p>Bash subtracts 128 and looks up signals 2, 9 and 15.</p>",
+      "solutionExplanationHtmlVi": "<pre>130=INT\n137=KILL\n143=TERM</pre><p>Lệnh <code>kill -l</code> trong bash hiểu trực tiếp mã thoát <code>128 + N</code> và in tên tín hiệu rút gọn (không kèm tiền tố <code>SIG</code>): <code>130 = 128 + 2</code> (<code>INT</code>), <code>137 = 128 + 9</code> (<code>KILL</code>), và <code>143 = 128 + 15</code> (<code>TERM</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print to the terminal?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì trên terminal?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>130=INT\n137=TERM\n143=KILL</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>130=INT\n137=KILL\n143=TERM</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>130=SIGINT\n137=SIGKILL\n143=SIGTERM</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>130=TERM\n137=KILL\n143=INT</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Bash subtracts 128 and looks up signals 2, 9 and 15.</p><p><i>VI: Lệnh <code>kill -l</code> trong bash hiểu trực tiếp mã thoát <code>128 + N</code> và in tên tín hiệu rút gọn (không kèm tiền tố <code>SIG</code>): <code>130 = 128 + 2</code> (<code>INT</code>), <code>137 = 128 + 9</code> (<code>KILL</code>), và <code>143 = 128 + 15</code> (<code>TERM</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.3 Decode a signal exit code with kill -l",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "kill",
+        "redirection",
+        "signals",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The CI pipeline for the <b>LabFlow</b> project just stopped unexpectedly and left behind <code>build.log</code>. When a process is killed by signal <code>N</code>, the shell reports an exit code of <code>128 + N</code>.</p><p>Read the <code>exit_code</code> in <code>build.log</code>, use <code>kill -l</code> to convert that exit code into its signal name, and write the result (a single line, using the short name printed by <code>kill -l</code> such as <code>TERM</code>) to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Pipeline CI của đồ án <b>LabFlow</b> vừa dừng đột ngột và để lại tệp <code>build.log</code>. Khi một tiến trình bị giết bởi tín hiệu <code>N</code>, shell báo mã thoát (exit code) dạng <code>128 + N</code>.</p><p>Hãy đọc mã thoát (<code>exit_code</code>) trong <code>build.log</code>, dùng lệnh <code>kill -l</code> để đổi mã thoát đó sang tên tín hiệu, rồi ghi kết quả (1 dòng duy nhất, dạng tên rút gọn mà <code>kill -l</code> in ra như <code>TERM</code>) vào tệp <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the exit_code field in build.log.|||Xem nội dung `build.log` bằng `cat build.log` để lấy con số sau `exit_code=`.",
+        "Pass the number to kill -l and save the result.|||Lệnh `kill -l <mã_thoát>` trong bash tự trừ `128` và in ra tên tín hiệu; thêm `> ket-qua.txt` ở cuối để ghi kết quả vào tệp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-53-decode-a-signal-exit-code-with-kill-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > build.log <<'EOF'\n2026-03-10T09:12:04Z job=labflow-api stage=test status=RUNNING\n2026-03-10T09:14:22Z job=labflow-api stage=test status=EXITED exit_code=137\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-53-decode-a-signal-exit-code-with-kill-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 1 ]; then\n  echo \"Tệp ket-qua.txt phải chứa đúng 1 dòng tên tín hiệu.\"\n  exit 1\nfi\ngot=$(tr -d '\\r' < ket-qua.txt)\ncase \"$got\" in\n  SIG*)\n    echo \"Hãy ghi tên tín hiệu rút gọn mà kill -l in ra, không kèm tiền tố SIG.\"\n    exit 1\n    ;;\n  *[0-9]*)\n    echo \"Cần ghi tên tín hiệu chứ không phải con số.\"\n    exit 1\n    ;;\nesac\nif [ \"$got\" != \"KILL\" ]; then\n  echo \"Tên tín hiệu trong ket-qua.txt chưa khớp với mã thoát trong build.log.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Mã thoát trong build.log là 137 (128 + 9); kill -l hiểu trực tiếp mã thoát và in tên tín hiệu\nkill -l 137 > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bash reports signal termination as 128 plus the signal number. kill -l translates the status into a signal name.</p><pre>kill -l 137 &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>kill -l</code> trong bash nhận cả số hiệu tín hiệu (<code>9</code>) lẫn mã thoát <code>128 + N</code> (<code>137</code>) rồi in tên rút gọn <code>KILL</code>. Cách này giúp giải mã nhanh lỗi CI hoặc container mà không cần trừ nhẩm. Lỗi hay gặp là chạy <code>kill -l</code> thiếu tham số (in toàn bộ bảng tín hiệu) hoặc ghi kèm tiền tố <code>SIG</code>.</p><pre># Mã thoát trong build.log là 137 (128 + 9); kill -l hiểu trực tiếp mã thoát và in tên tín hiệu\nkill -l 137 &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.3 Probing a background process",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "sleep",
+        "kill",
+        "echo",
+        "wait"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>( sleep 60 &amp; p=$!\n  kill -0 $p &amp;&amp; echo \"truoc: song\"\n  kill $p; wait $p; echo \"ma: $?\"\n  kill -0 $p &amp;&amp; echo \"sau: song\" || echo \"sau: tat\"\n) 2&gt;/dev/null</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>( sleep 60 &amp; p=$!\n  kill -0 $p &amp;&amp; echo \"truoc: song\"\n  kill $p; wait $p; echo \"ma: $?\"\n  kill -0 $p &amp;&amp; echo \"sau: song\" || echo \"sau: tat\"\n) 2&gt;/dev/null</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.3 Probing a background process\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ntruoc: song\nma: 143\nsau: tat\n\nThe first probe succeeds. TERM ends the process, wait reports 143 and the second probe fails.\n\n`kill -0` chỉ kiểm tra nên `sleep 60` vẫn sống (`truoc: song`). Lệnh `kill $p` không kèm cờ gửi mặc định `SIGTERM` (số 15), khiến `wait $p` trả về mã thoát `128 + 15 = 143` (không phải `15`, `0` hay `137`). Sau khi tiến trình chết và được `wait` thu dọn, `kill -0 $p` thất bại nên in `sau: tat`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>truoc: song\nma: 143\nsau: tat</pre><p>The first probe succeeds. TERM ends the process, wait reports 143 and the second probe fails.</p>",
+      "solutionExplanationHtmlVi": "<pre>truoc: song\nma: 143\nsau: tat</pre><p><code>kill -0</code> chỉ kiểm tra nên <code>sleep 60</code> vẫn sống (<code>truoc: song</code>). Lệnh <code>kill $p</code> không kèm cờ gửi mặc định <code>SIGTERM</code> (số 15), khiến <code>wait $p</code> trả về mã thoát <code>128 + 15 = 143</code> (không phải <code>15</code>, <code>0</code> hay <code>137</code>). Sau khi tiến trình chết và được <code>wait</code> thu dọn, <code>kill -0 $p</code> thất bại nên in <code>sau: tat</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>truoc: song\nma: 143\nsau: tat</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>truoc: song\nma: 137\nsau: tat</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>truoc: song\nma: 15\nsau: tat</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>truoc: song\nma: 0\nsau: tat</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first probe succeeds. TERM ends the process, wait reports 143 and the second probe fails.</p><p><i>VI: <code>kill -0</code> chỉ kiểm tra nên <code>sleep 60</code> vẫn sống (<code>truoc: song</code>). Lệnh <code>kill $p</code> không kèm cờ gửi mặc định <code>SIGTERM</code> (số 15), khiến <code>wait $p</code> trả về mã thoát <code>128 + 15 = 143</code> (không phải <code>15</code>, <code>0</code> hay <code>137</code>). Sau khi tiến trình chết và được <code>wait</code> thu dọn, <code>kill -0 $p</code> thất bại nên in <code>sau: tat</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.3 Extract signal masks from a /proc/PID/status snapshot",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>photo folder</b> compression worker (<code>photo-worker</code>) on a Linux server ignores <code>Ctrl-C</code>. You saved a snapshot of its <code>/proc/812/status</code> to <code>proc-status.txt</code> in the current directory.</p><p>Filter out the exact 3 signal mask lines — <code>SigBlk</code> (blocked), <code>SigIgn</code> (ignored), and <code>SigCgt</code> (caught by a handler) — from <code>proc-status.txt</code> and write them to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tiến trình nén <b>thư mục ảnh</b> (<code>photo-worker</code>) trên máy chủ Linux không chịu dừng khi nhấn <code>Ctrl-C</code>. Bạn đã chụp nhanh tệp <code>/proc/812/status</code> của nó về thư mục hiện tại với tên <code>proc-status.txt</code>.</p><p>Hãy lọc ra đúng 3 dòng mặt nạ tín hiệu — <code>SigBlk</code> (bị chặn), <code>SigIgn</code> (bị lờ đi) và <code>SigCgt</code> (được bắt bằng handler) — từ <code>proc-status.txt</code> rồi ghi vào tệp <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use extended alternation for the three mask names.|||Dùng `grep -E` với toán tử `|` để khớp đúng 3 tên trường mặt nạ thay vì khớp chung chữ `Sig`.",
+        "Match SigBlk, SigIgn and SigCgt.|||Gõ `grep -E 'SigBlk|SigIgn|SigCgt' proc-status.txt > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-53-extract-signal-masks-from-a-procpids.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > proc-status.txt <<'EOF'\nName: photo-worker\nState: S (sleeping)\nPid: 812\nPPid: 1\nSigQ: 0/31420\nSigPnd: 0000000000000000\nShdPnd: 0000000000000000\nSigBlk: 0000000000000000\nSigIgn: 0000000000001002\nSigCgt: 0000000180014a03\nCapInh: 0000000000000000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-53-extract-signal-masks-from-a-procpids.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -gt 3 ]; then\n  echo \"Tệp ket-qua.txt đang dư dòng — chỉ lấy đúng 3 dòng SigBlk, SigIgn và SigCgt.\"\n  exit 1\nfi\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Tệp ket-qua.txt phải chứa đúng 3 dòng mặt nạ tín hiệu.\"\n  exit 1\nfi\nif ! grep -Fxq 'SigBlk: 0000000000000000' ket-qua.txt \\\n   || ! grep -Fxq 'SigIgn: 0000000000001002' ket-qua.txt \\\n   || ! grep -Fxq 'SigCgt: 0000000180014a03' ket-qua.txt; then\n  echo \"Nội dung ket-qua.txt chưa khớp đúng 3 dòng mặt nạ tín hiệu trong proc-status.txt.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng 3 dòng mặt nạ tín hiệu (tránh dính thêm SigQ và SigPnd)\ngrep -E 'SigBlk|SigIgn|SigCgt' proc-status.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The masks represent blocked, ignored and caught signals. A broad search for Sig includes unrelated fields.</p><pre>grep -E 'SigBlk|SigIgn|SigCgt' proc-status.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>/proc/&lt;PID&gt;/status</code>, ba trường <code>SigBlk</code>, <code>SigIgn</code>, <code>SigCgt</code> cho biết tiến trình đang chặn, lờ đi hay tự bắt những tín hiệu nào — rất hữu ích khi chẩn đoán tiến trình không phản hồi <code>Ctrl-C</code> hoặc <code>SIGTERM</code>. Nếu chỉ lọc theo <code>Sig</code>, kết quả sẽ lẫn thêm <code>SigQ</code> và <code>SigPnd</code>.</p><pre># Lọc đúng 3 dòng mặt nạ tín hiệu (tránh dính thêm SigQ và SigPnd)\ngrep -E 'SigBlk|SigIgn|SigCgt' proc-status.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.3 Interrupts without job control",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "set",
+        "sleep",
+        "kill",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>( set +m; sleep 60 &amp; p=$!\n  sleep 0.2; kill -INT $p; sleep 0.2\n  kill -0 $p &amp;&amp; echo \"sau INT: song\" || echo \"sau INT: tat\"\n  kill -TERM $p; wait $p; echo \"sau TERM: $?\"\n) 2&gt;/dev/null</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>( set +m; sleep 60 &amp; p=$!\n  sleep 0.2; kill -INT $p; sleep 0.2\n  kill -0 $p &amp;&amp; echo \"sau INT: song\" || echo \"sau INT: tat\"\n  kill -TERM $p; wait $p; echo \"sau TERM: $?\"\n) 2&gt;/dev/null</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.3 Interrupts without job control\n\nAnswer in the answer panel (no code needed).\n\n1. In a non-interactive shell (set +m), what does the following snippet print?Trong shell không tương tác (set +m), đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nsau INT: song\nsau TERM: 143\n\nWithout job control Bash starts asynchronous commands with SIGINT ignored. TERM still stops the process.\n\nKhi tắt job control (`set +m`, mặc định của script và shell không tương tác), bash khởi chạy tiến trình nền (`&`) với `SIGINT` và `SIGQUIT` bị lờ đi. Vì thế `kill -INT` không dừng được `sleep 60` (`sau INT: song`), còn `kill -TERM` vẫn hoạt động bình thường và trả về mã thoát `143` (`128 + 15`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>sau INT: song\nsau TERM: 143</pre><p>Without job control Bash starts asynchronous commands with SIGINT ignored. TERM still stops the process.</p>",
+      "solutionExplanationHtmlVi": "<pre>sau INT: song\nsau TERM: 143</pre><p>Khi tắt job control (<code>set +m</code>, mặc định của script và shell không tương tác), bash khởi chạy tiến trình nền (<code>&amp;</code>) với <code>SIGINT</code> và <code>SIGQUIT</code> bị lờ đi. Vì thế <code>kill -INT</code> không dừng được <code>sleep 60</code> (<code>sau INT: song</code>), còn <code>kill -TERM</code> vẫn hoạt động bình thường và trả về mã thoát <code>143</code> (<code>128 + 15</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>In a non-interactive shell (<code>set +m</code>), what does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong shell không tương tác (<code>set +m</code>), đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>sau INT: song\nsau TERM: 143</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>sau INT: tat\nsau TERM: 130</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>sau INT: tat\nsau TERM: 143</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>sau INT: song\nsau TERM: 137</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Without job control Bash starts asynchronous commands with SIGINT ignored. TERM still stops the process.</p><p><i>VI: Khi tắt job control (<code>set +m</code>, mặc định của script và shell không tương tác), bash khởi chạy tiến trình nền (<code>&amp;</code>) với <code>SIGINT</code> và <code>SIGQUIT</code> bị lờ đi. Vì thế <code>kill -INT</code> không dừng được <code>sleep 60</code> (<code>sau INT: song</code>), còn <code>kill -TERM</code> vẫn hoạt động bình thường và trả về mã thoát <code>143</code> (<code>128 + 15</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.3 Check with kill -0 and stop a service gracefully with SIGTERM",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sleep",
+        "echo",
+        "kill",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  The setup requires python3 to create the sample files.</p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains an <b>order log</b> sync service script <code>./sync-service.sh</code>. When started in the background, it creates <code>sync.pid</code>, a lock file <code>sync.lock</code>, and writes status lines to <code>sync.log</code>. When it receives a graceful stop signal (<code>SIGTERM</code>), it logs a clean shutdown line to <code>sync.log</code> and removes <code>sync.lock</code> before exiting.</p><p>Perform these steps in order:</p><ol><li>Start the service in the background with <code>./sync-service.sh &amp;</code> then poll for the PID file every 0.1 seconds for up to 5 seconds. On timeout, report the error and stop the process you started.</li><li>Use <code>kill -0</code> to verify the process is alive <b>without stopping it</b>, and write <code>ALIVE</code> to <code>ket-qua.txt</code>.</li><li>Send a graceful stop signal (<code>SIGTERM</code>) so the service cleans up after itself (do not use <code>kill -9</code>, and do not manually delete <code>sync.lock</code> or edit <code>sync.log</code>).</li><li>Allow up to 5 seconds for shutdown, verify again with <code>kill -0</code>, and once stopped append <code>STOPPED</code> to <code>ket-qua.txt</code>.</li></ol><p>Expected 2-line format of <code>ket-qua.txt</code>:</p><pre>ALIVE\nSTOPPED</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  Cần có python3 để tạo dữ liệu mẫu.</p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại có script dịch vụ đồng bộ <b>log đơn hàng</b> tên <code>./sync-service.sh</code>. Khi chạy nền, dịch vụ tạo <code>sync.pid</code>, tệp khoá <code>sync.lock</code> và ghi trạng thái vào <code>sync.log</code>. Khi nhận tín hiệu dừng êm (<code>SIGTERM</code>), nó tự ghi dòng xác nhận tắt sạch vào <code>sync.log</code> và xoá <code>sync.lock</code> trước khi thoát.</p><p>Hãy thực hiện lần lượt:</p><ol><li>Chạy nền dịch vụ bằng <code>./sync-service.sh &amp;</code> rồi kiểm tra tệp PID mỗi 0,1 giây, tối đa 5 giây. Nếu hết thời gian, báo lỗi và dừng tiến trình vừa chạy.</li><li>Dùng <code>kill -0</code> kiểm tra tiến trình còn sống <b>mà không dừng nó</b>, rồi ghi dòng <code>ALIVE</code> vào <code>ket-qua.txt</code>.</li><li>Gửi tín hiệu dừng êm (<code>SIGTERM</code>) để dịch vụ tự dọn dẹp (không dùng <code>kill -9</code>, không tự tay xoá <code>sync.lock</code> hay sửa <code>sync.log</code>).</li><li>Chờ dịch vụ dừng với thời hạn tối đa 5 giây, kiểm tra lại bằng <code>kill -0</code>, nếu tiến trình đã dừng thì ghi thêm dòng <code>STOPPED</code> vào <code>ket-qua.txt</code>.</li></ol><p>Định dạng <code>ket-qua.txt</code> gồm đúng 2 dòng:</p><pre>ALIVE\nSTOPPED</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use kill -0 to check the service without sending a signal.|||`kill -0 $(cat sync.pid)` kiểm tra sự tồn tại mà không gửi tín hiệu dừng; tín hiệu mặc định của `kill $(cat sync.pid)` là `SIGTERM`.",
+        "Poll for a nonempty sync.pid with a timeout. Record ALIVE after a successful probe, send TERM and check again before writing STOPPED.|||Đợi tệp sync.pid có nội dung với vòng lặp giới hạn, ghi ALIVE khi kill -0 thành công, gửi TERM rồi kiểm tra lại để ghi STOPPED."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-53-check-with-kill-0-and-stop-a-service.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > sync-service.sh <<'EOF'\n#!/bin/bash\nexec python3 -c '\nimport os, signal, sys, time\nwith open(\"sync.lock\", \"w\") as f:\n    f.write(\"locked\\n\")\nwith open(\"sync.log\", \"w\") as f:\n    f.write(\"STARTED\\n\")\ndef on_term(signum, frame):\n    with open(\"sync.log\", \"a\") as f:\n        f.write(\"CLEAN_SHUTDOWN\\n\")\n    if os.path.exists(\"sync.lock\"):\n        os.remove(\"sync.lock\")\n    sys.exit(0)\nsignal.signal(signal.SIGTERM, on_term)\nwith open(\".sync.pid.tmp\", \"w\") as f:\n    f.write(str(os.getpid()) + \"\\n\")\nos.replace(\".sync.pid.tmp\", \"sync.pid\")\ntime.sleep(300)\n' </dev/null >/dev/null 2>&1\nEOF\nchmod +x sync-service.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-53-check-with-kill-0-and-stop-a-service.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -s sync.pid ]; then\n  echo \"Chưa thấy dịch vụ được khởi chạy và tạo sync.pid.\"\n  err=1\nfi\nif [ -f sync.lock ]; then\n  echo \"Tệp khoá sync.lock vẫn còn sót lại — dịch vụ chưa được dừng êm để tự dọn dẹp.\"\n  err=1\nfi\nif [ ! -f sync.log ] || ! grep -q '^STARTED$' sync.log || ! grep -q '^CLEAN_SHUTDOWN$' sync.log; then\n  echo \"Tệp sync.log không có đủ dấu vết khởi chạy và tắt sạch từ dịch vụ — tránh dùng kill -9 hoặc tự sửa tệp.\"\n  err=1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  err=1\nelse\n  expected=$(printf 'ALIVE\\nSTOPPED')\n  got=$(tr -d '\\r' < ket-qua.txt)\n  lines=$(wc -l < ket-qua.txt | tr -d ' ')\n  if [ \"$lines\" -ne 2 ] || [ \"$got\" != \"$expected\" ]; then\n    echo \"Tệp ket-qua.txt phải chứa đúng 2 dòng ALIVE rồi STOPPED.\"\n    err=1\n  fi\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chạy nền dịch vụ và đợi tạo sync.pid, sync.lock\n./sync-service.sh &\npid=$!\nfor ((i=0; i<50; i++)); do\n  [ -s sync.pid ] && break\n  sleep 0.1\ndone\nif ! { [ -s sync.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" >&2\n  kill \"$pid\" 2>/dev/null || :\n  exit 1\nfi\n# Tín hiệu 0 chỉ kiểm tra tồn tại, không làm dừng tiến trình\nkill -0 $(cat sync.pid) && echo ALIVE > ket-qua.txt\n# Gửi SIGTERM (mặc định của kill) để dịch vụ tự ghi log tắt sạch và xoá sync.lock\nkill $(cat sync.pid)\nfor ((i=0; i<50; i++)); do\n  kill -0 \"$pid\" 2>/dev/null || break\n  sleep 0.1\ndone\nkill -0 $(cat sync.pid) 2>/dev/null || echo STOPPED >> ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A successful probe indicates that the PID exists and is accessible. TERM lets the service shut down gracefully.</p><pre>./sync-service.sh &amp;\npid=$!\nfor ((i=0; i&lt;50; i++)); do\n  [ -s sync.pid ] &amp;&amp; break\n  sleep 0.1\ndone\nif ! { [ -s sync.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" &gt;&amp;2\n  kill \"$pid\" 2&gt;/dev/null || :\n  exit 1\nfi\nkill -0 $(cat sync.pid) &amp;&amp; echo ALIVE &gt; ket-qua.txt\nkill $(cat sync.pid)\nfor ((i=0; i&lt;50; i++)); do\n  kill -0 \"$pid\" 2&gt;/dev/null || break\n  sleep 0.1\ndone\nkill -0 $(cat sync.pid) 2&gt;/dev/null || echo STOPPED &gt;&gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>kill -0 &lt;PID&gt;</code> kiểm tra tiến trình còn sống mà không tác động gì tới nó. Sau đó, gửi <code>SIGTERM</code> (mặc định của <code>kill</code>) cho phép tiến trình chạy bộ xử lý dọn dẹp (<code>CLEAN_SHUTDOWN</code> và xoá <code>sync.lock</code>). Ngược lại, <code>kill -9</code> (<code>SIGKILL</code>) huỷ tiến trình ngay ở nhân (kernel), bỏ qua mọi bước dọn dẹp và để lại tệp khoá cũ.</p><pre># Chạy nền dịch vụ và đợi tạo sync.pid, sync.lock\n./sync-service.sh &amp;\npid=$!\nfor ((i=0; i&lt;50; i++)); do\n  [ -s sync.pid ] &amp;&amp; break\n  sleep 0.1\ndone\nif ! { [ -s sync.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" &gt;&amp;2\n  kill \"$pid\" 2&gt;/dev/null || :\n  exit 1\nfi\n# Tín hiệu 0 chỉ kiểm tra tồn tại, không làm dừng tiến trình\nkill -0 $(cat sync.pid) &amp;&amp; echo ALIVE &gt; ket-qua.txt\n# Gửi SIGTERM (mặc định của kill) để dịch vụ tự ghi log tắt sạch và xoá sync.lock\nkill $(cat sync.pid)\nfor ((i=0; i&lt;50; i++)); do\n  kill -0 \"$pid\" 2&gt;/dev/null || break\n  sleep 0.1\ndone\nkill -0 $(cat sync.pid) 2&gt;/dev/null || echo STOPPED &gt;&gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.3 Reload config with SIGHUP and rotate logs with SIGUSR1",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sleep",
+        "echo",
+        "kill",
+        "sed"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  The setup requires python3 to create the sample files.</p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains a simulated <b>web server</b> <code>./webd.sh</code> that reads config from <code>webd.conf</code> and logs to <code>access.log</code>. Perform these steps <b>without restarting in between (the PID must stay the same from boot to shutdown)</b>:</p><ol><li>Start the server in the background with <code>./webd.sh &amp;</code> then poll for the PID file every 0.1 seconds for up to 5 seconds. On timeout, report the error and stop the process you started.</li><li>Change <code>worker_limit=2</code> to <code>worker_limit=4</code> in <code>webd.conf</code> (keeping <code>server_name=labflow-web</code>).</li><li>Send <code>SIGHUP</code> to the process so it reloads the new config.</li><li>Rename <code>access.log</code> to <code>access.log.1</code>, then send <code>SIGUSR1</code> (use the signal name, not a number, because numbers differ between Linux and macOS) so <code>webd.sh</code> opens a fresh <code>access.log</code>.</li><li>Finally, stop the server gracefully with <code>SIGTERM</code> (<code>kill</code>).</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  Cần có python3 để tạo dữ liệu mẫu.</p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại có <b>máy chủ web</b> mô phỏng <code>./webd.sh</code> đọc cấu hình từ <code>webd.conf</code> và ghi nhật ký vào <code>access.log</code>. Hãy thực hiện các bước sau <b>mà không khởi động lại giữa chừng (PID phải giữ nguyên từ lúc bật tới lúc tắt)</b>:</p><ol><li>Chạy nền máy chủ bằng <code>./webd.sh &amp;</code> rồi kiểm tra tệp PID mỗi 0,1 giây, tối đa 5 giây. Nếu hết thời gian, báo lỗi và dừng tiến trình vừa chạy.</li><li>Đổi <code>worker_limit=2</code> thành <code>worker_limit=4</code> trong <code>webd.conf</code> (giữ nguyên dòng <code>server_name=labflow-web</code>).</li><li>Gửi tín hiệu <code>SIGHUP</code> cho tiến trình để nạp lại cấu hình mới.</li><li>Đổi tên <code>access.log</code> thành <code>access.log.1</code>, sau đó gửi tín hiệu <code>SIGUSR1</code> (dùng tên tín hiệu, không dùng số vì số hiệu khác nhau giữa Linux và macOS) để <code>webd.sh</code> mở tệp <code>access.log</code> mới.</li><li>Cuối cùng dừng êm máy chủ bằng <code>SIGTERM</code> (<code>kill</code>).</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use sed and a temporary file for a portable update. Wait for a nonempty webd.pid before sending signals.|||Để sửa `webd.conf` chạy được trên cả macOS và Linux, ghi đầu ra `sed` sang tệp tạm rồi `mv` đè lên `webd.conf`. Đợi webd.pid có nội dung trước khi gửi tín hiệu.",
+        "Send HUP, rename the log, send USR1 and finally stop the service.|||Gửi tín hiệu bằng tên: `kill -HUP $(cat webd.pid)` để nạp lại cấu hình, `mv access.log access.log.1` rồi `kill -USR1 $(cat webd.pid)` để mở log mới, cuối cùng `kill $(cat webd.pid)` để dừng êm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-53-reload-config-with-sighup-and-rotate.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > webd.conf <<'EOF'\nserver_name=labflow-web\nworker_limit=2\nEOF\ncat > webd.sh <<'EOF'\n#!/bin/bash\nexec python3 -c '\nimport os, signal, sys, time\npid = os.getpid()\nlogf = open(\"access.log\", \"a\")\ndef read_limit():\n    with open(\"webd.conf\") as f:\n        for line in f:\n            if line.startswith(\"worker_limit=\"):\n                return line.strip().split(\"=\", 1)[1]\n    return \"unknown\"\nlogf.write(\"BOOT pid={} worker_limit={}\\n\".format(pid, read_limit()))\nlogf.flush()\ndef on_hup(signum, frame):\n    logf.write(\"RELOAD pid={} worker_limit={}\\n\".format(pid, read_limit()))\n    logf.flush()\ndef on_usr1(signum, frame):\n    global logf\n    logf.close()\n    logf = open(\"access.log\", \"a\")\n    logf.write(\"LOG_REOPENED pid={}\\n\".format(pid))\n    logf.flush()\ndef on_term(signum, frame):\n    logf.write(\"STOP pid={}\\n\".format(pid))\n    logf.flush()\n    logf.close()\n    sys.exit(0)\nsignal.signal(signal.SIGHUP, on_hup)\nsignal.signal(signal.SIGUSR1, on_usr1)\nsignal.signal(signal.SIGTERM, on_term)\nwith open(\".webd.pid.tmp\", \"w\") as f:\n    f.write(str(pid) + \"\\n\")\nos.replace(\".webd.pid.tmp\", \"webd.pid\")\ntime.sleep(300)\n' </dev/null >/dev/null 2>&1\nEOF\nchmod +x webd.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-53-reload-config-with-sighup-and-rotate.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f webd.conf ] || ! grep -q '^worker_limit=4$' webd.conf || ! grep -q '^server_name=labflow-web$' webd.conf; then\n  echo \"Tệp webd.conf chưa được cập nhật đúng cấu hình mới.\"\n  err=1\nfi\nboot_pid=\"\"\nif [ -f access.log.1 ]; then\n  boot_pid=$(awk '/^BOOT pid=[0-9][0-9]* worker_limit=2$/ {sub(/^pid=/, \"\", $2); print $2; exit}' access.log.1)\nfi\nif [ -z \"$boot_pid\" ]; then\n  echo \"Chưa có tệp log cũ access.log.1 chứa dấu vết khởi động với cấu hình ban đầu.\"\n  err=1\nfi\nif [ -n \"$boot_pid\" ]; then\n  if ! grep -q \"^RELOAD pid=${boot_pid} worker_limit=4$\" access.log.1 access.log 2>/dev/null; then\n    echo \"Chưa thấy dấu vết cùng tiến trình đó nạp lại cấu hình mới bằng tín hiệu SIGHUP.\"\n    err=1\n  fi\n  if [ ! -f access.log ] || ! grep -q \"^LOG_REOPENED pid=${boot_pid}$\" access.log; then\n    echo \"Tệp access.log mới chưa được cùng tiến trình đó mở lại bằng tín hiệu SIGUSR1.\"\n    err=1\n  fi\n  if [ ! -f access.log ] || ! grep -q \"^STOP pid=${boot_pid}$\" access.log; then\n    echo \"Chưa thấy dấu vết máy chủ dừng êm bằng SIGTERM sau khi xoay log.\"\n    err=1\n  fi\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Khởi chạy nền máy chủ web mô phỏng rồi đợi tạo webd.pid và access.log\n./webd.sh &\npid=$!\nfor ((i=0; i<50; i++)); do\n  [ -s webd.pid ] && break\n  sleep 0.1\ndone\nif ! { [ -s webd.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" >&2\n  kill \"$pid\" 2>/dev/null || :\n  exit 1\nfi\n# Sửa webd.conf qua tệp tạm để tương thích cả BSD (macOS) và GNU (Linux)\nsed 's/^worker_limit=2$/worker_limit=4/' webd.conf > webd.conf.tmp && mv webd.conf.tmp webd.conf\n# Gửi SIGHUP để nạp lại cấu hình mà không làm rớt dịch vụ\nkill -HUP $(cat webd.pid)\nfor ((i=0; i<50; i++)); do\n  grep -q \"^RELOAD \" access.log 2>/dev/null && break\n  sleep 0.1\ndone\n# Đổi tên log cũ rồi gửi SIGUSR1 bằng tên tín hiệu để mở tệp log mới\nmv access.log access.log.1\nkill -USR1 $(cat webd.pid)\nfor ((i=0; i<50; i++)); do\n  grep -q \"^LOG_REOPENED \" access.log 2>/dev/null && break\n  sleep 0.1\ndone\n# Dừng êm dịch vụ sau khi hoàn tất\nkill $(cat webd.pid)\nfor ((i=0; i<50; i++)); do\n  grep -q \"^STOP \" access.log 2>/dev/null && break\n  sleep 0.1\ndone\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This service handles HUP by reloading its configuration and USR1 by reopening the log after rotation.</p><pre>./webd.sh &amp;\npid=$!\nfor ((i=0; i&lt;50; i++)); do\n  [ -s webd.pid ] &amp;&amp; break\n  sleep 0.1\ndone\nif ! { [ -s webd.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" &gt;&amp;2\n  kill \"$pid\" 2&gt;/dev/null || :\n  exit 1\nfi\nsed 's/^worker_limit=2$/worker_limit=4/' webd.conf &gt; webd.conf.tmp &amp;&amp; mv webd.conf.tmp webd.conf\nkill -HUP $(cat webd.pid)\nfor ((i=0; i&lt;50; i++)); do\n  grep -q \"^RELOAD \" access.log 2&gt;/dev/null &amp;&amp; break\n  sleep 0.1\ndone\nmv access.log access.log.1\nkill -USR1 $(cat webd.pid)\nfor ((i=0; i&lt;50; i++)); do\n  grep -q \"^LOG_REOPENED \" access.log 2&gt;/dev/null &amp;&amp; break\n  sleep 0.1\ndone\nkill $(cat webd.pid)\nfor ((i=0; i&lt;50; i++)); do\n  grep -q \"^STOP \" access.log 2&gt;/dev/null &amp;&amp; break\n  sleep 0.1\ndone</pre>",
+      "solutionExplanationHtmlVi": "<p>Các daemon như nginx dùng <code>SIGHUP</code> để nạp lại cấu hình và <code>SIGUSR1</code> để mở lại tệp log sau khi đổi tên — nhờ vậy tiến trình giữ nguyên PID và không làm rớt kết nối. Luôn dùng tên tín hiệu (<code>-HUP</code>, <code>-USR1</code>) thay vì số vì <code>SIGUSR1</code> là <code>10</code> trên Linux nhưng lại là <code>30</code> trên macOS.</p><pre># Khởi chạy nền máy chủ web mô phỏng rồi đợi tạo webd.pid và access.log\n./webd.sh &amp;\npid=$!\nfor ((i=0; i&lt;50; i++)); do\n  [ -s webd.pid ] &amp;&amp; break\n  sleep 0.1\ndone\nif ! { [ -s webd.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" &gt;&amp;2\n  kill \"$pid\" 2&gt;/dev/null || :\n  exit 1\nfi\n# Sửa webd.conf qua tệp tạm để tương thích cả BSD (macOS) và GNU (Linux)\nsed 's/^worker_limit=2$/worker_limit=4/' webd.conf &gt; webd.conf.tmp &amp;&amp; mv webd.conf.tmp webd.conf\n# Gửi SIGHUP để nạp lại cấu hình mà không làm rớt dịch vụ\nkill -HUP $(cat webd.pid)\nfor ((i=0; i&lt;50; i++)); do\n  grep -q \"^RELOAD \" access.log 2&gt;/dev/null &amp;&amp; break\n  sleep 0.1\ndone\n# Đổi tên log cũ rồi gửi SIGUSR1 bằng tên tín hiệu để mở tệp log mới\nmv access.log access.log.1\nkill -USR1 $(cat webd.pid)\nfor ((i=0; i&lt;50; i++)); do\n  grep -q \"^LOG_REOPENED \" access.log 2&gt;/dev/null &amp;&amp; break\n  sleep 0.1\ndone\n# Dừng êm dịch vụ sau khi hoàn tất\nkill $(cat webd.pid)\nfor ((i=0; i&lt;50; i++)); do\n  grep -q \"^STOP \" access.log 2&gt;/dev/null &amp;&amp; break\n  sleep 0.1\ndone</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.3 Find a renamed process by port instead of command name",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "command substitution",
+        "positional arguments",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>During a <b>LabFlow</b> deployment, the new web server fails with <code>EADDRINUSE</code> because port <code>3000</code> is already taken. The old process renamed itself, so searching by the original command (<code>next start</code>) misses it and can even match the search shell itself.</p><p>The current directory contains two server snapshots: <code>lsof-ports.txt</code> and <code>ps-snapshot.txt</code>. Find the <b>process listening (<code>LISTEN</code>) on exact port <code>3000</code></b>, look up its full process name (<code>COMM</code> column) in <code>ps-snapshot.txt</code>, and write a single line formatted as <code>&lt;PID&gt; &lt;COMM&gt;</code> to <code>ket-qua.txt</code>.</p><p>Example format:<br><code>1204 postgres</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi triển khai bản mới cho <b>LabFlow</b>, dịch vụ web báo lỗi <code>EADDRINUSE</code> vì cổng <code>3000</code> đang bị chiếm. Tiến trình cũ đã tự đổi tên nên tìm theo tên lệnh ban đầu (<code>next start</code>) không thấy đúng tiến trình, thậm chí dễ khớp nhầm lệnh tìm kiếm của chính shell.</p><p>Thư mục hiện tại có hai tệp chụp từ máy chủ: <code>lsof-ports.txt</code> và <code>ps-snapshot.txt</code>. Hãy tìm <b>tiến trình đang lắng nghe (<code>LISTEN</code>) trên đúng cổng <code>3000</code></b>, rồi lấy tên tiến trình đầy đủ (cột <code>COMM</code>) từ <code>ps-snapshot.txt</code> và ghi đúng 1 dòng theo định dạng <code>&lt;PID&gt; &lt;COMM&gt;</code> vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng:<br><code>1204 postgres</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Find the exact listening port in lsof-ports.txt.|||Lọc trong `lsof-ports.txt` dòng có cả `:3000` (cẩn thận không khớp nhầm `:30000`) và `(LISTEN)` để lấy đúng PID.",
+        "Match the resulting PID against column one in ps-snapshot.txt.|||Có PID rồi, dùng `awk` lọc dòng có cột 1 bằng PID đó trong `ps-snapshot.txt` để in cột 1 và cột 2 vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-53-find-a-renamed-process-by-port-inste.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > lsof-ports.txt <<'EOF'\nCOMMAND     PID   USER   FD   TYPE DEVICE SIZE/OFF NODE NAME\npostgres   1204 deploy   6u  IPv4  19021      0t0  TCP 127.0.0.1:5432 (LISTEN)\nredis-ser  1588 deploy   6u  IPv4  21400      0t0  TCP 127.0.0.1:6379 (LISTEN)\nmetrics-e  3105 deploy   9u  IPv4  31102      0t0  TCP *:30000 (LISTEN)\nnext-serv  4821 deploy  21u  IPv4  44192      0t0  TCP *:3000 (LISTEN)\nnode       5102 deploy  18u  IPv4  48801      0t0  TCP *:8080 (LISTEN)\ncurl       5410 deploy   5u  IPv4  49110      0t0  TCP 127.0.0.1:51234->127.0.0.1:3000 (ESTABLISHED)\nEOF\ncat > ps-snapshot.txt <<'EOF'\n  PID COMM             ARGS\n 1204 postgres         postgres -D /var/lib/postgresql/data\n 1588 redis-server     redis-server 127.0.0.1:6379\n 3105 metrics-exporter /usr/local/bin/metrics-exporter --port 30000\n 4821 next-server      next-server (v15.5.4)\n 5102 node             node dist/api-server.js --port 8080\n 5390 bash             bash -c pgrep -af \"next start\"\n 5410 curl             curl -s http://127.0.0.1:3000/health\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-53-find-a-renamed-process-by-port-inste.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 1 ]; then\n  echo \"Tệp ket-qua.txt phải chứa đúng 1 dòng theo định dạng <PID> <COMM>.\"\n  exit 1\nfi\ngot=$(tr -d '\\r' < ket-qua.txt)\ncase \"$got\" in\n  5390*)\n    echo \"Bạn đang chọn nhầm tiến trình shell chạy lệnh tìm kiếm — hãy tra chủ sở hữu cổng trong lsof-ports.txt.\"\n    exit 1\n    ;;\n  3105*)\n    echo \"PID này đang lắng nghe ở cổng khác có chứa chữ số 3000, không phải đúng cổng 3000.\"\n    exit 1\n    ;;\n  5410*)\n    echo \"PID này là kết nối client (ESTABLISHED), không phải tiến trình đang lắng nghe (LISTEN).\"\n    exit 1\n    ;;\n  \"4821 next-serv\")\n    echo \"Tên lệnh từ lsof bị cắt ngắn — hãy lấy cột COMM đầy đủ trong ps-snapshot.txt.\"\n    exit 1\n    ;;\nesac\nif [ \"$got\" != \"4821 next-server\" ]; then\n  echo \"Nội dung ket-qua.txt chưa đúng <PID> <COMM> của tiến trình đang lắng nghe trên cổng 3000.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tìm PID đang LISTEN trên đúng cổng :3000 rồi tra cột COMM đầy đủ trong ps-snapshot.txt\nawk -v pid=\"$(awk '/:3000 \\(LISTEN\\)/ {print $2}' lsof-ports.txt)\" '$1 == pid {print $1, $2}' ps-snapshot.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The listening socket identifies the process even when the visible command name changes.</p><pre>awk -v pid=\"$(awk '/:3000 \\(LISTEN\\)/ {print $2}' lsof-ports.txt)\" '$1 == pid {print $1, $2}' ps-snapshot.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Một cổng mạng chỉ có đúng một chủ sở hữu đang <code>LISTEN</code>, trong khi tên tiến trình có thể bị chương trình tự đổi (như <code>next-server</code>) và tìm toàn dòng lệnh dễ khớp nhầm chính câu lệnh <code>bash -c</code> của bạn. Cũng cần khớp rõ <code>:3000 (LISTEN)</code> để tránh nhầm với <code>:30000</code> hay kết nối client <code>ESTABLISHED</code>, rồi tra lại <code>ps</code> vì <code>lsof</code> thường cắt ngắn cột <code>COMMAND</code>.</p><pre># Tìm PID đang LISTEN trên đúng cổng :3000 rồi tra cột COMM đầy đủ trong ps-snapshot.txt\nawk -v pid=\"$(awk '/:3000 \\(LISTEN\\)/ {print $2}' lsof-ports.txt)\" '$1 == pid {print $1, $2}' ps-snapshot.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 5.3 Hangup and cleanup",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "bash",
+        "kill",
+        "trap",
+        "sleep"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>( bash -c 'trap \"echo don-dep; kill \\$c 2&gt;/dev/null\" EXIT; trap \"exit 143\" TERM; trap \"\" HUP; sleep 10 &gt;/dev/null &amp; c=$!; wait' &amp; p=$!\n  sleep 0.3; kill -HUP $p; sleep 0.2\n  kill -0 $p &amp;&amp; echo \"HUP: song\"\n  kill -TERM $p; wait $p; echo \"ma: $?\"\n) 2&gt;/dev/null</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>( bash -c 'trap \"echo don-dep; kill \\$c 2&gt;/dev/null\" EXIT; trap \"exit 143\" TERM; trap \"\" HUP; sleep 10 &gt;/dev/null &amp; c=$!; wait' &amp; p=$!\n  sleep 0.3; kill -HUP $p; sleep 0.2\n  kill -0 $p &amp;&amp; echo \"HUP: song\"\n  kill -TERM $p; wait $p; echo \"ma: $?\"\n) 2&gt;/dev/null</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 5.3 Hangup and cleanup\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet using trap print?Đoạn lệnh dùng trap sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nHUP: song\ndon-dep\nma: 143\n\nThe child ignores HUP. TERM triggers the exit handler, which prints the cleanup message before the parent records the status.\n\n`trap \"\" HUP` khiến tiến trình lờ `SIGHUP` nên vẫn sống (`HUP: song`). Khi nhận `SIGTERM`, `wait` ngắt ngay, chạy `exit 143` và kích hoạt bẫy `EXIT` để in `don-dep` cùng dọn tiến trình con; các lệnh chạy trong bẫy `EXIT` không ghi đè mã thoát `143` đã truyền vào `exit`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>HUP: song\ndon-dep\nma: 143</pre><p>The child ignores HUP. TERM triggers the exit handler, which prints the cleanup message before the parent records the status.</p>",
+      "solutionExplanationHtmlVi": "<pre>HUP: song\ndon-dep\nma: 143</pre><p><code>trap \"\" HUP</code> khiến tiến trình lờ <code>SIGHUP</code> nên vẫn sống (<code>HUP: song</code>). Khi nhận <code>SIGTERM</code>, <code>wait</code> ngắt ngay, chạy <code>exit 143</code> và kích hoạt bẫy <code>EXIT</code> để in <code>don-dep</code> cùng dọn tiến trình con; các lệnh chạy trong bẫy <code>EXIT</code> không ghi đè mã thoát <code>143</code> đã truyền vào <code>exit</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet using <code>trap</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dùng <code>trap</code> sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>HUP: song\nma: 143</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>don-dep\nma: 129</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>HUP: song\ndon-dep\nma: 0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>HUP: song\ndon-dep\nma: 143</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The child ignores HUP. TERM triggers the exit handler, which prints the cleanup message before the parent records the status.</p><p><i>VI: <code>trap \"\" HUP</code> khiến tiến trình lờ <code>SIGHUP</code> nên vẫn sống (<code>HUP: song</code>). Khi nhận <code>SIGTERM</code>, <code>wait</code> ngắt ngay, chạy <code>exit 143</code> và kích hoạt bẫy <code>EXIT</code> để in <code>don-dep</code> cùng dọn tiến trình con; các lệnh chạy trong bẫy <code>EXIT</code> không ghi đè mã thoát <code>143</code> đã truyền vào <code>exit</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 5.3 Escalate stopping a stuck worker on the order server",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "sleep",
+        "echo",
+        "kill",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-5-3-tin-hieu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  The setup requires python3 to create the sample files.</p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>order log</b> server has two background worker scripts: <code>./worker-a.sh</code> and <code>./worker-b.sh</code>. When started, each worker creates a PID file (<code>worker-*.pid</code>), a lock file (<code>worker-*.lock</code>), and a log (<code>worker-*.log</code>). One of the workers has a bug and refuses to exit on <code>SIGTERM</code>.</p><p>Follow the proper <b>signal escalation ladder</b>:</p><ol><li>Start both workers in the background with <code>./worker-a.sh &amp;</code> and <code>./worker-b.sh &amp;</code>, then poll for both PID files every 0.1 seconds for up to 5 seconds. On timeout, report the error and stop the process you started.</li><li>Send <code>SIGTERM</code> to <b>both</b> workers first, then allow up to one second for worker A to stop.</li><li>Use <code>kill -0</code> to check which worker stopped cleanly and which one is still running.</li><li>Escalate to <code>SIGKILL</code> (<code>kill -9</code>) <b>only</b> for the worker that refused to stop, then manually remove its leftover <code>.lock</code> file.</li><li>Write a 2-line report to <code>bao-cao.txt</code> (<code>worker-a</code> first, then <code>worker-b</code>) showing the final signal that stopped each worker (<code>TERM</code> or <code>KILL</code>):<pre>   worker-a: &lt;SIGNAL&gt;\n   worker-b: &lt;SIGNAL&gt;</pre></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  Cần có python3 để tạo dữ liệu mẫu.</p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ xử lý <b>log đơn hàng</b> có hai script tiến trình nền <code>./worker-a.sh</code> và <code>./worker-b.sh</code>. Khi chạy, mỗi worker tạo tệp PID (<code>worker-*.pid</code>), tệp khoá (<code>worker-*.lock</code>) và ghi nhật ký (<code>worker-*.log</code>). Một trong hai worker đang bị lỗi treo và không chịu thoát khi nhận <code>SIGTERM</code>.</p><p>Hãy thực hành đúng <b>thang leo thang tín hiệu</b> (escalation ladder):</p><ol><li>Khởi chạy nền cả hai worker bằng <code>./worker-a.sh &amp;</code> và <code>./worker-b.sh &amp;</code>, rồi kiểm tra cả hai tệp PID mỗi 0,1 giây, tối đa 5 giây. Nếu hết thời gian, báo lỗi và dừng tiến trình vừa chạy.</li><li>Gửi <code>SIGTERM</code> cho <b>cả hai</b> worker trước rồi chờ tối đa 1 giây để worker A dừng.</li><li>Dùng <code>kill -0</code> kiểm tra worker nào đã dừng êm, worker nào vẫn còn chạy.</li><li>Chỉ leo thang gửi <code>SIGKILL</code> (<code>kill -9</code>) cho worker không chịu dừng, sau đó tự tay xoá tệp khoá <code>.lock</code> sót lại của riêng worker đó.</li><li>Ghi báo cáo vào tệp <code>bao-cao.txt</code> gồm đúng 2 dòng (theo thứ tự <code>worker-a</code> rồi <code>worker-b</code>), nêu tín hiệu cuối cùng đã dừng từng worker (<code>TERM</code> hoặc <code>KILL</code>):<pre>   worker-a: &lt;TIN_HIEU&gt;\n   worker-b: &lt;TIN_HIEU&gt;</pre></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Wait up to five seconds for both PID files. Send TERM to both workers, then probe each PID with kill -0.|||Chờ cả hai tệp PID có nội dung, tối đa 5 giây. Gửi TERM cho cả hai, sau đó kiểm tra từng PID bằng kill -0.",
+        "Probe each PID before escalating and removing the remaining lock.|||Worker nào vẫn trả mã thoát `0` với `kill -0` mới cần `kill -9` và `rm -f` tệp `.lock` tương ứng; sau đó ghi 2 dòng kết quả vào `bao-cao.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-53-escalate-stopping-a-stuck-worker-on-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > worker-a.sh <<'EOF'\n#!/bin/bash\nexec python3 -c '\nimport os, signal, sys, time\nwith open(\"worker-a.lock\", \"w\") as f:\n    f.write(\"locked\\n\")\nwith open(\"worker-a.log\", \"w\") as f:\n    f.write(\"STARTED\\n\")\ndef on_term(signum, frame):\n    with open(\"worker-a.log\", \"a\") as f:\n        f.write(\"STOPPED_CLEANLY\\n\")\n    if os.path.exists(\"worker-a.lock\"):\n        os.remove(\"worker-a.lock\")\n    sys.exit(0)\nsignal.signal(signal.SIGTERM, on_term)\nwith open(\".worker-a.pid.tmp\", \"w\") as f:\n    f.write(str(os.getpid()) + \"\\n\")\nos.replace(\".worker-a.pid.tmp\", \"worker-a.pid\")\ntime.sleep(300)\n' </dev/null >/dev/null 2>&1\nEOF\ncat > worker-b.sh <<'EOF'\n#!/bin/bash\nexec python3 -c '\nimport os, signal, time\nwith open(\"worker-b.lock\", \"w\") as f:\n    f.write(\"locked\\n\")\nwith open(\"worker-b.log\", \"w\") as f:\n    f.write(\"STARTED\\n\")\ndef on_term(signum, frame):\n    with open(\"worker-b.log\", \"a\") as f:\n        f.write(\"TRIED_SIGTERM\\n\")\nsignal.signal(signal.SIGTERM, on_term)\nwith open(\".worker-b.pid.tmp\", \"w\") as f:\n    f.write(str(os.getpid()) + \"\\n\")\nos.replace(\".worker-b.pid.tmp\", \"worker-b.pid\")\ntime.sleep(300)\n' </dev/null >/dev/null 2>&1\nEOF\nchmod +x worker-a.sh worker-b.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-53-escalate-stopping-a-stuck-worker-on-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -s worker-a.pid ] || [ ! -s worker-b.pid ]; then\n  echo \"Chưa thấy cả hai worker được khởi chạy và tạo tệp PID.\"\n  err=1\nfi\nif [ ! -f worker-a.log ] || ! grep -q '^STARTED$' worker-a.log || ! grep -q '^STOPPED_CLEANLY$' worker-a.log; then\n  echo \"worker-a không có dấu vết dừng êm — không được dùng kill -9 với tiến trình chịu nghe SIGTERM.\"\n  err=1\nfi\nif [ ! -f worker-b.log ] || ! grep -q '^STARTED$' worker-b.log || ! grep -q '^TRIED_SIGTERM$' worker-b.log; then\n  echo \"Chưa thấy dấu vết thử gửi SIGTERM cho worker-b trước khi leo thang.\"\n  err=1\nfi\nif [ -f worker-a.lock ]; then\n  echo \"Tệp khoá worker-a.lock vẫn còn sót lại.\"\n  err=1\nfi\nif [ -f worker-b.lock ]; then\n  echo \"Tệp khoá worker-b.lock vẫn còn sót lại — cần tự dọn tệp khoá sau khi dùng SIGKILL.\"\n  err=1\nfi\nif [ ! -f bao-cao.txt ]; then\n  echo \"Chưa có tệp bao-cao.txt.\"\n  err=1\nelse\n  expected=$(printf 'worker-a: TERM\\nworker-b: KILL')\n  got=$(tr -d '\\r' < bao-cao.txt)\n  lines=$(wc -l < bao-cao.txt | tr -d ' ')\n  if [ \"$lines\" -ne 2 ] || [ \"$got\" != \"$expected\" ]; then\n    echo \"Nội dung bao-cao.txt chưa đúng kết quả dừng thực tế hoặc sai định dạng 2 dòng.\"\n    err=1\n  fi\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Khởi chạy nền cả hai worker rồi đợi tạo tệp PID và khoá\n./worker-a.sh &\npid_a=$!\n./worker-b.sh &\npid_b=$!\nfor ((i=0; i<50; i++)); do\n  [ -s worker-a.pid ] && [ -s worker-b.pid ] && break\n  sleep 0.1\ndone\nif ! { [ -s worker-a.pid ] && [ -s worker-b.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" >&2\n  kill \"$pid_a\" \"$pid_b\" 2>/dev/null || :\n  exit 1\nfi\n# Bước 1: gửi SIGTERM cho cả hai worker trước rồi chờ\nkill $(cat worker-a.pid) $(cat worker-b.pid)\nfor ((i=0; i<10; i++)); do\n  kill -0 \"$pid_a\" 2>/dev/null || break\n  sleep 0.1\ndone\n# Bước 2–5: kiểm tra bằng kill -0, chỉ leo thang kill -9 và dọn khoá cho worker còn sống\nkill -0 $(cat worker-a.pid) 2>/dev/null || echo \"worker-a: TERM\" > bao-cao.txt\nkill -0 $(cat worker-b.pid) 2>/dev/null && kill -9 $(cat worker-b.pid) && rm -f worker-b.lock && echo \"worker-b: KILL\" >> bao-cao.txt\nwait \"$pid_a\" \"$pid_b\" 2>/dev/null || :\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only the surviving worker needs forced termination. Its cleanup handler cannot run after KILL.</p><pre>./worker-a.sh &amp;\npid_a=$!\n./worker-b.sh &amp;\npid_b=$!\nfor ((i=0; i&lt;50; i++)); do\n  [ -s worker-a.pid ] &amp;&amp; [ -s worker-b.pid ] &amp;&amp; break\n  sleep 0.1\ndone\nif ! { [ -s worker-a.pid ] &amp;&amp; [ -s worker-b.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" &gt;&amp;2\n  kill \"$pid_a\" \"$pid_b\" 2&gt;/dev/null || :\n  exit 1\nfi\nkill $(cat worker-a.pid) $(cat worker-b.pid)\nfor ((i=0; i&lt;10; i++)); do\n  kill -0 \"$pid_a\" 2&gt;/dev/null || break\n  sleep 0.1\ndone\nkill -0 $(cat worker-a.pid) 2&gt;/dev/null || echo \"worker-a: TERM\" &gt; bao-cao.txt\nkill -0 $(cat worker-b.pid) 2&gt;/dev/null &amp;&amp; kill -9 $(cat worker-b.pid) &amp;&amp; rm -f worker-b.lock &amp;&amp; echo \"worker-b: KILL\" &gt;&gt; bao-cao.txt\nwait \"$pid_a\" \"$pid_b\" 2&gt;/dev/null || :</pre>",
+      "solutionExplanationHtmlVi": "<p>Thang leo thang chuẩn luôn là <code>SIGTERM</code> → chờ → kiểm tra <code>kill -0</code> → chỉ dùng <code>SIGKILL</code> khi tiến trình thật sự treo. Nhờ vậy <code>worker-a</code> kịp ghi log sạch và tự xoá <code>worker-a.lock</code>, còn <code>worker-b</code> chỉ bị ép dừng bằng <code>kill -9</code> sau khi đã chứng minh nó bỏ qua <code>SIGTERM</code>, và ta biết rõ phải tự dọn tệp khoá sót lại <code>worker-b.lock</code>.</p><pre># Khởi chạy nền cả hai worker rồi đợi tạo tệp PID và khoá\n./worker-a.sh &amp;\npid_a=$!\n./worker-b.sh &amp;\npid_b=$!\nfor ((i=0; i&lt;50; i++)); do\n  [ -s worker-a.pid ] &amp;&amp; [ -s worker-b.pid ] &amp;&amp; break\n  sleep 0.1\ndone\nif ! { [ -s worker-a.pid ] &amp;&amp; [ -s worker-b.pid ]; }; then\n  echo \"Chưa có tệp PID sau 5 giây.\" &gt;&amp;2\n  kill \"$pid_a\" \"$pid_b\" 2&gt;/dev/null || :\n  exit 1\nfi\n# Bước 1: gửi SIGTERM cho cả hai worker trước rồi chờ\nkill $(cat worker-a.pid) $(cat worker-b.pid)\nfor ((i=0; i&lt;10; i++)); do\n  kill -0 \"$pid_a\" 2&gt;/dev/null || break\n  sleep 0.1\ndone\n# Bước 2–5: kiểm tra bằng kill -0, chỉ leo thang kill -9 và dọn khoá cho worker còn sống\nkill -0 $(cat worker-a.pid) 2&gt;/dev/null || echo \"worker-a: TERM\" &gt; bao-cao.txt\nkill -0 $(cat worker-b.pid) 2&gt;/dev/null &amp;&amp; kill -9 $(cat worker-b.pid) &amp;&amp; rm -f worker-b.lock &amp;&amp; echo \"worker-b: KILL\" &gt;&gt; bao-cao.txt\nwait \"$pid_a\" \"$pid_b\" 2&gt;/dev/null || :</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

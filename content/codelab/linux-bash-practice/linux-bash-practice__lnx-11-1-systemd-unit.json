@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-11-1-systemd-unit",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-11-1-systemd-unit"
+  },
+  "exercises": [
+    {
+      "title": "Linux 11.1 Rate-limit section placement",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '[Unit]\\nDescription=Web\\n[Service]\\nStartLimitIntervalSec=300\\nStartLimitBurst=5\\n' &gt; app.service\nawk '/^\\[/{s=$0; next} s==\"[Unit]\" &amp;&amp; /^StartLimitIntervalSec=/{v=$0} END{print (v ? v : \"default=10s\")}' app.service</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '[Unit]\\nDescription=Web\\n[Service]\\nStartLimitIntervalSec=300\\nStartLimitBurst=5\\n' &gt; app.service\nawk '/^\\[/{s=$0; next} s==\"[Unit]\" &amp;&amp; /^StartLimitIntervalSec=/{v=$0} END{print (v ? v : \"default=10s\")}' app.service</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.1 Rate-limit section placement\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below simulates how systemd reads StartLimitIntervalSec= from a unit file. What does it print?Đoạn lệnh sau mô phỏng cách systemd đọc StartLimitIntervalSec= từ tệp unit. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ndefault=10s\n\nThe parser looks for the interval in Unit. The misplaced value is ignored and the exercise uses its fallback. The ten-second fallback belongs to this simulation. Some systemd versions still accept the older Service placement for compatibility.\n\nBộ phân tích của bài chỉ đọc `StartLimitIntervalSec=` trong `[Unit]`. Khi gặp chỉ thị này trong `[Service]`, điều kiện `s==\"[Unit]\"` sai nên `v` vẫn rỗng và chương trình in `default=10s`. Mốc 10 giây thuộc mô phỏng này, còn một số phiên bản systemd vẫn nhận vị trí cũ trong Service để tương thích.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>default=10s</pre><p>The parser looks for the interval in Unit. The misplaced value is ignored and the exercise uses its fallback. The ten-second fallback belongs to this simulation. Some systemd versions still accept the older Service placement for compatibility.</p>",
+      "solutionExplanationHtmlVi": "<pre>default=10s</pre><p>Bộ phân tích của bài chỉ đọc <code>StartLimitIntervalSec=</code> trong <code>[Unit]</code>. Khi gặp chỉ thị này trong <code>[Service]</code>, điều kiện <code>s==\"[Unit]\"</code> sai nên <code>v</code> vẫn rỗng và chương trình in <code>default=10s</code>. Mốc 10 giây thuộc mô phỏng này, còn một số phiên bản systemd vẫn nhận vị trí cũ trong Service để tương thích.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below simulates how systemd reads <code>StartLimitIntervalSec=</code> from a unit file. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng cách systemd đọc <code>StartLimitIntervalSec=</code> từ tệp unit. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>300</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>StartLimitIntervalSec=300</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>StartLimitBurst=5</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>default=10s</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The parser looks for the interval in Unit. The misplaced value is ignored and the exercise uses its fallback. The ten-second fallback belongs to this simulation. Some systemd versions still accept the older Service placement for compatibility.</p><p><i>VI: Bộ phân tích của bài chỉ đọc <code>StartLimitIntervalSec=</code> trong <code>[Unit]</code>. Khi gặp chỉ thị này trong <code>[Service]</code>, điều kiện <code>s==\"[Unit]\"</code> sai nên <code>v</code> vẫn rỗng và chương trình in <code>default=10s</code>. Mốc 10 giây thuộc mô phỏng này, còn một số phiên bản systemd vẫn nhận vị trí cũ trong Service để tương thích.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.1 Find running services not enabled at boot",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a web server, <code>active</code> (running right now) and <code>enabled</code> (starts at boot) are independent states. A service that is <code>active</code> yet <code>disabled</code> will vanish after a 4am reboot.</p><p>The file <code>dich-vu.txt</code> lists services in 3 space-separated columns: <code>service_name active_state enabled_state</code>.</p><p>Filter the <b>service names</b> (column 1) whose state is strictly <code>active</code> and <code>disabled</code>, sort them alphabetically, and write them to <code>ket-qua.txt</code> (one service name per line).</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>api-gateway.service\nworker-mail.service</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ web, <code>active</code> (đang chạy ngay lúc này) và <code>enabled</code> (tự khởi chạy khi khởi động lại máy) là hai trạng thái độc lập. Một dịch vụ đang <code>active</code> nhưng <code>disabled</code> sẽ biến mất sau lần khởi động lại lúc 4 giờ sáng.</p><p>Tệp <code>dich-vu.txt</code> ghi danh sách dịch vụ theo định dạng 3 cột cách nhau bằng dấu cách: <code>ten_dich_vu active_state enabled_state</code>.</p><p>Hãy lọc ra <b>tên các dịch vụ</b> (cột 1) đang ở trạng thái chính xác là <code>active</code> nhưng <code>disabled</code>, sắp xếp theo thứ tự bảng chữ cái và ghi vào tệp <code>ket-qua.txt</code> (mỗi tên dịch vụ một dòng).</p><p>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>api-gateway.service\nworker-mail.service</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare active state and startup state.|||Đừng dùng `grep 'active'` trơn vì nó sẽ khớp nhầm cả chữ `inactive`. Hãy kiểm tra đúng giá trị của cột 2 và cột 3 bằng `awk`.",
+        "Select active and disabled rows and sort the names.|||Dùng `awk '$2 == \"active\" && $3 == \"disabled\" { print $1 }' dich-vu.txt` rồi nối ống sang `sort` và chuyển hướng `> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-111-find-running-services-not-enabled-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > dich-vu.txt\nnginx.service active enabled\npostgresql.service active enabled\napi-gateway.service active disabled\nredis.service inactive enabled\nworker-mail.service active disabled\nold-admin.service inactive disabled\nbackup-web.service failed disabled\ncache-proxy.service active disabled\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-111-find-running-services-not-enabled-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\n\ntmp_exp=\"./.kiem_exp_$$\"\ntrap 'rm -f \"$tmp_exp\"' EXIT\ncat <<'EOF' > \"$tmp_exp\"\napi-gateway.service\ncache-proxy.service\nworker-mail.service\nEOF\n\nif ! diff -q \"$tmp_exp\" ket-qua.txt >/dev/null 2>&1; then\n  if grep -q 'old-admin\\.service' ket-qua.txt 2>/dev/null; then\n    echo \"Kết quả còn lẫn dịch vụ đang inactive; cần đối chiếu chính xác trạng thái active thay vì khớp chuỗi con.\"\n    exit 1\n  fi\n  if grep -q ' ' ket-qua.txt 2>/dev/null; then\n    echo \"Mỗi dòng trong ket-qua.txt chỉ được ghi tên dịch vụ ở cột 1, không ghi kèm trạng thái.\"\n    exit 1\n  fi\n  echo \"Nội dung ket-qua.txt chưa đúng danh sách dịch vụ đang active nhưng disabled (đã sắp xếp bảng chữ cái).\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng awk so khớp chính xác cột 2 là active (không nhầm với inactive) và cột 3 là disabled, rồi sắp xếp tên\nawk '$2 == \"active\" && $3 == \"disabled\" { print $1 }' dich-vu.txt | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A running service may have been started manually. Its current state does not establish whether it starts at boot.</p><pre>awk '$2 == \"active\" &amp;&amp; $3 == \"disabled\" { print $1 }' dich-vu.txt | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>awk '$2 == \"active\" &amp;&amp; $3 == \"disabled\" { print $1 }'</code> kiểm tra đúng giá trị của từng cột nên loại hoàn toàn <code>inactive</code> và <code>failed</code>, sau đó <code>sort</code> sắp xếp danh sách theo bảng chữ cái. Lỗi phổ biến của người mới là dùng <code>grep 'active'</code> mà quên rằng chuỗi <code>inactive</code> cũng chứa chuỗi con <code>active</code>, khiến dịch vụ đã tắt bị lọt vào kết quả.</p><pre># Dùng awk so khớp chính xác cột 2 là active (không nhầm với inactive) và cột 3 là disabled, rồi sắp xếp tên\nawk '$2 == \"active\" &amp;&amp; $3 == \"disabled\" { print $1 }' dich-vu.txt | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.1 Restart timing",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "arithmetic",
+        "conditions",
+        "file tests"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>restart_sec=3\nburst=5\ninterval=10\nspan=$(( restart_sec * (burst - 1) ))\nif [ \"$span\" -lt \"$interval\" ]; then echo \"STOP:$span\"; else echo \"LOOP:$span\"; fi</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>restart_sec=3\nburst=5\ninterval=10\nspan=$(( restart_sec * (burst - 1) ))\nif [ \"$span\" -lt \"$interval\" ]; then echo \"STOP:$span\"; else echo \"LOOP:$span\"; fi</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.1 Restart timing\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below checks whether a restart rate limit (RestartSec=3s, StartLimitBurst=5, StartLimitIntervalSec=10s) can actually stop a crash-looping service. What does it print?Đoạn lệnh sau kiểm tra liệu giới hạn vòng lặp khởi động lại (RestartSec=3s, StartLimitBurst=5, StartLimitIntervalSec=10s) có kịp dừng dịch vụ bị sập liên tục hay không. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nLOOP:12\n\nFive starts have four intervening delays. Their total exceeds the ten-second interval in the simplified model. The calculation covers only the delays. Runtime and other starts can also affect the actual window.\n\nĐể xảy ra 5 lần khởi động (`burst=5`), giữa chúng có `5 - 1 = 4` khoảng nghỉ, mất tổng cộng `3 * 4 = 12` giây. Vì `12` không nhỏ hơn cửa sổ `10` giây nên nhánh `else` chạy và in `LOOP:12`: thực tế trên systemd, dịch vụ sẽ khởi động lại mãi mãi không bao giờ chạm ngưỡng dừng. Phép tính chỉ xét thời gian chờ, chưa tính thời gian chạy hay các lần khởi động khác.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>LOOP:12</pre><p>Five starts have four intervening delays. Their total exceeds the ten-second interval in the simplified model. The calculation covers only the delays. Runtime and other starts can also affect the actual window.</p>",
+      "solutionExplanationHtmlVi": "<pre>LOOP:12</pre><p>Để xảy ra 5 lần khởi động (<code>burst=5</code>), giữa chúng có <code>5 - 1 = 4</code> khoảng nghỉ, mất tổng cộng <code>3 * 4 = 12</code> giây. Vì <code>12</code> không nhỏ hơn cửa sổ <code>10</code> giây nên nhánh <code>else</code> chạy và in <code>LOOP:12</code>: thực tế trên systemd, dịch vụ sẽ khởi động lại mãi mãi không bao giờ chạm ngưỡng dừng. Phép tính chỉ xét thời gian chờ, chưa tính thời gian chạy hay các lần khởi động khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below checks whether a restart rate limit (<code>RestartSec=3s</code>, <code>StartLimitBurst=5</code>, <code>StartLimitIntervalSec=10s</code>) can actually stop a crash-looping service. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau kiểm tra liệu giới hạn vòng lặp khởi động lại (<code>RestartSec=3s</code>, <code>StartLimitBurst=5</code>, <code>StartLimitIntervalSec=10s</code>) có kịp dừng dịch vụ bị sập liên tục hay không. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>STOP:12</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>STOP:10</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>LOOP:15</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>LOOP:12</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Five starts have four intervening delays. Their total exceeds the ten-second interval in the simplified model. The calculation covers only the delays. Runtime and other starts can also affect the actual window.</p><p><i>VI: Để xảy ra 5 lần khởi động (<code>burst=5</code>), giữa chúng có <code>5 - 1 = 4</code> khoảng nghỉ, mất tổng cộng <code>3 * 4 = 12</code> giây. Vì <code>12</code> không nhỏ hơn cửa sổ <code>10</code> giây nên nhánh <code>else</code> chạy và in <code>LOOP:12</code>: thực tế trên systemd, dịch vụ sẽ khởi động lại mãi mãi không bao giờ chạm ngưỡng dừng. Phép tính chỉ xét thời gian chờ, chưa tính thời gian chạy hay các lần khởi động khác.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.1 Filter high-exposure directives from security score output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p><code>systemd-analyze security</code> scores a service's exposure level: lower is tighter. When hardening the order service <code>orders-api.service</code>, you tackle the highest-exposure directives first.</p><p>The file <code>security-orders.txt</code> holds sample output from <code>systemd-analyze security orders-api.service</code>: a header row, directive rows (column 1 is the directive name, the last column is the numeric exposure score), and a summary line starting with <code>-&gt;</code>.</p><p>Filter the <b>directive names</b> (column 1) with an exposure score of <b><code>0.3</code> or higher</b> (<code>&gt;= 0.3</code>), skipping the header row and the <code>-&gt;</code> summary line, sort them alphabetically, and write them to <code>ket-qua.txt</code> (one directive per line).</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>PrivateNetwork=\nProtectSystem=</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Lệnh <code>systemd-analyze security</code> chấm điểm mức phơi nhiễm (exposure) của một dịch vụ: điểm càng thấp thì dịch vụ càng được cách ly chặt. Khi siết bảo mật cho dịch vụ xử lý đơn hàng <code>orders-api.service</code>, bạn ưu tiên xử lý các chỉ thị có điểm phơi nhiễm cao nhất trước.</p><p>Tệp <code>security-orders.txt</code> lưu kết xuất mẫu của <code>systemd-analyze security orders-api.service</code>, gồm dòng tiêu đề đầu tiên, các dòng chỉ thị (cột 1 là tên chỉ thị, cột cuối là điểm số), và dòng tổng kết cuối bắt đầu bằng <code>-&gt;</code>.</p><p>Hãy lọc ra <b>tên các chỉ thị</b> (cột 1) có điểm phơi nhiễm <b>từ <code>0.3</code> trở lên</b> (<code>&gt;= 0.3</code>), bỏ qua dòng tiêu đề và dòng tổng kết <code>-&gt;</code>, sắp xếp theo thứ tự bảng chữ cái rồi ghi vào <code>ket-qua.txt</code> (mỗi chỉ thị một dòng).</p><p>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>PrivateNetwork=\nProtectSystem=</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the exposure score in the last column.|||Trong `awk`, `NR > 1` giúp bỏ dòng tiêu đề đầu tiên, `$1 != \"->\"` bỏ dòng tổng kết, còn `$NF` là cột cuối của mỗi dòng.",
+        "Convert the value to a number and skip the summary.|||Ép kiểu số bằng `($NF + 0) >= 0.3` để tránh so sánh chuỗi nhầm với chữ hoặc ký tự cuối dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-111-filter-high-exposure-directives-fro.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > security-orders.txt\nNAME                     DESCRIPTION                                  EXPOSURE\nPrivateNetwork=          Service has access to the host's network     0.5\nProtectSystem=           Service has full access to the OS file tree  0.4\nProtectHome=             Service has full access to home directories  0.2\nNoNewPrivileges=         Service processes may acquire new privileges 0.2\nPrivateTmp=              Service has access to other software's temp  0.2\nUser=/DynamicUser=       Service runs under a static non-root user    0.0\nProtectKernelTunables=   Service may alter kernel tunables            0.2\nProtectControlGroups=    Service may modify the control group tree    0.1\nRestrictAddressFamilies= Service may allocate exotic sockets          0.3\n-> Overall exposure level for orders-api.service: 8.6 EXPOSED :-(\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-111-filter-high-exposure-directives-fro.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\n\ntmp_exp=\"./.kiem_exp_$$\"\ntrap 'rm -f \"$tmp_exp\"' EXIT\ncat <<'EOF' > \"$tmp_exp\"\nPrivateNetwork=\nProtectSystem=\nRestrictAddressFamilies=\nEOF\n\nif ! diff -q \"$tmp_exp\" ket-qua.txt >/dev/null 2>&1; then\n  if grep -Eq '^(NAME|->)' ket-qua.txt 2>/dev/null; then\n    echo \"Kết quả còn lẫn dòng tiêu đề hoặc dòng tổng kết của bảng điểm bảo mật.\"\n    exit 1\n  fi\n  echo \"Nội dung ket-qua.txt chưa đúng các chỉ thị có điểm phơi nhiễm từ 0.3 trở lên theo thứ tự bảng chữ cái.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ dòng tiêu đề (NR > 1) và dòng tổng kết ('->'), so sánh cột cuối dạng số >= 0.3 rồi sắp xếp cột 1\nawk 'NR > 1 && $1 != \"->\" && ($NF + 0) >= 0.3 { print $1 }' security-orders.txt | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Numeric comparison selects the requested threshold without treating descriptive text as a score.</p><pre>awk 'NR &gt; 1 &amp;&amp; $1 != \"-&gt;\" &amp;&amp; ($NF + 0) &gt;= 0.3 { print $1 }' security-orders.txt | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi so sánh một chuỗi không phải số như <code>\"EXPOSURE\"</code> hoặc <code>\":-(\"</code> với số <code>0.3</code>, <code>awk</code> chuyển sang so sánh theo thứ tự chữ cái (ASCII), khiến cả hai dòng này đều thoả điều kiện <code>&gt;= 0.3</code>. Việc chặn <code>NR &gt; 1 &amp;&amp; $1 != \"-&gt;\"</code> và cộng <code>0</code> vào <code>$NF</code> đảm bảo chỉ các dòng chỉ thị thật sự đạt ngưỡng mới được chọn.</p><pre># Bỏ dòng tiêu đề (NR &gt; 1) và dòng tổng kết ('-&gt;'), so sánh cột cuối dạng số &gt;= 0.3 rồi sắp xếp cột 1\nawk 'NR &gt; 1 &amp;&amp; $1 != \"-&gt;\" &amp;&amp; ($NF + 0) &gt;= 0.3 { print $1 }' security-orders.txt | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.1 Redirection in command text",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "set",
+        "shift",
+        "echo",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>cmd='/usr/bin/echo hello &gt;&gt; out.log'\nset -- $cmd\nshift\necho \"$#:$*\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>cmd='/usr/bin/echo hello &gt;&gt; out.log'\nset -- $cmd\nshift\necho \"$#:$*\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.1 Redirection in command text\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below illustrates what happens when >> out.log is written in ExecStart= without a shell (redirection tokens are just literal arguments). What does it print?Đoạn lệnh sau minh hoạ điều xảy ra khi viết >> out.log trong ExecStart= mà không chạy qua shell (dấu chuyển hướng chỉ là tham số văn bản bình thường). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n3:hello >> out.log\n\nExpansion splits the text into words. The redirect symbol appears as an argument because Bash does not parse expanded text as syntax.\n\nTrong bash, việc phân tích chuyển hướng xảy ra trước khi khai triển biến nên `$cmd` chỉ bị tách thành 4 tham số chữ: `/usr/bin/echo`, `hello`, `>>`, `out.log`. Sau khi `shift` bỏ tham số đầu, còn lại 3 tham số (`$#=3`) là `hello >> out.log` — giống hệt cách `ExecStart=` truyền nguyên chữ `>>` và `out.log` làm đối số cho lệnh thay vì ghi ra tệp.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3:hello &gt;&gt; out.log</pre><p>Expansion splits the text into words. The redirect symbol appears as an argument because Bash does not parse expanded text as syntax.</p>",
+      "solutionExplanationHtmlVi": "<pre>3:hello &gt;&gt; out.log</pre><p>Trong bash, việc phân tích chuyển hướng xảy ra trước khi khai triển biến nên <code>$cmd</code> chỉ bị tách thành 4 tham số chữ: <code>/usr/bin/echo</code>, <code>hello</code>, <code>&gt;&gt;</code>, <code>out.log</code>. Sau khi <code>shift</code> bỏ tham số đầu, còn lại 3 tham số (<code>$#=3</code>) là <code>hello &gt;&gt; out.log</code> — giống hệt cách <code>ExecStart=</code> truyền nguyên chữ <code>&gt;&gt;</code> và <code>out.log</code> làm đối số cho lệnh thay vì ghi ra tệp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below illustrates what happens when <code>&gt;&gt; out.log</code> is written in <code>ExecStart=</code> without a shell (redirection tokens are just literal arguments). What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau minh hoạ điều xảy ra khi viết <code>&gt;&gt; out.log</code> trong <code>ExecStart=</code> mà không chạy qua shell (dấu chuyển hướng chỉ là tham số văn bản bình thường). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>4:/usr/bin/echo hello &gt;&gt; out.log</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2:hello out.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3:hello &gt;&gt; out.log</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1:hello</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Expansion splits the text into words. The redirect symbol appears as an argument because Bash does not parse expanded text as syntax.</p><p><i>VI: Trong bash, việc phân tích chuyển hướng xảy ra trước khi khai triển biến nên <code>$cmd</code> chỉ bị tách thành 4 tham số chữ: <code>/usr/bin/echo</code>, <code>hello</code>, <code>&gt;&gt;</code>, <code>out.log</code>. Sau khi <code>shift</code> bỏ tham số đầu, còn lại 3 tham số (<code>$#=3</code>) là <code>hello &gt;&gt; out.log</code> — giống hệt cách <code>ExecStart=</code> truyền nguyên chữ <code>&gt;&gt;</code> và <code>out.log</code> làm đối số cho lệnh thay vì ghi ra tệp.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.1 Write a systemd service unit for the LabFlow API",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> group project is migrating its API service from <code>nohup</code> to systemd so it survives reboots and crashes. The directory <code>etc/systemd/system</code> already exists in your working directory.</p><p>Create the unit file <code>etc/systemd/system/labflow-api.service</code> with all three sections:</p><ol><li><code>[Unit]</code> section:<ul><li>Non-empty <code>Description=</code></li><li>Start after networking and PostgreSQL: <code>After=</code> includes both <code>network-online.target</code> and <code>postgresql.service</code>; <code>Wants=</code> includes <code>network-online.target</code> (do not use <code>Requires=</code>).</li><li>Restart rate limiting placed in <code>[Unit]</code>: <code>StartLimitIntervalSec=300</code> and <code>StartLimitBurst=5</code>.</li></ul></li><li><code>[Service]</code> section:<ul><li><code>Type=simple</code></li><li>Unprivileged account: <code>User=labflow</code> and <code>Group=labflow</code></li><li><code>WorkingDirectory=/srv/labflow</code></li><li>Read environment variables from <code>/srv/labflow/.env</code> without failing if the file is missing (use the <code>-</code> prefix on <code>EnvironmentFile=</code>)</li><li><code>ExecStart=/usr/bin/node /srv/labflow/dist/index.js</code></li><li><code>Restart=on-failure</code> and <code>RestartSec=5s</code></li><li>Basic sandboxing and memory cap: <code>NoNewPrivileges=true</code>, <code>PrivateTmp=true</code>, <code>MemoryMax=512M</code></li></ul></li><li><code>[Install]</code> section:<ul><li><code>WantedBy=multi-user.target</code></li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm <b>LabFlow</b> sắp chuyển dịch vụ API từ <code>nohup</code> sang quản lý bằng systemd để tự chạy lại sau khi máy chủ khởi động lại hoặc ứng dụng bị sập. Thư mục <code>etc/systemd/system</code> đã được tạo sẵn trong thư mục làm việc.</p><p>Hãy tạo tệp unit <code>etc/systemd/system/labflow-api.service</code> đáp ứng đủ 3 mục sau:</p><ol><li>Mục <code>[Unit]</code>:<ul><li><code>Description=</code> có mô tả không rỗng.</li><li>Chạy sau mạng và PostgreSQL: <code>After=</code> chứa cả <code>network-online.target</code> và <code>postgresql.service</code>; <code>Wants=</code> chứa <code>network-online.target</code> (không dùng <code>Requires=</code>).</li><li>Giới hạn vòng lặp khởi động lại đặt đúng ở <code>[Unit]</code>: <code>StartLimitIntervalSec=300</code> và <code>StartLimitBurst=5</code>.</li></ul></li><li>Mục <code>[Service]</code>:<ul><li><code>Type=simple</code></li><li>Chạy dưới tài khoản không đặc quyền: <code>User=labflow</code> và <code>Group=labflow</code></li><li><code>WorkingDirectory=/srv/labflow</code></li><li>Đọc biến môi trường từ <code>/srv/labflow/.env</code> nhưng <b>không làm hỏng dịch vụ nếu thiếu tệp</b> (dùng tiền tố <code>-</code> ở <code>EnvironmentFile=</code>)</li><li><code>ExecStart=/usr/bin/node /srv/labflow/dist/index.js</code></li><li><code>Restart=on-failure</code> và <code>RestartSec=5s</code></li><li>Cách ly cơ bản và giới hạn bộ nhớ: <code>NoNewPrivileges=true</code>, <code>PrivateTmp=true</code>, <code>MemoryMax=512M</code></li></ul></li><li>Mục <code>[Install]</code>:<ul><li><code>WantedBy=multi-user.target</code></li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Separate dependencies from the service command.|||Nhớ hai chi tiết dễ nhầm: `StartLimitIntervalSec=` và `StartLimitBurst=` thuộc mục `[Unit]` (không phải `[Service]`), còn `EnvironmentFile=-/srv/labflow/.env` cần dấu trừ `-` ngay sau dấu `=`.",
+        "Use Unit, Service and Install sections.|||Dùng `cat <<'EOF' > etc/systemd/system/labflow-api.service` để viết đủ ba mục `[Unit]`, `[Service]`, `[Install]` một cách gọn gàng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-111-write-a-systemd-service-unit-for-th.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc/systemd/system srv/labflow/dist\ncat <<'EOF' > srv/labflow/.env\nPORT=3000\nNODE_ENV=production\nEOF\ncat <<'EOF' > srv/labflow/dist/index.js\nconsole.log(\"LabFlow API ready\");\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-111-write-a-systemd-service-unit-for-th.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -euo pipefail\n\nUNIT=\"etc/systemd/system/labflow-api.service\"\nif [ ! -f \"$UNIT\" ]; then\n  echo \"Chưa tạo tệp etc/systemd/system/labflow-api.service.\"\n  exit 1\nfi\n\nget_vals() {\n  awk -v sec=\"$1\" -v key=\"$2\" '\n    /^[ \\t]*([#;]|$)/ { next }\n    /^[ \\t]*\\[.*\\][ \\t]*$/ {\n      s = $0\n      sub(/^[ \\t]*/, \"\", s)\n      sub(/[ \\t]*$/, \"\", s)\n      cur = s\n      next\n    }\n    cur == sec {\n      idx = index($0, \"=\")\n      if (idx > 0) {\n        k = substr($0, 1, idx - 1)\n        v = substr($0, idx + 1)\n        sub(/^[ \\t]*/, \"\", k); sub(/[ \\t]*$/, \"\", k)\n        sub(/^[ \\t]*/, \"\", v); sub(/[ \\t]*$/, \"\", v)\n        if (k == key) print v\n      }\n    }\n  ' \"$UNIT\"\n}\n\nhas_token() {\n  printf '%s\\n' \"$1\" | awk -v tok=\"$2\" '{ for (i=1; i<=NF; i++) if ($i == tok) f=1 } END { exit !f }'\n}\n\nfail=0\n\nif [ -z \"$(get_vals '[Unit]' Description)\" ]; then\n  echo \"Thiếu chỉ thị Description= không rỗng trong mục [Unit].\"\n  fail=1\nfi\n\nafter_vals=$(get_vals '[Unit]' After)\nif ! has_token \"$after_vals\" \"network-online.target\" || ! has_token \"$after_vals\" \"postgresql.service\"; then\n  echo \"Chỉ thị After= trong [Unit] cần gồm cả network-online.target và postgresql.service.\"\n  fail=1\nfi\n\nwants_vals=$(get_vals '[Unit]' Wants)\nif ! has_token \"$wants_vals\" \"network-online.target\"; then\n  echo \"Chỉ thị Wants= trong [Unit] cần có network-online.target.\"\n  fail=1\nfi\n\nif [ -n \"$(get_vals '[Unit]' Requires)\" ]; then\n  echo \"Không nên dùng Requires= trong [Unit] cho dịch vụ web này; hãy dùng Wants= kết hợp After=.\"\n  fail=1\nfi\n\nif [ -n \"$(get_vals '[Service]' StartLimitIntervalSec)\" ] || [ -n \"$(get_vals '[Service]' StartLimitBurst)\" ]; then\n  echo \"StartLimitIntervalSec= và StartLimitBurst= phải đặt trong mục [Unit], không đặt trong [Service].\"\n  fail=1\nfi\n\nsl_int=$(get_vals '[Unit]' StartLimitIntervalSec | tail -n 1)\nsl_burst=$(get_vals '[Unit]' StartLimitBurst | tail -n 1)\nif [ \"$sl_int\" != \"300\" ] && [ \"$sl_int\" != \"300s\" ]; then\n  echo \"Thiếu hoặc sai StartLimitIntervalSec= trong mục [Unit].\"\n  fail=1\nfi\nif [ \"$sl_burst\" != \"5\" ]; then\n  echo \"Thiếu hoặc sai StartLimitBurst= trong mục [Unit].\"\n  fail=1\nfi\n\nif [ \"$(get_vals '[Service]' Type | tail -n 1)\" != \"simple\" ]; then\n  echo \"Cần đặt Type=simple trong mục [Service].\"\n  fail=1\nfi\nif [ \"$(get_vals '[Service]' User | tail -n 1)\" != \"labflow\" ] || [ \"$(get_vals '[Service]' Group | tail -n 1)\" != \"labflow\" ]; then\n  echo \"Cần đặt đúng User= và Group= sang tài khoản không đặc quyền theo yêu cầu.\"\n  fail=1\nfi\nif [ \"$(get_vals '[Service]' WorkingDirectory | tail -n 1)\" != \"/srv/labflow\" ]; then\n  echo \"Thiếu hoặc sai WorkingDirectory= trong mục [Service].\"\n  fail=1\nfi\n\nenv_file=$(get_vals '[Service]' EnvironmentFile | tail -n 1)\nif [ \"$env_file\" = \"/srv/labflow/.env\" ]; then\n  echo \"EnvironmentFile= cần tiền tố '-' để việc thiếu tệp môi trường không làm hỏng dịch vụ.\"\n  fail=1\nelif [ \"$env_file\" != \"-/srv/labflow/.env\" ]; then\n  echo \"Thiếu hoặc sai đường dẫn EnvironmentFile= trong mục [Service].\"\n  fail=1\nfi\n\nif [ \"$(get_vals '[Service]' ExecStart | tail -n 1)\" != \"/usr/bin/node /srv/labflow/dist/index.js\" ]; then\n  echo \"Thiếu hoặc sai dòng ExecStart= trong mục [Service].\"\n  fail=1\nfi\n\nif [ \"$(get_vals '[Service]' Restart | tail -n 1)\" != \"on-failure\" ]; then\n  echo \"Cần đặt Restart=on-failure trong mục [Service].\"\n  fail=1\nfi\n\nrsec=$(get_vals '[Service]' RestartSec | tail -n 1)\nif [ \"$rsec\" != \"5s\" ] && [ \"$rsec\" != \"5\" ]; then\n  echo \"Thiếu hoặc sai RestartSec= trong mục [Service].\"\n  fail=1\nfi\n\nnnp=$(get_vals '[Service]' NoNewPrivileges | tail -n 1)\nptmp=$(get_vals '[Service]' PrivateTmp | tail -n 1)\nmmax=$(get_vals '[Service]' MemoryMax | tail -n 1)\nif { [ \"$nnp\" != \"true\" ] && [ \"$nnp\" != \"yes\" ]; } || { [ \"$ptmp\" != \"true\" ] && [ \"$ptmp\" != \"yes\" ]; } || [ \"$mmax\" != \"512M\" ]; then\n  echo \"Thiếu hoặc sai một trong các chỉ thị cách ly và giới hạn bộ nhớ trong mục [Service].\"\n  fail=1\nfi\n\nwanted_by=$(get_vals '[Install]' WantedBy)\nif ! has_token \"$wanted_by\" \"multi-user.target\"; then\n  echo \"Thiếu WantedBy=multi-user.target trong mục [Install].\"\n  fail=1\nfi\n\nexit \"$fail\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Viết đầy đủ 3 mục [Unit], [Service], [Install]; đặt StartLimit* đúng trong [Unit] và dùng '-' cho EnvironmentFile\ncat <<'EOF' > etc/systemd/system/labflow-api.service\n[Unit]\nDescription=LabFlow API Service\nAfter=network-online.target postgresql.service\nWants=network-online.target\nStartLimitIntervalSec=300\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nWorkingDirectory=/srv/labflow\nEnvironmentFile=-/srv/labflow/.env\nExecStart=/usr/bin/node /srv/labflow/dist/index.js\nRestart=on-failure\nRestartSec=5s\nNoNewPrivileges=true\nPrivateTmp=true\nMemoryMax=512M\n\n[Install]\nWantedBy=multi-user.target\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ordering controls startup sequence. The service section specifies the process and the install section defines how to enable it.</p><pre>cat &lt;&lt;'EOF' &gt; etc/systemd/system/labflow-api.service\n[Unit]\nDescription=LabFlow API Service\nAfter=network-online.target postgresql.service\nWants=network-online.target\nStartLimitIntervalSec=300\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nWorkingDirectory=/srv/labflow\nEnvironmentFile=-/srv/labflow/.env\nExecStart=/usr/bin/node /srv/labflow/dist/index.js\nRestart=on-failure\nRestartSec=5s\nNoNewPrivileges=true\nPrivateTmp=true\nMemoryMax=512M\n\n[Install]\nWantedBy=multi-user.target\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Một tệp unit tiêu chuẩn có ba mục tách bạch: <code>[Unit]</code> khai báo phụ thuộc mềm (<code>Wants=</code> + <code>After=</code>) và giới hạn khởi động lại (<code>StartLimitIntervalSec=</code>, <code>StartLimitBurst=</code>), <code>[Service]</code> chỉ định lệnh chạy đường dẫn tuyệt đối, tài khoản thường, tệp môi trường tuỳ chọn (<code>-</code>) cùng sandbox/giới hạn bộ nhớ, còn <code>[Install]</code> gắn vào <code>multi-user.target</code> để <code>systemctl enable</code> có tác dụng. Đặt <code>StartLimitIntervalSec=</code> trong <code>[Service]</code> sẽ bị systemd âm thầm bỏ qua.</p><pre># Viết đầy đủ 3 mục [Unit], [Service], [Install]; đặt StartLimit* đúng trong [Unit] và dùng '-' cho EnvironmentFile\ncat &lt;&lt;'EOF' &gt; etc/systemd/system/labflow-api.service\n[Unit]\nDescription=LabFlow API Service\nAfter=network-online.target postgresql.service\nWants=network-online.target\nStartLimitIntervalSec=300\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nWorkingDirectory=/srv/labflow\nEnvironmentFile=-/srv/labflow/.env\nExecStart=/usr/bin/node /srv/labflow/dist/index.js\nRestart=on-failure\nRestartSec=5s\nNoNewPrivileges=true\nPrivateTmp=true\nMemoryMax=512M\n\n[Install]\nWantedBy=multi-user.target\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.1 Create a drop-in override for the photo worker service",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "mkdir",
+        "cat",
+        "redirection",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The thumbnail service <code>photo-worker.service</code> for the photo library comes from a system package at <code>usr/lib/systemd/system/photo-worker.service</code>. Never edit package files under <code>usr/lib/systemd/system/</code>, because the next package upgrade will overwrite your changes.</p><p>Keep <code>usr/lib/systemd/system/photo-worker.service</code> completely untouched, and create a drop-in file at <code>etc/systemd/system/photo-worker.service.d/override.conf</code> with a <code>[Service]</code> section that does two things:</p><ol><li>Override the start command to <code>/usr/bin/python3 /usr/share/photo-worker/worker.py --workers 2</code>. Remember to include an empty <code>ExecStart=</code> line right before the new <code>ExecStart=</code> line to clear the inherited value.</li><li>Add sandboxing and resource limits:<ul><li><code>ProtectSystem=strict</code></li><li><code>ReadWritePaths=/srv/photos/thumbs</code></li><li><code>ProtectHome=true</code></li><li><code>MemoryMax=256M</code></li><li><code>CPUQuota=50%</code></li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ tạo ảnh thu nhỏ <code>photo-worker.service</code> cho thư mục ảnh được cài sẵn từ gói hệ thống tại <code>usr/lib/systemd/system/photo-worker.service</code>. Không bao giờ được sửa trực tiếp tệp nằm trong <code>usr/lib/systemd/system/</code>, vì lần nâng cấp gói sau sẽ ghi đè làm mất thay đổi của bạn.</p><p>Hãy giữ nguyên hoàn toàn tệp gốc <code>usr/lib/systemd/system/photo-worker.service</code>, và tạo tệp drop-in tại <code>etc/systemd/system/photo-worker.service.d/override.conf</code> với mục <code>[Service]</code> thực hiện hai việc:</p><ol><li>Ghi đè lệnh khởi chạy thành <code>/usr/bin/python3 /usr/share/photo-worker/worker.py --workers 2</code>. Nhớ đặt một dòng <code>ExecStart=</code> rỗng ngay trước dòng <code>ExecStart=</code> mới để xoá giá trị kế thừa từ tệp gốc.</li><li>Bổ sung các chỉ thị cách ly và giới hạn tài nguyên:<ul><li><code>ProtectSystem=strict</code></li><li><code>ReadWritePaths=/srv/photos/thumbs</code></li><li><code>ProtectHome=true</code></li><li><code>MemoryMax=256M</code></li><li><code>CPUQuota=50%</code></li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Create the service-specific drop-in directory.|||Tạo thư mục `etc/systemd/system/photo-worker.service.d` bằng `mkdir -p` trước khi ghi tệp `override.conf`.",
+        "Clear ExecStart before writing its replacement.|||Trong mục `[Service]` của `override.conf`, viết dòng `ExecStart=` trống trước rồi mới đến dòng `ExecStart=/usr/bin/python3 /usr/share/photo-worker/worker.py --workers 2`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-111-create-a-drop-in-override-for-the-p.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p usr/lib/systemd/system etc/systemd/system\ncat <<'EOF' > usr/lib/systemd/system/photo-worker.service\n[Unit]\nDescription=Photo Thumbnail Worker\nAfter=network.target\n\n[Service]\nType=simple\nUser=photobot\nExecStart=/usr/bin/python3 /usr/share/photo-worker/worker.py\nRestart=on-failure\nRestartSec=3s\n\n[Install]\nWantedBy=multi-user.target\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-111-create-a-drop-in-override-for-the-p.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -euo pipefail\n\nORIG=\"usr/lib/systemd/system/photo-worker.service\"\nDROPIN=\"etc/systemd/system/photo-worker.service.d/override.conf\"\n\ntmp_orig=\"./.kiem_orig_$$\"\ntrap 'rm -f \"$tmp_orig\"' EXIT\ncat <<'EOF' > \"$tmp_orig\"\n[Unit]\nDescription=Photo Thumbnail Worker\nAfter=network.target\n\n[Service]\nType=simple\nUser=photobot\nExecStart=/usr/bin/python3 /usr/share/photo-worker/worker.py\nRestart=on-failure\nRestartSec=3s\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\nif [ ! -f \"$ORIG\" ] || ! diff -q \"$tmp_orig\" \"$ORIG\" >/dev/null 2>&1; then\n  echo \"Không được chỉnh sửa hoặc xoá tệp unit gốc trong usr/lib/systemd/system/.\"\n  exit 1\nfi\n\nif [ ! -f \"$DROPIN\" ]; then\n  echo \"Chưa tạo tệp drop-in tại etc/systemd/system/photo-worker.service.d/override.conf.\"\n  exit 1\nfi\n\nexec_check=$(awk '\n  /^[ \\t]*([#;]|$)/ { next }\n  /^[ \\t]*\\[.*\\][ \\t]*$/ {\n    s = $0; sub(/^[ \\t]*/, \"\", s); sub(/[ \\t]*$/, \"\", s); cur = s; next\n  }\n  cur == \"[Service]\" {\n    idx = index($0, \"=\")\n    if (idx > 0) {\n      k = substr($0, 1, idx - 1); v = substr($0, idx + 1)\n      sub(/^[ \\t]*/, \"\", k); sub(/[ \\t]*$/, \"\", k)\n      sub(/^[ \\t]*/, \"\", v); sub(/[ \\t]*$/, \"\", v)\n      if (k == \"ExecStart\") {\n        n++\n        if (v == \"\") {\n          cleared = 1\n          last_val = \"\"\n        } else {\n          if (!cleared) no_reset = 1\n          last_val = v\n        }\n      }\n    }\n  }\n  END {\n    if (n == 0) print \"MISSING\"\n    else if (no_reset) print \"NO_RESET\"\n    else if (last_val == \"/usr/bin/python3 /usr/share/photo-worker/worker.py --workers 2\") print \"OK\"\n    else print \"WRONG_CMD\"\n  }\n' \"$DROPIN\")\n\nfail=0\nif [ \"$exec_check\" = \"MISSING\" ]; then\n  echo \"Chưa khai báo ExecStart= trong mục [Service] của tệp override.conf.\"\n  fail=1\nelif [ \"$exec_check\" = \"NO_RESET\" ]; then\n  echo \"Cần đặt một dòng ExecStart= rỗng trước dòng ExecStart mới để xoá giá trị kế thừa.\"\n  fail=1\nelif [ \"$exec_check\" != \"OK\" ]; then\n  echo \"Giá trị ExecStart mới trong override.conf chưa đúng yêu cầu.\"\n  fail=1\nfi\n\nget_svc_val() {\n  awk -v key=\"$1\" '\n    /^[ \\t]*([#;]|$)/ { next }\n    /^[ \\t]*\\[.*\\][ \\t]*$/ {\n      s = $0; sub(/^[ \\t]*/, \"\", s); sub(/[ \\t]*$/, \"\", s); cur = s; next\n    }\n    cur == \"[Service]\" {\n      idx = index($0, \"=\")\n      if (idx > 0) {\n        k = substr($0, 1, idx - 1); v = substr($0, idx + 1)\n        sub(/^[ \\t]*/, \"\", k); sub(/[ \\t]*$/, \"\", k)\n        sub(/^[ \\t]*/, \"\", v); sub(/[ \\t]*$/, \"\", v)\n        if (k == key) val = v\n      }\n    }\n    END { print val }\n  ' \"$DROPIN\"\n}\n\nif [ \"$(get_svc_val ProtectSystem)\" != \"strict\" ]; then\n  echo \"Thiếu hoặc sai chỉ thị ProtectSystem= trong override.conf.\"\n  fail=1\nfi\nif [ \"$(get_svc_val ReadWritePaths)\" != \"/srv/photos/thumbs\" ]; then\n  echo \"Thiếu hoặc sai chỉ thị ReadWritePaths= trong override.conf.\"\n  fail=1\nfi\nphome=$(get_svc_val ProtectHome)\nif [ \"$phome\" != \"true\" ] && [ \"$phome\" != \"yes\" ]; then\n  echo \"Thiếu hoặc sai chỉ thị ProtectHome= trong override.conf.\"\n  fail=1\nfi\nif [ \"$(get_svc_val MemoryMax)\" != \"256M\" ]; then\n  echo \"Thiếu hoặc sai chỉ thị MemoryMax= trong override.conf.\"\n  fail=1\nfi\nif [ \"$(get_svc_val CPUQuota)\" != \"50%\" ]; then\n  echo \"Thiếu hoặc sai chỉ thị CPUQuota= trong override.conf.\"\n  fail=1\nfi\n\nexit \"$fail\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo thư mục drop-in tương ứng và ghi đè chỉ thị trong override.conf mà không chạm vào tệp gốc\nmkdir -p etc/systemd/system/photo-worker.service.d\ncat <<'EOF' > etc/systemd/system/photo-worker.service.d/override.conf\n[Service]\nExecStart=\nExecStart=/usr/bin/python3 /usr/share/photo-worker/worker.py --workers 2\nProtectSystem=strict\nReadWritePaths=/srv/photos/thumbs\nProtectHome=true\nMemoryMax=256M\nCPUQuota=50%\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A blank directive resets the inherited command list. The following assignment supplies the new command.</p><pre>mkdir -p etc/systemd/system/photo-worker.service.d\ncat &lt;&lt;'EOF' &gt; etc/systemd/system/photo-worker.service.d/override.conf\n[Service]\nExecStart=\nExecStart=/usr/bin/python3 /usr/share/photo-worker/worker.py --workers 2\nProtectSystem=strict\nReadWritePaths=/srv/photos/thumbs\nProtectHome=true\nMemoryMax=256M\nCPUQuota=50%\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Đặt cấu hình ghi đè tại <code>etc/systemd/system/&lt;ten-unit&gt;.d/override.conf</code> giúp thay đổi tồn tại sau khi nâng cấp gói phần mềm. Với các chỉ thị dạng danh sách như <code>ExecStart=</code>, bắt buộc phải có dòng <code>ExecStart=</code> rỗng trước để xoá giá trị kế thừa; nếu quên, systemd sẽ nối thêm lệnh mới và từ chối nạp unit <code>Type=simple</code> có hai <code>ExecStart=</code>.</p><pre># Tạo thư mục drop-in tương ứng và ghi đè chỉ thị trong override.conf mà không chạm vào tệp gốc\nmkdir -p etc/systemd/system/photo-worker.service.d\ncat &lt;&lt;'EOF' &gt; etc/systemd/system/photo-worker.service.d/override.conf\n[Service]\nExecStart=\nExecStart=/usr/bin/python3 /usr/share/photo-worker/worker.py --workers 2\nProtectSystem=strict\nReadWritePaths=/srv/photos/thumbs\nProtectHome=true\nMemoryMax=256M\nCPUQuota=50%\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.1 Merging service overrides",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ExecStart=/usr/bin/app\\nExecStart=\\nExecStart=/usr/bin/app --port 8080\\n' &gt; merged.conf\nawk -F= '/^ExecStart=/{ if ($2==\"\") { n=0 } else { a[++n]=$2 } } END{ print n; for (i=1; i&lt;=n; i++) print a[i] }' merged.conf</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ExecStart=/usr/bin/app\\nExecStart=\\nExecStart=/usr/bin/app --port 8080\\n' &gt; merged.conf\nawk -F= '/^ExecStart=/{ if ($2==\"\") { n=0 } else { a[++n]=$2 } } END{ print n; for (i=1; i&lt;=n; i++) print a[i] }' merged.conf</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.1 Merging service overrides\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below simulates how systemd loads ExecStart= lines from a base unit merged with a drop-in containing an empty reset line. What does it print?Đoạn lệnh sau mô phỏng cách systemd nạp các dòng ExecStart= từ tệp gốc ghép với tệp drop-in có dòng reset rỗng. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n1\n/usr/bin/app --port 8080\n\nThe blank assignment clears earlier commands. Only the replacement remains in the list.\n\nDòng đầu lưu `/usr/bin/app` vào mảng (`n=1`). Dòng thứ hai `ExecStart=` có phần sau dấu `=` rỗng nên đặt lại `n=0`, xoá sạch giá trị kế thừa. Dòng thứ ba ghi `/usr/bin/app --port 8080` vào vị trí `1`, nên kết thúc chỉ còn `1` lệnh duy nhất là `/usr/bin/app --port 8080`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1\n/usr/bin/app --port 8080</pre><p>The blank assignment clears earlier commands. Only the replacement remains in the list.</p>",
+      "solutionExplanationHtmlVi": "<pre>1\n/usr/bin/app --port 8080</pre><p>Dòng đầu lưu <code>/usr/bin/app</code> vào mảng (<code>n=1</code>). Dòng thứ hai <code>ExecStart=</code> có phần sau dấu <code>=</code> rỗng nên đặt lại <code>n=0</code>, xoá sạch giá trị kế thừa. Dòng thứ ba ghi <code>/usr/bin/app --port 8080</code> vào vị trí <code>1</code>, nên kết thúc chỉ còn <code>1</code> lệnh duy nhất là <code>/usr/bin/app --port 8080</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below simulates how systemd loads <code>ExecStart=</code> lines from a base unit merged with a drop-in containing an empty reset line. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng cách systemd nạp các dòng <code>ExecStart=</code> từ tệp gốc ghép với tệp drop-in có dòng reset rỗng. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3\n/usr/bin/app\n\n/usr/bin/app --port 8080</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1\n/usr/bin/app --port 8080</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2\n/usr/bin/app\n/usr/bin/app --port 8080</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The blank assignment clears earlier commands. Only the replacement remains in the list.</p><p><i>VI: Dòng đầu lưu <code>/usr/bin/app</code> vào mảng (<code>n=1</code>). Dòng thứ hai <code>ExecStart=</code> có phần sau dấu <code>=</code> rỗng nên đặt lại <code>n=0</code>, xoá sạch giá trị kế thừa. Dòng thứ ba ghi <code>/usr/bin/app --port 8080</code> vào vị trí <code>1</code>, nên kết thúc chỉ còn <code>1</code> lệnh duy nhất là <code>/usr/bin/app --port 8080</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.1 Diagnose incident logs and fix 4 order service units",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "sed",
+        "mv",
+        "cat",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-processing system hit multiple failures after a deploy. Your working directory contains:</p><ul><li><code>logs/incidents.log</code>: <code>journalctl</code> excerpts for 4 failing services (<code>203/EXEC</code>, <code>200/CHDIR</code>, <code>217/USER</code>, shell redirection bug, and restart crash-loop).</li><li><code>notes.txt</code>: actual server environment details (<code>node</code> path, export directory, service account, restart rate-limit policy).</li><li><code>units/</code>: the 4 broken unit files (<code>order-sync.service</code>, <code>order-export.service</code>, <code>order-notifier.service</code>, <code>order-cleanup.service</code>).</li></ul><p>Read <code>logs/incidents.log</code> and <code>notes.txt</code>, then fix all 4 files under <code>units/</code> in place so that:</p><ol><li><code>units/order-sync.service</code>: uses the absolute path to <code>node</code> from <code>notes.txt</code> to resolve <code>203/EXEC</code>.</li><li><code>units/order-export.service</code>: fixes <code>WorkingDirectory=</code> per <code>notes.txt</code> to resolve <code>200/CHDIR</code>, and wraps the command using <code>&gt;&gt; /var/log/export.log 2&gt;&amp;1</code> inside <code>/bin/bash -c '...'</code> (or <code>/bin/sh -c '...'</code>) because <code>ExecStart=</code> does not invoke a shell.</li><li><code>units/order-notifier.service</code>: fixes the <code>User=</code> typo per <code>notes.txt</code> to resolve <code>217/USER</code>.</li><li><code>units/order-cleanup.service</code>: moves <code>StartLimitIntervalSec=</code> and <code>StartLimitBurst=</code> into <code>[Unit]</code> and updates the values per <code>notes.txt</code> (5 starts within 60 seconds, 4 seconds between restarts) so the rate limit actually trips.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý đơn hàng vừa gặp sự cố hàng loạt sau đợt triển khai. Trong thư mục hiện tại có:</p><ul><li><code>logs/incidents.log</code>: đoạn trích nhật ký <code>journalctl</code> của 4 dịch vụ bị lỗi (<code>203/EXEC</code>, <code>200/CHDIR</code>, <code>217/USER</code>, lỗi chuyển hướng shell và vòng lặp khởi động lại).</li><li><code>notes.txt</code>: ghi chú thông tin môi trường thật trên máy chủ (đường dẫn <code>node</code>, thư mục xuất báo cáo, tài khoản chạy dịch vụ, chính sách giới hạn khởi động lại).</li><li><code>units/</code>: 4 tệp unit đang hỏng (<code>order-sync.service</code>, <code>order-export.service</code>, <code>order-notifier.service</code>, <code>order-cleanup.service</code>).</li></ul><p>Hãy đọc <code>logs/incidents.log</code> và <code>notes.txt</code>, sau đó sửa trực tiếp cả 4 tệp trong <code>units/</code> sao cho:</p><ol><li><code>units/order-sync.service</code>: dùng đường dẫn tuyệt đối tới <code>node</code> theo <code>notes.txt</code> để hết lỗi <code>203/EXEC</code>.</li><li><code>units/order-export.service</code>: sửa đúng <code>WorkingDirectory=</code> theo <code>notes.txt</code> để hết lỗi <code>200/CHDIR</code>, và bọc lệnh có <code>&gt;&gt; /var/log/export.log 2&gt;&amp;1</code> trong <code>/bin/bash -c '...'</code> (hoặc <code>/bin/sh -c '...'</code>) vì <code>ExecStart=</code> không chạy qua shell.</li><li><code>units/order-notifier.service</code>: sửa đúng tên tài khoản <code>User=</code> theo <code>notes.txt</code> để hết lỗi <code>217/USER</code>.</li><li><code>units/order-cleanup.service</code>: chuyển <code>StartLimitIntervalSec=</code> và <code>StartLimitBurst=</code> lên đúng mục <code>[Unit]</code>, đồng thời đặt thông số theo <code>notes.txt</code> (tối đa 5 lần trong 60 giây, mỗi lần chờ 4 giây) để giới hạn vòng lặp hoạt động thật sự.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the executable path and the service logs.|||Đọc kỹ `logs/incidents.log` và `notes.txt` trước bằng `cat`. Nhớ không dùng `sed -i` nếu muốn lệnh chạy giống nhau trên cả macOS và Linux; hãy ghi ra tệp tạm rồi `mv`, hoặc viết lại tệp bằng `cat <<'EOF'`.",
+        "Compare the restart span with the limit interval and place both limit directives in Unit.|||Ở `order-cleanup.service`, kiểm tra lại công thức `RestartSec * (StartLimitBurst - 1) < StartLimitIntervalSec`: với 4 giây và 5 lần thì `4 * 4 = 16 < 60`, và cả hai dòng `StartLimit*` phải nằm trong `[Unit]`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-111-diagnose-incident-logs-and-fix-4-or.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p units logs\ncat <<'EOF' > logs/incidents.log\nAug 22 09:10:01 vps systemd[1]: Started order-sync.service.\nAug 22 09:10:01 vps systemd[1]: order-sync.service: Main process exited, code=exited, status=203/EXEC\nAug 22 09:11:04 vps systemd[1]: order-export.service: Changing to the requested working directory failed: No such file or directory\nAug 22 09:11:04 vps systemd[1]: order-export.service: Main process exited, code=exited, status=200/CHDIR\nAug 22 09:11:40 vps order-export[512]: Usage: export.py (unexpected args: >> /var/log/export.log 2>&1)\nAug 22 09:12:15 vps systemd[1]: order-notifier.service: Failed to determine user credentials: No such process\nAug 22 09:12:15 vps systemd[1]: order-notifier.service: Main process exited, code=exited, status=217/USER\nAug 22 09:13:00 vps systemd[1]: order-cleanup.service: Unknown key name 'StartLimitIntervalSec' in section 'Service', ignoring.\nAug 22 09:13:45 vps systemd[1]: order-cleanup.service: NRestarts=9 ActiveState=activating SubState=auto-restart\nEOF\n\ncat <<'EOF' > notes.txt\nThong tin moi truong may chu don hang:\n- Duong dan node that: /opt/node20/bin/node\n- Thu muc xuat bao cao that: /srv/orders/exports\n- Tai khoan chay dich vu hop le: orderbot\n- Chinh sach gioi han khoi dong lai cho order-cleanup.service: toi da 5 lan trong 60 giay, moi lan cho 4 giay.\nEOF\n\ncat <<'EOF' > units/order-sync.service\n[Unit]\nDescription=Order Sync Worker\nAfter=network-online.target\n\n[Service]\nType=simple\nUser=orderbot\nWorkingDirectory=/srv/orders\nExecStart=node /srv/orders/sync.js\nRestart=on-failure\nRestartSec=5s\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\ncat <<'EOF' > units/order-export.service\n[Unit]\nDescription=Order Export Job\nAfter=network-online.target\n\n[Service]\nType=oneshot\nUser=orderbot\nWorkingDirectory=/srv/order-exports\nExecStart=/usr/bin/python3 /srv/orders/export.py >> /var/log/export.log 2>&1\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\ncat <<'EOF' > units/order-notifier.service\n[Unit]\nDescription=Order Notifier\nAfter=network-online.target\n\n[Service]\nType=simple\nUser=orderbt\nWorkingDirectory=/srv/orders\nExecStart=/usr/bin/python3 /srv/orders/notifier.py\nRestart=on-failure\nRestartSec=5s\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\ncat <<'EOF' > units/order-cleanup.service\n[Unit]\nDescription=Order Cleanup Daemon\nAfter=network-online.target\n\n[Service]\nType=simple\nUser=orderbot\nWorkingDirectory=/srv/orders\nExecStart=/usr/bin/python3 /srv/orders/cleanup.py\nRestart=on-failure\nRestartSec=4s\nStartLimitIntervalSec=10\nStartLimitBurst=5\n\n[Install]\nWantedBy=multi-user.target\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-111-diagnose-incident-logs-and-fix-4-or.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -euo pipefail\n\nget_val() {\n  awk -v sec=\"$2\" -v key=\"$3\" '\n    /^[ \\t]*([#;]|$)/ { next }\n    /^[ \\t]*\\[.*\\][ \\t]*$/ {\n      s = $0; sub(/^[ \\t]*/, \"\", s); sub(/[ \\t]*$/, \"\", s); cur = s; next\n    }\n    cur == sec {\n      idx = index($0, \"=\")\n      if (idx > 0) {\n        k = substr($0, 1, idx - 1); v = substr($0, idx + 1)\n        sub(/^[ \\t]*/, \"\", k); sub(/[ \\t]*$/, \"\", k)\n        sub(/^[ \\t]*/, \"\", v); sub(/[ \\t]*$/, \"\", v)\n        if (k == key) val = v\n      }\n    }\n    END { print val }\n  ' \"$1\"\n}\n\nfail=0\n\n# 1. order-sync.service\nf1=\"units/order-sync.service\"\nif [ ! -f \"$f1\" ] || [ \"$(get_val \"$f1\" '[Service]' ExecStart)\" != \"/opt/node20/bin/node /srv/orders/sync.js\" ]; then\n  echo \"units/order-sync.service chưa sửa đúng đường dẫn tuyệt đối trong ExecStart=.\"\n  fail=1\nfi\n\n# 2. order-export.service\nf2=\"units/order-export.service\"\nif [ ! -f \"$f2\" ] || [ \"$(get_val \"$f2\" '[Service]' WorkingDirectory)\" != \"/srv/orders/exports\" ]; then\n  echo \"units/order-export.service chưa sửa đúng WorkingDirectory= để xử lý lỗi 200/CHDIR.\"\n  fail=1\nfi\nexp_exec=$(get_val \"$f2\" '[Service]' ExecStart)\nif ! printf '%s\\n' \"$exp_exec\" | grep -Eq '^/bin/(ba)?sh[ \\t]+-c[ \\t]+.*(/usr/bin/python3[ \\t]+/srv/orders/export\\.py).*(>>[ \\t]*/var/log/export\\.log).*(2>&1)'; then\n  echo \"units/order-export.service cần bọc lệnh có chuyển hướng >> và 2>&1 bên trong /bin/bash -c hoặc /bin/sh -c.\"\n  fail=1\nfi\n\n# 3. order-notifier.service\nf3=\"units/order-notifier.service\"\nif [ ! -f \"$f3\" ] || [ \"$(get_val \"$f3\" '[Service]' User)\" != \"orderbot\" ]; then\n  echo \"units/order-notifier.service chưa sửa đúng tên tài khoản User= để xử lý lỗi 217/USER.\"\n  fail=1\nfi\n\n# 4. order-cleanup.service\nf4=\"units/order-cleanup.service\"\nif [ ! -f \"$f4\" ]; then\n  echo \"Thiếu tệp units/order-cleanup.service.\"\n  fail=1\nelse\n  if [ -n \"$(get_val \"$f4\" '[Service]' StartLimitIntervalSec)\" ] || [ -n \"$(get_val \"$f4\" '[Service]' StartLimitBurst)\" ]; then\n    echo \"units/order-cleanup.service vẫn còn để StartLimitIntervalSec= hoặc StartLimitBurst= trong mục [Service].\"\n    fail=1\n  fi\n  c_int=$(get_val \"$f4\" '[Unit]' StartLimitIntervalSec)\n  c_burst=$(get_val \"$f4\" '[Unit]' StartLimitBurst)\n  c_rsec=$(get_val \"$f4\" '[Service]' RestartSec)\n  if { [ \"$c_int\" != \"60\" ] && [ \"$c_int\" != \"60s\" ]; } || [ \"$c_burst\" != \"5\" ] || { [ \"$c_rsec\" != \"4s\" ] && [ \"$c_rsec\" != \"4\" ]; }; then\n    echo \"units/order-cleanup.service chưa đặt đúng thông số giới hạn khởi động lại trong [Unit] và RestartSec trong [Service].\"\n    fail=1\n  fi\nfi\n\nexit \"$fail\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Sửa 203/EXEC: thay lệnh trần 'node' bằng đường dẫn tuyệt đối\nsed 's|^ExecStart=node /srv/orders/sync.js$|ExecStart=/opt/node20/bin/node /srv/orders/sync.js|' units/order-sync.service > units/order-sync.tmp\nmv units/order-sync.tmp units/order-sync.service\n\n# 2. Sửa 200/CHDIR và bọc chuyển hướng shell trong /bin/bash -c\ncat <<'EOF' > units/order-export.service\n[Unit]\nDescription=Order Export Job\nAfter=network-online.target\n\n[Service]\nType=oneshot\nUser=orderbot\nWorkingDirectory=/srv/orders/exports\nExecStart=/bin/bash -c 'exec /usr/bin/python3 /srv/orders/export.py >> /var/log/export.log 2>&1'\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\n# 3. Sửa 217/USER: sửa lỗi chính tả tên tài khoản\nsed 's|^User=orderbt$|User=orderbot|' units/order-notifier.service > units/order-notifier.tmp\nmv units/order-notifier.tmp units/order-notifier.service\n\n# 4. Chuyển StartLimit* lên [Unit] và nâng cửa sổ lên 60s để 4 * (5 - 1) = 16 < 60\ncat <<'EOF' > units/order-cleanup.service\n[Unit]\nDescription=Order Cleanup Daemon\nAfter=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=orderbot\nWorkingDirectory=/srv/orders\nExecStart=/usr/bin/python3 /srv/orders/cleanup.py\nRestart=on-failure\nRestartSec=4s\n\n[Install]\nWantedBy=multi-user.target\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The four failures have different causes. For the cleanup service, four delays of four seconds fit inside the sixty-second interval. These codes point to areas to inspect. Actual restart limits depend on the configuration and elapsed runtime.</p><pre>sed 's|^ExecStart=node /srv/orders/sync.js$|ExecStart=/opt/node20/bin/node /srv/orders/sync.js|' units/order-sync.service &gt; units/order-sync.tmp\nmv units/order-sync.tmp units/order-sync.service\n\ncat &lt;&lt;'EOF' &gt; units/order-export.service\n[Unit]\nDescription=Order Export Job\nAfter=network-online.target\n\n[Service]\nType=oneshot\nUser=orderbot\nWorkingDirectory=/srv/orders/exports\nExecStart=/bin/bash -c 'exec /usr/bin/python3 /srv/orders/export.py &gt;&gt; /var/log/export.log 2&gt;&amp;1'\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\nsed 's|^User=orderbt$|User=orderbot|' units/order-notifier.service &gt; units/order-notifier.tmp\nmv units/order-notifier.tmp units/order-notifier.service\n\ncat &lt;&lt;'EOF' &gt; units/order-cleanup.service\n[Unit]\nDescription=Order Cleanup Daemon\nAfter=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=orderbot\nWorkingDirectory=/srv/orders\nExecStart=/usr/bin/python3 /srv/orders/cleanup.py\nRestart=on-failure\nRestartSec=4s\n\n[Install]\nWantedBy=multi-user.target\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Đối chiếu nhật ký với <code>notes.txt</code> cho thấy đường dẫn thực thi, thư mục làm việc và tài khoản của ba dịch vụ cần sửa. Chuyển hướng <code>&gt;&gt;</code> cần shell như <code>/bin/sh -c</code>. Với dịch vụ dọn dẹp, bốn khoảng nghỉ 4 giây nằm trong cửa sổ 60 giây nếu bỏ qua thời gian chạy. Các mã lỗi chỉ gợi ý nơi kiểm tra, còn giới hạn khởi động thực tế phụ thuộc cấu hình và thời gian chạy.</p><pre># 1. Sửa 203/EXEC: thay lệnh trần 'node' bằng đường dẫn tuyệt đối\nsed 's|^ExecStart=node /srv/orders/sync.js$|ExecStart=/opt/node20/bin/node /srv/orders/sync.js|' units/order-sync.service &gt; units/order-sync.tmp\nmv units/order-sync.tmp units/order-sync.service\n\n# 2. Sửa 200/CHDIR và bọc chuyển hướng shell trong /bin/bash -c\ncat &lt;&lt;'EOF' &gt; units/order-export.service\n[Unit]\nDescription=Order Export Job\nAfter=network-online.target\n\n[Service]\nType=oneshot\nUser=orderbot\nWorkingDirectory=/srv/orders/exports\nExecStart=/bin/bash -c 'exec /usr/bin/python3 /srv/orders/export.py &gt;&gt; /var/log/export.log 2&gt;&amp;1'\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\n# 3. Sửa 217/USER: sửa lỗi chính tả tên tài khoản\nsed 's|^User=orderbt$|User=orderbot|' units/order-notifier.service &gt; units/order-notifier.tmp\nmv units/order-notifier.tmp units/order-notifier.service\n\n# 4. Chuyển StartLimit* lên [Unit] và nâng cửa sổ lên 60s để 4 * (5 - 1) = 16 &lt; 60\ncat &lt;&lt;'EOF' &gt; units/order-cleanup.service\n[Unit]\nDescription=Order Cleanup Daemon\nAfter=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=orderbot\nWorkingDirectory=/srv/orders\nExecStart=/usr/bin/python3 /srv/orders/cleanup.py\nRestart=on-failure\nRestartSec=4s\n\n[Install]\nWantedBy=multi-user.target\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.1 Write a pre-deploy systemd unit audit script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "awk",
+        "cat",
+        "bash",
+        "set"
+      ],
+      "prerequisites": [
+        "lnx-11-1-systemd-unit"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the <b>LabFlow</b> team, developers work on both macOS and Linux, so they cannot run <code>systemd-analyze verify</code> locally before pushing changes. Your job is to write a static check script <code>./bai.sh &lt;unit_file_path&gt;</code> (remember <code>chmod +x bai.sh</code>) to catch common unit-file mistakes before deployment.</p><p>The <code>samples/</code> directory contains two sample files (<code>good.service</code> and <code>bad.service</code>) for local testing.</p><p>Requirements for <code>bai.sh</code>:</p><ol><li><b>Input validation</b>: if the argument is missing, the file does not exist, or the file is empty, print an error message to <code>stderr</code> and exit with code <code>2</code>. The script must handle filenames containing <b>spaces</b>.</li><li><b>Check 6 rules</b> on the unit file (ignoring blank lines and <code>#</code> or <code>;</code> comments), printing <b>one error code per line</b> to <code>stdout</code> (no duplicates):<ul><li><code>NO_INSTALL</code>: no non-empty <code>WantedBy=</code> inside <code>[Install]</code>.</li><li><code>ROOT_USER</code>: inside <code>[Service]</code>, <code>User=</code> is missing/empty or set to <code>root</code>.</li><li><code>RELATIVE_EXEC</code>: inside <code>[Service]</code>, a <b>non-empty</b> <code>ExecStart=</code> value does not start with <code>/</code> (an empty <code>ExecStart=</code> drop-in reset line must NOT trigger this error).</li><li><code>BAD_LIMIT_SECTION</code>: <code>StartLimitIntervalSec=</code> or <code>StartLimitBurst=</code> appears inside <code>[Service]</code>.</li><li><code>NO_MEMORY_LIMIT</code>: inside <code>[Service]</code>, <code>MemoryMax=</code> is missing or empty.</li><li><code>BROKEN_RATE_LIMIT</code>: when <code>RestartSec=</code> (in <code>[Service]</code>), <code>StartLimitBurst=</code>, and <code>StartLimitIntervalSec=</code> (in <code>[Unit]</code> or <code>[Service]</code>, stripping any trailing <code>s</code>, all positive integers with <code>StartLimitBurst &gt;= 2</code>) are all present and <code>RestartSec * (StartLimitBurst - 1) &gt;= StartLimitIntervalSec</code>.</li></ul></li><li><b>Exit codes for an existing non-empty file</b>:<ul><li>No violations: empty <code>stdout</code>, exit <code>0</code>.</li><li>One or more violations: print matching codes to <code>stdout</code>, exit <code>1</code>.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong nhóm <b>LabFlow</b>, lập trình viên dùng cả máy Mac lẫn Linux nên không thể chạy <code>systemd-analyze verify</code> cục bộ trước khi đẩy mã. Bạn được giao viết một script kiểm tra tĩnh <code>./bai.sh &lt;duong_dan_file_unit&gt;</code> (nhớ cấp quyền thực thi <code>chmod +x bai.sh</code>) để bắt sớm các lỗi cấu hình unit phổ biến.</p><p>Thư mục <code>samples/</code> có sẵn hai tệp mẫu (<code>good.service</code> và <code>bad.service</code>) để bạn tự chạy thử.</p><p>Yêu cầu cho <code>bai.sh</code>:</p><ol><li><b>Kiểm tra đầu vào</b>: nếu thiếu tham số, tệp không tồn tại, hoặc tệp rỗng, in thông báo lỗi ra <code>stderr</code> và thoát mã <code>2</code>. Script phải chạy đúng kể cả khi tên tệp có <b>dấu cách</b>.</li><li><b>Kiểm tra 6 quy tắc</b> trên tệp unit (bỏ qua dòng trống và dòng chú thích <code>#</code> hoặc <code>;</code>), in <b>mỗi mã lỗi vi phạm một dòng</b> ra <code>stdout</code> (không trùng lặp):<ul><li><code>NO_INSTALL</code>: không có chỉ thị <code>WantedBy=</code> có giá trị trong mục <code>[Install]</code>.</li><li><code>ROOT_USER</code>: trong mục <code>[Service]</code> thiếu <code>User=</code> không rỗng, hoặc đặt <code>User=root</code>.</li><li><code>RELATIVE_EXEC</code>: trong mục <code>[Service]</code> có dòng <code>ExecStart=</code> <b>không rỗng</b> mà giá trị không bắt đầu bằng <code>/</code> (phải bỏ qua dòng <code>ExecStart=</code> rỗng dùng để reset trong drop-in).</li><li><code>BAD_LIMIT_SECTION</code>: xuất hiện <code>StartLimitIntervalSec=</code> hoặc <code>StartLimitBurst=</code> nằm trong mục <code>[Service]</code>.</li><li><code>NO_MEMORY_LIMIT</code>: trong mục <code>[Service]</code> thiếu chỉ thị <code>MemoryMax=</code> không rỗng.</li><li><code>BROKEN_RATE_LIMIT</code>: khi tệp có đủ <code>RestartSec=</code> (trong <code>[Service]</code>), <code>StartLimitBurst=</code> và <code>StartLimitIntervalSec=</code> (ở <code>[Unit]</code> hoặc <code>[Service]</code>, bỏ hậu tố <code>s</code> nếu có, đều là số nguyên dương với <code>StartLimitBurst &gt;= 2</code>) nhưng <code>RestartSec * (StartLimitBurst - 1) &gt;= StartLimitIntervalSec</code>.</li></ul></li><li><b>Mã thoát khi tệp hợp lệ (tồn tại và không rỗng)</b>:<ul><li>Không vi phạm quy tắc nào: không in gì ra <code>stdout</code>, thoát mã <code>0</code>.</li><li>Có ít nhất một vi phạm: in các mã lỗi tương ứng ra <code>stdout</code>, thoát mã <code>1</code>.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the input before parsing.|||Luôn bọc `\"$1\"` trong dấu nháy kép ở mọi lệnh và dùng `[ ! -f \"$1\" ] || [ ! -s \"$1\" ]` để bắt cả trường hợp tệp không tồn tại lẫn tệp rỗng.",
+        "Track sections and split each assignment at its first equals sign.|||Dùng một đoạn `awk` duy nhất theo dõi tên mục hiện tại (`[Unit]`, `[Service]`, `[Install]`), tách khoá và giá trị theo dấu `=` đầu tiên bằng `index($0, \"=\")`, rồi kiểm tra đủ 6 điều kiện trong khối `END`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-111-write-a-pre-deploy-systemd-unit-aud.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p samples\ncat <<'EOF' > samples/good.service\n[Unit]\nDescription=LabFlow Worker\nAfter=network-online.target\nWants=network-online.target\nStartLimitIntervalSec=300\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nWorkingDirectory=/srv/labflow\nExecStart=/usr/bin/python3 /srv/labflow/worker.py\nRestart=on-failure\nRestartSec=5s\nMemoryMax=512M\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\ncat <<'EOF' > samples/bad.service\n[Unit]\nDescription=Broken Sample\n\n[Service]\nType=simple\nUser=root\nExecStart=node /srv/labflow/app.js\nRestart=on-failure\nRestartSec=5s\nStartLimitIntervalSec=10\nStartLimitBurst=5\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-111-write-a-pre-deploy-systemd-unit-aud.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (cần chmod +x bai.sh).\"\n  exit 1\nfi\n\ntmpd=\"./.kiem_tmp_$$\"\ntrap 'rm -rf \"$tmpd\"' EXIT\nmkdir -p \"$tmpd\"\n\n# Ca 1: thiếu tham số\nrc=0\n./bai.sh >\"$tmpd/out1\" 2>\"$tmpd/err1\" || rc=$?\nif [ \"$rc\" -ne 2 ] || [ ! -s \"$tmpd/err1\" ]; then\n  echo \"Khi thiếu tham số, bai.sh phải in thông báo lỗi ra stderr và thoát mã 2.\"\n  exit 1\nfi\n\n# Ca 2: tệp rỗng\n: > \"$tmpd/empty.service\"\nrc=0\n./bai.sh \"$tmpd/empty.service\" >\"$tmpd/out2\" 2>\"$tmpd/err2\" || rc=$?\nif [ \"$rc\" -ne 2 ] || [ ! -s \"$tmpd/err2\" ]; then\n  echo \"Khi tệp đầu vào rỗng, bai.sh phải in thông báo lỗi ra stderr và thoát mã 2.\"\n  exit 1\nfi\n\n# Ca 3: tệp hợp lệ có dấu cách trong tên và có dòng ExecStart= rỗng để reset\ncat <<'EOF' > \"$tmpd/my labflow app.service\"\n[Unit]\nDescription=LabFlow API\nAfter=network-online.target\nWants=network-online.target\nStartLimitIntervalSec=300\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nGroup=labflow\nExecStart=\nExecStart=/usr/bin/node /srv/labflow/index.js\nRestart=on-failure\nRestartSec=5s\nMemoryMax=512M\n\n[Install]\nWantedBy=multi-user.target\nEOF\nrc=0\n./bai.sh \"$tmpd/my labflow app.service\" >\"$tmpd/out3\" 2>\"$tmpd/err3\" || rc=$?\nif [ \"$rc\" -ne 0 ] || [ -s \"$tmpd/out3\" ]; then\n  echo \"Với tệp hợp lệ (có dấu cách trong tên và dòng ExecStart= rỗng), bai.sh phải thoát mã 0 và không in gì ra stdout.\"\n  exit 1\nfi\n\n# Ca 4: tệp có dấu cách trong tên và vi phạm 5 quy tắc (không vi phạm BROKEN_RATE_LIMIT vì 2*4 < 60)\ncat <<'EOF' > \"$tmpd/broken app.service\"\n[Unit]\nDescription=Broken App\n\n[Service]\nType=simple\nUser=root\nExecStart=node /srv/labflow/index.js\nRestart=on-failure\nRestartSec=2s\nStartLimitIntervalSec=60\nStartLimitBurst=5\nEOF\nrc=0\n./bai.sh \"$tmpd/broken app.service\" >\"$tmpd/out4\" 2>\"$tmpd/err4\" || rc=$?\nif [ \"$rc\" -ne 1 ]; then\n  echo \"Khi phát hiện lỗi trong tệp unit, bai.sh phải thoát mã 1.\"\n  exit 1\nfi\nsort \"$tmpd/out4\" > \"$tmpd/got4\"\ncat <<'EOF' > \"$tmpd/exp4\"\nBAD_LIMIT_SECTION\nNO_INSTALL\nNO_MEMORY_LIMIT\nRELATIVE_EXEC\nROOT_USER\nEOF\nif ! diff -q \"$tmpd/exp4\" \"$tmpd/got4\" >/dev/null 2>&1; then\n  echo \"Danh sách mã lỗi trả về cho tệp vi phạm nhiều quy tắc chưa đầy đủ hoặc có mã sai.\"\n  exit 1\nfi\n\n# Ca 5: bẫy tốc độ khởi động lại (5 * 4 = 20 >= 15)\ncat <<'EOF' > \"$tmpd/loop.service\"\n[Unit]\nDescription=Loop Risk\nStartLimitIntervalSec=15\nStartLimitBurst=5\n\n[Service]\nType=simple\nUser=labflow\nExecStart=/usr/bin/python3 /srv/labflow/loop.py\nRestart=on-failure\nRestartSec=5s\nMemoryMax=256M\n\n[Install]\nWantedBy=multi-user.target\nEOF\nrc=0\n./bai.sh \"$tmpd/loop.service\" >\"$tmpd/out5\" 2>\"$tmpd/err5\" || rc=$?\nprintf 'BROKEN_RATE_LIMIT\\n' > \"$tmpd/exp5\"\nif [ \"$rc\" -ne 1 ] || ! diff -q \"$tmpd/exp5\" \"$tmpd/out5\" >/dev/null 2>&1; then\n  echo \"Chưa phát hiện đúng mã BROKEN_RATE_LIMIT khi RestartSec * (StartLimitBurst - 1) >= StartLimitIntervalSec.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Viết script kiểm toán bai.sh dùng chế độ nghiêm ngặt, nháy kép cho đường dẫn và awk chuẩn POSIX\ncat <<'SCRIPT' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ] || [ ! -s \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn tới một tệp unit tồn tại và không rỗng.\" >&2\n  exit 2\nfi\n\nunit_file=\"$1\"\n\nerrors=$(awk '\n  /^[ \\t]*([#;]|$)/ { next }\n  /^[ \\t]*\\[.*\\][ \\t]*$/ {\n    s = $0\n    sub(/^[ \\t]*/, \"\", s)\n    sub(/[ \\t]*$/, \"\", s)\n    sec = s\n    next\n  }\n  {\n    idx = index($0, \"=\")\n    if (idx == 0) next\n    k = substr($0, 1, idx - 1)\n    v = substr($0, idx + 1)\n    sub(/^[ \\t]*/, \"\", k); sub(/[ \\t]*$/, \"\", k)\n    sub(/^[ \\t]*/, \"\", v); sub(/[ \\t]*$/, \"\", v)\n\n    if (sec == \"[Install]\" && k == \"WantedBy\" && v != \"\") {\n      has_install = 1\n    }\n    if (sec == \"[Service]\") {\n      if (k == \"User\" && v != \"\") {\n        has_user = 1\n        user_val = v\n      }\n      if (k == \"ExecStart\" && v != \"\") {\n        if (substr(v, 1, 1) != \"/\") rel_exec = 1\n      }\n      if (k == \"StartLimitIntervalSec\" || k == \"StartLimitBurst\") {\n        bad_limit_sec = 1\n      }\n      if (k == \"RestartSec\" && v != \"\") {\n        rsec = v\n      }\n      if (k == \"MemoryMax\" && v != \"\") {\n        has_mem = 1\n      }\n    }\n    if (sec == \"[Unit]\" || sec == \"[Service]\") {\n      if (k == \"StartLimitIntervalSec\" && v != \"\") interval = v\n      if (k == \"StartLimitBurst\" && v != \"\") burst = v\n    }\n  }\n  END {\n    if (!has_install) print \"NO_INSTALL\"\n    if (!has_user || user_val == \"root\") print \"ROOT_USER\"\n    if (rel_exec) print \"RELATIVE_EXEC\"\n    if (bad_limit_sec) print \"BAD_LIMIT_SECTION\"\n    if (!has_mem) print \"NO_MEMORY_LIMIT\"\n\n    if (rsec != \"\" && burst != \"\" && interval != \"\") {\n      sub(/s$/, \"\", rsec)\n      sub(/s$/, \"\", interval)\n      if (rsec ~ /^[0-9]+$/ && burst ~ /^[0-9]+$/ && interval ~ /^[0-9]+$/) {\n        if ((burst + 0) >= 2 && (rsec + 0) * ((burst + 0) - 1) >= (interval + 0)) {\n          print \"BROKEN_RATE_LIMIT\"\n        }\n      }\n    }\n  }\n' \"$unit_file\")\n\nif [ -n \"$errors\" ]; then\n  printf '%s\\n' \"$errors\"\n  exit 1\nfi\n\nexit 0\nSCRIPT\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A section-aware parser avoids confusing directives with the same name in different contexts. Check all six requirements after reading the file.</p><pre>cat &lt;&lt;'SCRIPT' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ] || [ ! -s \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn tới một tệp unit tồn tại và không rỗng.\" &gt;&amp;2\n  exit 2\nfi\n\nunit_file=\"$1\"\n\nerrors=$(awk '\n  /^[ \\t]*([#;]|$)/ { next }\n  /^[ \\t]*\\[.*\\][ \\t]*$/ {\n    s = $0\n    sub(/^[ \\t]*/, \"\", s)\n    sub(/[ \\t]*$/, \"\", s)\n    sec = s\n    next\n  }\n  {\n    idx = index($0, \"=\")\n    if (idx == 0) next\n    k = substr($0, 1, idx - 1)\n    v = substr($0, idx + 1)\n    sub(/^[ \\t]*/, \"\", k); sub(/[ \\t]*$/, \"\", k)\n    sub(/^[ \\t]*/, \"\", v); sub(/[ \\t]*$/, \"\", v)\n\n    if (sec == \"[Install]\" &amp;&amp; k == \"WantedBy\" &amp;&amp; v != \"\") {\n      has_install = 1\n    }\n    if (sec == \"[Service]\") {\n      if (k == \"User\" &amp;&amp; v != \"\") {\n        has_user = 1\n        user_val = v\n      }\n      if (k == \"ExecStart\" &amp;&amp; v != \"\") {\n        if (substr(v, 1, 1) != \"/\") rel_exec = 1\n      }\n      if (k == \"StartLimitIntervalSec\" || k == \"StartLimitBurst\") {\n        bad_limit_sec = 1\n      }\n      if (k == \"RestartSec\" &amp;&amp; v != \"\") {\n        rsec = v\n      }\n      if (k == \"MemoryMax\" &amp;&amp; v != \"\") {\n        has_mem = 1\n      }\n    }\n    if (sec == \"[Unit]\" || sec == \"[Service]\") {\n      if (k == \"StartLimitIntervalSec\" &amp;&amp; v != \"\") interval = v\n      if (k == \"StartLimitBurst\" &amp;&amp; v != \"\") burst = v\n    }\n  }\n  END {\n    if (!has_install) print \"NO_INSTALL\"\n    if (!has_user || user_val == \"root\") print \"ROOT_USER\"\n    if (rel_exec) print \"RELATIVE_EXEC\"\n    if (bad_limit_sec) print \"BAD_LIMIT_SECTION\"\n    if (!has_mem) print \"NO_MEMORY_LIMIT\"\n\n    if (rsec != \"\" &amp;&amp; burst != \"\" &amp;&amp; interval != \"\") {\n      sub(/s$/, \"\", rsec)\n      sub(/s$/, \"\", interval)\n      if (rsec ~ /^[0-9]+$/ &amp;&amp; burst ~ /^[0-9]+$/ &amp;&amp; interval ~ /^[0-9]+$/) {\n        if ((burst + 0) &gt;= 2 &amp;&amp; (rsec + 0) * ((burst + 0) - 1) &gt;= (interval + 0)) {\n          print \"BROKEN_RATE_LIMIT\"\n        }\n      }\n    }\n  }\n' \"$unit_file\")\n\nif [ -n \"$errors\" ]; then\n  printf '%s\\n' \"$errors\"\n  exit 1\nfi\n\nexit 0\nSCRIPT\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kiểm toán kết hợp kỹ thuật viết bash an toàn (kiểm tra tham số, kiểm tra tệp rỗng <code>-s</code>, bọc <code>\"$1\"</code> trong dấu nháy kép, mã thoát rõ ràng 0/1/2) với toàn bộ nguyên tắc của systemd unit: phân biệt đúng mục <code>[Unit]</code>/<code>[Service]</code>/<code>[Install]</code>, bỏ qua dòng <code>ExecStart=</code> rỗng dùng để reset, và kiểm tra công thức <code>RestartSec * (StartLimitBurst - 1) &gt;= StartLimitIntervalSec</code>.</p><pre># Viết script kiểm toán bai.sh dùng chế độ nghiêm ngặt, nháy kép cho đường dẫn và awk chuẩn POSIX\ncat &lt;&lt;'SCRIPT' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ] || [ ! -s \"$1\" ]; then\n  echo \"Lỗi: cần truyền đường dẫn tới một tệp unit tồn tại và không rỗng.\" &gt;&amp;2\n  exit 2\nfi\n\nunit_file=\"$1\"\n\nerrors=$(awk '\n  /^[ \\t]*([#;]|$)/ { next }\n  /^[ \\t]*\\[.*\\][ \\t]*$/ {\n    s = $0\n    sub(/^[ \\t]*/, \"\", s)\n    sub(/[ \\t]*$/, \"\", s)\n    sec = s\n    next\n  }\n  {\n    idx = index($0, \"=\")\n    if (idx == 0) next\n    k = substr($0, 1, idx - 1)\n    v = substr($0, idx + 1)\n    sub(/^[ \\t]*/, \"\", k); sub(/[ \\t]*$/, \"\", k)\n    sub(/^[ \\t]*/, \"\", v); sub(/[ \\t]*$/, \"\", v)\n\n    if (sec == \"[Install]\" &amp;&amp; k == \"WantedBy\" &amp;&amp; v != \"\") {\n      has_install = 1\n    }\n    if (sec == \"[Service]\") {\n      if (k == \"User\" &amp;&amp; v != \"\") {\n        has_user = 1\n        user_val = v\n      }\n      if (k == \"ExecStart\" &amp;&amp; v != \"\") {\n        if (substr(v, 1, 1) != \"/\") rel_exec = 1\n      }\n      if (k == \"StartLimitIntervalSec\" || k == \"StartLimitBurst\") {\n        bad_limit_sec = 1\n      }\n      if (k == \"RestartSec\" &amp;&amp; v != \"\") {\n        rsec = v\n      }\n      if (k == \"MemoryMax\" &amp;&amp; v != \"\") {\n        has_mem = 1\n      }\n    }\n    if (sec == \"[Unit]\" || sec == \"[Service]\") {\n      if (k == \"StartLimitIntervalSec\" &amp;&amp; v != \"\") interval = v\n      if (k == \"StartLimitBurst\" &amp;&amp; v != \"\") burst = v\n    }\n  }\n  END {\n    if (!has_install) print \"NO_INSTALL\"\n    if (!has_user || user_val == \"root\") print \"ROOT_USER\"\n    if (rel_exec) print \"RELATIVE_EXEC\"\n    if (bad_limit_sec) print \"BAD_LIMIT_SECTION\"\n    if (!has_mem) print \"NO_MEMORY_LIMIT\"\n\n    if (rsec != \"\" &amp;&amp; burst != \"\" &amp;&amp; interval != \"\") {\n      sub(/s$/, \"\", rsec)\n      sub(/s$/, \"\", interval)\n      if (rsec ~ /^[0-9]+$/ &amp;&amp; burst ~ /^[0-9]+$/ &amp;&amp; interval ~ /^[0-9]+$/) {\n        if ((burst + 0) &gt;= 2 &amp;&amp; (rsec + 0) * ((burst + 0) - 1) &gt;= (interval + 0)) {\n          print \"BROKEN_RATE_LIMIT\"\n        }\n      }\n    }\n  }\n' \"$unit_file\")\n\nif [ -n \"$errors\" ]; then\n  printf '%s\\n' \"$errors\"\n  exit 1\nfi\n\nexit 0\nSCRIPT\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

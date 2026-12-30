@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-12-1-phuong-phap",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-12-1-phuong-phap"
+  },
+  "exercises": [
+    {
+      "title": "Linux 12.1 Redirecting a command group",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "file",
+        "cat",
+        "rm"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo \"mem: 112Mi\"; echo \"disk: 96%\"; echo \"inodes: 12%\" &gt; res.txt\necho \"--- file ---\"\ncat res.txt\nrm -f res.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo \"mem: 112Mi\"; echo \"disk: 96%\"; echo \"inodes: 12%\" &gt; res.txt\necho \"--- file ---\"\ncat res.txt\nrm -f res.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.1 Redirecting a command group\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following command snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nmem: 112Mi\ndisk: 96%\n--- file ---\ninodes: 12%\n\nOnly the final echo carries a redirection. The earlier messages go directly to the terminal.\n\nDấu `;` tách dòng đầu thành ba lệnh độc lập và `> res.txt` chỉ gắn vào lệnh cuối cùng (`echo \"inodes: 12%\"`). Hai lệnh `echo` đầu in thẳng ra màn hình, nên sau dòng `--- file ---`, tệp `res.txt` chỉ chứa duy nhất `inodes: 12%`. Muốn gom cả ba vào tệp phải bọc trong `{ ...; } > res.txt`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>mem: 112Mi\ndisk: 96%\n--- file ---\ninodes: 12%</pre><p>Only the final echo carries a redirection. The earlier messages go directly to the terminal.</p>",
+      "solutionExplanationHtmlVi": "<pre>mem: 112Mi\ndisk: 96%\n--- file ---\ninodes: 12%</pre><p>Dấu <code>;</code> tách dòng đầu thành ba lệnh độc lập và <code>&gt; res.txt</code> chỉ gắn vào lệnh cuối cùng (<code>echo \"inodes: 12%\"</code>). Hai lệnh <code>echo</code> đầu in thẳng ra màn hình, nên sau dòng <code>--- file ---</code>, tệp <code>res.txt</code> chỉ chứa duy nhất <code>inodes: 12%</code>. Muốn gom cả ba vào tệp phải bọc trong <code>{ ...; } &gt; res.txt</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following command snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>--- file ---\nmem: 112Mi\ndisk: 96%\ninodes: 12%</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>disk: 96%\ninodes: 12%\n--- file ---\nmem: 112Mi</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>mem: 112Mi\ndisk: 96%\ninodes: 12%\n--- file ---\nmem: 112Mi\ndisk: 96%\ninodes: 12%</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>mem: 112Mi\ndisk: 96%\n--- file ---\ninodes: 12%</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Only the final echo carries a redirection. The earlier messages go directly to the terminal.</p><p><i>VI: Dấu <code>;</code> tách dòng đầu thành ba lệnh độc lập và <code>&gt; res.txt</code> chỉ gắn vào lệnh cuối cùng (<code>echo \"inodes: 12%\"</code>). Hai lệnh <code>echo</code> đầu in thẳng ra màn hình, nên sau dòng <code>--- file ---</code>, tệp <code>res.txt</code> chỉ chứa duy nhất <code>inodes: 12%</code>. Muốn gom cả ba vào tệp phải bọc trong <code>{ ...; } &gt; res.txt</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.1 Capture evidence before restarting",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "cat",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server is failing and you have to restart the service. Following the lesson's rule, capture the current state into an evidence file before touching anything so you do not destroy the evidence.</p><p>The <code>snap/</code> directory already contains three files: <code>snap/mem.txt</code>, <code>snap/disk.txt</code>, and <code>snap/inodes.txt</code>.</p><p>Use <b>one command group</b> <code>{ ...; }</code> with redirection <code>&gt;</code> (or <code>| tee</code>) to create <code>resources.txt</code> containing all three sections in exact order with their headers:</p><pre>=== memory ===\n&lt;contents of snap/mem.txt&gt;\n=== disk ===\n&lt;contents of snap/disk.txt&gt;\n=== inodes ===\n&lt;contents of snap/inodes.txt&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web đang lỗi và bạn buộc phải khởi động lại dịch vụ. Theo nguyên tắc trong bài học, trước khi đụng vào máy bạn phải gom ảnh chụp hiện trạng vào một tệp bằng chứng để không mất dấu vết.</p><p>Thư mục <code>snap/</code> đã có sẵn ba tệp: <code>snap/mem.txt</code>, <code>snap/disk.txt</code> và <code>snap/inodes.txt</code>.</p><p>Hãy dùng <b>một nhóm lệnh</b> <code>{ ...; }</code> cùng chuyển hướng <code>&gt;</code> (hoặc <code>| tee</code>) để tạo tệp <code>resources.txt</code> chứa đủ ba phần theo đúng thứ tự kèm dòng tiêu đề như sau:</p><pre>=== memory ===\n&lt;nội dung snap/mem.txt&gt;\n=== disk ===\n&lt;nội dung snap/disk.txt&gt;\n=== inodes ===\n&lt;nội dung snap/inodes.txt&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Group the three snapshots.|||Nếu viết `echo ...; cat ...; cat ... > resources.txt` mà không có `{ ...; }`, dấu `>` chỉ áp dụng cho lệnh cuối cùng và hai phần đầu sẽ trôi ra màn hình.",
+        "Redirect the entire group into the evidence file.|||Bọc cả sáu lệnh `echo` và `cat` trong `{ ...; } > resources.txt` (nhớ có khoảng trắng sau `{` và dấu `;` trước `}`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-121-capture-evidence-before-restarting.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p snap\ncat <<'EOF' > snap/mem.txt\n               total        used        free      shared  buff/cache   available\nMem:           1.9Gi       1.7Gi        91Mi        12Mi       143Mi       112Mi\nSwap:             0B          0B          0B\nEOF\ncat <<'EOF' > snap/disk.txt\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        79G   72G  3.1G  96% /\nEOF\ncat <<'EOF' > snap/inodes.txt\nFilesystem      Inodes  IUsed   IFree IUse% Mounted on\n/dev/vda1      5242880 629145 4613735   12% /\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-121-capture-evidence-before-restarting.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f resources.txt ]; then\n  echo \"Chưa có tệp resources.txt.\"\n  exit 1\nfi\nexp_file=\"._kiem_exp_1.txt\"\ntrap 'rm -f \"$exp_file\"' EXIT\n{\n  echo \"=== memory ===\"\n  cat snap/mem.txt\n  echo \"=== disk ===\"\n  cat snap/disk.txt\n  echo \"=== inodes ===\"\n  cat snap/inodes.txt\n} > \"$exp_file\"\nif ! grep -q '^=== memory ===$' resources.txt; then\n  echo \"Thiếu phần tiêu đề bộ nhớ (có thể dấu chuyển hướng chỉ gắn vào lệnh cuối).\"\n  err=1\nfi\nif ! grep -q '^=== disk ===$' resources.txt; then\n  echo \"Thiếu phần tiêu đề dung lượng đĩa.\"\n  err=1\nfi\nif ! grep -q '^=== inodes ===$' resources.txt; then\n  echo \"Thiếu phần tiêu đề inode.\"\n  err=1\nfi\nif [ \"$err\" -eq 0 ] && ! diff -u \"$exp_file\" resources.txt >/dev/null 2>&1; then\n  echo \"Nội dung hoặc thứ tự các phần trong resources.txt chưa khớp yêu cầu.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bọc toàn bộ lệnh trong { ...; } để một dấu > thu toàn bộ đầu ra vào resources.txt\n{\n  echo \"=== memory ===\"\n  cat snap/mem.txt\n  echo \"=== disk ===\"\n  cat snap/disk.txt\n  echo \"=== inodes ===\"\n  cat snap/inodes.txt\n} > resources.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A restart can erase transient state. Grouping captures all three labelled sections in one report.</p><pre>{\n  echo \"=== memory ===\"\n  cat snap/mem.txt\n  echo \"=== disk ===\"\n  cat snap/disk.txt\n  echo \"=== inodes ===\"\n  cat snap/inodes.txt\n} &gt; resources.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong shell, chuyển hướng (<code>&gt;</code>) chỉ gắn với một lệnh đơn lẻ chứ không gắn với cả dòng ngăn cách bởi dấu <code>;</code>. Khi bọc các lệnh trong <code>{ ...; }</code>, cả nhóm trở thành một khối duy nhất nên <code>&gt; resources.txt</code> (hoặc <code>| tee resources.txt</code>) gom đủ cả ba phần bộ nhớ, đĩa và inode. Lỗi phổ biến nhất là viết nối tiếp bằng <code>;</code> khiến tệp bằng chứng chỉ còn lại mỗi bảng inode.</p><pre># Bọc toàn bộ lệnh trong { ...; } để một dấu &gt; thu toàn bộ đầu ra vào resources.txt\n{\n  echo \"=== memory ===\"\n  cat snap/mem.txt\n  echo \"=== disk ===\"\n  cat snap/disk.txt\n  echo \"=== inodes ===\"\n  cat snap/inodes.txt\n} &gt; resources.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.1 Collecting diagnostics with tee",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "tee",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>{ echo \"=== disk ===\"; echo \"df: denied\" &gt;&amp;2; } 2&gt;&amp;1 | tee ev.txt\necho \"lines=$(wc -l &lt; ev.txt | tr -d ' ')\"\nrm -f ev.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>{ echo \"=== disk ===\"; echo \"df: denied\" &gt;&amp;2; } 2&gt;&amp;1 | tee ev.txt\necho \"lines=$(wc -l &lt; ev.txt | tr -d ' ')\"\nrm -f ev.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.1 Collecting diagnostics with tee\n\nAnswer in the answer panel (no code needed).\n\n1. What does this sweep command with 2>&1 and tee print?Đoạn lệnh quét có 2>&1 và tee sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n=== disk ===\ndf: denied\nlines=2\n\nThe group merges both streams into the pipe. tee displays and saves both lines.\n\nNhóm `{ ...; } 2>&1` gộp cả `stderr` (`df: denied`) lẫn `stdout` (`=== disk ===`) vào cùng luồng đi sang ống dẫn. Lệnh `tee ev.txt` vừa ghi cả hai dòng đó vào tệp `ev.txt`, vừa in cả hai dòng ra màn hình; vì thế `wc -l` đếm được `2` dòng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>=== disk ===\ndf: denied\nlines=2</pre><p>The group merges both streams into the pipe. tee displays and saves both lines.</p>",
+      "solutionExplanationHtmlVi": "<pre>=== disk ===\ndf: denied\nlines=2</pre><p>Nhóm <code>{ ...; } 2&gt;&amp;1</code> gộp cả <code>stderr</code> (<code>df: denied</code>) lẫn <code>stdout</code> (<code>=== disk ===</code>) vào cùng luồng đi sang ống dẫn. Lệnh <code>tee ev.txt</code> vừa ghi cả hai dòng đó vào tệp <code>ev.txt</code>, vừa in cả hai dòng ra màn hình; vì thế <code>wc -l</code> đếm được <code>2</code> dòng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this sweep command with <code>2&gt;&amp;1</code> and <code>tee</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh quét có <code>2&gt;&amp;1</code> và <code>tee</code> sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>lines=2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>=== disk ===\ndf: denied\nlines=1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>=== disk ===\ndf: denied\nlines=2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>=== disk ===\nlines=1</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The group merges both streams into the pipe. tee displays and saves both lines.</p><p><i>VI: Nhóm <code>{ ...; } 2&gt;&amp;1</code> gộp cả <code>stderr</code> (<code>df: denied</code>) lẫn <code>stdout</code> (<code>=== disk ===</code>) vào cùng luồng đi sang ống dẫn. Lệnh <code>tee ev.txt</code> vừa ghi cả hai dòng đó vào tệp <code>ev.txt</code>, vừa in cả hai dòng ra màn hình; vì thế <code>wc -l</code> đếm được <code>2</code> dòng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.1 Find the most recently modified config files",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "ls",
+        "head",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server started failing at <code>14:07</code>. Configuration files do not change themselves — one of the fastest timeline checks is seeing which files in the config directory were modified most recently.</p><p>The <code>etc/</code> directory holds a copy of 8 config files with different modification times (mtime).</p><p>Use a command pipeline to find the <b>3 most recently modified files</b> in <code>etc/</code> (newest first), writing <b>only the filenames</b> (without the <code>etc/</code> prefix), one per line, to <code>ket-qua.txt</code>.</p><p>Example format:</p><pre>newest-file.conf\nsecond-file.env\nthird-file</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web bắt đầu trả lỗi lúc <code>14:07</code>. Tệp cấu hình không bao giờ tự đổi — bước dựng dòng thời gian nhanh nhất là kiểm tra những tệp nào trong thư mục cấu hình vừa được sửa gần nhất.</p><p>Thư mục <code>etc/</code> chứa bản sao 8 tệp cấu hình với thời điểm chỉnh sửa (mtime) khác nhau.</p><p>Hãy dùng một chuỗi lệnh để lấy ra <b>3 tệp sửa gần nhất</b> trong <code>etc/</code> (xếp từ mới nhất đến cũ hơn), ghi <b>chỉ tên tệp</b> (không kèm <code>etc/</code>), mỗi tên một dòng vào <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng:</p><pre>tep-moi-nhat.conf\ntep-thu-hai.env\ntep-thu-ba</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use modification-time sorting.|||Cờ `-t` của `ls` sắp xếp tệp theo thời gian chỉnh sửa mới nhất lên đầu.",
+        "Keep the first three names.|||Kết hợp `ls -t etc` với `head -n 3` rồi chuyển hướng vào `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-121-find-the-most-recently-modified-con.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p etc\necho \"server_name web.local;\" > etc/nginx-app.conf\necho \"PORT=3000\" > etc/backend.env\necho \"127.0.0.1 localhost\" > etc/hosts\necho \"/dev/vda1 / ext4 defaults 0 1\" > etc/fstab\necho \"PermitRootLogin no\" > etc/sshd_config\necho \"vm.swappiness=10\" > etc/sysctl.conf\necho \"nameserver 1.1.1.1\" > etc/resolv.conf\necho \"Asia/Ho_Chi_Minh\" > etc/timezone\n\ntouch -t 202607010500 etc/timezone\ntouch -t 202607200600 etc/resolv.conf\ntouch -t 202608010700 etc/sysctl.conf\ntouch -t 202608100800 etc/sshd_config\ntouch -t 202608150900 etc/fstab\ntouch -t 202608221130 etc/hosts\ntouch -t 202608221405 etc/backend.env\ntouch -t 202608221407 etc/nginx-app.conf\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-121-find-the-most-recently-modified-con.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 3 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nif grep -q '/' ket-qua.txt; then\n  echo \"Chỉ ghi tên tệp, không kèm đường dẫn thư mục.\"\n  exit 1\nfi\nexp_file=\"._kiem_exp_2.txt\"\ntrap 'rm -f \"$exp_file\"' EXIT\nprintf 'nginx-app.conf\\nbackend.env\\nhosts\\n' > \"$exp_file\"\nif ! diff -u \"$exp_file\" ket-qua.txt >/dev/null 2>&1; then\n  echo \"Danh sách 3 tệp sửa gần nhất hoặc thứ tự chưa đúng.\"\n  err=1\n  exit \"$err\"\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# ls -t xếp theo mtime giảm dần (mới nhất trước); head -n 3 lấy 3 tệp đầu\nls -t etc | head -n 3 > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Sorting by time places recent changes first, providing leads for the incident investigation.</p><pre>ls -t etc | head -n 3 &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>ls -t etc</code> sắp xếp các tệp trong <code>etc/</code> theo thời điểm sửa đổi gần nhất lên đầu, và khi đưa qua ống dẫn (<code>|</code>), mỗi tên tệp tự động nằm trên một dòng. Nối với <code>head -n 3</code> giúp thấy ngay <code>nginx-app.conf</code> (14:07) và <code>backend.env</code> (14:05) nằm đúng cửa sổ sự cố. Quên <code>-t</code> khiến <code>ls</code> xếp theo bảng chữ cái, còn thêm <code>-r</code> lại đảo ngược thành tệp cũ nhất.</p><pre># ls -t xếp theo mtime giảm dần (mới nhất trước); head -n 3 lấy 3 tệp đầu\nls -t etc | head -n 3 &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.1 Load and CPU count",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '6.8 2\\n6.8 16\\n3.2 2\\n' | awk '{\n  ratio = $1 / $2\n  if (ratio &gt; 1) print $1 \"/\" $2 \" queue\"\n  else print $1 \"/\" $2 \" ok\"\n}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '6.8 2\\n6.8 16\\n3.2 2\\n' | awk '{\n  ratio = $1 / $2\n  if (ratio &gt; 1) print $1 \"/\" $2 \" queue\"\n  else print $1 \"/\" $2 \" ok\"\n}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.1 Load and CPU count\n\nAnswer in the answer panel (no code needed).\n\n1. What does this command comparing load average against CPU core count print?Đoạn lệnh so sánh tải trung bình với số lõi CPU sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n6.8/2 queue\n6.8/16 ok\n3.2/2 queue\n\nThe ratio depends on core count. Only the first and third samples exceed one.\n\nTải trung bình phải chia cho số lõi CPU (`nproc`): `6.8 / 2 = 3.4` là đang xếp hàng (`queue`), `6.8 / 16 = 0.425` là bình thường (`ok`). Khác với số học số nguyên `$(( ))` của bash, `awk` chia theo số thực nên `3.2 / 2 = 1.6 > 1`, kết quả là `3.2/2 queue`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>6.8/2 queue\n6.8/16 ok\n3.2/2 queue</pre><p>The ratio depends on core count. Only the first and third samples exceed one.</p>",
+      "solutionExplanationHtmlVi": "<pre>6.8/2 queue\n6.8/16 ok\n3.2/2 queue</pre><p>Tải trung bình phải chia cho số lõi CPU (<code>nproc</code>): <code>6.8 / 2 = 3.4</code> là đang xếp hàng (<code>queue</code>), <code>6.8 / 16 = 0.425</code> là bình thường (<code>ok</code>). Khác với số học số nguyên <code>$(( ))</code> của bash, <code>awk</code> chia theo số thực nên <code>3.2 / 2 = 1.6 &gt; 1</code>, kết quả là <code>3.2/2 queue</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this command comparing load average against CPU core count print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh so sánh tải trung bình với số lõi CPU sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>6.8/2 queue\n6.8/16 queue\n3.2/2 queue</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>6.8/2 queue\n6.8/16 ok\n3.2/2 ok</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>6.8/2 ok\n6.8/16 queue\n3.2/2 ok</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>6.8/2 queue\n6.8/16 ok\n3.2/2 queue</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The ratio depends on core count. Only the first and third samples exceed one.</p><p><i>VI: Tải trung bình phải chia cho số lõi CPU (<code>nproc</code>): <code>6.8 / 2 = 3.4</code> là đang xếp hàng (<code>queue</code>), <code>6.8 / 16 = 0.425</code> là bình thường (<code>ok</code>). Khác với số học số nguyên <code>$(( ))</code> của bash, <code>awk</code> chia theo số thực nên <code>3.2 / 2 = 1.6 &gt; 1</code>, kết quả là <code>3.2/2 queue</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.1 Build an incident timeline from package, sudo, and git logs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "grep",
+        "git",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order-processing service failed at <code>14:07</code> on <code>2026-08-22</code>. To find out what changed right before the incident, correlate three sources in the current directory:</p><ul><li><code>dpkg.log</code>: package manager log.</li><li><code>sudo.log</code>: log of commands run via <code>sudo</code>.</li><li><code>app/</code>: Git repository of the order service.</li></ul><p>Create <code>timeline.txt</code> with 3 sections in exact order:</p><ol><li>Header <code>=== packages ===</code>, followed by <code>install</code>, <code>upgrade</code>, or <code>remove</code> lines in <code>dpkg.log</code> from <code>2026-08-22</code> (keep original lines; exclude <code>status</code> and <code>startup</code> lines).</li><li>Header <code>=== sudo ===</code>, followed by lines in <code>sudo.log</code> between <code>14:00</code> and <code>14:09</code> on <code>Aug 22</code> (keep original lines).</li><li>Header <code>=== commits ===</code>, followed by the <b>2 most recent commits</b> in <code>app/</code>, formatted as <code>&lt;short hash&gt; &lt;ISO date&gt; &lt;subject&gt;</code> (using <code>git -C app log -n 2 --date=iso --pretty='%h %ad %s'</code>).</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý log đơn hàng gặp sự cố lúc <code>14:07</code> ngày <code>2026-08-22</code>. Để biết \"ngay trước đó có gì thay đổi\", bạn cần gom dữ liệu từ ba nguồn trong thư mục hiện tại:</p><ul><li><code>dpkg.log</code>: nhật ký quản lý gói phần mềm.</li><li><code>sudo.log</code>: nhật ký lệnh chạy với <code>sudo</code>.</li><li><code>app/</code>: kho Git của dịch vụ đơn hàng.</li></ul><p>Hãy tạo tệp <code>timeline.txt</code> gồm đúng 3 phần theo thứ tự sau:</p><ol><li>Dòng tiêu đề <code>=== packages ===</code>, tiếp theo là các dòng có hành động <code>install</code>, <code>upgrade</code> hoặc <code>remove</code> trong <code>dpkg.log</code> thuộc ngày <code>2026-08-22</code> (giữ nguyên dòng gốc, bỏ các dòng <code>status</code> và <code>startup</code>).</li><li>Dòng tiêu đề <code>=== sudo ===</code>, tiếp theo là các dòng trong <code>sudo.log</code> có mốc giờ từ <code>14:00</code> đến <code>14:09</code> ngày <code>Aug 22</code> (giữ nguyên dòng gốc).</li><li>Dòng tiêu đề <code>=== commits ===</code>, tiếp theo là <b>2 commit gần nhất</b> của kho <code>app/</code>, định dạng <code>&lt;hash ngắn&gt; &lt;ngày giờ ISO&gt; &lt;tiêu đề&gt;</code> (tạo bằng <code>git -C app log -n 2 --date=iso --pretty='%h %ad %s'</code>).</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Filter each log by its own timestamp format.|||Với `dpkg.log`, lọc ngày `^2026-08-22 ` rồi nối ống dẫn sang `grep -E ' (install|upgrade|remove) '` để tránh lẫn các dòng `status`.",
+        "Group the package, sudo and Git records under separate headings.|||Với `sudo.log`, khung giờ `14:00`–`14:09` khớp với mẫu `^Aug 22 14:0`. Bọc cả 3 phần trong `{ ...; } > timeline.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-121-build-an-incident-timeline-from-pac.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > dpkg.log\n2026-08-21 09:00:01 startup archives unpack\n2026-08-21 09:00:03 install curl:amd64 <none> 8.5.0-2\n2026-08-21 09:00:04 status unpacked curl:amd64 8.5.0-2\n2026-08-22 13:58:10 startup packages configure\n2026-08-22 13:58:12 upgrade nginx-core:amd64 1.24.0-1 1.24.0-2\n2026-08-22 13:58:13 status half-configured nginx-core:amd64 1.24.0-2\n2026-08-22 13:58:14 status installed nginx-core:amd64 1.24.0-2\n2026-08-22 14:02:05 remove legacy-proxy:amd64 1.0.1 <none>\n2026-08-22 14:02:06 status half-installed legacy-proxy:amd64 1.0.1\nEOF\n\ncat <<'EOF' > sudo.log\nAug 22 09:15:00 order-1 sudo[31002]: deploy : TTY=pts/0 ; PWD=/srv/order ; USER=root ; COMMAND=/usr/bin/journalctl -u order-api\nAug 22 14:04:58 order-1 sudo[38801]: deploy : TTY=pts/1 ; PWD=/srv/order ; USER=root ; COMMAND=/usr/bin/systemctl restart order-api\nAug 22 14:07:02 order-1 sudo[38844]: deploy : TTY=pts/1 ; PWD=/etc/nginx ; USER=root ; COMMAND=/usr/bin/nano sites-enabled/order.conf\nAug 22 14:25:10 order-1 sudo[39100]: deploy : TTY=pts/1 ; PWD=/etc/nginx ; USER=root ; COMMAND=/usr/bin/nginx -t\nEOF\n\nmkdir -p app\ngit -C app init -q\necho \"v1\" > app/server.js\ngit -C app add server.js\nGIT_AUTHOR_NAME=\"Minh\" GIT_AUTHOR_EMAIL=\"minh@example.com\" \\\nGIT_COMMITTER_NAME=\"Minh\" GIT_COMMITTER_EMAIL=\"minh@example.com\" \\\nGIT_AUTHOR_DATE=\"2026-08-21 17:00:00 +0000\" GIT_COMMITTER_DATE=\"2026-08-21 17:00:00 +0000\" \\\n  git -C app -c commit.gpgsign=false commit -q -m \"chore: init order service\"\n\necho \"v2\" > app/server.js\ngit -C app add server.js\nGIT_AUTHOR_NAME=\"Minh\" GIT_AUTHOR_EMAIL=\"minh@example.com\" \\\nGIT_COMMITTER_NAME=\"Minh\" GIT_COMMITTER_EMAIL=\"minh@example.com\" \\\nGIT_AUTHOR_DATE=\"2026-08-22 09:12:40 +0000\" GIT_COMMITTER_DATE=\"2026-08-22 09:12:40 +0000\" \\\n  git -C app -c commit.gpgsign=false commit -q -m \"feat: add order export endpoint\"\n\necho \"v3\" > app/server.js\ngit -C app add server.js\nGIT_AUTHOR_NAME=\"Minh\" GIT_AUTHOR_EMAIL=\"minh@example.com\" \\\nGIT_COMMITTER_NAME=\"Minh\" GIT_COMMITTER_EMAIL=\"minh@example.com\" \\\nGIT_AUTHOR_DATE=\"2026-08-22 14:05:11 +0000\" GIT_COMMITTER_DATE=\"2026-08-22 14:05:11 +0000\" \\\n  git -C app -c commit.gpgsign=false commit -q -m \"chore: bump order cache TTL to 30d\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-121-build-an-incident-timeline-from-pac.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f timeline.txt ]; then\n  echo \"Chưa có tệp timeline.txt.\"\n  exit 1\nfi\nexp_file=\"._kiem_exp_3.txt\"\ntrap 'rm -f \"$exp_file\"' EXIT\n{\n  echo \"=== packages ===\"\n  grep '^2026-08-22 ' dpkg.log | grep -E ' (install|upgrade|remove) '\n  echo \"=== sudo ===\"\n  grep '^Aug 22 14:0' sudo.log\n  echo \"=== commits ===\"\n  git -C app log -n 2 --date=iso --pretty='%h %ad %s'\n} > \"$exp_file\"\nerr=0\nif ! grep -q '^=== packages ===$' timeline.txt || ! grep -q '^=== sudo ===$' timeline.txt || ! grep -q '^=== commits ===$' timeline.txt; then\n  echo \"Thiếu một trong ba dòng tiêu đề (packages, sudo, commits).\"\n  err=1\nfi\nif grep -q '^2026-08-21 ' timeline.txt; then\n  echo \"Phần packages vẫn còn lẫn sự kiện của ngày trước.\"\n  err=1\nfi\nif grep -q ' status ' timeline.txt; then\n  echo \"Phần packages chỉ nên lấy các dòng install, upgrade hoặc remove.\"\n  err=1\nfi\nif grep -q 'Aug 22 09:' timeline.txt || grep -q 'Aug 22 14:25:' timeline.txt; then\n  echo \"Phần sudo chưa lọc đúng khung giờ từ 14:00 đến 14:09.\"\n  err=1\nfi\nif [ \"$err\" -eq 0 ] && ! diff -u \"$exp_file\" timeline.txt >/dev/null 2>&1; then\n  echo \"Nội dung hoặc định dạng trong timeline.txt chưa khớp yêu cầu.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Gom thay đổi từ 3 nguồn độc lập vào timeline.txt trong đúng cửa sổ sự cố\n{\n  echo \"=== packages ===\"\n  grep '^2026-08-22 ' dpkg.log | grep -E ' (install|upgrade|remove) '\n  echo \"=== sudo ===\"\n  grep '^Aug 22 14:0' sudo.log\n  echo \"=== commits ===\"\n  git -C app log -n 2 --date=iso --pretty='%h %ad %s'\n} > timeline.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Matching the incident window keeps unrelated events out. The sources provide complementary evidence about changes.</p><pre>{\n  echo \"=== packages ===\"\n  grep '^2026-08-22 ' dpkg.log | grep -E ' (install|upgrade|remove) '\n  echo \"=== sudo ===\"\n  grep '^Aug 22 14:0' sudo.log\n  echo \"=== commits ===\"\n  git -C app log -n 2 --date=iso --pretty='%h %ad %s'\n} &gt; timeline.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi đặt ba nguồn thay đổi cạnh nhau, ta thấy rõ chuỗi sự kiện: <code>13:58</code> nâng cấp <code>nginx-core</code>, <code>14:05</code> triển khai commit mới, và <code>14:07</code> sửa <code>sites-enabled/order.conf</code> bằng <code>sudo</code>. Dùng khoảng trắng hai bên <code>' (install|upgrade|remove) '</code> giúp không bắt nhầm các dòng <code>status installed</code> hay <code>status half-installed</code>.</p><pre># Gom thay đổi từ 3 nguồn độc lập vào timeline.txt trong đúng cửa sổ sự cố\n{\n  echo \"=== packages ===\"\n  grep '^2026-08-22 ' dpkg.log | grep -E ' (install|upgrade|remove) '\n  echo \"=== sudo ===\"\n  grep '^Aug 22 14:0' sudo.log\n  echo \"=== commits ===\"\n  git -C app log -n 2 --date=iso --pretty='%h %ad %s'\n} &gt; timeline.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.1 Audit the USE table and avoid the container memory trap",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "cat",
+        "echo",
+        "arithmetic"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The photo-directory worker (<code>photo-worker</code>) runs inside a container and is sluggish. All measurements have been captured in <code>metrics/</code>:</p><ul><li><code>metrics/nproc.txt</code>: CPU core count.</li><li><code>metrics/vmstat.txt</code>: output of <code>vmstat 1 5</code>.</li><li><code>metrics/free.txt</code>: output of <code>free -h</code> run inside the container.</li><li><code>metrics/memory.max</code>: real cgroup memory limit of the container (in bytes).</li><li><code>metrics/memory.events</code>: cgroup memory event counters.</li><li><code>metrics/df-h.txt</code> and <code>metrics/df-i.txt</code>: disk space and inode usage.</li><li><code>metrics/ss-lnt.txt</code>: listen queue state for <code>LISTEN</code> sockets.</li></ul><p>Walk the full USE checklist (watching out for the container memory trap and inodes) and write 5 <code>key=value</code> lines to <code>ket-qua.txt</code>:</p><pre>cpu_r_max=&lt;maximum value of column r in metrics/vmstat.txt&gt;\ncontainer_mem_mib=&lt;real container memory limit in MiB, from metrics/memory.max divided by 1048576&gt;\noom_kill=&lt;oom_kill count from metrics/memory.events&gt;\nroot_iuse_pct=&lt;IUse% of / from metrics/df-i.txt, without the % sign&gt;\nsaturated_port=&lt;listening port number with Recv-Q &gt;= Send-Q in metrics/ss-lnt.txt&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ xử lý thư mục ảnh (<code>photo-worker</code>) chạy trong một container và đang chậm bất thường. Toàn bộ số đo đã được chụp sẵn vào thư mục <code>metrics/</code>:</p><ul><li><code>metrics/nproc.txt</code>: số lõi CPU.</li><li><code>metrics/vmstat.txt</code>: đầu ra <code>vmstat 1 5</code>.</li><li><code>metrics/free.txt</code>: đầu ra <code>free -h</code> chạy bên trong container.</li><li><code>metrics/memory.max</code>: giới hạn bộ nhớ cgroup thật của container (tính theo byte).</li><li><code>metrics/memory.events</code>: bộ đếm sự kiện bộ nhớ cgroup.</li><li><code>metrics/df-h.txt</code> và <code>metrics/df-i.txt</code>: dung lượng đĩa và bảng inode.</li><li><code>metrics/ss-lnt.txt</code>: trạng thái hàng đợi các cổng đang nghe (<code>LISTEN</code>).</li></ul><p>Hãy rà đủ các tài nguyên theo phương pháp USE (chú ý các bẫy của container và inode) và ghi đúng 5 dòng dạng <code>khoa=gia_tri</code> vào tệp <code>ket-qua.txt</code>:</p><pre>cpu_r_max=&lt;giá trị lớn nhất của cột r trong metrics/vmstat.txt&gt;\ncontainer_mem_mib=&lt;giới hạn bộ nhớ thật của container tính bằng MiB, lấy từ metrics/memory.max chia cho 1048576&gt;\noom_kill=&lt;số lần bị OOM kill trong metrics/memory.events&gt;\nroot_iuse_pct=&lt;phần trăm IUse% của phân vùng / trong metrics/df-i.txt, bỏ dấu %&gt;\nsaturated_port=&lt;số cổng đang LISTEN có Recv-Q &gt;= Send-Q trong metrics/ss-lnt.txt&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare the container limit with host memory.|||Bên trong container, `free -h` hiển thị RAM của máy chủ (host) chứ không phải giới hạn của container — nguồn tin cậy là `metrics/memory.max` và `metrics/memory.events`. Tương tự, đĩa còn dung lượng (`df-h.txt`) vẫn có thể hết inode (`df-i.txt`).",
+        "Check peak runnable tasks and listener queue saturation.|||Trong `metrics/vmstat.txt`, bỏ qua 2 dòng tiêu đề (`NR > 2`) để tìm giá trị lớn nhất cột `$1`. Trong `metrics/ss-lnt.txt`, kiểm tra `$1 == \"LISTEN\" && ($2 + 0) >= ($3 + 0)` rồi tách số cổng sau dấu `:`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-121-audit-the-use-table-and-avoid-the-c.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p metrics\necho \"4\" > metrics/nproc.txt\ncat <<'EOF' > metrics/vmstat.txt\nprocs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0      0 420100  88120 490120    0    0     2    14  110  240 12  3 84  1  0\n 2  0      0 418900  88120 490120    0    0     0     8  104  210 15  4 80  1  0\n 6  0      0 415200  88120 490120    0    0     0    10  130  290 61  9 29  1  0\n 3  0      0 417000  88120 490120    0    0     0     4  112  225 22  5 72  1  0\nEOF\ncat <<'EOF' > metrics/free.txt\n               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       2.8Gi       407Mi        88Mi       4.8Gi       4.9Gi\nSwap:             0B          0B          0B\nEOF\necho \"536870912\" > metrics/memory.max\ncat <<'EOF' > metrics/memory.events\nlow 0\nhigh 12\nmax 9\noom 3\noom_kill 3\noom_group_kill 0\nEOF\ncat <<'EOF' > metrics/df-h.txt\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        80G   33G   47G  41% /\n/dev/vdb1       200G   50G  150G  25% /photos\nEOF\ncat <<'EOF' > metrics/df-i.txt\nFilesystem      Inodes   IUsed IFree IUse% Mounted on\n/dev/vda1      5242880 5190451 52429   99% /\n/dev/vdb1     13107200  262144 12845056 2% /photos\nEOF\ncat <<'EOF' > metrics/ss-lnt.txt\nState      Recv-Q Send-Q Local Address:Port Peer Address:Port\nLISTEN     0      128    127.0.0.1:5432     0.0.0.0:*\nLISTEN     128    128    0.0.0.0:8080       0.0.0.0:*\nLISTEN     4      128    127.0.0.1:9000     0.0.0.0:*\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-121-audit-the-use-table-and-avoid-the-c.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nerr=0\ncheck_kv() {\n  key=\"$1\"\n  expected=\"$2\"\n  msg=\"$3\"\n  actual=$(awk -F= -v k=\"$key\" '$1 == k {print $2; exit}' ket-qua.txt)\n  if [ \"$actual\" != \"$expected\" ]; then\n    echo \"$msg\"\n    err=1\n  fi\n}\ncheck_kv \"cpu_r_max\" \"6\" \"Giá trị cpu_r_max chưa đúng (kiểm tra cột r trong metrics/vmstat.txt).\"\ncheck_kv \"container_mem_mib\" \"512\" \"Giá trị container_mem_mib chưa đúng (đừng lấy số từ free.txt, hãy đổi metrics/memory.max sang MiB).\"\ncheck_kv \"oom_kill\" \"3\" \"Giá trị oom_kill chưa đúng (kiểm tra dòng oom_kill trong metrics/memory.events).\"\ncheck_kv \"root_iuse_pct\" \"99\" \"Giá trị root_iuse_pct chưa đúng (kiểm tra IUse% của phân vùng / trong metrics/df-i.txt, bỏ dấu %).\"\ncheck_kv \"saturated_port\" \"8080\" \"Giá trị saturated_port chưa đúng (tìm cổng LISTEN có Recv-Q >= Send-Q trong metrics/ss-lnt.txt).\"\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đọc đủ từng tài nguyên USE từ đúng nguồn dữ liệu thật của container\ncpu_r_max=$(awk 'NR > 2 && ($1 + 0) > max {max = $1 + 0} END {print max}' metrics/vmstat.txt)\nmem_bytes=$(cat metrics/memory.max)\ncontainer_mem_mib=$((mem_bytes / 1048576))\noom_kill=$(awk '$1 == \"oom_kill\" {print $2}' metrics/memory.events)\nroot_iuse_pct=$(awk '$NF == \"/\" {gsub(/%/, \"\", $5); print $5}' metrics/df-i.txt)\nsaturated_port=$(awk '$1 == \"LISTEN\" && ($2 + 0) >= ($3 + 0) {split($4, a, \":\"); print a[2]}' metrics/ss-lnt.txt)\n\n{\n  echo \"cpu_r_max=$cpu_r_max\"\n  echo \"container_mem_mib=$container_mem_mib\"\n  echo \"oom_kill=$oom_kill\"\n  echo \"root_iuse_pct=$root_iuse_pct\"\n  echo \"saturated_port=$saturated_port\"\n} > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Host-wide memory can conceal a smaller container limit. Queue and resource observations help distinguish bottlenecks.</p><pre>cpu_r_max=$(awk 'NR &gt; 2 &amp;&amp; ($1 + 0) &gt; max {max = $1 + 0} END {print max}' metrics/vmstat.txt)\nmem_bytes=$(cat metrics/memory.max)\ncontainer_mem_mib=$((mem_bytes / 1048576))\noom_kill=$(awk '$1 == \"oom_kill\" {print $2}' metrics/memory.events)\nroot_iuse_pct=$(awk '$NF == \"/\" {gsub(/%/, \"\", $5); print $5}' metrics/df-i.txt)\nsaturated_port=$(awk '$1 == \"LISTEN\" &amp;&amp; ($2 + 0) &gt;= ($3 + 0) {split($4, a, \":\"); print a[2]}' metrics/ss-lnt.txt)\n\n{\n  echo \"cpu_r_max=$cpu_r_max\"\n  echo \"container_mem_mib=$container_mem_mib\"\n  echo \"oom_kill=$oom_kill\"\n  echo \"root_iuse_pct=$root_iuse_pct\"\n  echo \"saturated_port=$saturated_port\"\n} &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Rà hết bảng USE giúp không bỏ sót điểm nghẽn: <code>free.txt</code> báo còn trống <code>4.9Gi</code> nhưng thực chất container bị giới hạn ở <code>512 MiB</code> (<code>memory.max</code>) và đã bị giết 3 lần (<code>oom_kill 3</code>); phân vùng <code>/</code> mới dùng <code>41%</code> dung lượng nhưng <code>99%</code> inode (<code>df-i.txt</code>); và cổng <code>8080</code> có <code>Recv-Q</code> chạm trần <code>Send-Q</code> (<code>128/128</code>). Trong <code>awk</code>, cộng <code>0</code> (<code>$1 + 0</code>) bảo đảm so sánh theo số thay vì chuỗi.</p><pre># Đọc đủ từng tài nguyên USE từ đúng nguồn dữ liệu thật của container\ncpu_r_max=$(awk 'NR &gt; 2 &amp;&amp; ($1 + 0) &gt; max {max = $1 + 0} END {print max}' metrics/vmstat.txt)\nmem_bytes=$(cat metrics/memory.max)\ncontainer_mem_mib=$((mem_bytes / 1048576))\noom_kill=$(awk '$1 == \"oom_kill\" {print $2}' metrics/memory.events)\nroot_iuse_pct=$(awk '$NF == \"/\" {gsub(/%/, \"\", $5); print $5}' metrics/df-i.txt)\nsaturated_port=$(awk '$1 == \"LISTEN\" &amp;&amp; ($2 + 0) &gt;= ($3 + 0) {split($4, a, \":\"); print a[2]}' metrics/ss-lnt.txt)\n\n{\n  echo \"cpu_r_max=$cpu_r_max\"\n  echo \"container_mem_mib=$container_mem_mib\"\n  echo \"oom_kill=$oom_kill\"\n  echo \"root_iuse_pct=$root_iuse_pct\"\n  echo \"saturated_port=$saturated_port\"\n} &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.1 Layered probe results",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "conditions",
+        "loops",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>for probe in \"200:200:000\" \"200:502:502\" \"000:502:502\"; do\n  case \"$probe\" in\n    200:200:200) echo \"healthy\" ;;\n    200:200:*)   echo \"network\" ;;\n    200:*:*)     echo \"proxy\" ;;\n    *)           echo \"app\" ;;\n  esac\ndone</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>for probe in \"200:200:000\" \"200:502:502\" \"000:502:502\"; do\n  case \"$probe\" in\n    200:200:200) echo \"healthy\" ;;\n    200:200:*)   echo \"network\" ;;\n    200:*:*)     echo \"proxy\" ;;\n    *)           echo \"app\" ;;\n  esac\ndone</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.1 Layered probe results\n\nAnswer in the answer panel (no code needed).\n\n1. What does this script isolating the failing layer from 3-layer curl probes (app:proxy:external) print?Đoạn lệnh khoanh vùng tầng lỗi từ kết quả curl 3 lớp (app:proxy:external) sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nnetwork\nproxy\napp\n\ncase tests patterns in order. The first unexpected layer determines the selected branch.\n\n`case` khớp mẫu đầu tiên thoả mãn theo thứ tự từ trên xuống: `\"200:200:000\"` khớp `200:200:*` (app và proxy đều khoẻ, lỗi ở lớp mạng/DNS/TLS/tường lửa -> `network`); `\"200:502:502\"` khớp `200:*:*` (app khoẻ nhưng qua proxy bị 502 -> `proxy`); `\"000:502:502\"` rơi vào `*` vì chính app đã không trả lời (`app`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>network\nproxy\napp</pre><p>case tests patterns in order. The first unexpected layer determines the selected branch.</p>",
+      "solutionExplanationHtmlVi": "<pre>network\nproxy\napp</pre><p><code>case</code> khớp mẫu đầu tiên thoả mãn theo thứ tự từ trên xuống: <code>\"200:200:000\"</code> khớp <code>200:200:*</code> (app và proxy đều khoẻ, lỗi ở lớp mạng/DNS/TLS/tường lửa -&gt; <code>network</code>); <code>\"200:502:502\"</code> khớp <code>200:*:*</code> (app khoẻ nhưng qua proxy bị 502 -&gt; <code>proxy</code>); <code>\"000:502:502\"</code> rơi vào <code>*</code> vì chính app đã không trả lời (<code>app</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this script isolating the failing layer from 3-layer <code>curl</code> probes (<code>app:proxy:external</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh khoanh vùng tầng lỗi từ kết quả <code>curl</code> 3 lớp (<code>app:proxy:external</code>) sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>app\nproxy\napp</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>proxy\nnetwork\napp</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>network\nproxy\napp</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>network\nproxy\nproxy</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>case tests patterns in order. The first unexpected layer determines the selected branch.</p><p><i>VI: <code>case</code> khớp mẫu đầu tiên thoả mãn theo thứ tự từ trên xuống: <code>\"200:200:000\"</code> khớp <code>200:200:*</code> (app và proxy đều khoẻ, lỗi ở lớp mạng/DNS/TLS/tường lửa -&gt; <code>network</code>); <code>\"200:502:502\"</code> khớp <code>200:*:*</code> (app khoẻ nhưng qua proxy bị 502 -&gt; <code>proxy</code>); <code>\"000:502:502\"</code> rơi vào <code>*</code> vì chính app đã không trả lời (<code>app</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.1 Write a symptom triage classifier script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow project team wants a script <code>bai.sh</code> that reads the output of a first diagnostic command and classifies the likely cause using the lesson's reference table.</p><p>Write <code>bai.sh</code> taking exactly <b>1 argument</b> — a path to a log/command output file (paths may contain spaces):</p><ol><li>If arguments are missing, extra arguments are given, or the file does not exist: print an error message to <code>stderr</code> and exit non-zero.</li><li>If the file exists but is <b>empty</b> (0 bytes): print <code>empty_evidence</code> to <code>stdout</code> and exit <code>0</code> (a missing line is not a healthy line).</li><li>Otherwise, check patterns in this exact priority order, print <b>one token</b> to <code>stdout</code>, and exit <code>0</code>:<ul><li>Contains <code>status=203/EXEC</code>, <code>status=200/CHDIR</code>, or <code>status=217/USER</code> -&gt; <code>unit_config</code></li><li>Contains <code>status=1/FAILURE</code> -&gt; <code>app_crash</code></li><li>Contains <code>111: Connection refused</code> -&gt; <code>upstream_down</code></li><li>Contains <code>upstream timed out</code> -&gt; <code>upstream_slow</code></li><li>Contains <code>137 true</code>, <code>Out of memory: Killed process</code>, or <code>Memory cgroup out of memory</code> -&gt; <code>oom_killed</code></li><li>Contains <code>No space left on device</code> -&gt; <code>disk_full</code></li><li>None of the above -&gt; <code>unknown</code></li></ul></li></ol><p>Several sample files are provided in <code>samples/</code> for testing (for example <code>bash ./bai.sh samples/nginx-502.txt</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án LabFlow muốn có một script <code>bai.sh</code> nhận đầu ra của lệnh chẩn đoán đầu tiên và phân loại nhanh nguyên nhân theo bảng tham chiếu trong bài học.</p><p>Viết script <code>bai.sh</code> nhận đúng <b>1 tham số</b> là đường dẫn tệp log/đầu ra lệnh (lưu ý: đường dẫn có thể chứa dấu cách):</p><ol><li>Nếu thiếu tham số, thừa tham số, hoặc tệp không tồn tại: in thông báo lỗi ra <code>stderr</code> và thoát với mã khác <code>0</code>.</li><li>Nếu tệp tồn tại nhưng <b>rỗng</b> (0 byte): in <code>empty_evidence</code> ra <code>stdout</code> và thoát <code>0</code> (dòng trống không đồng nghĩa với hệ thống khoẻ mạnh).</li><li>Nếu tệp có nội dung, kiểm tra theo đúng thứ tự ưu tiên sau và in ra <b>một từ khoá duy nhất</b> rồi thoát <code>0</code>:<ul><li>Chứa <code>status=203/EXEC</code>, <code>status=200/CHDIR</code>, hoặc <code>status=217/USER</code> -&gt; <code>unit_config</code></li><li>Chứa <code>status=1/FAILURE</code> -&gt; <code>app_crash</code></li><li>Chứa <code>111: Connection refused</code> -&gt; <code>upstream_down</code></li><li>Chứa <code>upstream timed out</code> -&gt; <code>upstream_slow</code></li><li>Chứa <code>137 true</code>, <code>Out of memory: Killed process</code>, hoặc <code>Memory cgroup out of memory</code> -&gt; <code>oom_killed</code></li><li>Chứa <code>No space left on device</code> -&gt; <code>disk_full</code></li><li>Không khớp mẫu nào -&gt; <code>unknown</code></li></ul></li></ol><p>Thư mục <code>samples/</code> có sẵn nhiều tệp mẫu để bạn chạy thử (ví dụ <code>bash ./bai.sh samples/nginx-502.txt</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the input log.|||Luôn đặt dấu nháy kép quanh `\"$1\"` khi kiểm tra `[ -f \"$1\" ]`, `[ ! -s \"$1\" ]` và truyền vào `grep`, để script không bị vỡ khi đường dẫn có dấu cách.",
+        "Use ordered conditions and combine literal and extended matching.|||Dùng chuỗi `if ... elif ... else` với `grep -qE` (cho nhóm mẫu dùng `|`) và `grep -qF` (cho chuỗi cố định). Kiểm tra `[ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]` ngay đầu script."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-121-write-a-symptom-triage-classifier-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p samples\ncat <<'EOF' > samples/systemd-exec.txt\n● labflow-api.service - LabFlow API\n   Active: failed (Result: exit-code)\n  Process: 4120 ExecStart=/srv/labflow/bin/server (code=exited, status=203/EXEC)\nEOF\ncat <<'EOF' > samples/systemd-fail.txt\n● labflow-api.service - LabFlow API\n   Active: failed (Result: exit-code)\n  Process: 4201 ExecStart=/usr/bin/node index.js (code=exited, status=1/FAILURE)\nEOF\ncat <<'EOF' > samples/nginx-502.txt\n2026/08/22 14:07:10 [error] 812#812: *44 connect() failed (111: Connection refused) while connecting to upstream\nEOF\ncat <<'EOF' > samples/nginx-504.txt\n2026/08/22 14:08:02 [error] 812#812: *51 upstream timed out (110: Connection timed out) while reading response header from upstream\nEOF\ncat <<'EOF' > samples/docker-oom.txt\n137 true\nEOF\ncat <<'EOF' > samples/disk-full.txt\nwrite /var/log/labflow/app.log: No space left on device\nEOF\n: > samples/empty.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-121-write-a-symptom-triage-classifier-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\ntmp_dir=\"._kiem_b5\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\nmkdir -p \"$tmp_dir\"\nerr=0\n\ncheck_case() {\n  f=\"$1\"\n  exp=\"$2\"\n  label=\"$3\"\n  out=$(bash ./bai.sh \"$f\" 2>/dev/null)\n  rc=$?\n  if [ \"$rc\" -ne 0 ] || [ \"$out\" != \"$exp\" ]; then\n    echo \"Phân loại chưa đúng cho ca $label.\"\n    err=1\n  fi\n}\n\ncheck_case \"samples/systemd-exec.txt\" \"unit_config\" \"lỗi unit systemd (EXEC)\"\ncheck_case \"samples/systemd-fail.txt\" \"app_crash\" \"lỗi ứng dụng thoát (FAILURE)\"\ncheck_case \"samples/nginx-502.txt\" \"upstream_down\" \"lỗi nginx 502\"\ncheck_case \"samples/nginx-504.txt\" \"upstream_slow\" \"lỗi nginx 504\"\ncheck_case \"samples/docker-oom.txt\" \"oom_killed\" \"lỗi container OOM\"\ncheck_case \"samples/disk-full.txt\" \"disk_full\" \"lỗi đầy đĩa\"\ncheck_case \"samples/empty.txt\" \"empty_evidence\" \"tệp rỗng\"\n\necho \"Process: 149 (code=exited, status=200/CHDIR)\" > \"$tmp_dir/my unit log.txt\"\necho \"Sep 28 kernel: Memory cgroup out of memory: Killed process 99 (python3)\" > \"$tmp_dir/kernel oom.log\"\necho \"Everything started normally\" > \"$tmp_dir/normal log.txt\"\n\ncheck_case \"$tmp_dir/my unit log.txt\" \"unit_config\" \"tên tệp có dấu cách (CHDIR)\"\ncheck_case \"$tmp_dir/kernel oom.log\" \"oom_killed\" \"tên tệp có dấu cách (kernel OOM)\"\ncheck_case \"$tmp_dir/normal log.txt\" \"unknown\" \"log không khớp mẫu lỗi\"\n\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\nif bash ./bai.sh \"$tmp_dir/khong ton tai.txt\" >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi tệp không tồn tại.\"\n  err=1\nfi\nstderr_msg=$(bash ./bai.sh 2>&1 >/dev/null || true)\nif [ -z \"$stderr_msg\" ]; then\n  echo \"Khi thiếu tham số cần in thông báo lỗi ra stderr.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đúng 1 tham số và tệp đầu vào phải tồn tại\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 <tep_log>\" >&2\n  exit 1\nfi\n\nfile=\"$1\"\n\n# Dòng trống không đồng nghĩa với máy khoẻ — tách riêng trạng thái thiếu bằng chứng\nif [ ! -s \"$file\" ]; then\n  echo \"empty_evidence\"\n  exit 0\nfi\n\nif grep -qE 'status=(203/EXEC|200/CHDIR|217/USER)' \"$file\"; then\n  echo \"unit_config\"\nelif grep -qF 'status=1/FAILURE' \"$file\"; then\n  echo \"app_crash\"\nelif grep -qF '111: Connection refused' \"$file\"; then\n  echo \"upstream_down\"\nelif grep -qF 'upstream timed out' \"$file\"; then\n  echo \"upstream_slow\"\nelif grep -qE '137 true|Out of memory: Killed process|Memory cgroup out of memory' \"$file\"; then\n  echo \"oom_killed\"\nelif grep -qF 'No space left on device' \"$file\"; then\n  echo \"disk_full\"\nelse\n  echo \"unknown\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first matching condition determines the classification. Specific symptoms should take priority over generic ones.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep_log&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nfile=\"$1\"\n\nif [ ! -s \"$file\" ]; then\n  echo \"empty_evidence\"\n  exit 0\nfi\n\nif grep -qE 'status=(203/EXEC|200/CHDIR|217/USER)' \"$file\"; then\n  echo \"unit_config\"\nelif grep -qF 'status=1/FAILURE' \"$file\"; then\n  echo \"app_crash\"\nelif grep -qF '111: Connection refused' \"$file\"; then\n  echo \"upstream_down\"\nelif grep -qF 'upstream timed out' \"$file\"; then\n  echo \"upstream_slow\"\nelif grep -qE '137 true|Out of memory: Killed process|Memory cgroup out of memory' \"$file\"; then\n  echo \"oom_killed\"\nelif grep -qF 'No space left on device' \"$file\"; then\n  echo \"disk_full\"\nelse\n  echo \"unknown\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kiểm tra tham số đầu vào trước (<code>$# -ne 1</code> và <code>-f \"$1\"</code>), báo lỗi qua <code>stderr</code> (<code>&gt;&amp;2</code>), tách riêng tệp rỗng (<code>! -s \"$file\"</code>) để không nhầm thiếu quyền/thiếu log thành máy khoẻ, rồi đối chiếu đúng thứ tự ưu tiên từ bảng triệu chứng. Hai lỗi thường gặp nhất là quên nháy <code>\"$file\"</code> làm vỡ đường dẫn có dấu cách và chỉ kiểm tra <code>203/EXEC</code> mà bỏ sót <code>200/CHDIR</code>, <code>217/USER</code> hay <code>Memory cgroup out of memory</code>.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đúng 1 tham số và tệp đầu vào phải tồn tại\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep_log&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nfile=\"$1\"\n\n# Dòng trống không đồng nghĩa với máy khoẻ — tách riêng trạng thái thiếu bằng chứng\nif [ ! -s \"$file\" ]; then\n  echo \"empty_evidence\"\n  exit 0\nfi\n\nif grep -qE 'status=(203/EXEC|200/CHDIR|217/USER)' \"$file\"; then\n  echo \"unit_config\"\nelif grep -qF 'status=1/FAILURE' \"$file\"; then\n  echo \"app_crash\"\nelif grep -qF '111: Connection refused' \"$file\"; then\n  echo \"upstream_down\"\nelif grep -qF 'upstream timed out' \"$file\"; then\n  echo \"upstream_slow\"\nelif grep -qE '137 true|Out of memory: Killed process|Memory cgroup out of memory' \"$file\"; then\n  echo \"oom_killed\"\nelif grep -qF 'No space left on device' \"$file\"; then\n  echo \"disk_full\"\nelse\n  echo \"unknown\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.1 3am on-call triage: sweep, isolate, and write the incident log",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-12-1-phuong-phap"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>At 3am a teammate messages: \"The LabFlow server is down!\" Write a reusable script <code>bai.sh &lt;host_dir&gt; &lt;out_dir&gt;</code> that captures all evidence before you touch anything, isolates the failing layer using the three-question method, and writes a fact-based incident log.</p><p>The <code>host/</code> directory simulates snapshots from a real machine: <code>uptime.txt</code>, <code>nproc.txt</code>, <code>failed.txt</code>, <code>errors.txt</code>, <code>disk.txt</code>, <code>memory.txt</code>, <code>curl-layers.txt</code>, and an <code>etc/</code> folder.</p><p>Requirements for <code>bai.sh &lt;host_dir&gt; &lt;out_dir&gt;</code> (paths may contain spaces):</p><ol><li><b>Validate arguments</b>: require exactly 2 arguments and <code>&lt;host_dir&gt;</code> must be an existing directory; otherwise print an error to <code>stderr</code> and exit non-zero. Create <code>&lt;out_dir&gt;</code> if needed.</li><li><b>Create <code>&lt;out_dir&gt;/sweep.txt</code></b>: combine all 6 sections in order with headers <code>=== uptime ===</code>, <code>=== failed ===</code>, <code>=== errors ===</code>, <code>=== disk ===</code>, <code>=== memory ===</code>, <code>=== curl ===</code> (from <code>uptime.txt</code>, <code>failed.txt</code>, <code>errors.txt</code>, <code>disk.txt</code>, <code>memory.txt</code>, <code>curl-layers.txt</code>). If any file is missing or empty, write <code>(missing)</code> under its header.</li><li><b>Create <code>&lt;out_dir&gt;/incident.txt</code></b> with 3 lines:<ul><li>Line 1: <code>observed load=&lt;load_1m&gt;/&lt;cores&gt; failed=&lt;unit_or_none&gt; oom=&lt;yes_or_no&gt; disk=&lt;root_use_pct&gt;% swap=&lt;swap_total&gt; curl=&lt;c1&gt;,&lt;c2&gt;,&lt;c3&gt;</code><ul><li><code>&lt;load_1m&gt;</code>: first 1-minute load number after <code>load average:</code> in <code>uptime.txt</code>.</li><li><code>&lt;cores&gt;</code>: number in <code>nproc.txt</code>.</li><li><code>&lt;unit_or_none&gt;</code>: column 1 of the first non-empty line in <code>failed.txt</code>, or <code>none</code> if empty/missing.</li><li><code>&lt;yes_or_no&gt;</code>: <code>yes</code> if <code>errors.txt</code> matches <code>Out of memory</code> or <code>oom</code> (case-insensitive), else <code>no</code>.</li><li><code>&lt;root_use_pct&gt;</code>: <code>Use%</code> of <code>/</code> in <code>disk.txt</code>.</li><li><code>&lt;swap_total&gt;</code>: <code>total</code> column (column 2) of the <code>Swap:</code> line in <code>memory.txt</code>.</li><li><code>&lt;c1&gt;,&lt;c2&gt;,&lt;c3&gt;</code>: HTTP codes for <code>app</code>, <code>proxy</code>, <code>external</code> in <code>curl-layers.txt</code>.</li></ul></li><li>Line 2: <code>layer &lt;machine|app|proxy|network|healthy&gt;</code> in priority order:<ul><li><code>machine</code> if <code>oom=yes</code> OR <code>disk &gt;= 90</code></li><li><code>app</code> if <code>c1 != 200</code></li><li><code>proxy</code> if <code>c1 == 200</code> and <code>c2 != 200</code></li><li><code>network</code> if <code>c1 == 200</code>, <code>c2 == 200</code>, and <code>c3 != 200</code></li><li><code>healthy</code> if all three are <code>200</code></li></ul></li><li>Line 3: <code>suspect &lt;newest_file_in_etc_or_none&gt;</code>: most recently modified filename in <code>&lt;host_dir&gt;/etc</code>, or <code>none</code> if <code>etc</code> is empty or missing.</li></ul></li></ol><p>Example <code>incident.txt</code> for <code>host/</code>:</p><pre>observed load=6.84/2 failed=backend.service oom=yes disk=96% swap=0B curl=000,502,502\nlayer machine\nsuspect app.conf</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>3 giờ sáng, đồng đội nhắn: \"Máy chủ LabFlow chết rồi!\". Bạn viết script <code>bai.sh &lt;thu_muc_may&gt; &lt;thu_muc_xuat&gt;</code> để dùng lại cho mọi sự cố: gom toàn bộ bằng chứng trước khi sửa, khoanh vùng tầng lỗi theo 3 câu hỏi, và lập nhật ký sự cố có số liệu cụ thể.</p><p>Thư mục <code>host/</code> mô phỏng dữ liệu thu được trên một máy chủ thật, gồm: <code>uptime.txt</code>, <code>nproc.txt</code>, <code>failed.txt</code>, <code>errors.txt</code>, <code>disk.txt</code>, <code>memory.txt</code>, <code>curl-layers.txt</code> và thư mục <code>etc/</code>.</p><p>Yêu cầu cho <code>bai.sh &lt;thu_muc_may&gt; &lt;thu_muc_xuat&gt;</code> (tên thư mục có thể chứa dấu cách):</p><ol><li><b>Kiểm tra tham số</b>: cần đúng 2 tham số và <code>&lt;thu_muc_may&gt;</code> phải là thư mục tồn tại; nếu sai thì in lỗi ra <code>stderr</code> và thoát khác <code>0</code>. Tạo <code>&lt;thu_muc_xuat&gt;</code> nếu chưa có.</li><li><b>Tạo <code>&lt;thu_muc_xuat&gt;/sweep.txt</code></b>: gom đủ 6 mục theo thứ tự với các tiêu đề <code>=== uptime ===</code>, <code>=== failed ===</code>, <code>=== errors ===</code>, <code>=== disk ===</code>, <code>=== memory ===</code>, <code>=== curl ===</code> (tương ứng 6 tệp <code>uptime.txt</code>, <code>failed.txt</code>, <code>errors.txt</code>, <code>disk.txt</code>, <code>memory.txt</code>, <code>curl-layers.txt</code>). Nếu tệp nào không tồn tại hoặc rỗng, ghi một dòng <code>(missing)</code> ngay dưới tiêu đề mục đó.</li><li><b>Tạo <code>&lt;thu_muc_xuat&gt;/incident.txt</code></b> gồm đúng 3 dòng:<ul><li>Dòng 1: <code>observed load=&lt;load_1p&gt;/&lt;so_loi&gt; failed=&lt;unit_hoac_none&gt; oom=&lt;yes_hoac_no&gt; disk=&lt;use_pct_root&gt;% swap=&lt;swap_total&gt; curl=&lt;c1&gt;,&lt;c2&gt;,&lt;c3&gt;</code><ul><li><code>&lt;load_1p&gt;</code>: số tải trung bình 1 phút đầu tiên sau <code>load average:</code> trong <code>uptime.txt</code>.</li><li><code>&lt;so_loi&gt;</code>: số trong <code>nproc.txt</code>.</li><li><code>&lt;unit_hoac_none&gt;</code>: cột 1 của dòng đầu có dữ liệu trong <code>failed.txt</code>, hoặc <code>none</code> nếu tệp rỗng/không tồn tại.</li><li><code>&lt;yes_hoac_no&gt;</code>: <code>yes</code> nếu <code>errors.txt</code> chứa <code>Out of memory</code> hoặc <code>oom</code> (không phân biệt hoa thường), ngược lại <code>no</code>.</li><li><code>&lt;use_pct_root&gt;</code>: phần trăm <code>Use%</code> của phân vùng <code>/</code> trong <code>disk.txt</code>.</li><li><code>&lt;swap_total&gt;</code>: cột <code>total</code> (cột 2) của dòng <code>Swap:</code> trong <code>memory.txt</code>.</li><li><code>&lt;c1&gt;,&lt;c2&gt;,&lt;c3&gt;</code>: ba mã HTTP của <code>app</code>, <code>proxy</code>, <code>external</code> trong <code>curl-layers.txt</code>.</li></ul></li><li>Dòng 2: <code>layer &lt;machine|app|proxy|network|healthy&gt;</code> theo thứ tự ưu tiên:<ul><li><code>machine</code> nếu <code>oom=yes</code> HOẶC <code>disk &gt;= 90</code></li><li><code>app</code> nếu <code>c1 != 200</code></li><li><code>proxy</code> nếu <code>c1 == 200</code> và <code>c2 != 200</code></li><li><code>network</code> nếu <code>c1 == 200</code>, <code>c2 == 200</code> và <code>c3 != 200</code></li><li><code>healthy</code> nếu cả ba đều là <code>200</code></li></ul></li><li>Dòng 3: <code>suspect &lt;ten_tep_moi_nhat_trong_etc_hoac_none&gt;</code>: tên tệp sửa gần nhất trong <code>&lt;thu_muc_may&gt;/etc</code>, hoặc <code>none</code> nếu <code>etc</code> rỗng hoặc không tồn tại.</li></ul></li></ol><p>Ví dụ 3 dòng <code>incident.txt</code> với thư mục <code>host/</code>:</p><pre>observed load=6.84/2 failed=backend.service oom=yes disk=96% swap=0B curl=000,502,502\nlayer machine\nsuspect app.conf</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the first load value from uptime.|||Viết một hàm nhỏ `dump_section` in tiêu đề rồi kiểm tra `[ -s \"$file\" ]` để in nội dung tệp hoặc `(missing)`, sau đó gọi 6 lần trong `{ ...; } > \"$out/sweep.txt\"`.",
+        "Select the newest configuration entry without closing the pipeline early.|||Khi trích số tải từ `uptime.txt`, dùng `awk -F'load average: ' '{split($2, a, \",\"); gsub(/ /, \"\", a[1]); print a[1]}'`. Khi tìm tệp mới nhất trong `etc/` với `set -o pipefail`, dùng `ls -t \"$src/etc\" 2>/dev/null | awk 'NR==1{v=$0} END{print v}'` để tránh tín hiệu SIGPIPE."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-121-3am-on-call-triage-sweep-isolate-an.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p host/etc\ncat <<'EOF' > host/uptime.txt\n 18:41:02 up 12 days,  3:22,  1 user,  load average: 6.84, 4.11, 2.07\nEOF\necho \"2\" > host/nproc.txt\ncat <<'EOF' > host/failed.txt\nbackend.service loaded failed failed Node API\nEOF\ncat <<'EOF' > host/errors.txt\nAug 22 18:33:41 vps-1 backend[3912]: Error: connect ECONNREFUSED 127.0.0.1:5432\nAug 22 18:33:41 vps-1 systemd[1]: backend.service: Main process exited, code=exited, status=1/FAILURE\nAug 22 18:34:12 vps-1 kernel: Out of memory: Killed process 3401 (postgres)\nEOF\ncat <<'EOF' > host/disk.txt\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        79G   72G  3.1G  96% /\nEOF\ncat <<'EOF' > host/memory.txt\n               total        used        free      shared  buff/cache   available\nMem:           1.9Gi       1.7Gi        91Mi        12Mi       143Mi       112Mi\nSwap:             0B          0B          0B\nEOF\ncat <<'EOF' > host/curl-layers.txt\napp 000\nproxy 502\nexternal 502\nEOF\necho \"worker_processes auto;\" > host/etc/nginx.conf\necho \"proxy_pass http://127.0.0.1:3000;\" > host/etc/app.conf\ntouch -t 202608010900 host/etc/nginx.conf\ntouch -t 202608221830 host/etc/app.conf\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-121-3am-on-call-triage-sweep-isolate-an.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\ntmp_dir=\"._kiem_b6\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\nmkdir -p \"$tmp_dir\"\nerr=0\n\nnorm_line() {\n  sed -n \"${2}p\" \"$1\" | tr -s ' \\t' ' ' | sed 's/^ //; s/ $//'\n}\n\n# Bộ dữ liệu 1: thư mục host/ (sự cố OOM + đĩa 96%)\nif ! bash ./bai.sh host \"$tmp_dir/out1\" >/dev/null 2>&1; then\n  echo \"Chạy bai.sh trên thư mục host/ bị lỗi.\"\n  exit 1\nfi\nif [ ! -f \"$tmp_dir/out1/sweep.txt\" ] || [ ! -f \"$tmp_dir/out1/incident.txt\" ]; then\n  echo \"Script chưa tạo đủ sweep.txt và incident.txt trong thư mục xuất.\"\n  exit 1\nfi\nfor sec in uptime failed errors disk memory curl; do\n  if ! grep -q \"^=== $sec ===$\" \"$tmp_dir/out1/sweep.txt\"; then\n    echo \"Thiếu mục $sec trong sweep.txt.\"\n    err=1\n  fi\ndone\nif ! grep -q 'Out of memory' \"$tmp_dir/out1/sweep.txt\" || ! grep -q '96%' \"$tmp_dir/out1/sweep.txt\"; then\n  echo \"Tệp sweep.txt thiếu nội dung thực tế từ các tệp nguồn.\"\n  err=1\nfi\nif [ \"$(norm_line \"$tmp_dir/out1/incident.txt\" 1)\" != \"observed load=6.84/2 failed=backend.service oom=yes disk=96% swap=0B curl=000,502,502\" ]; then\n  echo \"Dòng observed chưa đúng trên bộ dữ liệu host/.\"\n  err=1\nfi\nif [ \"$(norm_line \"$tmp_dir/out1/incident.txt\" 2)\" != \"layer machine\" ]; then\n  echo \"Dòng layer chưa đúng khi máy bị OOM và đầy đĩa.\"\n  err=1\nfi\nif [ \"$(norm_line \"$tmp_dir/out1/incident.txt\" 3)\" != \"suspect app.conf\" ]; then\n  echo \"Dòng suspect chưa đúng trên bộ dữ liệu host/.\"\n  err=1\nfi\n\n# Bộ dữ liệu 2: tên thư mục có dấu cách, tệp failed/errors rỗng, lỗi tầng network\nh2=\"$tmp_dir/host prod 2\"\no2=\"$tmp_dir/out prod 2\"\nmkdir -p \"$h2/etc\"\necho \" 14:12:00 up 30 days,  1:10,  1 user,  load average: 0.42, 0.38, 0.35\" > \"$h2/uptime.txt\"\necho \"4\" > \"$h2/nproc.txt\"\n: > \"$h2/failed.txt\"\n: > \"$h2/errors.txt\"\ncat <<'EOF' > \"$h2/disk.txt\"\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        80G   24G   56G  30% /\nEOF\ncat <<'EOF' > \"$h2/memory.txt\"\n               total        used        free      shared  buff/cache   available\nMem:           4.0Gi       1.1Gi       2.1Gi        20Mi       800Mi       2.7Gi\nSwap:          2.0Gi          0B       2.0Gi\nEOF\nprintf 'app 200\\nproxy 200\\nexternal 000\\n' > \"$h2/curl-layers.txt\"\necho \"ok\" > \"$h2/etc/nginx.conf\"\necho \"drop 443\" > \"$h2/etc/firewall.rules\"\ntouch -t 202608100800 \"$h2/etc/nginx.conf\"\ntouch -t 202608221407 \"$h2/etc/firewall.rules\"\n\nif ! bash ./bai.sh \"$h2\" \"$o2\" >/dev/null 2>&1; then\n  echo \"Script bị lỗi khi đường dẫn thư mục chứa dấu cách.\"\n  err=1\nelse\n  if ! grep -q '^(missing)$' \"$o2/sweep.txt\"; then\n    echo \"Khi tệp nguồn rỗng, sweep.txt cần ghi (missing) cho mục đó.\"\n    err=1\n  fi\n  if [ \"$(norm_line \"$o2/incident.txt\" 1)\" != \"observed load=0.42/4 failed=none oom=no disk=30% swap=2.0Gi curl=200,200,000\" ]; then\n    echo \"Dòng observed chưa đúng trên bộ dữ liệu thứ hai (có tệp rỗng).\"\n    err=1\n  fi\n  if [ \"$(norm_line \"$o2/incident.txt\" 2)\" != \"layer network\" ]; then\n    echo \"Dòng layer chưa đúng khi app và proxy đều 200 nhưng bên ngoài trả 000.\"\n    err=1\n  fi\n  if [ \"$(norm_line \"$o2/incident.txt\" 3)\" != \"suspect firewall.rules\" ]; then\n    echo \"Dòng suspect chưa đúng trên bộ dữ liệu thứ hai.\"\n    err=1\n  fi\nfi\n\n# Bộ dữ liệu 3: thư mục etc rỗng và lỗi tầng proxy\nh3=\"$tmp_dir/host3\"\no3=\"$tmp_dir/out3\"\nmkdir -p \"$h3/etc\"\necho \" 10:00:00 up 5 days,  0:10,  1 user,  load average: 0.15, 0.20, 0.18\" > \"$h3/uptime.txt\"\necho \"4\" > \"$h3/nproc.txt\"\n: > \"$h3/failed.txt\"\n: > \"$h3/errors.txt\"\nprintf 'Filesystem Size Used Avail Use%% Mounted on\\n/dev/vda1 80G 36G 44G 45%% /\\n' > \"$h3/disk.txt\"\nprintf 'total used free\\nMem: 4.0Gi 1.0Gi 3.0Gi\\nSwap: 1.0Gi 0B 1.0Gi\\n' > \"$h3/memory.txt\"\nprintf 'app 200\\nproxy 502\\nexternal 502\\n' > \"$h3/curl-layers.txt\"\n\nif ! bash ./bai.sh \"$h3\" \"$o3\" >/dev/null 2>&1; then\n  echo \"Script bị lỗi khi thư mục etc/ rỗng.\"\n  err=1\nelse\n  if [ \"$(norm_line \"$o3/incident.txt\" 2)\" != \"layer proxy\" ] || [ \"$(norm_line \"$o3/incident.txt\" 3)\" != \"suspect none\" ]; then\n    echo \"Xử lý chưa đúng khi lỗi ở tầng proxy hoặc khi thư mục etc/ rỗng.\"\n    err=1\n  fi\nfi\n\n# Ca thiếu tham số và thư mục nguồn không tồn tại\nif bash ./bai.sh >/dev/null 2>&1 || bash ./bai.sh host >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\nif bash ./bai.sh \"$tmp_dir/khong-ton-tai\" \"$tmp_dir/out4\" >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thư mục nguồn không tồn tại.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ 2 tham số và thư mục nguồn tồn tại\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 <thu_muc_may> <thu_muc_xuat>\" >&2\n  exit 1\nfi\n\nsrc=\"$1\"\nout=\"$2\"\nmkdir -p \"$out\"\n\ndump_section() {\n  title=\"$1\"\n  file=\"$2\"\n  echo \"=== $title ===\"\n  if [ -s \"$file\" ]; then\n    cat \"$file\"\n  else\n    echo \"(missing)\"\n  fi\n}\n\n# 1. Gom bằng chứng bằng nhóm lệnh để bảo toàn toàn bộ 6 mục\n{\n  dump_section \"uptime\" \"$src/uptime.txt\"\n  dump_section \"failed\" \"$src/failed.txt\"\n  dump_section \"errors\" \"$src/errors.txt\"\n  dump_section \"disk\" \"$src/disk.txt\"\n  dump_section \"memory\" \"$src/memory.txt\"\n  dump_section \"curl\" \"$src/curl-layers.txt\"\n} > \"$out/sweep.txt\"\n\n# 2. Trích số liệu thực tế từ ảnh chụp\nload1=$(awk -F'load average: ' '{split($2, a, \",\"); gsub(/ /, \"\", a[1]); print a[1]}' \"$src/uptime.txt\")\ncores=$(tr -d ' \\t\\r\\n' < \"$src/nproc.txt\")\n\nfailed=\"none\"\nif [ -s \"$src/failed.txt\" ]; then\n  f_unit=$(awk 'NF {print $1; exit}' \"$src/failed.txt\")\n  if [ -n \"$f_unit\" ]; then\n    failed=\"$f_unit\"\n  fi\nfi\n\noom=\"no\"\nif [ -s \"$src/errors.txt\" ] && grep -qiE 'Out of memory|oom' \"$src/errors.txt\"; then\n  oom=\"yes\"\nfi\n\ndisk_pct=$(awk '$NF == \"/\" {gsub(/%/, \"\", $5); print $5}' \"$src/disk.txt\")\nswap_total=$(awk '$1 == \"Swap:\" {print $2}' \"$src/memory.txt\")\n\nc1=$(awk '$1 == \"app\" {print $2}' \"$src/curl-layers.txt\")\nc2=$(awk '$1 == \"proxy\" {print $2}' \"$src/curl-layers.txt\")\nc3=$(awk '$1 == \"external\" {print $2}' \"$src/curl-layers.txt\")\n\n# 3. Khoanh vùng tầng lỗi: kiểm tra máy trước, rồi mới tới app -> proxy -> network\nif [ \"$oom\" = \"yes\" ] || [ \"$disk_pct\" -ge 90 ]; then\n  layer=\"machine\"\nelif [ \"$c1\" != \"200\" ]; then\n  layer=\"app\"\nelif [ \"$c2\" != \"200\" ]; then\n  layer=\"proxy\"\nelif [ \"$c3\" != \"200\" ]; then\n  layer=\"network\"\nelse\n  layer=\"healthy\"\nfi\n\n# 4. Tìm tệp cấu hình mới sửa gần nhất trong etc/\nsuspect=\"none\"\nif [ -d \"$src/etc\" ]; then\n  newest=$(ls -t \"$src/etc\" 2>/dev/null | awk 'NR==1{v=$0} END{print v}')\n  if [ -n \"$newest\" ]; then\n    suspect=\"$newest\"\n  fi\nfi\n\n{\n  echo \"observed load=$load1/$cores failed=$failed oom=$oom disk=${disk_pct}% swap=$swap_total curl=$c1,$c2,$c3\"\n  echo \"layer $layer\"\n  echo \"suspect $suspect\"\n} > \"$out/incident.txt\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A complete sweep gathers evidence before diagnosis. Consuming the whole listing avoids a possible broken pipe under pipefail.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_may&gt; &lt;thu_muc_xuat&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nsrc=\"$1\"\nout=\"$2\"\nmkdir -p \"$out\"\n\ndump_section() {\n  title=\"$1\"\n  file=\"$2\"\n  echo \"=== $title ===\"\n  if [ -s \"$file\" ]; then\n    cat \"$file\"\n  else\n    echo \"(missing)\"\n  fi\n}\n\n{\n  dump_section \"uptime\" \"$src/uptime.txt\"\n  dump_section \"failed\" \"$src/failed.txt\"\n  dump_section \"errors\" \"$src/errors.txt\"\n  dump_section \"disk\" \"$src/disk.txt\"\n  dump_section \"memory\" \"$src/memory.txt\"\n  dump_section \"curl\" \"$src/curl-layers.txt\"\n} &gt; \"$out/sweep.txt\"\n\nload1=$(awk -F'load average: ' '{split($2, a, \",\"); gsub(/ /, \"\", a[1]); print a[1]}' \"$src/uptime.txt\")\ncores=$(tr -d ' \\t\\r\\n' &lt; \"$src/nproc.txt\")\n\nfailed=\"none\"\nif [ -s \"$src/failed.txt\" ]; then\n  f_unit=$(awk 'NF {print $1; exit}' \"$src/failed.txt\")\n  if [ -n \"$f_unit\" ]; then\n    failed=\"$f_unit\"\n  fi\nfi\n\noom=\"no\"\nif [ -s \"$src/errors.txt\" ] &amp;&amp; grep -qiE 'Out of memory|oom' \"$src/errors.txt\"; then\n  oom=\"yes\"\nfi\n\ndisk_pct=$(awk '$NF == \"/\" {gsub(/%/, \"\", $5); print $5}' \"$src/disk.txt\")\nswap_total=$(awk '$1 == \"Swap:\" {print $2}' \"$src/memory.txt\")\n\nc1=$(awk '$1 == \"app\" {print $2}' \"$src/curl-layers.txt\")\nc2=$(awk '$1 == \"proxy\" {print $2}' \"$src/curl-layers.txt\")\nc3=$(awk '$1 == \"external\" {print $2}' \"$src/curl-layers.txt\")\n\nif [ \"$oom\" = \"yes\" ] || [ \"$disk_pct\" -ge 90 ]; then\n  layer=\"machine\"\nelif [ \"$c1\" != \"200\" ]; then\n  layer=\"app\"\nelif [ \"$c2\" != \"200\" ]; then\n  layer=\"proxy\"\nelif [ \"$c3\" != \"200\" ]; then\n  layer=\"network\"\nelse\n  layer=\"healthy\"\nfi\n\nsuspect=\"none\"\nif [ -d \"$src/etc\" ]; then\n  newest=$(ls -t \"$src/etc\" 2&gt;/dev/null | awk 'NR==1{v=$0} END{print v}')\n  if [ -n \"$newest\" ]; then\n    suspect=\"$newest\"\n  fi\nfi\n\n{\n  echo \"observed load=$load1/$cores failed=$failed oom=$oom disk=${disk_pct}% swap=$swap_total curl=$c1,$c2,$c3\"\n  echo \"layer $layer\"\n  echo \"suspect $suspect\"\n} &gt; \"$out/incident.txt\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script thực hiện đúng quy trình bài học: gom đủ bằng chứng trước (<code>sweep.txt</code> có <code>(missing)</code> khi thiếu dữ liệu), trích các con số sự thật cho dòng <code>observed</code>, kiểm tra sức khoẻ máy (<code>oom</code> và <code>disk &gt;= 90%</code>) trước khi đổ lỗi cho ứng dụng hay mạng, và kiểm tra <code>etc/</code> để tìm thay đổi gần nhất. Đặt nháy kép cho mọi biến đường dẫn giúp script chạy an toàn kể cả khi tên thư mục có dấu cách.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra đủ 2 tham số và thư mục nguồn tồn tại\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_may&gt; &lt;thu_muc_xuat&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nsrc=\"$1\"\nout=\"$2\"\nmkdir -p \"$out\"\n\ndump_section() {\n  title=\"$1\"\n  file=\"$2\"\n  echo \"=== $title ===\"\n  if [ -s \"$file\" ]; then\n    cat \"$file\"\n  else\n    echo \"(missing)\"\n  fi\n}\n\n# 1. Gom bằng chứng bằng nhóm lệnh để bảo toàn toàn bộ 6 mục\n{\n  dump_section \"uptime\" \"$src/uptime.txt\"\n  dump_section \"failed\" \"$src/failed.txt\"\n  dump_section \"errors\" \"$src/errors.txt\"\n  dump_section \"disk\" \"$src/disk.txt\"\n  dump_section \"memory\" \"$src/memory.txt\"\n  dump_section \"curl\" \"$src/curl-layers.txt\"\n} &gt; \"$out/sweep.txt\"\n\n# 2. Trích số liệu thực tế từ ảnh chụp\nload1=$(awk -F'load average: ' '{split($2, a, \",\"); gsub(/ /, \"\", a[1]); print a[1]}' \"$src/uptime.txt\")\ncores=$(tr -d ' \\t\\r\\n' &lt; \"$src/nproc.txt\")\n\nfailed=\"none\"\nif [ -s \"$src/failed.txt\" ]; then\n  f_unit=$(awk 'NF {print $1; exit}' \"$src/failed.txt\")\n  if [ -n \"$f_unit\" ]; then\n    failed=\"$f_unit\"\n  fi\nfi\n\noom=\"no\"\nif [ -s \"$src/errors.txt\" ] &amp;&amp; grep -qiE 'Out of memory|oom' \"$src/errors.txt\"; then\n  oom=\"yes\"\nfi\n\ndisk_pct=$(awk '$NF == \"/\" {gsub(/%/, \"\", $5); print $5}' \"$src/disk.txt\")\nswap_total=$(awk '$1 == \"Swap:\" {print $2}' \"$src/memory.txt\")\n\nc1=$(awk '$1 == \"app\" {print $2}' \"$src/curl-layers.txt\")\nc2=$(awk '$1 == \"proxy\" {print $2}' \"$src/curl-layers.txt\")\nc3=$(awk '$1 == \"external\" {print $2}' \"$src/curl-layers.txt\")\n\n# 3. Khoanh vùng tầng lỗi: kiểm tra máy trước, rồi mới tới app -&gt; proxy -&gt; network\nif [ \"$oom\" = \"yes\" ] || [ \"$disk_pct\" -ge 90 ]; then\n  layer=\"machine\"\nelif [ \"$c1\" != \"200\" ]; then\n  layer=\"app\"\nelif [ \"$c2\" != \"200\" ]; then\n  layer=\"proxy\"\nelif [ \"$c3\" != \"200\" ]; then\n  layer=\"network\"\nelse\n  layer=\"healthy\"\nfi\n\n# 4. Tìm tệp cấu hình mới sửa gần nhất trong etc/\nsuspect=\"none\"\nif [ -d \"$src/etc\" ]; then\n  newest=$(ls -t \"$src/etc\" 2&gt;/dev/null | awk 'NR==1{v=$0} END{print v}')\n  if [ -n \"$newest\" ]; then\n    suspect=\"$newest\"\n  fi\nfi\n\n{\n  echo \"observed load=$load1/$cores failed=$failed oom=$oom disk=${disk_pct}% swap=$swap_total curl=$c1,$c2,$c3\"\n  echo \"layer $layer\"\n  echo \"suspect $suspect\"\n} &gt; \"$out/incident.txt\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

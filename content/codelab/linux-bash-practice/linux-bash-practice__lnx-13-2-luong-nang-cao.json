@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-13-2-luong-nang-cao",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-13-2-luong-nang-cao"
+  },
+  "exercises": [
+    {
+      "title": "Linux 13.2 Descriptor order",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "cat",
+        "rm",
+        "functions"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>f() { echo \"du-lieu\"; echo \"canh-bao\" &gt;&amp;2; }\nf 2&gt;&amp;1 &gt;out.txt\necho \"---\"\ncat out.txt\nrm -f out.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>f() { echo \"du-lieu\"; echo \"canh-bao\" &gt;&amp;2; }\nf 2&gt;&amp;1 &gt;out.txt\necho \"---\"\ncat out.txt\nrm -f out.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.2 Descriptor order\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print to stdout?Đoạn lệnh sau in ra gì trên stdout?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ncanh-bao\n---\ndu-lieu\n\nThe error stream keeps the original stdout destination. The later redirect sends data to the file.\n\nChuyển hướng được xử lý từ trái sang phải. Khi `2>&1` chạy, fd 1 vẫn đang trỏ ra stdout nên fd 2 (stderr) chép theo stdout. Sau đó `>out.txt` mới đổi fd 1 sang tệp `out.txt`. Vì vậy `canh-bao` in ra stdout trước dấu `---`, còn `du-lieu` nằm trong `out.txt` và được `cat` in ra sau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>canh-bao\n---\ndu-lieu</pre><p>The error stream keeps the original stdout destination. The later redirect sends data to the file.</p>",
+      "solutionExplanationHtmlVi": "<pre>canh-bao\n---\ndu-lieu</pre><p>Chuyển hướng được xử lý từ trái sang phải. Khi <code>2&gt;&amp;1</code> chạy, fd 1 vẫn đang trỏ ra stdout nên fd 2 (stderr) chép theo stdout. Sau đó <code>&gt;out.txt</code> mới đổi fd 1 sang tệp <code>out.txt</code>. Vì vậy <code>canh-bao</code> in ra stdout trước dấu <code>---</code>, còn <code>du-lieu</code> nằm trong <code>out.txt</code> và được <code>cat</code> in ra sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print to stdout?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì trên stdout?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>---\ndu-lieu\ncanh-bao</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>du-lieu\n---\ncanh-bao</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>canh-bao\n---\ndu-lieu</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>du-lieu\ncanh-bao\n---</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The error stream keeps the original stdout destination. The later redirect sends data to the file.</p><p><i>VI: Chuyển hướng được xử lý từ trái sang phải. Khi <code>2&gt;&amp;1</code> chạy, fd 1 vẫn đang trỏ ra stdout nên fd 2 (stderr) chép theo stdout. Sau đó <code>&gt;out.txt</code> mới đổi fd 1 sang tệp <code>out.txt</code>. Vì vậy <code>canh-bao</code> in ra stdout trước dấu <code>---</code>, còn <code>du-lieu</code> nằm trong <code>out.txt</code> và được <code>cat</code> in ra sau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.2 Generate an nginx config preserving variables with a quoted heredoc",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "bash",
+        "cat",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are setting up a reverse proxy config for the <b>LabFlow</b> web server. If you use an unquoted here-document (<code>&lt;&lt;EOF</code>), the shell expands nginx variables such as <code>$host</code> into empty strings and breaks the config.</p><p>Use <b>one</b> <code>cat</code> command with a quoted here-document (<code>&lt;&lt;'EOF'</code>) to create <code>site.conf</code> with the <b>exact 6 lines</b> below (4-space indentation on inner lines, keeping every <code>$</code> literal):</p><pre>location / {\n    proxy_pass http://127.0.0.1:8080;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn đang dựng cấu hình reverse proxy cho máy chủ web của dự án <b>LabFlow</b>. Nếu viết here-document không bọc nháy (<code>&lt;&lt;EOF</code>), shell sẽ khai triển các biến nginx như <code>$host</code> thành chuỗi rỗng và làm hỏng cấu hình.</p><p>Hãy dùng <b>một lệnh</b> <code>cat</code> kết hợp here-document bọc nháy (<code>&lt;&lt;'EOF'</code>) để tạo tệp <code>site.conf</code> có <b>đúng 6 dòng</b> sau (thụt lề 4 dấu cách ở các dòng bên trong, giữ nguyên mọi ký tự <code>$</code>):</p><pre>location / {\n    proxy_pass http://127.0.0.1:8080;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Quote the heredoc delimiter.|||Khi bọc nháy đơn quanh chữ kết thúc (`<<'EOF'`), bash sẽ tắt toàn bộ khai triển biến và thay thế lệnh bên trong khối văn bản.",
+        "Enter all six lines and close with EOF alone.|||Bắt đầu bằng `cat <<'EOF' > site.conf`, gõ đúng 6 dòng cấu hình, rồi kết thúc bằng một dòng chỉ chứa `EOF` ở đầu dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-132-generate-an-nginx-config-preserving.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ghi-chu.txt\nCấu hình reverse proxy cho LabFlow chuyển tiếp về http://127.0.0.1:8080.\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-132-generate-an-nginx-config-preserving.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f site.conf ]; then\n  echo \"Chưa thấy tệp site.conf trong thư mục hiện tại.\"\n  exit 1\nfi\n\nif grep -q 'Host ;' site.conf || grep -q 'X-Real-IP ;' site.conf || grep -q 'X-Forwarded-For ;' site.conf; then\n  echo \"Các biến nginx bắt đầu bằng \\$ đã bị shell khai triển mất; hãy kiểm tra cách bọc nháy dấu kết thúc heredoc.\"\n  err=1\nfi\n\ntmp=\".kiem_site_$$\"\ntrap 'rm -f \"$tmp\"' EXIT\ncat <<'EOF' > \"$tmp\"\nlocation / {\n    proxy_pass http://127.0.0.1:8080;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}\nEOF\n\nif ! diff -q \"$tmp\" site.conf >/dev/null 2>&1; then\n  if [ \"$err\" -eq 0 ]; then\n    echo \"Nội dung site.conf chưa khớp cấu hình mẫu (kiểm tra đủ 6 dòng, thụt lề 4 dấu cách và dấu chấm phẩy).\"\n  fi\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bọc nháy 'EOF' để bash giữ nguyên $host, $remote_addr và $proxy_add_x_forwarded_for\ncat <<'EOF' > site.conf\nlocation / {\n    proxy_pass http://127.0.0.1:8080;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Quoting preserves nginx variables for the server instead of expanding them in Bash.</p><pre>cat &lt;&lt;'EOF' &gt; site.conf\nlocation / {\n    proxy_pass http://127.0.0.1:8080;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Với <code>&lt;&lt;'EOF'</code> (hoặc bất kỳ cách bọc nháy nào ở từ kết thúc), bash coi toàn bộ nội dung bên trong là chữ thuần và không khai triển <code>$var</code> hay <code>$(...)</code>. Lỗi phổ biến nhất khi sinh file cấu hình nginx hoặc SQL là dùng <code>&lt;&lt;EOF</code> không bọc nháy, khiến <code>$host</code> không được khai báo trong shell biến thành chuỗi rỗng (<code>proxy_set_header Host ;</code>).</p><pre># Bọc nháy 'EOF' để bash giữ nguyên $host, $remote_addr và $proxy_add_x_forwarded_for\ncat &lt;&lt;'EOF' &gt; site.conf\nlocation / {\n    proxy_pass http://127.0.0.1:8080;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.2 Heredoc and here-string expansion",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>host=labflow\ncat &lt;&lt;'EOF'\nA=$host\nEOF\ncat &lt;&lt;&lt; \"B=$host\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>host=labflow\ncat &lt;&lt;'EOF'\nA=$host\nEOF\ncat &lt;&lt;&lt; \"B=$host\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.2 Heredoc and here-string expansion\n\nAnswer in the answer panel (no code needed).\n\n1. What does this combination of a quoted heredoc and a here-string print?Đoạn lệnh dùng heredoc bọc nháy và here-string dưới đây in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nA=$host\nB=labflow\n\nThe quoted delimiter preserves literal text. The double-quoted here-string expands the variable.\n\nVới `<<'EOF'`, dấu nháy đơn ở chữ kết thúc tắt hoàn toàn việc khai triển biến nên dòng đầu giữ nguyên `A=$host`. Ngược lại, here-string `<<< \"B=$host\"` vẫn khai triển biến bên trong nháy kép nên in ra `B=labflow`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>A=$host\nB=labflow</pre><p>The quoted delimiter preserves literal text. The double-quoted here-string expands the variable.</p>",
+      "solutionExplanationHtmlVi": "<pre>A=$host\nB=labflow</pre><p>Với <code>&lt;&lt;'EOF'</code>, dấu nháy đơn ở chữ kết thúc tắt hoàn toàn việc khai triển biến nên dòng đầu giữ nguyên <code>A=$host</code>. Ngược lại, here-string <code>&lt;&lt;&lt; \"B=$host\"</code> vẫn khai triển biến bên trong nháy kép nên in ra <code>B=labflow</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this combination of a quoted heredoc and a here-string print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh dùng heredoc bọc nháy và here-string dưới đây in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>A=$host\nB=$host</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>A=$host\nB=labflow</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>A=labflow\nB=labflow</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>A=labflow\nB=$host</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The quoted delimiter preserves literal text. The double-quoted here-string expands the variable.</p><p><i>VI: Với <code>&lt;&lt;'EOF'</code>, dấu nháy đơn ở chữ kết thúc tắt hoàn toàn việc khai triển biến nên dòng đầu giữ nguyên <code>A=$host</code>. Ngược lại, here-string <code>&lt;&lt;&lt; \"B=$host\"</code> vẫn khai triển biến bên trong nháy kép nên in ra <code>B=labflow</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.2 Find missing packages using process substitution",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "comm",
+        "sort",
+        "redirection",
+        "set comparison"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current <b>LabFlow</b> directory contains two unsorted package lists:</p><ul><li><code>can.txt</code>: required system packages.</li><li><code>co.txt</code>: packages already installed.</li></ul><p>The command <code>comm -23 &lt;file1&gt; &lt;file2&gt;</code> prints lines that appear only in <code>&lt;file1&gt;</code> (and requires <b>both inputs to be sorted first</b>).</p><p>Use <b>one command</b> combining <code>comm -23</code> with process substitution <code>&lt;(...)</code> and <code>sort</code> to write the missing packages into <code>thieu.txt</code> (one package name per line, alphabetically sorted). Do not leave any temporary files in the directory.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục hiện tại của nhóm <b>LabFlow</b> có hai tệp danh sách gói chưa được sắp xếp:</p><ul><li><code>can.txt</code>: các gói hệ thống cần có.</li><li><code>co.txt</code>: các gói đã được cài sẵn.</li></ul><p>Lệnh <code>comm -23 &lt;tệp1&gt; &lt;tệp2&gt;</code> in ra các dòng chỉ có trong <code>&lt;tệp1&gt;</code> (nhưng đòi hỏi <b>cả hai đầu vào đều phải được sắp xếp trước</b>).</p><p>Hãy dùng <b>một lệnh</b> kết hợp <code>comm -23</code> với thay thế tiến trình (process substitution) <code>&lt;(...)</code> và <code>sort</code> để ghi danh sách gói còn thiếu vào tệp <code>thieu.txt</code> (mỗi dòng một tên gói, xếp theo thứ tự chữ cái). Không tạo tệp tạm nào trong thư mục.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Provide two sorted streams through process substitution.|||Thay thế tiến trình `<(lệnh)` đưa đầu ra của một lệnh cho chương trình ngoài dưới dạng tên tệp `/dev/fd/...` mà không cần tạo tệp tạm trên đĩa.",
+        "Use comm -23 and redirect the result.|||Truyền hai luồng đã sắp xếp `<(sort can.txt)` và `<(sort co.txt)` trực tiếp làm hai tham số cho `comm -23`, rồi chuyển hướng vào `thieu.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-132-find-missing-packages-using-process.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'nginx\\ncurl\\njq\\ngit\\npython3\\n' > can.txt\nprintf 'python3\\ngit\\ncurl\\n' > co.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-132-find-missing-packages-using-process.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f thieu.txt ]; then\n  echo \"Chưa thấy tệp thieu.txt.\"\n  exit 1\nfi\n\ntmp=\".kiem_thieu_$$\"\ntrap 'rm -f \"$tmp\"' EXIT\nprintf 'jq\\nnginx\\n' > \"$tmp\"\n\nif ! diff -q \"$tmp\" thieu.txt >/dev/null 2>&1; then\n  echo \"Nội dung thieu.txt chưa đúng danh sách gói còn thiếu đã sắp xếp.\"\n  err=1\nfi\n\nextra=0\nfor f in *; do\n  case \"$f\" in\n    can.txt|co.txt|thieu.txt) ;;\n    *) extra=1 ;;\n  esac\ndone\nif [ \"$extra\" -ne 0 ]; then\n  echo \"Thư mục còn tệp thừa; hãy dùng thay thế tiến trình thay vì tạo tệp tạm.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng <(...) để đưa luồng đã sắp xếp trực tiếp vào comm -23 mà không cần tệp tạm\ncomm -23 <(sort can.txt) <(sort co.txt) > thieu.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first column contains entries unique to the required list. Process substitution supplies sorted inputs without temporary files.</p><pre>comm -23 &lt;(sort can.txt) &lt;(sort co.txt) &gt; thieu.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>comm</code> chỉ so sánh tuần tự hai đầu vào đã sắp xếp. Nhờ <code>&lt;(sort can.txt)</code> và <code>&lt;(sort co.txt)</code>, bash mở hai ống dẫn và truyền đường dẫn <code>/dev/fd/...</code> cho <code>comm -23</code> đọc trực tiếp mà không phải tạo và dọn tệp tạm. Lỗi hay gặp là truyền thẳng tệp chưa sắp xếp vào <code>comm</code>, khiến các dòng khớp nhau bị bỏ lỡ và xuất hiện sai trong kết quả.</p><pre># Dùng &lt;(...) để đưa luồng đã sắp xếp trực tiếp vào comm -23 mà không cần tệp tạm\ncomm -23 &lt;(sort can.txt) &lt;(sort co.txt) &gt; thieu.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.2 Reading the last record",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "read",
+        "printf",
+        "echo",
+        "arithmetic"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>n1=0; while read -r x; do n1=$((n1+1)); done &lt; &lt;(printf 'a\\nb')\nn2=0; while read -r x || [ -n \"$x\" ]; do n2=$((n2+1)); done &lt; &lt;(printf 'a\\nb')\necho \"n1=$n1 n2=$n2\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>n1=0; while read -r x; do n1=$((n1+1)); done &lt; &lt;(printf 'a\\nb')\nn2=0; while read -r x || [ -n \"$x\" ]; do n2=$((n2+1)); done &lt; &lt;(printf 'a\\nb')\necho \"n1=$n1 n2=$n2\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.2 Reading the last record\n\nAnswer in the answer panel (no code needed).\n\n1. What does this line-counting snippet print when the input lacks a trailing newline?Đoạn lệnh đếm dòng với đầu vào thiếu ký tự xuống dòng ở cuối in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nn1=1 n2=2\n\nThe first loop stops at a partial final line. The second also processes a nonempty value returned at EOF.\n\n`printf 'a\\nb'` không có ký tự xuống dòng sau `b`. Ở vòng đầu, khi đọc tới `b`, `read` chạm EOF nên gán `x=b` nhưng trả mã thoát khác 0, khiến vòng lặp dừng ngay và bỏ sót dòng cuối (`n1=1`). Vòng thứ hai thêm `|| [ -n \"$x\" ]` nên vẫn xử lý nốt `b` rồi mới dừng khi gặp EOF rỗng (`n2=2`). Dùng `< <(...)` giữ cả hai vòng chạy trong shell hiện tại nên không bị mất biến đếm.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>n1=1 n2=2</pre><p>The first loop stops at a partial final line. The second also processes a nonempty value returned at EOF.</p>",
+      "solutionExplanationHtmlVi": "<pre>n1=1 n2=2</pre><p><code>printf 'a\\nb'</code> không có ký tự xuống dòng sau <code>b</code>. Ở vòng đầu, khi đọc tới <code>b</code>, <code>read</code> chạm EOF nên gán <code>x=b</code> nhưng trả mã thoát khác 0, khiến vòng lặp dừng ngay và bỏ sót dòng cuối (<code>n1=1</code>). Vòng thứ hai thêm <code>|| [ -n \"$x\" ]</code> nên vẫn xử lý nốt <code>b</code> rồi mới dừng khi gặp EOF rỗng (<code>n2=2</code>). Dùng <code>&lt; &lt;(...)</code> giữ cả hai vòng chạy trong shell hiện tại nên không bị mất biến đếm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this line-counting snippet print when the input lacks a trailing newline?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh đếm dòng với đầu vào thiếu ký tự xuống dòng ở cuối in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>n1=2 n2=2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>n1=1 n2=2</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>n1=1 n2=3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>n1=0 n2=0</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first loop stops at a partial final line. The second also processes a nonempty value returned at EOF.</p><p><i>VI: <code>printf 'a\\nb'</code> không có ký tự xuống dòng sau <code>b</code>. Ở vòng đầu, khi đọc tới <code>b</code>, <code>read</code> chạm EOF nên gán <code>x=b</code> nhưng trả mã thoát khác 0, khiến vòng lặp dừng ngay và bỏ sót dòng cuối (<code>n1=1</code>). Vòng thứ hai thêm <code>|| [ -n \"$x\" ]</code> nên vẫn xử lý nốt <code>b</code> rồi mới dừng khi gặp EOF rỗng (<code>n2=2</code>). Dùng <code>&lt; &lt;(...)</code> giữ cả hai vòng chạy trong shell hiện tại nên không bị mất biến đếm.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.2 Filter stderr separately by swapping file descriptors",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>order-processing log</b> system, <code>./xu-ly-don.sh</code> prints valid orders to <b>stdout</b>, while warnings (<code>WARN:</code>) and fatal errors (<code>ERROR:</code>) go to <b>stderr</b>.</p><p>Write a script <code>bai.sh</code> taking exactly 2 arguments:</p><ul><li><code>$1</code>: path to an executable script (e.g., <code>./xu-ly-don.sh</code>).</li><li><code>$2</code>: output file path for saving fatal error lines only.</li></ul><p>Requirements:</p><ol><li>If the argument count is not 2, or <code>$1</code> does not exist / is not executable, print an error to stderr and exit non-zero.</li><li>Run <code>\"$1\"</code> so that:<ul><li>All <b>stdout</b> from <code>\"$1\"</code> passes straight through to <code>bai.sh</code>'s <b>stdout</b>, preserving order and content (even if a stdout line contains <code>ERROR:</code>).</li><li><code>bai.sh</code>'s own <b>stderr</b> remains empty (no error lines leak to the screen).</li><li>Only lines starting with <code>ERROR:</code> from <code>\"$1\"</code>'s <b>stderr</b> are filtered and written to <code>\"$2\"</code> (if there are none, <code>\"$2\"</code> must be an empty file).</li></ul></li><li>Exit with status <code>0</code> on success.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong hệ thống xử lý <b>log đơn hàng</b>, script <code>./xu-ly-don.sh</code> in các đơn hợp lệ ra <b>stdout</b>, còn các dòng cảnh báo (<code>WARN:</code>) và lỗi nghiêm trọng (<code>ERROR:</code>) lại in ra <b>stderr</b>.</p><p>Hãy viết script <code>bai.sh</code> nhận đúng 2 tham số:</p><ul><li><code>$1</code>: đường dẫn tới một script thực thi (ví dụ <code>./xu-ly-don.sh</code>).</li><li><code>$2</code>: đường dẫn tệp đầu ra để lưu riêng các dòng lỗi nghiêm trọng.</li></ul><p>Yêu cầu:</p><ol><li>Nếu số tham số khác 2, hoặc tệp <code>$1</code> không tồn tại / không có quyền chạy, in thông báo lỗi ra stderr và thoát khác <code>0</code>.</li><li>Chạy <code>\"$1\"</code> sao cho:<ul><li>Toàn bộ <b>stdout</b> của <code>\"$1\"</code> đi thẳng ra <b>stdout</b> của <code>bai.sh</code>, giữ nguyên nội dung và thứ tự (kể cả khi trên stdout có dòng chứa chữ <code>ERROR:</code>).</li><li><b>stderr</b> của <code>bai.sh</code> phải trống (không để lỗi rò ra màn hình).</li><li>Chỉ lọc riêng các dòng bắt đầu bằng <code>ERROR:</code> từ <b>stderr</b> của <code>\"$1\"</code> và ghi vào tệp <code>\"$2\"</code> (nếu không có dòng <code>ERROR:</code> nào thì <code>\"$2\"</code> là tệp rỗng).</li></ul></li><li>Thoát với mã <code>0</code> sau khi hoàn thành.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Save the original stdout using another descriptor.|||Lưu stdout gốc vào fd 3 bên ngoài khối lệnh (`{ ...; } 3>&1`), rồi bên trong nối stderr của `\"$1\"` vào ống dẫn `grep` (`2>&1`) trước khi trả stdout của `\"$1\"` về fd 3 (`1>&3 3>&-`).",
+        "Handle a search with no matching error lines.|||Khi `grep '^ERROR:'` không tìm thấy dòng nào khớp, nó trả mã thoát `1`. Nếu bạn bật `set -euo pipefail`, hãy bọc `{ grep '^ERROR:' || true; }` để script không bị dừng oan."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-132-filter-stderr-separately-by-swappin.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > xu-ly-don.sh\n#!/usr/bin/env bash\necho \"DON-101 OK 250000\"\necho \"WARN: don 102 giao cham\" >&2\necho \"DON-102 OK 120000\"\necho \"ERROR: don 103 thieu dia chi\" >&2\necho \"ERROR: don 104 thanh toan loi\" >&2\necho \"DON-105 OK 500000\"\nEOF\nchmod +x xu-ly-don.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-132-filter-stderr-separately-by-swappin.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\ntmp=\".kiem_fd_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp/thu muc 2\"\n\nerr=0\n\n# Kiểm tra thiếu tham số và tệp không tồn tại\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\nif bash ./bai.sh ./khong-ton-tai.sh \"$tmp/x.txt\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi script đầu vào không tồn tại.\"\n  err=1\nfi\n\n# Bộ dữ liệu 1: script mẫu xu-ly-don.sh\nif ! bash ./bai.sh ./xu-ly-don.sh \"$tmp/loi1.txt\" >\"$tmp/out1.txt\" 2>\"$tmp/err1.txt\"; then\n  echo \"bai.sh thoát khác 0 khi chạy với ./xu-ly-don.sh.\"\n  err=1\nfi\n\nprintf 'DON-101 OK 250000\\nDON-102 OK 120000\\nDON-105 OK 500000\\n' > \"$tmp/exp_out1.txt\"\nprintf 'ERROR: don 103 thieu dia chi\\nERROR: don 104 thanh toan loi\\n' > \"$tmp/exp_loi1.txt\"\n\nif ! diff -q \"$tmp/exp_out1.txt\" \"$tmp/out1.txt\" >/dev/null 2>&1; then\n  echo \"stdout của bai.sh không giữ nguyên vẹn dữ liệu stdout từ script đầu vào.\"\n  err=1\nfi\nif [ -s \"$tmp/err1.txt\" ]; then\n  echo \"stderr của bai.sh vẫn bị rò dòng lỗi ra ngoài.\"\n  err=1\nfi\nif [ ! -f \"$tmp/loi1.txt\" ] || ! diff -q \"$tmp/exp_loi1.txt\" \"$tmp/loi1.txt\" >/dev/null 2>&1; then\n  echo \"Tệp lỗi đầu ra chưa lọc đúng các dòng ERROR: từ stderr.\"\n  err=1\nfi\n\n# Bộ dữ liệu 2 (ca khó): tên đường dẫn có dấu cách, stdout có chữ ERROR:, stderr không có ERROR:\ncat <<'EOF' > \"$tmp/thu muc 2/don dac biet.sh\"\n#!/usr/bin/env bash\necho \"ERROR: ghi chu tren stdout khong phai loi\"\necho \"WARN: chi co canh bao\" >&2\necho \"DON-200 OK 99000\"\nEOF\nchmod +x \"$tmp/thu muc 2/don dac biet.sh\"\n\nif ! bash ./bai.sh \"$tmp/thu muc 2/don dac biet.sh\" \"$tmp/thu muc 2/loi ra.txt\" >\"$tmp/out2.txt\" 2>\"$tmp/err2.txt\"; then\n  echo \"bai.sh bị lỗi khi đường dẫn có dấu cách hoặc khi stderr không có dòng ERROR: nào.\"\n  err=1\nfi\n\nprintf 'ERROR: ghi chu tren stdout khong phai loi\\nDON-200 OK 99000\\n' > \"$tmp/exp_out2.txt\"\nif ! diff -q \"$tmp/exp_out2.txt\" \"$tmp/out2.txt\" >/dev/null 2>&1; then\n  echo \"bai.sh xử lý sai stdout trong ca đường dẫn có dấu cách hoặc stdout chứa chữ ERROR:.\"\n  err=1\nfi\nif [ -s \"$tmp/err2.txt\" ]; then\n  echo \"stderr bị rò ra ngoài ở bộ dữ liệu thứ hai.\"\n  err=1\nfi\nif [ ! -f \"$tmp/thu muc 2/loi ra.txt\" ] || [ -s \"$tmp/thu muc 2/loi ra.txt\" ]; then\n  echo \"Khi stderr không có dòng ERROR:, tệp lỗi phải rỗng và không được hút nhầm dòng từ stdout.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cách dùng: $0 <script> <tep_loi>\" >&2\n  exit 1\nfi\n\nscript=\"$1\"\ntep_loi=\"$2\"\n\nif [ ! -f \"$script\" ] || [ ! -x \"$script\" ]; then\n  echo \"Không tìm thấy hoặc không chạy được script: $script\" >&2\n  exit 1\nfi\n\n# Lưu stdout thật vào fd 3; chuyển stderr vào ống dẫn grep, còn stdout trả lại fd 3\n{ \"$script\" 2>&1 1>&3 3>&- | { grep '^ERROR:' || true; } > \"$tep_loi\"; } 3>&1\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Swapping descriptors sends diagnostics through the filter while preserving ordinary output. A no-match status is expected.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cách dùng: $0 &lt;script&gt; &lt;tep_loi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nscript=\"$1\"\ntep_loi=\"$2\"\n\nif [ ! -f \"$script\" ] || [ ! -x \"$script\" ]; then\n  echo \"Không tìm thấy hoặc không chạy được script: $script\" &gt;&amp;2\n  exit 1\nfi\n\n{ \"$script\" 2&gt;&amp;1 1&gt;&amp;3 3&gt;&amp;- | { grep '^ERROR:' || true; } &gt; \"$tep_loi\"; } 3&gt;&amp;1\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Ống dẫn <code>|</code> chỉ nhận stdout (fd 1). Bằng cách lưu stdout thật ở fd 3 ngoài khối <code>{ ...; } 3&gt;&amp;1</code>, bên trong ta đọc từ trái sang phải: <code>2&gt;&amp;1</code> chép đầu ghi ống dẫn sang fd 2 (stderr đi vào <code>grep</code>), <code>1&gt;&amp;3</code> trả fd 1 về stdout thật, và <code>3&gt;&amp;-</code> đóng fd tạm. Nếu gộp chung <code>2&gt;&amp;1 | tee</code> rồi <code>grep</code>, dòng có chữ <code>ERROR:</code> trên stdout sẽ bị lẫn vào tệp lỗi; còn nếu viết <code>2&gt;&amp;1 &gt;/dev/null</code> thì stdout gốc bị mất sạch.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cách dùng: $0 &lt;script&gt; &lt;tep_loi&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nscript=\"$1\"\ntep_loi=\"$2\"\n\nif [ ! -f \"$script\" ] || [ ! -x \"$script\" ]; then\n  echo \"Không tìm thấy hoặc không chạy được script: $script\" &gt;&amp;2\n  exit 1\nfi\n\n# Lưu stdout thật vào fd 3; chuyển stderr vào ống dẫn grep, còn stdout trả lại fd 3\n{ \"$script\" 2&gt;&amp;1 1&gt;&amp;3 3&gt;&amp;- | { grep '^ERROR:' || true; } &gt; \"$tep_loi\"; } 3&gt;&amp;1\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.2 Safely count files with arbitrary special characters in filenames",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <code>anh/</code> photo folder contains user-uploaded files with hostile filenames: trailing spaces, backslashes <code>\\</code>, leading <code>-</code>, and even embedded newlines.</p><p>Write a script <code>bai.sh</code> taking 2 arguments:</p><ul><li><code>$1</code>: directory path to scan.</li><li><code>$2</code>: output report file path.</li></ul><p>Requirements:</p><ol><li>If the argument count is not 2 or <code>$1</code> is not an existing directory, print an error to stderr and exit non-zero.</li><li>Traverse all regular files (<code>-type f</code>) under <code>$1</code> (including subdirectories) using <code>find ... -print0</code> with <code>while IFS= read -r -d ''</code> and <code>&lt; &lt;(...)</code> so filenames are never split on newlines, spaces are preserved, backslashes stay literal, and loop counters are not lost in a subshell.</li><li>Write exactly 2 lines to <code>$2</code> in this format:</li></ol><pre>TONG=&lt;total regular files&gt;\nRONG=&lt;number of 0-byte regular files&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh <code>anh/</code> chứa nhiều tệp do người dùng tải lên với những cái tên dễ làm gãy script thông thường: tên có dấu cách ở cuối, chứa dấu gạch chéo ngược <code>\\</code>, bắt đầu bằng <code>-</code>, và cả tên chứa ký tự xuống dòng.</p><p>Hãy viết script <code>bai.sh</code> nhận 2 tham số:</p><ul><li><code>$1</code>: đường dẫn thư mục cần quét.</li><li><code>$2</code>: đường dẫn tệp báo cáo đầu ra.</li></ul><p>Yêu cầu:</p><ol><li>Nếu số tham số khác 2 hoặc <code>$1</code> không phải thư mục tồn tại, in thông báo lỗi ra stderr và thoát khác <code>0</code>.</li><li>Duyệt toàn bộ tệp thường (<code>-type f</code>) trong <code>$1</code> (kể cả thư mục con) bằng <code>find ... -print0</code> kết hợp vòng lặp <code>while IFS= read -r -d ''</code> và <code>&lt; &lt;(...)</code> để không bị tách sai tên tệp, không cắt dấu cách, không nuốt <code>\\</code> và không mất biến đếm do subshell.</li><li>Ghi vào tệp <code>$2</code> đúng 2 dòng theo định dạng:</li></ol><pre>TONG=&lt;tổng số tệp thường&gt;\nRONG=&lt;số tệp thường có kích thước 0 byte&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read NUL-delimited paths.|||Ký tự NUL là byte duy nhất không bao giờ xuất hiện trong tên tệp; ghép `find \"$1\" -type f -print0` với `while IFS= read -r -d '' f; do ...; done < <(...)`.",
+        "Test for empty files with -s and use assignment for increments.|||Kiểm tra tệp rỗng (0 byte) bằng `[[ ! -s \"$f\" ]]`, và tăng biến đếm bằng `tong=$((tong + 1))` để an toàn kể cả khi bật `set -e`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-132-safely-count-files-with-arbitrary-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p \"anh/chuyen di\"\nprintf 'du lieu anh 1\\n' > \"anh/du lich 2026.jpg\"\nprintf 'co noi dung\\n' > \"anh/co dau cach cuoi   \"\nprintf 'co gach cheo\\n' > 'anh/a\\b.jpg'\n: > \"anh/-bi-an.jpg\"\nprintf 'anh co xuong dong\\n' > \"anh/chuyen di/\"$'anh\\nloi.jpg'\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-132-safely-count-files-with-arbitrary-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\ntmp=\".kiem_anh_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp\"\nerr=0\n\n# Kiểm tra thiếu tham số và thư mục không tồn tại\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\nif bash ./bai.sh \"$tmp/khong-co\" \"$tmp/kq.txt\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thư mục đầu vào không tồn tại.\"\n  err=1\nfi\n\n# Bộ dữ liệu 1: thư mục anh/\nif ! bash ./bai.sh anh \"$tmp/kq1.txt\" 2>/dev/null; then\n  echo \"bai.sh thoát khác 0 khi quét thư mục anh/.\"\n  err=1\nfi\n\nprintf 'TONG=5\\nRONG=1\\n' > \"$tmp/exp1.txt\"\nif [ ! -f \"$tmp/kq1.txt\" ]; then\n  echo \"bai.sh chưa tạo tệp báo cáo đầu ra.\"\n  err=1\nelif ! diff -q \"$tmp/exp1.txt\" \"$tmp/kq1.txt\" >/dev/null 2>&1; then\n  if grep -q '^TONG=0$' \"$tmp/kq1.txt\"; then\n    echo \"Biến đếm TONG bị về 0 — có thể vòng while đang chạy trong subshell của ống dẫn.\"\n  elif grep -q '^TONG=6$' \"$tmp/kq1.txt\"; then\n    echo \"Tên tệp chứa ký tự xuống dòng bị đếm thành 2 tệp — hãy tách bằng ký tự NUL.\"\n  else\n    echo \"Kết quả thống kê trên thư mục anh/ chưa đúng (kiểm tra IFS=, -r và cách kiểm tra tệp rỗng).\"\n  fi\n  err=1\nfi\n\n# Bộ dữ liệu 2 (ca khó): thư mục rỗng có dấu cách trong tên\nmkdir -p \"$tmp/thu muc rong\"\nif ! bash ./bai.sh \"$tmp/thu muc rong\" \"$tmp/kq rong.txt\" 2>/dev/null; then\n  echo \"bai.sh bị lỗi khi quét thư mục rỗng có dấu cách trong tên.\"\n  err=1\nfi\nprintf 'TONG=0\\nRONG=0\\n' > \"$tmp/exp_rong.txt\"\nif [ ! -f \"$tmp/kq rong.txt\" ] || ! diff -q \"$tmp/exp_rong.txt\" \"$tmp/kq rong.txt\" >/dev/null 2>&1; then\n  echo \"Kết quả trên thư mục rỗng phải là TONG=0 và RONG=0.\"\n  err=1\nfi\n\n# Bộ dữ liệu 3: thư mục có dấu cách, chứa tệp rỗng có gạch chéo ngược và tệp không rỗng có dấu cách cuối\nmkdir -p \"$tmp/anh 2\"\nprintf 'ok\\n' > \"$tmp/anh 2/cuoi   \"\n: > \"$tmp/anh 2/-tep-rong.jpg\"\n: > \"$tmp/anh 2/\"'x\\y.jpg'\nif ! bash ./bai.sh \"$tmp/anh 2\" \"$tmp/kq 2.txt\" 2>/dev/null; then\n  echo \"bai.sh thoát khác 0 trên thư mục có dấu cách trong tên.\"\n  err=1\nfi\nprintf 'TONG=3\\nRONG=2\\n' > \"$tmp/exp2.txt\"\nif [ ! -f \"$tmp/kq 2.txt\" ] || ! diff -q \"$tmp/exp2.txt\" \"$tmp/kq 2.txt\" >/dev/null 2>&1; then\n  echo \"Thống kê sai trên bộ dữ liệu có dấu cách trong đường dẫn và tệp đặc biệt.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thu_muc> <tep_bao_cao>\" >&2\n  exit 1\nfi\n\nthu_muc=\"$1\"\ntep_kq=\"$2\"\ntong=0\nrong=0\n\n# -print0 + IFS= read -r -d '' + < <(...) xử lý an toàn mọi tên tệp và giữ nguyên biến đếm\nwhile IFS= read -r -d '' f; do\n  tong=$((tong + 1))\n  if [[ ! -s \"$f\" ]]; then\n    rong=$((rong + 1))\n  fi\ndone < <(find \"$thu_muc\" -type f -print0)\n\nprintf 'TONG=%d\\nRONG=%d\\n' \"$tong\" \"$rong\" > \"$tep_kq\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>NUL preserves unusual filenames. An assignment avoids the false arithmetic status of an initial post-increment.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu_muc&gt; &lt;tep_bao_cao&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nthu_muc=\"$1\"\ntep_kq=\"$2\"\ntong=0\nrong=0\n\nwhile IFS= read -r -d '' f; do\n  tong=$((tong + 1))\n  if [[ ! -s \"$f\" ]]; then\n    rong=$((rong + 1))\n  fi\ndone &lt; &lt;(find \"$thu_muc\" -type f -print0)\n\nprintf 'TONG=%d\\nRONG=%d\\n' \"$tong\" \"$rong\" &gt; \"$tep_kq\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Đủ cả 5 mảnh ghép đều có lý do: <code>find -print0</code> và <code>read -d ''</code> dùng byte NUL để tên chứa ký tự xuống dòng không bị chẻ đôi; <code>IFS=</code> giữ nguyên dấu cách đầu/cuối tên (nếu mất dấu cách cuối, <code>[[ ! -s \"$f\" ]]</code> sẽ kiểm tra nhầm tệp không tồn tại và báo nhầm là rỗng); <code>-r</code> giữ nguyên dấu <code>\\</code>; còn <code>&lt; &lt;(...)</code> giữ vòng <code>while</code> chạy trong shell hiện tại thay vì subshell. Dạng này chạy được trên cả bash 3.2 của Mac và bash 5 trên Linux.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu_muc&gt; &lt;tep_bao_cao&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nthu_muc=\"$1\"\ntep_kq=\"$2\"\ntong=0\nrong=0\n\n# -print0 + IFS= read -r -d '' + &lt; &lt;(...) xử lý an toàn mọi tên tệp và giữ nguyên biến đếm\nwhile IFS= read -r -d '' f; do\n  tong=$((tong + 1))\n  if [[ ! -s \"$f\" ]]; then\n    rong=$((rong + 1))\n  fi\ndone &lt; &lt;(find \"$thu_muc\" -type f -print0)\n\nprintf 'TONG=%d\\nRONG=%d\\n' \"$tong\" \"$rong\" &gt; \"$tep_kq\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.2 Consume an order stream via a named pipe (FIFO) and split fields with a here-string",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>order-processing log</b> system, the provided program <code>./bo-phat.sh &lt;fifo_path&gt; &lt;source_file&gt;</code> verifies that its destination is a named pipe (FIFO) and streams <code>&lt;source_file&gt;</code> into it. Each line has the format:</p><pre>&lt;order_id&gt;:&lt;quantity&gt;:&lt;unit_price&gt;</pre><p>Note: the last line of the source file may <b>lack a trailing newline</b>, and <code>&lt;order_id&gt;</code> may contain spaces.</p><p>Write a script <code>bai.sh</code> taking 2 arguments:</p><ul><li><code>$1</code>: path to the order source file (e.g., <code>don-hang.txt</code>).</li><li><code>$2</code>: path to the output file.</li></ul><p>Requirements:</p><ol><li>If the argument count is not 2 or <code>$1</code> does not exist, print an error to stderr and exit non-zero.</li><li>Create a named pipe with <code>mkfifo</code> and set a <code>trap</code> to remove it when the script exits.</li><li>Start <code>./bo-phat.sh \"&lt;fifo&gt;\" \"$1\"</code> in the background (<code>&amp;</code>).</li><li>Read each line from the FIFO (without dropping a last line that lacks a trailing newline), skip blank lines, use a command-local <code>IFS=:</code> with a here-string (<code>&lt;&lt;&lt;</code>) to split <code>ma</code>, <code>so_luong</code>, <code>don_gia</code>, and write each line to <code>$2</code> as:</li></ol><pre>&lt;order_id&gt;=&lt;total_amount&gt;</pre><p>where <code>total_amount = quantity * unit_price</code>. If <code>$1</code> is empty, <code>$2</code> must be an empty file.</p><ol><li>Wait for the background producer (<code>wait</code>), leave no stray FIFO behind, and exit <code>0</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong hệ thống <b>log đơn hàng</b>, chương trình <code>./bo-phat.sh &lt;duong_dan_fifo&gt; &lt;tep_nguon&gt;</code> có sẵn sẽ kiểm tra đích phải là một ống có tên (FIFO), sau đó đẩy toàn bộ nội dung từ <code>&lt;tep_nguon&gt;</code> vào FIFO đó. Mỗi dòng dữ liệu có dạng:</p><pre>&lt;ma_don&gt;:&lt;so_luong&gt;:&lt;don_gia&gt;</pre><p>Lưu ý: dòng cuối của tệp nguồn có thể <b>không có ký tự xuống dòng</b>, và <code>&lt;ma_don&gt;</code> có thể chứa dấu cách.</p><p>Hãy viết script <code>bai.sh</code> nhận 2 tham số:</p><ul><li><code>$1</code>: đường dẫn tệp nguồn đơn hàng (ví dụ <code>don-hang.txt</code>).</li><li><code>$2</code>: đường dẫn tệp kết quả đầu ra.</li></ul><p>Yêu cầu:</p><ol><li>Nếu số tham số khác 2 hoặc tệp <code>$1</code> không tồn tại, báo lỗi ra stderr và thoát khác <code>0</code>.</li><li>Tạo một ống có tên bằng <code>mkfifo</code> và đặt <code>trap</code> dọn dẹp ống đó khi script kết thúc.</li><li>Chạy <code>./bo-phat.sh \"&lt;fifo&gt;\" \"$1\"</code> ở nền (<code>&amp;</code>).</li><li>Đọc từng dòng từ FIFO (không làm rớt dòng cuối thiếu ký tự xuống dòng), bỏ qua dòng rỗng, rồi dùng <code>IFS=:</code> cục bộ với here-string (<code>&lt;&lt;&lt;</code>) để tách <code>ma</code>, <code>so_luong</code>, <code>don_gia</code> và ghi vào <code>$2</code> mỗi dòng dạng:</li></ol><pre>&lt;ma&gt;=&lt;thanh_tien&gt;</pre><p>với <code>thanh_tien = so_luong * don_gia</code>. Nếu <code>$1</code> rỗng, <code>$2</code> phải là tệp rỗng.</p><ol><li>Chờ tiến trình nền kết thúc (<code>wait</code>), không để lại FIFO thừa trong thư mục, và thoát <code>0</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Create a FIFO and arrange a producer and consumer.|||Đặt `trap 'rm -f \"$fifo\"' EXIT` ngay trước hoặc sau `mkfifo \"$fifo\"`. Khi đọc từ FIFO, dùng `while IFS= read -r dong || [ -n \"$dong\" ]; do ... done < \"$fifo\"` để không mất dòng cuối thiếu `\\n`.",
+        "Use a command-scoped colon separator with a here-string.|||Để tách theo dấu hai chấm mà không làm hỏng `IFS` của cả script và giữ nguyên dấu cách trong mã đơn, viết `IFS=: read -r ma sl gia <<< \"$dong\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-132-consume-an-order-stream-via-a-named.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > bo-phat.sh\n#!/usr/bin/env bash\nset -euo pipefail\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cách dùng: $0 <fifo> <tep_nguon>\" >&2\n  exit 1\nfi\nif [ ! -p \"$1\" ]; then\n  echo \"Đích phải là ống có tên (FIFO): $1\" >&2\n  exit 2\nfi\ncat \"$2\" > \"$1\"\nEOF\nchmod +x bo-phat.sh\n\nprintf 'DH01:2:150000\\nDH02:1:90000\\nDH03:3:40000' > don-hang.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-132-consume-an-order-stream-via-a-named.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\ntmp=\".kiem_fifo_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp\"\nerr=0\n\n# Kiểm tra thiếu tham số và tệp nguồn không tồn tại\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\nif bash ./bai.sh \"$tmp/khong-co.txt\" \"$tmp/ra.txt\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi tệp nguồn không tồn tại.\"\n  err=1\nfi\n\n# Bộ dữ liệu 1: don-hang.txt (dòng cuối không có ký tự xuống dòng)\nif ! bash ./bai.sh don-hang.txt \"$tmp/kq1.txt\" 2>/dev/null; then\n  echo \"bai.sh thoát khác 0 khi chạy với don-hang.txt.\"\n  err=1\nfi\nprintf 'DH01=300000\\nDH02=90000\\nDH03=120000\\n' > \"$tmp/exp1.txt\"\nif [ ! -f \"$tmp/kq1.txt\" ] || ! diff -q \"$tmp/exp1.txt\" \"$tmp/kq1.txt\" >/dev/null 2>&1; then\n  echo \"Kết quả tính trên don-hang.txt chưa đúng (kiểm tra việc giữ lại dòng cuối không xuống dòng).\"\n  err=1\nfi\n\n# Bộ dữ liệu 2 (ca khó): tên tệp có dấu cách, mã đơn có dấu cách, có dòng rỗng\nprintf 'DH 09:4:25000\\n\\nDH 10:2:35000' > \"$tmp/don hang 2.txt\"\nif ! bash ./bai.sh \"$tmp/don hang 2.txt\" \"$tmp/ket qua 2.txt\" 2>/dev/null; then\n  echo \"bai.sh bị lỗi khi đường dẫn hoặc mã đơn chứa dấu cách.\"\n  err=1\nfi\nprintf 'DH 09=100000\\nDH 10=70000\\n' > \"$tmp/exp2.txt\"\nif [ ! -f \"$tmp/ket qua 2.txt\" ] || ! diff -q \"$tmp/exp2.txt\" \"$tmp/ket qua 2.txt\" >/dev/null 2>&1; then\n  echo \"Tách trường sai khi mã đơn chứa dấu cách hoặc có dòng rỗng.\"\n  err=1\nfi\n\n# Bộ dữ liệu 3: tệp nguồn rỗng\n: > \"$tmp/rong.txt\"\nif ! bash ./bai.sh \"$tmp/rong.txt\" \"$tmp/kq_rong.txt\" 2>/dev/null; then\n  echo \"bai.sh thoát khác 0 khi tệp nguồn rỗng.\"\n  err=1\nfi\nif [ ! -f \"$tmp/kq_rong.txt\" ] || [ -s \"$tmp/kq_rong.txt\" ]; then\n  echo \"Khi tệp nguồn rỗng, tệp kết quả phải tồn tại và rỗng.\"\n  err=1\nfi\n\n# Kiểm tra không còn FIFO thừa trong thư mục làm việc\nif [ -n \"$(find . -maxdepth 1 -type p)\" ]; then\n  echo \"Vẫn còn tệp FIFO thừa chưa được dọn sạch sau khi bai.sh kết thúc.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 <tep_nguon> <tep_kq>\" >&2\n  exit 1\nfi\n\nnguon=\"$1\"\ntep_kq=\"$2\"\nfifo=\".ong_don_$$\"\ntrap 'rm -f \"$fifo\"' EXIT\n\nmkfifo \"$fifo\"\n./bo-phat.sh \"$fifo\" \"$nguon\" &\npid=$!\n\n: > \"$tep_kq\"\n# || [ -n \"$dong\" ] giúp không làm rớt dòng cuối thiếu ký tự xuống dòng\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  [ -z \"$dong\" ] && continue\n  # Gán IFS=: cục bộ cho một lệnh read cùng here-string để giữ nguyên dấu cách trong mã đơn\n  IFS=: read -r ma sl gia <<< \"$dong\"\n  printf '%s=%d\\n' \"$ma\" \"$((sl * gia))\" >> \"$tep_kq\"\ndone < \"$fifo\"\n\nwait \"$pid\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The pipe carries a stream between processes. Local field splitting preserves spaces and leaves the rest of the script unaffected.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tep_nguon&gt; &lt;tep_kq&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nnguon=\"$1\"\ntep_kq=\"$2\"\nfifo=\".ong_don_$$\"\ntrap 'rm -f \"$fifo\"' EXIT\n\nmkfifo \"$fifo\"\n./bo-phat.sh \"$fifo\" \"$nguon\" &amp;\npid=$!\n\n: &gt; \"$tep_kq\"\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  [ -z \"$dong\" ] &amp;&amp; continue\n  # Gán IFS=: cục bộ cho một lệnh read cùng here-string để giữ nguyên dấu cách trong mã đơn\n  IFS=: read -r ma sl gia &lt;&lt;&lt; \"$dong\"\n  printf '%s=%d\\n' \"$ma\" \"$((sl * gia))\" &gt;&gt; \"$tep_kq\"\ndone &lt; \"$fifo\"\n\nwait \"$pid\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Ống có tên (<code>mkfifo</code>) giúp hai tiến trình độc lập gặp nhau tại một tên trên hệ thống tệp; bên ghi (<code>./bo-phat.sh &amp;</code>) sẽ chờ cho tới khi vòng <code>while ... &lt; \"$fifo\"</code> mở đầu đọc. Việc thêm <code>|| [ -n \"$dong\" ]</code> ngăn <code>read</code> làm mất dòng cuối không có <code>\\n</code>, còn <code>IFS=: read -r ... &lt;&lt;&lt; \"$dong\"</code> chỉ áp dụng dấu phân cách <code>:</code> cho đúng lệnh đó nên không làm vỡ dấu cách trong tên mã đơn.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tep_nguon&gt; &lt;tep_kq&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nnguon=\"$1\"\ntep_kq=\"$2\"\nfifo=\".ong_don_$$\"\ntrap 'rm -f \"$fifo\"' EXIT\n\nmkfifo \"$fifo\"\n./bo-phat.sh \"$fifo\" \"$nguon\" &amp;\npid=$!\n\n: &gt; \"$tep_kq\"\n# || [ -n \"$dong\" ] giúp không làm rớt dòng cuối thiếu ký tự xuống dòng\nwhile IFS= read -r dong || [ -n \"$dong\" ]; do\n  [ -z \"$dong\" ] &amp;&amp; continue\n  # Gán IFS=: cục bộ cho một lệnh read cùng here-string để giữ nguyên dấu cách trong mã đơn\n  IFS=: read -r ma sl gia &lt;&lt;&lt; \"$dong\"\n  printf '%s=%d\\n' \"$ma\" \"$((sl * gia))\" &gt;&gt; \"$tep_kq\"\ndone &lt; \"$fifo\"\n\nwait \"$pid\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 13.2 Splitting an array",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "read",
+        "echo",
+        "parameter expansion",
+        "IFS"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>IFS=, read -r -a a &lt;&lt;&lt; \"web,db cache,,api\"\n(IFS=-; echo \"${a[*]}\")\necho \"len=${#a[@]}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>IFS=, read -r -a a &lt;&lt;&lt; \"web,db cache,,api\"\n(IFS=-; echo \"${a[*]}\")\necho \"len=${#a[@]}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 13.2 Splitting an array\n\nAnswer in the answer panel (no code needed).\n\n1. What does this snippet print when splitting with IFS=, and joining the array in a subshell?Đoạn lệnh tách chuỗi bằng IFS=, và nối mảng trong subshell sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nweb-db cache--api\nlen=4\n\nA comma separator preserves the space and the empty field. Quoted star joins all four elements with hyphens.\n\nKhi `IFS` là ký tự không phải khoảng trắng (`,`), dấu cách bên trong `db cache` được giữ nguyên và hai dấu phẩy liên tiếp `,,` tạo ra một phần tử rỗng ở giữa, nên mảng `a` có đúng 4 phần tử (`web`, `db cache`, `\"\"`, `api`). `\"${a[*]}\"` nối các phần tử bằng ký tự đầu tiên của `IFS` (`-`), tạo ra `web-db cache--api`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>web-db cache--api\nlen=4</pre><p>A comma separator preserves the space and the empty field. Quoted star joins all four elements with hyphens.</p>",
+      "solutionExplanationHtmlVi": "<pre>web-db cache--api\nlen=4</pre><p>Khi <code>IFS</code> là ký tự không phải khoảng trắng (<code>,</code>), dấu cách bên trong <code>db cache</code> được giữ nguyên và hai dấu phẩy liên tiếp <code>,,</code> tạo ra một phần tử rỗng ở giữa, nên mảng <code>a</code> có đúng 4 phần tử (<code>web</code>, <code>db cache</code>, <code>\"\"</code>, <code>api</code>). <code>\"${a[*]}\"</code> nối các phần tử bằng ký tự đầu tiên của <code>IFS</code> (<code>-</code>), tạo ra <code>web-db cache--api</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this snippet print when splitting with <code>IFS=,</code> and joining the array in a subshell?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh tách chuỗi bằng <code>IFS=,</code> và nối mảng trong subshell sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>web-db cache-api\nlen=3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>web-db-cache-api\nlen=4</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>web-db cache--api\nlen=4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>web-db-cache--api\nlen=5</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>A comma separator preserves the space and the empty field. Quoted star joins all four elements with hyphens.</p><p><i>VI: Khi <code>IFS</code> là ký tự không phải khoảng trắng (<code>,</code>), dấu cách bên trong <code>db cache</code> được giữ nguyên và hai dấu phẩy liên tiếp <code>,,</code> tạo ra một phần tử rỗng ở giữa, nên mảng <code>a</code> có đúng 4 phần tử (<code>web</code>, <code>db cache</code>, <code>\"\"</code>, <code>api</code>). <code>\"${a[*]}\"</code> nối các phần tử bằng ký tự đầu tiên của <code>IFS</code> (<code>-</code>), tạo ra <code>web-db cache--api</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 13.2 LabFlow deploy script combining global logging, audit fd, dual-file reading, and coproc",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-13-2-luong-nang-cao"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter. Use Linux or Ubuntu on Windows. </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team needs a deployment script <code>bai.sh</code> for Linux servers (bash 4.1+) that validates service/port pairs, records full logs, and generates a reverse proxy config.</p><p>Provided in the workspace:</p><ul><li><code>./kiem-cong.sh</code>: a long-lived port validator — reads <code>&lt;service_name&gt; &lt;port&gt;</code> lines from stdin and replies with <code>OK &lt;service_name&gt; &lt;port&gt;</code> (for valid integers in <code>1024..65535</code>) or <code>FAIL &lt;service_name&gt; &lt;port&gt;</code> on stdout until stdin closes.</li><li><code>du-lieu/dich-vu.txt</code> and <code>du-lieu/cong.txt</code>: paired files listing service names and ports line by line (the last line may lack a trailing newline).</li></ul><p>Write <code>bai.sh &lt;data_dir&gt; &lt;output_dir&gt;</code> to:</p><ol><li>Validate 2 arguments and the existence of <code>&lt;data_dir&gt;/dich-vu.txt</code> and <code>&lt;data_dir&gt;/cong.txt</code>; otherwise print an error to stderr and exit non-zero. Create <code>&lt;output_dir&gt;</code> with <code>mkdir -p</code>.</li><li>Use <code>exec &gt; &gt;(tee \"&lt;output_dir&gt;/deploy.log\") 2&gt;&amp;1</code> so all script output goes both to the screen and to <code>&lt;output_dir&gt;/deploy.log</code>.</li><li>Open an auto-allocated audit descriptor with <code>exec {audit}&gt;\"&lt;output_dir&gt;/audit.log\"</code>.</li><li>Launch <code>./kiem-cong.sh</code> once as a coprocess (<code>coproc</code>).</li><li>Open <code>dich-vu.txt</code> and <code>cong.txt</code> simultaneously on two separate file descriptors (e.g., <code>3</code> and <code>4</code>) and read pairs line by line (including a last line without a trailing newline):<ul><li>Send <code>&lt;service&gt; &lt;port&gt;</code> to the coprocess and read back one reply line <code>&lt;kq&gt;</code>.</li><li>Print <code>CHECK: &lt;kq&gt;</code> to stdout (going to both screen and <code>deploy.log</code>).</li><li>Write <code>AUDIT: &lt;kq&gt;</code> through <code>$audit</code> (<code>&gt;&amp;\"$audit\"</code>).</li></ul></li><li>Generate <code>&lt;output_dir&gt;/proxy.conf</code> containing:<ul><li>Two header lines written with a quoted heredoc (<code>&lt;&lt;'CONF'</code>) preserving nginx variables:</li></ul></li></ol><pre>proxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;</pre><ul><li>Followed by one line for each <code>OK</code> service (in input order):</li></ul><pre>proxy_pass http://127.0.0.1:&lt;port&gt;; # &lt;service&gt;</pre><ol><li>Close the coprocess write fd, <code>wait</code> for the coprocess to finish, close all extra fds, print a final <code>DONE</code> line (to both screen and <code>deploy.log</code>), and exit <code>0</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter. Hãy làm trên Linux hoặc Ubuntu trong Windows. </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> cần hoàn thiện script triển khai <code>bai.sh</code> chạy trên máy chủ Linux (bash 4.1+) để kiểm tra danh sách dịch vụ và cổng, ghi đầy đủ nhật ký, và sinh tệp cấu hình reverse proxy.</p><p>Thư mục làm việc có sẵn:</p><ul><li><code>./kiem-cong.sh</code>: công cụ kiểm tra cổng chạy liên tục — đọc từng dòng <code>&lt;ten_dich_vu&gt; &lt;cong&gt;</code> từ stdin và trả ngay một dòng <code>OK &lt;ten_dich_vu&gt; &lt;cong&gt;</code> (nếu cổng hợp lệ trong <code>1024..65535</code>) hoặc <code>FAIL &lt;ten_dich_vu&gt; &lt;cong&gt;</code> (ngược lại) ra stdout cho tới khi stdin đóng.</li><li><code>du-lieu/dich-vu.txt</code> và <code>du-lieu/cong.txt</code>: hai tệp tương ứng từng dòng chứa tên dịch vụ và cổng (dòng cuối có thể không có ký tự xuống dòng).</li></ul><p>Hãy viết <code>bai.sh &lt;thu_muc_du_lieu&gt; &lt;thu_muc_xuat&gt;</code> thực hiện:</p><ol><li>Kiểm tra đủ 2 tham số và tồn tại cả <code>&lt;thu_muc_du_lieu&gt;/dich-vu.txt</code> lẫn <code>&lt;thu_muc_du_lieu&gt;/cong.txt</code>; nếu sai, in lỗi ra stderr và thoát khác <code>0</code>. Tạo <code>&lt;thu_muc_xuat&gt;</code> bằng <code>mkdir -p</code>.</li><li>Dùng <code>exec &gt; &gt;(tee \"&lt;thu_muc_xuat&gt;/deploy.log\") 2&gt;&amp;1</code> để toàn bộ đầu ra của script vừa hiện trên màn hình vừa ghi vào <code>&lt;thu_muc_xuat&gt;/deploy.log</code>.</li><li>Mở một bộ mô tả kiểm toán tự cấp số bằng <code>exec {audit}&gt;\"&lt;thu_muc_xuat&gt;/audit.log\"</code>.</li><li>Khởi chạy <code>./kiem-cong.sh</code> một lần dưới dạng tiến trình đồng hành (<code>coproc</code>).</li><li>Mở đồng thời <code>dich-vu.txt</code> và <code>cong.txt</code> trên hai file descriptor riêng (ví dụ <code>3</code> và <code>4</code>), đọc song song từng cặp dòng (kể cả dòng cuối không có ký tự xuống dòng):<ul><li>Gửi <code>&lt;ten&gt; &lt;cong&gt;</code> vào <code>coproc</code> và đọc lại 1 dòng kết quả <code>&lt;kq&gt;</code>.</li><li>In <code>CHECK: &lt;kq&gt;</code> ra stdout (đi tới cả màn hình và <code>deploy.log</code>).</li><li>Ghi <code>AUDIT: &lt;kq&gt;</code> qua bộ mô tả <code>$audit</code> (<code>&gt;&amp;\"$audit\"</code>).</li></ul></li><li>Sinh tệp <code>&lt;thu_muc_xuat&gt;/proxy.conf</code> gồm:<ul><li>2 dòng mở đầu tạo bằng heredoc bọc nháy (<code>&lt;&lt;'CONF'</code>) giữ nguyên biến nginx:</li></ul></li></ol><pre>proxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;</pre><ul><li>Tiếp theo, với mỗi dịch vụ có kết quả <code>OK</code> (giữ đúng thứ tự), ghi thêm một dòng:</li></ul><pre>proxy_pass http://127.0.0.1:&lt;cong&gt;; # &lt;ten&gt;</pre><ol><li>Đóng đầu ghi của <code>coproc</code>, chờ <code>coproc</code> kết thúc (<code>wait</code>), đóng hết các fd đã mở, in dòng cuối <code>DONE</code> (ra cả màn hình và <code>deploy.log</code>), rồi thoát <code>0</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Reserve separate descriptors for audit output and inputs.|||Mở `coproc CHECK { ./kiem-cong.sh; }` rồi lưu ngay `check_pid=$CHECK_PID` (tránh lỗi biến bị xoá dưới `set -u`), gửi dữ liệu qua `>&\"${CHECK[1]}\"`, đọc phản hồi bằng `read -r -t 5 kq <&\"${CHECK[0]}\"`, rồi kết thúc bằng `exec {CHECK[1]}>&-` và `wait \"$check_pid\"`.",
+        "Capture both read statuses and keep partial final records.|||Để không làm rớt dòng cuối không có `\\n` khi đọc song song hai fd 3 và 4 dưới `set -e`, bắt mã thoát riêng từng lệnh: `r1=0; IFS= read -r dv <&3 || r1=$?`, rồi chỉ `break` khi đọc gặp EOF và biến đều rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-132-labflow-deploy-script-combining-glo.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > kiem-cong.sh\n#!/usr/bin/env bash\nwhile read -r ten cong || [ -n \"$ten\" ]; do\n  [ -z \"$ten\" ] && continue\n  case \"$cong\" in\n    ''|*[!0-9]*)\n      printf 'FAIL %s %s\\n' \"$ten\" \"$cong\"\n      ;;\n    *)\n      if [ \"$cong\" -ge 1024 ] && [ \"$cong\" -le 65535 ]; then\n        printf 'OK %s %s\\n' \"$ten\" \"$cong\"\n      else\n        printf 'FAIL %s %s\\n' \"$ten\" \"$cong\"\n      fi\n      ;;\n  esac\ndone\nEOF\nchmod +x kiem-cong.sh\n\nmkdir -p du-lieu\nprintf 'api\\nweb\\nworker' > du-lieu/dich-vu.txt\nprintf '8080\\n80\\n9000' > du-lieu/cong.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-132-labflow-deploy-script-combining-glo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\n\ntmp=\".kiem_deploy_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp\"\nerr=0\n\n# Kiểm tra thiếu tham số và thư mục dữ liệu không hợp lệ\nif bash ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\nif bash ./bai.sh \"$tmp/khong-co\" \"$tmp/xuat0\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thư mục dữ liệu không có đủ tệp đầu vào.\"\n  err=1\nfi\n\n# Bộ dữ liệu 1: du-lieu/\nif ! bash ./bai.sh du-lieu \"$tmp/xuat1\" >\"$tmp/out1.txt\" 2>\"$tmp/err1.txt\"; then\n  echo \"bai.sh thoát khác 0 khi chạy với thư mục du-lieu.\"\n  err=1\nfi\nsleep 0.2\n\nprintf 'CHECK: OK api 8080\\nCHECK: FAIL web 80\\nCHECK: OK worker 9000\\nDONE\\n' > \"$tmp/exp_log1.txt\"\nprintf 'AUDIT: OK api 8080\\nAUDIT: FAIL web 80\\nAUDIT: OK worker 9000\\n' > \"$tmp/exp_audit1.txt\"\ncat <<'EOF' > \"$tmp/exp_conf1.txt\"\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nproxy_pass http://127.0.0.1:8080; # api\nproxy_pass http://127.0.0.1:9000; # worker\nEOF\n\nif ! diff -q \"$tmp/exp_log1.txt\" \"$tmp/out1.txt\" >/dev/null 2>&1; then\n  echo \"Đầu ra màn hình (stdout) chưa khớp danh sách kiểm tra và dòng DONE (kiểm tra dòng cuối không xuống dòng).\"\n  err=1\nfi\nif [ ! -f \"$tmp/xuat1/deploy.log\" ] || ! diff -q \"$tmp/exp_log1.txt\" \"$tmp/xuat1/deploy.log\" >/dev/null 2>&1; then\n  echo \"Tệp deploy.log chưa khớp nội dung in ra màn hình.\"\n  err=1\nfi\nif [ ! -f \"$tmp/xuat1/audit.log\" ] || ! diff -q \"$tmp/exp_audit1.txt\" \"$tmp/xuat1/audit.log\" >/dev/null 2>&1; then\n  echo \"Tệp audit.log chưa ghi đủ và đúng định dạng AUDIT: cho từng dịch vụ.\"\n  err=1\nfi\nif [ ! -f \"$tmp/xuat1/proxy.conf\" ]; then\n  echo \"Chưa tạo tệp proxy.conf.\"\n  err=1\nelif ! grep -q '\\$host' \"$tmp/xuat1/proxy.conf\" || ! grep -q '\\$remote_addr' \"$tmp/xuat1/proxy.conf\"; then\n  echo \"proxy.conf bị mất biến \\$host hoặc \\$remote_addr — hãy kiểm tra heredoc bọc nháy.\"\n  err=1\nelif ! diff -q \"$tmp/exp_conf1.txt\" \"$tmp/xuat1/proxy.conf\" >/dev/null 2>&1; then\n  echo \"Nội dung proxy.conf chưa khớp các dịch vụ OK.\"\n  err=1\nfi\n\n# Bộ dữ liệu 2 (ca khó): đường dẫn có dấu cách, cổng không phải số, cổng > 65535, dòng cuối thiếu \\n\nmkdir -p \"$tmp/du lieu 2\"\nprintf 'cache\\nmetrics\\nauth' > \"$tmp/du lieu 2/dich-vu.txt\"\nprintf 'abc\\n70000\\n4000' > \"$tmp/du lieu 2/cong.txt\"\n\nif ! bash ./bai.sh \"$tmp/du lieu 2\" \"$tmp/ket qua 2\" >\"$tmp/out2.txt\" 2>\"$tmp/err2.txt\"; then\n  echo \"bai.sh bị lỗi khi đường dẫn chứa dấu cách hoặc có cổng không hợp lệ.\"\n  err=1\nfi\nsleep 0.2\n\nprintf 'CHECK: FAIL cache abc\\nCHECK: FAIL metrics 70000\\nCHECK: OK auth 4000\\nDONE\\n' > \"$tmp/exp_log2.txt\"\nprintf 'AUDIT: FAIL cache abc\\nAUDIT: FAIL metrics 70000\\nAUDIT: OK auth 4000\\n' > \"$tmp/exp_audit2.txt\"\ncat <<'EOF' > \"$tmp/exp_conf2.txt\"\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nproxy_pass http://127.0.0.1:4000; # auth\nEOF\n\nif ! diff -q \"$tmp/exp_log2.txt\" \"$tmp/ket qua 2/deploy.log\" >/dev/null 2>&1 \\\n  || ! diff -q \"$tmp/exp_audit2.txt\" \"$tmp/ket qua 2/audit.log\" >/dev/null 2>&1 \\\n  || ! diff -q \"$tmp/exp_conf2.txt\" \"$tmp/ket qua 2/proxy.conf\" >/dev/null 2>&1; then\n  echo \"Kết quả sai trên bộ dữ liệu thứ hai (đường dẫn có dấu cách và cổng không hợp lệ).\"\n  err=1\nfi\n\n# Bộ dữ liệu 3: tệp đầu vào rỗng\nmkdir -p \"$tmp/du lieu rong\"\n: > \"$tmp/du lieu rong/dich-vu.txt\"\n: > \"$tmp/du lieu rong/cong.txt\"\n\nif ! bash ./bai.sh \"$tmp/du lieu rong\" \"$tmp/xuat rong\" >\"$tmp/out3.txt\" 2>\"$tmp/err3.txt\"; then\n  echo \"bai.sh thoát khác 0 khi hai tệp đầu vào rỗng.\"\n  err=1\nfi\nsleep 0.2\n\nprintf 'DONE\\n' > \"$tmp/exp_log3.txt\"\ncat <<'EOF' > \"$tmp/exp_conf3.txt\"\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nEOF\n\nif ! diff -q \"$tmp/exp_log3.txt\" \"$tmp/xuat rong/deploy.log\" >/dev/null 2>&1 \\\n  || [ ! -f \"$tmp/xuat rong/audit.log\" ] || [ -s \"$tmp/xuat rong/audit.log\" ] \\\n  || ! diff -q \"$tmp/exp_conf3.txt\" \"$tmp/xuat rong/proxy.conf\" >/dev/null 2>&1; then\n  echo \"Xử lý chưa đúng khi tệp dịch vụ và tệp cổng đều rỗng.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cách dùng: $0 <thu_muc_du_lieu> <thu_muc_xuat>\" >&2\n  exit 1\nfi\n\nin_dir=\"$1\"\nout_dir=\"$2\"\n\nif [ ! -f \"$in_dir/dich-vu.txt\" ] || [ ! -f \"$in_dir/cong.txt\" ]; then\n  echo \"Thiếu dich-vu.txt hoặc cong.txt trong: $in_dir\" >&2\n  exit 1\nfi\n\nmkdir -p \"$out_dir\"\n\n# Lưu stdout/stderr gốc để khôi phục và đợi tee ghi xong ở cuối script\nexec 5>&1 6>&2\nexec > >(tee \"$out_dir/deploy.log\") 2>&1\ntee_pid=$!\n\n# Mở fd kiểm toán tự cấp số (>= 10) tránh đụng các fd khác\nexec {audit}>\"$out_dir/audit.log\"\n\n# Giữ một tiến trình đồng hành duy nhất cho suốt vòng lặp và lưu PID để wait an toàn dưới set -u\ncoproc CHECK { ./kiem-cong.sh; }\ncheck_pid=$CHECK_PID\n\n# Heredoc bọc nháy giữ nguyên biến nginx $host và $remote_addr\ncat <<'CONF' > \"$out_dir/proxy.conf\"\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nCONF\n\n# Mở đồng thời hai tệp trên fd 3 và fd 4\nexec 3<\"$in_dir/dich-vu.txt\" 4<\"$in_dir/cong.txt\"\n\nwhile true; do\n  r1=0; IFS= read -r dv <&3 || r1=$?\n  r2=0; IFS= read -r cong <&4 || r2=$?\n  if [[ $r1 -ne 0 && -z $dv ]] || [[ $r2 -ne 0 && -z $cong ]]; then\n    break\n  fi\n  [ -z \"$dv\" ] && continue\n\n  printf '%s %s\\n' \"$dv\" \"$cong\" >&\"${CHECK[1]}\"\n  IFS= read -r -t 5 kq <&\"${CHECK[0]}\"\n\n  printf 'CHECK: %s\\n' \"$kq\"\n  printf 'AUDIT: %s\\n' \"$kq\" >&\"$audit\"\n\n  case \"$kq\" in\n    OK\\ *)\n      printf 'proxy_pass http://127.0.0.1:%s; # %s\\n' \"$cong\" \"$dv\" >> \"$out_dir/proxy.conf\"\n      ;;\n  esac\ndone\n\nexec 3<&- 4<&-\nexec {CHECK[1]}>&-\nwait \"$check_pid\"\nexec {audit}>&-\n\necho \"DONE\"\n\n# Khôi phục stdout/stderr để tee nhận EOF và xả hết dữ liệu xuống deploy.log\nexec 1>&5 2>&6 5>&- 6>&-\nif [ -n \"${tee_pid:-}\" ]; then\n  wait \"$tee_pid\" 2>/dev/null || true\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Separate channels prevent data and diagnostics from mixing. A coprocess runs independently, while explicit EOF handling avoids losing records.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cách dùng: $0 &lt;thu_muc_du_lieu&gt; &lt;thu_muc_xuat&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nin_dir=\"$1\"\nout_dir=\"$2\"\n\nif [ ! -f \"$in_dir/dich-vu.txt\" ] || [ ! -f \"$in_dir/cong.txt\" ]; then\n  echo \"Thiếu dich-vu.txt hoặc cong.txt trong: $in_dir\" &gt;&amp;2\n  exit 1\nfi\n\nmkdir -p \"$out_dir\"\n\nexec 5&gt;&amp;1 6&gt;&amp;2\nexec &gt; &gt;(tee \"$out_dir/deploy.log\") 2&gt;&amp;1\ntee_pid=$!\n\nexec {audit}&gt;\"$out_dir/audit.log\"\n\ncoproc CHECK { ./kiem-cong.sh; }\ncheck_pid=$CHECK_PID\n\ncat &lt;&lt;'CONF' &gt; \"$out_dir/proxy.conf\"\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nCONF\n\nexec 3&lt;\"$in_dir/dich-vu.txt\" 4&lt;\"$in_dir/cong.txt\"\n\nwhile true; do\n  r1=0; IFS= read -r dv &lt;&amp;3 || r1=$?\n  r2=0; IFS= read -r cong &lt;&amp;4 || r2=$?\n  if [[ $r1 -ne 0 &amp;&amp; -z $dv ]] || [[ $r2 -ne 0 &amp;&amp; -z $cong ]]; then\n    break\n  fi\n  [ -z \"$dv\" ] &amp;&amp; continue\n\n  printf '%s %s\\n' \"$dv\" \"$cong\" &gt;&amp;\"${CHECK[1]}\"\n  IFS= read -r -t 5 kq &lt;&amp;\"${CHECK[0]}\"\n\n  printf 'CHECK: %s\\n' \"$kq\"\n  printf 'AUDIT: %s\\n' \"$kq\" &gt;&amp;\"$audit\"\n\n  case \"$kq\" in\n    OK\\ *)\n      printf 'proxy_pass http://127.0.0.1:%s; # %s\\n' \"$cong\" \"$dv\" &gt;&gt; \"$out_dir/proxy.conf\"\n      ;;\n  esac\ndone\n\nexec 3&lt;&amp;- 4&lt;&amp;-\nexec {CHECK[1]}&gt;&amp;-\nwait \"$check_pid\"\nexec {audit}&gt;&amp;-\n\necho \"DONE\"\n\nexec 1&gt;&amp;5 2&gt;&amp;6 5&gt;&amp;- 6&gt;&amp;-\nif [ -n \"${tee_pid:-}\" ]; then\n  wait \"$tee_pid\" 2&gt;/dev/null || true\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script gom đúng các kỹ thuật luồng nâng cao vào một quy trình triển khai thật: <code>exec &gt; &gt;(tee ...) 2&gt;&amp;1</code> ghi nhật ký toàn cục mà không phải rắc <code>| tee</code> khắp nơi; <code>exec {audit}&gt;...</code> để bash tự chọn fd rảnh ≥ 10 không đụng fd 3, 4, 5, 6; <code>coproc</code> giữ <code>./kiem-cong.sh</code> sống suốt vòng lặp rồi đóng đầu ghi <code>exec {CHECK[1]}&gt;&amp;-</code> và <code>wait \"$check_pid\"</code> để nó thoát sạch; <code>&lt;&lt;'CONF'</code> bảo vệ biến nginx; và tách kiểm tra mã thoát <code>read</code> giữ lại dòng cuối không có ký tự xuống dòng. Đóng và khôi phục fd 1, 2 trước <code>wait \"$tee_pid\"</code> đảm bảo <code>tee</code> xả xong toàn bộ dữ liệu xuống <code>deploy.log</code> trước khi script kết thúc.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Cách dùng: $0 &lt;thu_muc_du_lieu&gt; &lt;thu_muc_xuat&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nin_dir=\"$1\"\nout_dir=\"$2\"\n\nif [ ! -f \"$in_dir/dich-vu.txt\" ] || [ ! -f \"$in_dir/cong.txt\" ]; then\n  echo \"Thiếu dich-vu.txt hoặc cong.txt trong: $in_dir\" &gt;&amp;2\n  exit 1\nfi\n\nmkdir -p \"$out_dir\"\n\n# Lưu stdout/stderr gốc để khôi phục và đợi tee ghi xong ở cuối script\nexec 5&gt;&amp;1 6&gt;&amp;2\nexec &gt; &gt;(tee \"$out_dir/deploy.log\") 2&gt;&amp;1\ntee_pid=$!\n\n# Mở fd kiểm toán tự cấp số (&gt;= 10) tránh đụng các fd khác\nexec {audit}&gt;\"$out_dir/audit.log\"\n\n# Giữ một tiến trình đồng hành duy nhất cho suốt vòng lặp và lưu PID để wait an toàn dưới set -u\ncoproc CHECK { ./kiem-cong.sh; }\ncheck_pid=$CHECK_PID\n\n# Heredoc bọc nháy giữ nguyên biến nginx $host và $remote_addr\ncat &lt;&lt;'CONF' &gt; \"$out_dir/proxy.conf\"\nproxy_set_header Host $host;\nproxy_set_header X-Real-IP $remote_addr;\nCONF\n\n# Mở đồng thời hai tệp trên fd 3 và fd 4\nexec 3&lt;\"$in_dir/dich-vu.txt\" 4&lt;\"$in_dir/cong.txt\"\n\nwhile true; do\n  r1=0; IFS= read -r dv &lt;&amp;3 || r1=$?\n  r2=0; IFS= read -r cong &lt;&amp;4 || r2=$?\n  if [[ $r1 -ne 0 &amp;&amp; -z $dv ]] || [[ $r2 -ne 0 &amp;&amp; -z $cong ]]; then\n    break\n  fi\n  [ -z \"$dv\" ] &amp;&amp; continue\n\n  printf '%s %s\\n' \"$dv\" \"$cong\" &gt;&amp;\"${CHECK[1]}\"\n  IFS= read -r -t 5 kq &lt;&amp;\"${CHECK[0]}\"\n\n  printf 'CHECK: %s\\n' \"$kq\"\n  printf 'AUDIT: %s\\n' \"$kq\" &gt;&amp;\"$audit\"\n\n  case \"$kq\" in\n    OK\\ *)\n      printf 'proxy_pass http://127.0.0.1:%s; # %s\\n' \"$cong\" \"$dv\" &gt;&gt; \"$out_dir/proxy.conf\"\n      ;;\n  esac\ndone\n\nexec 3&lt;&amp;- 4&lt;&amp;-\nexec {CHECK[1]}&gt;&amp;-\nwait \"$check_pid\"\nexec {audit}&gt;&amp;-\n\necho \"DONE\"\n\n# Khôi phục stdout/stderr để tee nhận EOF và xả hết dữ liệu xuống deploy.log\nexec 1&gt;&amp;5 2&gt;&amp;6 5&gt;&amp;- 6&gt;&amp;-\nif [ -n \"${tee_pid:-}\" ]; then\n  wait \"$tee_pid\" 2&gt;/dev/null || true\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-12-bang-tra",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-12-bang-tra"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.12 Literal square brackets",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "jq",
+        "grep",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-21-12-bang-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'Xem IP\\nCai jq [DOI]\\nDem dong\\n' &gt; a.txt\ngrep -c '[DOI]' a.txt\ngrep -cF '[DOI]' a.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'Xem IP\\nCai jq [DOI]\\nDem dong\\n' &gt; a.txt\ngrep -c '[DOI]' a.txt\ngrep -cF '[DOI]' a.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.12 Literal square brackets\n\nAnswer in the answer panel (no code needed).\n\n1. Square brackets in grep. What do these two commands count?Dấu ngoặc vuông trong grep. Hai lệnh này đếm được mấy?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n3\n1\n\nThe first search interprets the brackets as a character class. The fixed-string search requires the entire marker.\n\nVới `grep` thường, `[DOI]` nghĩa là \"một trong ba chữ D, O, I\", nên cả ba dòng đều khớp. Cờ `-F` tìm nguyên văn thì chỉ còn một dòng. Tìm chữ có ký hiệu lạ thì nhớ thêm `-F`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3\n1</pre><p>The first search interprets the brackets as a character class. The fixed-string search requires the entire marker.</p>",
+      "solutionExplanationHtmlVi": "<pre>3\n1</pre><p>Với <code>grep</code> thường, <code>[DOI]</code> nghĩa là \"một trong ba chữ D, O, I\", nên cả ba dòng đều khớp. Cờ <code>-F</code> tìm nguyên văn thì chỉ còn một dòng. Tìm chữ có ký hiệu lạ thì nhớ thêm <code>-F</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Square brackets in <code>grep</code>. What do these two commands count?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dấu ngoặc vuông trong <code>grep</code>. Hai lệnh này đếm được mấy?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3\n1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1\n3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3\n3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1\n1</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first search interprets the brackets as a character class. The fixed-string search requires the entire marker.</p><p><i>VI: Với <code>grep</code> thường, <code>[DOI]</code> nghĩa là \"một trong ba chữ D, O, I\", nên cả ba dòng đều khớp. Cờ <code>-F</code> tìm nguyên văn thì chỉ còn một dòng. Tìm chữ có ký hiệu lạ thì nhớ thêm <code>-F</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.12 Pull out just the network commands for Linux",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-21-12-bang-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May is about to fix the network in a lab full of Linux machines and wants a small paper to bring along. You have <code>tra.tsv</code>, a command table for three operating systems. Each line has 5 tab-separated columns:</p><pre>group  task  Windows  macOS  Linux</pre><p>A task marked <code>[ĐỔI]</code> <b>changes the machine</b>. This time May only wants to look, not change anything.</p><p>Write to <code>to-giay.txt</code> the <b>Linux</b> column of tasks in group <code>mang</code> that are <b>not</b> marked <code>[ĐỔI]</code>, one command per line, in table order.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May sắp tới sửa mạng cho phòng tập toàn máy Linux và muốn mang theo một tờ giấy nhỏ. Bạn có <code>tra.tsv</code>, bảng tra lệnh cho ba hệ điều hành. Mỗi dòng có 5 cột cách nhau bằng dấu tab:</p><pre>nhóm  việc  Windows  macOS  Linux</pre><p>Việc có chữ <code>[ĐỔI]</code> là việc làm <b>thay đổi máy</b>. Lần này May chỉ muốn xem, chưa muốn đổi gì.</p><p>Ghi vào <code>to-giay.txt</code> cột <b>Linux</b> của những việc thuộc nhóm <code>mang</code> và <b>không</b> có chữ <code>[ĐỔI]</code>, mỗi lệnh một dòng, đúng thứ tự trong bảng.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Split the table on tabs.|||Lệnh có dấu cách bên trong, nên phải tách cột bằng tab: `awk -F'\\t'`. Cột Linux là `$5`.",
+        "Select the network group and exclude the change marker with index.|||Hai điều kiện: `$1 == \"mang\"` và `index($2, \"[ĐỔI]\") == 0`. Hàm `index` tìm chữ nguyên văn, nên dấu ngoặc vuông không có nghĩa đặc biệt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-2112-pull-out-just-the-network-commands.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n{\n  printf 'may\\tXem RAM còn dùng được\\tGet-Counter \"\\\\Memory\\\\Available MBytes\"\\tmemory_pressure\\tfree -h\\n'\n  printf 'mang\\tXem địa chỉ IP\\tipconfig\\tipconfig getifaddr en0\\tip -br address\\n'\n  printf 'mang\\tAi đang giữ cổng 3000\\tGet-NetTCPConnection -LocalPort 3000\\tlsof -nP -iTCP:3000\\tss -tlnp \"sport = :3000\"\\n'\n  printf 'mang\\tNối lại Wi-Fi [ĐỔI]\\tnetsh wlan connect name=PhongTap\\tnetworksetup -setairportpower en0 on\\tnmcli device connect wlan0\\n'\n  printf 'tep\\tTìm tệp to\\tGet-ChildItem -Recurse\\tfind . -size +100M\\tfind . -size +100M\\n'\n  printf 'mang\\tHỏi tên trang ra số\\tResolve-DnsName vi-du.example\\tdscacheutil -q host -a name vi-du.example\\tresolvectl query vi-du.example\\n'\n  printf 'mang-ao\\tXem mạng của máy ảo\\tGet-VMSwitch\\tifconfig bridge100\\tvirsh net-list\\n'\n  printf 'mang\\tXoá sổ tay DNS [ĐỔI]\\tClear-DnsClientCache\\tdscacheutil -flushcache\\tresolvectl flush-caches\\n'\n  printf 'mang\\tThử tới router\\tping -n 4 192.0.2.1\\tping -c 4 192.0.2.1\\tping -c 4 192.0.2.1\\n'\n} > tra.tsv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-2112-pull-out-just-the-network-commands.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s to-giay.txt ]; then echo \"Chưa có tệp to-giay.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < to-giay.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -q 'nmcli\\|flush'; then echo \"Có lệnh làm thay đổi máy lọt vào.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'virsh'; then echo \"Có lệnh của nhóm mang-ao lọt vào. Nhóm phải đúng là mang.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'ipconfig\\|lsof\\|Get-\\|dscacheutil\\|Resolve\\|ping -n'; then echo \"Có lệnh của Windows hoặc macOS. Chỉ lấy cột Linux.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'free\\|find'; then echo \"Có lệnh của nhóm khác lọt vào.\"; exit 1; fi\nif [ \"$co\" != 'ip -br address\nss -tlnp \"sport = :3000\"\nresolvectl query vi-du.example\nping -c 4 192.0.2.1' ]; then echo \"Còn thiếu lệnh, hoặc lệnh bị cắt ở dấu cách. Các cột cách nhau bằng tab.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# -F'\\t' giữ trọn lệnh có dấu cách\nawk -F'\\t' '$1 == \"mang\" && index($2, \"[ĐỔI]\") == 0 {print $5}' tra.tsv > to-giay.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Literal matching avoids interpreting the brackets as a pattern. The fifth field gives the Linux command in input order.</p><pre>awk -F'\\t' '$1 == \"mang\" &amp;&amp; index($2, \"[ĐỔI]\") == 0 {print $5}' tra.tsv &gt; to-giay.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Bảng tra để ở dạng tệp có cột thì máy lọc được, còn để trong ảnh chụp thì không. Chữ <code>[ĐỔI]</code> là lời nhắc dừng một giây trước khi bấm Enter. Nhờ nó mà May cầm tờ giấy này đi thử thoải mái, không sợ làm mạng tệ hơn.</p><pre># -F'\\t' giữ trọn lệnh có dấu cách\nawk -F'\\t' '$1 == \"mang\" &amp;&amp; index($2, \"[ĐỔI]\") == 0 {print $5}' tra.tsv &gt; to-giay.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.12 Finding a command type",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "type",
+        "echo",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-21-12-bang-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>type -t echo\ntype -t khong-co-lenh-nay || echo \"khong co\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>type -t echo\ntype -t khong-co-lenh-nay || echo \"khong co\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.12 Finding a command type\n\nAnswer in the answer panel (no code needed).\n\n1. What is echo to bash? What does this print?echo là gì đối với bash? Lệnh này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nbuiltin\nkhong co\n\nThe builtin has a known category. The missing command produces a failed lookup and triggers the fallback.\n\n`type` hỏi bash \"gặp chữ này thì bạn sẽ chạy cái gì\". `echo` có sẵn trong bash nên là `builtin`. Tên không tồn tại thì `type -t` im lặng và thoát mã khác 0, rất tiện để kiểm một bảng lệnh.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>builtin\nkhong co</pre><p>The builtin has a known category. The missing command produces a failed lookup and triggers the fallback.</p>",
+      "solutionExplanationHtmlVi": "<pre>builtin\nkhong co</pre><p><code>type</code> hỏi bash \"gặp chữ này thì bạn sẽ chạy cái gì\". <code>echo</code> có sẵn trong bash nên là <code>builtin</code>. Tên không tồn tại thì <code>type -t</code> im lặng và thoát mã khác 0, rất tiện để kiểm một bảng lệnh.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What is <code>echo</code> to bash? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>echo</code> là gì đối với bash? Lệnh này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>file\nkhong co</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>builtin\nkhong co</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>alias\nkhong co</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>builtin</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The builtin has a known category. The missing command produces a failed lookup and triggers the fallback.</p><p><i>VI: <code>type</code> hỏi bash \"gặp chữ này thì bạn sẽ chạy cái gì\". <code>echo</code> có sẵn trong bash nên là <code>builtin</code>. Tên không tồn tại thì <code>type -t</code> im lặng và thoát mã khác 0, rất tiện để kiểm một bảng lệnh.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.12 Build your own lookup command",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-21-12-bang-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The person on duty sits in front of all kinds of machines and keeps forgetting commands. The team asks you for a lookup command that answers from a single word.</p><p><code>tra.tsv</code> has 5 tab-separated columns: group, task, Windows, macOS, Linux. Write <code>tra.sh</code> taking two things, an operating system and a word:</p><pre>bash tra.sh linux cong</pre><p>For every matching task print 2 lines: the task, then the command indented by 4 spaces:</p><pre>Ai dang giu cong 3000\n    ss -tlnp</pre><ul><li>The system is <code>win</code>, <code>mac</code>, or <code>linux</code>. Any other system, or a missing word: message to stderr, code <code>64</code>.</li><li>Search only the <b>group</b> and <b>task</b> columns, not the commands. Ignore letter case.</li><li>The word is literal: searching <code>[DOI]</code> must find exactly the tasks containing <code>[DOI]</code>.</li><li>Nothing found: print <code>khong thay: &lt;word&gt;</code> to stderr, code <code>1</code>.</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Người trực phòng máy ngồi trước đủ loại máy và hay quên lệnh. Nhóm nhờ bạn làm lệnh tra để hỏi một chữ là ra ngay.</p><p><code>tra.tsv</code> có 5 cột cách nhau bằng tab: nhóm, việc, Windows, macOS, Linux. Viết <code>tra.sh</code> nhận hai thứ, hệ điều hành và chữ cần tìm:</p><pre>bash tra.sh linux cong</pre><p>Với mỗi việc khớp, in 2 dòng: tên việc, rồi lệnh thụt vào 4 dấu cách:</p><pre>Ai dang giu cong 3000\n    ss -tlnp</pre><ul><li>Hệ là <code>win</code>, <code>mac</code> hoặc <code>linux</code>. Hệ khác, hoặc gọi thiếu chữ: báo ra stderr, mã <code>64</code>.</li><li>Chỉ tìm trong cột <b>nhóm</b> và cột <b>việc</b>, không tìm trong lệnh. Không phân biệt hoa thường.</li><li>Chữ tìm là chữ nguyên văn: tìm <code>[DOI]</code> phải ra đúng việc có <code>[DOI]</code>.</li><li>Không thấy gì: in <code>khong thay: &lt;chữ&gt;</code> ra stderr, mã <code>1</code>.</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Search only the group and task descriptions.|||`grep` tìm cả dòng nên dính luôn phần lệnh. Để awk tự tìm: `index(tolower($1 \" \" $2), tolower(chu)) > 0`, vừa nguyên văn vừa không phân biệt hoa thường.",
+        "Choose the output column by platform and return failure for no matches.|||Chọn số cột bằng `case \"$1\" in win) c=3 ;; mac) c=4 ;; linux) c=5 ;; *) ... ;; esac`, đưa vào awk bằng `-v c=\"$c\"`, in `$c`. Để biết có thấy gì không, dùng biến đếm và `exit (n == 0)` ở `END`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-2112-build-your-own-lookup-command.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n{\n  printf 'may\\tXem RAM con trong\\tGet-Counter\\tmemory_pressure\\tfree -h\\n'\n  printf 'mang\\tXem dia chi IP\\tipconfig\\tipconfig getifaddr en0\\tip -br address\\n'\n  printf 'mang\\tAi dang giu cong 3000\\tGet-NetTCPConnection -LocalPort 3000\\tlsof -nP -iTCP:3000\\tss -tlnp\\n'\n  printf 'goi\\tCai goi jq [DOI]\\twinget install jqlang.jq\\tbrew install jq\\tdnf install jq\\n'\n  printf 'may\\tTat tien trinh theo so [DOI]\\tStop-Process -Id 1234\\tkill 1234\\tkill 1234\\n'\n  printf 'tep\\tDem dong cua tep\\tGet-Content a.txt | Measure-Object -Line\\twc -l a.txt\\twc -l a.txt\\n'\n} > tra.tsv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-2112-build-your-own-lookup-command.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s tra.sh ]; then echo \"Chưa có tệp tra.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() { # $1 mong, $2 ma, $3 he, $4 chu\n  ra=$(bash tra.sh \"$3\" \"$4\" 2>/dev/null); ma=$?\n  if [ \"$ra\" != \"$1\" ]; then echo \"tra.sh $3 \\\"$4\\\" chưa đúng. Script in:\"; printf '%s\\n' \"${ra:-không có gì}\" | head -6; exit 1; fi\n  if [ $ma != \"$2\" ]; then echo \"tra.sh $3 \\\"$4\\\" in đúng, nhưng mã thoát là $ma thay vì $2.\"; exit 1; fi\n}\nthu 'Ai dang giu cong 3000\n    ss -tlnp' 0 linux cong\nthu 'Ai dang giu cong 3000\n    Get-NetTCPConnection -LocalPort 3000' 0 win CONG\nthu 'Xem RAM con trong\n    memory_pressure\nTat tien trinh theo so [DOI]\n    kill 1234' 0 mac may\nthu 'Cai goi jq [DOI]\n    dnf install jq\nTat tien trinh theo so [DOI]\n    kill 1234' 0 linux '[DOI]'\nthu 'Dem dong cua tep\n    Get-Content a.txt | Measure-Object -Line' 0 win 'dem dong'\nthu '' 1 linux tlnp\nthu '' 1 linux 'x.m'\nif [ \"$(bash tra.sh linux 'x.m' 2>&1 >/dev/null)\" != 'khong thay: x.m' ]; then echo \"Khi không thấy, stderr cần có đúng dòng khong thay: kèm chữ đã tìm.\"; exit 1; fi\nthu '' 64 android cong\nbash tra.sh linux > /dev/null 2>&1; ma=$?\nif [ $ma != 64 ]; then echo \"Gọi thiếu chữ cần tìm thì mã thoát phải là 64, hiện là $ma.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# index() tìm chữ nguyên văn và chỉ trong cột 1, 2\ncat > tra.sh <<'EOF'\n#!/usr/bin/env bash\ndung() { echo \"dung: tra.sh win|mac|linux <chu can tim>\" >&2; exit 64; }\nif [ $# -ne 2 ] || [ -z \"$2\" ]; then dung; fi\ncase $1 in win) c=3 ;; mac) c=4 ;; linux) c=5 ;; *) dung ;; esac\nif ! awk -F'\\t' -v c=\"$c\" -v chu=\"$2\" '\n  index(tolower($1 \" \" $2), tolower(chu)) { print $2; print \"    \" $c; n++ }\n  END { exit (n == 0) }' tra.tsv; then\n  echo \"khong thay: $2\" >&2\n  exit 1\nfi\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Case-insensitive literal search avoids matches inside command text. The selected column supplies the appropriate platform command.</p><pre>cat &gt; tra.sh &lt;&lt;'EOF'\ndung() { echo \"dung: tra.sh win|mac|linux &lt;chu can tim&gt;\" &gt;&amp;2; exit 64; }\nif [ $# -ne 2 ] || [ -z \"$2\" ]; then dung; fi\ncase $1 in win) c=3 ;; mac) c=4 ;; linux) c=5 ;; *) dung ;; esac\nif ! awk -F'\\t' -v c=\"$c\" -v chu=\"$2\" '\n  index(tolower($1 \" \" $2), tolower(chu)) { print $2; print \"    \" $c; n++ }\n  END { exit (n == 0) }' tra.tsv; then\n  echo \"khong thay: $2\" &gt;&amp;2\n  exit 1\nfi\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Với <code>grep</code>, dấu ngoặc vuông và dấu chấm có nghĩa riêng, nên tìm <code>[DOI]</code> ra gần như mọi dòng. <code>index</code> trong awk chỉ so chữ với chữ. Muốn dùng hằng ngày, đặt <code>tra.tsv</code> ở một chỗ cố định rồi gọi script này bằng một tên ngắn. Mỗi lần học được lệnh mới, bạn chỉ cần thêm một dòng vào bảng.</p><pre># index() tìm chữ nguyên văn và chỉ trong cột 1, 2\ncat &gt; tra.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\ndung() { echo \"dung: tra.sh win|mac|linux &lt;chu can tim&gt;\" &gt;&amp;2; exit 64; }\nif [ $# -ne 2 ] || [ -z \"$2\" ]; then dung; fi\ncase $1 in win) c=3 ;; mac) c=4 ;; linux) c=5 ;; *) dung ;; esac\nif ! awk -F'\\t' -v c=\"$c\" -v chu=\"$2\" '\n  index(tolower($1 \" \" $2), tolower(chu)) { print $2; print \"    \" $c; n++ }\n  END { exit (n == 0) }' tra.tsv; then\n  echo \"khong thay: $2\" &gt;&amp;2\n  exit 1\nfi\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.12 A lookup table needs tests too",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "awk",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-21-12-bang-tra"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Several people add lines to <code>tra.tsv</code>, and today the person on duty typed a command from it and got <code>command not found</code>. A wrong table is worse than none. The team is waiting for your table checker.</p><p>A valid table has 5 tab-separated columns: group, task, Windows, macOS, Linux. <code>lenh-co.txt</code> lists the commands that really exist on the team's Linux machines, one name per line.</p><p>Write <code>kiem-bang.sh</code>: <code>bash kiem-bang.sh tra.tsv lenh-co.txt</code>. Go from top to bottom and print one sentence per bad line, reporting only the <b>first problem</b> in this order:</p><pre>dong 4: can 5 cot, co 4\ndong 6: viec bi lap voi dong 2\ndong 7: khong co lenh ipcofnig</pre><ul><li>Skip blank lines and lines starting with <code>#</code>, but still count them in the line numbers.</li><li>\"Repeated\" means the task text equals one on an earlier line that <b>had all 5 columns</b>.</li><li>\"No such command\" looks at the <b>first</b> word of the Linux column. If that word is <code>sudo</code>, look at the next one.</li></ul><p>Problems found: code <code>1</code>. None: print <code>bang tot</code>, code <code>0</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhiều người cùng thêm dòng vào <code>tra.tsv</code>, và hôm nay người trực gõ theo bảng thì máy báo <code>command not found</code>. Bảng tra sai còn tệ hơn không có. Cả nhóm chờ bạn viết lệnh kiểm bảng.</p><p>Bảng đúng có 5 cột cách nhau bằng tab: nhóm, việc, Windows, macOS, Linux. <code>lenh-co.txt</code> liệt kê những lệnh có thật trên máy Linux của nhóm, mỗi dòng một tên.</p><p>Viết <code>kiem-bang.sh</code>: <code>bash kiem-bang.sh tra.tsv lenh-co.txt</code>. Đi từ trên xuống, mỗi dòng lỗi in một câu, chỉ báo <b>lỗi đầu tiên</b> theo thứ tự này:</p><pre>dong 4: can 5 cot, co 4\ndong 6: viec bi lap voi dong 2\ndong 7: khong co lenh ipcofnig</pre><ul><li>Dòng trống hoặc bắt đầu bằng <code>#</code> thì bỏ qua, nhưng vẫn tính vào số dòng.</li><li>\"Bị lặp\" là tên việc giống hệt một việc ở dòng trên <b>đã đủ 5 cột</b>.</li><li>\"Không có lệnh\" xét chữ <b>đầu tiên</b> của cột Linux. Nếu chữ đó là <code>sudo</code> thì xét chữ kế tiếp.</li></ul><p>Có lỗi: mã <code>1</code>. Không có: in <code>bang tot</code>, mã <code>0</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the command inventory before the lookup table.|||Cả bài nằm gọn trong một lệnh awk đọc hai tệp: đọc `lenh-co.txt` trước để nạp vào mảng, rồi tới bảng. `NR == FNR` chỉ đúng khi đang đọc tệp đầu tiên, còn `FNR` là số dòng trong tệp hiện tại.",
+        "Check field count, duplicates and the Linux executable in order.|||Sau mỗi lỗi, in ra rồi `next` để không báo thêm lỗi thứ hai của cùng dòng. Chữ đầu của cột Linux: `split($5, t, \" \"); l = t[1]; if (l == \"sudo\") l = t[2]`. Nhớ rằng `NF` là số cột."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-2112-a-lookup-table-needs-tests-too.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n{\n  printf '# nhom\\tviec\\twin\\tmac\\tlinux\\n'\n  printf 'may\\tXem RAM\\tGet-Counter\\tmemory_pressure\\tfree -h\\n'\n  printf '\\n'\n  printf 'mang\\tXem IP\\tipconfig\\tip -br address\\n'\n  printf 'goi\\tCai jq\\twinget install jq\\tbrew install jq\\tsudo dnf install jq\\n'\n  printf 'may\\tXem RAM\\tGet-Counter\\tvm_stat\\tfre -m\\n'\n  printf 'mang\\tXem router\\troute print\\troute get default\\tipp route\\n'\n  printf 'mang\\tXem IP\\tipconfig\\tifconfig\\tip -br address\\n'\n  printf 'dia\\tXem o dia\\tGet-Volume\\tdf -h\\tsudo dff -h\\n'\n} > tra.tsv\nprintf 'free\\nip\\ndnf\\ndf\\nfind\\nss\\n' > lenh-co.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-2112-a-lookup-table-needs-tests-too.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s kiem-bang.sh ]; then echo \"Chưa có tệp kiem-bang.sh, hoặc tệp đang trống.\"; exit 1; fi\ntrap 'rm -f .kiem-a .kiem-b' EXIT\nthu() { # $1 bang, $2 lenh, $3 mong, $4 ma, $5 mo ta\n  ra=$(bash kiem-bang.sh \"$1\" \"$2\" 2>/dev/null); ma=$?\n  if [ \"$ra\" != \"$3\" ]; then\n    lech=$(printf '%s\\n' \"$ra\" | grep -vxF \"$3\" | head -1)\n    if [ -n \"$lech\" ]; then echo \"$5: có dòng chưa đúng: $lech\"; else echo \"$5: còn thiếu ít nhất một lỗi, hoặc thứ tự dòng chưa đúng.\"; fi\n    exit 1\n  fi\n  if [ $ma != \"$4\" ]; then echo \"$5: chữ in ra đúng, nhưng mã thoát là $ma thay vì $4.\"; exit 1; fi\n}\nthu tra.tsv lenh-co.txt 'dong 4: can 5 cot, co 4\ndong 6: viec bi lap voi dong 2\ndong 7: khong co lenh ipp\ndong 9: khong co lenh dff' 1 \"Bảng tra.tsv\"\nprintf '#x\\n\\na\\tTim tep\\tw\\tm\\tfind . -name \"a b\"\\na\\tTim  tep\\tw\\tm\\tss\\n' > .kiem-a\nthu .kiem-a lenh-co.txt 'bang tot' 0 \"Một bảng không có lỗi\"\nprintf 'a\\tb\\tc\\td\\tls -l\\ta-thua\\na\\tb\\tc\\td\\tls -l\\n' > .kiem-a; printf 'als\\nlsof\\n' > .kiem-b\nthu .kiem-a .kiem-b 'dong 1: can 5 cot, co 6\ndong 2: khong co lenh ls' 1 \"Bảng thừa cột, và lệnh có tên gần giống\"\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Nạp danh sách lệnh vào mảng, rồi xét từng dòng; next giữ cho mỗi dòng chỉ báo một lỗi\ncat > kiem-bang.sh <<'EOF'\n#!/usr/bin/env bash\nawk -F'\\t' '\nNR == FNR { co[$1] = 1; next }\n/^#/ || /^[ \\t]*$/ { next }\nNF != 5 { print \"dong \" FNR \": can 5 cot, co \" NF; loi = 1; next }\n$2 in dong { print \"dong \" FNR \": viec bi lap voi dong \" dong[$2]; loi = 1; next }\n{\n  dong[$2] = FNR\n  split($5, t, \" \"); l = t[1]; if (l == \"sudo\") l = t[2]\n  if (!(l in co)) { print \"dong \" FNR \": khong co lenh \" l; loi = 1 }\n}\nEND { if (!loi) print \"bang tot\"; exit loi + 0 }' \"$2\" \"$1\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first failed rule determines the diagnostic for each row. Using the current file’s line number makes the error easy to locate.</p><pre>cat &gt; kiem-bang.sh &lt;&lt;'EOF'\nawk -F'\\t' '\nNR == FNR { co[$1] = 1; next }\n/^#/ || /^[ \\t]*$/ { next }\nNF != 5 { print \"dong \" FNR \": can 5 cot, co \" NF; loi = 1; next }\n$2 in dong { print \"dong \" FNR \": viec bi lap voi dong \" dong[$2]; loi = 1; next }\n{\n  dong[$2] = FNR\n  split($5, t, \" \"); l = t[1]; if (l == \"sudo\") l = t[2]\n  if (!(l in co)) { print \"dong \" FNR \": khong co lenh \" l; loi = 1 }\n}\nEND { if (!loi) print \"bang tot\"; exit loi + 0 }' \"$2\" \"$1\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Dữ liệu dùng chung cũng cần bài thử như mã. Đặt lệnh này chạy mỗi khi có người sửa bảng, dòng sai sẽ bị chặn trước khi ai đó gõ theo. Số dòng phải là số dòng <b>trong tệp gốc</b>, vì người sửa sẽ mở trình soạn thảo và nhảy thẳng tới đó.</p><pre># Nạp danh sách lệnh vào mảng, rồi xét từng dòng; next giữ cho mỗi dòng chỉ báo một lỗi\ncat &gt; kiem-bang.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nawk -F'\\t' '\nNR == FNR { co[$1] = 1; next }\n/^#/ || /^[ \\t]*$/ { next }\nNF != 5 { print \"dong \" FNR \": can 5 cot, co \" NF; loi = 1; next }\n$2 in dong { print \"dong \" FNR \": viec bi lap voi dong \" dong[$2]; loi = 1; next }\n{\n  dong[$2] = FNR\n  split($5, t, \" \"); l = t[1]; if (l == \"sudo\") l = t[2]\n  if (!(l in co)) { print \"dong \" FNR \": khong co lenh \" l; loi = 1 }\n}\nEND { if (!loi) print \"bang tot\"; exit loi + 0 }' \"$2\" \"$1\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

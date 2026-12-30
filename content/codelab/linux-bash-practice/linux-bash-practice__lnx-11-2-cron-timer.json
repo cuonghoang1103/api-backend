@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-11-2-cron-timer",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-11-2-cron-timer"
+  },
+  "exercises": [
+    {
+      "title": "Linux 11.2 A clean cron environment",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "export",
+        "env",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>export APP_ENV=prod\nenv -i PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'echo \"PATH=$PATH\"; echo \"APP=${APP_ENV:-rong}\"'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>export APP_ENV=prod\nenv -i PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'echo \"PATH=$PATH\"; echo \"APP=${APP_ENV:-rong}\"'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.2 A clean cron environment\n\nAnswer in the answer panel (no code needed).\n\n1. What does this command simulating cron's environment with env -i print?Đoạn lệnh mô phỏng môi trường cron bằng env -i sau sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nPATH=/usr/bin:/bin\nAPP=rong\n\nThe empty environment discards APP_ENV. Only explicitly supplied variables reach the new shell.\n\n`env -i` xoá sạch toàn bộ biến môi trường kế thừa (kể cả `APP_ENV=prod` vừa `export`) rồi chỉ truyền `PATH` và `SHELL` vào `/bin/sh`. Bên trong `/bin/sh`, dấu nháy đơn bên ngoài đã kết thúc nên `${APP_ENV:-rong}` được khai triển bình thường và trả về giá trị mặc định `rong`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>PATH=/usr/bin:/bin\nAPP=rong</pre><p>The empty environment discards APP_ENV. Only explicitly supplied variables reach the new shell.</p>",
+      "solutionExplanationHtmlVi": "<pre>PATH=/usr/bin:/bin\nAPP=rong</pre><p><code>env -i</code> xoá sạch toàn bộ biến môi trường kế thừa (kể cả <code>APP_ENV=prod</code> vừa <code>export</code>) rồi chỉ truyền <code>PATH</code> và <code>SHELL</code> vào <code>/bin/sh</code>. Bên trong <code>/bin/sh</code>, dấu nháy đơn bên ngoài đã kết thúc nên <code>${APP_ENV:-rong}</code> được khai triển bình thường và trả về giá trị mặc định <code>rong</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this command simulating cron's environment with <code>env -i</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh mô phỏng môi trường cron bằng <code>env -i</code> sau sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>PATH=/usr/bin:/bin\nAPP=prod</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>PATH=/usr/bin:/bin\nAPP=rong</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>PATH=/usr/bin:/bin\nAPP=</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>PATH=/usr/bin:/bin\nAPP=${APP_ENV:-rong}</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The empty environment discards APP_ENV. Only explicitly supplied variables reach the new shell.</p><p><i>VI: <code>env -i</code> xoá sạch toàn bộ biến môi trường kế thừa (kể cả <code>APP_ENV=prod</code> vừa <code>export</code>) rồi chỉ truyền <code>PATH</code> và <code>SHELL</code> vào <code>/bin/sh</code>. Bên trong <code>/bin/sh</code>, dấu nháy đơn bên ngoài đã kết thúc nên <code>${APP_ENV:-rong}</code> được khai triển bình thường và trả về giá trị mặc định <code>rong</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.2 Fix a cron.daily script filename so run-parts does not skip it",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "mv",
+        "file paths",
+        "shell execution",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the photo archive server, a teammate dropped <code>cron.daily/don-anh.sh</code> into the daily schedule directory. The script is executable, but <code>run-parts</code> silently skips any filename containing a dot.</p><p>Rename <code>cron.daily/don-anh.sh</code> to <code>cron.daily/don-anh</code> while preserving its content and execute permission. Do not modify or remove <code>cron.daily/xoay-log</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ quản lý thư mục ảnh, đồng nghiệp vừa chép tệp <code>cron.daily/don-anh.sh</code> vào thư mục lịch chạy hằng ngày. Tệp đã có quyền thực thi, nhưng khi <code>run-parts</code> quét <code>cron.daily/</code>, nó âm thầm bỏ qua mọi tệp có dấu chấm trong tên.</p><p>Hãy đổi tên <code>cron.daily/don-anh.sh</code> thành <code>cron.daily/don-anh</code> (giữ nguyên nội dung và quyền thực thi). Không sửa hoặc xoá <code>cron.daily/xoay-log</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the filename rules for run-parts.|||Quy tắc của `run-parts` chỉ chấp nhận tên tệp gồm chữ cái, chữ số, dấu gạch dưới `_` và dấu gạch ngang `-` (không được có dấu chấm như `.sh`).",
+        "Rename the file without changing its mode.|||Chỉ cần dùng một lệnh `mv` để đổi tên tệp mà vẫn giữ nguyên nội dung và quyền thực thi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-112-fix-a-crondaily-script-filename-so-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cron.daily\ncat <<'EOF' > cron.daily/don-anh.sh\n#!/bin/sh\necho \"Don anh tam xong\"\nEOF\ncat <<'EOF' > cron.daily/xoay-log\n#!/bin/sh\necho \"Xoay log xong\"\nEOF\nchmod +x cron.daily/don-anh.sh cron.daily/xoay-log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-112-fix-a-crondaily-script-filename-so-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ -e cron.daily/don-anh.sh ]; then\n  echo \"Tệp cũ cron.daily/don-anh.sh vẫn còn tồn tại.\"\n  err=1\nfi\nif [ ! -f cron.daily/don-anh ]; then\n  echo \"Chưa có tệp cron.daily/don-anh đúng tên yêu cầu.\"\n  err=1\nelse\n  if [ ! -x cron.daily/don-anh ]; then\n    echo \"Tệp cron.daily/don-anh bị mất quyền thực thi.\"\n    err=1\n  fi\n  if ! grep -q \"Don anh tam xong\" cron.daily/don-anh; then\n    echo \"Nội dung của cron.daily/don-anh đã bị thay đổi.\"\n    err=1\n  fi\nfi\nif [ ! -f cron.daily/xoay-log ] || [ ! -x cron.daily/xoay-log ]; then\n  echo \"Tệp cron.daily/xoay-log đã bị sửa hoặc xoá.\"\n  err=1\nfi\nfor f in cron.daily/*; do\n  b=\"${f#cron.daily/}\"\n  case \"$b\" in\n    don-anh|xoay-log) ;;\n    *)\n      echo \"Có tệp không đúng yêu cầu trong cron.daily: $b\"\n      err=1\n      ;;\n  esac\ndone\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đổi tên bỏ đuôi .sh để run-parts không bỏ qua tệp trong cron.daily\nmv cron.daily/don-anh.sh cron.daily/don-anh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The default naming convention excludes names containing dots. Renaming preserves executable permission.</p><pre>mv cron.daily/don-anh.sh cron.daily/don-anh</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>mv cron.daily/don-anh.sh cron.daily/don-anh</code> bỏ dấu chấm khỏi tên tệp mà vẫn giữ nguyên quyền thực thi (<code>+x</code>) và nội dung. Trên hệ thống thật, <code>run-parts</code> (dùng cho <code>/etc/cron.daily/</code> và cả <code>/etc/cron.d/</code>) âm thầm bỏ qua mọi tên tệp chứa dấu chấm như <code>.sh</code>, <code>.cron</code>, <code>.bak</code> mà không báo lỗi nào.</p><pre># Đổi tên bỏ đuôi .sh để run-parts không bỏ qua tệp trong cron.daily\nmv cron.daily/don-anh.sh cron.daily/don-anh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.2 Daily job filenames",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "chmod",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p d &amp;&amp; touch d/backup-db d/backup.sh d/noexec-job d/rotate.bak\nchmod +x d/backup-db d/backup.sh d/rotate.bak\nfor f in d/*; do\n  [ -x \"$f\" ] &amp;&amp; case \"$f\" in *.*) ;; *) echo \"${f#d/}\" ;; esac\ndone</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p d &amp;&amp; touch d/backup-db d/backup.sh d/noexec-job d/rotate.bak\nchmod +x d/backup-db d/backup.sh d/rotate.bak\nfor f in d/*; do\n  [ -x \"$f\" ] &amp;&amp; case \"$f\" in *.*) ;; *) echo \"${f#d/}\" ;; esac\ndone</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.2 Daily job filenames\n\nAnswer in the answer panel (no code needed).\n\n1. What does this snippet simulating run-parts filtering on cron.daily print?Đoạn lệnh mô phỏng quy tắc lọc tệp của run-parts trên thư mục cron.daily sau sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nbackup-db\n\nThe loop requires executable permission and a name without a dot. Only backup-db passes both tests.\n\n`run-parts` đòi hỏi tệp vừa phải có quyền thực thi (`-x`) vừa không chứa dấu chấm trong tên. `noexec-job` bị loại vì thiếu `+x`, còn `backup.sh` và `rotate.bak` đều bị loại vì có dấu chấm, nên chỉ duy nhất `backup-db` được in ra.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>backup-db</pre><p>The loop requires executable permission and a name without a dot. Only backup-db passes both tests.</p>",
+      "solutionExplanationHtmlVi": "<pre>backup-db</pre><p><code>run-parts</code> đòi hỏi tệp vừa phải có quyền thực thi (<code>-x</code>) vừa không chứa dấu chấm trong tên. <code>noexec-job</code> bị loại vì thiếu <code>+x</code>, còn <code>backup.sh</code> và <code>rotate.bak</code> đều bị loại vì có dấu chấm, nên chỉ duy nhất <code>backup-db</code> được in ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this snippet simulating <code>run-parts</code> filtering on <code>cron.daily</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh mô phỏng quy tắc lọc tệp của <code>run-parts</code> trên thư mục <code>cron.daily</code> sau sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>backup-db\nbackup.sh</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>backup-db\nnoexec-job</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>backup-db\nbackup.sh\nrotate.bak</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>backup-db</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The loop requires executable permission and a name without a dot. Only backup-db passes both tests.</p><p><i>VI: <code>run-parts</code> đòi hỏi tệp vừa phải có quyền thực thi (<code>-x</code>) vừa không chứa dấu chấm trong tên. <code>noexec-job</code> bị loại vì thiếu <code>+x</code>, còn <code>backup.sh</code> và <code>rotate.bak</code> đều bị loại vì có dấu chấm, nên chỉ duy nhất <code>backup-db</code> được in ra.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.2 Test a job in a clean cron-like environment with env -i",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "env",
+        "parameter expansion",
+        "PATH",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project has a <code>./kiem-tra-cron.sh</code> script that checks whether personal environment variables leak into a scheduled run.</p><p>Run <code>./kiem-tra-cron.sh</code> in a single command using <code>env -i</code> to wipe the current environment, setting only minimal cron-like variables (<code>PATH=/usr/bin:/bin</code>, <code>SHELL=/bin/sh</code>, optionally keeping <code>HOME</code> and <code>LOGNAME</code>), invoking it via <code>/bin/sh -c</code>, and saving all output (stdout and stderr) to <code>ket-qua.txt</code>.</p><p>Lines printed by <code>./kiem-tra-cron.sh</code>:</p><ul><li><code>PATH=...</code></li><li><code>SHELL=...</code></li><li><code>EXTRA=...</code> (number of leaked extra environment variables; must be <code>EXTRA=0</code>)</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> có tệp <code>./kiem-tra-cron.sh</code> dùng để kiểm tra xem môi trường chạy tác vụ có bị rò rỉ biến môi trường cá nhân hay không.</p><p>Hãy chạy <code>./kiem-tra-cron.sh</code> bằng một lệnh duy nhất sử dụng <code>env -i</code> để xoá sạch môi trường hiện tại, chỉ truyền các biến tối thiểu giống cron (<code>PATH=/usr/bin:/bin</code>, <code>SHELL=/bin/sh</code>, có thể giữ thêm <code>HOME</code> và <code>LOGNAME</code>), chạy qua <code>/bin/sh -c</code>, và ghi toàn bộ kết quả (stdout và stderr) vào tệp <code>ket-qua.txt</code>.</p><p>Định dạng các dòng mà <code>./kiem-tra-cron.sh</code> tự in ra:</p><ul><li><code>PATH=...</code></li><li><code>SHELL=...</code></li><li><code>EXTRA=...</code> (số biến môi trường ngoài lọt vào; cần đạt <code>EXTRA=0</code>)</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Start with env -i.|||Dùng `env -i` ở đầu lệnh để xoá sạch toàn bộ biến môi trường kế thừa từ shell hiện tại trước khi gán `PATH=/usr/bin:/bin` và `SHELL=/bin/sh`.",
+        "Supply only the required variables and capture both streams.|||Cấu trúc lệnh có dạng `env -i HOME=\"$HOME\" LOGNAME=\"$LOGNAME\" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c '...' > ket-qua.txt 2>&1`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-112-test-a-job-in-a-clean-cron-like-env.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > kiem-tra-cron.sh\n#!/bin/sh\nprintf 'PATH=%s\\n' \"${PATH:-}\"\nprintf 'SHELL=%s\\n' \"${SHELL:-}\"\nextra=$(env | awk -F= '/^[A-Za-z_][A-Za-z0-9_]*=/ && $1 !~ /^(HOME|LOGNAME|PATH|SHELL|PWD|SHLVL|_)$/{c++} END{print c+0}')\nprintf 'EXTRA=%s\\n' \"$extra\"\nEOF\nchmod +x kiem-tra-cron.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-112-test-a-job-in-a-clean-cron-like-env.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif ! grep -qx 'PATH=/usr/bin:/bin' ket-qua.txt; then\n  echo \"Biến PATH trong ket-qua.txt chưa đúng môi trường cron tối giản.\"\n  err=1\nfi\nif ! grep -qx 'SHELL=/bin/sh' ket-qua.txt; then\n  echo \"Biến SHELL trong ket-qua.txt chưa được đặt về /bin/sh.\"\n  err=1\nfi\nif ! grep -qx 'EXTRA=0' ket-qua.txt; then\n  echo \"Vẫn còn biến môi trường ngoài lọt vào (chưa xoá sạch môi trường).\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Xoá sạch môi trường bằng env -i và chỉ cấp các biến tối giản giống cron\nenv -i HOME=\"$HOME\" LOGNAME=\"${LOGNAME:-}\" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c './kiem-tra-cron.sh' > ket-qua.txt 2>&1\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A minimal environment exposes accidental dependencies on interactive settings.</p><pre>env -i HOME=\"$HOME\" LOGNAME=\"${LOGNAME:-}\" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c './kiem-tra-cron.sh' &gt; ket-qua.txt 2&gt;&amp;1</pre>",
+      "solutionExplanationHtmlVi": "<p><code>env -i</code> xoá toàn bộ biến môi trường từ <code>~/.bashrc</code> hay <code>~/.profile</code> trước khi chạy <code>/bin/sh -c</code>, giúp tái hiện đúng môi trường mỏng của cron ngay trên terminal. Nếu quên <code>-i</code>, các biến cá nhân vẫn tồn tại nên tác vụ chạy tốt khi thử tay nhưng lại lỗi lúc 3 giờ sáng.</p><pre># Xoá sạch môi trường bằng env -i và chỉ cấp các biến tối giản giống cron\nenv -i HOME=\"$HOME\" LOGNAME=\"${LOGNAME:-}\" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c './kiem-tra-cron.sh' &gt; ket-qua.txt 2&gt;&amp;1</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.2 Redirecting two streams",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "functions",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>f() { echo \"ok\"; echo \"loi\" &gt;&amp;2; }\nf &gt;/dev/null 2&gt;&amp;1\necho \"---\"\nf 2&gt;&amp;1 &gt;/dev/null</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>f() { echo \"ok\"; echo \"loi\" &gt;&amp;2; }\nf &gt;/dev/null 2&gt;&amp;1\necho \"---\"\nf 2&gt;&amp;1 &gt;/dev/null</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.2 Redirecting two streams\n\nAnswer in the answer panel (no code needed).\n\n1. What do these two redirection orders (>/dev/null 2>&1 vs 2>&1 >/dev/null) print?Hai cách đặt thứ tự chuyển hướng >/dev/null 2>&1 và 2>&1 >/dev/null sau sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n---\nloi\n\nThe first command discards both streams. In the second, stderr retains the original stdout destination.\n\nChuyển hướng được áp dụng từ trái sang phải. Ở lần gọi đầu (`>/dev/null 2>&1`), fd 1 trỏ sang `/dev/null` rồi fd 2 chép theo fd 1 nên cả `\"ok\"` và `\"loi\"` đều mất. Ở lần gọi sau (`2>&1 >/dev/null`), fd 2 chép fd 1 (đang là màn hình/stdout) trước, rồi fd 1 mới bị đẩy sang `/dev/null`, nên `\"ok\"` biến mất còn `\"loi\"` vẫn được in ra.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>---\nloi</pre><p>The first command discards both streams. In the second, stderr retains the original stdout destination.</p>",
+      "solutionExplanationHtmlVi": "<pre>---\nloi</pre><p>Chuyển hướng được áp dụng từ trái sang phải. Ở lần gọi đầu (<code>&gt;/dev/null 2&gt;&amp;1</code>), fd 1 trỏ sang <code>/dev/null</code> rồi fd 2 chép theo fd 1 nên cả <code>\"ok\"</code> và <code>\"loi\"</code> đều mất. Ở lần gọi sau (<code>2&gt;&amp;1 &gt;/dev/null</code>), fd 2 chép fd 1 (đang là màn hình/stdout) trước, rồi fd 1 mới bị đẩy sang <code>/dev/null</code>, nên <code>\"ok\"</code> biến mất còn <code>\"loi\"</code> vẫn được in ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What do these two redirection orders (<code>&gt;/dev/null 2&gt;&amp;1</code> vs <code>2&gt;&amp;1 &gt;/dev/null</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai cách đặt thứ tự chuyển hướng <code>&gt;/dev/null 2&gt;&amp;1</code> và <code>2&gt;&amp;1 &gt;/dev/null</code> sau sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>---</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>---\nloi</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>---\nok</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>loi\n---\nloi</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first command discards both streams. In the second, stderr retains the original stdout destination.</p><p><i>VI: Chuyển hướng được áp dụng từ trái sang phải. Ở lần gọi đầu (<code>&gt;/dev/null 2&gt;&amp;1</code>), fd 1 trỏ sang <code>/dev/null</code> rồi fd 2 chép theo fd 1 nên cả <code>\"ok\"</code> và <code>\"loi\"</code> đều mất. Ở lần gọi sau (<code>2&gt;&amp;1 &gt;/dev/null</code>), fd 2 chép fd 1 (đang là màn hình/stdout) trước, rồi fd 1 mới bị đẩy sang <code>/dev/null</code>, nên <code>\"ok\"</code> biến mất còn <code>\"loi\"</code> vẫn được in ra.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.2 Fix four classic mistakes in an order server crontab file",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "file tests",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The file <code>crontab.txt</code> is a crontab from an Ubuntu order-processing server running in <b>UTC</b>, while the team operates in <b>Vietnam time (UTC+7)</b>. It currently has 4 bugs causing wrong run times, swallowed errors, or syntax failures.</p><p>Edit <code>crontab.txt</code> in place to meet all 4 requirements:</p><ol><li>Remove <code>CRON_TZ=Asia/Ho_Chi_Minh</code> (Ubuntu cron ignores it) and add <code>MAILTO=\"\"</code> above the job lines.</li><li>Job <code>/srv/orders/bin/chot-so.sh</code>: change the schedule to run at <b>02:00 Vietnam time (+07)</b> daily (converted to server UTC), and replace <code>&gt;/dev/null 2&gt;&amp;1</code> with appending both stdout and stderr to <code>logs/chot-so.log</code> (<code>&gt;&gt; logs/chot-so.log 2&gt;&amp;1</code>).</li><li>Job <code>/srv/orders/bin/dong-bo.sh</code>: fix the schedule to run <b>every 6 hours on the hour</b> (<code>00:00, 06:00, 12:00, 18:00</code>) instead of every 6 minutes; keep its log redirection.</li><li>Job <code>/srv/orders/bin/gui-bao-cao.sh</code>: keep 09:00 Monday–Friday, and replace bash-only <code>[[ -f /srv/orders/ready ]]</code> with POSIX <code>/bin/sh</code> syntax (<code>[ ... ]</code> or <code>test ...</code>).</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>crontab.txt</code> là bản sao lịch cron trên máy chủ xử lý đơn hàng chạy Ubuntu theo múi giờ <b>UTC</b>, trong khi nhóm vận hành làm việc theo giờ <b>Việt Nam (UTC+7)</b>. Hiện tại tệp có 4 lỗi khiến tác vụ chạy sai giờ, nuốt lỗi hoặc vỡ cú pháp.</p><p>Hãy sửa trực tiếp tệp <code>crontab.txt</code> đáp ứng đủ 4 yêu cầu:</p><ol><li>Xoá dòng <code>CRON_TZ=Asia/Ho_Chi_Minh</code> (cron trên Ubuntu không hiểu biến này) và đặt dòng <code>MAILTO=\"\"</code> phía trên các dòng tác vụ.</li><li>Tác vụ <code>/srv/orders/bin/chot-so.sh</code>: sửa lịch để chạy lúc <b>02:00 giờ Việt Nam (+07)</b> hằng ngày (quy đổi sang giờ UTC của máy chủ), đồng thời thay <code>&gt;/dev/null 2&gt;&amp;1</code> bằng ghi nối tiếp cả stdout và stderr vào <code>logs/chot-so.log</code> (<code>&gt;&gt; logs/chot-so.log 2&gt;&amp;1</code>).</li><li>Tác vụ <code>/srv/orders/bin/dong-bo.sh</code>: sửa lịch để chạy <b>6 tiếng một lần vào đầu giờ</b> (<code>00:00, 06:00, 12:00, 18:00</code>) thay vì 6 phút một lần; giữ nguyên chuyển hướng log.</li><li>Tác vụ <code>/srv/orders/bin/gui-bao-cao.sh</code>: giữ lịch 09:00 từ thứ Hai đến thứ Sáu, nhưng sửa điều kiện <code>[[ -f /srv/orders/ready ]]</code> sang cú pháp chuẩn <code>/bin/sh</code> (<code>[ ... ]</code> hoặc <code>test ...</code>).</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Count five schedule fields before the command.|||02:00 giờ Việt Nam (UTC+7) tương ứng với 19:00 giờ UTC của ngày hôm trước. Còn \"6 tiếng một lần vào đầu giờ\" có phút là `0` ở cột 1 và `*/6` ở cột 2.",
+        "Use portable single-bracket tests for the default shell.|||Cron chạy lệnh bằng `/bin/sh` (trên Ubuntu là `dash`), nên dấu ngoặc vuông kép `[[ ... ]]` bị lỗi cú pháp; hãy thay bằng `[ -f /srv/orders/ready ]`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-112-fix-four-classic-mistakes-in-an-ord.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > crontab.txt\n# Lịch cron máy chủ đơn hàng (múi giờ máy chủ: UTC)\nCRON_TZ=Asia/Ho_Chi_Minh\n\n0 2 * * * /srv/orders/bin/chot-so.sh >/dev/null 2>&1\n*/6 * * * * /srv/orders/bin/dong-bo.sh >> logs/dong-bo.log 2>&1\n0 9 * * 1-5 [[ -f /srv/orders/ready ]] && /srv/orders/bin/gui-bao-cao.sh >> logs/bao-cao.log 2>&1\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-112-fix-four-classic-mistakes-in-an-ord.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f crontab.txt ]; then\n  echo \"Không tìm thấy tệp crontab.txt.\"\n  exit 1\nfi\n\nif awk '!/^[[:space:]]*#/ && /^[[:space:]]*CRON_TZ=/ {found=1} END{exit !found}' crontab.txt; then\n  echo \"Vẫn còn dòng CRON_TZ= đang bật trong crontab.txt.\"\n  err=1\nfi\n\nmailto_line=$(awk '!/^[[:space:]]*#/ && /^[[:space:]]*MAILTO=(\"\"|'\"''\"')?[[:space:]]*$/ {print NR; exit}' crontab.txt)\nfirst_job=$(awk '!/^[[:space:]]*(#|$)/ && $0 !~ /^[[:space:]]*[A-Za-z_][A-Za-z0-9_]*=/ {print NR; exit}' crontab.txt)\nif [ -z \"$mailto_line\" ]; then\n  echo \"Chưa khai báo MAILTO=\\\"\\\" để tắt gửi thư mặc định.\"\n  err=1\nelif [ -n \"$first_job\" ] && [ \"$mailto_line\" -gt \"$first_job\" ]; then\n  echo \"Dòng MAILTO=\\\"\\\" cần đặt phía trên các dòng tác vụ.\"\n  err=1\nfi\n\nchot_line=$(awk '!/^[[:space:]]*#/ && /\\/srv\\/orders\\/bin\\/chot-so\\.sh/ {print; exit}' crontab.txt)\nif [ -z \"$chot_line\" ]; then\n  echo \"Thiếu dòng tác vụ cho /srv/orders/bin/chot-so.sh.\"\n  err=1\nelse\n  sched=$(printf '%s\\n' \"$chot_line\" | awk '{print $1, $2, $3, $4, $5}')\n  if [ \"$sched\" != \"0 19 * * *\" ]; then\n    echo \"Lịch của chot-so.sh chưa khớp 02:00 giờ Việt Nam (+07) theo giờ UTC.\"\n    err=1\n  fi\n  if printf '%s\\n' \"$chot_line\" | grep -q '/dev/null'; then\n    echo \"Tác vụ chot-so.sh vẫn đang đổ đầu ra vào /dev/null.\"\n    err=1\n  fi\n  if ! printf '%s\\n' \"$chot_line\" | grep -Eq '>>[[:space:]]*(\\./)?logs/chot-so\\.log[[:space:]]+2>&1'; then\n    echo \"Tác vụ chot-so.sh chưa ghi nối tiếp cả stdout và stderr vào logs/chot-so.log.\"\n    err=1\n  fi\nfi\n\ndongbo_line=$(awk '!/^[[:space:]]*#/ && /\\/srv\\/orders\\/bin\\/dong-bo\\.sh/ {print; exit}' crontab.txt)\nif [ -z \"$dongbo_line\" ]; then\n  echo \"Thiếu dòng tác vụ cho /srv/orders/bin/dong-bo.sh.\"\n  err=1\nelse\n  sched=$(printf '%s\\n' \"$dongbo_line\" | awk '{print $1, $2, $3, $4, $5}')\n  case \"$sched\" in\n    \"0 */6 * * *\"|\"0 0,6,12,18 * * *\") ;;\n    *)\n      echo \"Lịch của dong-bo.sh chưa đúng 6 tiếng một lần vào đầu giờ.\"\n      err=1\n      ;;\n  esac\n  if ! printf '%s\\n' \"$dongbo_line\" | grep -Eq '>>[[:space:]]*(\\./)?logs/dong-bo\\.log[[:space:]]+2>&1'; then\n    echo \"Chuyển hướng log của dong-bo.sh đã bị sửa sai.\"\n    err=1\n  fi\nfi\n\nbc_line=$(awk '!/^[[:space:]]*#/ && /\\/srv\\/orders\\/bin\\/gui-bao-cao\\.sh/ {print; exit}' crontab.txt)\nif [ -z \"$bc_line\" ]; then\n  echo \"Thiếu dòng tác vụ cho /srv/orders/bin/gui-bao-cao.sh.\"\n  err=1\nelse\n  sched=$(printf '%s\\n' \"$bc_line\" | awk '{print $1, $2, $3, $4, tolower($5)}')\n  case \"$sched\" in\n    \"0 9 * * 1-5\"|\"0 9 * * 1,2,3,4,5\"|\"0 9 * * mon-fri\") ;;\n    *)\n      echo \"Lịch của gui-bao-cao.sh chưa đúng 09:00 từ thứ Hai đến thứ Sáu.\"\n      err=1\n      ;;\n  esac\n  if printf '%s\\n' \"$bc_line\" | grep -q '\\[\\['; then\n    echo \"Tác vụ gui-bao-cao.sh vẫn dùng cú pháp [[ ]] không hợp lệ trong /bin/sh.\"\n    err=1\n  elif ! printf '%s\\n' \"$bc_line\" | grep -Eq '(\\[[[:space:]]+-f[[:space:]]+/srv/orders/ready[[:space:]]+\\]|test[[:space:]]+-f[[:space:]]+/srv/orders/ready)'; then\n    echo \"Tác vụ gui-bao-cao.sh thiếu kiểm tra tệp /srv/orders/ready theo chuẩn /bin/sh.\"\n    err=1\n  else\n    cmd_part=$(printf '%s\\n' \"$bc_line\" | awk '{$1=$2=$3=$4=$5=\"\"; sub(/^[[:space:]]+/, \"\"); print}')\n    if ! /bin/sh -n -c \"$cmd_part\" 2>/dev/null; then\n      echo \"Phần lệnh của gui-bao-cao.sh có lỗi cú pháp /bin/sh.\"\n      err=1\n    fi\n  fi\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Sửa múi giờ về UTC, giữ log lỗi, sửa cột phút/giờ và bỏ bashism\ncat <<'EOF' > crontab.txt\n# Lịch cron máy chủ đơn hàng (múi giờ máy chủ: UTC)\nMAILTO=\"\"\n\n0 19 * * * /srv/orders/bin/chot-so.sh >> logs/chot-so.log 2>&1\n0 */6 * * * /srv/orders/bin/dong-bo.sh >> logs/dong-bo.log 2>&1\n0 9 * * 1-5 [ -f /srv/orders/ready ] && /srv/orders/bin/gui-bao-cao.sh >> logs/bao-cao.log 2>&1\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Cron interprets the schedule separately from the command. On Ubuntu the default shell does not support Bash double brackets.</p><pre>cat &lt;&lt;'EOF' &gt; crontab.txt\nMAILTO=\"\"\n\n0 19 * * * /srv/orders/bin/chot-so.sh &gt;&gt; logs/chot-so.log 2&gt;&amp;1\n0 */6 * * * /srv/orders/bin/dong-bo.sh &gt;&gt; logs/dong-bo.log 2&gt;&amp;1\n0 9 * * 1-5 [ -f /srv/orders/ready ] &amp;&amp; /srv/orders/bin/gui-bao-cao.sh &gt;&gt; logs/bao-cao.log 2&gt;&amp;1\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên Ubuntu, <code>CRON_TZ=</code> chỉ trở thành một biến môi trường bình thường chứ không đổi múi giờ lịch chạy, nên 02:00 Việt Nam (+07) phải viết là <code>0 19 * * *</code> (19:00 UTC). Khác biệt giữa <code>*/6 * * * *</code> (240 lần/ngày) và <code>0 */6 * * *</code> (4 lần/ngày) chỉ là một ký tự ở cột phút. Cuối cùng, cron chạy bằng <code>/bin/sh</code> nên cần <code>[ -f ... ]</code> thay cho <code>[[ ... ]]</code>, và nên giữ log thay vì vứt vào <code>/dev/null</code>.</p><pre># Sửa múi giờ về UTC, giữ log lỗi, sửa cột phút/giờ và bỏ bashism\ncat &lt;&lt;'EOF' &gt; crontab.txt\n# Lịch cron máy chủ đơn hàng (múi giờ máy chủ: UTC)\nMAILTO=\"\"\n\n0 19 * * * /srv/orders/bin/chot-so.sh &gt;&gt; logs/chot-so.log 2&gt;&amp;1\n0 */6 * * * /srv/orders/bin/dong-bo.sh &gt;&gt; logs/dong-bo.log 2&gt;&amp;1\n0 9 * * 1-5 [ -f /srv/orders/ready ] &amp;&amp; /srv/orders/bin/gui-bao-cao.sh &gt;&gt; logs/bao-cao.log 2&gt;&amp;1\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.2 Write a systemd timer and oneshot service pair for photo backups",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "redirection",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The team wants to migrate photo archive backups from cron to a <b>systemd timer</b> to get journal logs, catch-up runs after downtime, and an explicit Vietnam timezone in the schedule. Details are in <code>yeu-cau.txt</code>.</p><p>Create <code>sao-luu-anh.service</code> and <code>sao-luu-anh.timer</code> in the current directory:</p><ul><li><code>sao-luu-anh.service</code>:<ul><li><code>[Unit]</code> with <code>Description=...</code></li><li><code>[Service]</code> with <code>Type=oneshot</code>, <code>User=deploy</code>, <code>WorkingDirectory=/srv/photos</code>, <code>ExecStart=/usr/local/bin/sao-luu-anh.sh</code></li><li><b>No</b> <code>[Install]</code> section (only the <code>.timer</code> is enabled, never the <code>.service</code>).</li></ul></li><li><code>sao-luu-anh.timer</code>:<ul><li><code>[Unit]</code> with <code>Description=...</code></li><li><code>[Timer]</code> with <code>OnCalendar=</code> for <code>03:30</code> daily in <code>Asia/Ho_Chi_Minh</code> (e.g. <code>*-*-* 03:30:00 Asia/Ho_Chi_Minh</code>), <code>Persistent=true</code>, and <code>RandomizedDelaySec=</code> of 300 seconds (<code>300</code> or <code>5min</code>).</li><li><code>[Install]</code> with <code>WantedBy=timers.target</code>.</li></ul></li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm quản trị muốn chuyển tác vụ sao lưu thư mục ảnh từ cron sang <b>systemd timer</b> để có log trong journal, tự chạy bù khi máy tắt và ghi thẳng múi giờ Việt Nam vào lịch. Thông số được ghi trong tệp <code>yeu-cau.txt</code>.</p><p>Hãy tạo hai tệp <code>sao-luu-anh.service</code> và <code>sao-luu-anh.timer</code> ngay trong thư mục hiện tại:</p><ul><li><code>sao-luu-anh.service</code>:<ul><li>Mục <code>[Unit]</code> có <code>Description=...</code></li><li>Mục <code>[Service]</code> có <code>Type=oneshot</code>, <code>User=deploy</code>, <code>WorkingDirectory=/srv/photos</code>, <code>ExecStart=/usr/local/bin/sao-luu-anh.sh</code></li><li><b>Không</b> có mục <code>[Install]</code> (vì chỉ enable <code>.timer</code>, không enable <code>.service</code>).</li></ul></li><li><code>sao-luu-anh.timer</code>:<ul><li>Mục <code>[Unit]</code> có <code>Description=...</code></li><li>Mục <code>[Timer]</code> có <code>OnCalendar=</code> chạy lúc <code>03:30</code> hằng ngày theo múi giờ <code>Asia/Ho_Chi_Minh</code> (ví dụ <code>*-*-* 03:30:00 Asia/Ho_Chi_Minh</code>), <code>Persistent=true</code>, và <code>RandomizedDelaySec=</code> bằng 300 giây (<code>300</code> hoặc <code>5min</code>).</li><li>Mục <code>[Install]</code> có <code>WantedBy=timers.target</code>.</li></ul></li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Give the timer and service the same stem.|||Một systemd timer luôn gồm hai tệp cùng tên gốc: `.service` định nghĩa việc cần làm (`Type=oneshot`, không có `[Install]`), còn `.timer` định nghĩa thời điểm chạy và có `WantedBy=timers.target`.",
+        "Use a calendar expression with an explicit time zone.|||Cú pháp `OnCalendar=` dùng định dạng `Năm-Tháng-Ngày Giờ:Phút:Giây MúiGiờ` (ví dụ `*-*-* 03:30:00 Asia/Ho_Chi_Minh`), không dùng 5 cột của cron."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-112-write-a-systemd-timer-and-oneshot-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > yeu-cau.txt\nScript sao lưu: /usr/local/bin/sao-luu-anh.sh\nNgười dùng chạy: deploy\nThư mục làm việc: /srv/photos\nLịch chạy: 03:30 hằng ngày theo múi giờ Asia/Ho_Chi_Minh\nChạy bù nếu máy tắt: có\nĐộ trễ ngẫu nhiên: 300 giây (5 phút)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-112-write-a-systemd-timer-and-oneshot-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\n\nhas_section() {\n  awk -v s=\"[$2]\" '\n    /^[[:space:]]*[#;]/ { next }\n    {\n      line=$0\n      gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", line)\n      if (line == s) found=1\n    }\n    END { exit !found }\n  ' \"$1\"\n}\n\nget_key() {\n  awk -v s=\"[$2]\" -v k=\"$3\" '\n    /^[[:space:]]*[#;]/ { next }\n    /^[[:space:]]*\\[.*\\][[:space:]]*$/ {\n      line=$0\n      gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", line)\n      in_sec = (line == s)\n      next\n    }\n    in_sec {\n      pos = index($0, \"=\")\n      if (pos > 0) {\n        key = substr($0, 1, pos - 1)\n        val = substr($0, pos + 1)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", key)\n        gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", val)\n        if (key == k) {\n          print val\n          exit\n        }\n      }\n    }\n  ' \"$1\"\n}\n\nif [ ! -f sao-luu-anh.service ]; then\n  echo \"Chưa có tệp sao-luu-anh.service.\"\n  err=1\nelse\n  if [ -z \"$(get_key sao-luu-anh.service Unit Description)\" ]; then\n    echo \"Tệp sao-luu-anh.service thiếu Description trong mục [Unit].\"\n    err=1\n  fi\n  if [ \"$(get_key sao-luu-anh.service Service Type)\" != \"oneshot\" ]; then\n    echo \"Tệp sao-luu-anh.service cần Type=oneshot trong mục [Service].\"\n    err=1\n  fi\n  if [ \"$(get_key sao-luu-anh.service Service User)\" != \"deploy\" ]; then\n    echo \"Tệp sao-luu-anh.service chưa đặt đúng User trong mục [Service].\"\n    err=1\n  fi\n  if [ \"$(get_key sao-luu-anh.service Service WorkingDirectory)\" != \"/srv/photos\" ]; then\n    echo \"Tệp sao-luu-anh.service chưa đặt đúng WorkingDirectory trong mục [Service].\"\n    err=1\n  fi\n  if [ \"$(get_key sao-luu-anh.service Service ExecStart)\" != \"/usr/local/bin/sao-luu-anh.sh\" ]; then\n    echo \"Tệp sao-luu-anh.service chưa đặt đúng ExecStart trong mục [Service].\"\n    err=1\n  fi\n  if has_section sao-luu-anh.service Install; then\n    echo \"Không được đặt mục [Install] trong tệp .service đi kèm timer.\"\n    err=1\n  fi\nfi\n\nif [ ! -f sao-luu-anh.timer ]; then\n  echo \"Chưa có tệp sao-luu-anh.timer.\"\n  err=1\nelse\n  if [ -z \"$(get_key sao-luu-anh.timer Unit Description)\" ]; then\n    echo \"Tệp sao-luu-anh.timer thiếu Description trong mục [Unit].\"\n    err=1\n  fi\n  oncal=$(get_key sao-luu-anh.timer Timer OnCalendar | awk '{$1=$1; print}')\n  case \"$oncal\" in\n    \"*-*-* 03:30:00 Asia/Ho_Chi_Minh\"|\"*-*-* 03:30 Asia/Ho_Chi_Minh\"|\"03:30:00 Asia/Ho_Chi_Minh\"|\"03:30 Asia/Ho_Chi_Minh\") ;;\n    *)\n      echo \"Giá trị OnCalendar trong sao-luu-anh.timer chưa đúng cú pháp systemd cho 03:30 hằng ngày múi giờ Asia/Ho_Chi_Minh.\"\n      err=1\n      ;;\n  esac\n  if [ \"$(get_key sao-luu-anh.timer Timer Persistent)\" != \"true\" ]; then\n    echo \"Tệp sao-luu-anh.timer cần bật Persistent=true trong mục [Timer].\"\n    err=1\n  fi\n  rdelay=$(get_key sao-luu-anh.timer Timer RandomizedDelaySec)\n  case \"$rdelay\" in\n    300|300s|300sec|5m|5min) ;;\n    *)\n      echo \"Tệp sao-luu-anh.timer chưa đặt RandomizedDelaySec đúng 300 giây (5 phút).\"\n      err=1\n      ;;\n  esac\n  if [ \"$(get_key sao-luu-anh.timer Install WantedBy)\" != \"timers.target\" ]; then\n    echo \"Tệp sao-luu-anh.timer cần WantedBy=timers.target trong mục [Install].\"\n    err=1\n  fi\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo .service kiểu oneshot, không có [Install] để tránh vô tình enable nhầm\ncat <<'EOF' > sao-luu-anh.service\n[Unit]\nDescription=Sao luu thu muc anh hang ngay\n\n[Service]\nType=oneshot\nUser=deploy\nWorkingDirectory=/srv/photos\nExecStart=/usr/local/bin/sao-luu-anh.sh\nEOF\n\n# Tạo .timer cùng tên gốc với OnCalendar có múi giờ, Persistent và độ trễ ngẫu nhiên\ncat <<'EOF' > sao-luu-anh.timer\n[Unit]\nDescription=Lich sao luu thu muc anh luc 03:30 gio Viet Nam\n\n[Timer]\nOnCalendar=*-*-* 03:30:00 Asia/Ho_Chi_Minh\nPersistent=true\nRandomizedDelaySec=300\n\n[Install]\nWantedBy=timers.target\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A oneshot service performs the backup. The timer handles scheduling, missed execution and randomized delay.</p><pre>cat &lt;&lt;'EOF' &gt; sao-luu-anh.service\n[Unit]\nDescription=Sao luu thu muc anh hang ngay\n\n[Service]\nType=oneshot\nUser=deploy\nWorkingDirectory=/srv/photos\nExecStart=/usr/local/bin/sao-luu-anh.sh\nEOF\n\ncat &lt;&lt;'EOF' &gt; sao-luu-anh.timer\n[Unit]\nDescription=Lich sao luu thu muc anh luc 03:30 gio Viet Nam\n\n[Timer]\nOnCalendar=*-*-* 03:30:00 Asia/Ho_Chi_Minh\nPersistent=true\nRandomizedDelaySec=300\n\n[Install]\nWantedBy=timers.target\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Timer của systemd tự tìm <code>.service</code> cùng tên gốc. Tệp <code>.service</code> không có <code>[Install]</code> vì nếu enable nhầm <code>.service</code>, tác vụ chỉ chạy một lần lúc khởi động máy rồi thôi. Trong <code>.timer</code>, <code>OnCalendar=</code> hỗ trợ ghi thẳng tên múi giờ <code>Asia/Ho_Chi_Minh</code> (kiểm tra trước bằng <code>systemd-analyze calendar</code> trên Linux), còn <code>Persistent=true</code> giúp chạy bù nếu máy tắt đúng giờ hẹn.</p><pre># Tạo .service kiểu oneshot, không có [Install] để tránh vô tình enable nhầm\ncat &lt;&lt;'EOF' &gt; sao-luu-anh.service\n[Unit]\nDescription=Sao luu thu muc anh hang ngay\n\n[Service]\nType=oneshot\nUser=deploy\nWorkingDirectory=/srv/photos\nExecStart=/usr/local/bin/sao-luu-anh.sh\nEOF\n\n# Tạo .timer cùng tên gốc với OnCalendar có múi giờ, Persistent và độ trễ ngẫu nhiên\ncat &lt;&lt;'EOF' &gt; sao-luu-anh.timer\n[Unit]\nDescription=Lich sao luu thu muc anh luc 03:30 gio Viet Nam\n\n[Timer]\nOnCalendar=*-*-* 03:30:00 Asia/Ho_Chi_Minh\nPersistent=true\nRandomizedDelaySec=300\n\n[Install]\nWantedBy=timers.target\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.2 Write a cron wrapper script for the LabFlow project",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "export",
+        "cat",
+        "bash",
+        "set"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> project, the tool <code>custom-bin/labflow-run</code> lives outside cron's default <code>PATH</code>, requires <code>LABFLOW_TOKEN</code> to be exported from <code>labflow/.env</code>, and must run with <code>labflow/</code> as its working directory.</p><p>Write an executable wrapper script <code>bai.sh</code> (<code>#!/usr/bin/env bash</code>, <code>set -Eeuo pipefail</code>) taking exactly <b>1 argument</b> — a data file path inside <code>labflow/</code> (such as <code>input/ngay-01.csv</code> or <code>input/bao cao 02.csv</code>). When invoked in a minimal cron environment (<code>env -i PATH=/usr/bin:/bin SHELL=/bin/sh</code>) from any working directory, <code>bai.sh</code> must:</p><ol><li>Print an error to stderr and exit non-zero if <code>$# -ne 1</code>.</li><li>Resolve the directory containing <code>bai.sh</code> itself (<code>cd \"$(dirname \"$0\")\" &amp;&amp; pwd</code>) so it does not rely on cron's starting directory.</li><li>Prepend <code>&lt;root-dir&gt;/custom-bin</code> to <code>PATH</code> (and export <code>PATH</code>).</li><li><code>cd</code> into <code>&lt;root-dir&gt;/labflow</code> (exit on failure).</li><li>Source and export variables from <code>.env</code> if present (<code>set -a</code>, <code>. ./.env</code>, <code>set +a</code>).</li><li>Run <code>labflow-run</code> (<code>exec labflow-run \"$1\"</code>), preserving spaces in the filename argument.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án <b>LabFlow</b>, công cụ <code>custom-bin/labflow-run</code> nằm ngoài <code>PATH</code> mặc định của cron, cần biến môi trường <code>LABFLOW_TOKEN</code> được export từ <code>labflow/.env</code>, và bắt buộc thư mục hiện tại khi chạy phải là <code>labflow/</code>.</p><p>Hãy viết wrapper script <code>bai.sh</code> (có quyền thực thi, dòng đầu <code>#!/usr/bin/env bash</code>, bật <code>set -Eeuo pipefail</code>) nhận đúng <b>1 tham số</b> là đường dẫn tệp dữ liệu nằm trong <code>labflow/</code> (ví dụ <code>input/ngay-01.csv</code> hoặc <code>input/bao cao 02.csv</code>). Khi chạy trong môi trường cron tối giản (<code>env -i PATH=/usr/bin:/bin SHELL=/bin/sh</code>) và dù được gọi từ bất kỳ thư mục nào, <code>bai.sh</code> phải:</p><ol><li>Nếu thiếu hoặc thừa tham số (<code>$# -ne 1</code>), in thông báo lỗi ra stderr và thoát khác 0.</li><li>Tự xác định thư mục chứa chính tệp <code>bai.sh</code> (bằng <code>cd \"$(dirname \"$0\")\" &amp;&amp; pwd</code>) để không phụ thuộc thư mục khởi đầu của cron.</li><li>Đưa <code>&lt;thu-muc-goc&gt;/custom-bin</code> vào <code>PATH</code> (và <code>export PATH</code>).</li><li><code>cd</code> vào <code>&lt;thu-muc-goc&gt;/labflow</code> (thoát nếu thất bại).</li><li>Nạp và export các biến trong <code>.env</code> nếu tệp tồn tại (<code>set -a</code>, <code>. ./.env</code>, <code>set +a</code>).</li><li>Chạy <code>labflow-run</code> (dùng <code>exec labflow-run \"$1\"</code>) và giữ nguyên dấu cách trong tên tệp tham số.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Resolve the project directory from the script path.|||Chỉ gõ `. ./.env` thôi thì biến chỉ có trong bash chứ chưa được `export` sang tiến trình con `labflow-run`; cần bọc bằng `set -a` trước và `set +a` sau.",
+        "Quote the script path and argument throughout.|||Luôn đặt ngoặc kép quanh `\"$SCRIPT_DIR\"`, `\"$0\"` và `\"$1\"` để đường dẫn và tên tệp chứa dấu cách không bị tách thành nhiều tham số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-112-write-a-cron-wrapper-script-for-the.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p custom-bin labflow/input\ncat <<'EOF' > custom-bin/labflow-run\n#!/bin/sh\nif [ -z \"${LABFLOW_TOKEN:-}\" ]; then\n  echo \"Thieu LABFLOW_TOKEN\" >&2\n  exit 1\nfi\nif [ \"$(basename \"$PWD\")\" != \"labflow\" ]; then\n  echo \"Sai thu muc lam viec: $PWD\" >&2\n  exit 1\nfi\nif [ \"$#\" -ne 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Khong tim thay tep dau vao: ${1:-}\" >&2\n  exit 1\nfi\nname=$(basename \"$1\")\nif [ ! -s \"$1\" ]; then\n  printf 'EMPTY:%s\\n' \"$name\"\n  exit 0\nfi\nlines=$(wc -l < \"$1\" | tr -d ' ')\nprintf 'OK:%s:%s:%s\\n' \"$LABFLOW_TOKEN\" \"$lines\" \"$name\"\nEOF\nchmod +x custom-bin/labflow-run\n\ncat <<'EOF' > labflow/.env\nLABFLOW_TOKEN=lf-2026-ok\nEOF\n\ncat <<'EOF' > labflow/input/ngay-01.csv\nid,status\n1,done\n2,done\nEOF\n\ncat <<'EOF' > \"labflow/input/bao cao 02.csv\"\nid,status\n10,pending\nEOF\n\n: > labflow/input/rong.csv\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-112-write-a-cron-wrapper-script-for-the.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi.\"\n  err=1\nfi\nif ! head -n 1 bai.sh | grep -q 'bash'; then\n  echo \"Dòng đầu bai.sh chưa dùng shebang của bash.\"\n  err=1\nfi\n\nabs_bai=\"$(pwd)/bai.sh\"\n\nout1=$(env -i PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c '\"$1\" \"$2\"' _ \"$abs_bai\" \"input/ngay-01.csv\" 2>/dev/null)\nrc1=$?\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"OK:lf-2026-ok:3:ngay-01.csv\" ]; then\n  echo \"bai.sh chạy sai với tệp input/ngay-01.csv trong môi trường cron tối giản.\"\n  err=1\nfi\n\nout2=$(env -i PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c '\"$1\" \"$2\"' _ \"$abs_bai\" \"input/bao cao 02.csv\" 2>/dev/null)\nrc2=$?\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"OK:lf-2026-ok:2:bao cao 02.csv\" ]; then\n  echo \"bai.sh xử lý sai tệp có dấu cách trong tên.\"\n  err=1\nfi\n\nout3=$(env -i PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c '\"$1\" \"$2\"' _ \"$abs_bai\" \"input/rong.csv\" 2>/dev/null)\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"EMPTY:rong.csv\" ]; then\n  echo \"bai.sh xử lý sai tệp rỗng.\"\n  err=1\nfi\n\nout4=$(cd labflow/input && env -i PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c '\"$1\" \"$2\"' _ \"$abs_bai\" \"input/ngay-01.csv\" 2>/dev/null)\nrc4=$?\nif [ \"$rc4\" -ne 0 ] || [ \"$out4\" != \"OK:lf-2026-ok:3:ngay-01.csv\" ]; then\n  echo \"bai.sh thất bại khi được gọi từ thư mục khác (như khi cron chạy từ HOME).\"\n  err=1\nfi\n\nif env -i PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c '\"$1\"' _ \"$abs_bai\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Viết wrapper script tự lo PATH, thư mục làm việc và export biến từ .env\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nif [ \"$#\" -ne 1 ]; then\n  echo \"Cách dùng: $0 <duong-dan-tep-trong-labflow>\" >&2\n  exit 1\nfi\n\nSCRIPT_DIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nexport PATH=\"$SCRIPT_DIR/custom-bin:/usr/local/bin:/usr/bin:/bin\"\n\ncd \"$SCRIPT_DIR/labflow\" || exit 1\nif [ -f .env ]; then\n  set -a\n  . ./.env\n  set +a\nfi\n\nexec labflow-run \"$1\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Scheduled jobs may start elsewhere. Resolving the directory explicitly keeps file access independent of the caller.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\n\nif [ \"$#\" -ne 1 ]; then\n  echo \"Cách dùng: $0 &lt;duong-dan-tep-trong-labflow&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nSCRIPT_DIR=\"$(cd \"$(dirname \"$0\")\" &amp;&amp; pwd)\"\nexport PATH=\"$SCRIPT_DIR/custom-bin:/usr/local/bin:/usr/bin:/bin\"\n\ncd \"$SCRIPT_DIR/labflow\" || exit 1\nif [ -f .env ]; then\n  set -a\n  . ./.env\n  set +a\nfi\n\nexec labflow-run \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Cách tốt nhất để chạy tác vụ định kỳ (Fix C) là để dòng cron thật gọn và giao toàn bộ môi trường cho wrapper script: tự tìm đường dẫn gốc, tự đặt <code>PATH</code>, tự <code>cd</code> vào thư mục dự án, dùng <code>set -a; . ./.env; set +a</code> để export biến sang tiến trình con, và luôn đặt ngoặc kép quanh <code>\"$1\"</code>.</p><pre># Viết wrapper script tự lo PATH, thư mục làm việc và export biến từ .env\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nif [ \"$#\" -ne 1 ]; then\n  echo \"Cách dùng: $0 &lt;duong-dan-tep-trong-labflow&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nSCRIPT_DIR=\"$(cd \"$(dirname \"$0\")\" &amp;&amp; pwd)\"\nexport PATH=\"$SCRIPT_DIR/custom-bin:/usr/local/bin:/usr/bin:/bin\"\n\ncd \"$SCRIPT_DIR/labflow\" || exit 1\nif [ -f .env ]; then\n  set -a\n  . ./.env\n  set +a\nfi\n\nexec labflow-run \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 11.2 Counting cron fields",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' '0 19 * * * /srv/backup.sh' '* * * * /srv/ping.sh' |\nawk '{print \"dow=\" $5, \"cmd=\" ($6 == \"\" ? \"RONG\" : $6)}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' '0 19 * * * /srv/backup.sh' '* * * * /srv/ping.sh' |\nawk '{print \"dow=\" $5, \"cmd=\" ($6 == \"\" ? \"RONG\" : $6)}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 11.2 Counting cron fields\n\nAnswer in the answer panel (no code needed).\n\n1. When splitting fields of two crontab lines (the second one is missing a *), what does this awk command print?Khi tách các cột của hai dòng crontab (dòng thứ hai bị thiếu một dấu *), lệnh awk sau sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ndow=* cmd=/srv/backup.sh\ndow=/srv/ping.sh cmd=RONG\n\nThe second line lacks a schedule field. The command path occupies the weekday column instead.\n\nMột dòng crontab người dùng luôn cần đủ 5 cột thời gian rồi cột thứ 6 trở đi mới là lệnh. Khi viết thiếu một dấu sao (`* * * * /srv/ping.sh`), `/srv/ping.sh` bị đọc nhầm làm cột thứ 5 (`day-of-week`) và phần lệnh thành rỗng — đây chính là lỗi mà `crontab` thường chấp nhận âm thầm không báo lỗi.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>dow=* cmd=/srv/backup.sh\ndow=/srv/ping.sh cmd=RONG</pre><p>The second line lacks a schedule field. The command path occupies the weekday column instead.</p>",
+      "solutionExplanationHtmlVi": "<pre>dow=* cmd=/srv/backup.sh\ndow=/srv/ping.sh cmd=RONG</pre><p>Một dòng crontab người dùng luôn cần đủ 5 cột thời gian rồi cột thứ 6 trở đi mới là lệnh. Khi viết thiếu một dấu sao (<code>* * * * /srv/ping.sh</code>), <code>/srv/ping.sh</code> bị đọc nhầm làm cột thứ 5 (<code>day-of-week</code>) và phần lệnh thành rỗng — đây chính là lỗi mà <code>crontab</code> thường chấp nhận âm thầm không báo lỗi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>When splitting fields of two crontab lines (the second one is missing a <code>*</code>), what does this <code>awk</code> command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi tách các cột của hai dòng crontab (dòng thứ hai bị thiếu một dấu <code>*</code>), lệnh <code>awk</code> sau sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>dow=* cmd=/srv/backup.sh\ndow=* cmd=/srv/ping.sh</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>dow=* cmd=/srv/backup.sh</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>dow=* cmd=/srv/backup.sh\ndow=RONG cmd=/srv/ping.sh</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>dow=* cmd=/srv/backup.sh\ndow=/srv/ping.sh cmd=RONG</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The second line lacks a schedule field. The command path occupies the weekday column instead.</p><p><i>VI: Một dòng crontab người dùng luôn cần đủ 5 cột thời gian rồi cột thứ 6 trở đi mới là lệnh. Khi viết thiếu một dấu sao (<code>* * * * /srv/ping.sh</code>), <code>/srv/ping.sh</code> bị đọc nhầm làm cột thứ 5 (<code>day-of-week</code>) và phần lệnh thành rỗng — đây chính là lỗi mà <code>crontab</code> thường chấp nhận âm thầm không báo lỗi.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 11.2 Write an audit script for web server cron and systemd timer configs",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-11-2-cron-timer"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You inherited a web server where scheduled jobs keep silently disappearing. The directory <code>snapshot-web/</code> holds an exported configuration snapshot containing <code>cron.daily/</code>, <code>cron.d/</code>, <code>crontab.txt</code>, <code>systemd/</code>, and <code>enabled.txt</code> (enabled unit names).</p><p>Write an executable script <code>bai.sh</code> taking <b>1 argument</b>: the path to a snapshot directory (e.g. <code>./bai.sh snapshot-web</code>). If the argument is missing or not a directory, print an error to stderr and exit non-zero. Otherwise audit the snapshot and print one finding per line to stdout (line order does not matter; print nothing and exit 0 if clean) using these 5 formats:</p><ol><li><code>DAILY_SKIP:&lt;filename&gt;</code> — every regular file in <code>&lt;dir&gt;/cron.daily/</code> that <code>run-parts</code> will skip: filename contains a character outside <code>[A-Za-z0-9_-]</code> (such as a dot or space) <b>or</b> lacks execute permission (<code>! -x</code>). Print each skipped file once.</li><li><code>CROND_SKIP:&lt;filename&gt;</code> — every regular file in <code>&lt;dir&gt;/cron.d/</code> whose filename contains a character outside <code>[A-Za-z0-9_-]</code>.</li><li><code>CRONTAB_CRON_TZ</code> — print once if <code>&lt;dir&gt;/crontab.txt</code> has at least one active (non-comment <code>#</code>) line starting with <code>CRON_TZ=</code>.</li><li><code>CRONTAB_DEVNULL:&lt;line-number&gt;</code> — 1-based line number of every active (non-comment <code>#</code>) line in <code>&lt;dir&gt;/crontab.txt</code> containing <code>/dev/null</code>.</li><li><code>ENABLED_SERVICE:&lt;unit-name&gt;</code> — every <code>&lt;name&gt;.service</code> entry in <code>&lt;dir&gt;/enabled.txt</code> for which <code>&lt;dir&gt;/systemd/&lt;name&gt;.timer</code> exists (mistakenly enabling the <code>.service</code> instead of its <code>.timer</code>).</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa nhận bàn giao một máy chủ web mà nhiều tác vụ định kỳ hay \"mất tích\" không dấu vết. Thư mục <code>snapshot-web/</code> chứa ảnh chụp cấu hình lịch chạy của máy chủ gồm: <code>cron.daily/</code>, <code>cron.d/</code>, <code>crontab.txt</code>, <code>systemd/</code> và <code>enabled.txt</code> (danh sách các unit đang được enable).</p><p>Hãy viết script thực thi <code>bai.sh</code> nhận <b>1 tham số</b> là đường dẫn thư mục snapshot (ví dụ <code>./bai.sh snapshot-web</code>). Nếu thiếu tham số hoặc thư mục không tồn tại, in thông báo lỗi ra stderr và thoát khác 0. Nếu hợp lệ, kiểm toán và in mỗi lỗi tìm thấy trên một dòng ra stdout (thứ tự các dòng không quan trọng; nếu không có lỗi thì không in gì và thoát 0) theo đúng 5 mẫu sau:</p><ol><li><code>DAILY_SKIP:&lt;ten-tep&gt;</code> — mọi tệp thường trong <code>&lt;dir&gt;/cron.daily/</code> sẽ bị <code>run-parts</code> bỏ qua: tên chứa ký tự ngoài <code>[A-Za-z0-9_-]</code> (như dấu chấm hoặc dấu cách) <b>hoặc</b> không có quyền thực thi (<code>! -x</code>). Mỗi tệp chỉ in 1 dòng.</li><li><code>CROND_SKIP:&lt;ten-tep&gt;</code> — mọi tệp thường trong <code>&lt;dir&gt;/cron.d/</code> có tên chứa ký tự ngoài <code>[A-Za-z0-9_-]</code>.</li><li><code>CRONTAB_CRON_TZ</code> — in 1 dòng nếu <code>&lt;dir&gt;/crontab.txt</code> có ít nhất một dòng đang bật (không phải chú thích <code>#</code>) khai báo <code>CRON_TZ=</code>.</li><li><code>CRONTAB_DEVNULL:&lt;so-dong&gt;</code> — số dòng (đếm từ 1) của mỗi dòng đang bật (không phải chú thích <code>#</code>) trong <code>&lt;dir&gt;/crontab.txt</code> có chứa <code>/dev/null</code>.</li><li><code>ENABLED_SERVICE:&lt;ten-unit&gt;</code> — mọi dòng <code>&lt;ten&gt;.service</code> trong <code>&lt;dir&gt;/enabled.txt</code> mà trong <code>&lt;dir&gt;/systemd/</code> có tồn tại tệp <code>&lt;ten&gt;.timer</code> tương ứng (lỗi enable nhầm <code>.service</code> thay vì <code>.timer</code>).</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the snapshot without invoking services.|||Khi duyệt `for f in \"$dir/cron.daily\"/*`, luôn kiểm tra `[ -f \"$f\" ] || continue` để tránh báo lỗi giả khi thư mục rỗng, và dùng `LC_ALL=C grep -Eq '^[A-Za-z0-9_-]+$'` để kiểm tên tệp.",
+        "Ignore commented cron lines and compare service stems with timer names.|||Với `crontab.txt`, dùng `awk '!/^[[:space:]]*#/ ...'` để bỏ qua dòng chú thích và lấy đúng số dòng `NR`. Với `enabled.txt`, tách bỏ đuôi `.service` bằng `${unit%.service}` rồi kiểm `[ -f \"$dir/systemd/${base}.timer\" ]`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-112-write-an-audit-script-for-web-serve.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p snapshot-web/cron.daily snapshot-web/cron.d snapshot-web/systemd\n\ncat <<'EOF' > snapshot-web/cron.daily/xoay-log\n#!/bin/sh\necho \"xoay log\"\nEOF\ncat <<'EOF' > snapshot-web/cron.daily/don-cache.sh\n#!/bin/sh\necho \"don cache\"\nEOF\ncat <<'EOF' > snapshot-web/cron.daily/sao-luu-db\n#!/bin/sh\necho \"sao luu\"\nEOF\ncat <<'EOF' > \"snapshot-web/cron.daily/kiem tra dia\"\n#!/bin/sh\necho \"kiem tra\"\nEOF\nchmod +x snapshot-web/cron.daily/xoay-log snapshot-web/cron.daily/don-cache.sh \"snapshot-web/cron.daily/kiem tra dia\"\nchmod -x snapshot-web/cron.daily/sao-luu-db\n\ncat <<'EOF' > snapshot-web/cron.d/web-cleanup\n# m h dom mon dow user command\n15 4 * * * deploy /srv/web/bin/cleanup.sh\nEOF\ncat <<'EOF' > snapshot-web/cron.d/web.metrics\n# m h dom mon dow user command\n*/5 * * * * deploy /srv/web/bin/metrics.sh\nEOF\n\ncat <<'EOF' > snapshot-web/crontab.txt\n# Crontab của người dùng deploy trên máy chủ Ubuntu\nCRON_TZ=Asia/Ho_Chi_Minh\nMAILTO=\"\"\n# 0 2 * * * /srv/web/bin/cu.sh >/dev/null 2>&1\n30 3 * * * /srv/web/bin/backup.sh >> /var/log/backup.log 2>&1\n*/10 * * * * /srv/web/bin/ping.sh >/dev/null 2>&1\nEOF\n\ncat <<'EOF' > snapshot-web/systemd/web.service\n[Unit]\nDescription=Web app\n[Service]\nExecStart=/srv/web/server\n[Install]\nWantedBy=multi-user.target\nEOF\n\ncat <<'EOF' > snapshot-web/systemd/backup.service\n[Unit]\nDescription=Backup job\n[Service]\nType=oneshot\nExecStart=/srv/web/bin/backup.sh\nEOF\n\ncat <<'EOF' > snapshot-web/systemd/backup.timer\n[Unit]\nDescription=Backup timer\n[Timer]\nOnCalendar=*-*-* 03:30:00\nPersistent=true\n[Install]\nWantedBy=timers.target\nEOF\n\ncat <<'EOF' > snapshot-web/systemd/report.service\n[Unit]\nDescription=Report job\n[Service]\nType=oneshot\nExecStart=/srv/web/bin/report.sh\nEOF\n\ncat <<'EOF' > snapshot-web/systemd/report.timer\n[Unit]\nDescription=Report timer\n[Timer]\nOnCalendar=Mon..Fri 09:00\nPersistent=true\n[Install]\nWantedBy=timers.target\nEOF\n\ncat <<'EOF' > snapshot-web/enabled.txt\nweb.service\nbackup.timer\nreport.service\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-112-write-an-audit-script-for-web-serve.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi.\"\n  err=1\nfi\n\ntmp_dir=\".kiem_b6_$$\"\ncleanup() {\n  rm -rf \"$tmp_dir\"\n}\ntrap cleanup EXIT\nmkdir -p \"$tmp_dir\"\n\nout1=\"$tmp_dir/out1.txt\"\nif ! ./bai.sh snapshot-web > \"$out1\" 2>/dev/null; then\n  echo \"bai.sh thoát lỗi khi chạy trên snapshot-web.\"\n  err=1\nelse\n  LC_ALL=C sort \"$out1\" > \"$tmp_dir/out1.sorted\"\n  cat <<'EOF' > \"$tmp_dir/exp1.sorted\"\nCROND_SKIP:web.metrics\nCRONTAB_CRON_TZ\nCRONTAB_DEVNULL:6\nDAILY_SKIP:don-cache.sh\nDAILY_SKIP:kiem tra dia\nDAILY_SKIP:sao-luu-db\nENABLED_SERVICE:report.service\nEOF\n  if ! cmp -s \"$tmp_dir/exp1.sorted\" \"$tmp_dir/out1.sorted\"; then\n    echo \"Kết quả kiểm toán trên snapshot-web chưa khớp yêu cầu.\"\n    err=1\n  fi\nfi\n\nsnap2=\"$tmp_dir/snap thu 2\"\nmkdir -p \"$snap2/cron.daily\" \"$snap2/cron.d\" \"$snap2/systemd\"\nprintf '0 1 * * * root /bin/true\\n' > \"$snap2/cron.d/job moi.cron\"\n: > \"$snap2/crontab.txt\"\n: > \"$snap2/enabled.txt\"\n\nout2=\"$tmp_dir/out2.txt\"\nif ! ./bai.sh \"$snap2\" > \"$out2\" 2>/dev/null; then\n  echo \"bai.sh thoát lỗi với bộ dữ liệu có dấu cách trong tên hoặc tệp rỗng.\"\n  err=1\nelse\n  LC_ALL=C sort \"$out2\" > \"$tmp_dir/out2.sorted\"\n  printf 'CROND_SKIP:job moi.cron\\n' > \"$tmp_dir/exp2.sorted\"\n  if ! cmp -s \"$tmp_dir/exp2.sorted\" \"$tmp_dir/out2.sorted\"; then\n    echo \"Kết quả chưa đúng với ca khó (thư mục có dấu cách, cron.daily rỗng, crontab/enabled rỗng).\"\n    err=1\n  fi\nfi\n\nsnap3=\"$tmp_dir/snap-sach\"\nmkdir -p \"$snap3/cron.daily\" \"$snap3/cron.d\" \"$snap3/systemd\"\nprintf '#!/bin/sh\\necho ok\\n' > \"$snap3/cron.daily/ok-job\"\nchmod +x \"$snap3/cron.daily/ok-job\"\nprintf '0 3 * * * root /bin/true\\n' > \"$snap3/cron.d/ok-cron\"\nprintf 'MAILTO=\"\"\\n0 19 * * * /bin/true >> /var/log/a.log 2>&1\\n' > \"$snap3/crontab.txt\"\nprintf '[Unit]\\nDescription=ok\\n' > \"$snap3/systemd/a.timer\"\nprintf 'a.timer\\n' > \"$snap3/enabled.txt\"\n\nout3=\"$tmp_dir/out3.txt\"\nif ! ./bai.sh \"$snap3\" > \"$out3\" 2>/dev/null; then\n  echo \"bai.sh thoát lỗi khi kiểm toán một snapshot không có lỗi nào.\"\n  err=1\nelif [ -s \"$out3\" ]; then\n  echo \"bai.sh báo lỗi giả trên snapshot hoàn toàn hợp lệ.\"\n  err=1\nfi\n\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  err=1\nfi\n\nif ./bai.sh \"$tmp_dir/khong-ton-tai\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thư mục không tồn tại.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Viết script bai.sh kiểm toán các lỗi cron và systemd timer hay gặp trên máy chủ\ncat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thu-muc-snapshot>\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\n\nif [ -d \"$dir/cron.daily\" ]; then\n  for f in \"$dir/cron.daily\"/*; do\n    [ -f \"$f\" ] || continue\n    name=\"$(basename \"$f\")\"\n    if ! printf '%s\\n' \"$name\" | LC_ALL=C grep -Eq '^[A-Za-z0-9_-]+$' || [ ! -x \"$f\" ]; then\n      printf 'DAILY_SKIP:%s\\n' \"$name\"\n    fi\n  done\nfi\n\nif [ -d \"$dir/cron.d\" ]; then\n  for f in \"$dir/cron.d\"/*; do\n    [ -f \"$f\" ] || continue\n    name=\"$(basename \"$f\")\"\n    if ! printf '%s\\n' \"$name\" | LC_ALL=C grep -Eq '^[A-Za-z0-9_-]+$'; then\n      printf 'CROND_SKIP:%s\\n' \"$name\"\n    fi\n  done\nfi\n\nif [ -f \"$dir/crontab.txt\" ]; then\n  if awk '!/^[[:space:]]*#/ && /^[[:space:]]*CRON_TZ=/ {found=1} END{exit !found}' \"$dir/crontab.txt\"; then\n    printf 'CRONTAB_CRON_TZ\\n'\n  fi\n  awk '!/^[[:space:]]*#/ && /\\/dev\\/null/ {printf \"CRONTAB_DEVNULL:%d\\n\", NR}' \"$dir/crontab.txt\"\nfi\n\nif [ -f \"$dir/enabled.txt\" ]; then\n  while IFS= read -r unit || [ -n \"$unit\" ]; do\n    case \"$unit\" in\n      \"\"|\\#*) continue ;;\n      *.service)\n        base=\"${unit%.service}\"\n        if [ -f \"$dir/systemd/${base}.timer\" ]; then\n          printf 'ENABLED_SERVICE:%s\\n' \"$unit\"\n        fi\n        ;;\n    esac\n  done < \"$dir/enabled.txt\"\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Original line numbers identify problematic entries. Matching unit names reveals missing timers.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -Eeuo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-snapshot&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\nif [ -d \"$dir/cron.daily\" ]; then\n  for f in \"$dir/cron.daily\"/*; do\n    [ -f \"$f\" ] || continue\n    name=\"$(basename \"$f\")\"\n    if ! printf '%s\\n' \"$name\" | LC_ALL=C grep -Eq '^[A-Za-z0-9_-]+$' || [ ! -x \"$f\" ]; then\n      printf 'DAILY_SKIP:%s\\n' \"$name\"\n    fi\n  done\nfi\n\nif [ -d \"$dir/cron.d\" ]; then\n  for f in \"$dir/cron.d\"/*; do\n    [ -f \"$f\" ] || continue\n    name=\"$(basename \"$f\")\"\n    if ! printf '%s\\n' \"$name\" | LC_ALL=C grep -Eq '^[A-Za-z0-9_-]+$'; then\n      printf 'CROND_SKIP:%s\\n' \"$name\"\n    fi\n  done\nfi\n\nif [ -f \"$dir/crontab.txt\" ]; then\n  if awk '!/^[[:space:]]*#/ &amp;&amp; /^[[:space:]]*CRON_TZ=/ {found=1} END{exit !found}' \"$dir/crontab.txt\"; then\n    printf 'CRONTAB_CRON_TZ\\n'\n  fi\n  awk '!/^[[:space:]]*#/ &amp;&amp; /\\/dev\\/null/ {printf \"CRONTAB_DEVNULL:%d\\n\", NR}' \"$dir/crontab.txt\"\nfi\n\nif [ -f \"$dir/enabled.txt\" ]; then\n  while IFS= read -r unit || [ -n \"$unit\" ]; do\n    case \"$unit\" in\n      \"\"|\\#*) continue ;;\n      *.service)\n        base=\"${unit%.service}\"\n        if [ -f \"$dir/systemd/${base}.timer\" ]; then\n          printf 'ENABLED_SERVICE:%s\\n' \"$unit\"\n        fi\n        ;;\n    esac\n  done &lt; \"$dir/enabled.txt\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kiểm toán gom đủ 5 nguyên nhân hàng đầu khiến tác vụ định kỳ im lặng chết hoặc không chạy: tệp trong <code>cron.daily</code> thiếu <code>+x</code> hoặc sai quy tắc đặt tên, tệp <code>cron.d</code> có dấu chấm, <code>CRON_TZ=</code> vô tác dụng trên Ubuntu, vứt lỗi vào <code>/dev/null</code>, và enable nhầm <code>.service</code> thay vì <code>.timer</code>. Dùng <code>[ -f \"$f\" ] || continue</code>, bọc ngoặc kép mọi biến đường dẫn và bỏ qua dòng chú thích giúp script chạy an toàn trên cả thư mục rỗng lẫn tên có dấu cách.</p><pre># Viết script bai.sh kiểm toán các lỗi cron và systemd timer hay gặp trên máy chủ\ncat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -Eeuo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thu-muc-snapshot&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\n\nif [ -d \"$dir/cron.daily\" ]; then\n  for f in \"$dir/cron.daily\"/*; do\n    [ -f \"$f\" ] || continue\n    name=\"$(basename \"$f\")\"\n    if ! printf '%s\\n' \"$name\" | LC_ALL=C grep -Eq '^[A-Za-z0-9_-]+$' || [ ! -x \"$f\" ]; then\n      printf 'DAILY_SKIP:%s\\n' \"$name\"\n    fi\n  done\nfi\n\nif [ -d \"$dir/cron.d\" ]; then\n  for f in \"$dir/cron.d\"/*; do\n    [ -f \"$f\" ] || continue\n    name=\"$(basename \"$f\")\"\n    if ! printf '%s\\n' \"$name\" | LC_ALL=C grep -Eq '^[A-Za-z0-9_-]+$'; then\n      printf 'CROND_SKIP:%s\\n' \"$name\"\n    fi\n  done\nfi\n\nif [ -f \"$dir/crontab.txt\" ]; then\n  if awk '!/^[[:space:]]*#/ &amp;&amp; /^[[:space:]]*CRON_TZ=/ {found=1} END{exit !found}' \"$dir/crontab.txt\"; then\n    printf 'CRONTAB_CRON_TZ\\n'\n  fi\n  awk '!/^[[:space:]]*#/ &amp;&amp; /\\/dev\\/null/ {printf \"CRONTAB_DEVNULL:%d\\n\", NR}' \"$dir/crontab.txt\"\nfi\n\nif [ -f \"$dir/enabled.txt\" ]; then\n  while IFS= read -r unit || [ -n \"$unit\" ]; do\n    case \"$unit\" in\n      \"\"|\\#*) continue ;;\n      *.service)\n        base=\"${unit%.service}\"\n        if [ -f \"$dir/systemd/${base}.timer\" ]; then\n          printf 'ENABLED_SERVICE:%s\\n' \"$unit\"\n        fi\n        ;;\n    esac\n  done &lt; \"$dir/enabled.txt\"\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

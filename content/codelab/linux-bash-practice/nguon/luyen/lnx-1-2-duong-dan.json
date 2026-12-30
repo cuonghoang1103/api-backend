@@ -1,0 +1,138 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Đọc tệp trong thư mục có dấu cách",
+   "TEN_EN": "Read a file inside a directory with spaces",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục hiện tại có thư mục ảnh tên là `Anh su kien`, bên trong chứa tệp `danh-sach.txt`.\n\nHãy dùng một lệnh `cat` để đọc toàn bộ nội dung tệp `danh-sach.txt` đó và lưu vào tệp `ket-qua.txt` ngay tại thư mục hiện tại.\n\n*Nhắc nhanh*: thêm `> ket-qua.txt` vào cuối lệnh để ghi kết quả ra tệp `ket-qua.txt`.",
+   "DE_EN": "In the current directory there is a photo folder named `Anh su kien` containing a file called `danh-sach.txt`.\n\nUse a single `cat` command to read the entire contents of `danh-sach.txt` and save them to `ket-qua.txt` in the current directory.\n\n*Quick reminder*: append `> ket-qua.txt` to the end of your command to write its output to `ket-qua.txt`.",
+   "GOI_Y1": "Tên thư mục có dấu cách nên nếu gõ trần, shell sẽ tách thành nhiều tham số riêng biệt.",
+   "GOI_Y2": "Hãy bọc toàn bộ đường dẫn trong dấu nháy kép `\"...\"` (hoặc nháy đơn `'...'`), rồi thêm `> ket-qua.txt` ở cuối lệnh.",
+   "CHUAN_BI": "mkdir -p \"Anh su kien\"\nprintf 'anh-01.jpg\\nanh-02.jpg\\nanh-03.jpg\\n' > \"Anh su kien/danh-sach.txt\"",
+   "KIEM": "if [ ! -f \"ket-qua.txt\" ]; then\n  echo \"Chưa thấy tệp ket-qua.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nif [ ! -s \"ket-qua.txt\" ]; then\n  echo \"Tệp ket-qua.txt đang rỗng; lệnh đọc tệp chưa lấy được nội dung.\"\n  exit 1\nfi\nif ! cmp -s \"Anh su kien/danh-sach.txt\" \"ket-qua.txt\"; then\n  echo \"Nội dung ket-qua.txt chưa khớp với tệp danh-sach.txt trong thư mục Anh su kien.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Bọc nháy kép (quoting) để shell giữ nguyên dấu cách trong tên thư mục thay vì tách tham số\ncat \"Anh su kien/danh-sach.txt\" > ket-qua.txt",
+   "SAI": "# Quên bọc nháy khiến shell tách thành 3 tham số: Anh, su, kien/danh-sach.txt\ncat Anh su kien/danh-sach.txt > ket-qua.txt",
+   "GIAI_THICH": "Khi đường dẫn có dấu cách, shell mặc định cắt tại dấu cách thành nhiều tham số khác nhau. Bọc đường dẫn bằng `\"...\"`, `'...'` hoặc thoát dấu cách bằng `\\` giúp shell truyền đúng một đường dẫn duy nhất cho lệnh `cat`. Lỗi hay gặp nhất là quên bọc nháy khiến `cat` báo không tìm thấy từng từ rời và tạo ra tệp `ket-qua.txt` rỗng."
+  },
+  {
+   "TEN_VI": "Xoá tệp có tên bắt đầu bằng dấu gạch",
+   "TEN_EN": "Delete a file whose name starts with a dash",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục log của máy chủ web hiện tại có hai tệp:\n- `access.log`: tệp log truy cập thật (cần giữ nguyên).\n- `-v.log`: tệp nháp bị đặt nhầm tên với dấu gạch `-` ở đầu.\n\nHãy dùng lệnh `rm` để xoá tệp `-v.log` mà không làm mất hay sửa đổi `access.log`.",
+   "DE_EN": "In the current web server log directory there are two files:\n- `access.log`: the real access log file (keep it untouched).\n- `-v.log`: a scratch file accidentally named with a leading dash `-`.\n\nUse `rm` to delete `-v.log` without deleting or modifying `access.log`.",
+   "GOI_Y1": "Nếu gõ `rm -v.log`, lệnh `rm` sẽ hiểu `-v` là tuỳ chọn (option) rồi báo lỗi ở ký tự tiếp theo.",
+   "GOI_Y2": "Thêm `./` trước tên tệp để chỉ rõ đây là tệp trong thư mục hiện tại, hoặc đặt `--` giữa `rm` và tên tệp.",
+   "CHUAN_BI": "printf '127.0.0.1 GET /index.html 200\\n' > access.log\nprintf 'debug temp line\\n' > ./-v.log",
+   "KIEM": "err=0\nif [ -e \"./-v.log\" ]; then\n  echo \"Tệp -v.log vẫn còn trong thư mục hiện tại.\"\n  err=1\nfi\nif [ ! -f \"access.log\" ]; then\n  echo \"Tệp access.log đã bị xoá mất.\"\n  err=1\nelse\n  expected='127.0.0.1 GET /index.html 200'\n  actual=\"$(cat access.log)\"\n  if [ \"$actual\" != \"$expected\" ]; then\n    echo \"Nội dung tệp access.log đã bị thay đổi.\"\n    err=1\n  fi\nfi\nexit $err",
+   "LOI_GIAI": "# Thêm ./ phía trước để rm nhận diện đây là đường dẫn tệp thay vì cờ tuỳ chọn -v\nrm ./-v.log",
+   "SAI": "# Gõ trực tiếp -v.log khiến rm tưởng -v là cờ verbose và báo lỗi ở dấu chấm\nrm -v.log",
+   "GIAI_THICH": "Các lệnh Unix coi tham số bắt đầu bằng `-` là tuỳ chọn (option). Khi viết `./-v.log`, tham số bắt đầu bằng dấu chấm nên `rm` hiểu đó là đường dẫn tệp. Cách dùng `rm -- -v.log` cũng đúng vì `--` báo hiệu hết danh sách tuỳ chọn. Lỗi phổ biến là bọc nháy `rm \"-v.log\"` nhưng điều đó không có tác dụng vì shell gỡ dấu nháy trước khi truyền cho `rm`."
+  },
+  {
+   "TEN_VI": "Tách tên tệp và thư mục cha từ đường dẫn log",
+   "TEN_EN": "Split filename and parent directory from a log path",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục hiện tại có tệp log máy chủ web nằm theo đường dẫn tương đối (relative path): `may-chu/logs/nginx/error.log`.\n\nHãy dùng `basename` và `dirname` trên đúng đường dẫn tương đối đó để tạo tệp `ket-qua.txt` ngay tại thư mục hiện tại gồm đúng 2 dòng:\n- Dòng 1: chỉ tên tệp.\n- Dòng 2: chỉ đường dẫn thư mục chứa tệp đó.\n\nVí dụ với đường dẫn `a/b/c.txt` thì tệp kết quả gồm:\n```\nc.txt\na/b\n```\n\n*Nhắc nhanh*: thêm `> ket-qua.txt` ở lệnh đầu để ghi mới vào tệp, và dùng `>> ket-qua.txt` ở lệnh thứ hai để nối thêm dòng mới mà không ghi đè dòng 1.",
+   "DE_EN": "In the current directory there is a web server log file at the relative path `may-chu/logs/nginx/error.log`.\n\nUse `basename` and `dirname` on that exact relative path to create `ket-qua.txt` in the current directory with exactly 2 lines:\n- Line 1: only the filename.\n- Line 2: only the parent directory path.\n\nFor example, given `a/b/c.txt`, the output file would contain:\n```\nc.txt\na/b\n```\n\n*Quick reminder*: use `> ket-qua.txt` on the first command to create the file, and `>> ket-qua.txt` on the second command to append the next line without overwriting line 1.",
+   "GOI_Y1": "`basename` trả về phần tên tệp ở cuối đường dẫn; `dirname` trả về toàn bộ phần thư mục đứng trước nó.",
+   "GOI_Y2": "Gọi `basename may-chu/logs/nginx/error.log > ket-qua.txt` trước, sau đó gọi `dirname may-chu/logs/nginx/error.log >> ket-qua.txt`.",
+   "CHUAN_BI": "mkdir -p may-chu/logs/nginx\nprintf '2026-03-10 08:15:00 [error] upstream timed out\\n' > may-chu/logs/nginx/error.log",
+   "KIEM": "if [ ! -f \"ket-qua.txt\" ]; then\n  echo \"Chưa thấy tệp ket-qua.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nlines=\"$(wc -l < ket-qua.txt | tr -d ' ')\"\nif [ \"$lines\" != \"2\" ]; then\n  echo \"Tệp ket-qua.txt cần có đúng 2 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nerr=0\nline1=\"$(sed -n '1p' ket-qua.txt)\"\nline2=\"$(sed -n '2p' ket-qua.txt)\"\nif [ \"$line1\" != \"error.log\" ]; then\n  echo \"Dòng 1 của ket-qua.txt chưa phải tên tệp tách ra từ đường dẫn.\"\n  err=1\nfi\nif [ \"$line2\" != \"may-chu/logs/nginx\" ] && [ \"$line2\" != \"./may-chu/logs/nginx\" ]; then\n  echo \"Dòng 2 của ket-qua.txt chưa phải đường dẫn thư mục cha của tệp log.\"\n  err=1\nfi\nexit $err",
+   "LOI_GIAI": "# Tách tên tệp và ghi mới vào dòng 1 của ket-qua.txt\nbasename may-chu/logs/nginx/error.log > ket-qua.txt\n# Tách phần thư mục cha và nối thêm vào dòng 2 bằng >>\ndirname may-chu/logs/nginx/error.log >> ket-qua.txt",
+   "SAI": "# Dùng > ở cả hai lệnh nên kết quả của dirname ghi đè mất dòng basename\nbasename may-chu/logs/nginx/error.log > ket-qua.txt\ndirname may-chu/logs/nginx/error.log > ket-qua.txt",
+   "GIAI_THICH": "`basename` trích phần cuối cùng của đường dẫn (tên tệp), còn `dirname` trích toàn bộ phần thư mục cha phía trước. Khi cần ghép kết quả từ nhiều lệnh vào cùng một tệp, lệnh đầu dùng `>` để tạo mới và các lệnh sau phải dùng `>>` để nối tiếp. Lỗi hay gặp là dùng nhầm `>` ở lệnh thứ hai làm mất dòng đầu hoặc đảo ngược thứ tự hai lệnh."
+  },
+  {
+   "TEN_VI": "Chạy script tại chỗ và lưu kết quả lên thư mục gốc",
+   "TEN_EN": "Run a local script and save output to the root folder",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong thư mục xử lý log đơn hàng có sẵn một script thực thi tên là `tong-ket.sh` nằm tại `don-hang/scripts/tong-ket.sh`.\n\nHãy đi vào thư mục `don-hang/scripts`, chạy script `tong-ket.sh` tại chỗ và ghi toàn bộ kết quả in ra vào tệp `ket-qua.txt` nằm ở **thư mục gốc của bài tập** (cao hơn 2 cấp so với `don-hang/scripts`), rồi quay lại thư mục trước đó.\n\n*Nhắc nhanh*: thêm `> <đường-dẫn-tệp>` vào cuối lệnh chạy script để ghi kết quả vào tệp.",
+   "DE_EN": "Inside the order-log workspace there is an executable script named `tong-ket.sh` located at `don-hang/scripts/tong-ket.sh`.\n\nMove into `don-hang/scripts`, run `tong-ket.sh` from there, and redirect its full output to `ket-qua.txt` in the **exercise root directory** (two levels above `don-hang/scripts`), then return to the previous directory.\n\n*Quick reminder*: append `> <file-path>` to the end of the script command to save its output to a file.",
+   "GOI_Y1": "Thư mục hiện tại không nằm trong `PATH`, nên khi đứng trong `don-hang/scripts` bạn phải thêm `./` trước tên script để chạy nó.",
+   "GOI_Y2": "Dùng `../..` để lùi lên 2 cấp về thư mục gốc bài tập (`> ../../ket-qua.txt`), và dùng `cd -` để quay lại thư mục trước đó.",
+   "CHUAN_BI": "mkdir -p don-hang/scripts don-hang/data\nprintf 'DON_HOP_LE=18\\nDON_LOI=2\\n' > don-hang/data/tong-hop.txt\ncat <<'EOF' > don-hang/scripts/tong-ket.sh\n#!/bin/sh\ndir=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\ncat \"$dir/../data/tong-hop.txt\"\nEOF\nchmod +x don-hang/scripts/tong-ket.sh",
+   "KIEM": "if [ ! -f \"ket-qua.txt\" ]; then\n  if [ -f \"don-hang/scripts/ket-qua.txt\" ]; then\n    echo \"Tệp ket-qua.txt đang nằm trong don-hang/scripts thay vì ở thư mục gốc bài tập.\"\n  else\n    echo \"Chưa thấy tệp ket-qua.txt ở thư mục gốc bài tập.\"\n  fi\n  exit 1\nfi\nif [ ! -s \"ket-qua.txt\" ]; then\n  echo \"Tệp ket-qua.txt đang rỗng; script tong-ket.sh chưa chạy thành công.\"\n  exit 1\nfi\nif ! cmp -s \"don-hang/data/tong-hop.txt\" \"ket-qua.txt\"; then\n  echo \"Nội dung ket-qua.txt chưa khớp với kết quả xuất ra từ tong-ket.sh.\"\n  exit 1\nfi\nexit 0",
+   "LOI_GIAI": "# Vào thư mục chứa script\ncd don-hang/scripts\n# Dùng ./ để chạy tệp tại thư mục hiện tại, và ../../ để ghi ra thư mục gốc bài tập\n./tong-ket.sh > ../../ket-qua.txt\n# Quay về thư mục trước đó bằng lối tắt -\ncd -",
+   "SAI": "cd don-hang/scripts\n# Thiếu ./ nên shell tìm trong PATH và báo command not found, để lại ket-qua.txt rỗng\ntong-ket.sh > ../../ket-qua.txt",
+   "GIAI_THICH": "Shell chỉ tìm tên lệnh trần trong danh sách thư mục `PATH`, và thư mục hiện tại `.` cố ý không nằm trong `PATH` vì lý do bảo mật. Do đó muốn chạy chương trình ngay trong thư mục đang đứng, bạn phải viết `./tong-ket.sh`. Đường dẫn `../../ket-qua.txt` leo ngược hai cấp từ `don-hang/scripts` về thư mục gốc bài tập, còn `cd -` đưa bạn về ngay thư mục trước đó."
+  },
+  {
+   "TEN_VI": "Sao lưu bằng lối tắt đường dẫn và lấy đường dẫn tuyệt đối",
+   "TEN_EN": "Back up with path shortcuts and record the absolute path",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Trong đồ án nhóm **LabFlow**, tệp mã nguồn nằm ở `labflow/api/src/app.ts` và thư mục sao lưu là `labflow/backup`.\n\nHãy làm hai việc:\n1. Sao chép tệp `app.ts` vào thư mục `labflow/backup` (luyện tập bằng cách `cd` vào `labflow/backup` rồi dùng `cp` kết hợp lối tắt `..` và `.`).\n2. Ghi **đường dẫn tuyệt đối** (absolute path) của tệp bản sao `labflow/backup/app.ts` vào tệp `duong-dan-sao-luu.txt` ở thư mục gốc bài tập (đúng 1 dòng, bắt đầu bằng `/`).\n\n*Nhắc nhanh*: dùng lệnh `realpath` kèm `> duong-dan-sao-luu.txt` ở cuối để ghi đường dẫn tuyệt đối vào tệp.",
+   "DE_EN": "In the **LabFlow** group project, the source file is at `labflow/api/src/app.ts` and the backup folder is `labflow/backup`.\n\nComplete two steps:\n1. Copy `app.ts` into `labflow/backup` (practice by `cd`-ing into `labflow/backup` and using `cp` with the `..` and `.` shortcuts).\n2. Save the **absolute path** of the copied file `labflow/backup/app.ts` into `duong-dan-sao-luu.txt` in the exercise root directory (exactly 1 line, starting with `/`).\n\n*Quick reminder*: use `realpath` with `> duong-dan-sao-luu.txt` at the end to write the absolute path to the file.",
+   "GOI_Y1": "Khi đứng trong `labflow/backup`, đường dẫn tới tệp gốc là `../api/src/app.ts` và đích \"ngay tại đây\" là dấu chấm `.`.",
+   "GOI_Y2": "Quay lại thư mục gốc bằng `cd -` (hoặc `cd ../..`), rồi chạy `realpath labflow/backup/app.ts > duong-dan-sao-luu.txt`.",
+   "CHUAN_BI": "mkdir -p labflow/api/src labflow/backup\nprintf 'export const port = 3000;\\n' > labflow/api/src/app.ts",
+   "KIEM": "err=0\nif [ ! -f \"labflow/backup/app.ts\" ]; then\n  echo \"Chưa thấy bản sao app.ts trong thư mục labflow/backup.\"\n  err=1\nelif ! cmp -s \"labflow/api/src/app.ts\" \"labflow/backup/app.ts\"; then\n  echo \"Nội dung labflow/backup/app.ts chưa khớp với tệp gốc.\"\n  err=1\nfi\nif [ ! -f \"duong-dan-sao-luu.txt\" ]; then\n  echo \"Chưa thấy tệp duong-dan-sao-luu.txt ở thư mục gốc bài tập.\"\n  exit 1\nfi\nlines=\"$(wc -l < duong-dan-sao-luu.txt | tr -d ' ')\"\nif [ \"$lines\" != \"1\" ]; then\n  echo \"Tệp duong-dan-sao-luu.txt cần có đúng 1 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nactual=\"$(sed -n '1p' duong-dan-sao-luu.txt)\"\ncase \"$actual\" in\n  /*) ;;\n  *)\n    echo \"Đường dẫn trong duong-dan-sao-luu.txt chưa phải đường dẫn tuyệt đối (phải bắt đầu bằng /).\"\n    exit 1\n    ;;\nesac\nif [ -d \"labflow/backup\" ]; then\n  phys_expected=\"$(cd labflow/backup && pwd -P)/app.ts\"\n  log_expected=\"$(cd labflow/backup && pwd -L)/app.ts\"\n  if [ \"$actual\" != \"$phys_expected\" ] && [ \"$actual\" != \"$log_expected\" ]; then\n    echo \"Đường dẫn trong duong-dan-sao-luu.txt chưa trỏ đúng tới tệp labflow/backup/app.ts.\"\n    err=1\n  fi\nfi\nexit $err",
+   "LOI_GIAI": "# Vào thư mục backup, dùng .. đi ngược lên labflow/ và . để chép vào thư mục hiện tại\ncd labflow/backup\ncp ../api/src/app.ts .\n# Quay về thư mục gốc bài tập\ncd -\n# Đổi đường dẫn tương đối thành tuyệt đối bằng realpath để chạy từ đâu cũng tìm thấy\nrealpath labflow/backup/app.ts > duong-dan-sao-luu.txt",
+   "SAI": "cp labflow/api/src/app.ts labflow/backup/\n# Ghi nhầm đường dẫn tương đối thay vì đường dẫn tuyệt đối bắt đầu bằng /\necho \"labflow/backup/app.ts\" > duong-dan-sao-luu.txt",
+   "GIAI_THICH": "Lối tắt `.` đại diện cho thư mục hiện tại nên `cp ../api/src/app.ts .` chép tệp về ngay nơi bạn đang đứng. Lệnh `realpath` chuyển đường dẫn tương đối thành đường dẫn tuyệt đối bắt đầu từ gốc `/`, giúp script hoặc cron luôn tìm đúng tệp dù được khởi chạy từ thư mục nào. Lỗi thường gặp là ghi trực tiếp đường dẫn tương đối vào tệp cấu hình."
+  },
+  {
+   "TEN_VI": "Chuẩn bị gói bàn giao dự án LabFlow",
+   "TEN_EN": "Prepare the LabFlow project handoff package",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Trước khi bàn giao bản chạy thử của đồ án nhóm **LabFlow** để đưa lên máy chủ Linux, bạn nhận được thư mục dự án đang có vài lỗi đường dẫn cần dọn gọn và tạo tệp bàn giao `ban-giao.txt` ở thư mục gốc bài tập.\n\nHãy thực hiện chuỗi công việc sau:\n1. Trong thư mục `Bao cao tuan 1`, xoá tệp rác có tên `-f.tmp` và giữ nguyên tệp `tom-tat.txt`.\n2. Chạy script kiểm tra có sẵn `kiem-tra.sh` trong `labflow/api/scripts` và ghi kết quả làm **dòng 1** của `ban-giao.txt` (dùng `> ban-giao.txt`).\n3. Ghi **đường dẫn tuyệt đối** của tệp `Bao cao tuan 1/tom-tat.txt` làm **dòng 2** của `ban-giao.txt` (dùng `realpath` và `>> ban-giao.txt`).\n4. Ghi đúng dòng cấu hình mẫu `~/labflow/config` làm **dòng 3** của `ban-giao.txt` (dùng `echo` và `>> ban-giao.txt`), giữ nguyên ký tự `~` ở đầu và **không để shell khai triển** thành thư mục nhà trên máy bạn.\n\nĐịnh dạng tệp `ban-giao.txt` (đúng 3 dòng):\n```\n<kết quả từ kiem-tra.sh>\n<đường dẫn tuyệt đối tới Bao cao tuan 1/tom-tat.txt>\n~/labflow/config\n```",
+   "DE_EN": "Before handing off the **LabFlow** group project build for deployment to a Linux server, you need to clean up a messy path issue and generate a handoff file named `ban-giao.txt` in the exercise root directory.\n\nComplete the following sequence of tasks:\n1. Inside `Bao cao tuan 1`, delete the junk file named `-f.tmp` while keeping `tom-tat.txt` intact.\n2. Run the existing verification script `kiem-tra.sh` inside `labflow/api/scripts` and write its output as **line 1** of `ban-giao.txt` (using `> ban-giao.txt`).\n3. Append the **absolute path** of `Bao cao tuan 1/tom-tat.txt` as **line 2** of `ban-giao.txt` (using `realpath` and `>> ban-giao.txt`).\n4. Append the literal sample config path `~/labflow/config` as **line 3** of `ban-giao.txt` (using `echo` and `>> ban-giao.txt`), keeping the leading `~` intact **without letting the shell expand it** to your home directory.\n\nExpected format of `ban-giao.txt` (exactly 3 lines):\n```\n<output from kiem-tra.sh>\n<absolute path to Bao cao tuan 1/tom-tat.txt>\n~/labflow/config\n```",
+   "GOI_Y1": "Nhớ bọc nháy khi làm việc với thư mục `Bao cao tuan 1`, dùng `./` khi xoá `-f.tmp` hoặc chạy `kiem-tra.sh` tại chỗ, và dùng `>>` để nối thêm các dòng sau.",
+   "GOI_Y2": "Để shell không khai triển dấu `~` (tilde expansion) thành thư mục nhà ở dòng 3, hãy bọc `\"~/labflow/config\"` trong dấu nháy kép hoặc nháy đơn.",
+   "CHUAN_BI": "mkdir -p \"Bao cao tuan 1\" labflow/api/scripts\nprintf 'Nhom LabFlow - Tuan 1: Hoan thanh API dang nhap.\\n' > \"Bao cao tuan 1/tom-tat.txt\"\nprintf 'junk\\n' > \"Bao cao tuan 1/-f.tmp\"\ncat <<'EOF' > labflow/api/scripts/kiem-tra.sh\n#!/bin/sh\necho \"LABFLOW_SAN_SANG\"\nEOF\nchmod +x labflow/api/scripts/kiem-tra.sh",
+   "KIEM": "if [ ! -d \"Bao cao tuan 1\" ]; then\n  echo \"Thư mục Bao cao tuan 1 đã bị mất.\"\n  exit 1\nfi\nerr=0\nif [ -e \"Bao cao tuan 1/-f.tmp\" ]; then\n  echo \"Tệp rác -f.tmp trong thư mục Bao cao tuan 1 vẫn chưa được xoá.\"\n  err=1\nfi\nif [ ! -f \"Bao cao tuan 1/tom-tat.txt\" ]; then\n  echo \"Tệp tom-tat.txt trong thư mục Bao cao tuan 1 đã bị mất.\"\n  err=1\nfi\nif [ ! -f \"ban-giao.txt\" ]; then\n  echo \"Chưa thấy tệp ban-giao.txt ở thư mục gốc bài tập.\"\n  exit 1\nfi\nlines=\"$(wc -l < ban-giao.txt | tr -d ' ')\"\nif [ \"$lines\" != \"3\" ]; then\n  echo \"Tệp ban-giao.txt cần có đúng 3 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nline1=\"$(sed -n '1p' ban-giao.txt)\"\nline2=\"$(sed -n '2p' ban-giao.txt)\"\nline3=\"$(sed -n '3p' ban-giao.txt)\"\nif [ \"$line1\" != \"LABFLOW_SAN_SANG\" ]; then\n  echo \"Dòng 1 của ban-giao.txt chưa khớp với kết quả từ script kiem-tra.sh.\"\n  err=1\nfi\nphys_expected=\"$(cd \"Bao cao tuan 1\" && pwd -P)/tom-tat.txt\"\nlog_expected=\"$(cd \"Bao cao tuan 1\" && pwd -L)/tom-tat.txt\"\nif [ \"$line2\" != \"$phys_expected\" ] && [ \"$line2\" != \"$log_expected\" ]; then\n  echo \"Dòng 2 của ban-giao.txt chưa phải đường dẫn tuyệt đối đúng tới tệp tom-tat.txt.\"\n  err=1\nfi\nif [ \"$line3\" != \"~/labflow/config\" ]; then\n  echo \"Dòng 3 của ban-giao.txt chưa giữ nguyên đúng chuỗi bắt đầu bằng ~ như yêu cầu.\"\n  err=1\nfi\nexit $err",
+   "LOI_GIAI": "# 1. Vào thư mục có dấu cách (bọc nháy) và xoá tệp tên bắt đầu bằng dấu gạch với ./\ncd \"Bao cao tuan 1\"\nrm ./-f.tmp\ncd -\n\n# 2. Vào thư mục scripts, chạy script cục bộ bằng ./ và ghi ra thư mục gốc (lên 3 cấp)\ncd labflow/api/scripts\n./kiem-tra.sh > ../../../ban-giao.txt\ncd -\n\n# 3. Lấy đường dẫn tuyệt đối của tệp trong thư mục có dấu cách rồi nối vào dòng 2\nrealpath \"Bao cao tuan 1/tom-tat.txt\" >> ban-giao.txt\n\n# 4. Bọc nháy để ngăn shell khai triển ~ thành đường dẫn thư mục nhà\necho \"~/labflow/config\" >> ban-giao.txt",
+   "SAI": "rm \"Bao cao tuan 1/-f.tmp\"\n./labflow/api/scripts/kiem-tra.sh > ban-giao.txt\nrealpath \"Bao cao tuan 1/tom-tat.txt\" >> ban-giao.txt\n# Quên bọc nháy nên shell tự thay ~ bằng thư mục nhà thật trên máy\necho ~/labflow/config >> ban-giao.txt",
+   "GIAI_THICH": "Bài này kết hợp toàn bộ kỹ năng xử lý đường dẫn trong công việc hằng ngày: bọc nháy cho tên có dấu cách, dùng `./` để xoá tệp bắt đầu bằng `-` và chạy script ngoài `PATH`, dùng `realpath` lấy đường dẫn tuyệt đối cho tự động hoá, và bọc nháy `\"~/...\"` để tắt khai triển dấu ngã (tilde expansion) khi muốn ghi chuỗi cấu hình mẫu dùng chung cho nhiều máy."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "dirname \"~/labflow/api/app.ts\"\nbasename \"~/labflow/api/app.ts\"",
+   "SAI1": "/home/user/labflow/api\napp.ts",
+   "SAI2": "app.ts\n~/labflow/api",
+   "SAI3": "api\napp.ts",
+   "GIAI_THICH": "Dấu `~` nằm bên trong dấu nháy kép `\"...\"` nên shell KHÔNG khai triển nó thành thư mục nhà mà giữ nguyên chữ `~`. Lệnh `dirname` trả về toàn bộ phần thư mục cha `~/labflow/api`, còn `basename` trả về đúng tên tệp cuối cùng là `app.ts`.",
+   "DUNG": "~/labflow/api\napp.ts"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "mkdir -p du-an/api/src du-an/docs\necho \"API\" > du-an/api/ten.txt && echo \"DOCS\" > du-an/docs/ten.txt\ncd du-an/api/src\ncat ../ten.txt\ncat ../../docs/ten.txt",
+   "SAI1": "DOCS\nAPI",
+   "SAI2": "API\nAPI",
+   "SAI3": "API\ncat: ../../docs/ten.txt: No such file or directory",
+   "GIAI_THICH": "Sau khi `cd du-an/api/src`, một cấp `..` lùi về `du-an/api` nên `../ten.txt` in ra `API`. Hai cấp `../..` xếp chồng lùi về `du-an`, rồi đi vào `docs/ten.txt` nên in tiếp `DOCS`.",
+   "DUNG": "API\nDOCS"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "mkdir -p \"nhom 1/api\"\ncd \"nhom 1/api\"\nmkdir bao cao\nls -1",
+   "SAI1": "bao cao",
+   "SAI2": "nhom 1\nbao\ncao",
+   "SAI3": "mkdir: too many arguments",
+   "GIAI_THICH": "Không giống `cd` chỉ nhận một đích, `mkdir` chấp nhận nhiều tên thư mục cùng lúc. Vì `bao cao` không được bọc nháy nên shell truyền hai tham số riêng biệt cho `mkdir`, tạo ra hai thư mục là `bao` và `cao` bên trong `nhom 1/api`.",
+   "DUNG": "bao\ncao"
+  },
+  {
+   "HOI_VI": "Đoạn lệnh sau in ra gì?",
+   "HOI_EN": "What does the following snippet print?",
+   "LENH": "echo \"A\" > ./-a.txt\necho \"B\" > b.txt\nrm ./-a.txt\nls -1",
+   "SAI1": "-a.txt\nb.txt",
+   "SAI2": "./b.txt",
+   "SAI3": "B",
+   "GIAI_THICH": "Tiền tố `./` giúp cả lệnh chuyển hướng và lệnh `rm` nhận biết `-a.txt` là tên tệp trong thư mục hiện tại thay vì cờ tuỳ chọn `-a`. Vì vậy tệp `-a.txt` bị xoá thành công, trong thư mục chỉ còn `b.txt`, và `ls -1` in tên tệp là `b.txt` (không có tiền tố `./`).",
+   "DUNG": "b.txt"
+  }
+ ],
+ "slug": "lnx-1-2-duong-dan",
+ "loi": []
+}

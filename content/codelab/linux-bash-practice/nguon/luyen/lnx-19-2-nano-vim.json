@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Đổi cổng trong tệp cấu hình mà vẫn có đường lùi",
+   "TEN_EN": "Change the port in a config file and keep a way back",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "An sắp trình bày đồ án mà cổng `21510` đã có chương trình khác dùng. An nhờ bạn đổi sang cổng `21512` trong `config.json`.\n\nLàm theo thứ tự an toàn:\n1. Chép bản gốc thành `config.json.bak`.\n2. Mở `config.json` bằng `nano` hoặc `vim`, đổi `port` từ `21510` thành `21512`, rồi lưu.\n3. So lại bằng `diff -u config.json.bak config.json`: chỉ một dòng được đổi.\n\n`config.json` phải vẫn là JSON đúng cú pháp.",
+   "DE_EN": "An is about to present the project, but port `21510` is taken by another program. An asks you to switch to port `21512` in `config.json`.\n\nDo it the safe way:\n1. Copy the original to `config.json.bak`.\n2. Open `config.json` in `nano` or `vim`, change `port` from `21510` to `21512`, and save.\n3. Compare with `diff -u config.json.bak config.json`: only one line should differ.\n\n`config.json` must still be valid JSON.",
+   "GOI_Y1": "Chép trước khi mở: `cp config.json config.json.bak`. Trong `nano`, `Ctrl+O` rồi `Enter` để lưu, `Ctrl+X` để thoát.",
+   "GOI_Y2": "Lưu xong thì kiểm cú pháp bằng `jq . config.json`. Máy kêu lỗi nghĩa là bạn lỡ xoá hoặc thêm một dấu phẩy, dấu ngoặc.",
+   "CHUAN_BI": "cat > config.json <<'EOF'\n{\n  \"appName\": \"gio-hang\",\n  \"port\": 21510,\n  \"timeoutMs\": 3000,\n  \"maxItems\": 20\n}\nEOF",
+   "KIEM": "goc='{\n  \"appName\": \"gio-hang\",\n  \"port\": 21510,\n  \"timeoutMs\": 3000,\n  \"maxItems\": 20\n}'\nif [ ! -f config.json.bak ]; then echo \"Chưa có bản lưu config.json.bak.\"; exit 1; fi\nif [ \"$(tr -d '\\r' < config.json.bak)\" != \"$goc\" ]; then echo \"config.json.bak không còn giống bản gốc. Bản lưu phải được chép TRƯỚC khi sửa.\"; exit 1; fi\nif ! jq -e . config.json > /dev/null 2>&1; then echo \"config.json không còn đúng cú pháp JSON. Xem lại dấu phẩy và dấu ngoặc.\"; exit 1; fi\nif [ \"$(jq -r .port config.json)\" != 21512 ]; then echo \"port trong config.json chưa phải 21512.\"; exit 1; fi\nif [ \"$(jq -r '.port | type' config.json)\" != number ]; then echo \"port phải là số như cũ, không đặt trong dấu ngoặc kép.\"; exit 1; fi\nif [ \"$(jq -S -c 'del(.port)' config.json)\" != '{\"appName\":\"gio-hang\",\"maxItems\":20,\"timeoutMs\":3000}' ]; then echo \"Ngoài port ra, các mục khác phải giữ nguyên.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Khi làm tay, bạn mở nano config.json. Ở đây dùng sed để viết gọn thành lệnh.\ncp config.json config.json.bak\nsed 's/21510/21512/' config.json.bak > config.json",
+   "SAI": "# Sửa trước rồi mới chép, nên bản lưu cũng là bản đã sửa\nsed 's/21510/21512/' config.json > tam && mv tam config.json\ncp config.json config.json.bak",
+   "GIAI_THICH": "Bản lưu chỉ có ích khi được chép **trước** lần sửa đầu tiên. Thứ tự chép, sửa, kiểm cú pháp, so `diff` giúp bạn phát hiện một dấu phẩy thừa trước khi chương trình khởi động lại và chết. Có thư mục mà chương trình đọc mọi tệp bên trong, ở đó hãy để bản lưu ra chỗ khác."
+  },
+  {
+   "TEN_VI": "Giữ hai chỗ sửa đúng, trả lại một chỗ gõ nhầm",
+   "TEN_EN": "Keep two good edits, undo one typo",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Đêm qua An sửa `dich-vu.conf` bằng `vim`, và sáng nay trang không hiện ảnh. May đang chờ để làm tiếp.\n\nMay mắn là có bản lưu `dich-vu.conf.bak`. Tệp `yeu-cau.txt` ghi rõ An được nhờ đổi những gì.\n\nHãy so hai bản để thấy An đã đổi gì. Chỗ nào **đúng yêu cầu** thì giữ, chỗ nào **gõ nhầm** thì trả về như bản lưu. Sửa thẳng trong `dich-vu.conf`, không đổi tệp `.bak`.",
+   "DE_EN": "Last night An edited `dich-vu.conf` in `vim`, and this morning the site shows no images. May is waiting to continue.\n\nLuckily there is a backup, `dich-vu.conf.bak`. The file `yeu-cau.txt` says exactly what An was asked to change.\n\nCompare the two versions to see what An changed. Keep the changes that were **requested**, and restore the **typo** to its backup value. Edit `dich-vu.conf` directly and leave the `.bak` file alone.",
+   "GOI_Y1": "`diff -u dich-vu.conf.bak dich-vu.conf`: dòng có dấu `-` là bản cũ, dấu `+` là bản An sửa.",
+   "GOI_Y2": "Có ba chỗ khác nhau mà yêu cầu chỉ nhắc hai. Mở `dich-vu.conf` bằng `nano` hoặc `vim` và sửa đúng dòng thứ ba đó.",
+   "CHUAN_BI": "cat > dich-vu.conf.bak <<'EOF'\n# cau hinh cua hang\ncong=8080\nthoi_gian_cho=30\ntoi_da_san_pham=20\nthu_muc_anh=/srv/anh-san-pham\nghi_nhat_ky=co\nten_mien=shop.vi-du.example\nEOF\ncat > dich-vu.conf <<'EOF'\n# cau hinh cua hang\ncong=8081\nthoi_gian_cho=60\ntoi_da_san_pham=20\nthu_muc_anh=/srv/anh-sna-pham\nghi_nhat_ky=co\nten_mien=shop.vi-du.example\nEOF\ncat > yeu-cau.txt <<'EOF'\nNho An doi giup:\n- cong sang 8081\n- thoi gian cho sang 60 giay\nEOF",
+   "KIEM": "if [ ! -s dich-vu.conf ]; then echo \"Không thấy dich-vu.conf, hoặc tệp đang trống.\"; exit 1; fi\nif ! grep -qx 'cong=8080' dich-vu.conf.bak 2>/dev/null; then echo \"Bản lưu dich-vu.conf.bak phải giữ nguyên.\"; exit 1; fi\nlay() { tr -d '\\r' < dich-vu.conf | sed -n \"s/^$1=//p\"; }\nif [ \"$(lay cong)\" = 8080 ] || [ \"$(lay thoi_gian_cho)\" = 30 ]; then echo \"Bạn đã lùi luôn cả phần An sửa đúng yêu cầu. Xem lại yeu-cau.txt.\"; exit 1; fi\nif [ \"$(lay cong)\" != 8081 ]; then echo \"Giá trị cong chưa đúng yêu cầu.\"; exit 1; fi\nif [ \"$(lay thoi_gian_cho)\" != 60 ]; then echo \"Giá trị thoi_gian_cho chưa đúng yêu cầu.\"; exit 1; fi\nif [ \"$(lay thu_muc_anh)\" != /srv/anh-san-pham ]; then echo \"Vẫn còn một chỗ khác bản lưu mà yêu cầu không hề nhắc tới.\"; exit 1; fi\nmong='# cau hinh cua hang\ncong=8081\nthoi_gian_cho=60\ntoi_da_san_pham=20\nthu_muc_anh=/srv/anh-san-pham\nghi_nhat_ky=co\nten_mien=shop.vi-du.example'\nif [ \"$(tr -d '\\r' < dich-vu.conf | sed 's/[[:space:]]*$//')\" != \"$mong\" ]; then echo \"Các dòng còn lại của dich-vu.conf phải giữ nguyên như cũ.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# diff cho thấy ba chỗ khác nhau, chỉ dòng thu_muc_anh là không ai nhờ đổi\ndiff -u dich-vu.conf.bak dich-vu.conf || true\nsed 's/anh-sna-pham/anh-san-pham/' dich-vu.conf > dich-vu.conf.moi\nmv dich-vu.conf.moi dich-vu.conf",
+   "SAI": "# Chép đè cả bản lưu nên mất luôn hai chỗ An sửa đúng\ncp dich-vu.conf.bak dich-vu.conf",
+   "GIAI_THICH": "Chép đè bản lưu là cách nhanh nhất để trang chạy lại, nhưng việc An được nhờ cũng mất theo. Đọc `diff` cùng với yêu cầu thì tách được \"cố ý đổi\" và \"lỡ tay\". Thói quen so `diff` ngay sau khi sửa sẽ bắt được lỗi gõ nhầm này từ đêm qua."
+  },
+  {
+   "TEN_VI": "Đổi địa chỉ máy chủ trong mười hai tệp một lượt",
+   "TEN_EN": "Change a server address across twelve files at once",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Tối nay nhóm chuyển máy chủ. Trưởng nhóm cần mọi tệp trong `conf/` trỏ từ `api-cu.example` sang `api-moi.example` trước 22 giờ. Có mười hai tệp, mở `nano` từng tệp thì dễ sót.\n\nYêu cầu:\n- Đổi trong **mọi tệp `.conf`** của thư mục `conf/`, kể cả tệp có dấu cách trong tên.\n- Dòng ghi chú (bắt đầu bằng `#`) là lịch sử, **giữ nguyên**.\n- Tên `anh.api-cu.example.org` trong vài tệp là máy khác, thuộc bên khác. **Đừng đổi nó.**\n- Trong `conf/` cuối cùng vẫn đúng mười hai tệp `.conf`.\n\nNhớ là `sed -i` trên Mac và Linux viết khác nhau. Cách chạy được ở cả hai: ghi ra tệp tạm rồi `mv` đè lại.",
+   "DE_EN": "The team moves servers tonight. The lead needs every file in `conf/` to point from `api-cu.example` to `api-moi.example` before 22:00. There are twelve files, so opening each in `nano` invites mistakes.\n\nRequirements:\n- Change **every `.conf` file** in `conf/`, including one with a space in its name.\n- Comment lines (starting with `#`) are history: **leave them alone**.\n- The name `anh.api-cu.example.org` in a few files is another company's machine. **Do not change it.**\n- `conf/` must still contain exactly twelve `.conf` files at the end.\n\nRemember that `sed -i` differs between Mac and Linux. What works on both: write to a temporary file, then `mv` it back.",
+   "GOI_Y1": "Xem trước đã: `grep -n 'api-cu' conf/*.conf`. Dòng cần đổi luôn có dạng `may_chu=api-cu.example`, và hết dòng ở đó.",
+   "GOI_Y2": "Vòng lặp: `for f in conf/*.conf; do sed 's/^may_chu=api-cu\\.example$/may_chu=api-moi.example/' \"$f\" > tam && mv tam \"$f\"; done`. Dấu `^` và `$` giữ cho lệnh chỉ khớp trọn dòng, còn `\"$f\"` cần ngoặc kép vì tên tệp có dấu cách.",
+   "CHUAN_BI": "mkdir -p conf\ni=0\nfor t in kho don-hang thanh-toan giao-hang khach-hang bao-cao tim-kiem anh-bia thong-bao dang-nhap danh-gia 'cua hang'; do\n  i=$((i + 1))\n  { echo \"# $t\"; echo \"# 2025: api-cu.example dat o phong may cu\"; echo \"cong=$((8000 + i))\"; echo \"may_chu=api-cu.example\"; if [ $((i % 4)) = 0 ]; then echo \"may_anh=anh.api-cu.example.org\"; fi; } > \"conf/$t.conf\"\ndone",
+   "KIEM": "so=$(ls conf/*.conf 2>/dev/null | wc -l | tr -d ' ')\nif [ \"$so\" != 12 ]; then echo \"Trong conf/ phải có đúng 12 tệp .conf, hiện có $so.\"; exit 1; fi\ni=0; sot=0\nfor t in kho don-hang thanh-toan giao-hang khach-hang bao-cao tim-kiem anh-bia thong-bao dang-nhap danh-gia 'cua hang'; do\n  i=$((i + 1)); f=\"conf/$t.conf\"\n  if [ ! -s \"$f\" ]; then echo \"Tệp $f bị mất hoặc trống.\"; exit 1; fi\n  if ! grep -q '^# 2025: api-cu\\.example dat o phong may cu' \"$f\"; then echo \"Dòng ghi chú trong $f đã bị đổi. Hãy giữ nguyên các dòng bắt đầu bằng #.\"; exit 1; fi\n  if [ $((i % 4)) = 0 ] && ! grep -q '^may_anh=anh\\.api-cu\\.example\\.org' \"$f\"; then echo \"Địa chỉ của bên khác trong $f đã bị đổi theo.\"; exit 1; fi\n  if ! grep -q '^may_chu=api-moi\\.example$' \"$f\"; then sot=$((sot + 1)); fi\n  if ! grep -qx \"cong=$((8000 + i))\" \"$f\"; then echo \"Dòng cong trong $f không còn như cũ.\"; exit 1; fi\ndone\nif [ $sot -gt 0 ]; then echo \"Còn $sot tệp chưa trỏ sang máy chủ mới.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# ^ và $ giữ cho sed chỉ đụng đúng dòng may_chu; \"$f\" có ngoặc kép vì tên tệp có dấu cách\nfor f in conf/*.conf; do\n  sed 's/^may_chu=api-cu\\.example$/may_chu=api-moi.example/' \"$f\" > tam && mv tam \"$f\"\ndone",
+   "SAI": "# Thay mọi chỗ có chữ api-cu, nên sửa luôn lịch sử và địa chỉ của bên khác\nfor f in conf/*.conf; do sed 's/api-cu/api-moi/g' \"$f\" > tam && mv tam \"$f\"; done",
+   "GIAI_THICH": "Một hai tệp thì mở trình soạn thảo, cùng một chỗ trên cả chục tệp thì để lệnh làm. Bí quyết là mẫu tìm phải đủ hẹp: neo `^` và `$` khiến lệnh chỉ chạm dòng đang có hiệu lực. Trong kho Git, xem `git diff` sau khi chạy là cách kiểm nhanh nhất."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Giả sử TERM=xterm, Git không có cấu hình core.editor ở bất kỳ cấp nào và không có biến GIT_EDITOR. Git chọn trình soạn thảo nào?",
+   "HOI_EN": "Assume TERM=xterm, no core.editor setting at any level and no GIT_EDITOR. Which editor does Git choose?",
+   "LENH": "env -u GIT_EDITOR TERM=xterm GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null VISUAL=vim EDITOR=nano git var GIT_EDITOR",
+   "SAI1": "nano",
+   "SAI2": "vi",
+   "SAI3": "vim nano",
+   "GIAI_THICH": "Git hỏi lần lượt `GIT_EDITOR`, `core.editor`, `VISUAL`, rồi mới tới `EDITOR`. `VISUAL` đứng trước nên `vim` thắng. Vì vậy có người đặt `EDITOR=nano` mà Git vẫn mở `vim`. Với TERM=dumb hoặc khi thiếu TERM, Git có thể bỏ qua VISUAL và chọn EDITOR.",
+   "DUNG": "vim"
+  },
+  {
+   "HOI_VI": "Xoá một dòng ở phía trên thì số dòng phía dưới có đổi không? Lệnh này in ra gì?",
+   "HOI_EN": "If you delete a line above, do the line numbers below change? What does this print?",
+   "LENH": "printf 'mot\\nhai\\nba\\nbon\\n' > a.txt\nsed '2d' a.txt > b.txt\nsed -n '3p' b.txt",
+   "SAI1": "ba",
+   "SAI2": "hai",
+   "SAI3": "mot",
+   "GIAI_THICH": "Sau khi xoá dòng 2, mọi dòng bên dưới dồn lên một nấc, nên dòng 3 bây giờ là `bon`. Trong `vim` cũng vậy: gõ `dd` xong thì số dòng trong câu báo lỗi cũ có thể đã lệch.",
+   "DUNG": "bon"
+  }
+ ],
+ "slug": "lnx-19-2-nano-vim",
+ "loi": []
+}

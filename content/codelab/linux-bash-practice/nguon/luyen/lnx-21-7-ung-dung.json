@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Ứng dụng không mở được: đổi tên cấu hình, đừng xoá",
+   "TEN_EN": "The app won't open: rename its settings, don't delete them",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Ứng dụng vẽ của May mở lên là tắt ngay, mà sáng mai phải nộp tranh. Cài lại hai lần vẫn vậy, vì cài lại **không đụng tới cấu hình** đã hỏng.\n\nỨng dụng ở đây được giả lập bằng `ve-nhanh.sh`. Chạy thử: `bash ve-nhanh.sh`. Nó đọc cấu hình trong `cau-hinh/ve-nhanh/`, và nếu thư mục đó không có thì tự tạo cấu hình mới. Tranh của May nằm trong `du-lieu/`.\n\nHãy làm cho ứng dụng mở được, với hai điều kiện:\n- Cấu hình cũ được **giữ lại** dưới tên `cau-hinh/ve-nhanh.cu`, vì trong đó có bộ màu May tự pha.\n- Tranh trong `du-lieu/` còn nguyên. Không sửa `ve-nhanh.sh`.",
+   "DE_EN": "May's drawing app closes the moment it opens, and a drawing is due tomorrow morning. Reinstalling twice did not help, because reinstalling **does not touch the broken settings**.\n\nThe app is simulated by `ve-nhanh.sh`. Try it: `bash ve-nhanh.sh`. It reads settings from `cau-hinh/ve-nhanh/`, and creates fresh ones if that folder is missing. May's drawings are in `du-lieu/`.\n\nMake the app open, with two conditions:\n- The old settings are **kept** as `cau-hinh/ve-nhanh.cu`, because they hold May's own color palette.\n- Drawings in `du-lieu/` are untouched. Do not edit `ve-nhanh.sh`.",
+   "GOI_Y1": "Chạy ứng dụng từ terminal để đọc câu lỗi: nó nói đang vấp ở tệp nào.",
+   "GOI_Y2": "`mv` đổi tên được cả thư mục: `mv cau-hinh/ve-nhanh cau-hinh/ve-nhanh.cu`. Xong thì mở ứng dụng lại để nó tự tạo cấu hình mới.",
+   "CHUAN_BI": "mkdir -p cau-hinh/ve-nhanh du-lieu\nprintf 'co-chu=14\\nnen=\\n###hong giua chung' > cau-hinh/ve-nhanh/cai-dat.ini\nprintf 'xanh-bien #0a6b8f\\ncam-chieu-ta #ff7a1a\\n' > cau-hinh/ve-nhanh/bang-mau.txt\nprintf 'tranh con meo, 12 lop\\n' > du-lieu/con-meo.ve\ncat > ve-nhanh.sh <<'EOF'\n#!/usr/bin/env bash\n# Ung dung ve gia lap\nc=cau-hinh/ve-nhanh\nif [ ! -d \"$c\" ]; then mkdir -p \"$c\"; printf 'co-chu=12\\nnen=trang\\n' > \"$c/cai-dat.ini\"; fi\nif ! grep -q '^nen=.' \"$c/cai-dat.ini\" 2>/dev/null; then\n  echo \"LOI: khong doc duoc $c/cai-dat.ini (muc nen)\" >&2; exit 1\nfi\necho \"Ve Nhanh da mo, co $(ls du-lieu | wc -l | tr -d ' ') buc tranh\"\nEOF",
+   "KIEM": "if ! grep -q 'muc nen' ve-nhanh.sh 2>/dev/null; then echo \"ve-nhanh.sh phải giữ nguyên.\"; exit 1; fi\nif ! grep -qx 'tranh con meo, 12 lop' du-lieu/con-meo.ve 2>/dev/null; then echo \"Tranh của May trong du-lieu/ đã mất hoặc bị đổi. Gõ luyen lam-lai để thử lại.\"; exit 1; fi\nif [ ! -d cau-hinh/ve-nhanh.cu ]; then echo \"Chưa thấy cấu hình cũ được giữ lại ở cau-hinh/ve-nhanh.cu.\"; exit 1; fi\nif ! grep -q 'cam-chieu-ta' cau-hinh/ve-nhanh.cu/bang-mau.txt 2>/dev/null; then echo \"cau-hinh/ve-nhanh.cu có rồi, nhưng thiếu bộ màu của May ngay bên trong.\"; exit 1; fi\nif ! grep -q 'hong giua chung' cau-hinh/ve-nhanh.cu/cai-dat.ini 2>/dev/null; then echo \"Trong cau-hinh/ve-nhanh.cu thiếu tệp cai-dat.ini cũ. Hãy giữ nguyên cả thư mục.\"; exit 1; fi\nif ! bash ve-nhanh.sh > /dev/null 2>&1; then echo \"Ứng dụng vẫn chưa mở được. Chạy bash ve-nhanh.sh để đọc câu lỗi.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Đổi tên thì ứng dụng tưởng mình mới cài, còn đồ cũ vẫn ở đó\nmv cau-hinh/ve-nhanh cau-hinh/ve-nhanh.cu\nbash ve-nhanh.sh",
+   "SAI": "# Xoá tệp cấu hình hỏng rồi viết lại: ứng dụng mở được, nhưng không giữ bản cũ\nprintf 'co-chu=12\\nnen=trang\\n' > cau-hinh/ve-nhanh/cai-dat.ini\nbash ve-nhanh.sh",
+   "GIAI_THICH": "Một ứng dụng có ba phần: chương trình, cấu hình và dữ liệu. Cài lại chỉ thay phần đầu. Đổi tên thư mục cấu hình là phép thử vừa nhanh vừa lùi được: ứng dụng mở lên tức là cấu hình cũ có lỗi, không mở thì đổi tên lại như cũ. Bộ màu của May chép sang được ngay khi cần."
+  },
+  {
+   "TEN_VI": "Cổng nào đang mở cho cả mạng nhìn thấy?",
+   "TEN_EN": "Which ports can the whole network see?",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "An sắp mang laptop ra quán cà phê làm việc. May nhắc: \"Coi chừng cơ sở dữ liệu trên máy bạn đang mở cho cả quán.\" An gửi bạn `cong.txt`, danh sách các cổng đang chờ khách trên máy.\n\nCột thứ tư là **địa chỉ:cổng** mà chương trình nghe:\n- `127.0.0.1` hoặc `[::1]`: chỉ chính máy đó gọi được, an toàn.\n- `0.0.0.0`, `[::]`, `*` hoặc một địa chỉ mạng như `192.0.2.34`: máy khác trong mạng cũng gọi tới được.\n\nGhi vào `mo-ra-ngoai.txt` những cổng máy khác gọi tới được, dạng `cổng tên-chương-trình`, xếp theo số cổng từ nhỏ tới lớn, **mỗi cổng một dòng** dù nó xuất hiện hai lần:\n```text\n80 vi-du\n```",
+   "DE_EN": "An is taking a laptop to a café. May warns: \"Careful, the database on your machine may be open to everyone there.\" An sends you `cong.txt`, the list of ports waiting for connections.\n\nThe fourth column is the **address:port** each program listens on:\n- `127.0.0.1` or `[::1]`: only that same machine can connect, safe.\n- `0.0.0.0`, `[::]`, `*`, or a network address like `192.0.2.34`: other machines can connect too.\n\nWrite to `mo-ra-ngoai.txt` the ports other machines can reach, as `port program-name`, sorted by port number from small to large, **one line per port** even if it appears twice:\n```text\n80 vi-du\n```",
+   "GOI_Y1": "Loại những dòng có cột 4 bắt đầu bằng `127.` hoặc `[::1]` trước. Phần còn lại là danh sách cần báo.",
+   "GOI_Y2": "Số cổng là phần sau dấu hai chấm **cuối cùng**, vì địa chỉ kiểu `[::]` cũng có dấu hai chấm: trong awk, `n = split($4, a, \":\"); cong = a[n]`. Kết thúc bằng `sort -n -u`.",
+   "CHUAN_BI": "cat > cong.txt <<'EOF'\nState  Recv-Q Send-Q Local              Program\nLISTEN 0      200    127.0.0.1:5432     postgres\nLISTEN 0      4096   0.0.0.0:27017      mongod\nLISTEN 0      128    0.0.0.0:22         sshd\nLISTEN 0      128    [::]:22            sshd\nLISTEN 0      511    [::1]:3000         node\nLISTEN 0      511    127.0.0.1:3000     node\nLISTEN 0      511    *:8080             java\nLISTEN 0      4096   192.0.2.34:631     cupsd\nLISTEN 0      10     127.0.0.53:53      systemd-resolve\nLISTEN 0      5      [::]:9000          python3\nEOF",
+   "KIEM": "if [ ! -s mo-ra-ngoai.txt ]; then echo \"Chưa có tệp mo-ra-ngoai.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < mo-ra-ngoai.txt | awk '{$1 = $1; print}')\nif printf '%s\\n' \"$co\" | grep -qE '^(5432|53|3000) '; then echo \"Có cổng chỉ nghe trong chính máy đó (127... hoặc ::1) lọt vào.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qi 'program\\|local'; then echo \"Dòng tên cột bị tính như một cổng.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qvE '^[0-9]+ [a-z0-9-]+$'; then echo \"Mỗi dòng cần đúng dạng: số cổng, dấu cách, tên chương trình.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | grep -c '^22 ')\" -gt 1 ]; then echo \"Có cổng bị ghi hai lần.\"; exit 1; fi\nfor c in 22 631 8080 9000 27017; do if ! printf '%s\\n' \"$co\" | grep -q \"^$c \"; then echo \"Còn thiếu ít nhất một cổng máy khác gọi tới được. Xem đủ các kiểu địa chỉ: 0.0.0.0, [::], * và địa chỉ mạng.\"; exit 1; fi; done\nif [ \"$co\" != '22 sshd\n631 cupsd\n8080 java\n9000 python3\n27017 mongod' ]; then echo \"Đủ cổng rồi, nhưng tên chương trình hoặc thứ tự theo số chưa đúng.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Lấy phần sau dấu hai chấm cuối cùng làm số cổng\nawk 'NR > 1 && $4 !~ /^127\\./ && $4 !~ /^\\[::1\\]/ { n = split($4, a, \":\"); print a[n], $5 }' cong.txt | sort -n -u > mo-ra-ngoai.txt",
+   "SAI": "# Chỉ tìm 0.0.0.0 nên bỏ sót *, [::] và địa chỉ mạng\nawk '$4 ~ /^0\\.0\\.0\\.0/ { split($4, a, \":\"); print a[2], $5 }' cong.txt | sort -n > mo-ra-ngoai.txt",
+   "GIAI_THICH": "`mongod` ở cổng 27017 là thứ An cần sửa trước khi ra quán: đổi cấu hình cho nó chỉ nghe `127.0.0.1`. Mọi địa chỉ `127.x.x.x` đều là chính máy mình, kể cả `127.0.0.53`. Danh sách kiểu này lấy bằng `ss -tlnp` trên Linux, `lsof -nP -iTCP -sTCP:LISTEN` trên Mac."
+  },
+  {
+   "TEN_VI": "Thiếu thư viện nào, cài gói nào?",
+   "TEN_EN": "Which library is missing, which package to install?",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Phòng tập có nhiều máy Linux, mỗi máy mở phần mềm lại báo thiếu một thứ khác nhau. Người trực muốn một script nói thẳng cần cài gói nào.\n\n`thieu.txt` là kết quả của `ldd`, lệnh liệt kê **thư viện** (phần mã dùng chung) mà một chương trình cần. Thư viện thiếu có chữ `not found`:\n```text\n\tlibvang.so.3 => not found\n```\n`kho.tsv` cho biết thư viện nằm trong gói nào: tên thư viện, dấu tab, tên gói.\n\nViết `bai.sh` nhận hai tệp đó: `bash bai.sh thieu.txt kho.tsv`\n- In tên các **gói cần cài**, mỗi gói một dòng, xếp theo chữ, không lặp (hai thư viện có thể chung một gói).\n- Thư viện thiếu mà kho không có: in `khong ro: <tên thư viện>` ra **stderr**.\n- Mã thoát: `0` nếu không thiếu gì hoặc biết hết gói cần cài, `1` nếu còn thư viện không rõ.\n\nTên thư viện phải khớp trọn vẹn: `liba.so.1` khác `liba.so.10`.",
+   "DE_EN": "The lab has many Linux machines, and each one complains about a different missing piece when opening a program. The person on duty wants a script that simply names the package to install.\n\n`thieu.txt` is the output of `ldd`, which lists the **libraries** (shared code) a program needs. Missing ones say `not found`:\n```text\n\tlibvang.so.3 => not found\n```\n`kho.tsv` says which package holds each library: library name, a tab, package name.\n\nWrite `bai.sh` taking both files: `bash bai.sh thieu.txt kho.tsv`\n- Print the **packages to install**, one per line, sorted, without repeats (two libraries may share a package).\n- For a missing library the list does not know, print `khong ro: <library>` to **stderr**.\n- Exit code: `0` if nothing is missing or every package is known, `1` if some library is unknown.\n\nNames must match exactly: `liba.so.1` is not `liba.so.10`.",
+   "GOI_Y1": "`awk '/not found/ {print $1}' thieu.txt | sort -u` cho danh sách thư viện thiếu. Có tệp `ldd` ghi cùng một dòng hai lần.",
+   "GOI_Y2": "Với mỗi thư viện, hỏi kho bằng phép so trọn vẹn: `awk -F'\\t' -v t=\"$tv\" '$1 == t {print $2}' kho.tsv`. `grep \"$tv\"` thì khớp cả tên dài hơn, và dấu chấm lại khớp ký tự bất kỳ.",
+   "CHUAN_BI": "printf '\\tlinux-vdso.so.1 (0x00007ffd)\\n\\tlibanh.so.1 => not found\\n\\tlibc.so.6 => /lib64/libc.so.6 (0x00007f11)\\n\\tlibanh-phu.so.1 => not found\\n\\tlibtieng.so.2 => not found\\n\\tlibanh.so.1 => not found\\n\\tlibla.so.9 => not found\\n' > thieu.txt\nprintf 'libanh.so.10\\tanh-ban-moi\\nlibanh.so.1\\tthu-vien-anh\\nlibanh-phu.so.1\\tthu-vien-anh\\nlibc.so.6\\tglibc\\nlibtieng.so.2\\tam-thanh\\nlibphim.so.4\\tphim-anh\\n' > kho.tsv",
+   "KIEM": "if [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\ntrap 'rm -f .kiem-ra .kiem-loi .kiem-thieu .kiem-kho' EXIT\nbash bai.sh thieu.txt kho.tsv > .kiem-ra 2> .kiem-loi; ma=$?\nif grep -q 'anh-ban-moi' .kiem-ra; then echo \"Script chọn nhầm gói của libanh.so.10 trong khi máy thiếu libanh.so.1. Tên phải khớp trọn vẹn.\"; exit 1; fi\nif grep -q 'glibc' .kiem-ra; then echo \"Có thư viện không thiếu mà script vẫn bảo cài.\"; exit 1; fi\nif [ \"$(sort .kiem-ra | uniq -d)\" != \"\" ]; then echo \"Có gói bị in nhiều lần.\"; exit 1; fi\nif grep -q 'khong ro' .kiem-ra; then echo \"Câu khong ro cần đi ra stderr, không lẫn vào danh sách gói.\"; exit 1; fi\nif [ \"$(cat .kiem-ra)\" != 'am-thanh\nthu-vien-anh' ]; then echo \"Danh sách gói chưa đúng hoặc chưa xếp theo chữ. Script in: $(tr '\\n' ' ' < .kiem-ra)\"; exit 1; fi\nif [ \"$(cat .kiem-loi)\" != 'khong ro: libla.so.9' ]; then echo \"stderr cần đúng một dòng khong ro: cho thư viện mà kho không biết.\"; exit 1; fi\nif [ $ma != 1 ]; then echo \"Còn thư viện không rõ thì mã thoát phải là 1, hiện là $ma.\"; exit 1; fi\nprintf '\\tlibc.so.6 => /lib64/libc.so.6 (0x1)\\n' > .kiem-thieu\nbash bai.sh .kiem-thieu kho.tsv > .kiem-ra 2> .kiem-loi; ma=$?\nif [ $ma != 0 ] || [ -s .kiem-ra ] || [ -s .kiem-loi ]; then echo \"Khi máy không thiếu gì, script cần im lặng và thoát mã 0.\"; exit 1; fi\nprintf '\\tlibx.so.1 => not found\\n' > .kiem-thieu; printf 'libxxso.1\\tgoi-sai\\nlibx.so.1\\tgoi x\\n' > .kiem-kho\nbash bai.sh .kiem-thieu .kiem-kho > .kiem-ra 2> .kiem-loi; ma=$?\nif [ \"$(cat .kiem-ra)\" != 'goi x' ] || [ $ma != 0 ]; then echo \"Với một kho khác (tên thư viện gần giống nhau), kết quả chưa đúng. Coi chừng dấu chấm trong phép tìm.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# So $1 == t trong awk là so trọn vẹn, dấu chấm chỉ là dấu chấm\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nkho=$2\ngoi=$(\n  awk '/not found/ {print $1}' \"$1\" | sort -u | while IFS= read -r tv; do\n    g=$(awk -F'\\t' -v t=\"$tv\" '$1 == t {print $2; exit}' \"$kho\")\n    if [ -n \"$g\" ]; then echo \"co $g\"; else echo \"thieu $tv\"; fi\n  done\n)\nprintf '%s\\n' \"$goi\" | sed -n 's/^co //p' | LC_ALL=C sort -u\nla=$(printf '%s\\n' \"$goi\" | sed -n 's/^thieu //p')\nif [ -n \"$la\" ]; then\n  printf '%s\\n' \"$la\" | sed 's/^/khong ro: /' >&2\n  exit 1\nfi\nEOF",
+   "SAI": "# grep khớp cả tên dài hơn, và quên báo thư viện không rõ\ncat > bai.sh <<'EOF'\nawk '/not found/ {print $1}' \"$1\" | sort -u | while read -r tv; do grep \"$tv\" \"$2\" | cut -f2; done | sort -u\nEOF",
+   "GIAI_THICH": "Danh sách gói đi ra stdout nên đưa thẳng được cho lệnh cài, còn lời than phiền đi ra stderr để không lẫn vào. Trong máy thật, câu hỏi \"thư viện này ở gói nào\" có sẵn lệnh trả lời: `dnf provides '*/libanh.so.1'` trên Fedora, `apt-file search` trên Ubuntu. Đừng tải tệp `.so` lẻ trên mạng về chép vào máy."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Địa chỉ kiểu mới có nhiều dấu hai chấm. Lệnh nào lấy đúng số cổng?",
+   "HOI_EN": "Newer addresses contain many colons. Which command gets the port right?",
+   "LENH": "a='[::]:9000'\necho \"1: <$(echo \"$a\" | cut -d: -f2)>\"\necho \"2: <${a##*:}>\"",
+   "SAI1": "1: <9000>\n2: <9000>",
+   "SAI2": "1: <[>\n2: <9000>",
+   "SAI3": "1: <>\n2: <:9000>",
+   "GIAI_THICH": "Cắt ở dấu hai chấm thứ nhất thì phần thứ hai là chuỗi rỗng, nên lệnh đầu không lấy được gì. `${a##*:}` xoá từ đầu tới dấu hai chấm **cuối cùng**, còn lại đúng số cổng.",
+   "DUNG": "1: <>\n2: <9000>"
+  },
+  {
+   "HOI_VI": "Lỗi nằm ở stderr. Biến nhận được gì?",
+   "HOI_EN": "The error goes to stderr. What does the variable receive?",
+   "LENH": "mo() { echo \"LOI: thieu tep\" >&2; return 1; }\nra=$(mo 2>/dev/null)\necho \"ma $?, ra=[$ra]\"",
+   "SAI1": "ma 0, ra=[]",
+   "SAI2": "ma 1, ra=[LOI: thieu tep]",
+   "SAI3": "ma 0, ra=[LOI: thieu tep]",
+   "GIAI_THICH": "`$(...)` chỉ bắt stdout, mà câu lỗi đi ra stderr và bị vứt đi bởi `2>/dev/null`. Mã thoát thì vẫn giữ là 1. Khi ứng dụng \"không nói gì\", hãy bỏ `2>/dev/null` để nghe nó nói.",
+   "DUNG": "ma 1, ra=[]"
+  }
+ ],
+ "slug": "lnx-21-7-ung-dung",
+ "loi": []
+}

@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Chương trình nào đang làm máy nóng ran?",
+   "TEN_EN": "Which program is heating up the laptop?",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "Máy của An kêu to và nóng ran giữa buổi học trực tuyến. An chạy `top` hai lần liền nhau rồi lưu vào `top.txt` gửi bạn.\n\nLần đo **đầu** của `top` hay sai vì nó tính từ lúc máy bật, nên hãy đọc **lần đo thứ hai** (sau dòng `=== LAN DO 2 ===`).\n\nGhi vào `thu-pham.txt` đúng 1 dòng: PID và tên chương trình tốn CPU nhất ở lần đo thứ hai, cách nhau một dấu cách:\n```text\n1234 ten-chuong-trinh\n```",
+   "DE_EN": "An's laptop is loud and hot in the middle of an online class. An runs `top` twice in a row and sends you the result in `top.txt`.\n\nThe **first** sample from `top` is often misleading because it is computed since boot, so read the **second sample** (after the line `=== LAN DO 2 ===`).\n\nWrite exactly 1 line to `thu-pham.txt`: the PID and the name of the program using the most CPU in the second sample, separated by one space:\n```text\n1234 ten-chuong-trinh\n```",
+   "GOI_Y1": "Bỏ phần đầu tệp: `sed -n '/LAN DO 2/,$p' top.txt` in từ dòng đó tới hết.",
+   "GOI_Y2": "Danh sách không xếp sẵn. Xếp theo cột CPU bằng `sort -k3,3nr` rồi lấy dòng đầu: chữ `n` là xếp theo số, chữ `r` là lớn lên đầu.",
+   "CHUAN_BI": "cat > top.txt <<'EOF'\n=== LAN DO 1 ===\n  PID COMMAND         %CPU  MEM\n  310 lap-chi-muc      96.0  80M\n 2204 hop-truc-tuyen   21.4  610M\n 5120 nen-anh           3.0  44M\n=== LAN DO 2 ===\n  PID COMMAND         %CPU  MEM\n  310 lap-chi-muc       0.4  80M\n 2204 hop-truc-tuyen   38.9  610M\n 1877 trinh-duyet       9.7  2100M\n 5120 nen-anh         388.2  46M\n  402 am-thanh          4.1  22M\nEOF",
+   "KIEM": "if [ ! -s thu-pham.txt ]; then echo \"Chưa có tệp thu-pham.txt, hoặc tệp đang trống.\"; exit 1; fi\ntra=$(tr -d '\\r' < thu-pham.txt | awk 'NF {$1 = $1; print}')\ncase $tra in\n  \"5120 nen-anh\") exit 0 ;;\n  *lap-chi-muc*) echo \"Chương trình này chỉ bận ở lần đo thứ nhất. Hãy đọc lần đo thứ hai.\"; exit 1 ;;\n  *trinh-duyet*) echo \"Chương trình này dùng nhiều bộ nhớ (MEM), không phải nhiều CPU.\"; exit 1 ;;\n  *am-thanh*|*hop-truc-tuyen*) echo \"Chưa phải chương trình tốn CPU nhất. Có thể bạn đang xếp số theo kiểu chữ.\"; exit 1 ;;\n  *nen-anh*) echo \"Đúng chương trình rồi, nhưng dòng cần có dạng PID rồi tới tên.\"; exit 1 ;;\n  *) echo \"Chưa khớp với chương trình nào ở lần đo thứ hai.\"; exit 1 ;;\nesac",
+   "LOI_GIAI": "# Chỉ lấy lần đo 2, bỏ hai dòng tiêu đề, xếp CPU theo số\nsed -n '/LAN DO 2/,$p' top.txt | tail -n +3 | sort -k3,3nr | head -1 | awk '{print $1, $2}' > thu-pham.txt",
+   "SAI": "# Đọc cả hai lần đo và xếp theo chữ, nên 96.0 đứng trên 388.2\ngrep -v -e '%' -e '=' top.txt | sort -k3,3r | head -1 | awk '{print $1, $2}' > thu-pham.txt",
+   "GIAI_THICH": "`nen-anh` dùng 388 phần trăm, nghe vô lý nhưng đúng: mỗi nhân CPU tính là 100, nên nó đang chiếm gần bốn nhân. Hãy hỏi An có đang nén ảnh thật không. Nếu có thì đợi nó xong, máy không hỏng gì cả."
+  },
+  {
+   "TEN_VI": "Cộng các tiến trình con để thấy kẻ ngốn RAM",
+   "TEN_EN": "Add up the child processes to see who eats RAM",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "May than máy hết RAM, nhưng trong danh sách thì không chương trình nào dùng quá nhiều. Lý do: một trình duyệt mở mấy chục tiến trình nhỏ, mỗi cái một ít. May đang chờ để biết nên tắt gì trước.\n\nTệp `ps.txt` có ba cột: PID, bộ nhớ đang dùng (tính bằng KB), và tên chương trình (**tên có thể có dấu cách**). Dòng đầu là tên cột.\n\nCộng bộ nhớ theo từng tên, rồi ghi vào `top3.txt` **ba chương trình** dùng nhiều nhất, lớn trước, dạng `MB số-tiến-trình tên`, MB = KB / 1024, bỏ phần lẻ:\n```text\n512 4 Ten Chuong Trinh\n```",
+   "DE_EN": "May complains the laptop is out of RAM, yet no single program in the list looks big. The reason: one browser starts dozens of small processes, each using a little. May is waiting to hear what to close first.\n\nThe file `ps.txt` has three columns: PID, memory in use (in KB), and program name (**names may contain spaces**). The first line holds column names.\n\nAdd up memory per name and write the **top three** programs to `top3.txt`, largest first, as `MB process-count name`, where MB = KB / 1024 without decimals:\n```text\n512 4 Ten Chuong Trinh\n```",
+   "GOI_Y1": "Trong `awk`, mảng theo tên cộng dồn được: `kb[ten] += $2; so[ten]++`. In ra ở khối `END`.",
+   "GOI_Y2": "Lấy tên có dấu cách bằng cách xoá hai cột đầu: `ten = $0; sub(/^ *[0-9]+ +[0-9]+ +/, \"\", ten)`. Cuối cùng `sort -k1,1nr | head -3`.",
+   "CHUAN_BI": "awk 'BEGIN {\n  print \"  PID    RSS COMMAND\"\n  for (i = 1; i <= 24; i++) printf \"%5d %6d %s\\n\", 2000 + i, 90000 + i * 700, \"Trinh Duyet\"\n  printf \"%5d %6d %s\\n\", 310, 912000, \"may-ao\"\n  printf \"%5d %6d %s\\n\", 411, 640000, \"Soan Thao\"\n  for (i = 1; i <= 6; i++) printf \"%5d %6d %s\\n\", 3000 + i, 81000 + i * 100, \"Soan Thao Phu\"\n  printf \"%5d %6d %s\\n\", 412, 330000, \"Soan Thao\"\n  printf \"%5d %6d %s\\n\", 90, 310000, \"tim-kiem\"\n}' > ps.txt",
+   "KIEM": "if [ ! -s top3.txt ]; then echo \"Chưa có tệp top3.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < top3.txt | awk '{$1 = $1; print}')\nif printf '%s\\n' \"$co\" | grep -qiE 'RSS|COMMAND'; then echo \"Dòng tên cột bị tính như một chương trình.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 3 ]; then echo \"top3.txt cần đúng 3 dòng.\"; exit 1; fi\na=$(printf '%s\\n' \"$co\" | sed -n 1p); b=$(printf '%s\\n' \"$co\" | sed -n 2p); c=$(printf '%s\\n' \"$co\" | sed -n 3p)\ncase $a in *\"Trinh Duyet\") ;; *) echo \"Dòng 1 chưa phải chương trình dùng nhiều nhất. Bạn đã cộng các tiến trình cùng tên chưa? Tên phải còn đủ chữ.\"; exit 1 ;; esac\nif [ \"$a\" != \"2314 24 Trinh Duyet\" ]; then echo \"Dòng 1 đúng chương trình, nhưng số MB hoặc số tiến trình chưa đúng.\"; exit 1; fi\ncase $b in *\"Soan Thao Phu\") echo \"\\\"Soan Thao\\\" và \\\"Soan Thao Phu\\\" là hai chương trình khác nhau, đừng gộp hay nhầm chúng.\"; exit 1 ;; esac\nif [ \"$b\" != \"947 2 Soan Thao\" ]; then echo \"Dòng 2 chưa đúng: xem lại tên, số MB và số tiến trình.\"; exit 1; fi\nif [ \"$c\" != \"890 1 may-ao\" ]; then echo \"Dòng 3 chưa đúng: xem lại tên, số MB và số tiến trình.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# Cắt hai cột đầu để giữ trọn tên, rồi cộng dồn theo tên\nawk 'NR > 1 {\n  ten = $0; sub(/^ *[0-9]+ +[0-9]+ +/, \"\", ten)\n  kb[ten] += $2; so[ten]++\n}\nEND { for (t in kb) print int(kb[t] / 1024), so[t], t }' ps.txt | sort -k1,1nr | head -3 > top3.txt",
+   "SAI": "# Xếp từng tiến trình riêng lẻ, nên trình duyệt không bao giờ lên đầu\ntail -n +2 ps.txt | sort -k2,2nr | head -3 | awk '{print int($2 / 1024), 1, $3, $4}' > top3.txt",
+   "GIAI_THICH": "24 tiến trình nhỏ cộng lại hơn 2 GB, nhiều hơn cả máy ảo. Giờ May biết nên đóng bớt thẻ trình duyệt trước. Có một điều nên nhớ: các tiến trình cùng nhà dùng chung một phần bộ nhớ, nên tổng này hơi cao hơn thực tế, nhưng đủ để biết ai đứng đầu. Tổng RSS chỉ là ước lượng vì các trang dùng chung có thể được tính nhiều lần."
+  },
+  {
+   "TEN_VI": "Máy nghẽn ở CPU, RAM hay ổ đĩa?",
+   "TEN_EN": "Is the bottleneck CPU, RAM, or disk?",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Ba máy trong phòng tập cùng bị chê \"chậm\". Người trực nhờ bạn viết `bai.sh` để khỏi phải đoán.\n\n`vmstat` in mỗi giây một dòng số. Mỗi máy có một tệp lưu sẵn, ví dụ `may-a.txt`. Các cột cần dùng (đếm từ trái): cột 1 `r` là số việc đang chờ CPU, cột 7 `si` và cột 8 `so` là lượng dữ liệu phải tráo giữa RAM và ổ đĩa, cột 16 `wa` là phần trăm thời gian CPU ngồi chờ ổ đĩa.\n\n`bash bai.sh may-a.txt 4` nhận tên tệp và **số nhân CPU**, in ra đúng một chữ. Tính trung bình các dòng số, **bỏ dòng số đầu tiên** (nó tính từ lúc máy bật), rồi xét theo thứ tự:\n1. trung bình `si + so` lớn hơn `100`: `ram`\n2. trung bình `wa` lớn hơn `20`: `o-dia`\n3. trung bình `r` lớn hơn số nhân CPU: `cpu`\n4. còn lại: `binh thuong`\n\nKhông tìm thấy tệp: báo lỗi ra stderr, thoát mã `2`.",
+   "DE_EN": "Three machines in the lab are all called \"slow\". The person on duty asks you for `bai.sh` so nobody has to guess.\n\n`vmstat` prints one line of numbers per second. Each machine has a saved file such as `may-a.txt`. The columns you need (counting from the left): column 1 `r` is how many jobs wait for the CPU, column 7 `si` and column 8 `so` are how much data is swapped between RAM and disk, and column 16 `wa` is the percentage of time the CPU waits for the disk.\n\n`bash bai.sh may-a.txt 4` takes a file name and the **number of CPU cores**, and prints exactly one word. Average the number lines, **skipping the first one** (it is computed since boot), then check in this order:\n1. average of `si + so` above `100`: `ram`\n2. average `wa` above `20`: `o-dia`\n3. average `r` above the number of cores: `cpu`\n4. otherwise: `binh thuong`\n\nIf the file does not exist: write an error to stderr and exit with code `2`.",
+   "GOI_Y1": "Hai dòng đầu tệp là chữ, dòng thứ ba là dòng số cần bỏ. Vậy bạn cần các dòng từ thứ tư: `awk 'NR > 3 { ... }'`.",
+   "GOI_Y2": "Đưa số nhân vào awk bằng `-v nhan=\"$2\"`. Cộng dồn `r += $1; s += $7 + $8; w += $16; n++`, rồi ở `END` chia cho `n` và dùng `if ... else if ...`.",
+   "CHUAN_BI": "dau() { echo 'procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------'; echo ' r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu'; }\n{ dau; echo ' 1  0      0 811200  90100 4100200    0    0    40    22  900 1500  9  3 87  1  0  0'; echo '11  0      0 802100  90100 4100300    0    0     0    16 5200 9100 91  8  1  0  0  0'; echo ' 9  0      0 801900  90100 4100300    0    0     0     0 5100 8800 93  6  1  0  0  0'; echo '10  0      0 801700  90100 4100400    0    0     4     0 5000 8700 92  7  1  0  0  0'; } > may-a.txt\n{ dau; echo ' 2  1 204800  61200   1200 210400    3    5    60    40  700 1200  6  2 91  1  0  0'; echo ' 6  5 912300  48100   1100 190300 4200 6100  4300  6200 6100 9900 12 20 20 48  0  0'; echo ' 5  6 954100  47900   1100 188200 3900 5800  4000  5900 6000 9700 11 21 19 49  0  0'; } > may-b.txt\n{ dau; echo '14  0      0 911200  90100 5100200    0    0  9000    22  900 1500 80 19  1  0  0  0'; echo ' 1  3      0 902100  90100 5100300    0    0 41200   160 1200 2100  4  3 51 42  0  0'; echo ' 0  4      0 901900  90100 5100300    0    0 39800    90 1100 2000  3  3 50 44  0  0'; } > may-c.txt",
+   "KIEM": "if [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() { ra=$(bash bai.sh \"$1\" \"$2\" 2>/dev/null); if [ \"$ra\" != \"$3\" ]; then echo \"$4 (với $2 nhân CPU): script trả lời [${ra:-không in gì}], chưa đúng.\"; exit 1; fi; }\nthu may-a.txt 4 cpu \"may-a.txt\"\nthu may-a.txt 16 \"binh thuong\" \"may-a.txt\"\nthu may-b.txt 4 ram \"may-b.txt\"\nthu may-c.txt 8 o-dia \"may-c.txt\"\ntrap 'rm -f \".kiem tam.txt\"' EXIT\ndong() { echo \"$1  0      0 811200  90100 4100200    $2    $3    40    22  900 1500  9  3 87  $4  0  0\"; }\n{ echo 'procs'; echo ' r  b'; dong 90 9000 9000 90; dong 2 0 0 20; dong 6 200 0 20; } > '.kiem tam.txt'\nthu '.kiem tam.txt' 4 \"binh thuong\" \"Bộ thử nằm đúng ở các mức giới hạn\"\n{ echo 'procs'; echo ' r  b'; dong 0 0 0 0; dong 2 0 0 21; dong 6 60 50 20; } > '.kiem tam.txt'\nthu '.kiem tam.txt' 3 o-dia \"Bộ thử chờ ổ đĩa 20.5 phần trăm\"\nbash bai.sh khong-co.txt 4 > /dev/null 2>&1; ma=$?\nif [ $ma != 2 ]; then echo \"Khi không tìm thấy tệp, script cần thoát mã 2, hiện là $ma.\"; exit 1; fi\nif [ -n \"$(bash bai.sh khong-co.txt 4 2>/dev/null)\" ]; then echo \"Khi không tìm thấy tệp, câu báo lỗi phải đi ra stderr.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# NR > 3 bỏ hai dòng tiêu đề và dòng số đầu tiên\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nif [ ! -f \"$1\" ]; then echo \"Khong tim thay tep: $1\" >&2; exit 2; fi\nawk -v nhan=\"$2\" 'NR > 3 { r += $1; s += $7 + $8; w += $16; n++ }\nEND {\n  if (n == 0) { print \"binh thuong\"; exit }\n  if (s / n > 100) print \"ram\"\n  else if (w / n > 20) print \"o-dia\"\n  else if (r / n > nhan + 0) print \"cpu\"\n  else print \"binh thuong\"\n}' \"$1\"\nEOF",
+   "SAI": "# Quên bỏ dòng số đầu tiên, nên con số từ lúc máy bật kéo lệch trung bình\ncat > bai.sh <<'EOF'\n[ -f \"$1\" ] || { echo \"Khong tim thay\" >&2; exit 2; }\nawk -v nhan=\"$2\" 'NR > 2 { r += $1; s += $7 + $8; w += $16; n++ }\nEND { if (s/n > 100) print \"ram\"; else if (w/n > 20) print \"o-dia\"; else if (r/n > nhan+0) print \"cpu\"; else print \"binh thuong\" }' \"$1\"\nEOF",
+   "GIAI_THICH": "RAM được xét trước vì khi thiếu RAM, máy phải tráo dữ liệu ra ổ đĩa, nên cột `wa` cũng tăng theo. Nếu xét ổ đĩa trước, bạn sẽ mua ổ mới cho một chiếc máy thiếu RAM. Còn `may-a` chỉ là \"đang bận\": trên máy 16 nhân, cùng những con số đó lại hoàn toàn bình thường."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Xếp số bằng `sort` không có `-n`. Dòng đầu là gì?",
+   "HOI_EN": "Sorting numbers with `sort` but no `-n`. What comes first?",
+   "LENH": "printf '9\\n100\\n25\\n' | sort | head -1\nprintf '9\\n100\\n25\\n' | sort -n | head -1",
+   "SAI1": "9\n9",
+   "SAI2": "9\n100",
+   "SAI3": "25\n9",
+   "GIAI_THICH": "Không có `-n`, `sort` so từng chữ như xếp từ điển, nên `100` đứng trước vì bắt đầu bằng `1`. Có `-n` thì nó hiểu đó là số. Xếp phần trăm CPU mà quên `-n` là dễ bắt nhầm thủ phạm.",
+   "DUNG": "100\n9"
+  },
+  {
+   "HOI_VI": "Một chương trình dùng 250 phần trăm CPU trên máy 8 nhân. Nó chiếm bao nhiêu phần trăm cả máy?",
+   "HOI_EN": "A program uses 250 percent CPU on an 8-core machine. What share of the whole machine is that?",
+   "LENH": "awk 'BEGIN { printf \"%.2f\\n\", 250 / 8 }'",
+   "SAI1": "250.00",
+   "SAI2": "2.50",
+   "SAI3": "12.50",
+   "GIAI_THICH": "Mỗi nhân tính là 100, nên cả máy 8 nhân là 800. 250 trên 800 là khoảng 31 phần trăm. Vì vậy con số trên 100 không có nghĩa là máy hỏng.",
+   "DUNG": "31.25"
+  }
+ ],
+ "slug": "lnx-21-3-may-cham-nong",
+ "loi": []
+}

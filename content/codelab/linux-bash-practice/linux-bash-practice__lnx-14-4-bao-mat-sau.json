@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-14-4-bao-mat-sau",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-14-4-bao-mat-sau"
+  },
+  "exercises": [
+    {
+      "title": "Linux 14.4 Path prefixes and traversal",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "conditions",
+        "globbing",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>p=\"/var/log/../../etc/shadow\"\ncase \"$p\" in\n  /var/log/*) echo \"KHOP\" ;;\n  *) echo \"KHONG KHOP\" ;;\nesac</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>p=\"/var/log/../../etc/shadow\"\ncase \"$p\" in\n  /var/log/*) echo \"KHOP\" ;;\n  *) echo \"KHONG KHOP\" ;;\nesac</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.4 Path prefixes and traversal\n\nAnswer in the answer panel (no code needed).\n\n1. What does this command simulating how * in sudoers matches paths print?Đoạn lệnh mô phỏng cách dấu * trong sudoers khớp đường dẫn dưới đây in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nKHOP\n\nThe pattern compares the literal string. It does not resolve parent components, so a matching prefix cannot guarantee containment.\n\nGiống `fnmatch` trong `sudoers`, ký tự `*` trong `case` khớp mọi chuỗi ký tự kể cả `/` và `..`, và không hề chuẩn hoá đường dẫn trước khi so khớp. Vì `$p` bắt đầu bằng `/var/log/`, nó khớp mẫu `/var/log/*` và in ra `KHOP` — đó là lý do quy tắc `sudo less /var/log/*` vẫn đọc được `/etc/shadow`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>KHOP</pre><p>The pattern compares the literal string. It does not resolve parent components, so a matching prefix cannot guarantee containment.</p>",
+      "solutionExplanationHtmlVi": "<pre>KHOP</pre><p>Giống <code>fnmatch</code> trong <code>sudoers</code>, ký tự <code>*</code> trong <code>case</code> khớp mọi chuỗi ký tự kể cả <code>/</code> và <code>..</code>, và không hề chuẩn hoá đường dẫn trước khi so khớp. Vì <code>$p</code> bắt đầu bằng <code>/var/log/</code>, nó khớp mẫu <code>/var/log/*</code> và in ra <code>KHOP</code> — đó là lý do quy tắc <code>sudo less /var/log/*</code> vẫn đọc được <code>/etc/shadow</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this command simulating how <code>*</code> in <code>sudoers</code> matches paths print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh mô phỏng cách dấu <code>*</code> trong <code>sudoers</code> khớp đường dẫn dưới đây in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>KHOP</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>KHONG KHOP</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>etc/shadow</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>/var/log/../../etc/shadow</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The pattern compares the literal string. It does not resolve parent components, so a matching prefix cannot guarantee containment.</p><p><i>VI: Giống <code>fnmatch</code> trong <code>sudoers</code>, ký tự <code>*</code> trong <code>case</code> khớp mọi chuỗi ký tự kể cả <code>/</code> và <code>..</code>, và không hề chuẩn hoá đường dẫn trước khi so khớp. Vì <code>$p</code> bắt đầu bằng <code>/var/log/</code>, nó khớp mẫu <code>/var/log/*</code> và in ra <code>KHOP</code> — đó là lý do quy tắc <code>sudo less /var/log/*</code> vẫn đọc được <code>/etc/shadow</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.4 Generate an Ed25519 SSH keypair for deployment",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "quoting",
+        "SSH",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team project is replacing its old RSA SSH key with a shorter, faster <b>Ed25519</b> key.</p><p>In the current directory, run <b>one</b> <code>ssh-keygen</code> command to generate a new keypair with these settings:</p><ul><li>Key type: <code>ed25519</code></li><li>Key derivation rounds: <code>100</code> (<code>-a 100</code>)</li><li>Comment: <code>deploy@labflow</code></li><li>Private key path: <code>deploy_ed25519</code> (public key will be <code>deploy_ed25519.pub</code>)</li><li>Empty passphrase (<code>-N \"\"</code>) for this exercise only</li></ul><p>Verify it with <code>ssh-keygen -lf deploy_ed25519.pub</code> to see the <code>256 SHA256:... (ED25519)</code> fingerprint.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm LabFlow đang thay khoá SSH RSA cũ bằng khoá <b>Ed25519</b> ngắn và nhanh hơn.</p><p>Trong thư mục hiện tại, hãy chạy <b>một lệnh</b> <code>ssh-keygen</code> để tạo cặp khoá mới với đủ các yêu cầu sau:</p><ul><li>Loại khoá: <code>ed25519</code></li><li>Số vòng dẫn xuất mật khẩu (key derivation rounds): <code>100</code> (<code>-a 100</code>)</li><li>Chú thích (comment): <code>deploy@labflow</code></li><li>Đường dẫn tệp khoá riêng: <code>deploy_ed25519</code> (khoá công khai tự tạo là <code>deploy_ed25519.pub</code>)</li><li>Mật khẩu rỗng (<code>-N \"\"</code>) riêng cho bài thực hành này</li></ul><p>Kiểm tra nhanh bằng <code>ssh-keygen -lf deploy_ed25519.pub</code> để xem dấu vân tay (fingerprint) <code>256 SHA256:... (ED25519)</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select the requested key type and output basename.|||Dùng các cờ `-t ed25519`, `-a 100`, `-C`, `-f` và `-N \"\"` của lệnh `ssh-keygen`.",
+        "Check the comment and the requested key derivation settings.|||Mẫu lệnh: `ssh-keygen -q -t ed25519 -a 100 -C \"deploy@labflow\" -f deploy_ed25519 -N \"\"`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-144-generate-an-ed25519-ssh-keypair-for.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > README.txt\nLabFlow chuyen tu khoa RSA 4096 sang Ed25519 cho tai khoan deploy.\nHay tao cap khoa deploy_ed25519 voi chu thich deploy@labflow.\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-144-generate-an-ed25519-ssh-keypair-for.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -s deploy_ed25519 ]; then\n  echo \"Thiếu tệp khoá riêng deploy_ed25519 hoặc tệp rỗng.\"\n  loi=1\nfi\nif [ ! -s deploy_ed25519.pub ]; then\n  echo \"Thiếu tệp khoá công khai deploy_ed25519.pub hoặc tệp rỗng.\"\n  loi=1\nfi\nif [ \"$loi\" -eq 0 ]; then\n  kieu=$(awk '{print $1}' deploy_ed25519.pub)\n  chuthich=$(awk '{print $3}' deploy_ed25519.pub)\n  if [ \"$kieu\" != \"ssh-ed25519\" ]; then\n    echo \"Loại khoá trong deploy_ed25519.pub chưa phải Ed25519.\"\n    loi=1\n  fi\n  if [ \"$chuthich\" != \"deploy@labflow\" ]; then\n    echo \"Chú thích (comment) trong khoá công khai chưa đúng yêu cầu.\"\n    loi=1\n  fi\n  pub_tu_rieng=$(ssh-keygen -y -P \"\" -f deploy_ed25519 2>/dev/null | awk 'NF >= 2 {print $1 \" \" $2}')\n  pub_trong_tep=$(awk 'NF >= 2 {print $1 \" \" $2}' deploy_ed25519.pub)\n  if [ -z \"$pub_tu_rieng\" ] || [ \"$pub_tu_rieng\" != \"$pub_trong_tep\" ]; then\n    echo \"Khoá riêng deploy_ed25519 không khớp với khoá công khai hoặc chưa dùng mật khẩu rỗng.\"\n    loi=1\n  fi\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo cặp khoá Ed25519 với 100 vòng dẫn xuất, chú thích deploy@labflow và mật khẩu rỗng cho bài thực hành\nssh-keygen -q -t ed25519 -a 100 -C \"deploy@labflow\" -f deploy_ed25519 -N \"\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The public file accompanies the private key. The derivation rounds matter only when the key is encrypted with a passphrase. With the empty passphrase used here, the derivation rounds provide no protection for the private key.</p><pre>ssh-keygen -q -t ed25519 -a 100 -C \"deploy@labflow\" -f deploy_ed25519 -N \"\"</pre>",
+      "solutionExplanationHtmlVi": "<p>Khoá Ed25519 được tạo nhanh hơn RSA 4096 nhiều lần, khoá công khai chỉ dài khoảng 91 byte (một dòng ngắn trong <code>authorized_keys</code>) và là mặc định ưu tiên của OpenSSH hiện đại. Cờ <code>-a 100</code> tăng số vòng dẫn xuất để làm chậm kẻ đoán mật khẩu khi dùng khoá thật có passphrase (với <code>-N \"\"</code> nó chỉ là thói quen đúng cho môi trường thật). Lỗi phổ biến là vẫn dùng <code>-t rsa</code> theo thói quen cũ hoặc đặt sai tên tệp / chú thích. Với mật khẩu rỗng trong bài, số vòng dẫn xuất không bảo vệ khoá riêng.</p><pre># Tạo cặp khoá Ed25519 với 100 vòng dẫn xuất, chú thích deploy@labflow và mật khẩu rỗng cho bài thực hành\nssh-keygen -q -t ed25519 -a 100 -C \"deploy@labflow\" -f deploy_ed25519 -N \"\"</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.4 Login log boundaries",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "grep",
+        "pipelines",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  '2026-09-28 16:30:01 INFO LOGIN OK user=an ip=198.51.100.4' \\\n  '2026-09-28 16:30:02 WARN LOGIN FAIL user=admin ip=203.0.113.7' \\\n  '2026-09-28 16:30:03 WARN LOGIN FAIL user=root ip=203.0.113.7 proxy=10.0.0.1' \\\n  | grep -c -E 'LOGIN FAIL user=[^ ]+ ip=[0-9.]+$'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  '2026-09-28 16:30:01 INFO LOGIN OK user=an ip=198.51.100.4' \\\n  '2026-09-28 16:30:02 WARN LOGIN FAIL user=admin ip=203.0.113.7' \\\n  '2026-09-28 16:30:03 WARN LOGIN FAIL user=root ip=203.0.113.7 proxy=10.0.0.1' \\\n  | grep -c -E 'LOGIN FAIL user=[^ ]+ ip=[0-9.]+$'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.4 Login log boundaries\n\nAnswer in the answer panel (no code needed).\n\n1. What number does this command simulating a fail2ban failregex print?Đoạn lệnh mô phỏng failregex của fail2ban dưới đây in ra con số nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n1\n\nThe end anchor excludes the record with another field after the IP address.\n\nDòng 1 là `LOGIN OK` nên không khớp. Dòng 3 tuy có `LOGIN FAIL` nhưng sau `ip=203.0.113.7` còn thêm trường `proxy=10.0.0.1`, nên không khớp neo cuối dòng `$`. Chỉ có duy nhất dòng 2 khớp biểu thức chính quy, vì vậy `grep -c` in ra `1`. Đó là lý do luôn phải thử `fail2ban-regex` với log thật trước khi bật jail.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1</pre><p>The end anchor excludes the record with another field after the IP address.</p>",
+      "solutionExplanationHtmlVi": "<pre>1</pre><p>Dòng 1 là <code>LOGIN OK</code> nên không khớp. Dòng 3 tuy có <code>LOGIN FAIL</code> nhưng sau <code>ip=203.0.113.7</code> còn thêm trường <code>proxy=10.0.0.1</code>, nên không khớp neo cuối dòng <code>$</code>. Chỉ có duy nhất dòng 2 khớp biểu thức chính quy, vì vậy <code>grep -c</code> in ra <code>1</code>. Đó là lý do luôn phải thử <code>fail2ban-regex</code> với log thật trước khi bật jail.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What number does this command simulating a <code>fail2ban</code> <code>failregex</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh mô phỏng <code>failregex</code> của <code>fail2ban</code> dưới đây in ra con số nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The end anchor excludes the record with another field after the IP address.</p><p><i>VI: Dòng 1 là <code>LOGIN OK</code> nên không khớp. Dòng 3 tuy có <code>LOGIN FAIL</code> nhưng sau <code>ip=203.0.113.7</code> còn thêm trường <code>proxy=10.0.0.1</code>, nên không khớp neo cuối dòng <code>$</code>. Chỉ có duy nhất dòng 2 khớp biểu thức chính quy, vì vậy <code>grep -c</code> in ra <code>1</code>. Đó là lý do luôn phải thử <code>fail2ban-regex</code> với log thật trước khi bật jail.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.4 Verify effective SSH settings for an SFTP-only group",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "sort",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web server has a configuration file <code>01-cung.conf</code> and a file <code>sshd-sftp.txt</code> containing the real output of:<br><code>sshd -T -C user=ban,host=x,addr=10.0.0.5</code></p><p>Remember the lesson's core rule: a config file only says what you <i>intended</i>, whereas <code>sshd -T -C</code> shows the <i>effective</i> state (including <code>Match Group sftp-only</code> and first-value-wins).</p><p>From <code>sshd-sftp.txt</code>, filter exactly these <b>6 directives</b>, sort them alphabetically, and write them to <code>ket-qua.txt</code>:</p><ul><li><code>allowgroups</code></li><li><code>allowtcpforwarding</code></li><li><code>forcecommand</code></li><li><code>maxauthtries</code></li><li><code>passwordauthentication</code></li><li><code>permitrootlogin</code></li></ul><p>Keep the <code>&lt;directive&gt; &lt;value&gt;</code> format of <code>sshd -T</code>, for example:<br><code>forcecommand internal-sftp</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một máy chủ web có tệp cấu hình <code>01-cung.conf</code> và tệp <code>sshd-sftp.txt</code> lưu đầu ra thật của lệnh:<br><code>sshd -T -C user=ban,host=x,addr=10.0.0.5</code></p><p>Nhớ nguyên tắc cốt lõi của bài học: tệp cấu hình chỉ nói điều bạn <i>muốn</i>, còn đầu ra <code>sshd -T -C</code> mới là trạng thái <i>hiệu lực</i> thật sự (bao gồm cả khối <code>Match Group sftp-only</code> và quy tắc \"giá trị đầu tiên thắng\").</p><p>Hãy lọc từ tệp trạng thái hiệu lực <code>sshd-sftp.txt</code> đúng <b>6 chỉ thị</b> sau, sắp xếp tăng dần theo bảng chữ cái và ghi vào <code>ket-qua.txt</code>:</p><ul><li><code>allowgroups</code></li><li><code>allowtcpforwarding</code></li><li><code>forcecommand</code></li><li><code>maxauthtries</code></li><li><code>passwordauthentication</code></li><li><code>permitrootlogin</code></li></ul><p>Mỗi dòng giữ nguyên định dạng <code>&lt;chỉ_thị&gt; &lt;giá_trị&gt;</code> của <code>sshd -T</code>, ví dụ:<br><code>forcecommand internal-sftp</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the effective settings snapshot.|||Dùng `grep -E` với neo đầu dòng `^` và khoảng trắng ngay sau tên chỉ thị trên tệp `sshd-sftp.txt`, rồi nối qua ống dẫn sang `sort`.",
+        "Match the six requested keys and sort.|||Mẫu lệnh: `grep -E '^(allowgroups|allowtcpforwarding|forcecommand|maxauthtries|passwordauthentication|permitrootlogin) ' sshd-sftp.txt | sort > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-144-verify-effective-ssh-settings-for-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > 01-cung.conf\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin prohibit-password\nAllowGroups ssh-users\nMaxAuthTries 3\nLoginGraceTime 20\nX11Forwarding no\nMatch Group sftp-only\n    ForceCommand internal-sftp\n    AllowTcpForwarding no\nEOF\n\ncat <<'EOF' > sshd-sftp.txt\nport 22\nlogingracetime 20\nmaxauthtries 3\nmaxsessions 10\npermitrootlogin no\npubkeyauthentication yes\npasswordauthentication no\nkbdinteractiveauthentication no\nkerberosauthentication no\nx11forwarding no\nallowagentforwarding no\nallowtcpforwarding no\nallowstreamlocalforwarding no\nallowgroups ssh-users\nforcecommand internal-sftp\nusepam yes\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-144-verify-effective-ssh-settings-for-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(cat <<'EOF'\nallowgroups ssh-users\nallowtcpforwarding no\nforcecommand internal-sftp\nmaxauthtries 3\npasswordauthentication no\npermitrootlogin no\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  lines=$(wc -l < ket-qua.txt | tr -d ' ')\n  if [ \"$lines\" -ne 6 ]; then\n    echo \"Tệp ket-qua.txt cần đúng 6 dòng chỉ thị, hiện có $lines dòng.\"\n  elif grep -q '[A-Z]' ket-qua.txt; then\n    echo \"ket-qua.txt chứa chữ hoa: bạn cần lọc từ đầu ra hiệu lực sshd-sftp.txt chứ không phải tệp cấu hình 01-cung.conf.\"\n  else\n    echo \"Nội dung hoặc thứ tự sắp xếp trong ket-qua.txt chưa khớp đầu ra hiệu lực của sshd-sftp.txt.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng 6 chỉ thị hiệu lực từ đầu ra sshd -T -C (neo đầu dòng và khoảng trắng sau tên), sau đó sắp xếp\ngrep -E '^(allowgroups|allowtcpforwarding|forcecommand|maxauthtries|passwordauthentication|permitrootlogin) ' sshd-sftp.txt | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The resolved configuration captures group-specific overrides that raw files may conceal.</p><pre>grep -E '^(allowgroups|allowtcpforwarding|forcecommand|maxauthtries|passwordauthentication|permitrootlogin) ' sshd-sftp.txt | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>sshd -T -C</code> xuất toàn bộ cấu hình hiệu lực ở dạng chữ thường và áp dụng cả các khối <code>Match Group</code>. Trong bài này, <code>01-cung.conf</code> ghi <code>PermitRootLogin prohibit-password</code>, nhưng trên máy thật một tệp đứng trước đã đặt <code>permitrootlogin no</code> (giá trị đầu tiên thắng), đồng thời <code>ForceCommand</code> và <code>AllowTcpForwarding</code> bị thụt lề trong khối <code>Match</code>. Lọc từ <code>sshd-sftp.txt</code> với neo <code>^</code> và khoảng trắng phía sau giúp lấy đúng trạng thái thật mà không khớp nhầm các chỉ thị gần tên.</p><pre># Lọc đúng 6 chỉ thị hiệu lực từ đầu ra sshd -T -C (neo đầu dòng và khoảng trắng sau tên), sau đó sắp xếp\ngrep -E '^(allowgroups|allowtcpforwarding|forcecommand|maxauthtries|passwordauthentication|permitrootlogin) ' sshd-sftp.txt | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.4 Selecting a firewall table",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "sed",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  'table inet loc {' \\\n  '  chain vao { policy drop; }' \\\n  '}' \\\n  'table inet f2b-table {' \\\n  '  elements = { 203.0.113.7 }' \\\n  '}' \\\n  | sed -n '/f2b/,$p'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  'table inet loc {' \\\n  '  chain vao { policy drop; }' \\\n  '}' \\\n  'table inet f2b-table {' \\\n  '  elements = { 203.0.113.7 }' \\\n  '}' \\\n  | sed -n '/f2b/,$p'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.4 Selecting a firewall table\n\nAnswer in the answer panel (no code needed).\n\n1. Which lines does this sed command slicing the fail2ban table from nft list ruleset output print?Lệnh sed cắt riêng phần bảng của fail2ban từ đầu ra nft list ruleset dưới đây in ra những dòng nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ntable inet f2b-table {\n  elements = { 203.0.113.7 }\n}\n\nThe range begins at the first matching table name and continues through the end of the input.\n\nTùy chọn `-n` tắt việc in mặc định của `sed`, còn vùng địa chỉ `/f2b/,$p` nghĩa là in từ dòng đầu tiên khớp `f2b` cho tới dòng cuối cùng của đầu vào (`$`). Do đó lệnh in đúng 3 dòng của khối `table inet f2b-table { ... }`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>table inet f2b-table {\n  elements = { 203.0.113.7 }\n}</pre><p>The range begins at the first matching table name and continues through the end of the input.</p>",
+      "solutionExplanationHtmlVi": "<pre>table inet f2b-table {\n  elements = { 203.0.113.7 }\n}</pre><p>Tùy chọn <code>-n</code> tắt việc in mặc định của <code>sed</code>, còn vùng địa chỉ <code>/f2b/,$p</code> nghĩa là in từ dòng đầu tiên khớp <code>f2b</code> cho tới dòng cuối cùng của đầu vào (<code>$</code>). Do đó lệnh in đúng 3 dòng của khối <code>table inet f2b-table { ... }</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Which lines does this <code>sed</code> command slicing the <code>fail2ban</code> table from <code>nft list ruleset</code> output print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh <code>sed</code> cắt riêng phần bảng của <code>fail2ban</code> từ đầu ra <code>nft list ruleset</code> dưới đây in ra những dòng nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>table inet loc {\n  chain vao { policy drop; }\n}</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>table inet loc {\n  chain vao { policy drop; }\n}\ntable inet f2b-table {</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>table inet f2b-table {</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>table inet f2b-table {\n  elements = { 203.0.113.7 }\n}</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The range begins at the first matching table name and continues through the end of the input.</p><p><i>VI: Tùy chọn <code>-n</code> tắt việc in mặc định của <code>sed</code>, còn vùng địa chỉ <code>/f2b/,$p</code> nghĩa là in từ dòng đầu tiên khớp <code>f2b</code> cho tới dòng cuối cùng của đầu vào (<code>$</code>). Do đó lệnh in đúng 3 dòng của khối <code>table inet f2b-table { ... }</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.4 Harden nftables.conf on a Docker host",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "set",
+        "type",
+        "timeout"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A web server runs Docker and uses <code>nftables</code> directly. The current directory contains an unsafe <code>nftables.conf</code>.</p><p>Edit <code>nftables.conf</code> directly to fix all <b>4 issues</b> below (keeping <code>table inet loc</code>, set <code>chan_ip</code>, <code>ct state invalid drop</code>, <code>@chan_ip</code> drop, <code>icmp</code>, SSH port <code>22</code> rate limit, and web ports <code>80, 443</code>):</p><ol><li>Remove <code>flush ruleset</code> (which wipes Docker's DNS/networking rules) and replace it with two lines that flush only your own table:<ul><li><code>table inet loc</code></li><li><code>flush table inet loc</code></li></ul></li><li>Change the default policy of <code>chain vao</code> from <code>policy accept;</code> to <code>policy drop;</code>.</li><li>Add two essential rules near the top of <code>chain vao</code> (<b>before</b> the <code>@chan_ip</code> drop rule):<ul><li><code>ct state established,related accept</code></li><li><code>iif \"lo\" accept</code></li></ul></li><li>Add a fall-through counter rule at the bottom of <code>chain vao</code> (<b>after</b> the ports <code>80, 443</code> rule):<ul><li><code>counter comment \"roi xuong day = bi chan\"</code></li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một máy chủ web đang chạy Docker và dùng <code>nftables</code> trực tiếp. Trong thư mục có sẵn tệp <code>nftables.conf</code> chưa an toàn.</p><p>Hãy sửa trực tiếp tệp <code>nftables.conf</code> để khắc phục đủ <b>4 lỗi</b> sau (giữ nguyên bảng <code>table inet loc</code>, tập <code>chan_ip</code>, các luật <code>ct state invalid drop</code>, chặn <code>@chan_ip</code>, <code>icmp</code>, giới hạn SSH cổng <code>22</code> và mở cổng web <code>80, 443</code>):</p><ol><li>Xoá dòng <code>flush ruleset</code> (vì nó xoá luôn luật DNS/mạng của Docker) và thay bằng hai dòng chỉ làm sạch bảng của riêng mình:<ul><li><code>table inet loc</code></li><li><code>flush table inet loc</code></li></ul></li><li>Đổi chính sách mặc định của <code>chain vao</code> từ <code>policy accept;</code> thành <code>policy drop;</code>.</li><li>Thêm hai luật cơ bản ở phần đầu <code>chain vao</code> (<b>đứng trước</b> luật chặn <code>@chan_ip</code>):<ul><li><code>ct state established,related accept</code></li><li><code>iif \"lo\" accept</code></li></ul></li><li>Thêm luật đếm gói rơi xuống chính sách mặc định ở cuối <code>chain vao</code> (<b>đứng sau</b> luật cổng <code>80, 443</code>):<ul><li><code>counter comment \"roi xuong day = bi chan\"</code></li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Scope the flush to the local table.|||Đừng dùng `sed -i` (khác nhau giữa Mac và Linux); hãy ghi ra tệp tạm (ví dụ `cat <<'EOF' > nftables.conf.tmp`) rồi `mv nftables.conf.tmp nftables.conf`.",
+        "Check the order of accepted traffic, blocked addresses and the final counter.|||Kiểm tra thứ tự trong `chain vao`: `ct state established,related accept` và `iif \"lo\" accept` phải đứng trước `ip saddr @chan_ip counter drop`, còn `counter comment \"...\"` nằm cuối cùng trước dấu `}` đóng của chuỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-144-harden-nftablesconf-on-a-docker-hos.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > nftables.conf\n#!/usr/sbin/nft -f\nflush ruleset\n\ntable inet loc {\n    set chan_ip {\n        type ipv4_addr\n        flags timeout\n    }\n\n    chain vao {\n        type filter hook input priority filter; policy accept;\n\n        ct state invalid drop\n        ip saddr @chan_ip counter drop\n        meta l4proto icmp accept\n        tcp dport 22 ct state new limit rate 10/minute accept\n        tcp dport { 80, 443 } accept\n    }\n}\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-144-harden-nftablesconf-on-a-docker-hos.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f nftables.conf ]; then\n  echo \"Không tìm thấy tệp nftables.conf.\"\n  exit 1\nfi\nloi=0\nclean=$(grep -v '^[[:space:]]*#' nftables.conf)\n\nif printf '%s\\n' \"$clean\" | grep -Eq 'flush[[:space:]]+ruleset'; then\n  echo \"Vẫn còn lệnh flush ruleset — lệnh này sẽ xoá cả luật mạng của Docker.\"\n  loi=1\nfi\nif ! printf '%s\\n' \"$clean\" | grep -Eq 'flush[[:space:]]+table[[:space:]]+inet[[:space:]]+loc'; then\n  echo \"Chưa có lệnh flush table inet loc để chỉ làm sạch bảng riêng.\"\n  loi=1\nfi\nif ! printf '%s\\n' \"$clean\" | grep -Eq 'policy[[:space:]]+drop[[:space:]]*;'; then\n  echo \"Chính sách mặc định của chain vao chưa phải policy drop.\"\n  loi=1\nfi\nif ! printf '%s\\n' \"$clean\" | grep -Eq 'ct[[:space:]]+state[[:space:]]+(established,[[:space:]]*related|related,[[:space:]]*established)[[:space:]]+accept'; then\n  echo \"Thiếu luật cho phép kết nối đã thiết lập (ct state established,related accept).\"\n  loi=1\nfi\nif ! printf '%s\\n' \"$clean\" | grep -Eq 'iif(name)?[[:space:]]+\"?lo\"?[[:space:]]+accept'; then\n  echo \"Thiếu luật cho phép lưu lượng nội bộ loopback (iif \\\"lo\\\" accept).\"\n  loi=1\nfi\nif ! printf '%s\\n' \"$clean\" | grep -Eq 'ip[[:space:]]+saddr[[:space:]]+@chan_ip[[:space:]]+counter[[:space:]]+drop'; then\n  echo \"Không được làm mất luật chặn danh sách @chan_ip.\"\n  loi=1\nfi\nif ! printf '%s\\n' \"$clean\" | grep -Eq 'tcp[[:space:]]+dport[[:space:]]+[{][[:space:]]*80,[[:space:]]*443[[:space:]]*[}][[:space:]]+accept'; then\n  echo \"Không được làm mất luật mở cổng web 80, 443.\"\n  loi=1\nfi\nif ! printf '%s\\n' \"$clean\" | grep -Eq '^[[:space:]]*counter[[:space:]]+comment[[:space:]]+\"[^\"]+\"'; then\n  echo \"Thiếu luật counter kèm comment ở cuối chain vao.\"\n  loi=1\nfi\n\nif [ \"$loi\" -eq 0 ]; then\n  ln_est=$(grep -nE 'ct[[:space:]]+state[[:space:]]+(established,[[:space:]]*related|related,[[:space:]]*established)[[:space:]]+accept' nftables.conf | head -n 1 | cut -d: -f1)\n  ln_lo=$(grep -nE 'iif(name)?[[:space:]]+\"?lo\"?[[:space:]]+accept' nftables.conf | head -n 1 | cut -d: -f1)\n  ln_ban=$(grep -nE 'ip[[:space:]]+saddr[[:space:]]+@chan_ip' nftables.conf | head -n 1 | cut -d: -f1)\n  ln_web=$(grep -nE 'tcp[[:space:]]+dport[[:space:]]+[{][[:space:]]*80,[[:space:]]*443' nftables.conf | head -n 1 | cut -d: -f1)\n  ln_cnt=$(grep -nE '^[[:space:]]*counter[[:space:]]+comment' nftables.conf | head -n 1 | cut -d: -f1)\n  if [ \"$ln_est\" -gt \"$ln_ban\" ] || [ \"$ln_lo\" -gt \"$ln_ban\" ]; then\n    echo \"Luật ct state established,related và iif \\\"lo\\\" phải đặt trước luật chặn @chan_ip.\"\n    loi=1\n  fi\n  if [ \"$ln_cnt\" -lt \"$ln_web\" ]; then\n    echo \"Luật counter cuối chuỗi cần nằm sau các luật accept để chỉ đếm gói rơi xuống policy drop.\"\n    loi=1\n  fi\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Viết lại nftables.conf qua tệp tạm: chỉ flush bảng loc, đặt policy drop,\n# cho phép established/related và loopback, thêm counter ở cuối chuỗi\ncat <<'EOF' > nftables.conf.tmp\n#!/usr/sbin/nft -f\ntable inet loc\nflush table inet loc\n\ntable inet loc {\n    set chan_ip {\n        type ipv4_addr\n        flags timeout\n    }\n\n    chain vao {\n        type filter hook input priority filter; policy drop;\n\n        ct state established,related accept\n        ct state invalid drop\n        iif \"lo\" accept\n        ip saddr @chan_ip counter drop\n        meta l4proto icmp accept\n        tcp dport 22 ct state new limit rate 10/minute accept\n        tcp dport { 80, 443 } accept\n        counter comment \"roi xuong day = bi chan\"\n    }\n}\nEOF\nmv nftables.conf.tmp nftables.conf\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A table-specific change preserves other tables. The last counter measures packets reaching the default policy.</p><pre>cat &lt;&lt;'EOF' &gt; nftables.conf.tmp\ntable inet loc\nflush table inet loc\n\ntable inet loc {\n    set chan_ip {\n        type ipv4_addr\n        flags timeout\n    }\n\n    chain vao {\n        type filter hook input priority filter; policy drop;\n\n        ct state established,related accept\n        ct state invalid drop\n        iif \"lo\" accept\n        ip saddr @chan_ip counter drop\n        meta l4proto icmp accept\n        tcp dport 22 ct state new limit rate 10/minute accept\n        tcp dport { 80, 443 } accept\n        counter comment \"roi xuong day = bi chan\"\n    }\n}\nEOF\nmv nftables.conf.tmp nftables.conf</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên máy chủ chạy Docker, <code>flush ruleset</code> xoá sạch bảng nftables của cả Docker khiến DNS và mạng container chết ngầm; khai báo <code>table inet loc</code> rồi <code>flush table inet loc</code> chỉ làm sạch bảng của riêng bạn. Khi đổi sang <code>policy drop</code>, bắt buộc phải có <code>ct state established,related accept</code> (nếu không mọi kết nối đi ra như <code>apt</code> hay <code>curl</code> sẽ mất gói hồi đáp) và <code>iif \"lo\" accept</code> cho tiến trình nội bộ. Luật <code>counter</code> ở cuối giúp chẩn đoán ngay xem có gói nào đang rơi xuống chính sách chặn hay không.</p><pre># Viết lại nftables.conf qua tệp tạm: chỉ flush bảng loc, đặt policy drop,\n# cho phép established/related và loopback, thêm counter ở cuối chuỗi\ncat &lt;&lt;'EOF' &gt; nftables.conf.tmp\n#!/usr/sbin/nft -f\ntable inet loc\nflush table inet loc\n\ntable inet loc {\n    set chan_ip {\n        type ipv4_addr\n        flags timeout\n    }\n\n    chain vao {\n        type filter hook input priority filter; policy drop;\n\n        ct state established,related accept\n        ct state invalid drop\n        iif \"lo\" accept\n        ip saddr @chan_ip counter drop\n        meta l4proto icmp accept\n        tcp dport 22 ct state new limit rate 10/minute accept\n        tcp dport { 80, 443 } accept\n        counter comment \"roi xuong day = bi chan\"\n    }\n}\nEOF\nmv nftables.conf.tmp nftables.conf</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.4 Analyze login logs to find IPs exceeding the fail2ban threshold",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "ip",
+        "sort",
+        "conditions"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order service logs login attempts to <code>orders-login.log</code> with two event types, <code>LOGIN OK</code> and <code>LOGIN FAIL</code>, formatted like:<br><code>2026-09-28 16:30:02 WARN LOGIN FAIL user=admin ip=203.0.113.7</code></p><p>Before enabling a <code>fail2ban</code> jail with <code>maxretry = 5</code>, find the IPs that should be banned from <code>orders-login.log</code> using these 3 rules:</p><ol><li>Count only <code>LOGIN FAIL</code> lines (ignore <code>LOGIN OK</code>).</li><li>Exclude the local/proxy IP <code>127.0.0.1</code> (to avoid banning a reverse proxy and locking out all users).</li><li>Keep only IPs with <b>at least 5</b> <code>LOGIN FAIL</code> events.</li></ol><p>Write the result to <code>ket-qua.txt</code>, one line per IP formatted as <code>&lt;count&gt; &lt;IP&gt;</code> (no leading spaces, single space between count and IP), sorted by count descending (ties broken by IP ascending). Example:<br><code>6 203.0.113.7</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ đơn hàng ghi nhật ký đăng nhập vào tệp <code>orders-login.log</code> với hai loại dòng: <code>LOGIN OK</code> và <code>LOGIN FAIL</code>, có dạng:<br><code>2026-09-28 16:30:02 WARN LOGIN FAIL user=admin ip=203.0.113.7</code></p><p>Bạn đang kiểm tra trước khi cấu hình jail <code>fail2ban</code> với <code>maxretry = 5</code>. Hãy tìm các IP cần bị chặn từ <code>orders-login.log</code> theo đúng 3 điều kiện:</p><ol><li>Chỉ đếm các dòng có <code>LOGIN FAIL</code> (bỏ qua <code>LOGIN OK</code>).</li><li>Loại trừ IP cục bộ/proxy <code>127.0.0.1</code> (để tránh lỗi chặn nhầm reverse proxy làm khoá toàn bộ người dùng).</li><li>Chỉ giữ lại những IP có số lần <code>LOGIN FAIL</code> <b>từ 5 trở lên</b>.</li></ol><p>Ghi kết quả vào <code>ket-qua.txt</code>, mỗi dòng theo định dạng <code>&lt;số_lần&gt; &lt;IP&gt;</code> (không có dấu cách ở đầu dòng, đúng một dấu cách ở giữa), sắp xếp giảm dần theo số lần (nếu bằng nhau thì tăng dần theo IP). Ví dụ:<br><code>6 203.0.113.7</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Select the failed-login records.|||Lọc các dòng `LOGIN FAIL`, lấy trường `ip=...` và bỏ tiền tố `ip=`, sau đó loại bỏ `127.0.0.1` trước khi đếm.",
+        "Extract the address by field name and exclude loopback.|||Có thể dùng `awk` đếm trực tiếp mảng `c[ip]++`, hoặc nối `grep 'LOGIN FAIL'` -> tách IP -> `sort | uniq -c` -> `awk '$1 >= 5 {print $1, $2}'` -> `sort -k1,1nr -k2,2`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-144-analyze-login-logs-to-find-ips-exce.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > orders-login.log\n2026-09-28 16:30:01 INFO LOGIN OK user=an ip=198.51.100.4\n2026-09-28 16:30:02 WARN LOGIN FAIL user=admin ip=203.0.113.7\n2026-09-28 16:30:03 WARN LOGIN FAIL user=admin ip=203.0.113.7\n2026-09-28 16:30:04 WARN LOGIN FAIL user=guest ip=198.51.100.4\n2026-09-28 16:30:05 WARN LOGIN FAIL user=root ip=127.0.0.1\n2026-09-28 16:30:06 WARN LOGIN FAIL user=ops ip=198.51.100.22\n2026-09-28 16:30:07 WARN LOGIN FAIL user=admin ip=203.0.113.7\n2026-09-28 16:30:08 INFO LOGIN OK user=an ip=198.51.100.4\n2026-09-28 16:30:09 WARN LOGIN FAIL user=root ip=127.0.0.1\n2026-09-28 16:30:10 WARN LOGIN FAIL user=ops ip=198.51.100.22\n2026-09-28 16:30:11 WARN LOGIN FAIL user=guest ip=198.51.100.4\n2026-09-28 16:30:12 WARN LOGIN FAIL user=admin ip=203.0.113.7\n2026-09-28 16:30:13 WARN LOGIN FAIL user=root ip=127.0.0.1\n2026-09-28 16:30:14 WARN LOGIN FAIL user=ops ip=198.51.100.22\n2026-09-28 16:30:15 WARN LOGIN FAIL user=test ip=192.0.2.99\n2026-09-28 16:30:16 WARN LOGIN FAIL user=guest ip=198.51.100.4\n2026-09-28 16:30:17 WARN LOGIN FAIL user=root ip=127.0.0.1\n2026-09-28 16:30:18 WARN LOGIN FAIL user=admin ip=203.0.113.7\n2026-09-28 16:30:19 WARN LOGIN FAIL user=ops ip=198.51.100.22\n2026-09-28 16:30:20 INFO LOGIN OK user=ops ip=198.51.100.22\n2026-09-28 16:30:21 WARN LOGIN FAIL user=root ip=127.0.0.1\n2026-09-28 16:30:22 INFO LOGIN OK user=an ip=198.51.100.4\n2026-09-28 16:30:23 WARN LOGIN FAIL user=guest ip=198.51.100.4\n2026-09-28 16:30:24 WARN LOGIN FAIL user=test ip=192.0.2.99\n2026-09-28 16:30:25 WARN LOGIN FAIL user=admin ip=203.0.113.7\n2026-09-28 16:30:26 WARN LOGIN FAIL user=ops ip=198.51.100.22\n2026-09-28 16:30:27 WARN LOGIN FAIL user=root ip=127.0.0.1\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-144-analyze-login-logs-to-find-ips-exce.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(cat <<'EOF'\n6 203.0.113.7\n5 198.51.100.22\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  if grep -q '127\\.0\\.0\\.1' ket-qua.txt; then\n    echo \"Tệp ket-qua.txt vẫn chứa IP cục bộ 127.0.0.1.\"\n  elif grep -q '198\\.51\\.100\\.4' ket-qua.txt; then\n    echo \"Có IP chưa đủ 5 lần LOGIN FAIL bị đếm nhầm (kiểm tra đã loại dòng LOGIN OK chưa).\"\n  elif grep -q '^[[:space:]]' ket-qua.txt; then\n    echo \"Có dấu cách thừa ở đầu dòng trong ket-qua.txt (hãy bỏ dấu cách đầu dòng từ uniq -c).\"\n  else\n    echo \"Danh sách IP, số lần hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc dòng LOGIN FAIL, tách phần sau ip=, loại 127.0.0.1, đếm và giữ IP >= 5 lần\nawk '/LOGIN FAIL/ {\n  for (i = 1; i <= NF; i++) {\n    if ($i ~ /^ip=/) {\n      ip = substr($i, 4)\n      if (ip != \"127.0.0.1\") c[ip]++\n    }\n  }\n}\nEND {\n  for (ip in c) if (c[ip] >= 5) print c[ip], ip\n}' orders-login.log | sort -k1,1nr -k2,2 > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Counting by exact address identifies threshold crossings despite changing field order.</p><pre>awk '/LOGIN FAIL/ {\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i ~ /^ip=/) {\n      ip = substr($i, 4)\n      if (ip != \"127.0.0.1\") c[ip]++\n    }\n  }\n}\nEND {\n  for (ip in c) if (c[ip] &gt;= 5) print c[ip], ip\n}' orders-login.log | sort -k1,1nr -k2,2 &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Giống cách <code>fail2ban-regex</code> kiểm thử bộ lọc trước khi bật jail, ta phải khớp đúng dòng <code>LOGIN FAIL</code> (không để <code>LOGIN OK</code> lọt vào làm IP <code>198.51.100.4</code> có 4 lỗi + 3 thành công bị chặn oan) và tuyệt đối không chặn địa chỉ proxy/loopback <code>127.0.0.1</code>. Dùng <code>awk</code> in <code>c[ip], ip</code> cũng tránh luôn khoảng trắng đầu dòng mà <code>uniq -c</code> tự thêm trên cả Mac lẫn Linux.</p><pre># Lọc dòng LOGIN FAIL, tách phần sau ip=, loại 127.0.0.1, đếm và giữ IP &gt;= 5 lần\nawk '/LOGIN FAIL/ {\n  for (i = 1; i &lt;= NF; i++) {\n    if ($i ~ /^ip=/) {\n      ip = substr($i, 4)\n      if (ip != \"127.0.0.1\") c[ip]++\n    }\n  }\n}\nEND {\n  for (ip in c) if (c[ip] &gt;= 5) print c[ip], ip\n}' orders-login.log | sort -k1,1nr -k2,2 &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.4 Find files with mismatched SELinux labels in a web image directory",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "type",
+        "awk",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Several images under <code>/var/www/html</code> on a Fedora server started returning 403 even though their <code>644</code> permissions are fine. The classic cause is using <code>mv</code> instead of <code>cp</code> from <code>/tmp</code> or a home directory, preserving the old SELinux label (<code>user_tmp_t</code>, <code>user_home_t</code>) instead of <code>httpd_sys_content_t</code>.</p><p>The file <code>web-labels.txt</code> holds <code>ls -Z</code> output, where each line is <code>&lt;SELinux_label&gt; &lt;path&gt;</code> and the label has 4 colon-separated fields: <code>user:role:type:level</code>.</p><p>Extract the paths of all files whose <b><code>type</code></b> field (the 3rd field of the label in column 1) is <b>not</b> <code>httpd_sys_content_t</code>, sort them alphabetically, and save them to <code>ket-qua.txt</code> (paths only, no labels), ready for <code>restorecon -v</code>.</p><p>Example line in <code>ket-qua.txt</code>:<br><code>/var/www/html/anh/banner-tet.jpg</code></p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một số ảnh trong <code>/var/www/html</code> trên máy chủ Fedora đột nhiên trả lỗi 403 dù quyền <code>chmod 644</code> hoàn toàn bình thường. Nguyên nhân kinh điển là ai đó đã dùng <code>mv</code> thay vì <code>cp</code> từ <code>/tmp</code> hoặc thư mục nhà, làm tệp giữ nguyên nhãn SELinux cũ (<code>user_tmp_t</code>, <code>user_home_t</code>) thay vì nhãn <code>httpd_sys_content_t</code>.</p><p>Tệp <code>web-labels.txt</code> lưu đầu ra của lệnh <code>ls -Z</code>, mỗi dòng gồm <code>&lt;nhãn_SELinux&gt; &lt;đường_dẫn&gt;</code>, trong đó nhãn có 4 trường cách nhau bởi dấu hai chấm: <code>user:role:type:level</code>.</p><p>Hãy lọc ra đường dẫn của tất cả các tệp có trường <b><code>type</code></b> (trường thứ 3 trong nhãn ở cột 1) <b>khác</b> <code>httpd_sys_content_t</code>, sắp xếp tăng dần theo bảng chữ cái và ghi vào <code>ket-qua.txt</code> (mỗi dòng chỉ ghi đường dẫn, không ghi nhãn), để chuẩn bị chạy <code>restorecon -v</code>.</p><p>Ví dụ một dòng trong <code>ket-qua.txt</code>:<br><code>/var/www/html/anh/banner-tet.jpg</code></p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Split the context at colons.|||Đừng dùng `grep -v httpd_sys_content_t` trên cả dòng vì tên tệp ở cột 2 cũng có thể chứa chuỗi đó; hãy kiểm tra đúng trường thứ 3 của cột 1.",
+        "Compare the third component with the required type.|||Trong `awk`, dùng `split($1, f, \":\")` để tách nhãn ở cột 1, rồi kiểm tra `f[3] != \"httpd_sys_content_t\"` và in `$2`, sau đó nối sang `sort > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-144-find-files-with-mismatched-selinux-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > web-labels.txt\nsystem_u:object_r:httpd_sys_content_t:s0 /var/www/html/index.html\nsystem_u:object_r:httpd_sys_content_t:s0 /var/www/html/anh/logo.png\nunconfined_u:object_r:user_tmp_t:s0 /var/www/html/anh/banner-tet.jpg\nunconfined_u:object_r:user_home_t:s0 /var/www/html/anh/san-pham-01.jpg\nsystem_u:object_r:httpd_sys_content_t:s0 /var/www/html/anh/san-pham-02.jpg\nunconfined_u:object_r:user_home_t:s0 /var/www/html/docs/ghi-chu-httpd_sys_content_t.html\nunconfined_u:object_r:user_tmp_t:s0 /var/www/html/anh/avatar.png\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-144-find-files-with-mismatched-selinux-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(cat <<'EOF'\n/var/www/html/anh/avatar.png\n/var/www/html/anh/banner-tet.jpg\n/var/www/html/anh/san-pham-01.jpg\n/var/www/html/docs/ghi-chu-httpd_sys_content_t.html\nEOF\n)\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  if grep -q ':' ket-qua.txt; then\n    echo \"Tệp ket-qua.txt chỉ được chứa đường dẫn tệp, không gồm nhãn SELinux.\"\n  else\n    lines=$(wc -l < ket-qua.txt | tr -d ' ')\n    if [ \"$lines\" -eq 3 ]; then\n      echo \"Bạn bị sót một tệp sai nhãn (hãy kiểm tra trường type ở cột 1 thay vì lọc cả dòng).\"\n    else\n      echo \"Danh sách đường dẫn hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng.\"\n    fi\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tách nhãn SELinux ở cột 1 theo dấu ':', kiểm tra trường thứ 3 (type) khác httpd_sys_content_t rồi sắp xếp\nawk '{\n  split($1, f, \":\")\n  if (f[3] != \"httpd_sys_content_t\") print $2\n}' web-labels.txt | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The type determines the relevant label category. A mismatch can explain access failures even when ordinary permissions look correct.</p><pre>awk '{\n  split($1, f, \":\")\n  if (f[3] != \"httpd_sys_content_t\") print $2\n}' web-labels.txt | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong SELinux, nhãn có cấu trúc <code>user:role:type:level</code> và phần quyết định quyền truy cập của dịch vụ là trường <code>type</code> (thứ 3). Dùng <code>split($1, f, \":\")</code> trong <code>awk</code> chỉ kiểm tra đúng trường <code>type</code> của cột nhãn, tránh bẫy <code>grep -v</code> trên toàn dòng làm bỏ sót tệp <code>/var/www/html/docs/ghi-chu-httpd_sys_content_t.html</code> dù nhãn thật của nó là <code>user_home_t</code>.</p><pre># Tách nhãn SELinux ở cột 1 theo dấu ':', kiểm tra trường thứ 3 (type) khác httpd_sys_content_t rồi sắp xếp\nawk '{\n  split($1, f, \":\")\n  if (f[3] != \"httpd_sys_content_t\") print $2\n}' web-labels.txt | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 14.4 Grouping audit keys",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "sort",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '%s\\n' \\\n  '-w /etc/sudoers -p wa -k sudoers' \\\n  '-w /etc/sudoers.d/ -p wa -k sudoers' \\\n  '-w /etc/ssh/sshd_config.d/ -p wa -k sshd' \\\n  | awk '{k[$NF]++} END {for (x in k) print x, k[x]}' | sort</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '%s\\n' \\\n  '-w /etc/sudoers -p wa -k sudoers' \\\n  '-w /etc/sudoers.d/ -p wa -k sudoers' \\\n  '-w /etc/ssh/sshd_config.d/ -p wa -k sshd' \\\n  | awk '{k[$NF]++} END {for (x in k) print x, k[x]}' | sort</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 14.4 Grouping audit keys\n\nAnswer in the answer panel (no code needed).\n\n1. What does this command counting auditd watch rules by search key (-k) print?Đoạn lệnh thống kê số quy tắc auditd theo khoá tìm kiếm (-k) dưới đây in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nsshd 1\nsudoers 2\n\nThe final field supplies the audit key. Counting by key groups both sudoers rules together.\n\nTrong mỗi quy tắc `auditd` dạng `-w <đường_dẫn> -p wa -k <khoá>`, trường cuối cùng `$NF` chính là tên khoá dùng khi tra cứu bằng `ausearch -k`. Mảng `k[$NF]++` đếm được `sudoers` là `2` và `sshd` là `1`, sau đó `| sort` sắp xếp theo bảng chữ cái nên `sshd 1` đứng trước `sudoers 2`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>sshd 1\nsudoers 2</pre><p>The final field supplies the audit key. Counting by key groups both sudoers rules together.</p>",
+      "solutionExplanationHtmlVi": "<pre>sshd 1\nsudoers 2</pre><p>Trong mỗi quy tắc <code>auditd</code> dạng <code>-w &lt;đường_dẫn&gt; -p wa -k &lt;khoá&gt;</code>, trường cuối cùng <code>$NF</code> chính là tên khoá dùng khi tra cứu bằng <code>ausearch -k</code>. Mảng <code>k[$NF]++</code> đếm được <code>sudoers</code> là <code>2</code> và <code>sshd</code> là <code>1</code>, sau đó <code>| sort</code> sắp xếp theo bảng chữ cái nên <code>sshd 1</code> đứng trước <code>sudoers 2</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this command counting <code>auditd</code> watch rules by search key (<code>-k</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh thống kê số quy tắc <code>auditd</code> theo khoá tìm kiếm (<code>-k</code>) dưới đây in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>sudoers 2\nsshd 1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>-k 3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>/etc/ssh/sshd_config.d/ 1\n/etc/sudoers 1\n/etc/sudoers.d/ 1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>sshd 1\nsudoers 2</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The final field supplies the audit key. Counting by key groups both sudoers rules together.</p><p><i>VI: Trong mỗi quy tắc <code>auditd</code> dạng <code>-w &lt;đường_dẫn&gt; -p wa -k &lt;khoá&gt;</code>, trường cuối cùng <code>$NF</code> chính là tên khoá dùng khi tra cứu bằng <code>ausearch -k</code>. Mảng <code>k[$NF]++</code> đếm được <code>sudoers</code> là <code>2</code> và <code>sshd</code> là <code>1</code>, sau đó <code>| sort</code> sắp xếp theo bảng chữ cái nên <code>sshd 1</code> đứng trước <code>sudoers 2</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 14.4 Write a sudoers audit script to detect privilege escalation traps",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-14-4-bao-mat-sau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before handing over the LabFlow server, write an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) that audits a <code>sudoers</code> file passed as <code>$1</code> and flags two classic privilege-escalation traps from the lesson:</p><ol><li><b>GTFOBins shell escape (<code>GTFO</code>)</b>: a rule grants any of <code>find</code>, <code>less</code>, <code>vim</code>, <code>tar</code>, <code>awk</code>, <code>git</code>, <code>docker</code> (standalone or after <code>/</code>, e.g. <code>/usr/bin/find</code>, <code>/usr/bin/less</code>) <b>without</b> <code>NOEXEC:</code> on that line. Note: <code>sudoedit</code> is safe and must not be flagged.</li><li><b>Wildcard trap (<code>WILDCARD</code>)</b>: a rule contains <code>*</code> (in <code>sudoers</code>, <code>*</code> matches <code>/</code> and <code>..</code>, so <code>/var/log/*</code> matches <code>/var/log/../../etc/shadow</code>).</li></ol><p>Exact requirements for <code>./bai.sh &lt;sudoers-file&gt;</code>:</p><ul><li>The filename argument may <b>contain spaces</b>.</li><li>If no argument is given or the path is not an existing regular file: print an error to <code>stderr</code> and exit <b>non-zero</b>.</li><li>Ignore blank/whitespace-only lines, comment lines starting with <code>#</code> (even if indented), and lines starting with <code>Defaults</code>.</li><li>For every other line (using its original 1-based line number <code>NR</code>):<ul><li>If it violates <code>GTFO</code>: print <code>&lt;line_number&gt; GTFO</code></li><li>If it violates <code>WILDCARD</code>: print <code>&lt;line_number&gt; WILDCARD</code></li><li>If a line violates both: print <code>&lt;line_number&gt; GTFO</code> first, then <code>&lt;line_number&gt; WILDCARD</code>.</li></ul></li><li>For any valid file (including an empty file or a clean file), exit with code <code>0</code>.</li></ul><p>A sample file <code>sudoers-mau.conf</code> is provided for testing (<code>./bai.sh sudoers-mau.conf</code>). Example output:</p><pre>6 GTFO\n7 GTFO\n7 WILDCARD\n10 WILDCARD</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi bàn giao máy chủ LabFlow, bạn cần viết script thực thi được tên <code>bai.sh</code> (<code>chmod +x bai.sh</code>) để quét một tệp cấu hình <code>sudoers</code> truyền qua tham số <code>$1</code> và phát hiện hai lỗ hổng kinh điển của bài học:</p><ol><li><b>Thoát ra shell root kiểu GTFOBins (<code>GTFO</code>)</b>: dòng quy tắc cấp quyền cho bất kỳ lệnh nào trong danh sách <code>find</code>, <code>less</code>, <code>vim</code>, <code>tar</code>, <code>awk</code>, <code>git</code>, <code>docker</code> (đứng độc lập hoặc sau <code>/</code>, ví dụ <code>/usr/bin/find</code>, <code>/usr/bin/less</code>) mà trên dòng đó <b>không</b> có thẻ <code>NOEXEC:</code>. Lưu ý: <code>sudoedit</code> là cách an toàn nên không bị báo lỗi.</li><li><b>Bẫy dấu sao (<code>WILDCARD</code>)</b>: dòng quy tắc chứa ký tự <code>*</code> (vì trong <code>sudoers</code>, <code>*</code> khớp cả <code>/</code> và <code>..</code>, ví dụ <code>/var/log/*</code> cho phép đọc <code>/var/log/../../etc/shadow</code>).</li></ol><p>Yêu cầu chi tiết cho <code>./bai.sh &lt;tep-sudoers&gt;</code>:</p><ul><li>Tên tệp truyền vào có thể <b>chứa dấu cách</b>.</li><li>Nếu thiếu tham số hoặc tệp không tồn tại / không phải tệp thường: in thông báo lỗi ra <code>stderr</code> và thoát với mã <b>khác <code>0</code></b>.</li><li>Bỏ qua dòng rỗng (hoặc chỉ có khoảng trắng), dòng chú thích bắt đầu bằng <code>#</code> (kể cả có khoảng trắng đầu dòng), và dòng bắt đầu bằng <code>Defaults</code>.</li><li>Với mỗi dòng còn lại (đánh số dòng gốc trong tệp từ <code>1</code>):<ul><li>Nếu vi phạm <code>GTFO</code>: in <code>&lt;số_dòng&gt; GTFO</code></li><li>Nếu vi phạm <code>WILDCARD</code>: in <code>&lt;số_dòng&gt; WILDCARD</code></li><li>Nếu một dòng vi phạm cả hai: in <code>&lt;số_dòng&gt; GTFO</code> trước rồi <code>&lt;số_dòng&gt; WILDCARD</code> sau.</li></ul></li><li>Khi tệp hợp lệ (kể cả tệp rỗng hoặc không có lỗi), script thoát với mã <code>0</code>.</li></ul><p>Trong thư mục có sẵn tệp <code>sudoers-mau.conf</code> để bạn chạy thử (<code>./bai.sh sudoers-mau.conf</code>). Ví dụ đầu ra:</p><pre>6 GTFO\n7 GTFO\n7 WILDCARD\n10 WILDCARD</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Keep the original line numbers.|||Luôn bọc `\"$1\"` trong dấu nháy kép để xử lý đường dẫn có dấu cách, và kiểm tra `if [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then ... exit 1; fi` ngay đầu script.",
+        "Ignore comments and defaults and test each warning condition separately.|||Trong `awk`, dùng `NR` để giữ số dòng gốc, bỏ qua dòng khớp `/^[[:space:]]*$/`, `/^[[:space:]]*#/` và `/^[[:space:]]*Defaults([[:space:]]|$)/`, rồi kiểm tra regex lệnh GTFOBins kết hợp `!( $0 ~ /NOEXEC:/ )` và riêng điều kiện `$0 ~ /\\*/`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-144-write-a-sudoers-audit-script-to-det.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > sudoers-mau.conf\n# Cau hinh sudo cho nhom LabFlow\nDefaults use_pty\n\nCmnd_Alias APP_CMDS = /usr/bin/systemctl restart labflow.service, /usr/bin/systemctl status labflow.service\nan ALL=(root) NOPASSWD: APP_CMDS\nan ALL=(root) NOPASSWD: /usr/bin/find\nan ALL=(root) NOPASSWD: /usr/bin/less /var/log/*\nan ALL=(root) NOPASSWD: NOEXEC: /usr/bin/find /srv/labflow\nan ALL=(root) sudoedit /etc/labflow/app.env\nbinh ALL=(root) /usr/bin/cat /srv/reports/*\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-144-write-a-sudoers-audit-script-to-det.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\ntmpd=\".kiem_tmp_$$\"\ntrap 'rm -rf \"$tmpd\"' EXIT\nmkdir -p \"$tmpd/bo kiem tra\"\n\nloi=0\n\nout1=$(./bai.sh sudoers-mau.conf 2>/dev/null)\nrc1=$?\nexp1=$(cat <<'EOF'\n6 GTFO\n7 GTFO\n7 WILDCARD\n10 WILDCARD\nEOF\n)\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả trên sudoers-mau.conf chưa đúng (kiểm tra lại NOEXEC:, sudoedit, dấu * và số dòng).\"\n  loi=1\nfi\n\ncat <<'EOF' > \"$tmpd/bo kiem tra/sudoers web.conf\"\n# Tep co dau cach trong ten\n  # Chu thich thut le /usr/bin/vim *\ndeploy ALL=(root) NOPASSWD: /usr/bin/tar -cf /srv/out.tgz /srv/app\ndeploy ALL=(root) NOPASSWD: NOEXEC: /usr/bin/awk\ndeploy ALL=(root) /usr/bin/git status\nEOF\nout2=$(./bai.sh \"$tmpd/bo kiem tra/sudoers web.conf\" 2>/dev/null)\nrc2=$?\nexp2=$(cat <<'EOF'\n3 GTFO\n5 GTFO\nEOF\n)\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Script chưa xử lý đúng đường dẫn có dấu cách hoặc dòng chú thích thụt lề.\"\n  loi=1\nfi\n\n: > \"$tmpd/rong.conf\"\nout3=$(./bai.sh \"$tmpd/rong.conf\" 2>/dev/null)\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ -n \"$out3\" ]; then\n  echo \"Với tệp rỗng, script cần thoát 0 và không in cảnh báo.\"\n  loi=1\nfi\n\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số đầu vào, script phải thoát với mã khác 0.\"\n  loi=1\nfi\nif ./bai.sh \"$tmpd/khong-ton-tai.conf\" >/dev/null 2>&1; then\n  echo \"Khi tệp không tồn tại, script phải thoát với mã khác 0.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào và tệp tồn tại trước khi đọc\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 <tep-sudoers>\" >&2\n  exit 1\nfi\n\n# Quét từng dòng bằng awk để giữ nguyên số dòng gốc (NR) và tương thích cả BSD lẫn GNU\nawk '\n/^[[:space:]]*$/ { next }\n/^[[:space:]]*#/ { next }\n/^[[:space:]]*Defaults([[:space:]]|$)/ { next }\n{\n  has_gtfo = ($0 ~ /(^|[[:space:]\\/,:])(find|less|vim|tar|awk|git|docker)($|[[:space:],])/)\n  has_noexec = ($0 ~ /(^|[[:space:],:])NOEXEC:/)\n  if (has_gtfo && !has_noexec) {\n    print NR \" GTFO\"\n  }\n  if ($0 ~ /\\*/) {\n    print NR \" WILDCARD\"\n  }\n}\n' \"$1\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A line can trigger more than one warning. The report is a screening aid, since textual matching cannot establish effective privileges. NOEXEC cannot prevent every form of subprocess execution. Use this report only for initial screening.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tep-sudoers&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nawk '\n/^[[:space:]]*$/ { next }\n/^[[:space:]]*#/ { next }\n/^[[:space:]]*Defaults([[:space:]]|$)/ { next }\n{\n  has_gtfo = ($0 ~ /(^|[[:space:]\\/,:])(find|less|vim|tar|awk|git|docker)($|[[:space:],])/)\n  has_noexec = ($0 ~ /(^|[[:space:],:])NOEXEC:/)\n  if (has_gtfo &amp;&amp; !has_noexec) {\n    print NR \" GTFO\"\n  }\n  if ($0 ~ /\\*/) {\n    print NR \" WILDCARD\"\n  }\n}\n' \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Một quy tắc <code>sudoers</code> trông có vẻ hẹp như <code>/usr/bin/find</code> hay <code>/usr/bin/less /var/log/*</code> vẫn mở đường lên thẳng root qua <code>-exec</code>, <code>!sh</code>, hoặc đường dẫn chứa <code>..</code>. Script kiểm toán cần kiểm tra đủ điều kiện tham số, bọc <code>\"$1\"</code> trong dấu nháy kép để không gãy khi đường dẫn có dấu cách, bỏ qua chú thích kể cả khi thụt lề, nhận diện <code>NOEXEC:</code> để tránh báo động giả, và giữ đúng số dòng gốc <code>NR</code> giúp người vận hành sửa ngay bằng <code>visudo</code>. NOEXEC không chặn được mọi cách gọi lệnh con, nên kết quả chỉ dùng để sàng lọc.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào và tệp tồn tại trước khi đọc\nif [ \"$#\" -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;tep-sudoers&gt;\" &gt;&amp;2\n  exit 1\nfi\n\n# Quét từng dòng bằng awk để giữ nguyên số dòng gốc (NR) và tương thích cả BSD lẫn GNU\nawk '\n/^[[:space:]]*$/ { next }\n/^[[:space:]]*#/ { next }\n/^[[:space:]]*Defaults([[:space:]]|$)/ { next }\n{\n  has_gtfo = ($0 ~ /(^|[[:space:]\\/,:])(find|less|vim|tar|awk|git|docker)($|[[:space:],])/)\n  has_noexec = ($0 ~ /(^|[[:space:],:])NOEXEC:/)\n  if (has_gtfo &amp;&amp; !has_noexec) {\n    print NR \" GTFO\"\n  }\n  if ($0 ~ /\\*/) {\n    print NR \" WILDCARD\"\n  }\n}\n' \"$1\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

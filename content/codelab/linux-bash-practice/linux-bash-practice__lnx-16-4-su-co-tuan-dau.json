@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-16-4-su-co-tuan-dau",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-16-4-su-co-tuan-dau"
+  },
+  "exercises": [
+    {
+      "title": "Linux 16.4 Unlinking an open file",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "rm",
+        "test",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'du-lieu-quan-trong\\n' &gt; log.txt\nexec 3&lt; log.txt\nrm log.txt\ntest -e log.txt &amp;&amp; echo con-ten || echo mat-ten\ncat &lt;&amp;3; exec 3&lt;&amp;-</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'du-lieu-quan-trong\\n' &gt; log.txt\nexec 3&lt; log.txt\nrm log.txt\ntest -e log.txt &amp;&amp; echo con-ten || echo mat-ten\ncat &lt;&amp;3; exec 3&lt;&amp;-</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.4 Unlinking an open file\n\nAnswer in the answer panel (no code needed).\n\n1. The following snippet opens a file on file descriptor 3 and then removes the file with rm. What is printed?Đoạn lệnh sau mở một tệp qua bộ mô tả tệp (file descriptor) 3, sau đó xoá tệp bằng rm. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nmat-ten\ndu-lieu-quan-trong\n\nRemoving the filename leaves the open descriptor intact. Reading from it still returns the data.\n\n`rm log.txt` gỡ tên `log.txt` khỏi thư mục nên `test -e log.txt` trả về sai và in `mat-ten`. Tuy nhiên, vì bộ mô tả tệp `3` vẫn đang mở, nhân hệ điều hành chưa giải phóng inode và dữ liệu; `cat <&3` vẫn đọc được `du-lieu-quan-trong`. Đây chính là cơ chế của Sự cố 1 (xoá tệp log lớn nhưng dung lượng đĩa chưa giảm cho tới khi tiến trình đóng tệp).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>mat-ten\ndu-lieu-quan-trong</pre><p>Removing the filename leaves the open descriptor intact. Reading from it still returns the data.</p>",
+      "solutionExplanationHtmlVi": "<pre>mat-ten\ndu-lieu-quan-trong</pre><p><code>rm log.txt</code> gỡ tên <code>log.txt</code> khỏi thư mục nên <code>test -e log.txt</code> trả về sai và in <code>mat-ten</code>. Tuy nhiên, vì bộ mô tả tệp <code>3</code> vẫn đang mở, nhân hệ điều hành chưa giải phóng inode và dữ liệu; <code>cat &lt;&amp;3</code> vẫn đọc được <code>du-lieu-quan-trong</code>. Đây chính là cơ chế của Sự cố 1 (xoá tệp log lớn nhưng dung lượng đĩa chưa giảm cho tới khi tiến trình đóng tệp).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following snippet opens a file on file descriptor <code>3</code> and then removes the file with <code>rm</code>. What is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mở một tệp qua bộ mô tả tệp (file descriptor) <code>3</code>, sau đó xoá tệp bằng <code>rm</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>con-ten\ndu-lieu-quan-trong</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>con-ten</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>mat-ten\ndu-lieu-quan-trong</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>mat-ten</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Removing the filename leaves the open descriptor intact. Reading from it still returns the data.</p><p><i>VI: <code>rm log.txt</code> gỡ tên <code>log.txt</code> khỏi thư mục nên <code>test -e log.txt</code> trả về sai và in <code>mat-ten</code>. Tuy nhiên, vì bộ mô tả tệp <code>3</code> vẫn đang mở, nhân hệ điều hành chưa giải phóng inode và dữ liệu; <code>cat &lt;&amp;3</code> vẫn đọc được <code>du-lieu-quan-trong</code>. Đây chính là cơ chế của Sự cố 1 (xoá tệp log lớn nhưng dung lượng đĩa chưa giảm cho tới khi tiến trình đóng tệp).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.4 Find processes holding deleted log files in lsof output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "lsof",
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The clinic server reported <code>/var/log/datlich</code> at 100% disk usage even after you deleted the huge log file with <code>rm</code>. A teammate ran <code>lsof +L1 /var/log/datlich</code> without <code>-a</code>, so <code>lsof.txt</code> in the current directory also includes normal open files whose <code>NLINK</code> is <code>1</code>.</p><p>Run <b>one command</b> to filter <code>lsof.txt</code> for files that are deleted yet still held open (<code>NLINK</code> in column 8 equals <code>0</code>), and write the result to <code>ket-qua.txt</code>.</p><p>Each line in <code>ket-qua.txt</code> must contain <code>PID</code> (column 2) and the file path (column 10), separated by a single space, without <code>(deleted)</code>, preserving line order:</p><pre>3775 /var/log/datlich/nhac-lich-debug.log</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ đặt lịch vừa báo đĩa <code>/var/log/datlich</code> đầy 100%, dù bạn đã chạy <code>rm</code> xoá tệp log lớn. Đồng đội vội chạy <code>lsof +L1 /var/log/datlich</code> nhưng quên cờ <code>-a</code>, nên tệp <code>lsof.txt</code> trong thư mục hiện tại bị lẫn cả các tệp bình thường (<code>NLINK</code> bằng <code>1</code>).</p><p>Hãy dùng <b>một lệnh</b> lọc <code>lsof.txt</code> để chỉ lấy các tệp đã bị xoá nhưng vẫn đang bị tiến trình giữ mở (<code>NLINK</code> ở cột 8 bằng <code>0</code>), rồi ghi kết quả vào <code>ket-qua.txt</code>.</p><p>Định dạng mỗi dòng trong <code>ket-qua.txt</code> gồm <code>PID</code> (cột 2) và đường dẫn tệp (cột 10), cách nhau đúng một dấu cách, không kèm chữ <code>(deleted)</code> và giữ nguyên thứ tự dòng:</p><pre>3775 /var/log/datlich/nhac-lich-debug.log</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the link count column.|||Trong `lsof.txt`, cột 1 là `COMMAND`, cột 2 là `PID`, cột 8 là `NLINK`, cột 9 là `NODE`, và cột 10 là đường dẫn tệp (chữ `(deleted)` nằm ở cột 11).",
+        "Select zero-link records and print the process ID and path.|||Bạn có thể dùng `awk 'NR > 1 && $8 == 0 { print $2, $10 }' lsof.txt > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-164-find-processes-holding-deleted-log-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > lsof.txt\nCOMMAND  PID    USER   FD   TYPE DEVICE SIZE/OFF NLINK NODE NAME\npython3 3636 datlich    3w   REG   0,59      456     1    4 /var/log/datlich/access.log\npython3 3775 datlich    3w   REG   0,59 41918464     0    9 /var/log/datlich/nhac-lich-debug.log (deleted)\nnginx   3801 www-data   5w   REG   0,59     2048     1   12 /var/log/datlich/proxy.log\npython3 3890 datlich    4w   REG   0,59  8388608     0   15 /var/log/datlich/worker-trace.log (deleted)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-164-find-processes-holding-deleted-log-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Thiếu tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q 'COMMAND' ket-qua.txt; then\n  echo \"Không được đưa dòng tiêu đề COMMAND vào ket-qua.txt.\"\n  exit 1\nfi\nif grep -qF '(deleted)' ket-qua.txt; then\n  echo \"Cần bỏ chữ (deleted) khỏi mỗi dòng trong ket-qua.txt.\"\n  exit 1\nfi\nif grep -qE 'access\\.log|proxy\\.log' ket-qua.txt; then\n  echo \"Vẫn còn tệp chưa bị xoá (NLINK khác 0) trong ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nexpected=$(printf '3775 /var/log/datlich/nhac-lich-debug.log\\n3890 /var/log/datlich/worker-trace.log')\nactual=$(cat ket-qua.txt)\nif [ \"$lines\" -ne 2 ] || [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc định dạng ket-qua.txt chưa khớp yêu cầu (mỗi dòng: PID đường_dẫn).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cột 8 là NLINK; tệp đã xoá nhưng còn mở có NLINK == 0 (tương ứng lsof -a +L1).\n# Cột 2 là PID, cột 10 là đường dẫn tệp (cột 9 là NODE, chữ (deleted) nằm ở cột 11).\nawk 'NR > 1 && $8 == 0 { print $2, $10 }' lsof.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A deleted file can still occupy space while a process holds it open.</p><pre>awk 'NR &gt; 1 &amp;&amp; $8 == 0 { print $2, $10 }' lsof.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi một tiến trình còn mở bộ mô tả tệp (file descriptor), <code>rm</code> chỉ gỡ tên tệp và đưa số liên kết cứng (<code>NLINK</code>) về <code>0</code>, chưa giải phóng inode. Mặc định <code>lsof</code> gộp điều kiện bằng OR, nên thiếu <code>-a</code> sẽ kéo theo cả tệp <code>NLINK=1</code> trên cùng phân vùng. Lọc <code>NR &gt; 1 &amp;&amp; $8 == 0</code> rồi in <code>$2</code> (PID) và <code>$10</code> (NAME, sau cột <code>NODE</code> ở <code>$9</code>) lấy đúng các tiến trình đang giữ tệp đã xoá để bạn biết PID cần dừng hoặc cắt trống qua <code>/proc/PID/fd/N</code>.</p><pre># Cột 8 là NLINK; tệp đã xoá nhưng còn mở có NLINK == 0 (tương ứng lsof -a +L1).\n# Cột 2 là PID, cột 10 là đường dẫn tệp (cột 9 là NODE, chữ (deleted) nằm ở cột 11).\nawk 'NR &gt; 1 &amp;&amp; $8 == 0 { print $2, $10 }' lsof.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.4 Replacing a hard-linked file",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "ln",
+        "mv",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'port=8080\\n' &gt; app.conf\nln app.conf link.conf\nprintf 'port=9090\\n' &gt; app.conf.new\nmv app.conf.new app.conf\ncat link.conf; cat app.conf</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'port=8080\\n' &gt; app.conf\nln app.conf link.conf\nprintf 'port=9090\\n' &gt; app.conf.new\nmv app.conf.new app.conf\ncat link.conf; cat app.conf</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.4 Replacing a hard-linked file\n\nAnswer in the answer panel (no code needed).\n\n1. The following commands create a hard link to app.conf and then replace app.conf via mv from a new file (as many editors and config tools do). What is printed?Đoạn lệnh sau tạo một liên kết cứng (hard link) tới app.conf rồi thay app.conf bằng mv từ tệp mới (giống cách nhiều công cụ ghi cấu hình an toàn). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nport=8080\nport=9090\n\nReplacing the original path installs another inode. The hard link still refers to the earlier contents.\n\n`ln app.conf link.conf` cho hai tên cùng trỏ vào một inode cũ chứa `port=8080`. Khi chạy `mv app.conf.new app.conf`, tên `app.conf` được trỏ sang inode mới (`port=9090`), còn `link.conf` vẫn trỏ vào inode cũ (`port=8080`). Đây là lý do trong Sự cố 8 ta dùng `ls -i` kiểm tra inode khi một thay đổi cấu hình dường như \"không có tác dụng\".\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>port=8080\nport=9090</pre><p>Replacing the original path installs another inode. The hard link still refers to the earlier contents.</p>",
+      "solutionExplanationHtmlVi": "<pre>port=8080\nport=9090</pre><p><code>ln app.conf link.conf</code> cho hai tên cùng trỏ vào một inode cũ chứa <code>port=8080</code>. Khi chạy <code>mv app.conf.new app.conf</code>, tên <code>app.conf</code> được trỏ sang inode mới (<code>port=9090</code>), còn <code>link.conf</code> vẫn trỏ vào inode cũ (<code>port=8080</code>). Đây là lý do trong Sự cố 8 ta dùng <code>ls -i</code> kiểm tra inode khi một thay đổi cấu hình dường như \"không có tác dụng\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following commands create a hard link to <code>app.conf</code> and then replace <code>app.conf</code> via <code>mv</code> from a new file (as many editors and config tools do). What is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tạo một liên kết cứng (hard link) tới <code>app.conf</code> rồi thay <code>app.conf</code> bằng <code>mv</code> từ tệp mới (giống cách nhiều công cụ ghi cấu hình an toàn). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>port=8080\nport=9090</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>port=9090</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>port=8080\nport=8080</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>port=9090\nport=9090</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Replacing the original path installs another inode. The hard link still refers to the earlier contents.</p><p><i>VI: <code>ln app.conf link.conf</code> cho hai tên cùng trỏ vào một inode cũ chứa <code>port=8080</code>. Khi chạy <code>mv app.conf.new app.conf</code>, tên <code>app.conf</code> được trỏ sang inode mới (<code>port=9090</code>), còn <code>link.conf</code> vẫn trỏ vào inode cũ (<code>port=8080</code>). Đây là lý do trong Sự cố 8 ta dùng <code>ls -i</code> kiểm tra inode khi một thay đổi cấu hình dường như \"không có tác dụng\".</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.4 Strip CRLF line endings from a script edited on Windows",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "tr",
+        "mv",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A LabFlow teammate edited <code>ops/giam-sat.sh</code> on Windows and pushed it to the server. Running it now fails with <code>$'\\r': command not found</code> because the file has CRLF (<code>\\r\\n</code>) line endings.</p><p>Strip all <code>\\r</code> characters from <code>ops/giam-sat.sh</code> to convert it back to Unix line endings (LF), keeping the filename <code>ops/giam-sat.sh</code> and its script contents intact so that <code>bash ops/giam-sat.sh</code> runs cleanly.</p><p>Note: do not rely on tools that may be missing like <code>dos2unix</code>, and do not redirect both input (<code>&lt;</code>) and output (<code>&gt;</code>) to <code>ops/giam-sat.sh</code> at the same time.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một thành viên nhóm LabFlow dùng Windows vừa sửa tệp <code>ops/giam-sat.sh</code> rồi đẩy lên máy chủ. Khi chạy, máy chủ báo lỗi <code>$'\\r': command not found</code> vì tệp bị lưu kết thúc dòng kiểu CRLF (<code>\\r\\n</code>).</p><p>Hãy loại bỏ toàn bộ ký tự <code>\\r</code> trong <code>ops/giam-sat.sh</code> để chuyển về kết thúc dòng kiểu Unix (LF), giữ nguyên tên tệp <code>ops/giam-sat.sh</code> và toàn bộ nội dung lệnh bên trong sao cho <code>bash ops/giam-sat.sh</code> chạy bình thường.</p><p>Lưu ý: không dùng lệnh chỉ có trên Linux hoặc không chắc có sẵn như <code>dos2unix</code>, và không chuyển hướng đọc (<code>&lt;</code>) và ghi (<code>&gt;</code>) cùng lúc vào chính <code>ops/giam-sat.sh</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Remove carriage returns from the script.|||Bạn có thể kiểm tra xem tệp còn `\\r` không bằng `grep -c $'\\r' ops/giam-sat.sh`.",
+        "Write to a temporary file before replacing the original.|||Dùng `tr -d '\\r' < ops/giam-sat.sh > ops/giam-sat.sh.tmp && mv ops/giam-sat.sh.tmp ops/giam-sat.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-164-strip-crlf-line-endings-from-a-scri.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p ops\nprintf '#!/usr/bin/env bash\\r\\nset -euo pipefail\\r\\n\\r\\nbao() {\\r\\n  printf \"giam-sat: %%s\\\\n\" \"$1\"\\r\\n}\\r\\n\\r\\nbao \"0 van de - OK\"\\r\\n' > ops/giam-sat.sh\nchmod +x ops/giam-sat.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-164-strip-crlf-line-endings-from-a-scri.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -u\nif [ ! -f ops/giam-sat.sh ]; then\n  echo \"Không tìm thấy tệp ops/giam-sat.sh.\"\n  exit 1\nfi\nif [ ! -s ops/giam-sat.sh ]; then\n  echo \"Tệp ops/giam-sat.sh bị rỗng (có thể đã chuyển hướng ghi đè trực tiếp lên chính tệp đang đọc).\"\n  exit 1\nfi\nif grep -q $'\\r' ops/giam-sat.sh; then\n  echo \"Tệp ops/giam-sat.sh vẫn còn ký tự CR (CRLF).\"\n  exit 1\nfi\nlines=$(wc -l < ops/giam-sat.sh | tr -d ' ')\nif [ \"$lines\" -ne 8 ]; then\n  echo \"Số dòng của ops/giam-sat.sh bị thay đổi so với bản gốc.\"\n  exit 1\nfi\nout=$(bash ops/giam-sat.sh 2>&1)\nrc=$?\nif [ \"$rc\" -ne 0 ] || [ \"$out\" != \"giam-sat: 0 van de - OK\" ]; then\n  echo \"Chạy ops/giam-sat.sh bằng bash thất bại hoặc đầu ra không đúng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng tr -d '\\r' ghi sang tệp tạm rồi mv đè lại để chạy giống hệt nhau trên cả macOS và Linux\ntr -d '\\r' < ops/giam-sat.sh > ops/giam-sat.sh.tmp && mv ops/giam-sat.sh.tmp ops/giam-sat.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The interpreter reads the first line literally. A trailing carriage return can change the requested interpreter path.</p><pre>tr -d '\\r' &lt; ops/giam-sat.sh &gt; ops/giam-sat.sh.tmp &amp;&amp; mv ops/giam-sat.sh.tmp ops/giam-sat.sh</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tr -d '\\r'</code> xoá đúng byte carriage return (<code>0x0d</code>) và chạy giống nhau trên cả macOS (BSD) lẫn Linux (GNU). Bắt buộc phải ghi sang tệp tạm rồi <code>mv</code> thay thế, vì nếu viết <code>&lt; f &gt; f</code>, shell mở <code>&gt;</code> và xoá trắng tệp trước khi <code>tr</code> kịp đọc. Trong thực tế, nên thêm <code>*.sh text eol=lf</code> vào <code>.gitattributes</code> để chặn lỗi CRLF ngay từ Git.</p><pre># Dùng tr -d '\\r' ghi sang tệp tạm rồi mv đè lại để chạy giống hệt nhau trên cả macOS và Linux\ntr -d '\\r' &lt; ops/giam-sat.sh &gt; ops/giam-sat.sh.tmp &amp;&amp; mv ops/giam-sat.sh.tmp ops/giam-sat.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.4 Counting carriage returns",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "wc",
+        "tr",
+        "grep"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'a\\r\\nb\\n' &gt; f.txt\nprintf 'before=%s\\n' \"$(wc -c &lt; f.txt | tr -d ' ')\"\nprintf 'has_cr=%s\\n' \"$(grep -c $'\\r' f.txt)\"\nprintf 'after=%s\\n' \"$(tr -d '\\r' &lt; f.txt | wc -c | tr -d ' ')\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'a\\r\\nb\\n' &gt; f.txt\nprintf 'before=%s\\n' \"$(wc -c &lt; f.txt | tr -d ' ')\"\nprintf 'has_cr=%s\\n' \"$(grep -c $'\\r' f.txt)\"\nprintf 'after=%s\\n' \"$(tr -d '\\r' &lt; f.txt | wc -c | tr -d ' ')\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.4 Counting carriage returns\n\nAnswer in the answer panel (no code needed).\n\n1. The following commands inspect a file whose first line ends with CRLF (\\r\\n) and whose second line ends with LF (\\n). What is printed?Đoạn lệnh sau kiểm tra một tệp có dòng đầu kết thúc bằng CRLF (\\r\\n) và dòng thứ hai kết thúc bằng LF (\\n). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nbefore=5\nhas_cr=1\nafter=4\n\nThe carriage return adds one byte and appears on one matching line. Removing it leaves four bytes.\n\nChuỗi `a\\r\\nb\\n` gồm đúng 5 byte (`a`, `\\r`, `\\n`, `b`, `\\n`), nên `before=5`. Chỉ có dòng đầu tiên chứa `\\r`, nên `grep -c $'\\r'` đếm được `1` dòng. Sau khi `tr -d '\\r'` loại bỏ 1 byte `\\r`, còn lại `a\\nb\\n` gồm 4 byte (`after=4`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>before=5\nhas_cr=1\nafter=4</pre><p>The carriage return adds one byte and appears on one matching line. Removing it leaves four bytes.</p>",
+      "solutionExplanationHtmlVi": "<pre>before=5\nhas_cr=1\nafter=4</pre><p>Chuỗi <code>a\\r\\nb\\n</code> gồm đúng 5 byte (<code>a</code>, <code>\\r</code>, <code>\\n</code>, <code>b</code>, <code>\\n</code>), nên <code>before=5</code>. Chỉ có dòng đầu tiên chứa <code>\\r</code>, nên <code>grep -c $'\\r'</code> đếm được <code>1</code> dòng. Sau khi <code>tr -d '\\r'</code> loại bỏ 1 byte <code>\\r</code>, còn lại <code>a\\nb\\n</code> gồm 4 byte (<code>after=4</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following commands inspect a file whose first line ends with CRLF (<code>\\r\\n</code>) and whose second line ends with LF (<code>\\n</code>). What is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau kiểm tra một tệp có dòng đầu kết thúc bằng CRLF (<code>\\r\\n</code>) và dòng thứ hai kết thúc bằng LF (<code>\\n</code>). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>before=5\nhas_cr=0\nafter=5</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>before=5\nhas_cr=2\nafter=3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>before=4\nhas_cr=1\nafter=4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>before=5\nhas_cr=1\nafter=4</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The carriage return adds one byte and appears on one matching line. Removing it leaves four bytes.</p><p><i>VI: Chuỗi <code>a\\r\\nb\\n</code> gồm đúng 5 byte (<code>a</code>, <code>\\r</code>, <code>\\n</code>, <code>b</code>, <code>\\n</code>), nên <code>before=5</code>. Chỉ có dòng đầu tiên chứa <code>\\r</code>, nên <code>grep -c $'\\r'</code> đếm được <code>1</code> dòng. Sau khi <code>tr -d '\\r'</code> loại bỏ 1 byte <code>\\r</code>, còn lại <code>a\\nb\\n</code> gồm 4 byte (<code>after=4</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.4 Resolve inode exhaustion and write a tmpfiles.d cache cleanup rule",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "find",
+        "cut",
+        "sort",
+        "uniq"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The server reports <code>No space left on device</code> even though <code>df -h</code> shows 93 MB free; <code>df -i</code> shows 100% inode usage. The current directory contains a <code>var/cache/datlich/</code> tree with multiple subdirectories full of small files.</p><p>Complete these 3 steps (without GNU-only <code>du --inodes</code>, so it works on both macOS and Linux):</p><ol><li>Use a <code>find</code>, <code>cut</code>, <code>sort</code>, <code>uniq -c</code> pipeline to find the immediate subdirectory under <code>var/cache/datlich</code> with the <b>most regular files (<code>-type f</code>)</b>, and write a single line to <code>ket-qua.txt</code> formatted as <code>&lt;path&gt; &lt;count&gt;</code> (e.g., <code>var/cache/datlich/phieu 35</code>).</li><li>Rescue: delete all <code>.pdf</code> files inside that offending subdirectory (keep the directory itself and do not touch other subdirectories).</li><li>Prevention: create <code>datlich.conf</code> (modeling <code>/etc/tmpfiles.d/datlich.conf</code>) with a <code>systemd-tmpfiles</code> rule for <code>/var/cache/datlich/phieu</code> (with leading <code>/</code>): type <code>d</code>, mode <code>0750</code>, user <code>datlich</code>, group <code>datlich</code>, age <code>7d</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ báo <code>No space left on device</code> dù <code>df -h</code> còn trống 93 MB; kiểm tra <code>df -i</code> thấy inode đã đầy 100%. Trong thư mục hiện tại có cây thư mục <code>var/cache/datlich/</code> với nhiều thư mục con chứa tệp nhỏ.</p><p>Thực hiện 3 bước sau (không dùng <code>du --inodes</code> để chạy được cả trên macOS và Linux):</p><ol><li>Dùng chuỗi lệnh <code>find</code>, <code>cut</code>, <code>sort</code>, <code>uniq -c</code> tìm thư mục con trực tiếp trong <code>var/cache/datlich</code> có <b>nhiều tệp thường (<code>-type f</code>) nhất</b>, ghi đúng 1 dòng vào <code>ket-qua.txt</code> theo định dạng <code>&lt;duong_dan&gt; &lt;so_tep&gt;</code> (ví dụ <code>var/cache/datlich/phieu 35</code>).</li><li>Giải cứu: xoá toàn bộ tệp <code>.pdf</code> bên trong thư mục thủ phạm đó (giữ nguyên thư mục đó và không chạm vào các thư mục con khác).</li><li>Phòng ngừa: tạo tệp <code>datlich.conf</code> (mô phỏng <code>/etc/tmpfiles.d/datlich.conf</code>) chứa 1 dòng quy tắc <code>systemd-tmpfiles</code> cho đường dẫn máy chủ <code>/var/cache/datlich/phieu</code> (có <code>/</code> đầu): loại <code>d</code>, quyền <code>0750</code>, chủ <code>datlich</code>, nhóm <code>datlich</code>, tuổi <code>7d</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Group files by cache directory.|||Đường dẫn `var/cache/datlich/phieu/phieu-1.pdf` có 4 phần trước tên tệp, nên dùng `cut -d/ -f1-4` sau `find var/cache/datlich -type f`. Nhớ ghi `ket-qua.txt` **trước** khi xoá tệp `.pdf`.",
+        "Remove the selected PDFs while preserving the directory and add a cleanup rule.|||Để xoá tệp mà giữ thư mục, dùng `find var/cache/datlich/phieu -type f -name '*.pdf' -delete`. Dòng quy tắc trong `datlich.conf` có 6 cột: `d /var/cache/datlich/phieu 0750 datlich datlich 7d`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-164-resolve-inode-exhaustion-and-write-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p var/cache/datlich/phieu var/cache/datlich/anh var/cache/datlich/tam\ni=1\nwhile [ \"$i\" -le 35 ]; do\n  printf 'phieu-%s\\n' \"$i\" > \"var/cache/datlich/phieu/phieu-${i}.pdf\"\n  i=$((i + 1))\ndone\ni=1\nwhile [ \"$i\" -le 6 ]; do\n  printf 'anh-%s\\n' \"$i\" > \"var/cache/datlich/anh/anh-${i}.jpg\"\n  i=$((i + 1))\ndone\ni=1\nwhile [ \"$i\" -le 4 ]; do\n  printf 'tam-%s\\n' \"$i\" > \"var/cache/datlich/tam/session-${i}.tmp\"\n  i=$((i + 1))\ndone\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-164-resolve-inode-exhaustion-and-write-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Thiếu tệp ket-qua.txt.\"\n  exit 1\nfi\nkq=$(awk '{ $1 = $1; print }' ket-qua.txt)\nif [ \"$kq\" != \"var/cache/datlich/phieu 35\" ]; then\n  echo \"Nội dung ket-qua.txt chưa đúng định dạng '<duong_dan> <so_tep>' hoặc sai số đếm ban đầu.\"\n  exit 1\nfi\nif [ ! -d var/cache/datlich/phieu ]; then\n  echo \"Thư mục var/cache/datlich/phieu bị xoá mất; chỉ được xoá các tệp bên trong.\"\n  exit 1\nfi\npdf_left=$(find var/cache/datlich/phieu -type f -name '*.pdf' | wc -l | tr -d ' ')\nif [ \"$pdf_left\" -ne 0 ]; then\n  echo \"Vẫn còn tệp .pdf trong thư mục thủ phạm chưa được dọn sạch.\"\n  exit 1\nfi\nanh_cnt=$(find var/cache/datlich/anh -type f | wc -l | tr -d ' ')\ntam_cnt=$(find var/cache/datlich/tam -type f | wc -l | tr -d ' ')\nif [ \"$anh_cnt\" -ne 6 ] || [ \"$tam_cnt\" -ne 4 ]; then\n  echo \"Các thư mục khác trong var/cache/datlich đã bị xoá nhầm tệp.\"\n  exit 1\nfi\nif [ ! -f datlich.conf ]; then\n  echo \"Thiếu tệp quy tắc datlich.conf.\"\n  exit 1\nfi\nrule=$(grep -v '^[[:space:]]*#' datlich.conf | grep -v '^[[:space:]]*$' | head -n 1 | awk '{ $1 = $1; print }')\nif [ \"$rule\" != \"d /var/cache/datlich/phieu 0750 datlich datlich 7d\" ]; then\n  echo \"Dòng quy tắc trong datlich.conf chưa đúng định dạng tmpfiles.d (loại, đường dẫn, quyền, chủ, nhóm, tuổi).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: Đếm số tệp theo thư mục con cấp 1 (chạy tốt trên cả macOS và Linux)\nfind var/cache/datlich -type f | cut -d/ -f1-4 | sort | uniq -c | sort -rn | head -n 1 | awk '{ print $2, $1 }' > ket-qua.txt\n\n# Bước 2: Xoá các tệp .pdf trong thư mục thủ phạm, giữ nguyên thư mục\nfind var/cache/datlich/phieu -type f -name '*.pdf' -delete\n\n# Bước 3: Viết quy tắc phòng ngừa systemd-tmpfiles để tự dọn tệp cũ hơn 7 ngày\ncat <<'EOF' > datlich.conf\n# loại  đường dẫn                 quyền chủ     nhóm    tuổi\nd       /var/cache/datlich/phieu  0750  datlich datlich 7d\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Many small files can exhaust inodes. Periodic expiry controls recurrence while preserving the directory’s ownership and mode.</p><pre>find var/cache/datlich -type f | cut -d/ -f1-4 | sort | uniq -c | sort -rn | head -n 1 | awk '{ print $2, $1 }' &gt; ket-qua.txt\n\nfind var/cache/datlich/phieu -type f -name '*.pdf' -delete\n\ncat &lt;&lt;'EOF' &gt; datlich.conf\nd       /var/cache/datlich/phieu  0750  datlich datlich 7d\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi tệp chiếm một inode bất kể kích thước nhỏ tới đâu. Chuỗi <code>find | cut | sort | uniq -c | sort -rn</code> giúp tìm thư mục gom nhiều tệp nhất ở mọi hệ Unix mà không lệ thuộc cờ <code>--inodes</code> của GNU <code>du</code>. Khi dọn cache, cần giữ nguyên thư mục (với chủ và quyền sẵn có) để ứng dụng tiếp tục ghi được; quy tắc <code>d</code> trong <code>tmpfiles.d</code> vừa bảo đảm thư mục tồn tại, vừa tự dọn các mục cũ quá <code>7d</code>.</p><pre># Bước 1: Đếm số tệp theo thư mục con cấp 1 (chạy tốt trên cả macOS và Linux)\nfind var/cache/datlich -type f | cut -d/ -f1-4 | sort | uniq -c | sort -rn | head -n 1 | awk '{ print $2, $1 }' &gt; ket-qua.txt\n\n# Bước 2: Xoá các tệp .pdf trong thư mục thủ phạm, giữ nguyên thư mục\nfind var/cache/datlich/phieu -type f -name '*.pdf' -delete\n\n# Bước 3: Viết quy tắc phòng ngừa systemd-tmpfiles để tự dọn tệp cũ hơn 7 ngày\ncat &lt;&lt;'EOF' &gt; datlich.conf\n# loại  đường dẫn                 quyền chủ     nhóm    tuổi\nd       /var/cache/datlich/phieu  0750  datlich datlich 7d\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.4 Diagnose an OOM kill and enforce a real RAM ceiling in a systemd unit",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sed",
+        "head",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The clinic API has a report-export endpoint that allocates 300 MB of RAM. Previously <code>datlich.service</code> only set <code>MemoryMax=150M</code>, so memory spilled into swap and slowed down the server; once swap was blocked, the kernel's OOM killer terminated it (<code>status=9/KILL</code>). The kernel log is saved in <code>journal-oom.log</code>.</p><p>Complete two tasks:</p><ol><li>Extract from <code>journal-oom.log</code> the PID killed by the OOM killer (the number right after <code>Killed process</code>) and the <code>constraint</code> value (after <code>constraint=</code>, up to the comma), writing exactly 2 lines to <code>ket-qua.txt</code>:</li></ol><pre>pid=10562\nconstraint=CONSTRAINT_MEMCG</pre><ol><li>Update the <code>[Service]</code> section of <code>datlich.service</code>:<ul><li>Keep <code>User=</code>, <code>WorkingDirectory=</code>, <code>ExecStart=</code>, and <code>MemoryMax=150M</code>.</li><li>Add <code>MemorySwapMax=0</code> so the memory cap does not spill into swap.</li><li>Add <code>MemoryHigh=120M</code> to throttle before hitting the hard limit.</li><li>Change <code>Restart=no</code> to <code>Restart=on-failure</code> so the service recovers automatically after an OOM kill.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>API đặt lịch có endpoint xuất báo cáo ăn tới 300 MB RAM. Trước đó unit <code>datlich.service</code> chỉ đặt <code>MemoryMax=150M</code> nên tiến trình tràn sang swap làm chậm cả máy chủ; sau khi chặn swap, nhân Linux mới kích hoạt OOM killer (<code>status=9/KILL</code>). Log nhân đã được lưu vào <code>journal-oom.log</code>.</p><p>Hãy thực hiện hai việc:</p><ol><li>Đọc <code>journal-oom.log</code>, trích PID tiến trình bị OOM killer giết (số ngay sau <code>Killed process</code>) và giá trị <code>constraint</code> (chuỗi sau <code>constraint=</code>, dừng trước dấu phẩy), ghi vào <code>ket-qua.txt</code> gồm đúng 2 dòng:</li></ol><pre>pid=10562\nconstraint=CONSTRAINT_MEMCG</pre><ol><li>Sửa tệp <code>datlich.service</code> trong mục <code>[Service]</code>:<ul><li>Giữ nguyên <code>User=</code>, <code>WorkingDirectory=</code>, <code>ExecStart=</code>, và <code>MemoryMax=150M</code>.</li><li>Thêm <code>MemorySwapMax=0</code> để trần RAM là trần thật, không tràn sang swap.</li><li>Thêm <code>MemoryHigh=120M</code> để hãm tải trước khi bị giết.</li><li>Đổi <code>Restart=no</code> thành <code>Restart=on-failure</code> để dịch vụ tự hồi phục sau OOM kill.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Find the killed PID and the recorded constraint.|||Trong `journal-oom.log`, dùng `awk` tìm từ `process` để in từ ngay sau nó, và `sed -n 's/.*constraint=\\([^,]*\\).*/\\1/p'` để lấy tên constraint trước dấu phẩy.",
+        "Place the memory settings and restart policy inside Service.|||Khi sửa `datlich.service`, ghi ra tệp tạm rồi `mv` thay cho `sed -i`, và bảo đảm cả 4 dòng `MemoryHigh=120M`, `MemoryMax=150M`, `MemorySwapMax=0`, `Restart=on-failure` đều nằm bên dưới `[Service]` (trước `[Install]`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-164-diagnose-an-oom-kill-and-enforce-a-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > journal-oom.log\nclinic-vps systemd[1]: datlich.service: A process of this unit has been killed by the OOM killer.\nclinic-vps systemd[1]: datlich.service: Main process exited, code=killed, status=9/KILL\nclinic-vps systemd[1]: datlich.service: Failed with result 'oom-kill'.\nMemory cgroup out of memory: Killed process 10562 (python3) total-vm:408772kB, anon-rss:153096kB, file-rss:10504kB\noom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=90cf60a59708\nEOF\n\ncat <<'EOF' > datlich.service\n[Unit]\nDescription=Dat lich phong kham (API)\nAfter=network.target\n\n[Service]\nUser=datlich\nWorkingDirectory=/opt/datlich\nExecStart=/usr/bin/python3 /opt/datlich/app.py\nRestart=no\nMemoryMax=150M\n\n[Install]\nWantedBy=multi-user.target\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-164-diagnose-an-oom-kill-and-enforce-a-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -u\nif [ ! -f ket-qua.txt ]; then\n  echo \"Thiếu tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(printf 'pid=10562\\nconstraint=CONSTRAINT_MEMCG')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa đúng định dạng pid=<PID> và constraint=<CONSTRAINT>.\"\n  exit 1\nfi\nif [ ! -f datlich.service ]; then\n  echo \"Thiếu tệp datlich.service.\"\n  exit 1\nfi\nsvc=$(awk '/^\\[Service\\]/{f=1; next} /^\\[/{f=0} f' datlich.service)\nif ! printf '%s\\n' \"$svc\" | grep -qxF 'MemoryMax=150M'; then\n  echo \"Thiếu hoặc sửa sai dòng MemoryMax=150M trong mục [Service].\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$svc\" | grep -qxF 'MemorySwapMax=0'; then\n  echo \"Thiếu dòng MemorySwapMax=0 trong mục [Service] để chặn tràn sang swap.\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$svc\" | grep -qxF 'MemoryHigh=120M'; then\n  echo \"Thiếu dòng MemoryHigh=120M trong mục [Service].\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$svc\" | grep -qxF 'Restart=on-failure'; then\n  echo \"Chưa đổi sang Restart=on-failure trong mục [Service].\"\n  exit 1\nfi\nif printf '%s\\n' \"$svc\" | grep -qxF 'Restart=no'; then\n  echo \"Vẫn còn dòng Restart=no trong mục [Service].\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$svc\" | grep -qxF 'ExecStart=/usr/bin/python3 /opt/datlich/app.py'; then\n  echo \"Dòng ExecStart trong mục [Service] bị mất hoặc bị sửa sai.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Trích PID bị OOM killer giết và giá trị constraint từ log nhân\npid=$(awk '/Killed process/ { for (i = 1; i <= NF; i++) if ($i == \"process\") { print $(i+1); exit } }' journal-oom.log)\nconstraint=$(sed -n 's/.*constraint=\\([^,]*\\).*/\\1/p' journal-oom.log | head -n 1)\nprintf 'pid=%s\\nconstraint=%s\\n' \"$pid\" \"$constraint\" > ket-qua.txt\n\n# Cập nhật mục [Service] trong datlich.service qua tệp tạm\nawk '\n  /^Restart=/ { print \"Restart=on-failure\"; next }\n  /^MemoryMax=/ {\n    print \"MemoryHigh=120M\"\n    print $0\n    print \"MemorySwapMax=0\"\n    next\n  }\n  { print }\n' datlich.service > datlich.service.tmp && mv datlich.service.tmp datlich.service\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The kernel log identifies the event. A memory ceiling constrains the service, while the high threshold initiates pressure handling earlier.</p><pre>pid=$(awk '/Killed process/ { for (i = 1; i &lt;= NF; i++) if ($i == \"process\") { print $(i+1); exit } }' journal-oom.log)\nconstraint=$(sed -n 's/.*constraint=\\([^,]*\\).*/\\1/p' journal-oom.log | head -n 1)\nprintf 'pid=%s\\nconstraint=%s\\n' \"$pid\" \"$constraint\" &gt; ket-qua.txt\n\nawk '\n  /^Restart=/ { print \"Restart=on-failure\"; next }\n  /^MemoryMax=/ {\n    print \"MemoryHigh=120M\"\n    print $0\n    print \"MemorySwapMax=0\"\n    next\n  }\n  { print }\n' datlich.service &gt; datlich.service.tmp &amp;&amp; mv datlich.service.tmp datlich.service</pre>",
+      "solutionExplanationHtmlVi": "<p><code>CONSTRAINT_MEMCG</code> cho biết tiến trình đụng trần của riêng cgroup bộ nhớ (chứ không phải cạn RAM toàn máy). Trên máy có swap, chỉ đặt <code>MemoryMax=</code> sẽ không chặn được tiến trình đẩy dữ liệu sang swap; phải đi kèm <code>MemorySwapMax=0</code> mới tạo trần thật, cùng <code>MemoryHigh=</code> để hãm sớm và <code>Restart=on-failure</code> để systemd tự dựng lại dịch vụ sau <code>status=9/KILL</code>.</p><pre># Trích PID bị OOM killer giết và giá trị constraint từ log nhân\npid=$(awk '/Killed process/ { for (i = 1; i &lt;= NF; i++) if ($i == \"process\") { print $(i+1); exit } }' journal-oom.log)\nconstraint=$(sed -n 's/.*constraint=\\([^,]*\\).*/\\1/p' journal-oom.log | head -n 1)\nprintf 'pid=%s\\nconstraint=%s\\n' \"$pid\" \"$constraint\" &gt; ket-qua.txt\n\n# Cập nhật mục [Service] trong datlich.service qua tệp tạm\nawk '\n  /^Restart=/ { print \"Restart=on-failure\"; next }\n  /^MemoryMax=/ {\n    print \"MemoryHigh=120M\"\n    print $0\n    print \"MemorySwapMax=0\"\n    next\n  }\n  { print }\n' datlich.service &gt; datlich.service.tmp &amp;&amp; mv datlich.service.tmp datlich.service</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.4 Fix a timezone-shifted cron job and migrate to a systemd timer",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "date",
+        "command substitution",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The server clock is set to <code>UTC</code>. A teammate created <code>cron.d/bao-cao</code> with <code>CRON_TZ=Asia/Ho_Chi_Minh</code> and <code>30 7 * * *</code> intending to run the morning report at <code>07:30</code> Vietnam time (<code>UTC+7</code>). Debian/Ubuntu's default cron ignores <code>CRON_TZ</code>, so the job ran at <code>14:30</code> Vietnam time; moreover, the unescaped <code>%</code> in <code>date +%F</code> breaks the crontab command.</p><p>Complete 2 steps:</p><ol><li>Fix <code>cron.d/bao-cao</code>:<ul><li>Remove the <code>CRON_TZ=Asia/Ho_Chi_Minh</code> line.</li><li>Change the schedule to the <code>UTC</code> time matching <code>07:30</code> Vietnam time (<code>UTC+7</code>).</li><li>Escape <code>%</code> in <code>date +%F</code> as <code>date +\\%F</code> (keeping user <code>datlich</code> and the rest of the command).</li></ul></li><li>Create <code>bao-cao.timer</code> (the preferred approach with explicit timezone) containing <code>[Unit]</code>, <code>[Timer]</code>, and <code>[Install]</code> sections where:<ul><li><code>[Timer]</code> contains <code>OnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh</code> and <code>Persistent=true</code>.</li><li><code>[Install]</code> contains <code>WantedBy=timers.target</code>.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ đặt múi giờ <code>UTC</code>. Một bạn trong nhóm tạo <code>cron.d/bao-cao</code> với <code>CRON_TZ=Asia/Ho_Chi_Minh</code> và lịch <code>30 7 * * *</code> để chạy báo cáo lúc <code>07:30</code> giờ Việt Nam (<code>UTC+7</code>). Trên Ubuntu/Debian, cron mặc định bỏ qua <code>CRON_TZ</code> khiến báo cáo chạy vào <code>14:30</code> giờ Việt Nam; ngoài ra lệnh <code>date +%F</code> chưa thoát dấu <code>%</code> nên crontab cắt cụt lệnh.</p><p>Hãy thực hiện 2 bước:</p><ol><li>Sửa <code>cron.d/bao-cao</code>:<ul><li>Xoá dòng <code>CRON_TZ=Asia/Ho_Chi_Minh</code>.</li><li>Đổi lịch chạy sang giờ <code>UTC</code> tương ứng với <code>07:30</code> giờ Việt Nam (<code>UTC+7</code>).</li><li>Thoát dấu <code>%</code> trong <code>date +%F</code> thành <code>date +\\%F</code> (giữ nguyên người dùng <code>datlich</code> và phần còn lại của lệnh).</li></ul></li><li>Tạo tệp <code>bao-cao.timer</code> (cách khuyến nghị vì ghi rõ múi giờ) gồm đủ 3 mục <code>[Unit]</code>, <code>[Timer]</code>, <code>[Install]</code>, trong đó:<ul><li><code>[Timer]</code> có <code>OnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh</code> và <code>Persistent=true</code>.</li><li><code>[Install]</code> có <code>WantedBy=timers.target</code>.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Check the server time zone and escape cron percent signs.|||07:30 giờ Việt Nam (`UTC+7`) trừ 7 giờ là `00:30` UTC, nên 5 trường thời gian trong crontab là `30 0 * * *`.",
+        "Use an explicit Vietnam time zone and persistence in the timer.|||Trong crontab, ký tự `%` bị hiểu là xuống dòng trừ khi viết `\\%`. Trong `bao-cao.timer`, đặt `OnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh` và `Persistent=true` ngay dưới `[Timer]`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-164-fix-a-timezone-shifted-cron-job-and.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p cron.d\ncat <<'EOF' > cron.d/bao-cao\nCRON_TZ=Asia/Ho_Chi_Minh\n30 7 * * * datlich /opt/datlich/ops/bao-cao.sh \"$(date +%F)\" >> /var/log/datlich/bao-cao.log\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-164-fix-a-timezone-shifted-cron-job-and.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -u\nif [ ! -f cron.d/bao-cao ]; then\n  echo \"Thiếu tệp cron.d/bao-cao.\"\n  exit 1\nfi\nif grep -q 'CRON_TZ' cron.d/bao-cao; then\n  echo \"Cần xoá dòng CRON_TZ trong cron.d/bao-cao vì cron mặc định trên Debian/Ubuntu bỏ qua biến này.\"\n  exit 1\nfi\ncron_line=$(grep -v '^[[:space:]]*#' cron.d/bao-cao | grep -v '^[[:space:]]*$' | head -n 1)\nif ! printf '%s\\n' \"$cron_line\" | grep -qE '^30[[:space:]]+00?[[:space:]]+\\*[[:space:]]+\\*[[:space:]]+\\*[[:space:]]+datlich[[:space:]]+'; then\n  echo \"Lịch chạy trong cron.d/bao-cao chưa đổi đúng sang giờ UTC tương ứng 07:30 giờ Việt Nam.\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$cron_line\" | grep -qF 'date +\\%F'; then\n  echo \"Chưa thoát ký tự % thành \\\\% trong lệnh date của cron.d/bao-cao.\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$cron_line\" | grep -qF '/opt/datlich/ops/bao-cao.sh'; then\n  echo \"Lệnh gọi /opt/datlich/ops/bao-cao.sh trong cron.d/bao-cao bị mất hoặc sửa sai.\"\n  exit 1\nfi\nif [ ! -f bao-cao.timer ]; then\n  echo \"Thiếu tệp bao-cao.timer.\"\n  exit 1\nfi\nif ! grep -qxF '[Unit]' bao-cao.timer; then\n  echo \"Thiếu mục [Unit] trong bao-cao.timer.\"\n  exit 1\nfi\ntimer_sec=$(awk '/^\\[Timer\\]/{f=1; next} /^\\[/{f=0} f' bao-cao.timer)\ninstall_sec=$(awk '/^\\[Install\\]/{f=1; next} /^\\[/{f=0} f' bao-cao.timer)\nif ! printf '%s\\n' \"$timer_sec\" | grep -qxF 'OnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh'; then\n  echo \"Thiếu hoặc sai dòng OnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh trong mục [Timer].\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$timer_sec\" | grep -qxF 'Persistent=true'; then\n  echo \"Thiếu dòng Persistent=true trong mục [Timer].\"\n  exit 1\nfi\nif ! printf '%s\\n' \"$install_sec\" | grep -qxF 'WantedBy=timers.target'; then\n  echo \"Thiếu dòng WantedBy=timers.target trong mục [Install].\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Sửa cron.d/bao-cao: bỏ CRON_TZ, quy đổi 07:30 VN -> 00:30 UTC, thoát % thành \\%\ncat <<'EOF' > cron.d/bao-cao\n# 07:30 giờ Việt Nam (UTC+7) = 00:30 UTC\n30 0 * * * datlich /opt/datlich/ops/bao-cao.sh \"$(date +\\%F)\" >> /var/log/datlich/bao-cao.log\nEOF\n\n# Tạo systemd timer ghi rõ múi giờ ngay trong OnCalendar\ncat <<'EOF' > bao-cao.timer\n[Unit]\nDescription=Bao cao buoi sang datlich\n\n[Timer]\nOnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh\nPersistent=true\n\n[Install]\nWantedBy=timers.target\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The cron schedule uses server time. The calendar timer expresses the intended local time directly and can catch a missed run.</p><pre>cat &lt;&lt;'EOF' &gt; cron.d/bao-cao\n30 0 * * * datlich /opt/datlich/ops/bao-cao.sh \"$(date +\\%F)\" &gt;&gt; /var/log/datlich/bao-cao.log\nEOF\n\ncat &lt;&lt;'EOF' &gt; bao-cao.timer\n[Unit]\nDescription=Bao cao buoi sang datlich\n\n[Timer]\nOnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh\nPersistent=true\n\n[Install]\nWantedBy=timers.target\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>CRON_TZ=</code> là tính năng của <code>cronie</code> (Fedora/RHEL), còn <code>vixie cron</code> trên Debian/Ubuntu coi nó như biến môi trường thường và vẫn chạy theo giờ hệ thống (UTC). Trong crontab, dấu <code>%</code> có nghĩa đặc biệt nên phải viết <code>\\%</code>. Cách bền vững nhất là dùng systemd timer với <code>OnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh</code> và kiểm trước bằng <code>systemd-analyze calendar</code>.</p><pre># Sửa cron.d/bao-cao: bỏ CRON_TZ, quy đổi 07:30 VN -&gt; 00:30 UTC, thoát % thành \\%\ncat &lt;&lt;'EOF' &gt; cron.d/bao-cao\n# 07:30 giờ Việt Nam (UTC+7) = 00:30 UTC\n30 0 * * * datlich /opt/datlich/ops/bao-cao.sh \"$(date +\\%F)\" &gt;&gt; /var/log/datlich/bao-cao.log\nEOF\n\n# Tạo systemd timer ghi rõ múi giờ ngay trong OnCalendar\ncat &lt;&lt;'EOF' &gt; bao-cao.timer\n[Unit]\nDescription=Bao cao buoi sang datlich\n\n[Timer]\nOnCalendar=*-*-* 07:30:00 Asia/Ho_Chi_Minh\nPersistent=true\n\n[Install]\nWantedBy=timers.target\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 16.4 Grouping cache paths",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "cut",
+        "uniq",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'cache/phieu/1.pdf\\ncache/anh/a.jpg\\ncache/phieu/2.pdf\\ncache/phieu/3.pdf\\n' &gt; ds.txt\ncut -d/ -f1-2 ds.txt | uniq -c | awk '{ print $2, $1 }'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'cache/phieu/1.pdf\\ncache/anh/a.jpg\\ncache/phieu/2.pdf\\ncache/phieu/3.pdf\\n' &gt; ds.txt\ncut -d/ -f1-2 ds.txt | uniq -c | awk '{ print $2, $1 }'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 16.4 Grouping cache paths\n\nAnswer in the answer panel (no code needed).\n\n1. While hunting for the directory with the most small files (Incident 2), someone runs cut piped to uniq -c but forgets sort in between. What is printed?Khi tìm thư mục chứa nhiều tệp nhỏ (Sự cố 2), một bạn gõ chuỗi cut và uniq -c nhưng quên bước sort ở giữa. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ncache/phieu 1\ncache/anh 1\ncache/phieu 2\n\nThe count groups consecutive directory names. The intervening image path separates two runs of the same directory.\n\n`cut -d/ -f1-2` lấy hai phần đầu (`cache/phieu`, `cache/anh`, `cache/phieu`, `cache/phieu`). Vì `uniq -c` chỉ gộp các dòng giống nhau **đứng liền kề**, quên `sort` trước khiến `cache/phieu` bị tách thành hai nhóm (`1` ở trên và `2` ở dưới) thay vì gộp thành `3`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>cache/phieu 1\ncache/anh 1\ncache/phieu 2</pre><p>The count groups consecutive directory names. The intervening image path separates two runs of the same directory.</p>",
+      "solutionExplanationHtmlVi": "<pre>cache/phieu 1\ncache/anh 1\ncache/phieu 2</pre><p><code>cut -d/ -f1-2</code> lấy hai phần đầu (<code>cache/phieu</code>, <code>cache/anh</code>, <code>cache/phieu</code>, <code>cache/phieu</code>). Vì <code>uniq -c</code> chỉ gộp các dòng giống nhau <b>đứng liền kề</b>, quên <code>sort</code> trước khiến <code>cache/phieu</code> bị tách thành hai nhóm (<code>1</code> ở trên và <code>2</code> ở dưới) thay vì gộp thành <code>3</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>While hunting for the directory with the most small files (Incident 2), someone runs <code>cut</code> piped to <code>uniq -c</code> but <b>forgets <code>sort</code></b> in between. What is printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi tìm thư mục chứa nhiều tệp nhỏ (Sự cố 2), một bạn gõ chuỗi <code>cut</code> và <code>uniq -c</code> nhưng <b>quên bước <code>sort</code></b> ở giữa. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>phieu 1\nanh 1\nphieu 2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>cache/phieu 3\ncache/anh 1</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>cache/anh 1\ncache/phieu 3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>cache/phieu 1\ncache/anh 1\ncache/phieu 2</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The count groups consecutive directory names. The intervening image path separates two runs of the same directory.</p><p><i>VI: <code>cut -d/ -f1-2</code> lấy hai phần đầu (<code>cache/phieu</code>, <code>cache/anh</code>, <code>cache/phieu</code>, <code>cache/phieu</code>). Vì <code>uniq -c</code> chỉ gộp các dòng giống nhau <b>đứng liền kề</b>, quên <code>sort</code> trước khiến <code>cache/phieu</code> bị tách thành hai nhóm (<code>1</code> ở trên và <code>2</code> ở dưới) thay vì gộp thành <code>3</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 16.4 Write a triage script for six classic first-week production incidents",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-16-4-su-co-tuan-dau"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>After the first week on call for the clinic server, your team wants a triage script <code>bai.sh</code> run as <code>bash bai.sh &lt;incident_dir&gt;</code> against a snapshot directory (containing saved outputs of <code>lsof</code>, <code>df -i</code>, <code>journalctl</code>, <code>ss</code>, <code>namei -l</code>, and an <code>ops/</code> directory). A sample <code>mau-su-co</code> directory is provided for testing.</p><p>Write <code>bai.sh</code> taking 1 argument <code>&lt;incident_dir&gt;</code> (which may contain spaces):</p><ul><li>If the argument is missing or not an existing directory: print an error message to <code>stderr</code> and exit non-zero.</li><li>Otherwise, check the 6 signals below in <b>this exact order</b> (skip any missing or empty file/directory without failing) and print findings to <code>stdout</code>:<ol><li><code>lsof.txt</code>: if any non-header line has column 8 (<code>NLINK</code>) equal to <code>0</code>, print <code>DELETED_OPEN &lt;PID&gt;</code> using column 2 of the first matching line.</li><li><code>df-i.txt</code>: if any line has column 5 (<code>IUse%</code>) equal to <code>100%</code>, print <code>INODE_FULL &lt;MOUNT&gt;</code> using column 6 of the first matching line.</li><li><code>journal.log</code>: if it contains <code>oom-kill</code> or <code>status=9/KILL</code>, print <code>OOM_KILL</code>.</li><li><code>journal.log</code> &amp; <code>ss.txt</code>: if <code>journal.log</code> contains <code>Errno 98</code> or <code>Address already in use</code>, extract the first numeric PID after <code>pid=</code> in <code>ss.txt</code> (or <code>unknown</code> if unavailable) and print <code>PORT_IN_USE &lt;PID&gt;</code>.</li><li><code>journal.log</code> &amp; <code>namei.txt</code>: if <code>journal.log</code> contains <code>readonly database</code>, <b>or</b> <code>namei.txt</code> is non-empty and its last line has column 2 (owner) different from <code>datlich</code>, print <code>DB_READONLY</code>.</li><li><code>ops/*.sh</code>: for each <code>*.sh</code> file in <code>&lt;incident_dir&gt;/ops</code> containing <code>\\r</code> (in alphabetical order), print <code>CRLF_SCRIPT &lt;filename&gt;</code> (basename only).</li></ol></li><li>If none of the 6 signals matched, print a single line <code>OK</code>.</li><li>Always exit <code>0</code> for any valid input directory (whether issues were found or <code>OK</code>).</li></ul><p>Example output for <code>bash bai.sh mau-su-co</code>:</p><pre>DELETED_OPEN 3775\nINODE_FULL /var/cache/datlich\nOOM_KILL\nPORT_IN_USE 4020\nDB_READONLY\nCRLF_SCRIPT giam-sat.sh</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Sau tuần đầu trực vận hành cho hệ thống đặt lịch, nhóm cần script <code>bai.sh</code> để khi nhận cảnh báo, trực ban chạy <code>bash bai.sh &lt;thu_muc_su_co&gt;</code> trên thư mục chứa ảnh chụp hiện trường (gồm đầu ra của <code>lsof</code>, <code>df -i</code>, <code>journalctl</code>, <code>ss</code>, <code>namei -l</code>, và thư mục <code>ops/</code>). Trong thư mục hiện tại có sẵn <code>mau-su-co</code> để bạn tự thử.</p><p>Hãy viết <code>bai.sh</code> nhận 1 tham số là đường dẫn <code>&lt;thu_muc_su_co&gt;</code> (có thể chứa dấu cách):</p><ul><li>Nếu thiếu tham số hoặc đường dẫn không phải thư mục tồn tại: in thông báo lỗi ra <code>stderr</code> và thoát mã khác <code>0</code>.</li><li>Nếu thư mục hợp lệ, kiểm tra lần lượt 6 dấu hiệu dưới đây (tệp/thư mục nào không có hoặc rỗng thì bỏ qua, không báo lỗi) và in ra <code>stdout</code> theo <b>đúng thứ tự</b>:<ol><li><code>lsof.txt</code>: nếu có dòng (bỏ tiêu đề) mà cột 8 (<code>NLINK</code>) bằng <code>0</code>, in <code>DELETED_OPEN &lt;PID&gt;</code> với <code>&lt;PID&gt;</code> là cột 2 của dòng khớp đầu tiên.</li><li><code>df-i.txt</code>: nếu có dòng mà cột 5 (<code>IUse%</code>) bằng <code>100%</code>, in <code>INODE_FULL &lt;MOUNT&gt;</code> với <code>&lt;MOUNT&gt;</code> là cột 6 của dòng khớp đầu tiên.</li><li><code>journal.log</code>: nếu chứa <code>oom-kill</code> hoặc <code>status=9/KILL</code>, in <code>OOM_KILL</code>.</li><li><code>journal.log</code> &amp; <code>ss.txt</code>: nếu <code>journal.log</code> chứa <code>Errno 98</code> hoặc <code>Address already in use</code>, tìm số PID đầu tiên sau <code>pid=</code> trong <code>ss.txt</code> (nếu không có thì dùng <code>unknown</code>), rồi in <code>PORT_IN_USE &lt;PID&gt;</code>.</li><li><code>journal.log</code> &amp; <code>namei.txt</code>: nếu <code>journal.log</code> chứa <code>readonly database</code>, <b>hoặc</b> <code>namei.txt</code> khác rỗng và dòng cuối có cột 2 (chủ sở hữu) khác <code>datlich</code>, in <code>DB_READONLY</code>.</li><li><code>ops/*.sh</code>: với mỗi tệp <code>*.sh</code> trong <code>&lt;thu_muc_su_co&gt;/ops</code> chứa ký tự <code>\\r</code> (theo thứ tự bảng chữ cái), in <code>CRLF_SCRIPT &lt;ten_tep&gt;</code> (chỉ tên tệp, không gồm đường dẫn).</li></ol></li><li>Nếu không phát hiện dấu hiệu nào trong 6 mục trên, in đúng một dòng <code>OK</code>.</li><li>Khi thư mục đầu vào hợp lệ, luôn thoát <code>0</code> (dù phát hiện lỗi hay <code>OK</code>).</li></ul><p>Ví dụ kết quả khi chạy <code>bash bai.sh mau-su-co</code>:</p><pre>DELETED_OPEN 3775\nINODE_FULL /var/cache/datlich\nOOM_KILL\nPORT_IN_USE 4020\nDB_READONLY\nCRLF_SCRIPT giam-sat.sh</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect each incident file independently.|||Luôn bọc dấu nháy kép quanh `\"$1\"`, `\"$dir\"`, `\"$f\"` và dùng `[ -s \"$dir/...\" ]` để kiểm tệp tồn tại và khác rỗng. Dùng biến cờ `found=0` (đổi sang `1` mỗi khi phát hiện lỗi) để cuối script in `OK` khi `found` vẫn bằng `0`.",
+        "Extract the PID portably and skip unmatched script patterns.|||Để trích PID từ `ss.txt` tương thích cả BSD và GNU `sed`, dùng `sed -n 's/.*pid=\\([0-9][0-9]*\\).*/\\1/p'`. Với vòng lặp `for f in \"$dir/ops\"/*.sh`, thêm `[ -f \"$f\" ] || continue` để tránh lỗi khi thư mục `ops` không có tệp `.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-164-write-a-triage-script-for-six-class.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p mau-su-co/ops\ncat <<'EOF' > mau-su-co/lsof.txt\nCOMMAND  PID    USER   FD   TYPE DEVICE SIZE/OFF NLINK NODE NAME\npython3 3636 datlich    3w   REG   0,59      456     1    4 /var/log/datlich/access.log\npython3 3775 datlich    3w   REG   0,59 41918464     0    9 /var/log/datlich/nhac-lich-debug.log (deleted)\nEOF\ncat <<'EOF' > mau-su-co/df-i.txt\nFilesystem     Inodes IUsed IFree IUse% Mounted on\ntmpfs            2000  2000     0  100% /var/cache/datlich\nEOF\ncat <<'EOF' > mau-su-co/journal.log\ndatlich.service: Main process exited, code=killed, status=9/KILL\nOSError: [Errno 98] Address already in use\nsqlite3.OperationalError: attempt to write a readonly database\nEOF\ncat <<'EOF' > mau-su-co/ss.txt\nState  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\nLISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:((\"python3\",pid=4020,fd=3))\nEOF\ncat <<'EOF' > mau-su-co/namei.txt\nf: /var/lib/datlich/datlich.db\ndrwxr-x--- datlich datlich datlich\n-rw-r--r-- root    root    datlich.db\nEOF\nprintf '#!/usr/bin/env bash\\r\\necho ok\\r\\n' > mau-su-co/ops/giam-sat.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-164-write-a-triage-script-for-six-class.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\n#!/usr/bin/env bash\nset -u\nif [ ! -f bai.sh ]; then\n  echo \"Thiếu tệp bai.sh.\"\n  exit 1\nfi\n\ntmpbase=$(mktemp -d ./kiem-bai6.XXXXXX)\ntrap 'rm -rf \"$tmpbase\"' EXIT\n\n# Ca 1: Thiếu tham số phải thoát khác 0\nif bash bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số đầu vào, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\n\n# Ca 2: Thư mục không tồn tại phải thoát khác 0\nif bash bai.sh \"$tmpbase/khong-ton-tai\" >/dev/null 2>&1; then\n  echo \"Khi đường dẫn không phải thư mục tồn tại, bai.sh phải thoát mã khác 0.\"\n  exit 1\nfi\n\n# Ca 3: Bộ dữ liệu đủ 6 sự cố\nc3=\"$tmpbase/su-co-day-du\"\nmkdir -p \"$c3/ops\"\ncat <<'EOF' > \"$c3/lsof.txt\"\nCOMMAND  PID    USER   FD   TYPE DEVICE SIZE/OFF NLINK NODE NAME\npython3 3636 datlich    3w   REG   0,59      456     1    4 /var/log/datlich/access.log\npython3 3775 datlich    3w   REG   0,59 41918464     0    9 /var/log/datlich/nhac-lich-debug.log (deleted)\nEOF\ncat <<'EOF' > \"$c3/df-i.txt\"\nFilesystem     Inodes IUsed IFree IUse% Mounted on\n/dev/vda1      500000 40000 460000  8% /\ntmpfs            2000  2000      0 100% /var/cache/datlich\nEOF\ncat <<'EOF' > \"$c3/journal.log\"\ndatlich.service: Failed with result 'oom-kill'.\nOSError: [Errno 98] Address already in use\nsqlite3.OperationalError: attempt to write a readonly database\nEOF\ncat <<'EOF' > \"$c3/ss.txt\"\nState  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\nLISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:((\"python3\",pid=4020,fd=3))\nEOF\nprintf '#!/usr/bin/env bash\\r\\necho ok\\r\\n' > \"$c3/ops/giam-sat.sh\"\nprintf '#!/usr/bin/env bash\\necho ok\\n' > \"$c3/ops/sach.sh\"\n\nout3=$(bash bai.sh \"$c3\" 2>/dev/null)\nrc3=$?\nexp3=$(printf 'DELETED_OPEN 3775\\nINODE_FULL /var/cache/datlich\\nOOM_KILL\\nPORT_IN_USE 4020\\nDB_READONLY\\nCRLF_SCRIPT giam-sat.sh')\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Kết quả chẩn đoán trên bộ dữ liệu đủ 6 sự cố chưa đúng định dạng hoặc thứ tự.\"\n  exit 1\nfi\n\n# Ca 4 (ca khó): Tên thư mục có dấu cách, tệp rỗng, không có sự cố -> phải in OK\nc4=\"$tmpbase/he thong sach\"\nmkdir -p \"$c4/ops\"\n: > \"$c4/lsof.txt\"\n: > \"$c4/journal.log\"\ncat <<'EOF' > \"$c4/df-i.txt\"\nFilesystem     Inodes IUsed IFree IUse% Mounted on\ntmpfs            2000    12  1988    1% /var/cache/datlich\nEOF\ncat <<'EOF' > \"$c4/namei.txt\"\nf: /var/lib/datlich/datlich.db\ndrwxr-x--- datlich datlich datlich\n-rw-r----- datlich datlich datlich.db\nEOF\nprintf '#!/usr/bin/env bash\\necho ok\\n' > \"$c4/ops/giam-sat.sh\"\n\nout4=$(bash bai.sh \"$c4\" 2>/dev/null)\nrc4=$?\nif [ \"$rc4\" -ne 0 ] || [ \"$out4\" != \"OK\" ]; then\n  echo \"Khi thư mục có dấu cách, chứa tệp rỗng và hệ thống bình thường, bai.sh phải thoát 0 và in đúng OK.\"\n  exit 1\nfi\n\n# Ca 5 (ca khó): Tên thư mục và script có dấu cách, thiếu ss.txt, DB_READONLY chỉ có trong namei.txt\nc5=\"$tmpbase/su co dac biet\"\nmkdir -p \"$c5/ops\"\ncat <<'EOF' > \"$c5/journal.log\"\nOSError: [Errno 98] Address already in use\nEOF\ncat <<'EOF' > \"$c5/namei.txt\"\nf: /var/lib/datlich/datlich.db\ndrwxr-x--- datlich datlich datlich\n-rw-r--r-- root    root    datlich.db\nEOF\nprintf '#!/usr/bin/env bash\\r\\necho crlf\\r\\n' > \"$c5/ops/kiem tra.sh\"\n\nout5=$(bash bai.sh \"$c5\" 2>/dev/null)\nrc5=$?\nexp5=$(printf 'PORT_IN_USE unknown\\nDB_READONLY\\nCRLF_SCRIPT kiem tra.sh')\nif [ \"$rc5\" -ne 0 ] || [ \"$out5\" != \"$exp5\" ]; then\n  echo \"Chưa xử lý đúng ca khó (tên có dấu cách, thiếu ss.txt hoặc chỉ có namei.txt sai chủ sở hữu).\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -u\n\n# Kiểm tra tham số đầu vào\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 <thu_muc_su_co>\" >&2\n  exit 1\nfi\n\ndir=$1\nfound=0\n\n# 1. Tệp đã xoá nhưng vẫn còn tiến trình mở (NLINK == 0)\nif [ -s \"$dir/lsof.txt\" ]; then\n  pid=$(awk 'NR > 1 && $8 == 0 { print $2; exit }' \"$dir/lsof.txt\")\n  if [ -n \"$pid\" ]; then\n    printf 'DELETED_OPEN %s\\n' \"$pid\"\n    found=1\n  fi\nfi\n\n# 2. Hết inode (IUse% == 100%)\nif [ -s \"$dir/df-i.txt\" ]; then\n  mnt=$(awk 'NR > 1 && $5 == \"100%\" { print $6; exit }' \"$dir/df-i.txt\")\n  if [ -n \"$mnt\" ]; then\n    printf 'INODE_FULL %s\\n' \"$mnt\"\n    found=1\n  fi\nfi\n\n# 3. Bị OOM killer giết\nif [ -s \"$dir/journal.log\" ] && grep -qE 'oom-kill|status=9/KILL' \"$dir/journal.log\"; then\n  printf 'OOM_KILL\\n'\n  found=1\nfi\n\n# 4. Cổng đang bị tiến trình khác chiếm (Errno 98)\nif [ -s \"$dir/journal.log\" ] && grep -qE 'Errno 98|Address already in use' \"$dir/journal.log\"; then\n  port_pid=\"\"\n  if [ -s \"$dir/ss.txt\" ]; then\n    port_pid=$(sed -n 's/.*pid=\\([0-9][0-9]*\\).*/\\1/p' \"$dir/ss.txt\" | head -n 1)\n  fi\n  if [ -z \"$port_pid\" ]; then\n    port_pid=\"unknown\"\n  fi\n  printf 'PORT_IN_USE %s\\n' \"$port_pid\"\n  found=1\nfi\n\n# 5. CSDL chỉ đọc hoặc sai chủ sở hữu trong namei.txt\ndb_ro=0\nif [ -s \"$dir/journal.log\" ] && grep -qF 'readonly database' \"$dir/journal.log\"; then\n  db_ro=1\nelif [ -s \"$dir/namei.txt\" ]; then\n  owner=$(tail -n 1 \"$dir/namei.txt\" | awk '{ print $2 }')\n  if [ -n \"$owner\" ] && [ \"$owner\" != \"datlich\" ]; then\n    db_ro=1\n  fi\nfi\nif [ \"$db_ro\" -eq 1 ]; then\n  printf 'DB_READONLY\\n'\n  found=1\nfi\n\n# 6. Script .sh trong ops/ chứa ký tự CRLF (\\r)\nif [ -d \"$dir/ops\" ]; then\n  for f in \"$dir/ops\"/*.sh; do\n    [ -f \"$f\" ] || continue\n    if grep -q $'\\r' \"$f\"; then\n      printf 'CRLF_SCRIPT %s\\n' \"$(basename \"$f\")\"\n      found=1\n    fi\n  done\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  printf 'OK\\n'\nfi\nexit 0\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A snapshot can contain several unrelated issues. A missing optional script must not stop the remaining checks.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -u\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_su_co&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\nfound=0\n\nif [ -s \"$dir/lsof.txt\" ]; then\n  pid=$(awk 'NR &gt; 1 &amp;&amp; $8 == 0 { print $2; exit }' \"$dir/lsof.txt\")\n  if [ -n \"$pid\" ]; then\n    printf 'DELETED_OPEN %s\\n' \"$pid\"\n    found=1\n  fi\nfi\n\nif [ -s \"$dir/df-i.txt\" ]; then\n  mnt=$(awk 'NR &gt; 1 &amp;&amp; $5 == \"100%\" { print $6; exit }' \"$dir/df-i.txt\")\n  if [ -n \"$mnt\" ]; then\n    printf 'INODE_FULL %s\\n' \"$mnt\"\n    found=1\n  fi\nfi\n\nif [ -s \"$dir/journal.log\" ] &amp;&amp; grep -qE 'oom-kill|status=9/KILL' \"$dir/journal.log\"; then\n  printf 'OOM_KILL\\n'\n  found=1\nfi\n\nif [ -s \"$dir/journal.log\" ] &amp;&amp; grep -qE 'Errno 98|Address already in use' \"$dir/journal.log\"; then\n  port_pid=\"\"\n  if [ -s \"$dir/ss.txt\" ]; then\n    port_pid=$(sed -n 's/.*pid=\\([0-9][0-9]*\\).*/\\1/p' \"$dir/ss.txt\" | head -n 1)\n  fi\n  if [ -z \"$port_pid\" ]; then\n    port_pid=\"unknown\"\n  fi\n  printf 'PORT_IN_USE %s\\n' \"$port_pid\"\n  found=1\nfi\n\ndb_ro=0\nif [ -s \"$dir/journal.log\" ] &amp;&amp; grep -qF 'readonly database' \"$dir/journal.log\"; then\n  db_ro=1\nelif [ -s \"$dir/namei.txt\" ]; then\n  owner=$(tail -n 1 \"$dir/namei.txt\" | awk '{ print $2 }')\n  if [ -n \"$owner\" ] &amp;&amp; [ \"$owner\" != \"datlich\" ]; then\n    db_ro=1\n  fi\nfi\nif [ \"$db_ro\" -eq 1 ]; then\n  printf 'DB_READONLY\\n'\n  found=1\nfi\n\nif [ -d \"$dir/ops\" ]; then\n  for f in \"$dir/ops\"/*.sh; do\n    [ -f \"$f\" ] || continue\n    if grep -q $'\\r' \"$f\"; then\n      printf 'CRLF_SCRIPT %s\\n' \"$(basename \"$f\")\"\n      found=1\n    fi\n  done\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  printf 'OK\\n'\nfi\nexit 0\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script kiểm tra tham số đầu vào trước khi đọc dữ liệu, bọc dấu nháy kép mọi biến đường dẫn để không vỡ với tên có dấu cách, và dùng <code>[ -s ... ]</code> để bỏ qua an toàn các tệp thiếu hoặc rỗng. Nhờ vậy công cụ rà được cả 6 dấu hiệu kinh điển (tệp đã xoá còn mở, cạn inode, OOM kill, chiếm cổng <code>Errno 98</code>, sai chủ tệp CSDL qua <code>namei -l</code>, và script dính CRLF) trước khi bạn đụng vào dịch vụ đang chạy.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -u\n\n# Kiểm tra tham số đầu vào\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_su_co&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\nfound=0\n\n# 1. Tệp đã xoá nhưng vẫn còn tiến trình mở (NLINK == 0)\nif [ -s \"$dir/lsof.txt\" ]; then\n  pid=$(awk 'NR &gt; 1 &amp;&amp; $8 == 0 { print $2; exit }' \"$dir/lsof.txt\")\n  if [ -n \"$pid\" ]; then\n    printf 'DELETED_OPEN %s\\n' \"$pid\"\n    found=1\n  fi\nfi\n\n# 2. Hết inode (IUse% == 100%)\nif [ -s \"$dir/df-i.txt\" ]; then\n  mnt=$(awk 'NR &gt; 1 &amp;&amp; $5 == \"100%\" { print $6; exit }' \"$dir/df-i.txt\")\n  if [ -n \"$mnt\" ]; then\n    printf 'INODE_FULL %s\\n' \"$mnt\"\n    found=1\n  fi\nfi\n\n# 3. Bị OOM killer giết\nif [ -s \"$dir/journal.log\" ] &amp;&amp; grep -qE 'oom-kill|status=9/KILL' \"$dir/journal.log\"; then\n  printf 'OOM_KILL\\n'\n  found=1\nfi\n\n# 4. Cổng đang bị tiến trình khác chiếm (Errno 98)\nif [ -s \"$dir/journal.log\" ] &amp;&amp; grep -qE 'Errno 98|Address already in use' \"$dir/journal.log\"; then\n  port_pid=\"\"\n  if [ -s \"$dir/ss.txt\" ]; then\n    port_pid=$(sed -n 's/.*pid=\\([0-9][0-9]*\\).*/\\1/p' \"$dir/ss.txt\" | head -n 1)\n  fi\n  if [ -z \"$port_pid\" ]; then\n    port_pid=\"unknown\"\n  fi\n  printf 'PORT_IN_USE %s\\n' \"$port_pid\"\n  found=1\nfi\n\n# 5. CSDL chỉ đọc hoặc sai chủ sở hữu trong namei.txt\ndb_ro=0\nif [ -s \"$dir/journal.log\" ] &amp;&amp; grep -qF 'readonly database' \"$dir/journal.log\"; then\n  db_ro=1\nelif [ -s \"$dir/namei.txt\" ]; then\n  owner=$(tail -n 1 \"$dir/namei.txt\" | awk '{ print $2 }')\n  if [ -n \"$owner\" ] &amp;&amp; [ \"$owner\" != \"datlich\" ]; then\n    db_ro=1\n  fi\nfi\nif [ \"$db_ro\" -eq 1 ]; then\n  printf 'DB_READONLY\\n'\n  found=1\nfi\n\n# 6. Script .sh trong ops/ chứa ký tự CRLF (\\r)\nif [ -d \"$dir/ops\" ]; then\n  for f in \"$dir/ops\"/*.sh; do\n    [ -f \"$f\" ] || continue\n    if grep -q $'\\r' \"$f\"; then\n      printf 'CRLF_SCRIPT %s\\n' \"$(basename \"$f\")\"\n      found=1\n    fi\n  done\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  printf 'OK\\n'\nfi\nexit 0\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

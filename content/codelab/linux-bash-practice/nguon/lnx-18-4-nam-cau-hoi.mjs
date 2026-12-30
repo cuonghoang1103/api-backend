@@ -91,4 +91,7 @@ function surprises(before, after, asked) {
   ],
 });
 
-export default doiDau({ slug: 'lnx-18-4-nam-cau-hoi', ten: '18.4 Five questions before you say yes', khoa: KHOA, baiHoc: 'lnx-18-4-nam-cau-hoi', de: [E1, E2] });
+const moduleCu = doiDau({ slug: 'lnx-18-4-nam-cau-hoi', ten: '18.4 Five questions before you say yes', khoa: KHOA, baiHoc: 'lnx-18-4-nam-cau-hoi', de: [E1, E2] });
+
+import { themLuyen } from "./_tu-luyen.mjs";
+export default themLuyen("lnx-18-4-nam-cau-hoi", moduleCu);

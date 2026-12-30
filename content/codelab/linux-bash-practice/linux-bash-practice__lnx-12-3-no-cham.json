@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-12-3-no-cham",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-12-3-no-cham"
+  },
+  "exercises": [
+    {
+      "title": "Linux 12.3 NUL-separated arguments",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "tr",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'python3\\000/srv/app.py\\000--workers\\0004\\000' | tr -d '\\000'\nprintf '\\n'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'python3\\000/srv/app.py\\000--workers\\0004\\000' | tr -d '\\000'\nprintf '\\n'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.3 NUL-separated arguments\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet (simulating reading /proc/<PID>/cmdline with tr -d by mistake) print?Đoạn lệnh sau (mô phỏng đọc /proc/<PID>/cmdline nhưng dùng nhầm tr -d) sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\npython3/srv/app.py--workers4\n\nDeleting separators joins the arguments into one string. Replacing them with spaces would keep the boundaries visible.\n\nCờ `-d` của `tr` là **xoá bỏ** (delete) các byte NUL (`\\000`) chứ không thay bằng dấu cách, nên toàn bộ tham số của lệnh bị dính liền thành `python3/srv/app.py--workers4`. Muốn tách tham số đúng khi đọc `/proc/<PID>/cmdline`, phải dùng `tr '\\000' ' '`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>python3/srv/app.py--workers4</pre><p>Deleting separators joins the arguments into one string. Replacing them with spaces would keep the boundaries visible.</p>",
+      "solutionExplanationHtmlVi": "<pre>python3/srv/app.py--workers4</pre><p>Cờ <code>-d</code> của <code>tr</code> là <b>xoá bỏ</b> (delete) các byte NUL (<code>\\000</code>) chứ không thay bằng dấu cách, nên toàn bộ tham số của lệnh bị dính liền thành <code>python3/srv/app.py--workers4</code>. Muốn tách tham số đúng khi đọc <code>/proc/&lt;PID&gt;/cmdline</code>, phải dùng <code>tr '\\000' ' '</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet (simulating reading <code>/proc/&lt;PID&gt;/cmdline</code> with <code>tr -d</code> by mistake) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (mô phỏng đọc <code>/proc/&lt;PID&gt;/cmdline</code> nhưng dùng nhầm <code>tr -d</code>) sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>python3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>python3\\0/srv/app.py\\0--workers\\04</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>python3 /srv/app.py --workers 4</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>python3/srv/app.py--workers4</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Deleting separators joins the arguments into one string. Replacing them with spaces would keep the boundaries visible.</p><p><i>VI: Cờ <code>-d</code> của <code>tr</code> là <b>xoá bỏ</b> (delete) các byte NUL (<code>\\000</code>) chứ không thay bằng dấu cách, nên toàn bộ tham số của lệnh bị dính liền thành <code>python3/srv/app.py--workers4</code>. Muốn tách tham số đúng khi đọc <code>/proc/&lt;PID&gt;/cmdline</code>, phải dùng <code>tr '\\000' ' '</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.3 Filter processes stuck in D state",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>order log</b> server reports a <code>load average</code> of <code>8.21</code> on 2 CPU cores while the CPU is mostly idle. You suspect processes are stuck in <code>D</code> state (uninterruptible sleep — waiting on disk or NFS), which also counts toward load average.</p><p>An on-call engineer saved the output of <code>ps -eo state,pid,cmd</code> to <code>ps_state.txt</code> in the current directory.</p><p>Use <b>one command</b> to filter only the processes in <code>D</code> state (first column is <code>D</code>) and write them to <code>ket-qua.txt</code>, preserving the original formatting and line order.</p><p>Example of a valid line in <code>ket-qua.txt</code>:</p><pre>D  3104 /usr/bin/rsync -a /mnt/nfs/orders /backup</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ xử lý <b>log đơn hàng</b> báo <code>load average</code> lên tới <code>8.21</code> trên 2 nhân CPU, nhưng CPU lại gần như rảnh. Bạn nghi ngờ có các tiến trình đang kẹt ở trạng thái <code>D</code> (uninterruptible sleep — chờ đĩa hoặc ổ mạng NFS), vốn cũng bị tính vào <code>load average</code>.</p><p>Kỹ sư trực đã lưu đầu ra lệnh <code>ps -eo state,pid,cmd</code> vào tệp <code>ps_state.txt</code> trong thư mục hiện tại.</p><p>Hãy dùng <b>một lệnh</b> lọc ra các dòng tiến trình đang ở trạng thái <code>D</code> (cột đầu tiên là chữ <code>D</code>) và ghi vào tệp <code>ket-qua.txt</code>, giữ nguyên định dạng và thứ tự dòng gốc.</p><p>Ví dụ một dòng hợp lệ trong <code>ket-qua.txt</code>:</p><pre>D  3104 /usr/bin/rsync -a /mnt/nfs/orders /backup</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the first character of the state column.|||Trong `grep`, nếu chỉ gõ `grep 'D'` thì sẽ khớp nhầm cả dòng tiêu đề `CMD` và những tên lệnh có chứa chữ `D`. Hãy neo mẫu vào đầu dòng.",
+        "Anchor the pattern at the start.|||Dùng `grep '^D' ps_state.txt > ket-qua.txt` hoặc `awk '$1 == \"D\"' ps_state.txt > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-123-filter-processes-stuck-in-d-state.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ps_state.txt\nS   PID CMD\nS     1 /sbin/init\nR   812 nginx: worker process\nS  1042 /usr/bin/python3 /srv/orders/sync_DB.py\nD  3104 /usr/bin/rsync -a /mnt/nfs/orders /backup\nS  3120 /usr/local/bin/Daemon --port 8080\nD  3189 postgres: checkpointer\nZ  3205 [order-export] <defunct>\nD  3240 /bin/cp /mnt/nfs/invoices.tar /data/\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-123-filter-processes-stuck-in-d-state.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\n\nerr=0\n\nif grep -q 'CMD' ket-qua.txt; then\n  echo \"ket-qua.txt còn dính dòng tiêu đề; hãy chỉ lọc cột trạng thái ở đầu dòng.\"\n  err=1\nfi\n\nif awk '$1 != \"D\" { found = 1 } END { exit !found }' ket-qua.txt; then\n  echo \"ket-qua.txt chứa tiến trình không ở trạng thái D (đừng khớp chữ D nằm trong tên lệnh).\"\n  err=1\nfi\n\nexpected=$(cat <<'EOF'\nD  3104 /usr/bin/rsync -a /mnt/nfs/orders /backup\nD  3189 postgres: checkpointer\nD  3240 /bin/cp /mnt/nfs/invoices.tar /data/\nEOF\n)\nactual=$(cat ket-qua.txt)\n\nif [ \"$err\" -eq 0 ] && [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc thứ tự các tiến trình trạng thái D trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Neo đầu dòng ^D để chỉ lọc cột trạng thái D, tránh bắt nhầm dòng tiêu đề CMD và tên lệnh chứa chữ D\ngrep '^D' ps_state.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A D state denotes uninterruptible sleep. An unanchored match can select letters in command names.</p><pre>grep '^D' ps_state.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>load average</code> trên Linux đếm cả tiến trình đang chạy lẫn tiến trình kẹt ở trạng thái <code>D</code> (uninterruptible sleep). Trong <code>ps -eo state,pid,cmd</code>, ký tự trạng thái nằm ngay đầu dòng nên <code>grep '^D'</code> (hoặc <code>awk '$1 == \"D\"'</code>) lọc chính xác các tiến trình kẹt I/O. Lỗi hay gặp là chạy <code>grep 'D'</code> không neo đầu dòng, làm lọt cả tiêu đề <code>CMD</code> và các tiến trình có chữ <code>D</code> trong tên lệnh.</p><pre># Neo đầu dòng ^D để chỉ lọc cột trạng thái D, tránh bắt nhầm dòng tiêu đề CMD và tên lệnh chứa chữ D\ngrep '^D' ps_state.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.3 Converting memory columns",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'PID RSS CMD\\n41288 1886208 node /srv/app/index.js\\n' \\\n  | awk '{$2=int($2/1024)\"MB\"; print}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'PID RSS CMD\\n41288 1886208 node /srv/app/index.js\\n' \\\n  | awk '{$2=int($2/1024)\"MB\"; print}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.3 Converting memory columns\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet (converting ps RSS to MB without --no-headers) print?Đoạn lệnh sau (mô phỏng đổi cột RSS của ps sang MB nhưng quên cờ --no-headers) sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nPID 0MB CMD\n41288 1842MB node /srv/app/index.js\n\nThe header is processed as data and its text becomes zero in arithmetic. The second row converts the numeric value by dividing by 1024.\n\n`awk` không tự bỏ qua dòng tiêu đề. Ở dòng 1, chuỗi `\"RSS\"` được ép sang số `0`, chia `1024` rồi ghép `\"MB\"` thành `0MB`, nên in `PID 0MB CMD`. Ở dòng 2, `1886208 / 1024 = 1842`, nên in `41288 1842MB node /srv/app/index.js`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>PID 0MB CMD\n41288 1842MB node /srv/app/index.js</pre><p>The header is processed as data and its text becomes zero in arithmetic. The second row converts the numeric value by dividing by 1024.</p>",
+      "solutionExplanationHtmlVi": "<pre>PID 0MB CMD\n41288 1842MB node /srv/app/index.js</pre><p><code>awk</code> không tự bỏ qua dòng tiêu đề. Ở dòng 1, chuỗi <code>\"RSS\"</code> được ép sang số <code>0</code>, chia <code>1024</code> rồi ghép <code>\"MB\"</code> thành <code>0MB</code>, nên in <code>PID 0MB CMD</code>. Ở dòng 2, <code>1886208 / 1024 = 1842</code>, nên in <code>41288 1842MB node /srv/app/index.js</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet (converting <code>ps</code> RSS to MB without <code>--no-headers</code>) print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau (mô phỏng đổi cột RSS của <code>ps</code> sang MB nhưng quên cờ <code>--no-headers</code>) sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>PID 0MB CMD\n41288 1886MB node /srv/app/index.js</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>41288 1842MB node /srv/app/index.js</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>PID 0MB CMD\n41288 1842MB node /srv/app/index.js</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>PID RSS CMD\n41288 1842MB node /srv/app/index.js</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The header is processed as data and its text becomes zero in arithmetic. The second row converts the numeric value by dividing by 1024.</p><p><i>VI: <code>awk</code> không tự bỏ qua dòng tiêu đề. Ở dòng 1, chuỗi <code>\"RSS\"</code> được ép sang số <code>0</code>, chia <code>1024</code> rồi ghép <code>\"MB\"</code> thành <code>0MB</code>, nên in <code>PID 0MB CMD</code>. Ở dòng 2, <code>1886208 / 1024 = 1842</code>, nên in <code>41288 1842MB node /srv/app/index.js</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.3 Find deleted-but-open files holding disk space",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> web server fails with <code>No space left on device</code> (<code>df -h</code> at 100%) even after someone ran <code>rm</code> on a log file, while <code>du -sh</code> shows very little space used. Suspecting open file descriptors on deleted files, you saved the output of <code>lsof -nP +L1</code> into <code>lsof_deleted.txt</code>.</p><p>Use <b>one command</b> to read <code>lsof_deleted.txt</code>, skip the header line, filter files whose <code>SIZE/OFF</code> (column 7) is greater than <code>1073741824</code> bytes (1 GiB), and write the result to <code>ket-qua.txt</code>.</p><p>Each line in <code>ket-qua.txt</code> must contain two space-separated fields in the original order:</p><pre>&lt;PID&gt; &lt;NAME&gt;</pre><p>Where <code>&lt;PID&gt;</code> is column 2 and <code>&lt;NAME&gt;</code> is the file path in column 10 (do not include <code>(deleted)</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ web của <b>LabFlow</b> báo lỗi <code>No space left on device</code> (<code>df -h</code> đầy 100%) dù có người đã chạy <code>rm</code> tệp log, trong khi <code>du -sh</code> lại báo rất nhỏ. Bạn nghi ngờ tiến trình vẫn đang giữ file descriptor mở tới tệp đã xoá, nên đã lưu kết quả lệnh <code>lsof -nP +L1</code> vào tệp <code>lsof_deleted.txt</code>.</p><p>Hãy dùng <b>một lệnh</b> đọc <code>lsof_deleted.txt</code>, bỏ qua dòng tiêu đề, lọc các tệp có kích thước ở cột <code>SIZE/OFF</code> (cột 7) lớn hơn <code>1073741824</code> byte (1 GiB), và ghi vào <code>ket-qua.txt</code>.</p><p>Định dạng mỗi dòng trong <code>ket-qua.txt</code> gồm đúng hai trường cách nhau một dấu cách, giữ nguyên thứ tự dòng gốc:</p><pre>&lt;PID&gt; &lt;NAME&gt;</pre><p>Trong đó <code>&lt;PID&gt;</code> là cột 2 và <code>&lt;NAME&gt;</code> là đường dẫn tệp ở cột 10 (không ghi kèm chữ <code>(deleted)</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Compare file sizes with one GiB in bytes.|||Trong `awk`, nếu so sánh `$7 > 1073741824` mà quên bỏ dòng tiêu đề (`NR > 1`), chuỗi `\"SIZE/OFF\"` sẽ bị so sánh theo bảng chữ cái với `\"1073741824\"` và cho kết quả đúng!",
+        "Print the PID and file path from the selected rows.|||Dùng `awk 'NR > 1 && $7 > 1073741824 { print $2, $10 }' lsof_deleted.txt > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-123-find-deleted-but-open-files-holding.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > lsof_deleted.txt\nCOMMAND  PID   USER FD TYPE DEVICE     SIZE/OFF NLINK NODE NAME\nnginx    812  www    6w REG  253,1       524288     0  410 /var/log/nginx/old.log (deleted)\nnode   41288 deploy  9w REG  253,1  44023414784     0  918 /var/log/app/debug.log (deleted)\npython3 5510 deploy  4u REG  253,1      9437184     0  921 /var/cache/labflow/cache.tmp (deleted)\njava    6102 app    12w REG  253,1   2684354560     0  955 /var/log/app/worker.log (deleted)\npostgres 3401 postgres 7u REG 253,1   536870912     0  960 /var/lib/postgresql/base/tmp1 (deleted)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-123-find-deleted-but-open-files-holding.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\n\nerr=0\n\nif grep -q 'NAME' ket-qua.txt || grep -q 'PID' ket-qua.txt; then\n  echo \"ket-qua.txt còn dính dòng tiêu đề; hãy bỏ dòng đầu trước khi so sánh cột 7.\"\n  err=1\nfi\n\nif grep -q '(deleted)' ket-qua.txt; then\n  echo \"Không ghi kèm chuỗi (deleted); chỉ in cột 2 (PID) và cột 10 (NAME).\"\n  err=1\nfi\n\nexpected=$(cat <<'EOF'\n41288 /var/log/app/debug.log\n6102 /var/log/app/worker.log\nEOF\n)\nactual=$(cat ket-qua.txt)\n\nif [ \"$err\" -eq 0 ] && [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách PID và đường dẫn tệp lớn hơn 1 GiB trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ dòng tiêu đề (NR > 1) rồi lọc các tệp có kích thước > 1 GiB, in PID (cột 2) và đường dẫn tệp (cột 10)\nawk 'NR > 1 && $7 > 1073741824 { print $2, $10 }' lsof_deleted.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Unlinked files remain allocated while descriptors are open. The process ID identifies who still holds the reference.</p><pre>awk 'NR &gt; 1 &amp;&amp; $7 &gt; 1073741824 { print $2, $10 }' lsof_deleted.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi <code>df -h</code> và <code>du -sh</code> lệch nhau rất lớn, <code>lsof -nP +L1</code> liệt kê các tệp đã bị <code>rm</code> (<code>NLINK = 0</code>) nhưng vẫn bị tiến trình giữ mở. Điều kiện <code>NR &gt; 1</code> rất quan trọng trong <code>awk</code>: nếu thiếu, cột tiêu đề <code>\"SIZE/OFF\"</code> là chuỗi chữ nên bị so sánh chuỗi với <code>\"1073741824\"</code> (<code>'S' &gt; '1'</code>) và lọt vào kết quả.</p><pre># Bỏ dòng tiêu đề (NR &gt; 1) rồi lọc các tệp có kích thước &gt; 1 GiB, in PID (cột 2) và đường dẫn tệp (cột 10)\nawk 'NR &gt; 1 &amp;&amp; $7 &gt; 1073741824 { print $2, $10 }' lsof_deleted.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.3 Grouping path components",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "cut",
+        "sort",
+        "uniq"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '/var/sessions/s1\\n/var/sessions/s2\\n/var/cache/c1\\n' \\\n  | cut -d/ -f1-2 | sort | uniq -c | awk '{print $1, $2}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '/var/sessions/s1\\n/var/sessions/s2\\n/var/cache/c1\\n' \\\n  | cut -d/ -f1-2 | sort | uniq -c | awk '{print $1, $2}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.3 Grouping path components\n\nAnswer in the answer panel (no code needed).\n\n1. When hunting down the directory exhausting inodes with cut -d/ -f1-2 on absolute paths, what does this command print?Khi tìm thư mục làm cạn inode bằng cut -d/ -f1-2 trên đường dẫn tuyệt đối, đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n3 /var\n\nThe leading slash produces an empty first field. The first two fields therefore identify the same top-level path in all records.\n\nVới đường dẫn tuyệt đối bắt đầu bằng `/`, phần trước dấu `/` đầu tiên là **cột 1 rỗng**, còn `var` là cột 2. Do đó `cut -d/ -f1-2` biến cả 3 dòng thành `/var`, gộp lại thành `3 /var`. Muốn giữ tới thư mục cấp hai (`/var/sessions`, `/var/cache`), phải dùng `cut -d/ -f1-3`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3 /var</pre><p>The leading slash produces an empty first field. The first two fields therefore identify the same top-level path in all records.</p>",
+      "solutionExplanationHtmlVi": "<pre>3 /var</pre><p>Với đường dẫn tuyệt đối bắt đầu bằng <code>/</code>, phần trước dấu <code>/</code> đầu tiên là <b>cột 1 rỗng</b>, còn <code>var</code> là cột 2. Do đó <code>cut -d/ -f1-2</code> biến cả 3 dòng thành <code>/var</code>, gộp lại thành <code>3 /var</code>. Muốn giữ tới thư mục cấp hai (<code>/var/sessions</code>, <code>/var/cache</code>), phải dùng <code>cut -d/ -f1-3</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>When hunting down the directory exhausting inodes with <code>cut -d/ -f1-2</code> on absolute paths, what does this command print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi tìm thư mục làm cạn inode bằng <code>cut -d/ -f1-2</code> trên đường dẫn tuyệt đối, đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1 /var/cache\n2 /var/sessions</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3 var</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2 /var/sessions\n1 /var/cache</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>3 /var</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The leading slash produces an empty first field. The first two fields therefore identify the same top-level path in all records.</p><p><i>VI: Với đường dẫn tuyệt đối bắt đầu bằng <code>/</code>, phần trước dấu <code>/</code> đầu tiên là <b>cột 1 rỗng</b>, còn <code>var</code> là cột 2. Do đó <code>cut -d/ -f1-2</code> biến cả 3 dòng thành <code>/var</code>, gộp lại thành <code>3 /var</code>. Muốn giữ tới thư mục cấp hai (<code>/var/sessions</code>, <code>/var/cache</code>), phải dùng <code>cut -d/ -f1-3</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.3 Find top disk writers from a /proc snapshot",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "tr",
+        "sed",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>photo pipeline</b> server is bottlenecked on disk writes (high <code>w_await</code>, <code>%util</code> near 100%). To find the top writers without installing <code>iotop</code>, an admin captured each process's <code>io</code> and <code>cmdline</code> files into <code>proc_snap/&lt;PID&gt;/</code> (note that <code>proc_snap/</code> also contains non-numeric directories such as <code>proc_snap/net/</code>).</p><p>Iterate over numeric PID directories inside <code>proc_snap/</code> and read the <code>write_bytes:</code> value from each <code>io</code> file (do not confuse it with <code>cancelled_write_bytes:</code>). For every process with <code>write_bytes</code> greater than <code>1000000000</code> bytes, write a line to <code>ket-qua.txt</code> in the format:</p><pre>&lt;PID&gt; &lt;MB&gt;MB &lt;command&gt;</pre><p>Requirements:</p><ul><li><code>&lt;MB&gt;</code> is integer division <code>write_bytes / 1024 / 1024</code>.</li><li><code>&lt;command&gt;</code> is read from the matching <code>cmdline</code> file with NUL bytes (<code>\\0</code>) <b>replaced</b> by spaces so arguments are not glued together.</li><li>Sort descending by written megabytes (largest writer first).</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ xử lý <b>thư mục ảnh</b> đang nghẽn ghi đĩa (<code>w_await</code> cao, <code>%util</code> gần 100%). Để tìm thủ phạm mà không cần cài thêm <code>iotop</code>, quản trị viên đã sao chụp các tệp <code>io</code> và <code>cmdline</code> vào thư mục <code>proc_snap/&lt;PID&gt;/</code> (trong <code>proc_snap/</code> còn có thư mục hệ thống không phải số như <code>proc_snap/net/</code>).</p><p>Hãy duyệt các thư mục tiến trình có tên toàn chữ số trong <code>proc_snap/</code>, đọc giá trị của dòng <code>write_bytes:</code> trong tệp <code>io</code> (cẩn thận không nhầm với <code>cancelled_write_bytes:</code>). Với những tiến trình có <code>write_bytes</code> lớn hơn <code>1000000000</code> (1 tỷ byte), ghi vào <code>ket-qua.txt</code> theo định dạng mỗi dòng:</p><pre>&lt;PID&gt; &lt;so_MB&gt;MB &lt;lenh&gt;</pre><p>Yêu cầu chi tiết:</p><ul><li><code>&lt;so_MB&gt;</code> là <code>write_bytes / 1024 / 1024</code> (chia lấy phần nguyên).</li><li><code>&lt;lenh&gt;</code> đọc từ tệp <code>cmdline</code> tương ứng, <b>thay</b> các byte NUL (<code>\\0</code>) bằng dấu cách để các tham số không bị dính liền nhau.</li><li>Sắp xếp giảm dần theo dung lượng ghi (<code>&lt;so_MB&gt;</code> lớn nhất lên đầu).</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Loop over numeric process directories.|||Dùng mẫu glob `proc_snap/[0-9]*/io` để chỉ khớp thư mục PID toàn số, và dùng `awk '/^write_bytes:/ { print $2 }'` để không khớp nhầm `cancelled_write_bytes:`.",
+        "Read write_bytes and compare it with the requested threshold.|||Khi đọc `cmdline`, dùng `tr '\\000' ' '` (thay NUL bằng dấu cách), tuyệt đối không dùng `tr -d '\\000'`. Cuối vòng lặp nối ống sang `sort -k2 -rn > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-123-find-top-disk-writers-from-a-proc-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p proc_snap/41288 proc_snap/3401 proc_snap/9012 proc_snap/812 proc_snap/1200 proc_snap/net\n\ncat <<'EOF' > proc_snap/41288/io\nrchar: 1200450\nwchar: 5300000000\nread_bytes: 409600\nwrite_bytes: 5242880000\ncancelled_write_bytes: 0\nEOF\nprintf 'python3\\000/srv/photos/resize.py\\000--workers\\0004\\000' > proc_snap/41288/cmdline\n\ncat <<'EOF' > proc_snap/3401/io\nrchar: 890000\nwchar: 2200000000\nread_bytes: 81920\nwrite_bytes: 2147483648\ncancelled_write_bytes: 4096\nEOF\nprintf 'ffmpeg\\000-i\\000raw.mov\\000/data/thumbs/out.mp4\\000' > proc_snap/3401/cmdline\n\ncat <<'EOF' > proc_snap/9012/io\nrchar: 400000\nwchar: 1600000000\nread_bytes: 16384\nwrite_bytes: 1572864000\ncancelled_write_bytes: 0\nEOF\nprintf 'node\\000/srv/photos/uploader.js\\000' > proc_snap/9012/cmdline\n\ncat <<'EOF' > proc_snap/812/io\nrchar: 150000\nwchar: 41000000\nread_bytes: 0\nwrite_bytes: 40960000\ncancelled_write_bytes: 0\nEOF\nprintf 'nginx:\\000worker\\000process\\000' > proc_snap/812/cmdline\n\ncat <<'EOF' > proc_snap/1200/io\nrchar: 90000\nwchar: 50000000\nread_bytes: 0\nwrite_bytes: 50000000\ncancelled_write_bytes: 2147483648\nEOF\nprintf 'python3\\000/srv/photos/cleanup.py\\000' > proc_snap/1200/cmdline\n\ncat <<'EOF' > proc_snap/net/io\nwrite_bytes: 9999999999\nEOF\nprintf 'not-a-process\\000' > proc_snap/net/cmdline\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-123-find-top-disk-writers-from-a-proc-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\n\nerr=0\n\nif grep -q '^net ' ket-qua.txt; then\n  echo \"Đã duyệt nhầm thư mục không phải PID số (proc_snap/net).\"\n  err=1\nfi\n\nif grep -q '^1200 ' ket-qua.txt; then\n  echo \"Đã đọc nhầm dòng cancelled_write_bytes thay vì chỉ lấy write_bytes.\"\n  err=1\nfi\n\nif grep -q 'python3/srv' ket-qua.txt || grep -q 'ffmpeg-i' ket-qua.txt; then\n  echo \"Các tham số lệnh bị dính liền nhau; hãy thay byte NUL bằng dấu cách thay vì xoá bỏ.\"\n  err=1\nfi\n\nexpected=$(cat <<'EOF'\n41288 5000MB python3 /srv/photos/resize.py --workers 4\n3401 2048MB ffmpeg -i raw.mov /data/thumbs/out.mp4\n9012 1500MB node /srv/photos/uploader.js\nEOF\n)\nactual=$(sed 's/[[:space:]]*$//' ket-qua.txt)\n\nif [ \"$err\" -eq 0 ] && [ \"$actual\" != \"$expected\" ]; then\n  echo \"Kết quả lọc, đổi đơn vị MB, hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Duyệt thư mục PID toàn chữ số, đọc đúng ^write_bytes:, đổi NUL thành dấu cách và sắp xếp giảm dần theo MB\nfor f in proc_snap/[0-9]*/io; do\n  p=${f%/io}\n  w=$(awk '/^write_bytes:/ { print $2 }' \"$f\" 2>/dev/null)\n  if [ \"${w:-0}\" -gt 1000000000 ]; then\n    cmd=$(tr '\\000' ' ' < \"$p/cmdline\" | sed 's/[[:space:]]*$//')\n    printf '%s %sMB %s\\n' \"${p#proc_snap/}\" \"$((w / 1024 / 1024))\" \"$cmd\"\n  fi\ndone | sort -k2 -rn > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The counter measures cumulative storage writes. A high total need not imply a high current rate.</p><pre>for f in proc_snap/[0-9]*/io; do\n  p=${f%/io}\n  w=$(awk '/^write_bytes:/ { print $2 }' \"$f\" 2&gt;/dev/null)\n  if [ \"${w:-0}\" -gt 1000000000 ]; then\n    cmd=$(tr '\\000' ' ' &lt; \"$p/cmdline\" | sed 's/[[:space:]]*$//')\n    printf '%s %sMB %s\\n' \"${p#proc_snap/}\" \"$((w / 1024 / 1024))\" \"$cmd\"\n  fi\ndone | sort -k2 -rn &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>/proc/&lt;PID&gt;/cmdline</code>, các tham số được ngăn cách bằng byte NUL (<code>\\0</code>). Nếu dùng <code>tr -d '\\000'</code>, toàn bộ tham số bị dính thành một chuỗi như <code>python3/srv/photos/resize.py--workers4</code>; phải thay bằng dấu cách (<code>tr '\\000' ' '</code>). Ngoài ra, neo <code>^write_bytes:</code> giúp tránh khớp nhầm <code>cancelled_write_bytes:</code>, và glob <code>[0-9]*</code> bỏ qua các thư mục không phải tiến trình.</p><pre># Duyệt thư mục PID toàn chữ số, đọc đúng ^write_bytes:, đổi NUL thành dấu cách và sắp xếp giảm dần theo MB\nfor f in proc_snap/[0-9]*/io; do\n  p=${f%/io}\n  w=$(awk '/^write_bytes:/ { print $2 }' \"$f\" 2&gt;/dev/null)\n  if [ \"${w:-0}\" -gt 1000000000 ]; then\n    cmd=$(tr '\\000' ' ' &lt; \"$p/cmdline\" | sed 's/[[:space:]]*$//')\n    printf '%s %sMB %s\\n' \"${p#proc_snap/}\" \"$((w / 1024 / 1024))\" \"$cmd\"\n  fi\ndone | sort -k2 -rn &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.3 Detect thrashing seconds in vmstat output",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "printf",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>order log</b> database server suddenly slowed to a crawl. You ran <code>vmstat 1 6</code> and saved the output to <code>vmstat.txt</code>.</p><p>Remember the golden rule of <code>vmstat</code>: besides the two header lines, <b>the first data line (line 3) is the average since boot and must always be ignored</b>.</p><p>Read <code>vmstat.txt</code>, skip the two header lines and the boot-average line, and filter the real sample lines showing <b>thrashing</b> (nonzero swap activity: <code>si &gt; 0</code> <b>or</b> <code>so &gt; 0</code>, columns 7 and 8).</p><p>Write the matching samples to <code>ket-qua.txt</code> in chronological order, one per line:</p><pre>si=&lt;si&gt; so=&lt;so&gt; wa=&lt;wa&gt; b=&lt;b&gt;</pre><p>(In <code>vmstat.txt</code>, <code>b</code> is column 2, <code>si</code> is column 7, <code>so</code> is column 8, and <code>wa</code> is column 16.)</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ cơ sở dữ liệu lưu <b>log đơn hàng</b> bỗng phản hồi cực chậm. Bạn chạy <code>vmstat 1 6</code> và lưu kết quả vào <code>vmstat.txt</code>.</p><p>Nhớ nguyên tắc cốt lõi khi đọc <code>vmstat</code>: ngoài 2 dòng tiêu đề, <b>dòng số liệu đầu tiên (dòng 3) là giá trị trung bình kể từ lúc khởi động máy nên luôn phải bỏ qua</b>.</p><p>Hãy đọc <code>vmstat.txt</code>, bỏ qua 2 dòng tiêu đề và dòng trung bình kể từ lúc khởi động, rồi lọc ra các mẫu đo thực sự có dấu hiệu <b>thrashing</b> (hoạt động trao đổi swap khác 0: <code>si &gt; 0</code> <b>hoặc</b> <code>so &gt; 0</code>, nằm ở cột 7 và cột 8).</p><p>Ghi kết quả vào <code>ket-qua.txt</code> (giữ đúng thứ tự thời gian), mỗi dòng theo định dạng:</p><pre>si=&lt;si&gt; so=&lt;so&gt; wa=&lt;wa&gt; b=&lt;b&gt;</pre><p>(Trong bảng <code>vmstat.txt</code>, cột 2 là <code>b</code>, cột 7 là <code>si</code>, cột 8 là <code>so</code>, cột 16 là <code>wa</code>.)</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Skip headers and the initial average.|||Hai dòng tiêu đề là dòng 1 và 2, dòng trung bình từ lúc khởi động là dòng 3. Vì vậy các mẫu đo thực sự chỉ bắt đầu từ `NR > 3`.",
+        "Select rows with swap activity and display wait and blocked counts.|||Kiểm tra điều kiện `($7 > 0 || $8 > 0)` (dùng `||` vì có giây chỉ ghi ra swap `so > 0` mà `si == 0`), rồi dùng `printf \"si=%s so=%s wa=%s b=%s\\n\", $7, $8, $16, $2`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-123-detect-thrashing-seconds-in-vmstat-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > vmstat.txt\nprocs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0 512000 320100 120400 980200   14   22   120   340  812 1420  8  3 88  1  0\n 2  0 512000 280400 118200 910400    0    0     4   120 1120 2210 15  5 78  2  0\n 3  5 984200  74120   4120 128400 3240 4180  7420  8910 3810 8120 14  8 12 66  0\n 4  6 1420800 62300   2100  86400 4812 5104  9822 11044 4218 9911 12  9  6 73  0\n 2  1 1420800 95400   3200 142000    0    0    12   240 1310 2540 18  4 74  4  0\n 3  4 1680400 68900   1800  79200    0 2450  1020  6340 3100 6840 11  7 24 58  0\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-123-detect-thrashing-seconds-in-vmstat-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\n\nerr=0\n\nif grep -q 'si=14 ' ket-qua.txt; then\n  echo \"Bạn chưa bỏ dòng số liệu đầu tiên (dòng 3) của vmstat — đó là trung bình từ lúc khởi động.\"\n  err=1\nfi\n\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$err\" -eq 0 ] && [ \"$lines\" -eq 2 ] && ! grep -q 'so=2450' ket-qua.txt; then\n  echo \"Thiếu mẫu chỉ có một chiều swap khác 0; hãy kiểm tra si > 0 HOẶC so > 0.\"\n  err=1\nfi\n\nexpected=$(cat <<'EOF'\nsi=3240 so=4180 wa=66 b=5\nsi=4812 so=5104 wa=73 b=6\nsi=0 so=2450 wa=58 b=4\nEOF\n)\nactual=$(cat ket-qua.txt)\n\nif [ \"$err\" -eq 0 ] && [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc định dạng các dòng thrashing trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ 2 dòng tiêu đề và dòng 3 (trung bình từ lúc khởi động), lọc mẫu có si > 0 hoặc so > 0\nawk 'NR > 3 && ($7 > 0 || $8 > 0) { printf \"si=%s so=%s wa=%s b=%s\\n\", $7, $8, $16, $2 }' vmstat.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Recent swap input or output is a useful clue. A single active sample does not establish sustained thrashing.</p><pre>awk 'NR &gt; 3 &amp;&amp; ($7 &gt; 0 || $8 &gt; 0) { printf \"si=%s so=%s wa=%s b=%s\\n\", $7, $8, $16, $2 }' vmstat.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>vmstat N COUNT</code>, dòng dữ liệu đầu tiên (dòng 3 của đầu ra) luôn là trung bình từ lúc máy khởi động nên có thể còn sót giá trị <code>si</code>/<code>so</code> cũ từ nhiều ngày trước. Bỏ qua <code>NR &lt;= 3</code> và kiểm tra <code>si &gt; 0 || so &gt; 0</code> giúp phát hiện đúng các giây máy đang bị thrashing thật sự kèm theo <code>wa</code> và <code>b</code> tăng cao.</p><pre># Bỏ 2 dòng tiêu đề và dòng 3 (trung bình từ lúc khởi động), lọc mẫu có si &gt; 0 hoặc so &gt; 0\nawk 'NR &gt; 3 &amp;&amp; ($7 &gt; 0 || $8 &gt; 0) { printf \"si=%s so=%s wa=%s b=%s\\n\", $7, $8, $16, $2 }' vmstat.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.3 Detect CPU-pinned processes across two samples",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "printf",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a multi-core <b>web server</b>, some requests hang for a long time even though overall CPU usage looks low. To distinguish a process currently burning at least one full CPU core continuously (CPU pinned) from one that was only busy in the past, you captured <code>ps -eo pid=,etimes=,times=,comm=</code> twice, 10 seconds apart, into <code>ps_t1.txt</code> and <code>ps_t2.txt</code>.</p><p>Each line has 4 columns (no header): <code>PID ETIMES TIMES COMM</code> (<code>ETIMES</code> = elapsed wall-clock seconds, <code>TIMES</code> = cumulative CPU seconds).</p><p>Compare <code>ps_t1.txt</code> and <code>ps_t2.txt</code> and find all processes present in both files whose CPU time increase (<code>delta_times = TIMES2 - TIMES1</code>) is <b>greater than or equal to</b> the wall-clock increase (<code>delta_etimes = ETIMES2 - ETIMES1</code>, with <code>delta_etimes &gt; 0</code>).</p><p>Write the result to <code>ket-qua.txt</code>, sorted ascending numerically by <code>PID</code>, one per line:</p><pre>&lt;PID&gt; &lt;COMM&gt; &lt;delta_times&gt;/&lt;delta_etimes&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một <b>máy chủ web</b> nhiều nhân có vài yêu cầu bị treo rất lâu dù tổng mức dùng CPU toàn máy trông không cao. Để phân biệt tiến trình đang đốt trọn ít nhất một nhân CPU liên tục (CPU pinned) với tiến trình chỉ từng chạy nặng trong quá khứ, bạn đã chụp hai lần đầu ra của <code>ps -eo pid=,etimes=,times=,comm=</code> cách nhau 10 giây vào <code>ps_t1.txt</code> và <code>ps_t2.txt</code>.</p><p>Mỗi dòng trong hai tệp gồm 4 cột (không có dòng tiêu đề): <code>PID ETIMES TIMES COMM</code> (trong đó <code>ETIMES</code> là số giây thực tế tiến trình đã sống, <code>TIMES</code> là tổng số giây CPU tiến trình đã tiêu thụ).</p><p>Hãy so sánh <code>ps_t1.txt</code> và <code>ps_t2.txt</code>, tìm các tiến trình xuất hiện ở cả hai tệp có độ tăng thời gian CPU (<code>delta_times = TIMES2 - TIMES1</code>) <b>lớn hơn hoặc bằng</b> độ tăng thời gian thực (<code>delta_etimes = ETIMES2 - ETIMES1</code>, với <code>delta_etimes &gt; 0</code>).</p><p>Ghi vào <code>ket-qua.txt</code>, sắp xếp tăng dần theo <code>PID</code> (theo giá trị số), mỗi dòng theo định dạng:</p><pre>&lt;PID&gt; &lt;COMM&gt; &lt;delta_times&gt;/&lt;delta_etimes&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Store the first sample by PID.|||Không thể chỉ nhìn tổng `TIMES` ở `ps_t2.txt` vì một tiến trình từng bận rộn hàng giờ trước nhưng giờ đang rảnh vẫn có `TIMES` rất lớn. Phải lấy hiệu giữa mẫu 2 và mẫu 1.",
+        "Calculate elapsed and CPU time differences and sort by PID.|||Trong `awk`, dùng `NR == FNR` để lưu `etimes` và `times` của `ps_t1.txt` vào mảng theo `$1` (PID), sau đó khi đọc `ps_t2.txt` thì tính `de = $2 - e[$1]` và `dt = $3 - t[$1]`, rồi nối sang `sort -k1,1n`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-123-detect-cpu-pinned-processes-across-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ps_t1.txt\n  812 1051800   412 nginx\n 3401 1042100  8920 postgres\n 3845   18760 18700 python3\n 4102   24000 22950 node\n 4299    3600   120 worker\nEOF\n\ncat <<'EOF' > ps_t2.txt\n  812 1051810   413 nginx\n 3401 1042110  8922 postgres\n 3845   18770 18710 python3\n 4102   24010 22950 node\n 4299    3610   138 worker\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-123-detect-cpu-pinned-processes-across-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tìm thấy tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\n\nerr=0\n\nif grep -q '^4102 ' ket-qua.txt; then\n  echo \"Tiến trình 4102 (node) không tăng giây CPU nào trong 10 giây qua; đừng nhầm thời gian tích luỹ cũ với CPU đang bị ghim.\"\n  err=1\nfi\n\nif ! grep -q '^4299 ' ket-qua.txt; then\n  echo \"Bị sót tiến trình vừa mới bắt đầu đốt nhiều CPU trong khoảng thời gian lấy mẫu.\"\n  err=1\nfi\n\nexpected=$(cat <<'EOF'\n3845 python3 10/10\n4299 worker 18/10\nEOF\n)\nactual=$(cat ket-qua.txt)\n\nif [ \"$err\" -eq 0 ] && [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung, định dạng <PID> <COMM> <delta_times>/<delta_etimes> hoặc thứ tự PID trong ket-qua.txt chưa đúng.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lưu mẫu 1 theo PID, so sánh mức tăng CPU (times) với mức tăng thời gian thực (etimes) ở mẫu 2\nawk 'NR == FNR { e[$1] = $2; t[$1] = $3; next }\n     ($1 in e) {\n       de = $2 - e[$1]\n       dt = $3 - t[$1]\n       if (de > 0 && dt >= de) printf \"%s %s %d/%d\\n\", $1, $4, dt, de\n     }' ps_t1.txt ps_t2.txt | sort -k1,1n > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The ratio of changes estimates recent CPU demand. Cumulative totals alone hide when the activity occurred.</p><pre>awk 'NR == FNR { e[$1] = $2; t[$1] = $3; next }\n     ($1 in e) {\n       de = $2 - e[$1]\n       dt = $3 - t[$1]\n       if (de &gt; 0 &amp;&amp; dt &gt;= de) printf \"%s %s %d/%d\\n\", $1, $4, dt, de\n     }' ps_t1.txt ps_t2.txt | sort -k1,1n &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu hiệu của một luồng/tiến trình bị ghim CPU (như vòng lặp vô hạn hay regex backtracking) là giây CPU (<code>times</code>) tăng nhanh bằng hoặc hơn giây đồng hồ thực tế (<code>etimes</code>) trong khoảng đo gần nhất. Tiến trình <code>4102</code> có <code>times</code> tích luỹ lớn nhưng tăng <code>0</code> giây trong 10 giây qua nên đang nghỉ; ngược lại <code>4299</code> có <code>times</code> tích luỹ nhỏ nhưng đốt tới <code>18</code> giây CPU trong <code>10</code> giây thực tế (gần 2 nhân).</p><pre># Lưu mẫu 1 theo PID, so sánh mức tăng CPU (times) với mức tăng thời gian thực (etimes) ở mẫu 2\nawk 'NR == FNR { e[$1] = $2; t[$1] = $3; next }\n     ($1 in e) {\n       de = $2 - e[$1]\n       dt = $3 - t[$1]\n       if (de &gt; 0 &amp;&amp; dt &gt;= de) printf \"%s %s %d/%d\\n\", $1, $4, dt, de\n     }' ps_t1.txt ps_t2.txt | sort -k1,1n &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.3 Listener queue limits",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'State Recv-Q Send-Q Local\\nLISTEN 511 511 0.0.0.0:3000\\nLISTEN 0 511 0.0.0.0:80\\nLISTEN 6 5 127.0.0.1:8080\\n' \\\n  | awk '$1==\"LISTEN\" &amp;&amp; $2&gt;=$3 {print $4}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'State Recv-Q Send-Q Local\\nLISTEN 511 511 0.0.0.0:3000\\nLISTEN 0 511 0.0.0.0:80\\nLISTEN 6 5 127.0.0.1:8080\\n' \\\n  | awk '$1==\"LISTEN\" &amp;&amp; $2&gt;=$3 {print $4}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.3 Listener queue limits\n\nAnswer in the answer panel (no code needed).\n\n1. The following command checks accept queues from simulated ss -lnt output. What does it print?Đoạn lệnh sau kiểm tra hàng đợi accept từ đầu ra mô phỏng của ss -lnt. Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n0.0.0.0:3000\n127.0.0.1:8080\n\nThe comparison keeps queues at or above their recorded limits. The middle listener has spare capacity.\n\nĐiều kiện `$1==\"LISTEN\"` loại dòng tiêu đề `State`, còn `$2>=$3` chọn mọi cổng có `Recv-Q` đạt hoặc vượt giới hạn hàng đợi `Send-Q`. Cả `0.0.0.0:3000` (`511 >= 511`) lẫn `127.0.0.1:8080` (`6 >= 5`) đều khớp và được in ra, còn `0.0.0.0:80` (`0 < 511`) thì không.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>0.0.0.0:3000\n127.0.0.1:8080</pre><p>The comparison keeps queues at or above their recorded limits. The middle listener has spare capacity.</p>",
+      "solutionExplanationHtmlVi": "<pre>0.0.0.0:3000\n127.0.0.1:8080</pre><p>Điều kiện <code>$1==\"LISTEN\"</code> loại dòng tiêu đề <code>State</code>, còn <code>$2&gt;=$3</code> chọn mọi cổng có <code>Recv-Q</code> đạt hoặc vượt giới hạn hàng đợi <code>Send-Q</code>. Cả <code>0.0.0.0:3000</code> (<code>511 &gt;= 511</code>) lẫn <code>127.0.0.1:8080</code> (<code>6 &gt;= 5</code>) đều khớp và được in ra, còn <code>0.0.0.0:80</code> (<code>0 &lt; 511</code>) thì không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following command checks accept queues from simulated <code>ss -lnt</code> output. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau kiểm tra hàng đợi accept từ đầu ra mô phỏng của <code>ss -lnt</code>. Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>127.0.0.1:8080</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>0.0.0.0:3000\n127.0.0.1:8080</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>Local\n0.0.0.0:3000\n127.0.0.1:8080</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>0.0.0.0:80</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The comparison keeps queues at or above their recorded limits. The middle listener has spare capacity.</p><p><i>VI: Điều kiện <code>$1==\"LISTEN\"</code> loại dòng tiêu đề <code>State</code>, còn <code>$2&gt;=$3</code> chọn mọi cổng có <code>Recv-Q</code> đạt hoặc vượt giới hạn hàng đợi <code>Send-Q</code>. Cả <code>0.0.0.0:3000</code> (<code>511 &gt;= 511</code>) lẫn <code>127.0.0.1:8080</code> (<code>6 &gt;= 5</code>) đều khớp và được in ra, còn <code>0.0.0.0:80</code> (<code>0 &lt; 511</code>) thì không.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.3 Write a quick triage script for a slow server",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "printf"
+      ],
+      "prerequisites": [
+        "lnx-12-3-no-cham"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are on call for the <b>LabFlow</b> project. Whenever a server is reported slow, monitoring automatically collects up to 4 snapshot files into an incident directory (a sample is provided under <code>incidents/</code> for local testing):</p><ol><li><code>free.txt</code> — <code>free -m</code> output (MiB). The <code>Mem:</code> line has 7 columns: <code>Mem: total used free shared buff/cache available</code>.</li><li><code>iostat.txt</code> — 9-column <code>iostat -xz</code> table: <code>Device r/s w/s rkB/s wkB/s r_await w_await aqu-sz %util</code>.</li><li><code>df_i.txt</code> — 6-column <code>df -i</code> output: <code>Filesystem Inodes IUsed IFree IUse% Mounted</code> (column 5 ends with <code>%</code>, e.g., <code>96%</code>).</li><li><code>ss_lnt.txt</code> — 4-column <code>ss -lnt</code> output: <code>State Recv-Q Send-Q Local_Address:Port</code>.</li></ol><p>Write an executable script <code>bai.sh</code> (<code>chmod +x bai.sh</code>) that accepts <b>exactly 1 argument</b>, the incident directory: <code>./bai.sh &lt;incident_dir&gt;</code>.</p><p>Requirements:</p><ol><li>If the argument is missing, extra arguments are passed, or <code>&lt;incident_dir&gt;</code> is not an existing directory: print an error to <code>stderr</code> and exit non-zero.</li><li>Handle spaces in the directory path safely. If any of the 4 files is missing or empty (0 bytes), skip that check without crashing.</li><li>Evaluate the 4 checks in this <b>exact order</b>, printing each triggered code on its own line to <code>stdout</code>:<ul><li><code>MEMORY</code>: in <code>free.txt</code>, the <code>Mem:</code> line has <code>available</code> (column 7, <b>not</b> column 4 <code>free</code>) <code>&lt; 512</code>.</li><li><code>DISK_IO</code>: in <code>iostat.txt</code>, any device line (excluding the <code>Device</code> header) has <code>r_await</code> (column 6) <code>&gt; 20</code> <b>or</b> <code>w_await</code> (column 7) <code>&gt; 20</code> (do not trigger on <code>%util</code> alone).</li><li><code>INODE_FULL</code>: in <code>df_i.txt</code>, any filesystem line (excluding the <code>Filesystem</code> header, <code>tmpfs</code>, and <code>udev</code>) has <code>IUse%</code> (column 5, without <code>%</code>) <code>&gt;= 90</code>.</li><li><code>ACCEPT_QUEUE</code>: in <code>ss_lnt.txt</code>, any <code>LISTEN</code> line (column 1) has <code>Send-Q</code> (column 3) <code>&gt; 0</code> and <code>Recv-Q</code> (column 2) <code>&gt;= Send-Q</code>.</li></ul></li><li>If none of the 4 trigger, print a single line <code>OK</code>. Exit with code <code>0</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn trực vận hành cho dự án <b>LabFlow</b>. Mỗi khi máy chủ bị báo chậm, hệ thống giám sát tự động gom tối đa 4 tệp chụp vào một thư mục sự cố (thư mục mẫu có sẵn trong <code>incidents/</code> để bạn chạy thử):</p><ol><li><code>free.txt</code> — đầu ra <code>free -m</code> (MiB). Dòng <code>Mem:</code> gồm 7 cột: <code>Mem: total used free shared buff/cache available</code>.</li><li><code>iostat.txt</code> — bảng <code>iostat -xz</code> gồm 9 cột: <code>Device r/s w/s rkB/s wkB/s r_await w_await aqu-sz %util</code>.</li><li><code>df_i.txt</code> — đầu ra <code>df -i</code> gồm 6 cột: <code>Filesystem Inodes IUsed IFree IUse% Mounted</code> (cột 5 có dạng <code>96%</code>).</li><li><code>ss_lnt.txt</code> — đầu ra <code>ss -lnt</code> gồm 4 cột: <code>State Recv-Q Send-Q Local_Address:Port</code>.</li></ol><p>Hãy viết script <code>bai.sh</code> (có quyền thực thi <code>chmod +x bai.sh</code>) nhận <b>đúng 1 tham số</b> là đường dẫn thư mục sự cố: <code>./bai.sh &lt;thu_muc_su_co&gt;</code>.</p><p>Yêu cầu:</p><ol><li>Nếu thiếu tham số, thừa tham số, hoặc <code>&lt;thu_muc_su_co&gt;</code> không phải thư mục tồn tại: in thông báo lỗi ra <code>stderr</code> và thoát mã khác <code>0</code>.</li><li>Xử lý an toàn cả khi tên thư mục có dấu cách. Nếu tệp con nào bị thiếu hoặc rỗng (0 byte), bỏ qua kiểm tra của tệp đó mà không làm sập script.</li><li>Kiểm tra 4 nguyên nhân theo <b>đúng thứ tự</b> sau; mỗi nguyên nhân phát hiện được thì in mã tương ứng trên một dòng ra <code>stdout</code>:<ul><li><code>MEMORY</code>: trong <code>free.txt</code>, dòng <code>Mem:</code> có cột <code>available</code> (cột 7, <b>không phải</b> cột 4 <code>free</code>) nhỏ hơn <code>512</code>.</li><li><code>DISK_IO</code>: trong <code>iostat.txt</code>, có dòng thiết bị (bỏ tiêu đề <code>Device</code>) có <code>r_await</code> (cột 6) lớn hơn <code>20</code> <b>hoặc</b> <code>w_await</code> (cột 7) lớn hơn <code>20</code> (không kết luận chỉ từ <code>%util</code>).</li><li><code>INODE_FULL</code>: trong <code>df_i.txt</code>, có dòng (bỏ tiêu đề <code>Filesystem</code>, bỏ <code>tmpfs</code> và <code>udev</code>) có phần trăm ở cột <code>IUse%</code> (cột 5, bỏ dấu <code>%</code>) lớn hơn hoặc bằng <code>90</code>.</li><li><code>ACCEPT_QUEUE</code>: trong <code>ss_lnt.txt</code>, có dòng <code>LISTEN</code> (cột 1) với <code>Send-Q</code> (cột 3) lớn hơn <code>0</code> và <code>Recv-Q</code> (cột 2) lớn hơn hoặc bằng <code>Send-Q</code>.</li></ul></li><li>Nếu không có cảnh báo nào, in đúng một dòng <code>OK</code>. Thoát mã <code>0</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the snapshot directory.|||Nhớ bọc `\"$1\"` và `\"$dir/...\"` trong dấu ngoặc kép để đường dẫn có dấu cách không vỡ. Dùng `[ -s \"$dir/ten_tep\" ]` để chỉ chạy `awk` khi tệp tồn tại và không rỗng.",
+        "Use awk exit status for each test and remove percent signs before comparing.|||Với mỗi tệp, có thể để `awk` đặt biến `ok = 1` khi khớp điều kiện và kết thúc bằng `END { exit !ok }`, rồi kiểm tra bằng `if awk ...; then`. Trong `df_i.txt`, dùng `sub(/%$/, \"\", pct)` để bỏ dấu `%` trước khi so sánh số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-123-write-a-quick-triage-script-for-a-s.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p incidents/mau_01\n\ncat <<'EOF' > incidents/mau_01/free.txt\n               total        used        free      shared  buff/cache   available\nMem:            7980        2150         190          88        5640        5300\nSwap:           2048           0        2048\nEOF\n\ncat <<'EOF' > incidents/mau_01/iostat.txt\nDevice  r/s     w/s   rkB/s    wkB/s  r_await w_await  aqu-sz  %util\nvda    2.10  412.00   16.80  51488.00     0.81   181.44   74.82  99.60\nEOF\n\ncat <<'EOF' > incidents/mau_01/df_i.txt\nFilesystem     Inodes IUsed IFree IUse% Mounted\ntmpfs          500000 480000 20000  96% /run\n/dev/vda1     5242880 943718 4299162  18% /\nEOF\n\ncat <<'EOF' > incidents/mau_01/ss_lnt.txt\nState  Recv-Q Send-Q Local_Address:Port\nLISTEN 0      511    0.0.0.0:80\nLISTEN 2      128    0.0.0.0:3000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-123-write-a-quick-triage-script-for-a-s.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tìm thấy tệp bai.sh.\"\n  exit 1\nfi\n\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\ntmp=\".kiem_tmp_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp/case_disk\" \"$tmp/su co accept\" \"$tmp/case_multi\" \"$tmp/case_empty\"\n\nerr=0\n\n# Ca 0: thiếu tham số và thư mục không tồn tại\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi không truyền tham số, bai.sh phải thoát với mã khác 0.\"\n  err=1\nfi\n\nif ./bai.sh \"$tmp/khong_ton_tai\" >/dev/null 2>&1; then\n  echo \"Khi truyền thư mục không tồn tại, bai.sh phải thoát với mã khác 0.\"\n  err=1\nfi\n\n# Ca 1: free thấp nhưng available cao (không phải MEMORY), tmpfs 96% (bỏ qua), w_await cao (DISK_IO)\ncat <<'EOF' > \"$tmp/case_disk/free.txt\"\n               total        used        free      shared  buff/cache   available\nMem:            7980        2150         180          88        5650        5300\nSwap:           2048           0        2048\nEOF\ncat <<'EOF' > \"$tmp/case_disk/iostat.txt\"\nDevice  r/s     w/s   rkB/s    wkB/s  r_await w_await  aqu-sz  %util\nvda    2.10  412.00   16.80  51488.00     0.81   181.44   74.82  99.60\nEOF\ncat <<'EOF' > \"$tmp/case_disk/df_i.txt\"\nFilesystem     Inodes IUsed IFree IUse% Mounted\ntmpfs          500000 480000 20000  96% /run\nudev           400000 380000 20000  95% /dev\n/dev/vda1     5242880 943718 4299162  18% /\nEOF\ncat <<'EOF' > \"$tmp/case_disk/ss_lnt.txt\"\nState  Recv-Q Send-Q Local_Address:Port\nLISTEN 0      511    0.0.0.0:80\nEOF\n\nout1=$(./bai.sh \"$tmp/case_disk\" 2>/dev/null)\nrc1=$?\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"DISK_IO\" ]; then\n  echo \"Ca 1 (đĩa nghẽn, RAM còn nhiều available, tmpfs cao) chưa ra đúng kết quả; hãy đọc cột available thay vì free và bỏ qua tmpfs/udev.\"\n  err=1\nfi\n\n# Ca 2: tên thư mục có dấu cách, %util cao nhưng await thấp (không phải DISK_IO), hàng đợi accept đầy\ncat <<'EOF' > \"$tmp/su co accept/free.txt\"\n               total        used        free      shared  buff/cache   available\nMem:            7980        1900        1200          40        4880        5800\nEOF\ncat <<'EOF' > \"$tmp/su co accept/iostat.txt\"\nDevice  r/s     w/s   rkB/s    wkB/s  r_await w_await  aqu-sz  %util\nnvme0n1 120.00 95.00 1400.00  980.00     1.20     3.40    2.10  86.50\nEOF\ncat <<'EOF' > \"$tmp/su co accept/df_i.txt\"\nFilesystem     Inodes IUsed IFree IUse% Mounted\n/dev/nvme0n1p1 5242880 2200000 3042880 42% /\nEOF\ncat <<'EOF' > \"$tmp/su co accept/ss_lnt.txt\"\nState  Recv-Q Send-Q Local_Address:Port\nLISTEN 511    511    0.0.0.0:3000\nLISTEN 0      511    0.0.0.0:80\nEOF\n\nout2=$(./bai.sh \"$tmp/su co accept\" 2>/dev/null)\nrc2=$?\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"ACCEPT_QUEUE\" ]; then\n  echo \"Ca 2 (thư mục có dấu cách, %util cao nhưng await thấp, Recv-Q đầy) chưa ra đúng kết quả.\"\n  err=1\nfi\n\n# Ca 3: nhiều cảnh báo cùng lúc (MEMORY và INODE_FULL) theo đúng thứ tự\ncat <<'EOF' > \"$tmp/case_multi/free.txt\"\n               total        used        free      shared  buff/cache   available\nMem:            4096        3600          90          12         406         256\nEOF\ncat <<'EOF' > \"$tmp/case_multi/iostat.txt\"\nDevice  r/s     w/s   rkB/s    wkB/s  r_await w_await  aqu-sz  %util\nvda    10.00   12.00  100.00   120.00    2.10     4.50    0.30  12.00\nEOF\ncat <<'EOF' > \"$tmp/case_multi/df_i.txt\"\nFilesystem     Inodes IUsed IFree IUse% Mounted\n/dev/vda1     2000000 1920000 80000  96% /\nEOF\ncat <<'EOF' > \"$tmp/case_multi/ss_lnt.txt\"\nState  Recv-Q Send-Q Local_Address:Port\nLISTEN 1      128    0.0.0.0:3000\nEOF\n\nexp3=$(printf 'MEMORY\\nINODE_FULL')\nout3=$(./bai.sh \"$tmp/case_multi\" 2>/dev/null)\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ \"$out3\" != \"$exp3\" ]; then\n  echo \"Ca 3 (thiếu bộ nhớ available và cạn inode cùng lúc) chưa in đúng các mã theo thứ tự.\"\n  err=1\nfi\n\n# Ca 4: tệp rỗng và tệp bị thiếu -> không sập, in OK\n: > \"$tmp/case_empty/free.txt\"\n: > \"$tmp/case_empty/iostat.txt\"\n\nout4=$(./bai.sh \"$tmp/case_empty\" 2>/dev/null)\nrc4=$?\nif [ \"$rc4\" -ne 0 ] || [ \"$out4\" != \"OK\" ]; then\n  echo \"Ca 4 (thư mục có tệp rỗng hoặc thiếu tệp) phải chạy an toàn, thoát 0 và in OK.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  printf 'Cách dùng: %s <thu_muc_su_co>\\n' \"$0\" >&2\n  exit 1\nfi\n\ndir=$1\nfound=0\n\n# 1. Bộ nhớ: đọc cột available (cột 7), không đọc cột free (cột 4)\nif [ -s \"$dir/free.txt\" ]; then\n  if awk '$1 == \"Mem:\" && NF >= 7 && ($7 + 0) < 512 { ok = 1 } END { exit !ok }' \"$dir/free.txt\"; then\n    printf 'MEMORY\\n'\n    found=1\n  fi\nfi\n\n# 2. Đĩa: kiểm tra độ trễ r_await (cột 6) hoặc w_await (cột 7) > 20 ms\nif [ -s \"$dir/iostat.txt\" ]; then\n  if awk 'NR > 1 && $1 != \"Device\" && NF >= 7 && (($6 + 0) > 20 || ($7 + 0) > 20) { ok = 1 } END { exit !ok }' \"$dir/iostat.txt\"; then\n    printf 'DISK_IO\\n'\n    found=1\n  fi\nfi\n\n# 3. Inode: bỏ tiêu đề, tmpfs và udev; kiểm tra IUse% (cột 5) >= 90\nif [ -s \"$dir/df_i.txt\" ]; then\n  if awk 'NR > 1 && $1 != \"Filesystem\" && $1 != \"tmpfs\" && $1 != \"udev\" && NF >= 5 {\n            pct = $5\n            sub(/%$/, \"\", pct)\n            if ((pct + 0) >= 90) ok = 1\n          }\n          END { exit !ok }' \"$dir/df_i.txt\"; then\n    printf 'INODE_FULL\\n'\n    found=1\n  fi\nfi\n\n# 4. Hàng đợi accept: LISTEN với Send-Q > 0 và Recv-Q >= Send-Q\nif [ -s \"$dir/ss_lnt.txt\" ]; then\n  if awk '$1 == \"LISTEN\" && NF >= 3 && ($3 + 0) > 0 && ($2 + 0) >= ($3 + 0) { ok = 1 } END { exit !ok }' \"$dir/ss_lnt.txt\"; then\n    printf 'ACCEPT_QUEUE\\n'\n    found=1\n  fi\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  printf 'OK\\n'\nfi\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each check supplies independent evidence. Numeric comparisons prevent misleading lexical ordering.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  printf 'Cách dùng: %s &lt;thu_muc_su_co&gt;\\n' \"$0\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\nfound=0\n\nif [ -s \"$dir/free.txt\" ]; then\n  if awk '$1 == \"Mem:\" &amp;&amp; NF &gt;= 7 &amp;&amp; ($7 + 0) &lt; 512 { ok = 1 } END { exit !ok }' \"$dir/free.txt\"; then\n    printf 'MEMORY\\n'\n    found=1\n  fi\nfi\n\nif [ -s \"$dir/iostat.txt\" ]; then\n  if awk 'NR &gt; 1 &amp;&amp; $1 != \"Device\" &amp;&amp; NF &gt;= 7 &amp;&amp; (($6 + 0) &gt; 20 || ($7 + 0) &gt; 20) { ok = 1 } END { exit !ok }' \"$dir/iostat.txt\"; then\n    printf 'DISK_IO\\n'\n    found=1\n  fi\nfi\n\nif [ -s \"$dir/df_i.txt\" ]; then\n  if awk 'NR &gt; 1 &amp;&amp; $1 != \"Filesystem\" &amp;&amp; $1 != \"tmpfs\" &amp;&amp; $1 != \"udev\" &amp;&amp; NF &gt;= 5 {\n            pct = $5\n            sub(/%$/, \"\", pct)\n            if ((pct + 0) &gt;= 90) ok = 1\n          }\n          END { exit !ok }' \"$dir/df_i.txt\"; then\n    printf 'INODE_FULL\\n'\n    found=1\n  fi\nfi\n\nif [ -s \"$dir/ss_lnt.txt\" ]; then\n  if awk '$1 == \"LISTEN\" &amp;&amp; NF &gt;= 3 &amp;&amp; ($3 + 0) &gt; 0 &amp;&amp; ($2 + 0) &gt;= ($3 + 0) { ok = 1 } END { exit !ok }' \"$dir/ss_lnt.txt\"; then\n    printf 'ACCEPT_QUEUE\\n'\n    found=1\n  fi\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  printf 'OK\\n'\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script gom 4 bẫy phổ biến nhất khi chẩn đoán máy chậm: (1) Linux dùng RAM dư làm page cache nên phải đọc <code>available</code> thay vì <code>free</code>; (2) SSD có thể đạt <code>%util</code> cao nhưng vẫn bình thường nếu <code>r_await</code>/<code>w_await</code> thấp; (3) cạn inode trên phân vùng thật (<code>df -i</code>, bỏ <code>tmpfs</code>/<code>udev</code>) làm lỗi ghi dù còn nhiều byte trống; (4) <code>Recv-Q &gt;= Send-Q</code> trên socket <code>LISTEN</code> báo hiệu hàng đợi accept đã đầy dù CPU rảnh. Bọc mọi biến đường dẫn trong dấu ngoặc kép và kiểm tra <code>[ -s ... ]</code> giúp script an toàn với tên thư mục có dấu cách và tệp rỗng.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 1 ] || [ ! -d \"$1\" ]; then\n  printf 'Cách dùng: %s &lt;thu_muc_su_co&gt;\\n' \"$0\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\nfound=0\n\n# 1. Bộ nhớ: đọc cột available (cột 7), không đọc cột free (cột 4)\nif [ -s \"$dir/free.txt\" ]; then\n  if awk '$1 == \"Mem:\" &amp;&amp; NF &gt;= 7 &amp;&amp; ($7 + 0) &lt; 512 { ok = 1 } END { exit !ok }' \"$dir/free.txt\"; then\n    printf 'MEMORY\\n'\n    found=1\n  fi\nfi\n\n# 2. Đĩa: kiểm tra độ trễ r_await (cột 6) hoặc w_await (cột 7) &gt; 20 ms\nif [ -s \"$dir/iostat.txt\" ]; then\n  if awk 'NR &gt; 1 &amp;&amp; $1 != \"Device\" &amp;&amp; NF &gt;= 7 &amp;&amp; (($6 + 0) &gt; 20 || ($7 + 0) &gt; 20) { ok = 1 } END { exit !ok }' \"$dir/iostat.txt\"; then\n    printf 'DISK_IO\\n'\n    found=1\n  fi\nfi\n\n# 3. Inode: bỏ tiêu đề, tmpfs và udev; kiểm tra IUse% (cột 5) &gt;= 90\nif [ -s \"$dir/df_i.txt\" ]; then\n  if awk 'NR &gt; 1 &amp;&amp; $1 != \"Filesystem\" &amp;&amp; $1 != \"tmpfs\" &amp;&amp; $1 != \"udev\" &amp;&amp; NF &gt;= 5 {\n            pct = $5\n            sub(/%$/, \"\", pct)\n            if ((pct + 0) &gt;= 90) ok = 1\n          }\n          END { exit !ok }' \"$dir/df_i.txt\"; then\n    printf 'INODE_FULL\\n'\n    found=1\n  fi\nfi\n\n# 4. Hàng đợi accept: LISTEN với Send-Q &gt; 0 và Recv-Q &gt;= Send-Q\nif [ -s \"$dir/ss_lnt.txt\" ]; then\n  if awk '$1 == \"LISTEN\" &amp;&amp; NF &gt;= 3 &amp;&amp; ($3 + 0) &gt; 0 &amp;&amp; ($2 + 0) &gt;= ($3 + 0) { ok = 1 } END { exit !ok }' \"$dir/ss_lnt.txt\"; then\n    printf 'ACCEPT_QUEUE\\n'\n    found=1\n  fi\nfi\n\nif [ \"$found\" -eq 0 ]; then\n  printf 'OK\\n'\nfi\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

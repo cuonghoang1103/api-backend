@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-6-curl-jq",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-6-curl-jq"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.6 Raw JSON strings",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "jq",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-6-curl-jq"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo '{\"ten\":\"An\"}' &gt; a.json\njq .ten a.json\njq -r .ten a.json</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo '{\"ten\":\"An\"}' &gt; a.json\njq .ten a.json\njq -r .ten a.json</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.6 Raw JSON strings\n\nAnswer in the answer panel (no code needed).\n\n1. These two commands differ by one letter. What do they print?Hai lệnh này khác nhau đúng một chữ. Chúng in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n\"An\"\nAn\n\nThe default output encodes a JSON string. Raw output prints the value without surrounding quotes.\n\n`jq` in ra JSON, nên chữ vẫn có dấu ngoặc kép. Cờ `-r` in chữ trần, hợp để cất vào biến hay ghi ra tệp cho lệnh khác đọc.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>\"An\"\nAn</pre><p>The default output encodes a JSON string. Raw output prints the value without surrounding quotes.</p>",
+      "solutionExplanationHtmlVi": "<pre>\"An\"\nAn</pre><p><code>jq</code> in ra JSON, nên chữ vẫn có dấu ngoặc kép. Cờ <code>-r</code> in chữ trần, hợp để cất vào biến hay ghi ra tệp cho lệnh khác đọc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>These two commands differ by one letter. What do they print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai lệnh này khác nhau đúng một chữ. Chúng in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>An\n\"An\"</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>An\nAn</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>\"An\"\nAn</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>\"An\"\n\"An\"</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The default output encodes a JSON string. Raw output prints the value without surrounding quotes.</p><p><i>VI: <code>jq</code> in ra JSON, nên chữ vẫn có dấu ngoặc kép. Cờ <code>-r</code> in chữ trần, hợp để cất vào biến hay ghi ra tệp cho lệnh khác đọc.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.6 Pick pending deliveries out of a JSON blob",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "jq",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-6-curl-jq"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The courier is at the door asking which orders to take today. An called the API and saved the answer to <code>don-hang.json</code>, but it is one long unreadable line.</p><p>Write to <code>can-giao.txt</code> the id (<code>ma</code>) of every order whose <code>trang_thai</code> is <code>cho_giao</code>, one per line, <b>without quotes</b>, in the same order as the file:</p><pre>DH-0001\nDH-0002</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Anh giao hàng đang đứng ở cửa, hỏi hôm nay lấy những đơn nào. An đã gọi API và lưu câu trả lời vào <code>don-hang.json</code>, nhưng nó là một dòng dài không ai đọc nổi.</p><p>Ghi vào <code>can-giao.txt</code> mã (<code>ma</code>) của những đơn có <code>trang_thai</code> là <code>cho_giao</code>, mỗi dòng một mã, <b>không có dấu ngoặc kép</b>, giữ đúng thứ tự trong tệp:</p><pre>DH-0001\nDH-0002</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Iterate through the order array.|||Nhìn hình dạng dữ liệu trước bằng `jq . don-hang.json | head -20`. Danh sách đơn nằm trong mục `don`.",
+        "Select the pending status and print raw order IDs.|||`.don[]` lấy từng đơn, `select(.trang_thai == \"cho_giao\")` giữ đơn khớp, `.ma` lấy mã. Cờ `-r` bỏ dấu ngoặc kép."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-196-pick-pending-deliveries-out-of-a-js.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s' '{\"trang\":1,\"don\":[{\"ma\":\"DH-1041\",\"khach\":\"may\",\"trang_thai\":\"cho_giao\",\"tong\":180000},{\"ma\":\"DH-1042\",\"khach\":\"an\",\"trang_thai\":\"da_huy\",\"tong\":90000,\"ghi_chu\":\"khach doi y, truoc do la cho_giao\"},{\"ma\":\"DH-1043\",\"khach\":\"quan nho\",\"trang_thai\":\"da_giao\",\"tong\":250000},{\"ma\":\"DH-1039\",\"khach\":\"bep nha may\",\"trang_thai\":\"cho_giao\",\"tong\":75000},{\"ma\":\"DH-1044\",\"khach\":\"an\",\"trang_thai\":\"cho_giao_lai\",\"tong\":120000},{\"ma\":\"DH-1045\",\"khach\":\"tiem hoa\",\"trang_thai\":\"cho_giao\",\"tong\":310000}]}' > don-hang.json\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-196-pick-pending-deliveries-out-of-a-js.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s can-giao.txt ]; then echo \"Chưa có tệp can-giao.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < can-giao.txt)\nif printf '%s\\n' \"$co\" | grep -q '\"'; then echo \"Mã còn dính dấu ngoặc kép. jq có một cờ để in chữ trần.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'DH-1042'; then echo \"Có đơn đã huỷ lọt vào. Chữ cho_giao trong ghi chú không phải là trạng thái.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'DH-1044'; then echo \"Có đơn cho_giao_lai lọt vào. Trạng thái phải bằng đúng cho_giao.\"; exit 1; fi\nfor m in DH-1041 DH-1039 DH-1045; do if ! printf '%s\\n' \"$co\" | grep -qx \"$m\"; then echo \"Còn thiếu ít nhất một đơn đang chờ giao, hoặc dòng có thêm chữ khác ngoài mã.\"; exit 1; fi; done\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 3 ]; then echo \"can-giao.txt có dòng thừa. Chỉ giữ đơn có trạng thái cho_giao.\"; exit 1; fi\nif [ \"$co\" != 'DH-1041\nDH-1039\nDH-1045' ]; then echo \"Đủ đơn rồi, nhưng thứ tự khác với trong tệp.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# select so đúng một mục nên không nhầm với chữ trong ghi chú\njq -r '.don[] | select(.trang_thai == \"cho_giao\") | .ma' don-hang.json > can-giao.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Filtering structured records keeps only orders waiting for delivery. Raw output omits JSON string quotes.</p><pre>jq -r '.don[] | select(.trang_thai == \"cho_giao\") | .ma' don-hang.json &gt; can-giao.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>grep</code> chỉ thấy chữ, còn <code>jq</code> hiểu chữ đó nằm ở mục nào. Vì vậy đơn đã huỷ có ghi chú \"cho_giao\" không lọt vào danh sách. Khi làm việc thật, bạn nối thẳng: <code>curl -s &lt;địa chỉ&gt; | jq -r '...'</code>.</p><pre># select so đúng một mục nên không nhầm với chữ trong ghi chú\njq -r '.don[] | select(.trang_thai == \"cho_giao\") | .ma' don-hang.json &gt; can-giao.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.6 Missing JSON properties",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "jq",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-19-6-curl-jq"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo '{\"ten\":\"An\"}' | jq -r '.tuoi'\necho '{\"ten\":\"An\"}' | jq -r '.tuoi // \"chua co\"'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo '{\"ten\":\"An\"}' | jq -r '.tuoi'\necho '{\"ten\":\"An\"}' | jq -r '.tuoi // \"chua co\"'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.6 Missing JSON properties\n\nAnswer in the answer panel (no code needed).\n\n1. The field tuoi is missing from the JSON. What does this print?Mục tuoi không có trong JSON. Lệnh này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nnull\nchua co\n\nA missing property yields null. The alternative expression supplies the fallback string.\n\nHỏi một mục không tồn tại, `jq` trả lời `null` chứ không báo lỗi. Toán tử `//` cho bạn giá trị dự phòng khi gặp `null` hoặc `false`. Vì vậy đừng thấy chữ `null` mà tưởng đó là dữ liệu.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>null\nchua co</pre><p>A missing property yields null. The alternative expression supplies the fallback string.</p>",
+      "solutionExplanationHtmlVi": "<pre>null\nchua co</pre><p>Hỏi một mục không tồn tại, <code>jq</code> trả lời <code>null</code> chứ không báo lỗi. Toán tử <code>//</code> cho bạn giá trị dự phòng khi gặp <code>null</code> hoặc <code>false</code>. Vì vậy đừng thấy chữ <code>null</code> mà tưởng đó là dữ liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The field <code>tuoi</code> is missing from the JSON. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Mục <code>tuoi</code> không có trong JSON. Lệnh này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>null\nchua co</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>null\nnull</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>loi\nchua co</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>chua co\nchua co</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A missing property yields null. The alternative expression supplies the fallback string.</p><p><i>VI: Hỏi một mục không tồn tại, <code>jq</code> trả lời <code>null</code> chứ không báo lỗi. Toán tử <code>//</code> cho bạn giá trị dự phòng khi gặp <code>null</code> hoặc <code>false</code>. Vì vậy đừng thấy chữ <code>null</code> mà tưởng đó là dữ liệu.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.6 Build JSON from a shop name that contains quotes",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "jq",
+        "cat",
+        "bash",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-19-6-curl-jq"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A customer called <code>Quán \"Ba Cô\"</code> orders and the API answers 400. An finds that <code>tao-don.sh</code> glues the text together by hand, so the quotes in the name break the JSON. The customer is still waiting.</p><p>Rewrite <code>tao-don.sh</code>. It takes a customer name and a quantity, then prints JSON:</p><pre>bash tao-don.sh 'Quán \"Ba Cô\"' 3</pre><p>The JSON has exactly two fields: <code>khach</code> is <b>text</b>, <code>so_luong</code> is a <b>number</b>. Names may contain quotes, spaces, <code>\\</code> or <code>$</code>, and must be kept as they are.</p><p>If the quantity is not a positive whole number, the script prints no JSON, writes an error to stderr, and exits with code <code>2</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khách tên <code>Quán \"Ba Cô\"</code> đặt hàng thì API báo lỗi 400. An xem lại thì thấy <code>tao-don.sh</code> ghép chuỗi bằng tay, nên dấu ngoặc kép trong tên làm JSON vỡ. Khách vẫn đang chờ đặt.</p><p>Viết lại <code>tao-don.sh</code>. Script nhận hai thứ: tên khách và số lượng, rồi in ra JSON:</p><pre>bash tao-don.sh 'Quán \"Ba Cô\"' 3</pre><p>JSON phải có đúng hai mục: <code>khach</code> là <b>chữ</b>, <code>so_luong</code> là <b>số</b>. Tên có thể chứa dấu ngoặc kép, dấu cách, dấu <code>\\</code> hay ký hiệu <code>$</code>, và phải được giữ nguyên.</p><p>Nếu số lượng không phải số nguyên dương, script không in JSON nào ra, báo lỗi ra stderr và thoát với mã <code>2</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Let jq construct the object.|||Để `jq` tự lo dấu ngoặc: `jq -n --arg ten \"giá trị\" '{khach: $ten}'`. Cờ `-n` nghĩa là không đọc đầu vào.",
+        "Validate quantity before passing it as a JSON number.|||`--arg` luôn tạo ra chữ, `--argjson` giữ kiểu số. Kiểm số lượng trước bằng `case \"$2\" in ''|*[!0-9]*|0*) ... exit 2 ;; esac`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-196-build-json-from-a-shop-name-that-co.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > tao-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash tao-don.sh <ten khach> <so luong>\necho \"{\\\"khach\\\": \\\"$1\\\", \\\"so_luong\\\": \\\"$2\\\"}\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-196-build-json-from-a-shop-name-that-co.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s tao-don.sh ]; then echo \"Không thấy tao-don.sh, hoặc tệp đang trống.\"; exit 1; fi\nthu() {\n  ra=$(bash tao-don.sh \"$1\" \"$2\" 2>/dev/null); ma=$?\n  if [ $ma != 0 ]; then echo \"Với tên [$1] và số lượng $2, script thoát mã $ma thay vì 0.\"; exit 1; fi\n  if ! printf '%s' \"$ra\" | jq -e . > /dev/null 2>&1; then echo \"Với tên [$1], script in ra thứ không phải JSON đúng cú pháp.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -r '.khach')\" != \"$1\" ]; then echo \"Tên [$1] không còn nguyên vẹn trong mục khach.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -r '.so_luong | type')\" != number ]; then echo \"so_luong phải là số, không phải chữ nằm trong ngoặc kép.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -r '.so_luong')\" != \"$2\" ]; then echo \"so_luong không khớp với số đã đưa vào.\"; exit 1; fi\n  if [ \"$(printf '%s' \"$ra\" | jq -c 'keys')\" != '[\"khach\",\"so_luong\"]' ]; then echo \"JSON cần đúng hai mục khach và so_luong.\"; exit 1; fi\n}\nthu 'Tiem hoa' 2\nthu 'Quán \"Ba Cô\"' 3\nthu 'Bep $HOA \\ngon' 12\nfor sai in 0 -1 hai 2.5 ''; do\n  ra=$(bash tao-don.sh 'Tiem hoa' \"$sai\" 2>/dev/null); ma=$?\n  if [ $ma != 2 ]; then echo \"Số lượng [$sai] không hợp lệ, script cần thoát mã 2 nhưng lại thoát mã $ma.\"; exit 1; fi\n  if [ -n \"$ra\" ]; then echo \"Số lượng [$sai] không hợp lệ mà script vẫn in ra stdout. Câu báo lỗi cần đi ra stderr.\"; exit 1; fi\ndone\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# --arg để jq tự đặt dấu \\ trước ngoặc kép, --argjson giữ kiểu số\ncat > tao-don.sh <<'EOF'\n#!/usr/bin/env bash\n# dung: bash tao-don.sh <ten khach> <so luong>\ncase \"${2:-}\" in\n  ''|*[!0-9]*|0*) echo \"So luong phai la so nguyen duong\" >&2; exit 2 ;;\nesac\njq -n --arg khach \"$1\" --argjson sl \"$2\" '{khach: $khach, so_luong: $sl}'\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>String arguments preserve embedded quotes safely. A numeric argument keeps the quantity usable in calculations.</p><pre>cat &gt; tao-don.sh &lt;&lt;'EOF'\ncase \"${2:-}\" in\n  ''|*[!0-9]*|0*) echo \"So luong phai la so nguyen duong\" &gt;&amp;2; exit 2 ;;\nesac\njq -n --arg khach \"$1\" --argjson sl \"$2\" '{khach: $khach, so_luong: $sl}'\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Ghép JSON bằng tay chạy ngon cho tới ngày gặp cái tên có dấu ngoặc kép. <code>jq -n --arg</code> nhận giá trị nguyên vẹn rồi tự thêm dấu <code>\\</code> ở chỗ cần. Khi gửi đi, bạn nối luôn: <code>bash tao-don.sh ... | curl --json @- &lt;địa chỉ&gt;</code>.</p><pre># --arg để jq tự đặt dấu \\ trước ngoặc kép, --argjson giữ kiểu số\ncat &gt; tao-don.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\n# dung: bash tao-don.sh &lt;ten khach&gt; &lt;so luong&gt;\ncase \"${2:-}\" in\n  ''|*[!0-9]*|0*) echo \"So luong phai la so nguyen duong\" &gt;&amp;2; exit 2 ;;\nesac\njq -n --arg khach \"$1\" --argjson sl \"$2\" '{khach: $khach, so_luong: $sl}'\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.6 A folder of replies: which ones failed?",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "jq",
+        "cat",
+        "bash",
+        "tail"
+      ],
+      "prerequisites": [
+        "lnx-19-6-curl-jq"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last night a script called an API many times with <code>curl -s -w '\\n%{http_code}\\n'</code> and saved each reply as a file in <code>tra-loi/</code>. In every file the <b>last line is the HTTP code</b>, and everything above it is the body. May needs the error table for a 9 o'clock meeting.</p><p>Write <code>bai.sh</code> that takes a folder and prints one line per failed reply (code <code>400</code> or higher), sorted by file name, with three columns separated by <code>|</code>:</p><pre>04-don.txt|404|Khong tim thay don</pre><ul><li>Column 3 is the <code>loi</code> field of the JSON. If the body is not JSON, or has no <code>loi</code> field, write <code>khong ro</code>.</li><li>Skip replies below <code>400</code>, even if the body contains the word <code>loi</code>.</li><li>At least one failure: exit with code <code>1</code>. No failures: print nothing and exit with <code>0</code>.</li></ul><p>The checker runs <code>bash bai.sh tra-loi</code> and also tries another folder.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đêm qua một đoạn mã gọi API nhiều lần bằng <code>curl -s -w '\\n%{http_code}\\n'</code> và lưu mỗi câu trả lời vào một tệp trong <code>tra-loi/</code>. Trong mỗi tệp, <b>dòng cuối là mã HTTP</b>, phần phía trên là nội dung. Sáng nay May cần bảng lỗi để họp lúc 9 giờ.</p><p>Viết <code>bai.sh</code> nhận một thư mục, in ra mỗi câu trả lời lỗi (mã từ <code>400</code> trở lên) một dòng, sắp theo tên tệp, ba cột cách nhau bằng dấu <code>|</code>:</p><pre>04-don.txt|404|Khong tim thay don</pre><ul><li>Cột 3 là mục <code>loi</code> trong JSON. Nếu nội dung không phải JSON, hoặc không có mục <code>loi</code>, ghi <code>khong ro</code>.</li><li>Câu trả lời dưới <code>400</code> thì bỏ qua, dù trong nội dung có chữ <code>loi</code>.</li><li>Có ít nhất một lỗi: thoát mã <code>1</code>. Không có lỗi nào: không in gì, thoát mã <code>0</code>.</li></ul><p>Máy chấm chạy <code>bash bai.sh tra-loi</code> và thử thêm một thư mục khác.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the final line as the response status.|||Mã HTTP là `tail -n 1 \"$f\"`. Phần nội dung là mọi dòng trừ dòng cuối: `sed '$d' \"$f\"`, chạy được trên cả Mac lẫn Linux.",
+        "Parse the preceding body and use a fallback for missing error text.|||`jq -r '.loi // empty' 2>/dev/null` in mục `loi`, và không in gì khi thiếu. Nếu biến nhận được rỗng thì thay bằng `khong ro`: `${chu:-khong ro}`. Với JSON là danh sách, `.loi` sẽ báo lỗi, và `2>/dev/null` che câu đó đi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-196-a-folder-of-replies-which-ones-fail.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p tra-loi\nprintf '{\"don\":[{\"ma\":\"DH-1\"}]}\\n200\\n' > tra-loi/01-danh-sach.txt\nprintf '{\"ket_qua\":\"xong\",\"loi\":null}\\n201\\n' > tra-loi/02-tao-don.txt\nprintf '{\\n  \"loi\": \"So luong phai lon hon 0\",\\n  \"ma\": \"SO_LUONG\"\\n}\\n400\\n' > tra-loi/03-tao-don.txt\nprintf '{\"loi\":\"Khong tim thay don\"}\\n404\\n' > tra-loi/04-don.txt\nprintf '<html><body><h1>502 Bad Gateway</h1></body></html>\\n502\\n' > tra-loi/05-bao-cao.txt\nprintf '{\"loi\":\"canh bao: hang sap het\"}\\n200\\n' > tra-loi/06-kho.txt\nprintf '\\n500\\n' > tra-loi/07-thanh-toan.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-196-a-folder-of-replies-which-ones-fail.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nso() { # $1 thu muc, $2 mong, $3 ma mong, $4 ten bo thu\n  ra=$(bash bai.sh \"$1\" 2>/dev/null); ma=$?\n  if [ \"$ra\" != \"$2\" ]; then\n    echo \"$4: kết quả chưa đúng. Dòng lệch đầu tiên của bạn:\"\n    n=1; while [ $n -le 9 ]; do a=$(printf '%s\\n' \"$ra\" | sed -n \"${n}p\"); b=$(printf '%s\\n' \"$2\" | sed -n \"${n}p\"); if [ \"$a\" != \"$b\" ]; then echo \"  dòng $n: [${a:-không có gì}]\"; break; fi; n=$((n + 1)); done\n    exit 1\n  fi\n  if [ \"$ma\" != \"$3\" ]; then echo \"$4: chữ in ra đúng rồi, nhưng mã thoát là $ma, cần $3.\"; exit 1; fi\n}\nso tra-loi '03-tao-don.txt|400|So luong phai lon hon 0\n04-don.txt|404|Khong tim thay don\n05-bao-cao.txt|502|khong ro\n07-thanh-toan.txt|500|khong ro' 1 \"Thư mục tra-loi\"\ntrap 'rm -f \".kiem tam/a b.txt\" \".kiem tam/c d.txt\" \".kiem tam/b.txt\"; rmdir \".kiem tam\" 2>/dev/null' EXIT\nmkdir -p \".kiem tam\" || exit 1\nprintf '{\"ok\":true}\\n204\\n' > \".kiem tam/a b.txt\"\nso \".kiem tam\" \"\" 0 \"Thư mục khác, không có lỗi nào\"\nprintf '[1,2]\\n503\\n' > \".kiem tam/c d.txt\"\nprintf '{\"loi\":\"Het han | dang nhap lai\"}\\n401\\n' > \".kiem tam/b.txt\"\nso \".kiem tam\" 'b.txt|401|Het han | dang nhap lai\nc d.txt|503|khong ro' 1 \"Thư mục khác, tên có dấu cách\"\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tách mã ở dòng cuối khỏi nội dung, rồi mới hỏi jq\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nco_loi=0\nfor f in \"$1\"/*.txt; do\n  [ -f \"$f\" ] || continue\n  ma=$(tail -n 1 \"$f\")\n  if [ \"$ma\" -lt 400 ]; then continue; fi\n  chu=$(sed '$d' \"$f\" | jq -r '.loi // empty' 2>/dev/null)\n  echo \"$(basename \"$f\")|$ma|${chu:-khong ro}\"\n  co_loi=1\ndone\nexit $co_loi\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The status determines whether to report the response. An absent or malformed error field should not hide a failed request.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nco_loi=0\nfor f in \"$1\"/*.txt; do\n  [ -f \"$f\" ] || continue\n  ma=$(tail -n 1 \"$f\")\n  if [ \"$ma\" -lt 400 ]; then continue; fi\n  chu=$(sed '$d' \"$f\" | jq -r '.loi // empty' 2&gt;/dev/null)\n  echo \"$(basename \"$f\")|$ma|${chu:-khong ro}\"\n  co_loi=1\ndone\nexit $co_loi\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Mã HTTP mới là câu trả lời \"được hay không\", nội dung chỉ giải thích thêm. Khi lỗi <code>502</code>, câu trả lời thường là một trang HTML do máy đứng giữa viết ra, nên đưa thẳng vào <code>jq</code> sẽ vỡ. Chuẩn bị sẵn chữ <code>khong ro</code> thì bảng báo cáo vẫn đủ dòng, và May biết còn chỗ nào phải xem tay.</p><pre># Tách mã ở dòng cuối khỏi nội dung, rồi mới hỏi jq\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nco_loi=0\nfor f in \"$1\"/*.txt; do\n  [ -f \"$f\" ] || continue\n  ma=$(tail -n 1 \"$f\")\n  if [ \"$ma\" -lt 400 ]; then continue; fi\n  chu=$(sed '$d' \"$f\" | jq -r '.loi // empty' 2&gt;/dev/null)\n  echo \"$(basename \"$f\")|$ma|${chu:-khong ro}\"\n  co_loi=1\ndone\nexit $co_loi\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

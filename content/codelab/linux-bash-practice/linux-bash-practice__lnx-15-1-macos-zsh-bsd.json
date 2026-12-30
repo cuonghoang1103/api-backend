@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-15-1-macos-zsh-bsd",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-15-1-macos-zsh-bsd"
+  },
+  "exercises": [
+    {
+      "title": "Linux 15.1 Array indexing and splitting",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "printf",
+        "parameter expansion",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>arr=(tao cam le)\nv=\"mot hai\"\necho \"${arr[1]}|${arr[0]}\"\nfor w in $v; do printf '[%s]' \"$w\"; done\necho</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>arr=(tao cam le)\nv=\"mot hai\"\necho \"${arr[1]}|${arr[0]}\"\nfor w in $v; do printf '[%s]' \"$w\"; done\necho</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.1 Array indexing and splitting\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print when run under bash (on both macOS and Linux)?Đoạn lệnh sau chạy bằng bash (trên cả Mac lẫn Linux) sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\ncam|tao\n[mot][hai]\n\nArray indices start at zero. The unquoted scalar splits into two words.\n\nTrong bash, mảng đánh chỉ số từ 0 nên `${arr[1]}` là `cam` và `${arr[0]}` là `tao`. Đồng thời, bash mặc định tách từ (word splitting) với biến không có ngoặc kép `$v`, nên vòng `for` chạy 2 lần cho `mot` và `hai`. Ngược lại, trong zsh mặc định mảng đánh từ 1 (`arr[0]` rỗng) và `$v` giữ nguyên thành một chuỗi duy nhất `[mot hai]`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>cam|tao\n[mot][hai]</pre><p>Array indices start at zero. The unquoted scalar splits into two words.</p>",
+      "solutionExplanationHtmlVi": "<pre>cam|tao\n[mot][hai]</pre><p>Trong bash, mảng đánh chỉ số từ 0 nên <code>${arr[1]}</code> là <code>cam</code> và <code>${arr[0]}</code> là <code>tao</code>. Đồng thời, bash mặc định tách từ (word splitting) với biến không có ngoặc kép <code>$v</code>, nên vòng <code>for</code> chạy 2 lần cho <code>mot</code> và <code>hai</code>. Ngược lại, trong zsh mặc định mảng đánh từ 1 (<code>arr[0]</code> rỗng) và <code>$v</code> giữ nguyên thành một chuỗi duy nhất <code>[mot hai]</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print when run under <b>bash</b> (on both macOS and Linux)?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chạy bằng <b>bash</b> (trên cả Mac lẫn Linux) sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>cam|tao\n[mot hai]</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>cam|tao\n[mot][hai]</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>tao|\n[mot][hai]</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>tao|\n[mot hai]</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Array indices start at zero. The unquoted scalar splits into two words.</p><p><i>VI: Trong bash, mảng đánh chỉ số từ 0 nên <code>${arr[1]}</code> là <code>cam</code> và <code>${arr[0]}</code> là <code>tao</code>. Đồng thời, bash mặc định tách từ (word splitting) với biến không có ngoặc kép <code>$v</code>, nên vòng <code>for</code> chạy 2 lần cho <code>mot</code> và <code>hai</code>. Ngược lại, trong zsh mặc định mảng đánh từ 1 (<code>arr[0]</code> rỗng) và <code>$v</code> giữ nguyên thành một chuỗi duy nhất <code>[mot hai]</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.1 Drop the last line without head -n -1",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "sed",
+        "redirection",
+        "quoting",
+        "text processing"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory contains an order log file <code>don-hang.log</code>. The first four lines list order IDs and amounts, and the last line is a summary <code>TONG: 4</code>.</p><p>On Linux you might reach for <code>head -n -1</code>, but that flag fails on macOS BSD tools. Use <b>one command</b> that works on both macOS (BSD) and Linux (GNU) to keep every line of <code>don-hang.log</code> <b>except the last one</b>, and write the result to <code>ket-qua.txt</code>.</p><p>Expected format of <code>ket-qua.txt</code> (first 4 lines only):</p><pre>DH-101 120000\nDH-102 85000\n...</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại có tệp log đơn hàng <code>don-hang.log</code>. Bốn dòng đầu là mã đơn và giá trị, còn dòng cuối là dòng tổng kết <code>TONG: 4</code>.</p><p>Trên Linux có thể dùng <code>head -n -1</code>, nhưng lệnh này báo lỗi trên công cụ BSD của macOS. Hãy dùng <b>một lệnh</b> chạy được trên cả Mac (BSD) lẫn Linux (GNU) để lấy tất cả các dòng của <code>don-hang.log</code> <b>trừ dòng cuối cùng</b>, rồi ghi vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng <code>ket-qua.txt</code> (chỉ còn 4 dòng đầu):</p><pre>DH-101 120000\nDH-102 85000\n...</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use a sed address for the last line.|||Trong bảng so sánh BSD và GNU, lệnh `sed` có một địa chỉ đặc biệt đại diện cho dòng cuối cùng là `$`, kết hợp với hành động xoá `d`.",
+        "Delete that line in the output stream.|||Đặt lệnh `sed` trong dấu nháy đơn để shell không khai triển dấu `$`, ví dụ `sed '$d' don-hang.log > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-151-drop-the-last-line-without-head-n-1.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang.log\nDH-101 120000\nDH-102 85000\nDH-103 240000\nDH-104 95000\nTONG: 4\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-151-drop-the-last-line-without-head-n-1.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng (cần bỏ đúng dòng cuối cùng).\"\n  exit 1\nfi\nexpected=$(printf 'DH-101 120000\\nDH-102 85000\\nDH-103 240000\\nDH-104 95000')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp các dòng đơn hàng đầu tiên.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# sed '$d' xoá dòng cuối cùng và chạy giống hệt trên cả BSD (macOS) lẫn GNU (Linux)\nsed '$d' don-hang.log > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The final-line address works on BSD and GNU sed without relying on negative head counts.</p><pre>sed '$d' don-hang.log &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>head -n -1</code> là cờ mở rộng của GNU <code>head</code>; trên macOS, BSD <code>head</code> báo <code>illegal line count -- -1</code>. Thay vào đó, <code>sed '$d'</code> dùng địa chỉ dòng cuối (<code>$</code>) và lệnh xoá <code>d</code> theo chuẩn POSIX nên chạy giống hệt trên cả hai hệ. Lỗi hay gặp là dùng nháy kép <code>\"$d\"</code> (shell tưởng là biến <code>$d</code> rỗng) hoặc nhầm sang <code>'1d'</code> (xoá dòng đầu).</p><pre># sed '$d' xoá dòng cuối cùng và chạy giống hệt trên cả BSD (macOS) lẫn GNU (Linux)\nsed '$d' don-hang.log &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.1 Recursive wildcard defaults",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "rm",
+        "mkdir",
+        "touch",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>rm -rf g &amp;&amp; mkdir -p g/a/b\ntouch g/x.log g/a/y.log g/a/b/z.log\necho g/**/*.log</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>rm -rf g &amp;&amp; mkdir -p g/a/b\ntouch g/x.log g/a/y.log g/a/b/z.log\necho g/**/*.log</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.1 Recursive wildcard defaults\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print in default bash (without globstar, as on macOS bash 3.2)?Đoạn lệnh sau chạy trong bash mặc định (không bật globstar, giống trên bash 3.2 của Mac) sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ng/a/y.log\n\nWithout recursive globbing, the doubled star matches one directory level here.\n\nĐây là khác biệt thầm lặng giữa zsh và bash: trong bash 3.2 (không có `globstar`) hoặc bash 5 khi chưa bật `shopt -s globstar`, `**` không đệ quy mà chỉ cư xử như một dấu `*` thường. Vì vậy `g/**/*.log` tương đương `g/*/*.log`, chỉ khớp duy nhất tệp sâu đúng 1 tầng là `g/a/y.log`, bỏ sót cả `g/x.log` lẫn `g/a/b/z.log` mà không hề báo lỗi.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>g/a/y.log</pre><p>Without recursive globbing, the doubled star matches one directory level here.</p>",
+      "solutionExplanationHtmlVi": "<pre>g/a/y.log</pre><p>Đây là khác biệt thầm lặng giữa zsh và bash: trong bash 3.2 (không có <code>globstar</code>) hoặc bash 5 khi chưa bật <code>shopt -s globstar</code>, <code>**</code> không đệ quy mà chỉ cư xử như một dấu <code>*</code> thường. Vì vậy <code>g/**/*.log</code> tương đương <code>g/*/*.log</code>, chỉ khớp duy nhất tệp sâu đúng 1 tầng là <code>g/a/y.log</code>, bỏ sót cả <code>g/x.log</code> lẫn <code>g/a/b/z.log</code> mà không hề báo lỗi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print in default <b>bash</b> (without <code>globstar</code>, as on macOS bash 3.2)?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chạy trong <b>bash</b> mặc định (không bật <code>globstar</code>, giống trên bash 3.2 của Mac) sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>g/a/b/z.log g/a/y.log</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>g/a/b/z.log g/a/y.log g/x.log</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>g/a/y.log</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>g/**/*.log</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Without recursive globbing, the doubled star matches one directory level here.</p><p><i>VI: Đây là khác biệt thầm lặng giữa zsh và bash: trong bash 3.2 (không có <code>globstar</code>) hoặc bash 5 khi chưa bật <code>shopt -s globstar</code>, <code>**</code> không đệ quy mà chỉ cư xử như một dấu <code>*</code> thường. Vì vậy <code>g/**/*.log</code> tương đương <code>g/*/*.log</code>, chỉ khớp duy nhất tệp sâu đúng 1 tầng là <code>g/a/y.log</code>, bỏ sót cả <code>g/x.log</code> lẫn <code>g/a/b/z.log</code> mà không hề báo lỗi.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.1 Measure file size in bytes on both macOS and Linux",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "tr",
+        "wc",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The image folder <code>anh/</code> contains <code>banner.jpg</code>. On Linux you normally use <code>stat -c %s</code>, while on macOS it is <code>stat -f %z</code>.</p><p>Use <b>one command</b> (a short pipeline is fine) that works identically on both macOS (BSD) and Linux (GNU) to get the size in bytes of <code>anh/banner.jpg</code> and write it to <code>ket-qua.txt</code>.</p><p>Format of <code>ket-qua.txt</code>: exactly 1 line containing only the integer byte count, with <b>no extra spaces</b> and <b>no filename</b> (for example: <code>42</code>).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh <code>anh/</code> có tệp <code>banner.jpg</code>. Trên Linux bạn thường dùng <code>stat -c %s</code>, còn trên Mac lại phải dùng <code>stat -f %z</code>.</p><p>Hãy dùng <b>một lệnh</b> (có thể nối ống) chạy được trên cả Mac (BSD) lẫn Linux (GNU) để lấy kích thước theo byte của <code>anh/banner.jpg</code> và ghi vào <code>ket-qua.txt</code>.</p><p>Yêu cầu định dạng <code>ket-qua.txt</code>: đúng 1 dòng chỉ chứa duy nhất con số kích thước, <b>không có dấu cách thừa</b> và <b>không kèm tên tệp</b> (ví dụ: <code>42</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the file through stdin.|||Lệnh `wc -c` chạy trên cả BSD và GNU. Nếu đọc tệp qua chuyển hướng `<` thì `wc` sẽ không in kèm tên tệp.",
+        "Strip padding from the byte count.|||Trên macOS, BSD `wc` vẫn chèn dấu cách ở đầu số. Nối thêm `| tr -d ' '` để xoá sạch khoảng trắng thừa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-151-measure-file-size-in-bytes-on-both-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh\nprintf 'LABFLOW-BANNER-IMAGE-DATA-0123456789ABCDEF' > anh/banner.jpg\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-151-measure-file-size-in-bytes-on-both-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 1 ]; then\n  echo \"Tệp ket-qua.txt phải chứa đúng 1 dòng.\"\n  exit 1\nfi\nexpected=$(wc -c < anh/banner.jpg | tr -d ' ')\nIFS= read -r actual < ket-qua.txt\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa đúng số byte hoặc vẫn còn dấu cách hay tên tệp.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đọc qua stdin (<) để bỏ tên tệp, nối tr -d ' ' để bỏ khoảng trắng đầu dòng của BSD wc\nwc -c < anh/banner.jpg | tr -d ' ' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>wc -c counts bytes. Input redirection omits the filename and removing padding makes the result portable.</p><pre>wc -c &lt; anh/banner.jpg | tr -d ' ' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>stat -c %s</code> (GNU) và <code>stat -f %z</code> (BSD) dùng cờ khác nhau hoàn toàn. <code>wc -c &lt; tệp</code> hoạt động trên cả hai hệ để đếm byte mà không in tên tệp, nhưng bản BSD trên Mac căn lề bằng dấu cách ở đầu. Thêm <code>| tr -d ' '</code> (hoặc <code>| awk '{print $1}'</code>) cho ra đúng một con số sạch trên mọi máy.</p><pre># Đọc qua stdin (&lt;) để bỏ tên tệp, nối tr -d ' ' để bỏ khoảng trắng đầu dòng của BSD wc\nwc -c &lt; anh/banner.jpg | tr -d ' ' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.1 Portable date parsing",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "date",
+        "printf",
+        "command substitution",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>ngay=$(LC_ALL=C date -d 2026-09-01 +%A 2&gt;/dev/null || LC_ALL=C date -j -f %Y-%m-%d 2026-09-01 +%A)\nprintf 'Ngay=%s\\n' \"$ngay\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>ngay=$(LC_ALL=C date -d 2026-09-01 +%A 2&gt;/dev/null || LC_ALL=C date -j -f %Y-%m-%d 2026-09-01 +%A)\nprintf 'Ngay=%s\\n' \"$ngay\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.1 Portable date parsing\n\nAnswer in the answer panel (no code needed).\n\n1. What does this \"try GNU, fall back to BSD\" snippet print on both macOS and Linux?Đoạn lệnh sau dùng mẫu \"thử GNU rồi dự phòng BSD\" chạy trên cả Mac lẫn Linux sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nNgay=Tuesday\n\nThe first date syntax serves GNU date. The fallback uses BSD date to interpret the same calendar day.\n\nTrên Linux, GNU `date -d 2026-09-01 +%A` thành công và trả về tên thứ đầy đủ là `Tuesday`, nên toán tử `||` bỏ qua vế sau. Trên macOS, BSD `date` từ chối cờ `-d` (lỗi được chuyển vào `/dev/null`) và trả mã thoát khác 0, nên `||` lập tức chạy nhánh dự phòng `date -j -f %Y-%m-%d 2026-09-01 +%A`, cũng cho ra đúng `Tuesday`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>Ngay=Tuesday</pre><p>The first date syntax serves GNU date. The fallback uses BSD date to interpret the same calendar day.</p>",
+      "solutionExplanationHtmlVi": "<pre>Ngay=Tuesday</pre><p>Trên Linux, GNU <code>date -d 2026-09-01 +%A</code> thành công và trả về tên thứ đầy đủ là <code>Tuesday</code>, nên toán tử <code>||</code> bỏ qua vế sau. Trên macOS, BSD <code>date</code> từ chối cờ <code>-d</code> (lỗi được chuyển vào <code>/dev/null</code>) và trả mã thoát khác 0, nên <code>||</code> lập tức chạy nhánh dự phòng <code>date -j -f %Y-%m-%d 2026-09-01 +%A</code>, cũng cho ra đúng <code>Tuesday</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this \"try GNU, fall back to BSD\" snippet print on both macOS and Linux?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau dùng mẫu \"thử GNU rồi dự phòng BSD\" chạy trên cả Mac lẫn Linux sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>Ngay=Tuesday\nTuesday</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>Ngay=</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>Ngay=Tuesday</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>Ngay=Tue</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The first date syntax serves GNU date. The fallback uses BSD date to interpret the same calendar day.</p><p><i>VI: Trên Linux, GNU <code>date -d 2026-09-01 +%A</code> thành công và trả về tên thứ đầy đủ là <code>Tuesday</code>, nên toán tử <code>||</code> bỏ qua vế sau. Trên macOS, BSD <code>date</code> từ chối cờ <code>-d</code> (lỗi được chuyển vào <code>/dev/null</code>) và trả mã thoát khác 0, nên <code>||</code> lập tức chạy nhánh dự phòng <code>date -j -f %Y-%m-%d 2026-09-01 +%A</code>, cũng cho ra đúng <code>Tuesday</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.1 Extract latencies and reverse lines without grep -P or tac",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "grep",
+        "sed",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server log <code>web.log</code> lists requests from oldest to newest; some lines include a latency value like <code>latency=128ms</code>.</p><p>A Linux teammate sent <code>grep -oP '\\d+(?=ms)' web.log | tac</code>, which breaks on macOS because BSD <code>grep</code> rejects <code>-P</code> (Perl regex) and macOS has no <code>tac</code> (while macOS's <code>tail -r</code> does not exist on Linux).</p><p>Combine portable tools that work on both macOS and Linux to:</p><ol><li>Extract every number immediately preceding <code>ms</code> in <code>web.log</code> (digits only, without <code>ms</code>).</li><li>Reverse the line order so the newest measurement appears first.</li><li>Save the result to <code>ket-qua.txt</code>, one number per line.</li></ol><p>Expected format of <code>ket-qua.txt</code>:</p><pre>92\n310\n...</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp log máy chủ web <code>web.log</code> ghi các yêu cầu theo thứ tự từ cũ đến mới; một số dòng có thông số độ trễ dạng <code>latency=128ms</code>.</p><p>Đồng nghiệp dùng Linux gửi lệnh <code>grep -oP '\\d+(?=ms)' web.log | tac</code>, nhưng mang sang Mac thì vỡ cả hai vế vì BSD <code>grep</code> không hỗ trợ <code>-P</code> (Perl regex) và macOS không có lệnh <code>tac</code> (còn <code>tail -r</code> của Mac lại không có trên Linux).</p><p>Hãy kết hợp các công cụ chạy được trên cả Mac và Linux để:</p><ol><li>Trích toàn bộ các con số đứng ngay trước <code>ms</code> trong <code>web.log</code> (chỉ lấy phần số, bỏ chữ <code>ms</code>).</li><li>Đảo ngược thứ tự để bản ghi mới nhất lên đầu.</li><li>Ghi kết quả vào <code>ket-qua.txt</code>, mỗi con số một dòng.</li></ol><p>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>92\n310\n...</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Match numeric latency tokens with extended grep.|||Dùng `grep -oE '[0-9]+ms'` thay cho `grep -oP`, rồi bỏ chữ `ms` ở cuối mỗi dòng bằng `sed 's/ms$//'`.",
+        "Remove the suffix and print stored lines in reverse order.|||Để đảo ngược các dòng trên cả BSD lẫn GNU, dùng `awk` lưu từng dòng vào mảng `a[NR]=$0` rồi in ngược trong khối `END`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-151-extract-latencies-and-reverse-lines.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > web.log\n2026-09-01 08:00:01 GET /health 200 ok\n2026-09-01 08:00:05 GET /api/orders 200 latency=45ms\n2026-09-01 08:00:12 POST /api/login 200 latency=128ms\n2026-09-01 08:00:19 GET /static/app.js 304 cached\n2026-09-01 08:00:25 GET /api/report 500 latency=310ms\n2026-09-01 08:00:33 GET /api/orders 200 latency=92ms\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-151-extract-latencies-and-reverse-lines.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Số dòng trong ket-qua.txt chưa đúng (cần lọc đúng các dòng có giá trị ms).\"\n  exit 1\nfi\nexpected=$(printf '92\\n310\\n128\\n45')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc thứ tự dòng trong ket-qua.txt chưa đúng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng ERE (-oE) thay PCRE (-oP), bỏ hậu tố ms bằng sed, và đảo ngược dòng bằng awk\ngrep -oE '[0-9]+ms' web.log | sed 's/ms$//' | awk '{a[NR]=$0} END{for(i=NR;i>=1;i--) print a[i]}' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Extended matching avoids PCRE dependencies. A short awk buffer replaces a platform-specific reversal utility.</p><pre>grep -oE '[0-9]+ms' web.log | sed 's/ms$//' | awk '{a[NR]=$0} END{for(i=NR;i&gt;=1;i--) print a[i]}' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>grep -oE</code> dùng biểu thức chính quy mở rộng (ERE), hoạt động giống nhau trên cả BSD <code>grep</code> và GNU <code>grep</code>. Vì ERE không có lookahead <code>(?=ms)</code>, ta bắt cả <code>[0-9]+ms</code> rồi gọt <code>ms</code> bằng <code>sed</code>. Cuối cùng, một dòng <code>awk</code> ngắn thay thế hoàn toàn cả <code>tac</code> (Linux) lẫn <code>tail -r</code> (macOS).</p><pre># Dùng ERE (-oE) thay PCRE (-oP), bỏ hậu tố ms bằng sed, và đảo ngược dòng bằng awk\ngrep -oE '[0-9]+ms' web.log | sed 's/ms$//' | awk '{a[NR]=$0} END{for(i=NR;i&gt;=1;i--) print a[i]}' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.1 Portable config updater and environment reporter script",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your LabFlow team has teammates on Mac laptops and servers on Ubuntu. Running <code>sed -i 's/mode=dev/mode=prod/g'</code> fails on macOS, while <code>sed -i '' ...</code> fails on Linux.</p><p>Write an executable script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>, using <code>set -euo pipefail</code>, and <code>chmod +x bai.sh</code>) that takes <b>1 argument</b>, a config file path (a sample <code>app.conf</code> is provided):</p><ol><li>If the argument is missing or the file does not exist, print an error to <code>stderr</code> and exit non-zero.</li><li>Replace every <code>mode=dev</code> with <code>mode=prod</code> in that file in a way that works on both BSD and GNU (either feature-detecting with <code>sed --version &gt;/dev/null 2&gt;&amp;1</code> or writing to a temp file and <code>mv</code>), leaving <b>no <code>.bak</code> or temp files</b> behind.</li><li>Print exactly 1 line to <code>stdout</code> in the format:<br><code>OS=&lt;mac|linux|khac&gt; BASH_MAJOR=&lt;num&gt; SIZE=&lt;bytes&gt;</code><br>where:<ul><li><code>OS</code> comes from <code>uname -s</code> (<code>Darwin</code> → <code>mac</code>, <code>Linux</code> → <code>linux</code>, anything else → <code>khac</code>).</li><li><code>BASH_MAJOR</code> is the running bash major version (<code>BASH_VERSINFO[0]</code>).</li><li><code>SIZE</code> is the file size in bytes <b>after</b> editing, with no extra spaces.</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồ án nhóm LabFlow có thành viên dùng laptop Mac và máy chủ dùng Ubuntu. Sửa tệp cấu hình bằng <code>sed -i 's/mode=dev/mode=prod/g'</code> chết trên Mac, còn <code>sed -i '' ...</code> lại chết trên Linux.</p><p>Hãy viết script <code>bai.sh</code> (mở đầu bằng <code>#!/usr/bin/env bash</code>, có <code>set -euo pipefail</code>, cấp quyền thực thi <code>chmod +x bai.sh</code>) nhận <b>1 tham số</b> là đường dẫn tệp cấu hình (thư mục đã có sẵn mẫu <code>app.conf</code>):</p><ol><li>Nếu thiếu tham số hoặc tệp không tồn tại, báo lỗi ra <code>stderr</code> và thoát khác 0.</li><li>Thay mọi chuỗi <code>mode=dev</code> trong tệp đó thành <code>mode=prod</code> bằng cách chạy được trên cả BSD và GNU (phát hiện tính năng <code>sed --version &gt;/dev/null 2&gt;&amp;1</code> hoặc ghi tệp tạm rồi <code>mv</code>), và <b>không để lại tệp <code>.bak</code> hay tệp tạm</b> trong thư mục.</li><li>In ra <code>stdout</code> đúng 1 dòng theo mẫu:<br><code>OS=&lt;mac|linux|khac&gt; BASH_MAJOR=&lt;so&gt; SIZE=&lt;byte&gt;</code><br>Trong đó:<ul><li><code>OS</code>: dựa vào <code>uname -s</code> (<code>Darwin</code> là <code>mac</code>, <code>Linux</code> là <code>linux</code>, còn lại là <code>khac</code>).</li><li><code>BASH_MAJOR</code>: số phiên bản chính của bash đang chạy (<code>BASH_VERSINFO[0]</code>).</li><li><code>SIZE</code>: kích thước theo byte của tệp <b>sau khi sửa</b>, không có dấu cách thừa.</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Write changes through a temporary file.|||Đặt dấu nháy kép quanh `\"$1\"` ở mọi nơi để tên tệp chứa dấu cách không bị vỡ. Với sửa tệp tại chỗ, tạo tệp tạm ngay cạnh tệp gốc (`tmp=\"${f}.tmp.$$\"`), chạy `sed ... \"$f\" > \"$tmp\"` rồi `mv \"$tmp\" \"$f\"`.",
+        "Use uname and BASH_VERSINFO for the report.|||Dùng `case \"$(uname -s)\" in Darwin) os=\"mac\" ;; Linux) os=\"linux\" ;; *) os=\"khac\" ;; esac`, lấy phiên bản bằng `${BASH_VERSINFO[0]}`, và đo byte bằng `wc -c < \"$f\" | tr -d ' '`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-151-portable-config-updater-and-environ.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > app.conf\napp=labflow\nmode=dev\nport=8080\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-151-portable-config-updater-and-environ.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\nfirst_line=$(head -n 1 bai.sh)\ncase \"$first_line\" in\n  \"#!/usr/bin/env bash\") ;;\n  *)\n    echo \"Dòng shebang của bai.sh phải là #!/usr/bin/env bash.\"\n    exit 1\n    ;;\nesac\n\ntmpdir=\".kiem_tmp_4\"\nrm -rf \"$tmpdir\"\nmkdir -p \"$tmpdir\"\ntrap 'rm -rf \"$tmpdir\"' EXIT\n\ncase \"$(uname -s)\" in\n  Darwin) exp_os=\"mac\" ;;\n  Linux)  exp_os=\"linux\" ;;\n  *)      exp_os=\"khac\" ;;\nesac\nexp_major=$(/usr/bin/env bash -c 'echo \"${BASH_VERSINFO[0]}\"')\n\n# Ca 1: tệp cấu hình chuẩn\nprintf 'app=labflow\\nmode=dev\\nport=8080\\n' > \"$tmpdir/std.conf\"\nout1=$(./bai.sh \"$tmpdir/std.conf\") || { echo \"bai.sh trả về lỗi khi chạy với tệp cấu hình hợp lệ.\"; exit 1; }\nif ! grep -q '^mode=prod$' \"$tmpdir/std.conf\" || grep -q 'mode=dev' \"$tmpdir/std.conf\"; then\n  echo \"bai.sh chưa đổi đúng mode=dev thành mode=prod trong tệp.\"\n  exit 1\nfi\nexp_size1=$(wc -c < \"$tmpdir/std.conf\" | tr -d ' ')\nif [ \"$out1\" != \"OS=${exp_os} BASH_MAJOR=${exp_major} SIZE=${exp_size1}\" ]; then\n  echo \"Dòng kết quả chưa khớp định dạng OS=<...> BASH_MAJOR=<...> SIZE=<...>.\"\n  exit 1\nfi\nif [ \"$(ls \"$tmpdir\" | wc -l | tr -d ' ')\" -ne 1 ]; then\n  echo \"bai.sh để lại tệp .bak hoặc tệp tạm sau khi chạy.\"\n  exit 1\nfi\n\n# Ca 2: tệp có dấu cách trong tên và nhiều lần mode=dev\nprintf 'mode=dev\\nmode=dev\\n' > \"$tmpdir/cau hinh moi.conf\"\nout2=$(./bai.sh \"$tmpdir/cau hinh moi.conf\") || { echo \"bai.sh bị lỗi khi tên tệp có dấu cách.\"; exit 1; }\nif grep -q 'mode=dev' \"$tmpdir/cau hinh moi.conf\"; then\n  echo \"bai.sh chưa thay hết mọi chuỗi mode=dev trong tệp có dấu cách.\"\n  exit 1\nfi\nexp_size2=$(wc -c < \"$tmpdir/cau hinh moi.conf\" | tr -d ' ')\nif [ \"$out2\" != \"OS=${exp_os} BASH_MAJOR=${exp_major} SIZE=${exp_size2}\" ]; then\n  echo \"Dòng kết quả sai khi xử lý tệp có dấu cách trong tên.\"\n  exit 1\nfi\n\n# Ca 3: tệp rỗng\n: > \"$tmpdir/rong.conf\"\nout3=$(./bai.sh \"$tmpdir/rong.conf\") || { echo \"bai.sh bị lỗi khi xử lý tệp rỗng.\"; exit 1; }\nif [ \"$out3\" != \"OS=${exp_os} BASH_MAJOR=${exp_major} SIZE=0\" ]; then\n  echo \"Dòng kết quả sai với tệp rỗng (cần SIZE=0).\"\n  exit 1\nfi\n\n# Ca 4: thiếu tham số hoặc tệp không tồn tại\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  exit 1\nfi\nif ./bai.sh \"$tmpdir/khong-co.conf\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi tệp không tồn tại.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 <tep-cau-hinh>\" >&2\n  exit 1\nfi\n\nf=\"$1\"\ntmp=\"${f}.tmp.$$\"\ntrap 'rm -f \"$tmp\"' EXIT\n\n# Ghi ra tệp tạm rồi mv thay vì sed -i để chạy giống hệt trên BSD lẫn GNU và không để lại .bak\nsed 's/mode=dev/mode=prod/g' \"$f\" > \"$tmp\"\nmv \"$tmp\" \"$f\"\n\ncase \"$(uname -s)\" in\n  Darwin) os=\"mac\" ;;\n  Linux)  os=\"linux\" ;;\n  *)      os=\"khac\" ;;\nesac\n\nsize=$(wc -c < \"$f\" | tr -d ' ')\nprintf 'OS=%s BASH_MAJOR=%s SIZE=%s\\n' \"$os\" \"${BASH_VERSINFO[0]}\" \"$size\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Portable tools can replace platform-specific flags. Byte counts through stdin avoid differing stat formats.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep-cau-hinh&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nf=\"$1\"\ntmp=\"${f}.tmp.$$\"\ntrap 'rm -f \"$tmp\"' EXIT\n\nsed 's/mode=dev/mode=prod/g' \"$f\" &gt; \"$tmp\"\nmv \"$tmp\" \"$f\"\n\ncase \"$(uname -s)\" in\n  Darwin) os=\"mac\" ;;\n  Linux)  os=\"linux\" ;;\n  *)      os=\"khac\" ;;\nesac\n\nsize=$(wc -c &lt; \"$f\" | tr -d ' ')\nprintf 'OS=%s BASH_MAJOR=%s SIZE=%s\\n' \"$os\" \"${BASH_VERSINFO[0]}\" \"$size\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Dùng <code>#!/usr/bin/env bash</code> chọn đúng bản <code>bash</code> đầu tiên trên <code>PATH</code> thay vì ghim cứng vào <code>/bin/bash</code> (bản 3.2 trên Mac). Đọc <code>uname -s</code> phân biệt <code>Darwin</code> với <code>Linux</code>, còn <code>${BASH_VERSINFO[0]}</code> cho biết phiên bản chính của bash. Ghi ra tệp tạm rồi <code>mv</code> (hoặc bọc hàm dò <code>sed --version</code>) tránh hoàn toàn khác biệt giữa <code>sed -i</code> (GNU) và <code>sed -i ''</code> (BSD), đồng thời giữ mọi biến trong ngoặc kép để an toàn với dấu cách.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep-cau-hinh&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nf=\"$1\"\ntmp=\"${f}.tmp.$$\"\ntrap 'rm -f \"$tmp\"' EXIT\n\n# Ghi ra tệp tạm rồi mv thay vì sed -i để chạy giống hệt trên BSD lẫn GNU và không để lại .bak\nsed 's/mode=dev/mode=prod/g' \"$f\" &gt; \"$tmp\"\nmv \"$tmp\" \"$f\"\n\ncase \"$(uname -s)\" in\n  Darwin) os=\"mac\" ;;\n  Linux)  os=\"linux\" ;;\n  *)      os=\"khac\" ;;\nesac\n\nsize=$(wc -c &lt; \"$f\" | tr -d ' ')\nprintf 'OS=%s BASH_MAJOR=%s SIZE=%s\\n' \"$os\" \"${BASH_VERSINFO[0]}\" \"$size\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.1 Port a bash 4+ script to run on macOS bash 3.2",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the LabFlow project, an Ubuntu teammate wrote a script that reads service names from <code>services.txt</code>, upper-cases them, and prints the last item. It uses <code>mapfile</code>, <code>${x^^}</code>, and negative index <code>${arr[-1]}</code> — all of which crash under macOS <code>/bin/bash</code> (3.2).</p><p>Write an executable script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>, using <code>set -euo pipefail</code>, and <code>chmod +x bai.sh</code>) that runs on <b>both bash 3.2 and bash 5</b>, taking <b>1 argument</b> pointing to a list file (one service name per line, may contain spaces):</p><ol><li>If the argument is missing or the file does not exist, print an error to <code>stderr</code> and exit non-zero.</li><li>Skip blank lines. If the file is empty (or has only blank lines), exit 0 and print nothing.</li><li>Do <b>not</b> use bash 4+ features (<code>mapfile</code>, <code>readarray</code>, <code>${x^^}</code>, <code>${arr[-1]}</code>).</li><li>Convert each name to UPPERCASE while keeping spaces intact, print lines as <code>&lt;index&gt;: &lt;UPPER&gt;</code> (1-based), and print a final line <code>LAST=&lt;UPPER&gt;</code> for the last element.</li></ol><p>Example for a file containing <code>api</code> and <code>web ui</code>:</p><pre>1: API\n2: WEB UI\nLAST=WEB UI</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong dự án LabFlow, một đồng nghiệp dùng Ubuntu viết script đọc danh sách dịch vụ từ <code>services.txt</code>, đổi sang chữ hoa rồi in phần tử cuối. Script đó dùng <code>mapfile</code>, <code>${x^^}</code> và chỉ số âm <code>${arr[-1]}</code> — tất cả đều bị lỗi khi chạy bằng <code>/bin/bash</code> (3.2) trên Mac.</p><p>Hãy viết script <code>bai.sh</code> (bắt đầu bằng <code>#!/usr/bin/env bash</code>, có <code>set -euo pipefail</code>, cấp quyền thực thi <code>chmod +x bai.sh</code>) chạy được trên <b>cả bash 3.2 lẫn bash 5</b>, nhận <b>1 tham số</b> là đường dẫn tệp danh sách (mỗi dòng một tên dịch vụ, có thể chứa dấu cách):</p><ol><li>Nếu thiếu tham số hoặc tệp không tồn tại, báo lỗi ra <code>stderr</code> và thoát khác 0.</li><li>Bỏ qua các dòng trống. Nếu tệp rỗng (hoặc chỉ có dòng trống) thì thoát 0 và không in gì.</li><li><b>Không dùng</b> các tính năng chỉ có ở bash 4+ (<code>mapfile</code>, <code>readarray</code>, <code>${x^^}</code>, <code>${arr[-1]}</code>).</li><li>Chuyển từng tên sang CHỮ HOA, giữ nguyên dấu cách bên trong tên, in theo dạng <code>&lt;stt&gt;: &lt;TEN_HOA&gt;</code> (đánh số từ 1), và dòng cuối in phần tử cuối cùng theo dạng <code>LAST=&lt;TEN_HOA&gt;</code>.</li></ol><p>Ví dụ với tệp gồm <code>api</code> và <code>web ui</code>:</p><pre>1: API\n2: WEB UI\nLAST=WEB UI</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Replace newer Bash features with portable operations.|||Đọc từng dòng bằng `while IFS= read -r line || [ -n \"$line\" ]; do ... done < \"$1\"` để không tách từ ở dấu cách và không sót dòng cuối thiếu ký tự xuống dòng. Đổi chữ hoa bằng `tr '[:lower:]' '[:upper:]'`.",
+        "Keep a separate array length and handle zero entries first.|||Trong bash 3.2 dưới `set -u`, khai triển mảng rỗng sẽ báo lỗi `unbound variable`. Hãy tự giữ biến đếm `n=0`, gán `arr[$n]=\"$upper\"`, thoát sớm khi `n -eq 0`, và lấy phần tử cuối bằng chỉ số `n - 1`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-151-port-a-bash-4-script-to-run-on-maco.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > services.txt\napi\nworker\nweb ui\nauth service\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-151-port-a-bash-4-script-to-run-on-maco.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x bai.sh).\"\n  exit 1\nfi\n\nif grep -v '^[[:space:]]*#' bai.sh | grep -qE '(mapfile|readarray|\\$\\{[^}]*\\^\\^|\\$\\{[^}]*\\[-1\\]\\})'; then\n  echo \"bai.sh vẫn còn dùng cú pháp chỉ chạy ở bash 4+ nên sẽ vỡ trên bash 3.2.\"\n  exit 1\nfi\n\ntmpdir=\".kiem_tmp_5\"\nrm -rf \"$tmpdir\"\nmkdir -p \"$tmpdir\"\ntrap 'rm -rf \"$tmpdir\"' EXIT\n\n# Ca 1: tệp mẫu có dấu cách trong tên dịch vụ\nout1=$(./bai.sh services.txt) || { echo \"bai.sh bị lỗi khi chạy với services.txt.\"; exit 1; }\nexp1=$(printf '1: API\\n2: WORKER\\n3: WEB UI\\n4: AUTH SERVICE\\nLAST=AUTH SERVICE')\nif [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả với services.txt chưa đúng định dạng hoặc bị tách từ ở dòng có dấu cách.\"\n  exit 1\nfi\n\n# Ca 2: tên tệp có dấu cách, có dòng trống và dòng cuối không có ký tự xuống dòng\nprintf 'db\\n\\nmail worker' > \"$tmpdir/dich vu.txt\"\nout2=$(./bai.sh \"$tmpdir/dich vu.txt\") || { echo \"bai.sh bị lỗi khi tên tệp có dấu cách hoặc dòng cuối thiếu xuống dòng.\"; exit 1; }\nexp2=$(printf '1: DB\\n2: MAIL WORKER\\nLAST=MAIL WORKER')\nif [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Kết quả chưa đúng với tệp có dòng trống hoặc thiếu xuống dòng cuối tệp.\"\n  exit 1\nfi\n\n# Ca 3: tệp rỗng\n: > \"$tmpdir/rong.txt\"\nout3=$(./bai.sh \"$tmpdir/rong.txt\") || { echo \"bai.sh bị lỗi khi xử lý tệp rỗng.\"; exit 1; }\nif [ -n \"$out3\" ]; then\n  echo \"Với tệp rỗng, bai.sh không được in gì ra stdout.\"\n  exit 1\nfi\n\n# Ca 4: thiếu tham số hoặc tệp không tồn tại\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số.\"\n  exit 1\nfi\nif ./bai.sh \"$tmpdir/khong-ton-tai.txt\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi tệp không tồn tại.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 <tep-danh-sach>\" >&2\n  exit 1\nfi\n\n# Dùng while read + tr + biến đếm để chạy ổn trên cả bash 3.2 (kể cả với set -u)\narr=()\nn=0\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  [ -z \"$line\" ] && continue\n  upper=$(printf '%s\\n' \"$line\" | tr '[:lower:]' '[:upper:]')\n  arr[$n]=\"$upper\"\n  n=$((n + 1))\ndone < \"$1\"\n\nif [ \"$n\" -eq 0 ]; then\n  exit 0\nfi\n\ni=0\nwhile [ \"$i\" -lt \"$n\" ]; do\n  printf '%d: %s\\n' \"$((i + 1))\" \"${arr[$i]}\"\n  i=$((i + 1))\ndone\n\nlast_idx=$((n - 1))\nprintf 'LAST=%s\\n' \"${arr[$last_idx]}\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Older Bash can treat an empty array as unset under nounset. Explicit counts avoid expanding an empty array.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep-danh-sach&gt;\" &gt;&amp;2\n  exit 1\nfi\n\narr=()\nn=0\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  [ -z \"$line\" ] &amp;&amp; continue\n  upper=$(printf '%s\\n' \"$line\" | tr '[:lower:]' '[:upper:]')\n  arr[$n]=\"$upper\"\n  n=$((n + 1))\ndone &lt; \"$1\"\n\nif [ \"$n\" -eq 0 ]; then\n  exit 0\nfi\n\ni=0\nwhile [ \"$i\" -lt \"$n\" ]; do\n  printf '%d: %s\\n' \"$((i + 1))\" \"${arr[$i]}\"\n  i=$((i + 1))\ndone\n\nlast_idx=$((n - 1))\nprintf 'LAST=%s\\n' \"${arr[$last_idx]}\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Apple giữ <code>/bin/bash</code> ở bản 3.2 (GPLv2) nên mọi tính năng bash 4+ như <code>mapfile</code>, <code>${x^^}</code>, <code>${arr[-1]}</code> đều chết trên Mac. Vòng lặp <code>while IFS= read -r line || [ -n \"$line\" ]</code> đọc từng dòng nguyên vẹn (không bị bash tách từ ở dấu cách như <code>for ... in $(cat ...)</code>), <code>tr</code> đổi chữ hoa di động, và dùng biến đếm <code>n</code> giúp tránh cả chỉ số âm lẫn lỗi mảng rỗng dưới <code>set -u</code> của bash 3.2.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -lt 1 ] || [ ! -f \"$1\" ]; then\n  echo \"Cach dung: $0 &lt;tep-danh-sach&gt;\" &gt;&amp;2\n  exit 1\nfi\n\n# Dùng while read + tr + biến đếm để chạy ổn trên cả bash 3.2 (kể cả với set -u)\narr=()\nn=0\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  [ -z \"$line\" ] &amp;&amp; continue\n  upper=$(printf '%s\\n' \"$line\" | tr '[:lower:]' '[:upper:]')\n  arr[$n]=\"$upper\"\n  n=$((n + 1))\ndone &lt; \"$1\"\n\nif [ \"$n\" -eq 0 ]; then\n  exit 0\nfi\n\ni=0\nwhile [ \"$i\" -lt \"$n\" ]; do\n  printf '%d: %s\\n' \"$((i + 1))\" \"${arr[$i]}\"\n  i=$((i + 1))\ndone\n\nlast_idx=$((n - 1))\nprintf 'LAST=%s\\n' \"${arr[$last_idx]}\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.1 Reversing a short stream",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "sed",
+        "awk",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'mot\\nhai\\nba\\nbon\\n' | sed '$d' | awk '{a[NR]=$0} END{for(i=NR;i&gt;=1;i--) print a[i]}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'mot\\nhai\\nba\\nbon\\n' | sed '$d' | awk '{a[NR]=$0} END{for(i=NR;i&gt;=1;i--) print a[i]}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.1 Reversing a short stream\n\nAnswer in the answer panel (no code needed).\n\n1. What does this portable replacement for head -n -1 | tac print?Đoạn lệnh di động thay cho head -n -1 | tac dưới đây sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nba\nhai\nmot\n\nsed removes the final record. awk stores the remaining lines and prints them from the last index down.\n\n`sed '$d'` đặt trong nháy đơn nên `$` không phải biến shell mà là địa chỉ dòng cuối của `sed`, xoá dòng `bon` và giữ lại `mot`, `hai`, `ba`. Sau đó `awk` lưu 3 dòng vào mảng `a[1..3]` rồi lặp ngược từ `NR` (3) về 1, in ra lần lượt `ba`, `hai`, `mot`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>ba\nhai\nmot</pre><p>sed removes the final record. awk stores the remaining lines and prints them from the last index down.</p>",
+      "solutionExplanationHtmlVi": "<pre>ba\nhai\nmot</pre><p><code>sed '$d'</code> đặt trong nháy đơn nên <code>$</code> không phải biến shell mà là địa chỉ dòng cuối của <code>sed</code>, xoá dòng <code>bon</code> và giữ lại <code>mot</code>, <code>hai</code>, <code>ba</code>. Sau đó <code>awk</code> lưu 3 dòng vào mảng <code>a[1..3]</code> rồi lặp ngược từ <code>NR</code> (3) về 1, in ra lần lượt <code>ba</code>, <code>hai</code>, <code>mot</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does this portable replacement for <code>head -n -1 | tac</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh di động thay cho <code>head -n -1 | tac</code> dưới đây sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ba\nhai\nmot</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>bon\nba\nhai</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>mot\nhai\nba</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>bon\nba\nhai\nmot</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>sed removes the final record. awk stores the remaining lines and prints them from the last index down.</p><p><i>VI: <code>sed '$d'</code> đặt trong nháy đơn nên <code>$</code> không phải biến shell mà là địa chỉ dòng cuối của <code>sed</code>, xoá dòng <code>bon</code> và giữ lại <code>mot</code>, <code>hai</code>, <code>ba</code>. Sau đó <code>awk</code> lưu 3 dòng vào mảng <code>a[1..3]</code> rồi lặp ngược từ <code>NR</code> (3) về 1, in ra lần lượt <code>ba</code>, <code>hai</code>, <code>mot</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.1 Rewrite a log-rotation script for both macOS and Ubuntu",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-15-1-macos-zsh-bsd"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p><b>Real-world scenario (LabFlow):</b> A teammate on an Ubuntu server handed over a log-rotation workflow, but on a Mac laptop it fails repeatedly because it relies on GNU flags (<code>head -n -1</code>, <code>sed -i</code>, <code>stat -c %s</code>) and trips over <code>xargs rm</code> when no temporary files exist.</p><p>Write an executable script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code>, using <code>set -euo pipefail</code>, and <code>chmod +x bai.sh</code>) that behaves identically on macOS (bash 3.2 + BSD) and Linux (bash 5 + GNU). It accepts <b>2 arguments</b>:</p><pre>./bai.sh &lt;log_dir&gt; &lt;iso_date&gt;</pre><p>A sample folder <code>logs-api</code> is prepared for testing with a date like <code>2026-09-01</code>.</p><p>Requirements:</p><ol><li>Validate inputs: if there are not exactly 2 arguments, <code>&lt;log_dir&gt;</code> is not an existing directory, or <code>&lt;iso_date&gt;</code> does not match <code>YYYY-MM-DD</code>, print an error to <code>stderr</code> and exit non-zero.</li><li>Delete all <code>*.tmp</code> files directly inside <code>&lt;log_dir&gt;</code> (depth 1), handling spaces in directory and file names, and <b>succeeding silently</b> when no <code>.tmp</code> files exist.</li><li>If <code>&lt;log_dir&gt;/app.log</code> does not exist, exit 0 and print <code>NO_LOG</code> to <code>stdout</code>.</li><li>If <code>&lt;log_dir&gt;/app.log</code> exists:<ul><li>If non-empty: drop the last line (footer) and replace all <code>ERROR</code> with <code>ERR</code>, leaving no <code>.bak</code> or temp files behind. If empty (0 bytes), keep it 0 bytes.</li><li>Rename <code>app.log</code> to <code>app-&lt;YYYYMMDD&gt;.log</code> (hyphens removed from <code>&lt;iso_date&gt;</code>) inside <code>&lt;log_dir&gt;</code>.</li><li>Print exactly 1 line to <code>stdout</code>:<br><code>&lt;new_filename&gt; &lt;size_in_bytes&gt; &lt;line_count&gt;</code><br>Example: <code>app-20260901.log 52 3</code> (basename only, no directory prefix, no extra spaces around the numbers).</li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p><b>Tình huống thực tế (LabFlow):</b> Đồng nghiệp trên máy chủ Ubuntu bàn giao một quy trình xoay vòng log, nhưng mang sang laptop Mac thì hỏng liên tiếp vì phụ thuộc vào cờ GNU (<code>head -n -1</code>, <code>sed -i</code>, <code>stat -c %s</code>) và vướng bẫy <code>xargs rm</code> khi không có tệp tạm.</p><p>Hãy viết script <code>bai.sh</code> (bắt đầu bằng <code>#!/usr/bin/env bash</code>, dùng <code>set -euo pipefail</code>, cấp quyền thực thi <code>chmod +x bai.sh</code>) chạy giống hệt trên cả Mac (bash 3.2 + BSD) lẫn Linux (bash 5 + GNU). Script nhận <b>2 tham số</b>:</p><pre>./bai.sh &lt;thu_muc_log&gt; &lt;ngay_iso&gt;</pre><p>Ví dụ thư mục mẫu đã có sẵn <code>logs-api</code> và ngày <code>2026-09-01</code>.</p><p>Yêu cầu chi tiết:</p><ol><li>Kiểm tra đầu vào: nếu không đủ đúng 2 tham số, <code>&lt;thu_muc_log&gt;</code> không phải thư mục tồn tại, hoặc <code>&lt;ngay_iso&gt;</code> không đúng dạng <code>YYYY-MM-DD</code> (4 chữ số - 2 chữ số - 2 chữ số) thì báo lỗi ra <code>stderr</code> và thoát khác 0.</li><li>Dọn sạch mọi tệp <code>*.tmp</code> nằm trực tiếp trong <code>&lt;thu_muc_log&gt;</code> (chỉ độ sâu 1), kể cả khi tên tệp hoặc tên thư mục có dấu cách, và <b>không báo lỗi</b> nếu không có tệp <code>.tmp</code> nào.</li><li>Nếu <code>&lt;thu_muc_log&gt;</code> không có tệp <code>app.log</code>, thoát 0 và in ra <code>stdout</code> đúng một dòng: <code>NO_LOG</code>.</li><li>Nếu có <code>&lt;thu_muc_log&gt;/app.log</code>:<ul><li>Nếu tệp không rỗng: bỏ dòng cuối cùng (dòng chân trang) và đổi mọi <code>ERROR</code> thành <code>ERR</code>, không để lại tệp <code>.bak</code> hay tệp tạm. Nếu tệp rỗng (0 byte), giữ nguyên rỗng 0 byte.</li><li>Đổi tên <code>app.log</code> thành <code>app-&lt;YYYYMMDD&gt;.log</code> (bỏ dấu <code>-</code> trong <code>&lt;ngay_iso&gt;</code>) ngay trong <code>&lt;thu_muc_log&gt;</code>.</li><li>In ra <code>stdout</code> đúng 1 dòng theo định dạng:<br><code>&lt;ten_tep_moi&gt; &lt;kich_thuoc_byte&gt; &lt;so_dong&gt;</code><br>Ví dụ: <code>app-20260901.log 52 3</code> (chỉ tên tệp, không kèm đường dẫn thư mục; hai con số không có dấu cách thừa).</li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Validate the directory and date.|||Để dọn tệp `.tmp` an toàn trên cả BSD lẫn GNU (kể cả khi rỗng hoặc tên có dấu cách), dùng `find \"$dir\" -maxdepth 1 -type f -name '*.tmp' -exec rm -f {} +`. Kiểm tra định dạng ngày bằng `case \"$ngay\" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) exit 1 ;; esac`.",
+        "Combine the two edits in sed and measure the result with wc.|||Khi `app.log` không rỗng (`[ -s \"$src\" ]`), có thể ghép hai thao tác trong một lệnh `sed -e '$d' -e 's/ERROR/ERR/g' \"$src\" > \"$tmp\"`, sau đó `mv \"$tmp\" \"$dst\"` và `rm -f \"$src\"`. Đo kích thước và số dòng bằng `wc -c` và `wc -l` qua `<` kết hợp `tr -d ' '`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-151-rewrite-a-log-rotation-script-for-b.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs-api\ncat <<'EOF' > logs-api/app.log\n08:01 INFO start api\n08:02 ERROR db timeout\n08:03 ERROR retry failed\n---END---\nEOF\nprintf 'tam\\n' > \"logs-api/bo nho tam.tmp\"\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-151-rewrite-a-log-rotation-script-for-b.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (chmod +x bai.sh).\"\n  exit 1\nfi\nfirst_line=$(head -n 1 bai.sh)\ncase \"$first_line\" in\n  \"#!/usr/bin/env bash\") ;;\n  *)\n    echo \"Dòng đầu tiên của bai.sh phải là #!/usr/bin/env bash.\"\n    exit 1\n    ;;\nesac\n\ntmpdir=\".kiem_tmp_6\"\nrm -rf \"$tmpdir\"\nmkdir -p \"$tmpdir\"\ntrap 'rm -rf \"$tmpdir\"' EXIT\n\n# Ca 1: thư mục và tệp .tmp có dấu cách, có app.log\nd1=\"$tmpdir/dich vu web\"\nmkdir -p \"$d1\"\nprintf '08:01 INFO start\\n08:02 ERROR db down\\n08:03 ERROR retry\\n---END---\\n' > \"$d1/app.log\"\nprintf 'x\\n' > \"$d1/cache cu.tmp\"\nprintf 'y\\n' > \"$d1/a.tmp\"\n\nout1=$(./bai.sh \"$d1\" 2026-09-01) || { echo \"bai.sh bị lỗi ở ca thư mục và tệp .tmp có dấu cách.\"; exit 1; }\nif [ -e \"$d1/app.log\" ]; then\n  echo \"bai.sh chưa đổi tên hoặc xoá tệp app.log cũ.\"\n  exit 1\nfi\nif [ ! -f \"$d1/app-20260901.log\" ]; then\n  echo \"Không thấy tệp đích app-20260901.log sau khi xoay vòng.\"\n  exit 1\nfi\nrem1=$(ls \"$d1\" | wc -l | tr -d ' ')\nif [ \"$rem1\" -ne 1 ]; then\n  echo \"Trong thư mục vẫn còn sót tệp .tmp, .bak hoặc tệp tạm.\"\n  exit 1\nfi\nexp_content1=$(printf '08:01 INFO start\\n08:02 ERR db down\\n08:03 ERR retry')\nact_content1=$(cat \"$d1/app-20260901.log\")\nif [ \"$act_content1\" != \"$exp_content1\" ]; then\n  echo \"Nội dung tệp log sau khi xử lý chưa đúng (cần bỏ dòng cuối và đổi ERROR thành ERR).\"\n  exit 1\nfi\nexp_bytes1=$(wc -c < \"$d1/app-20260901.log\" | tr -d ' ')\nexp_lines1=$(wc -l < \"$d1/app-20260901.log\" | tr -d ' ')\nif [ \"$out1\" != \"app-20260901.log ${exp_bytes1} ${exp_lines1}\" ]; then\n  echo \"Dòng báo cáo ra stdout chưa khớp mẫu '<ten_tep_moi> <byte> <so_dong>'.\"\n  exit 1\nfi\n\n# Ca 2: không có tệp .tmp nào và app.log rỗng 0 byte\nd2=\"$tmpdir/khong-tmp\"\nmkdir -p \"$d2\"\n: > \"$d2/app.log\"\nout2=$(./bai.sh \"$d2\" 2026-09-02) || { echo \"bai.sh bị lỗi khi không có tệp .tmp hoặc khi app.log rỗng.\"; exit 1; }\nif [ ! -f \"$d2/app-20260902.log\" ]; then\n  echo \"Không thấy tệp đích khi xử lý app.log rỗng.\"\n  exit 1\nfi\nif [ \"$out2\" != \"app-20260902.log 0 0\" ]; then\n  echo \"Báo cáo sai với app.log rỗng (cần đúng 'app-20260902.log 0 0').\"\n  exit 1\nfi\n\n# Ca 3: không có app.log, chỉ có tệp .tmp\nd3=\"$tmpdir/khong-log\"\nmkdir -p \"$d3\"\nprintf 'z\\n' > \"$d3/tam.tmp\"\nout3=$(./bai.sh \"$d3\" 2026-09-03) || { echo \"bai.sh bị lỗi khi thư mục không có app.log.\"; exit 1; }\nif [ \"$out3\" != \"NO_LOG\" ]; then\n  echo \"Khi thư mục không có app.log, bai.sh phải in đúng 'NO_LOG'.\"\n  exit 1\nfi\nif [ -e \"$d3/tam.tmp\" ]; then\n  echo \"bai.sh chưa dọn tệp .tmp trong thư mục không có app.log.\"\n  exit 1\nfi\n\n# Ca 4: đầu vào không hợp lệ\nif ./bai.sh \"$d1\" >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thiếu tham số ngày.\"\n  exit 1\nfi\nif ./bai.sh \"$tmpdir/khong-ton-tai\" 2026-09-01 >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi thư mục không tồn tại.\"\n  exit 1\nfi\nif ./bai.sh \"$d3\" 2026/09/01 >/dev/null 2>&1; then\n  echo \"bai.sh phải thoát khác 0 khi ngày không đúng dạng YYYY-MM-DD.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -ne 2 ]; then\n  echo \"Cach dung: $0 <thu_muc_log> <YYYY-MM-DD>\" >&2\n  exit 1\nfi\n\ndir=\"$1\"\nngay=\"$2\"\n\nif [ ! -d \"$dir\" ]; then\n  echo \"Thu muc khong ton tai: $dir\" >&2\n  exit 1\nfi\n\ncase \"$ngay\" in\n  [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;\n  *)\n    echo \"Ngay khong hop le (can YYYY-MM-DD): $ngay\" >&2\n    exit 1\n    ;;\nesac\n\n# find -exec ... {} + không chạy rm khi danh sách rỗng và an toàn với dấu cách trên cả BSD lẫn GNU\nfind \"$dir\" -maxdepth 1 -type f -name '*.tmp' -exec rm -f {} +\n\nsrc=\"$dir/app.log\"\nif [ ! -f \"$src\" ]; then\n  echo \"NO_LOG\"\n  exit 0\nfi\n\nngay_ghep=$(printf '%s' \"$ngay\" | tr -d '-')\nten_moi=\"app-${ngay_ghep}.log\"\ndst=\"$dir/$ten_moi\"\n\nif [ -s \"$src\" ]; then\n  # Bỏ dòng cuối và thay ERROR bằng sed qua tệp tạm rồi mv để không vướng bẫy sed -i\n  tmp=\"${src}.work.$$\"\n  trap 'rm -f \"$tmp\"' EXIT\n  sed -e '$d' -e 's/ERROR/ERR/g' \"$src\" > \"$tmp\"\n  mv \"$tmp\" \"$dst\"\n  rm -f \"$src\"\nelse\n  mv \"$src\" \"$dst\"\nfi\n\nbytes=$(wc -c < \"$dst\" | tr -d ' ')\nlines=$(wc -l < \"$dst\" | tr -d ' ')\nprintf '%s %s %s\\n' \"$ten_moi\" \"$bytes\" \"$lines\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Writing to a temporary path prevents premature truncation. Explicit empty-file handling keeps the report consistent.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -ne 2 ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_log&gt; &lt;YYYY-MM-DD&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nngay=\"$2\"\n\nif [ ! -d \"$dir\" ]; then\n  echo \"Thu muc khong ton tai: $dir\" &gt;&amp;2\n  exit 1\nfi\n\ncase \"$ngay\" in\n  [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;\n  *)\n    echo \"Ngay khong hop le (can YYYY-MM-DD): $ngay\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\nfind \"$dir\" -maxdepth 1 -type f -name '*.tmp' -exec rm -f {} +\n\nsrc=\"$dir/app.log\"\nif [ ! -f \"$src\" ]; then\n  echo \"NO_LOG\"\n  exit 0\nfi\n\nngay_ghep=$(printf '%s' \"$ngay\" | tr -d '-')\nten_moi=\"app-${ngay_ghep}.log\"\ndst=\"$dir/$ten_moi\"\n\nif [ -s \"$src\" ]; then\n  # Bỏ dòng cuối và thay ERROR bằng sed qua tệp tạm rồi mv để không vướng bẫy sed -i\n  tmp=\"${src}.work.$$\"\n  trap 'rm -f \"$tmp\"' EXIT\n  sed -e '$d' -e 's/ERROR/ERR/g' \"$src\" &gt; \"$tmp\"\n  mv \"$tmp\" \"$dst\"\n  rm -f \"$src\"\nelse\n  mv \"$src\" \"$dst\"\nfi\n\nbytes=$(wc -c &lt; \"$dst\" | tr -d ' ')\nlines=$(wc -l &lt; \"$dst\" | tr -d ' ')\nprintf '%s %s %s\\n' \"$ten_moi\" \"$bytes\" \"$lines\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script thay toàn bộ các điểm dễ gãy giữa macOS và Ubuntu bằng công cụ di động: <code>find ... -exec rm -f {} +</code> tránh bẫy <code>xargs</code> khi không có tệp nào (GNU <code>xargs</code> vẫn gọi <code>rm</code> rồi báo lỗi, còn BSD im lặng) và xử lý đúng tên có dấu cách; <code>sed -e '$d' -e 's/ERROR/ERR/g'</code> qua tệp tạm thay cho cả <code>head -n -1</code> lẫn <code>sed -i</code>; <code>wc -c</code>/<code>wc -l</code> nối <code>tr -d ' '</code> thay cho <code>stat -c</code>/<code>stat -f</code>; và <code>case</code> kiểm tra định dạng ngày chặt chẽ trước khi thao tác tệp.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ $# -ne 2 ]; then\n  echo \"Cach dung: $0 &lt;thu_muc_log&gt; &lt;YYYY-MM-DD&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=\"$1\"\nngay=\"$2\"\n\nif [ ! -d \"$dir\" ]; then\n  echo \"Thu muc khong ton tai: $dir\" &gt;&amp;2\n  exit 1\nfi\n\ncase \"$ngay\" in\n  [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;\n  *)\n    echo \"Ngay khong hop le (can YYYY-MM-DD): $ngay\" &gt;&amp;2\n    exit 1\n    ;;\nesac\n\n# find -exec ... {} + không chạy rm khi danh sách rỗng và an toàn với dấu cách trên cả BSD lẫn GNU\nfind \"$dir\" -maxdepth 1 -type f -name '*.tmp' -exec rm -f {} +\n\nsrc=\"$dir/app.log\"\nif [ ! -f \"$src\" ]; then\n  echo \"NO_LOG\"\n  exit 0\nfi\n\nngay_ghep=$(printf '%s' \"$ngay\" | tr -d '-')\nten_moi=\"app-${ngay_ghep}.log\"\ndst=\"$dir/$ten_moi\"\n\nif [ -s \"$src\" ]; then\n  # Bỏ dòng cuối và thay ERROR bằng sed qua tệp tạm rồi mv để không vướng bẫy sed -i\n  tmp=\"${src}.work.$$\"\n  trap 'rm -f \"$tmp\"' EXIT\n  sed -e '$d' -e 's/ERROR/ERR/g' \"$src\" &gt; \"$tmp\"\n  mv \"$tmp\" \"$dst\"\n  rm -f \"$src\"\nelse\n  mv \"$src\" \"$dst\"\nfi\n\nbytes=$(wc -c &lt; \"$dst\" | tr -d ' ')\nlines=$(wc -l &lt; \"$dst\" | tr -d ' ')\nprintf '%s %s %s\\n' \"$ten_moi\" \"$bytes\" \"$lines\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

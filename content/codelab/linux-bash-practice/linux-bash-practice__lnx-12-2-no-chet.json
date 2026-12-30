@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-12-2-no-chet",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-12-2-no-chet"
+  },
+  "exercises": [
+    {
+      "title": "Linux 12.2 Interpreting process exit codes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "exit status",
+        "redirection",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>( sh -c 'kill -15 $$'; exit $? ) 2&gt;/dev/null\necho \"TERM=$?\"\n( sh -c 'kill -9 $$'; exit $? ) 2&gt;/dev/null\necho \"KILL=$?\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>( sh -c 'kill -15 $$'; exit $? ) 2&gt;/dev/null\necho \"TERM=$?\"\n( sh -c 'kill -9 $$'; exit $? ) 2&gt;/dev/null\necho \"KILL=$?\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.2 Interpreting process exit codes\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below terminates a child shell with SIGTERM (15) and SIGKILL (9) and prints the exit codes ($?). What is the output?Đoạn lệnh sau gửi hai tín hiệu SIGTERM (15) và SIGKILL (9) để chấm dứt tiến trình con rồi in mã thoát ($?). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nTERM=143\nKILL=137\n\nThe shell adds 128 to signal numbers 15 and 9, producing the two statuses.\n\nKhi một tiến trình chết vì nhận tín hiệu (signal), shell, `systemd` và Docker đều báo mã thoát bằng `128 + số_tín_hiệu`. Vì `SIGTERM` là tín hiệu `15` và `SIGKILL` là tín hiệu `9`, ta nhận được `TERM=143` (`128 + 15`) và `KILL=137` (`128 + 9`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>TERM=143\nKILL=137</pre><p>The shell adds 128 to signal numbers 15 and 9, producing the two statuses.</p>",
+      "solutionExplanationHtmlVi": "<pre>TERM=143\nKILL=137</pre><p>Khi một tiến trình chết vì nhận tín hiệu (signal), shell, <code>systemd</code> và Docker đều báo mã thoát bằng <code>128 + số_tín_hiệu</code>. Vì <code>SIGTERM</code> là tín hiệu <code>15</code> và <code>SIGKILL</code> là tín hiệu <code>9</code>, ta nhận được <code>TERM=143</code> (<code>128 + 15</code>) và <code>KILL=137</code> (<code>128 + 9</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below terminates a child shell with <code>SIGTERM</code> (15) and <code>SIGKILL</code> (9) and prints the exit codes (<code>$?</code>). What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau gửi hai tín hiệu <code>SIGTERM</code> (15) và <code>SIGKILL</code> (9) để chấm dứt tiến trình con rồi in mã thoát (<code>$?</code>). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>TERM=0\nKILL=1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>TERM=137\nKILL=143</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>TERM=15\nKILL=9</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>TERM=143\nKILL=137</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The shell adds 128 to signal numbers 15 and 9, producing the two statuses.</p><p><i>VI: Khi một tiến trình chết vì nhận tín hiệu (signal), shell, <code>systemd</code> và Docker đều báo mã thoát bằng <code>128 + số_tín_hiệu</code>. Vì <code>SIGTERM</code> là tín hiệu <code>15</code> và <code>SIGKILL</code> là tín hiệu <code>9</code>, ta nhận được <code>TERM=143</code> (<code>128 + 15</code>) và <code>KILL=137</code> (<code>128 + 9</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.2 Find the PID holding port 3000 from an ss snapshot",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sed",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> backend fails to start on port <code>3000</code> with <code>\"address already in use\"</code>. A snapshot of <code>ss</code> output is saved in <code>ss-output.txt</code> in the current directory.</p><p>The file includes lookalikes: <code>TIME-WAIT</code> sockets, an <code>ESTAB</code> connection, and another process listening on port <code>30000</code>.</p><p>Find the exact <b>PID</b> of the process in the <code>LISTEN</code> state on local port <code>:3000</code>, and write <b>only that PID number</b> (one line) to <code>ket-qua.txt</code>.</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>12345</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Dịch vụ backend của đồ án nhóm <b>LabFlow</b> báo lỗi <code>\"address already in use\"</code> khi khởi động trên cổng <code>3000</code>. Bạn đã chụp sẵn kết quả lệnh <code>ss</code> vào tệp <code>ss-output.txt</code> trong thư mục hiện tại.</p><p>Trong <code>ss-output.txt</code> có nhiều dòng dễ gây nhầm: kết nối <code>TIME-WAIT</code>, kết nối <code>ESTAB</code>, và một dịch vụ khác đang lắng nghe ở cổng <code>30000</code>.</p><p>Hãy tìm đúng số <b>PID</b> của tiến trình đang ở trạng thái <code>LISTEN</code> trên cổng nội bộ (<code>Local Address:Port</code>) là <code>:3000</code>, rồi ghi <b>duy nhất con số PID đó</b> (1 dòng) vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>12345</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Filter LISTEN rows for the exact local port.|||Chỉ dòng có cột đầu là `LISTEN` và cột địa chỉ nội bộ kết thúc bằng `:3000` mới là tiến trình đang giữ cổng `3000`.",
+        "Extract digits after pid=.|||Có thể lọc bằng `awk '$1 == \"LISTEN\" && $4 ~ /:3000$/ { print $6 }' ss-output.txt` rồi tách chữ số ngay sau `pid=` bằng `sed`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-122-find-the-pid-holding-port-3000-from.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ss-output.txt\nState     Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\nLISTEN    0      511    0.0.0.0:8080        0.0.0.0:*         users:((\"nginx\",pid=1024,fd=6))\nLISTEN    0      511    0.0.0.0:30000       0.0.0.0:*         users:((\"metrics\",pid=2045,fd=8))\nTIME-WAIT 0      0      127.0.0.1:3000      127.0.0.1:54112\nTIME-WAIT 0      0      127.0.0.1:3000      127.0.0.1:54118\nESTAB     0      0      10.0.0.9:52100      10.0.0.9:3000     users:((\"curl\",pid=3811,fd=3))\nLISTEN    0      511    0.0.0.0:3000        0.0.0.0:*         users:((\"node\",pid=41288,fd=21))\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-122-find-the-pid-holding-port-3000-from.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(awk 'NF {c++} END {print c+0}' ket-qua.txt)\nif [ \"$lines\" -ne 1 ]; then\n  echo \"Tệp ket-qua.txt cần đúng 1 dòng chứa PID, hiện có $lines dòng.\"\n  exit 1\nfi\nval=$(tr -d ' \\t\\r\\n' < ket-qua.txt)\ncase \"$val\" in\n  ''|*[!0-9]*)\n    echo \"Nội dung trong ket-qua.txt phải chỉ gồm chữ số PID, không kèm chữ hay dấu câu.\"\n    exit 1\n    ;;\nesac\nif [ \"$val\" != \"41288\" ]; then\n  echo \"PID chưa đúng: hãy kiểm tra lại trạng thái LISTEN và đúng cổng :3000 ở cột địa chỉ nội bộ.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Loc dung dong LISTEN co cot dia chi noi bo ($4) ket thuc bang :3000, tranh :30000 va TIME-WAIT/ESTAB\nawk '$1 == \"LISTEN\" && $4 ~ /:3000$/ { print $6 }' ss-output.txt \\\n  | sed 's/.*pid=\\([0-9][0-9]*\\).*/\\1/' > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A local address match excludes connections to other ports. The process field supplies the owner PID.</p><pre>awk '$1 == \"LISTEN\" &amp;&amp; $4 ~ /:3000$/ { print $6 }' ss-output.txt \\\n  | sed 's/.*pid=\\([0-9][0-9]*\\).*/\\1/' &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi gặp lỗi <code>\"address already in use\"</code>, chỉ socket ở trạng thái <code>LISTEN</code> trên đúng cổng đích mới giữ cổng. Các socket <code>TIME-WAIT</code> không chặn máy chủ mới mở cổng, và cổng <code>:30000</code> cũng có chứa chuỗi <code>:3000</code> nếu không neo cuối bằng <code>$</code>. Dùng <code>awk</code> kiểm tra <code>$1 == \"LISTEN\"</code> và <code>$4 ~ /:3000$/</code> rồi dùng <code>sed</code> tách số sau <code>pid=</code> sẽ lấy chính xác PID <code>41288</code>.</p><pre># Loc dung dong LISTEN co cot dia chi noi bo ($4) ket thuc bang :3000, tranh :30000 va TIME-WAIT/ESTAB\nawk '$1 == \"LISTEN\" &amp;&amp; $4 ~ /:3000$/ { print $6 }' ss-output.txt \\\n  | sed 's/.*pid=\\([0-9][0-9]*\\).*/\\1/' &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.2 Reading a quoted setting",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "cut",
+        "command substitution",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'DB_HOST=\"127.0.0.1\"\\n' &gt; app.env\nraw=$(cut -d= -f2 app.env)\n. ./app.env\nprintf 'raw=[%s] len=%d\\n' \"$raw\" \"${#raw}\"\nprintf 'sh=[%s] len=%d\\n' \"$DB_HOST\" \"${#DB_HOST}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'DB_HOST=\"127.0.0.1\"\\n' &gt; app.env\nraw=$(cut -d= -f2 app.env)\n. ./app.env\nprintf 'raw=[%s] len=%d\\n' \"$raw\" \"${#raw}\"\nprintf 'sh=[%s] len=%d\\n' \"$DB_HOST\" \"${#DB_HOST}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.2 Reading a quoted setting\n\nAnswer in the answer panel (no code needed).\n\n1. In systemd, EnvironmentFile= does not strip double quotes the way a shell does. The snippet below compares raw extraction from app.env against sourcing it with .. What is the output?Trong systemd, EnvironmentFile= đọc giá trị nguyên văn mà không tự bóc dấu nháy kép như shell. Đoạn lệnh sau so sánh chuỗi lấy thô từ tệp app.env với biến sau khi nạp bằng . (source). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nraw=[\"127.0.0.1\"] len=11\nsh=[127.0.0.1] len=9\n\ncut retains literal quote characters. Sourcing interprets the assignment and removes those quotes.\n\nLệnh `cut -d= -f2` lấy nguyên văn chuỗi phía sau dấu `=` gồm cả hai dấu ngoặc kép `\"` nên `raw` dài `11` ký tự (`\"127.0.0.1\"`). Ngược lại, khi nạp bằng `.` trong shell, shell bóc bỏ cặp dấu nháy kép bao ngoài nên `$DB_HOST` chỉ còn `127.0.0.1` dài `9` ký tự. Đây chính là lý do không nên bọc dấu nháy thừa trong `EnvironmentFile=` của `systemd`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>raw=[\"127.0.0.1\"] len=11\nsh=[127.0.0.1] len=9</pre><p>cut retains literal quote characters. Sourcing interprets the assignment and removes those quotes.</p>",
+      "solutionExplanationHtmlVi": "<pre>raw=[\"127.0.0.1\"] len=11\nsh=[127.0.0.1] len=9</pre><p>Lệnh <code>cut -d= -f2</code> lấy nguyên văn chuỗi phía sau dấu <code>=</code> gồm cả hai dấu ngoặc kép <code>\"</code> nên <code>raw</code> dài <code>11</code> ký tự (<code>\"127.0.0.1\"</code>). Ngược lại, khi nạp bằng <code>.</code> trong shell, shell bóc bỏ cặp dấu nháy kép bao ngoài nên <code>$DB_HOST</code> chỉ còn <code>127.0.0.1</code> dài <code>9</code> ký tự. Đây chính là lý do không nên bọc dấu nháy thừa trong <code>EnvironmentFile=</code> của <code>systemd</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>In <code>systemd</code>, <code>EnvironmentFile=</code> does not strip double quotes the way a shell does. The snippet below compares raw extraction from <code>app.env</code> against sourcing it with <code>.</code>. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong <code>systemd</code>, <code>EnvironmentFile=</code> đọc giá trị nguyên văn mà không tự bóc dấu nháy kép như shell. Đoạn lệnh sau so sánh chuỗi lấy thô từ tệp <code>app.env</code> với biến sau khi nạp bằng <code>.</code> (source). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>raw=[\"127.0.0.1\"] len=9\nsh=[127.0.0.1] len=9</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>raw=[\"127.0.0.1\"] len=11\nsh=[127.0.0.1] len=9</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>raw=[127.0.0.1] len=9\nsh=[127.0.0.1] len=9</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>raw=[\"127.0.0.1\"] len=11\nsh=[\"127.0.0.1\"] len=11</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>cut retains literal quote characters. Sourcing interprets the assignment and removes those quotes.</p><p><i>VI: Lệnh <code>cut -d= -f2</code> lấy nguyên văn chuỗi phía sau dấu <code>=</code> gồm cả hai dấu ngoặc kép <code>\"</code> nên <code>raw</code> dài <code>11</code> ký tự (<code>\"127.0.0.1\"</code>). Ngược lại, khi nạp bằng <code>.</code> trong shell, shell bóc bỏ cặp dấu nháy kép bao ngoài nên <code>$DB_HOST</code> chỉ còn <code>127.0.0.1</code> dài <code>9</code> ký tự. Đây chính là lý do không nên bọc dấu nháy thừa trong <code>EnvironmentFile=</code> của <code>systemd</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.2 Read server-side sshd logs and fix key permissions",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "chmod",
+        "file permissions",
+        "SSH",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You cannot SSH into the <b>web server</b>; the client only reports <code>Permission denied (publickey)</code>. Using the provider console, you saved the server-side log to <code>ssh-journal.log</code>, alongside a local <code>home_deploy/.ssh</code> directory.</p><p>Read <code>ssh-journal.log</code> to see why <code>sshd</code> rejected the key, then fix the permissions to satisfy SSH's strict requirements:</p><ul><li>Directory <code>home_deploy/.ssh</code>: owner read/write/execute only (<code>700</code>).</li><li>File <code>home_deploy/.ssh/authorized_keys</code>: owner read/write only (<code>600</code>), keeping the key contents intact.</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn không thể SSH vào <b>máy chủ web</b>; máy khách chỉ báo chung chung <code>Permission denied (publickey)</code>. Qua bảng điều khiển nhà cung cấp (console), bạn trích được log phía máy chủ vào tệp <code>ssh-journal.log</code>, cùng thư mục mô phỏng <code>home_deploy/.ssh</code>.</p><p>Hãy đọc <code>ssh-journal.log</code> để thấy lý do thực sự <code>sshd</code> từ chối đăng nhập, rồi sửa quyền cho đúng yêu cầu bảo mật của SSH:</p><ul><li>Thư mục <code>home_deploy/.ssh</code>: chỉ chủ sở hữu có quyền đọc, ghi, đi vào (<code>700</code>).</li><li>Tệp <code>home_deploy/.ssh/authorized_keys</code>: chỉ chủ sở hữu có quyền đọc, ghi (<code>600</code>), giữ nguyên nội dung khoá bên trong.</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the server-side rejection message.|||Dùng `grep -iE 'refused|denied|invalid' ssh-journal.log` để đọc ngay dòng `sshd` báo sai quyền (modes).",
+        "Apply separate permissions to the directory and key list.|||Dùng lệnh `chmod` đặt `700` cho thư mục `home_deploy/.ssh` và `600` cho tệp `home_deploy/.ssh/authorized_keys`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-122-read-server-side-sshd-logs-and-fix-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p home_deploy/.ssh\ncat <<'EOF' > ssh-journal.log\nAug 22 19:20:01 web-01 sshd[44901]: Server listening on 0.0.0.0 port 22.\nAug 22 19:22:31 web-01 sshd[45012]: Authentication refused: bad ownership or modes for directory home_deploy/.ssh\nAug 22 19:22:31 web-01 sshd[45012]: Connection closed by authenticating user deploy 203.0.113.55 port 51992 [preauth]\nAug 22 19:25:10 web-01 sshd[45109]: Authentication refused: bad ownership or modes for file home_deploy/.ssh/authorized_keys\nAug 22 19:25:10 web-01 sshd[45109]: Connection closed by authenticating user deploy 203.0.113.55 port 52014 [preauth]\nEOF\ncat <<'EOF' > home_deploy/.ssh/authorized_keys\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyForLabFlowDeployUser deploy@laptop\nEOF\nchmod 755 home_deploy/.ssh\nchmod 644 home_deploy/.ssh/authorized_keys\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-122-read-server-side-sshd-logs-and-fix-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -d home_deploy/.ssh ]; then\n  echo \"Không thấy thư mục home_deploy/.ssh.\"\n  exit 1\nfi\nif [ ! -f home_deploy/.ssh/authorized_keys ]; then\n  echo \"Không thấy tệp home_deploy/.ssh/authorized_keys.\"\n  exit 1\nfi\ndir_perm=$(ls -ld home_deploy/.ssh | awk '{print substr($1, 1, 10)}')\nfile_perm=$(ls -l home_deploy/.ssh/authorized_keys | awk '{print substr($1, 1, 10)}')\nif [ \"$dir_perm\" != \"drwx------\" ]; then\n  echo \"Quyền thư mục home_deploy/.ssh chưa đúng yêu cầu nghiêm ngặt của sshd (hiện là $dir_perm).\"\n  err=1\nfi\nif [ \"$file_perm\" != \"-rw-------\" ]; then\n  echo \"Quyền tệp home_deploy/.ssh/authorized_keys chưa đúng yêu cầu nghiêm ngặt của sshd (hiện là $file_perm).\"\n  err=1\nfi\nif ! grep -q 'AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyForLabFlowDeployUser' home_deploy/.ssh/authorized_keys; then\n  echo \"Nội dung khoá trong home_deploy/.ssh/authorized_keys đã bị mất hoặc thay đổi.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dat quyen chi chu so huu moi duoc truy cap theo dung yeu cau cua sshd\nchmod 700 home_deploy/.ssh\nchmod 600 home_deploy/.ssh/authorized_keys\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The server log identifies the rejected path. Restricting both entries addresses the permissions issue.</p><pre>chmod 700 home_deploy/.ssh\nchmod 600 home_deploy/.ssh/authorized_keys</pre>",
+      "solutionExplanationHtmlVi": "<p>Phía máy khách SSH không bao giờ nói chi tiết lý do từ chối khoá để tránh lộ thông tin; log phía máy chủ (<code>journalctl -u ssh</code>) mới chỉ rõ <code>bad ownership or modes</code>. Khi thư mục <code>.ssh</code> mở quyền cho nhóm hoặc người khác (<code>755</code>), hay tệp <code>authorized_keys</code> mở quyền đọc rộng (<code>644</code>), <code>sshd</code> sẽ từ chối xác thực. Đặt <code>700</code> cho thư mục và <code>600</code> cho tệp sẽ giải quyết triệt để.</p><pre># Dat quyen chi chu so huu moi duoc truy cap theo dung yeu cau cua sshd\nchmod 700 home_deploy/.ssh\nchmod 600 home_deploy/.ssh/authorized_keys</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.2 Selecting a listening socket",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'LISTEN 0 511 0.0.0.0:30000 0.0.0.0:*\\nTIME-WAIT 0 0 127.0.0.1:3000 127.0.0.1:51234\\nLISTEN 0 511 127.0.0.1:3000 0.0.0.0:*\\n' &gt; ss.txt\nawk '$1==\"LISTEN\" &amp;&amp; $4 ~ /:3000$/ {print $4}' ss.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'LISTEN 0 511 0.0.0.0:30000 0.0.0.0:*\\nTIME-WAIT 0 0 127.0.0.1:3000 127.0.0.1:51234\\nLISTEN 0 511 127.0.0.1:3000 0.0.0.0:*\\n' &gt; ss.txt\nawk '$1==\"LISTEN\" &amp;&amp; $4 ~ /:3000$/ {print $4}' ss.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.2 Selecting a listening socket\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below filters a short ss snapshot with awk. What is the output?Đoạn lệnh sau lọc một bản chụp rút gọn của ss bằng awk. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n127.0.0.1:3000\n\nThe state test excludes established and closing connections. The anchored address selects the exact port.\n\nĐiều kiện `$1==\"LISTEN\"` loại bỏ dòng `TIME-WAIT`. Neo cuối `$` trong biểu thức chính quy `/:3000$/` buộc cột 4 (`$4`) phải kết thúc đúng bằng `:3000`, nên loại bỏ `0.0.0.0:30000` và chỉ giữ lại duy nhất `127.0.0.1:3000`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>127.0.0.1:3000</pre><p>The state test excludes established and closing connections. The anchored address selects the exact port.</p>",
+      "solutionExplanationHtmlVi": "<pre>127.0.0.1:3000</pre><p>Điều kiện <code>$1==\"LISTEN\"</code> loại bỏ dòng <code>TIME-WAIT</code>. Neo cuối <code>$</code> trong biểu thức chính quy <code>/:3000$/</code> buộc cột 4 (<code>$4</code>) phải kết thúc đúng bằng <code>:3000</code>, nên loại bỏ <code>0.0.0.0:30000</code> và chỉ giữ lại duy nhất <code>127.0.0.1:3000</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below filters a short <code>ss</code> snapshot with <code>awk</code>. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc một bản chụp rút gọn của <code>ss</code> bằng <code>awk</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0.0.0.0:*</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>127.0.0.1:3000\n127.0.0.1:3000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>127.0.0.1:3000</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>0.0.0.0:30000\n127.0.0.1:3000</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The state test excludes established and closing connections. The anchored address selects the exact port.</p><p><i>VI: Điều kiện <code>$1==\"LISTEN\"</code> loại bỏ dòng <code>TIME-WAIT</code>. Neo cuối <code>$</code> trong biểu thức chính quy <code>/:3000$/</code> buộc cột 4 (<code>$4</code>) phải kết thúc đúng bằng <code>:3000</code>, nên loại bỏ <code>0.0.0.0:30000</code> và chỉ giữ lại duy nhất <code>127.0.0.1:3000</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.2 Classify connection failure layers from nc and curl logs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "curl",
+        "awk",
+        "sort",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>order logging</b> system lost connectivity to several dependencies. A teammate ran <code>nc -vz -w 3</code> and <code>curl -sS -m 5</code> against 5 services and saved all output in <code>probe.log</code>.</p><p>Analyze <code>probe.log</code> and write the failure layer for each service to <code>ket-qua.txt</code>, one service per line:</p><pre>&lt;service_name&gt; &lt;layer&gt;</pre><p>Label rules for <code>&lt;layer&gt;</code>:</p><ul><li><code>SERVER</code>: <code>Connection refused</code> (host reached, nothing listening on that port).</li><li><code>NETWORK</code>: <code>timed out</code> (packets silently dropped by a firewall or wrong IP).</li><li><code>APP</code>: TCP port opened, but <code>curl</code> failed with <code>Connection reset by peer</code>.</li><li><code>DNS</code>: <code>Name or service not known</code> or <code>Could not resolve host</code>.</li><li><code>OK</code>: <code>nc</code> succeeded and <code>curl</code> returned <code>200</code>.</li></ul><p>Sort the lines in <code>ket-qua.txt</code> alphabetically (<code>a-z</code>) by service name.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống <b>log đơn hàng</b> vừa gặp sự cố mất kết nối tới nhiều dịch vụ phụ thuộc. Đồng đội đã chạy cặp lệnh <code>nc -vz -w 3</code> và <code>curl -sS -m 5</code> cho 5 dịch vụ rồi lưu toàn bộ kết quả vào <code>probe.log</code>.</p><p>Hãy đọc <code>probe.log</code> và phân loại tầng lỗi cho từng dịch vụ vào tệp <code>ket-qua.txt</code>, mỗi dòng một dịch vụ theo định dạng:</p><pre>&lt;tên_dịch_vụ&gt; &lt;tầng_lỗi&gt;</pre><p>Quy tắc gán nhãn <code>&lt;tầng_lỗi&gt;</code>:</p><ul><li><code>SERVER</code>: gặp <code>Connection refused</code> (máy đích trả lời nhưng cổng không có tiến trình lắng nghe).</li><li><code>NETWORK</code>: gặp <code>timed out</code> (gói tin bị tường lửa bỏ qua hoặc sai IP).</li><li><code>APP</code>: cổng TCP mở được nhưng <code>curl</code> gặp <code>Connection reset by peer</code> (ứng dụng hoặc proxy ngắt kết nối giữa chừng).</li><li><code>DNS</code>: gặp <code>Name or service not known</code> hoặc <code>Could not resolve host</code>.</li><li><code>OK</code>: <code>nc</code> thành công và <code>curl</code> trả mã <code>200</code>.</li></ul><p>Sắp xếp các dòng trong <code>ket-qua.txt</code> tăng dần theo tên dịch vụ (<code>a-z</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Group the probes by service.|||Đừng chỉ nhìn dòng `nc` báo `succeeded!` — một dịch vụ vẫn có thể chấp nhận bắt tay TCP rồi lập tức ngắt kết nối (`Connection reset by peer`) khi nhận yêu cầu HTTP.",
+        "Check both the connection attempt and the HTTP response.|||Có thể dùng `awk` đọc từng khối bắt đầu bằng `=== <tên> ===`, cập nhật nhãn khi gặp chuỗi lỗi tương ứng, rồi đưa qua `LC_ALL=C sort`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-122-classify-connection-failure-layers-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > probe.log\n=== orders-api ===\n$ nc -vz -w 3 10.0.1.10 3000\nnc: connect to 10.0.1.10 port 3000 (tcp) failed: Connection refused\n$ curl -sS -m 5 http://10.0.1.10:3000/health\ncurl: (7) Failed to connect to 10.0.1.10 port 3000: Connection refused\n=== payments-db ===\n$ nc -vz -w 3 10.0.1.20 5432\nnc: connect to 10.0.1.20 port 5432 (tcp) timed out: Operation now in progress\n$ curl -sS -m 5 http://10.0.1.20:5432/\ncurl: (28) Connection timed out after 5001 milliseconds\n=== webhook-gw ===\n$ nc -vz -w 3 10.0.1.30 8443\nConnection to 10.0.1.30 8443 port [tcp/*] succeeded!\n$ curl -sS -m 5 http://10.0.1.30:8443/ping\ncurl: (56) Recv failure: Connection reset by peer\n=== search-svc ===\n$ nc -vz -w 3 search.orders.internal 9200\nnc: getaddrinfo for host \"search.orders.internal\" port 9200: Name or service not known\n$ curl -sS -m 5 http://search.orders.internal:9200/\ncurl: (6) Could not resolve host: search.orders.internal\n=== cache-node ===\n$ nc -vz -w 3 10.0.1.40 6379\nConnection to 10.0.1.40 6379 port [tcp/*] succeeded!\n$ curl -sS -m 5 -o /dev/null -w '%{http_code}\\n' http://10.0.1.40:6379/ping\n200\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-122-classify-connection-failure-layers-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' \\\n  \"cache-node OK\" \\\n  \"orders-api SERVER\" \\\n  \"payments-db NETWORK\" \\\n  \"search-svc DNS\" \\\n  \"webhook-gw APP\")\nlines=$(awk 'NF {c++} END {print c+0}' ket-qua.txt)\nif [ \"$lines\" -ne 5 ]; then\n  echo \"Tệp ket-qua.txt cần đúng 5 dòng cho 5 dịch vụ, hiện có $lines dòng.\"\n  exit 1\nfi\nactual=$(awk 'NF {print $1, $2}' ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  sorted_actual=$(printf '%s\\n' \"$actual\" | LC_ALL=C sort)\n  if [ \"$sorted_actual\" = \"$expected\" ]; then\n    echo \"Nội dung các dòng đúng nhưng chưa được sắp xếp theo tên dịch vụ (a-z).\"\n    exit 1\n  fi\n  if printf '%s\\n' \"$actual\" | grep -q '^webhook-gw OK$'; then\n    echo \"Dịch vụ webhook-gw bị phân loại nhầm: nc mở được TCP chưa có nghĩa là dịch vụ hoạt động bình thường.\"\n    exit 1\n  fi\n  echo \"Phân loại tầng lỗi trong ket-qua.txt chưa chính xác, hãy kiểm tra lại từng cặp nc và curl trong probe.log.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Doc tung khoi dich vu trong probe.log; webhook-gw mo duoc TCP nhung bi curl (56) reset -> APP\nawk '\n/^=== / {\n  if (svc != \"\") print svc, layer\n  svc = $2\n  layer = \"OK\"\n  next\n}\n/Connection refused/ { layer = \"SERVER\" }\n/timed out/ { layer = \"NETWORK\" }\n/Connection reset by peer/ { layer = \"APP\" }\n/Name or service not known|Could not resolve host/ { layer = \"DNS\" }\nEND { if (svc != \"\") print svc, layer }\n' probe.log | LC_ALL=C sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A successful TCP connection establishes reachability but cannot establish application health.</p><pre>awk '\n/^=== / {\n  if (svc != \"\") print svc, layer\n  svc = $2\n  layer = \"OK\"\n  next\n}\n/Connection refused/ { layer = \"SERVER\" }\n/timed out/ { layer = \"NETWORK\" }\n/Connection reset by peer/ { layer = \"APP\" }\n/Name or service not known|Could not resolve host/ { layer = \"DNS\" }\nEND { if (svc != \"\") print svc, layer }\n' probe.log | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Bốn lỗi kết nối chỉ về bốn tầng khác nhau: <code>refused</code> là lỗi máy chủ/dịch vụ, <code>timed out</code> là lỗi mạng/tường lửa, <code>Name or service not known</code> là lỗi DNS, còn <code>Connection reset by peer</code> là lỗi ứng dụng hoặc proxy. Điểm hay bị bẫy nhất là <code>webhook-gw</code>: lệnh <code>nc -z</code> chỉ kiểm tra bắt tay TCP nên vẫn báo <code>succeeded!</code>, nhưng khi gửi yêu cầu thật bằng <code>curl</code> thì bị ngắt ngay (mã thoát <code>56</code>), tức là lỗi ở tầng <code>APP</code>.</p><pre># Doc tung khoi dich vu trong probe.log; webhook-gw mo duoc TCP nhung bi curl (56) reset -&gt; APP\nawk '\n/^=== / {\n  if (svc != \"\") print svc, layer\n  svc = $2\n  layer = \"OK\"\n  next\n}\n/Connection refused/ { layer = \"SERVER\" }\n/timed out/ { layer = \"NETWORK\" }\n/Connection reset by peer/ { layer = \"APP\" }\n/Name or service not known|Could not resolve host/ { layer = \"DNS\" }\nEND { if (svc != \"\") print svc, layer }\n' probe.log | LC_ALL=C sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.2 Fix the nginx localhost IPv6 trap and summarize 502 error logs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sed",
+        "mv",
+        "printf",
+        "grep"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>photo gallery</b> server uses nginx as a reverse proxy. The current directory contains <code>site.conf</code> and <code>nginx-error.log</code>.</p><p>In <code>nginx-error.log</code>, you see <code>111: Connection refused</code> targeting <code>[::1]:3000</code> (the dual-stack <code>localhost</code> IPv6 trap), mixed with real <code>111</code> refusals on <code>127.0.0.1</code>, <code>110: Connection timed out</code> (slow upstream / 504), and <code>13: Permission denied</code> on a Unix socket.</p><p>Complete two tasks:</p><ol><li>Update <code>site.conf</code>: replace <code>http://localhost:</code> with <code>http://127.0.0.1:</code> in the <code>proxy_pass</code> directives only (leave comments and all other lines untouched). Write via a temporary file and <code>mv</code> so it works on both macOS and Linux.</li><li>Count the matching error lines in <code>nginx-error.log</code> and write exactly these 4 lines to <code>ket-qua.txt</code>:</li></ol><pre>refused_ipv6 &lt;count&gt;\nrefused_ipv4 &lt;count&gt;\ntimeout &lt;count&gt;\nperm_denied &lt;count&gt;</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ phục vụ <b>thư mục ảnh</b> đang dùng nginx làm proxy ngược (reverse proxy). Trong thư mục hiện tại có tệp cấu hình <code>site.conf</code> và tệp log lỗi <code>nginx-error.log</code>.</p><p>Khi đọc <code>nginx-error.log</code>, bạn thấy nhiều dòng <code>111: Connection refused</code> trỏ vào <code>[::1]:3000</code> (bẫy dùng <code>localhost</code> trên máy hỗ trợ cả IPv4 và IPv6), xen lẫn lỗi <code>111</code> thật ở <code>127.0.0.1</code>, lỗi <code>110: Connection timed out</code> (chậm, gây 504), và lỗi <code>13: Permission denied</code> trên Unix socket.</p><p>Hãy làm hai việc:</p><ol><li>Sửa <code>site.conf</code>: đổi mọi địa chỉ <code>http://localhost:</code> ở các dòng <code>proxy_pass</code> thành <code>http://127.0.0.1:</code> (giữ nguyên chú thích và mọi dòng khác). Nhớ ghi qua tệp tạm rồi <code>mv</code> để chạy được trên cả Mac và Linux.</li><li>Đếm số dòng lỗi trong <code>nginx-error.log</code> theo 4 nhóm và ghi đúng 4 dòng sau vào <code>ket-qua.txt</code>:</li></ol><pre>refused_ipv6 &lt;số&gt;\nrefused_ipv4 &lt;số&gt;\ntimeout &lt;số&gt;\nperm_denied &lt;số&gt;</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use a literal IPv4 loopback address in the upstream configuration.|||Dùng `sed 's|http://localhost:|http://127.0.0.1:|g' site.conf > site.conf.tmp && mv site.conf.tmp site.conf` để chỉ đổi đúng URL của `proxy_pass`, không chạm vào chữ `localhost` trong dòng chú thích.",
+        "Count the distinct error categories separately.|||Với `nginx-error.log`, dùng `grep -c` kết hợp điều kiện `111: Connection refused` kèm `\\[::1\\]` hoặc `127\\.0\\.0\\.1`, rồi đếm riêng `110: Connection timed out` và `13: Permission denied`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-122-fix-the-nginx-localhost-ipv6-trap-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > site.conf\nserver {\n    listen 80;\n    server_name photos.example.com;\n\n    # API chinh - dang bi bay IPv6 khi dung localhost\n    location /api/ {\n        proxy_pass http://localhost:3000;\n        proxy_set_header Host $host;\n    }\n\n    location /thumb/ {\n        proxy_pass http://localhost:4000;\n    }\n\n    location /health {\n        return 200 \"ok\\n\";\n    }\n}\nEOF\ncat <<'EOF' > nginx-error.log\n2026/08/22 19:14:01 [error] 812#812: *4469 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.10, server: photos.example.com, request: \"GET /api/albums HTTP/1.1\", upstream: \"http://[::1]:3000/api/albums\"\n2026/08/22 19:14:02 [error] 812#812: *4471 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.11, server: photos.example.com, request: \"GET /api/photos HTTP/1.1\", upstream: \"http://[::1]:3000/api/photos\"\n2026/08/22 19:14:05 [error] 812#812: *4475 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.12, server: photos.example.com, request: \"GET /thumb/99.jpg HTTP/1.1\", upstream: \"http://127.0.0.1:4000/thumb/99.jpg\"\n2026/08/22 19:14:06 [error] 812#812: *4478 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.13, server: photos.example.com, request: \"GET /api/tags HTTP/1.1\", upstream: \"http://[::1]:3000/api/tags\"\n2026/08/22 19:14:09 [error] 812#812: *4480 connect() failed (13: Permission denied) while connecting to upstream, client: 203.0.113.14, server: photos.example.com, request: \"GET /upload HTTP/1.1\", upstream: \"http://unix:/run/photos/upload.sock:/upload\"\n2026/08/22 19:14:12 [error] 812#812: *4482 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 203.0.113.15, server: photos.example.com, request: \"GET /export HTTP/1.1\", upstream: \"http://127.0.0.1:5000/export\"\n2026/08/22 19:14:15 [error] 812#812: *4485 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.16, server: photos.example.com, request: \"GET /thumb/100.jpg HTTP/1.1\", upstream: \"http://127.0.0.1:4000/thumb/100.jpg\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-122-fix-the-nginx-localhost-ipv6-trap-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f site.conf ]; then\n  echo \"Không thấy tệp site.conf.\"\n  exit 1\nfi\nif grep -q 'proxy_pass http://localhost:' site.conf; then\n  echo \"Tệp site.conf vẫn còn dòng proxy_pass dùng localhost.\"\n  err=1\nfi\nif ! grep -q 'proxy_pass http://127\\.0\\.0\\.1:3000;' site.conf || ! grep -q 'proxy_pass http://127\\.0\\.0\\.1:4000;' site.conf; then\n  echo \"Chưa thấy đủ hai dòng proxy_pass trỏ về 127.0.0.1:3000 và 127.0.0.1:4000 trong site.conf.\"\n  err=1\nfi\nif ! grep -q '# API chinh - dang bi bay IPv6 khi dung localhost' site.conf; then\n  echo \"Dòng chú thích trong site.conf đã bị sửa ngoài ý muốn; chỉ nên sửa địa chỉ ở proxy_pass.\"\n  err=1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' \\\n  \"refused_ipv6 3\" \\\n  \"refused_ipv4 2\" \\\n  \"timeout 1\" \\\n  \"perm_denied 1\")\nactual=$(awk 'NF {print $1, $2}' ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Số liệu thống kê lỗi trong ket-qua.txt chưa khớp với nginx-error.log.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Chi thay http://localhost: thanh http://127.0.0.1: qua tep tam de an toan tren ca Mac va Linux\nsed 's|http://localhost:|http://127.0.0.1:|g' site.conf > site.conf.tmp && mv site.conf.tmp site.conf\n\n# 2. Dem 4 nhom loi trong nginx-error.log\n{\n  printf 'refused_ipv6 %s\\n' \"$(grep -c '111: Connection refused.*\\[::1\\]' nginx-error.log)\"\n  printf 'refused_ipv4 %s\\n' \"$(grep -c '111: Connection refused.*127\\.0\\.0\\.1' nginx-error.log)\"\n  printf 'timeout %s\\n' \"$(grep -c '110: Connection timed out' nginx-error.log)\"\n  printf 'perm_denied %s\\n' \"$(grep -c '13: Permission denied' nginx-error.log)\"\n} > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The backend listens on IPv4. Using the matching address avoids an IPv6 connection attempt.</p><pre>sed 's|http://localhost:|http://127.0.0.1:|g' site.conf &gt; site.conf.tmp &amp;&amp; mv site.conf.tmp site.conf\n\n{\n  printf 'refused_ipv6 %s\\n' \"$(grep -c '111: Connection refused.*\\[::1\\]' nginx-error.log)\"\n  printf 'refused_ipv4 %s\\n' \"$(grep -c '111: Connection refused.*127\\.0\\.0\\.1' nginx-error.log)\"\n  printf 'timeout %s\\n' \"$(grep -c '110: Connection timed out' nginx-error.log)\"\n  printf 'perm_denied %s\\n' \"$(grep -c '13: Permission denied' nginx-error.log)\"\n} &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi cấu hình <code>proxy_pass http://localhost:3000</code>, nginx phân giải <code>localhost</code> thành cả <code>::1</code> và <code>127.0.0.1</code> nên thử IPv6 trước và ghi lỗi <code>111: Connection refused</code> tới <code>[::1]:3000</code> dù ứng dụng IPv4 vẫn sống. Ghi rõ <code>http://127.0.0.1:</code> tránh hẳn bẫy này, đồng thời phân tách <code>111</code> (chết dịch vụ), <code>110</code> (chậm/504) và <code>13</code> (quyền Unix socket) giúp xác định đúng nguyên nhân gốc.</p><pre># 1. Chi thay http://localhost: thanh http://127.0.0.1: qua tep tam de an toan tren ca Mac va Linux\nsed 's|http://localhost:|http://127.0.0.1:|g' site.conf &gt; site.conf.tmp &amp;&amp; mv site.conf.tmp site.conf\n\n# 2. Dem 4 nhom loi trong nginx-error.log\n{\n  printf 'refused_ipv6 %s\\n' \"$(grep -c '111: Connection refused.*\\[::1\\]' nginx-error.log)\"\n  printf 'refused_ipv4 %s\\n' \"$(grep -c '111: Connection refused.*127\\.0\\.0\\.1' nginx-error.log)\"\n  printf 'timeout %s\\n' \"$(grep -c '110: Connection timed out' nginx-error.log)\"\n  printf 'perm_denied %s\\n' \"$(grep -c '13: Permission denied' nginx-error.log)\"\n} &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.2 Diagnose OOMKilled containers with jq and fix a CRLF entrypoint.sh",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "tr",
+        "mv",
+        "chmod",
+        "jq"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Several <b>LabFlow</b> containers are stuck in a restart loop. You have <code>containers.json</code> (a snapshot of <code>docker inspect</code> for 5 containers) and <code>entrypoint.sh</code> built on a Windows machine.</p><p>Complete two tasks:</p><ol><li>Fix <code>entrypoint.sh</code>: it has two classic entrypoint bugs — Windows CRLF (<code>\\r</code>) line endings and a missing executable bit (<code>+x</code>). Strip all <code>\\r</code> bytes and make it executable so running <code>./entrypoint.sh</code> prints <code>worker-ready</code> and exits <code>0</code>.</li><li>Use <code>jq</code> on <code>containers.json</code> to find containers killed by OOM (<code>State.OOMKilled</code> is <code>true</code> <b>and</b> <code>State.ExitCode</code> is <code>137</code>), strip the leading <code>/</code>, sort alphabetically (<code>a-z</code>), and write one name per line to <code>oom.txt</code>.</li></ol><p>Example format for <code>oom.txt</code>:</p><pre>container_name_1\ncontainer_name_2</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> có nhiều container bị khởi động lại liên tục. Bạn đã lưu kết quả <code>docker inspect</code> của 5 container vào <code>containers.json</code>, kèm tệp <code>entrypoint.sh</code> của container vừa build trên máy Windows.</p><p>Hãy làm hai việc:</p><ol><li>Sửa tệp <code>entrypoint.sh</code>: tệp đang bị đồng thời hai lỗi kinh điển — chứa ký tự xuống dòng kiểu Windows (<code>\\r</code> / CRLF) ở cuối dòng và thiếu quyền thực thi (<code>+x</code>). Hãy xoá hết ký tự <code>\\r</code> và cấp quyền thực thi để chạy <code>./entrypoint.sh</code> in đúng <code>worker-ready</code> và thoát mã <code>0</code>.</li><li>Dùng <code>jq</code> đọc <code>containers.json</code>, lọc ra tên các container bị giết do hết bộ nhớ (<code>State.OOMKilled</code> là <code>true</code> <b>và</b> <code>State.ExitCode</code> là <code>137</code>), bỏ dấu <code>/</code> ở đầu tên, sắp xếp tăng dần (<code>a-z</code>) và ghi mỗi tên một dòng vào <code>oom.txt</code>.</li></ol><p>Ví dụ định dạng <code>oom.txt</code>:</p><pre>ten_container_1\nten_container_2</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Strip carriage returns and restore execution permission.|||Dùng `tr -d '\\r' < entrypoint.sh > entrypoint.sh.tmp && mv entrypoint.sh.tmp entrypoint.sh` để bỏ ký tự CR một cách tương thích trên cả Mac và Linux, rồi `chmod +x entrypoint.sh`.",
+        "Inspect the OOMKilled field with jq.|||Trong `jq`, dùng `select(.State.OOMKilled == true and .State.ExitCode == 137)` rồi bỏ dấu `/` đầu tên bằng `ltrimstr(\"/\")` hoặc `sed 's|^/||'`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-122-diagnose-oomkilled-containers-with-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > containers.json\n[\n  {\"Name\": \"/labflow_api\", \"State\": {\"ExitCode\": 1, \"OOMKilled\": false}, \"RestartCount\": 47},\n  {\"Name\": \"/labflow_worker\", \"State\": {\"ExitCode\": 137, \"OOMKilled\": true}, \"RestartCount\": 9},\n  {\"Name\": \"/labflow_thumb\", \"State\": {\"ExitCode\": 137, \"OOMKilled\": true}, \"RestartCount\": 3},\n  {\"Name\": \"/labflow_migrate\", \"State\": {\"ExitCode\": 127, \"OOMKilled\": false}, \"RestartCount\": 1},\n  {\"Name\": \"/labflow_cron\", \"State\": {\"ExitCode\": 143, \"OOMKilled\": false}, \"RestartCount\": 0}\n]\nEOF\nprintf '#!/bin/sh\\r\\necho \"worker-ready\"\\r\\n' > entrypoint.sh\nchmod 644 entrypoint.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-122-diagnose-oomkilled-containers-with-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f entrypoint.sh ]; then\n  echo \"Không thấy tệp entrypoint.sh.\"\n  exit 1\nfi\nif [ ! -x entrypoint.sh ]; then\n  echo \"Tệp entrypoint.sh chưa có quyền thực thi (+x).\"\n  err=1\nfi\ncr_count=$(tr -cd '\\r' < entrypoint.sh | wc -c | tr -d ' ')\nif [ \"$cr_count\" -ne 0 ]; then\n  echo \"Tệp entrypoint.sh vẫn còn ký tự xuống dòng kiểu Windows (CR).\"\n  err=1\nfi\nif [ \"$err\" -eq 0 ]; then\n  out=$(./entrypoint.sh 2>/dev/null)\n  rc=$?\n  if [ \"$rc\" -ne 0 ] || [ \"$out\" != \"worker-ready\" ]; then\n    echo \"Chạy ./entrypoint.sh chưa thành công hoặc không in đúng worker-ready.\"\n    err=1\n  fi\nfi\nif [ ! -f oom.txt ]; then\n  echo \"Chưa thấy tệp oom.txt.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' \"labflow_thumb\" \"labflow_worker\")\nactual=$(awk 'NF {print $1}' oom.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  if printf '%s\\n' \"$actual\" | grep -q 'labflow_cron'; then\n    echo \"Tệp oom.txt chứa nhầm container thoát bằng SIGTERM (143), không phải OOMKilled.\"\n  elif printf '%s\\n' \"$actual\" | grep -q '^/'; then\n    echo \"Cần bỏ dấu / ở đầu tên container trong oom.txt.\"\n  else\n    echo \"Danh sách container OOM trong oom.txt chưa đúng hoặc chưa sắp xếp a-z.\"\n  fi\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Xoa ky tu \\r (CRLF -> LF) bang tr va cap quyen thuc thi cho entrypoint.sh\ntr -d '\\r' < entrypoint.sh > entrypoint.sh.tmp && mv entrypoint.sh.tmp entrypoint.sh\nchmod +x entrypoint.sh\n\n# 2. Loc dung container OOMKilled == true va ExitCode == 137 bang jq, bo dau /, sap xep a-z\njq -r '.[] | select(.State.OOMKilled == true and .State.ExitCode == 137) | .Name | ltrimstr(\"/\")' containers.json \\\n  | LC_ALL=C sort > oom.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A broken interpreter line and a memory-related termination have distinct evidence. Exit status alone does not prove an OOM kill.</p><pre>tr -d '\\r' &lt; entrypoint.sh &gt; entrypoint.sh.tmp &amp;&amp; mv entrypoint.sh.tmp entrypoint.sh\nchmod +x entrypoint.sh\n\njq -r '.[] | select(.State.OOMKilled == true and .State.ExitCode == 137) | .Name | ltrimstr(\"/\")' containers.json \\\n  | LC_ALL=C sort &gt; oom.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Một script entrypoint có <code>\\r\\n</code> khiến nhân hệ điều hành tìm trình thông dịch tên <code>/bin/sh\\r</code> (không tồn tại), còn thiếu <code>+x</code> khiến container bị từ chối tạo ngay từ đầu (<code>permission denied</code>). Về phía <code>docker inspect</code>, mã thoát trên 128 gồm cả <code>143</code> (SIGTERM — dừng bình thường), nên cần kiểm tra đồng thời <code>OOMKilled == true</code> và <code>ExitCode == 137</code> để lọc đúng container chết vì thiếu RAM.</p><pre># 1. Xoa ky tu \\r (CRLF -&gt; LF) bang tr va cap quyen thuc thi cho entrypoint.sh\ntr -d '\\r' &lt; entrypoint.sh &gt; entrypoint.sh.tmp &amp;&amp; mv entrypoint.sh.tmp entrypoint.sh\nchmod +x entrypoint.sh\n\n# 2. Loc dung container OOMKilled == true va ExitCode == 137 bang jq, bo dau /, sap xep a-z\njq -r '.[] | select(.State.OOMKilled == true and .State.ExitCode == 137) | .Name | ltrimstr(\"/\")' containers.json \\\n  | LC_ALL=C sort &gt; oom.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 12.2 Container termination records",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "jq",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '[{\"Name\":\"api\",\"State\":{\"ExitCode\":1,\"OOMKilled\":false}},{\"Name\":\"worker\",\"State\":{\"ExitCode\":137,\"OOMKilled\":true}},{\"Name\":\"cache\",\"State\":{\"ExitCode\":143,\"OOMKilled\":false}}]\\n' &gt; c.json\njq -r '.[] | select(.State.ExitCode &gt; 128) | \"\\(.Name) \\(.State.OOMKilled)\"' c.json</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '[{\"Name\":\"api\",\"State\":{\"ExitCode\":1,\"OOMKilled\":false}},{\"Name\":\"worker\",\"State\":{\"ExitCode\":137,\"OOMKilled\":true}},{\"Name\":\"cache\",\"State\":{\"ExitCode\":143,\"OOMKilled\":false}}]\\n' &gt; c.json\njq -r '.[] | select(.State.ExitCode &gt; 128) | \"\\(.Name) \\(.State.OOMKilled)\"' c.json</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 12.2 Container termination records\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below uses jq to filter containers with an exit code greater than 128 from a docker inspect-like JSON array. What is the output?Đoạn lệnh sau dùng jq lọc các container có mã thoát lớn hơn 128 từ bản chụp JSON giống docker inspect. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nworker true\ncache false\n\nBoth exit codes exceed 128. The separate OOM flag distinguishes a recorded memory kill from another termination.\n\nCả `worker` (`ExitCode: 137`, chết do SIGKILL/OOM) và `cache` (`ExitCode: 143`, chết do SIGTERM) đều thoả điều kiện `ExitCode > 128`, còn `api` (`1`) bị loại. Cờ `-r` của `jq` in chuỗi thô không bọc dấu nháy kép, nên kết quả là hai dòng `worker true` và `cache false`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>worker true\ncache false</pre><p>Both exit codes exceed 128. The separate OOM flag distinguishes a recorded memory kill from another termination.</p>",
+      "solutionExplanationHtmlVi": "<pre>worker true\ncache false</pre><p>Cả <code>worker</code> (<code>ExitCode: 137</code>, chết do SIGKILL/OOM) và <code>cache</code> (<code>ExitCode: 143</code>, chết do SIGTERM) đều thoả điều kiện <code>ExitCode &gt; 128</code>, còn <code>api</code> (<code>1</code>) bị loại. Cờ <code>-r</code> của <code>jq</code> in chuỗi thô không bọc dấu nháy kép, nên kết quả là hai dòng <code>worker true</code> và <code>cache false</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below uses <code>jq</code> to filter containers with an exit code greater than <code>128</code> from a <code>docker inspect</code>-like JSON array. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau dùng <code>jq</code> lọc các container có mã thoát lớn hơn <code>128</code> từ bản chụp JSON giống <code>docker inspect</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>\"worker true\"\n\"cache false\"</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>api false\nworker true\ncache false</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>worker true</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>worker true\ncache false</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Both exit codes exceed 128. The separate OOM flag distinguishes a recorded memory kill from another termination.</p><p><i>VI: Cả <code>worker</code> (<code>ExitCode: 137</code>, chết do SIGKILL/OOM) và <code>cache</code> (<code>ExitCode: 143</code>, chết do SIGTERM) đều thoả điều kiện <code>ExitCode &gt; 128</code>, còn <code>api</code> (<code>1</code>) bị loại. Cờ <code>-r</code> của <code>jq</code> in chuỗi thô không bọc dấu nháy kép, nên kết quả là hai dòng <code>worker true</code> và <code>cache false</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 12.2 Write bai.sh to triage systemd service failures by exit code",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-12-2-no-chet"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are on call for <b>LabFlow</b>. During an incident, operations dumps <code>systemctl status</code> snapshots into <code>*.status</code> files inside a folder (a sample folder <code>su_co/</code> is provided).</p><p>Write an executable script <code>bai.sh</code> (with a shebang and <code>+x</code>) that takes <b>1 argument</b> — a directory containing <code>*.status</code> files (e.g., <code>./bai.sh su_co</code>) — with these requirements:</p><ol><li><b>Input validation</b>: if no argument is given or <code>$1</code> is not an existing directory, print an error message to <code>stderr</code> (<code>&gt;&amp;2</code>) and exit non-zero.</li><li><b>Safe handling</b>: work properly when directory or file names contain spaces; skip empty files or files without a <code>Main PID:</code> line containing <code>status=&lt;number&gt;</code>; if no valid <code>*.status</code> files exist, print nothing and exit <code>0</code>.</li><li><b>Exit-code triage</b>: for each valid <code>*.status</code> file, extract <code>&lt;service_name&gt;</code> (filename without directory prefix and <code>.status</code> suffix) and <code>&lt;code_num&gt;</code> (digits right after <code>status=</code>, e.g. <code>status=203/EXEC</code> → <code>203</code>, <code>status=137</code> → <code>137</code>), then map <code>&lt;action&gt;</code>:<ul><li><code>200</code>, <code>203</code>, <code>217</code>, <code>226</code> → <code>UNIT</code></li><li><code>1</code> → <code>APP</code></li><li><code>137</code> → <code>SIGKILL</code></li><li><code>143</code> → <code>SIGTERM</code></li><li><code>0</code> → <code>OK</code></li><li>Any other numeric code → <code>OTHER</code></li></ul></li><li><b>Output format</b>: print one line per service to <code>stdout</code> as <code>&lt;service_name&gt;|&lt;code_num&gt;|&lt;action&gt;</code>, sorted with <code>LC_ALL=C sort</code>.</li></ol><p>Example output for <code>./bai.sh su_co</code>:</p><pre>api|203|UNIT\nbilling|1|APP\nmailer|217|UNIT\nsync|143|SIGTERM\nthumb|137|SIGKILL\nworker|200|UNIT</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn đang trực sự cố cho hệ thống <b>LabFlow</b>. Mỗi khi có sự cố hàng loạt, đội vận hành xuất bản chụp <code>systemctl status</code> của từng dịch vụ thành các tệp <code>*.status</code> đặt chung vào một thư mục (trong bài có sẵn thư mục mẫu <code>su_co/</code>).</p><p>Hãy viết script <code>bai.sh</code> (có shebang và quyền thực thi <code>+x</code>) nhận <b>1 tham số</b> là đường dẫn thư mục chứa các tệp <code>*.status</code> (ví dụ: <code>./bai.sh su_co</code>) với các yêu cầu sau:</p><ol><li><b>Kiểm tra đầu vào</b>: nếu thiếu tham số hoặc <code>$1</code> không phải thư mục tồn tại, in một dòng báo lỗi ra <code>stderr</code> (<code>&gt;&amp;2</code>) và thoát mã khác <code>0</code>.</li><li><b>Xử lý an toàn</b>: chạy được khi tên thư mục hoặc tên tệp có dấu cách; bỏ qua tệp rỗng hoặc tệp không có dòng <code>Main PID:</code> chứa <code>status=&lt;số&gt;</code>; nếu thư mục không có tệp <code>*.status</code> hợp lệ nào thì không in gì và thoát <code>0</code>.</li><li><b>Phân loại mã thoát</b>: với mỗi tệp <code>*.status</code> hợp lệ, lấy <code>&lt;tên_dịch_vụ&gt;</code> là tên tệp bỏ phần đường dẫn và đuôi <code>.status</code>, lấy <code>&lt;mã&gt;</code> là phần số ngay sau <code>status=</code> (ví dụ <code>status=203/EXEC</code> → <code>203</code>, <code>status=137</code> → <code>137</code>), rồi gán <code>&lt;hướng_xử_lý&gt;</code>:<ul><li><code>200</code>, <code>203</code>, <code>217</code>, <code>226</code> → <code>UNIT</code> (lỗi tệp unit, không đọc log ứng dụng)</li><li><code>1</code> → <code>APP</code> (ứng dụng đã chạy và báo lỗi, cần đọc journal)</li><li><code>137</code> → <code>SIGKILL</code> (bị ép diệt do OOM hoặc hết giờ dừng)</li><li><code>143</code> → <code>SIGTERM</code> (dừng bình thường)</li><li><code>0</code> → <code>OK</code></li><li>Mọi mã số khác → <code>OTHER</code></li></ul></li><li><b>Định dạng đầu ra</b>: in ra <code>stdout</code> mỗi dịch vụ một dòng theo dạng <code>&lt;tên_dịch_vụ&gt;|&lt;mã&gt;|&lt;hướng_xử_lý&gt;</code>, sắp xếp tăng dần bằng <code>LC_ALL=C sort</code>.</li></ol><p>Ví dụ đầu ra khi chạy <code>./bai.sh su_co</code>:</p><pre>api|203|UNIT\nbilling|1|APP\nmailer|217|UNIT\nsync|143|SIGTERM\nthumb|137|SIGKILL\nworker|200|UNIT</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Extract the service name from each filename.|||Luôn bọc dấu nháy kép quanh biến đường dẫn (`for f in \"$dir\"/*.status`, `[ -f \"$f\" ] || continue`, `[ -s \"$f\" ] || continue`) để không vỡ khi có dấu cách hoặc khi thư mục rỗng.",
+        "Read the status number and classify it with case.|||Tách tên dịch vụ bằng khai triển tham số (`base=${f##*/}`; `svc=${base%.status}`), lấy số mã thoát bằng `sed 's/.*status=\\([0-9][0-9]*\\).*/\\1/'`, rồi rẽ nhánh bằng `case \"$code\" in ...`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-122-write-baish-to-triage-systemd-servi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p su_co\ncat <<'EOF' > su_co/api.status\n× api.service - LabFlow API\n     Loaded: loaded (/etc/systemd/system/api.service; enabled)\n     Active: failed (Result: exit-code)\n   Main PID: 44120 (code=exited, status=203/EXEC)\nEOF\ncat <<'EOF' > su_co/worker.status\n× worker.service - LabFlow Worker\n     Loaded: loaded (/etc/systemd/system/worker.service; enabled)\n     Active: failed (Result: exit-code)\n   Main PID: 44155 (code=exited, status=200/CHDIR)\nEOF\ncat <<'EOF' > su_co/mailer.status\n× mailer.service - LabFlow Mailer\n     Loaded: loaded (/etc/systemd/system/mailer.service; enabled)\n     Active: failed (Result: exit-code)\n   Main PID: 44180 (code=exited, status=217/USER)\nEOF\ncat <<'EOF' > su_co/billing.status\n× billing.service - LabFlow Billing\n     Loaded: loaded (/etc/systemd/system/billing.service; enabled)\n     Active: failed (Result: exit-code)\n   Main PID: 44210 (code=exited, status=1/FAILURE)\nEOF\ncat <<'EOF' > su_co/thumb.status\n× thumb.service - Thumbnail Generator\n     Loaded: loaded (/etc/systemd/system/thumb.service; enabled)\n     Active: failed (Result: signal)\n   Main PID: 44290 (code=exited, status=137)\nEOF\ncat <<'EOF' > su_co/sync.status\n○ sync.service - Nightly Sync\n     Loaded: loaded (/etc/systemd/system/sync.service; enabled)\n     Active: inactive (dead)\n   Main PID: 44310 (code=exited, status=143)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-122-write-baish-to-triage-systemd-servi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy dùng chmod +x bai.sh).\"\n  exit 1\nfi\n\ntrap 'rm -rf _kiem_test_dir' EXIT\nerr=0\n\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát mã khác 0.\"\n  err=1\nfi\nif ./bai.sh _thu_muc_khong_ton_tai_999 >/dev/null 2>&1; then\n  echo \"Khi thư mục không tồn tại, bai.sh phải thoát mã khác 0.\"\n  err=1\nfi\n\nout1=$(./bai.sh su_co 2>/dev/null)\nrc1=$?\nexp1=$(printf '%s\\n' \\\n  \"api|203|UNIT\" \\\n  \"billing|1|APP\" \\\n  \"mailer|217|UNIT\" \\\n  \"sync|143|SIGTERM\" \\\n  \"thumb|137|SIGKILL\" \\\n  \"worker|200|UNIT\")\nif [ \"$rc1\" -ne 0 ] || [ \"$out1\" != \"$exp1\" ]; then\n  echo \"Kết quả trên thư mục su_co chưa đúng định dạng hoặc phân loại mã thoát chưa khớp.\"\n  err=1\nfi\n\nmkdir -p \"_kiem_test_dir/su co dac biet\" \"_kiem_test_dir/thu muc rong\"\ncat <<'EOF' > \"_kiem_test_dir/su co dac biet/my sandbox.status\"\n× my-sandbox.service\n     Active: failed (Result: exit-code)\n   Main PID: 5011 (code=exited, status=226/NAMESPACE)\nEOF\ncat <<'EOF' > \"_kiem_test_dir/su co dac biet/ok job.status\"\n○ ok-job.service\n     Active: inactive (dead)\n   Main PID: 5012 (code=exited, status=0/SUCCESS)\nEOF\ncat <<'EOF' > \"_kiem_test_dir/su co dac biet/la.status\"\n× la.service\n     Active: failed (Result: exit-code)\n   Main PID: 5013 (code=exited, status=2)\nEOF\n: > \"_kiem_test_dir/su co dac biet/rong.status\"\nprintf 'Active: inactive (dead)\\n' > \"_kiem_test_dir/su co dac biet/khong_pid.status\"\n\nout2=$(./bai.sh \"_kiem_test_dir/su co dac biet\" 2>/dev/null)\nrc2=$?\nexp2=$(printf '%s\\n' \\\n  \"la|2|OTHER\" \\\n  \"my sandbox|226|UNIT\" \\\n  \"ok job|0|OK\")\nif [ \"$rc2\" -ne 0 ] || [ \"$out2\" != \"$exp2\" ]; then\n  echo \"Script gặp lỗi ở ca khó (tên có dấu cách, tệp rỗng, tệp thiếu Main PID, hoặc mã 226/0/khác).\"\n  err=1\nfi\n\nout3=$(./bai.sh \"_kiem_test_dir/thu muc rong\" 2>/dev/null)\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ -n \"$out3\" ]; then\n  echo \"Khi thư mục không có tệp .status hợp lệ, bai.sh phải thoát 0 và không in gì.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiem tra tham so dau vao va su ton tai cua thu muc\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thư_mục_chứa_tệp_status>\" >&2\n  exit 1\nfi\n\ndir=$1\n\n# Duyet an toan cac tep .status, boc nhay kep de chiu duoc dau cach\nfor f in \"$dir\"/*.status; do\n  [ -f \"$f\" ] || continue\n  [ -s \"$f\" ] || continue\n\n  line=$(grep 'Main PID:' \"$f\" | grep 'status=[0-9]' | head -n 1 || true)\n  [ -n \"$line\" ] || continue\n\n  code=$(printf '%s\\n' \"$line\" | sed 's/.*status=\\([0-9][0-9]*\\).*/\\1/')\n  base=${f##*/}\n  svc=${base%.status}\n\n  case \"$code\" in\n    200|203|217|226) action=\"UNIT\" ;;\n    1)               action=\"APP\" ;;\n    137)             action=\"SIGKILL\" ;;\n    143)             action=\"SIGTERM\" ;;\n    0)               action=\"OK\" ;;\n    *)               action=\"OTHER\" ;;\n  esac\n\n  printf '%s|%s|%s\\n' \"$svc\" \"$code\" \"$action\"\ndone | LC_ALL=C sort\n\nexit 0\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A process exit code identifies a failure category. The matching unit log provides the context needed for diagnosis. A program can also exit with 137 or 143 itself. Check the termination state and logs before attributing it to a signal.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thư_mục_chứa_tệp_status&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\n\nfor f in \"$dir\"/*.status; do\n  [ -f \"$f\" ] || continue\n  [ -s \"$f\" ] || continue\n\n  line=$(grep 'Main PID:' \"$f\" | grep 'status=[0-9]' | head -n 1 || true)\n  [ -n \"$line\" ] || continue\n\n  code=$(printf '%s\\n' \"$line\" | sed 's/.*status=\\([0-9][0-9]*\\).*/\\1/')\n  base=${f##*/}\n  svc=${base%.status}\n\n  case \"$code\" in\n    200|203|217|226) action=\"UNIT\" ;;\n    1)               action=\"APP\" ;;\n    137)             action=\"SIGKILL\" ;;\n    143)             action=\"SIGTERM\" ;;\n    0)               action=\"OK\" ;;\n    *)               action=\"OTHER\" ;;\n  esac\n\n  printf '%s|%s|%s\\n' \"$svc\" \"$code\" \"$action\"\ndone | LC_ALL=C sort\n\nexit 0\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Mã thoát của <code>systemd</code> giúp phân tách ngay lỗi tệp unit (<code>200</code>, <code>203</code>, <code>217</code>, <code>226</code> — ứng dụng chưa kịp chạy nên log rỗng) khỏi lỗi ứng dụng (<code>1</code> — cần đọc <code>journalctl</code>) và tín hiệu dừng (<code>137</code> SIGKILL, <code>143</code> SIGTERM). Về mặt viết script, kiểm tra tham số trước, đặt dấu nháy kép cho mọi biến đường dẫn, kiểm tra <code>[ -f \"$f\" ]</code> và <code>[ -s \"$f\" ]</code>, cùng <code>|| true</code> khi dùng <code>set -e</code> với <code>grep</code> giúp script sống sót an toàn trên mọi ca khó. Một chương trình cũng có thể tự thoát với mã 137 hoặc 143, nên cần xem thêm trạng thái kết thúc và nhật ký.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiem tra tham so dau vao va su ton tai cua thu muc\nif [ \"$#\" -lt 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thư_mục_chứa_tệp_status&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\n\n# Duyet an toan cac tep .status, boc nhay kep de chiu duoc dau cach\nfor f in \"$dir\"/*.status; do\n  [ -f \"$f\" ] || continue\n  [ -s \"$f\" ] || continue\n\n  line=$(grep 'Main PID:' \"$f\" | grep 'status=[0-9]' | head -n 1 || true)\n  [ -n \"$line\" ] || continue\n\n  code=$(printf '%s\\n' \"$line\" | sed 's/.*status=\\([0-9][0-9]*\\).*/\\1/')\n  base=${f##*/}\n  svc=${base%.status}\n\n  case \"$code\" in\n    200|203|217|226) action=\"UNIT\" ;;\n    1)               action=\"APP\" ;;\n    137)             action=\"SIGKILL\" ;;\n    143)             action=\"SIGTERM\" ;;\n    0)               action=\"OK\" ;;\n    *)               action=\"OTHER\" ;;\n  esac\n\n  printf '%s|%s|%s\\n' \"$svc\" \"$code\" \"$action\"\ndone | LC_ALL=C sort\n\nexit 0\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

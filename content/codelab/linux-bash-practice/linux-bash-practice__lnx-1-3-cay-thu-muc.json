@@ -1,0 +1,1197 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-1-3-cay-thu-muc",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-1-3-cay-thu-muc"
+  },
+  "exercises": [
+    {
+      "title": "1.3-1 The port after a restart",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 3,
+      "points": 10,
+      "concepts": [
+        "/etc",
+        "/var/log",
+        "/home"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>Atlas listens on the wrong port after a restart. The administrator set the port in a text file for the whole Linux machine. From the root of the practice tree you find three files with the same name. You need the setting itself.</p><pre>$ ls etc/atlas\nport.txt</pre><pre>$ ls var/log/atlas\nport.txt</pre><pre>$ ls home/an/atlas\nport.txt</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Atlas nghe sai cổng sau khi khởi động lại. Quản trị viên đặt cổng trong file văn bản dùng chung cho cả máy Linux. Từ gốc cây mẫu bạn tìm thấy ba file cùng tên. Bạn cần tìm chính thiết lập đó.</p><pre>$ ls etc/atlas\nport.txt</pre><pre>$ ls var/log/atlas\nport.txt</pre><pre>$ ls home/an/atlas\nport.txt</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "Atlas listens on the wrong port after a restart. The administrator set the port in a text file for the whole Linux machine. From the root of the practice tree you find three files with the same name. You need the setting itself.|||Atlas nghe sai cổng sau khi khởi động lại. Quản trị viên đặt cổng trong file văn bản dùng chung cho cả máy Linux. Từ gốc cây mẫu bạn tìm thấy ba file cùng tên. Bạn cần tìm chính thiết lập đó.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Who chose the port?|||Ai chọn số cổng?",
+        "Separate the setting from the events the service records.|||Phân biệt thiết lập với các sự kiện dịch vụ ghi lại.",
+        "Look for the branch for machine-wide configuration.|||Tìm nhánh chứa cấu hình chung cho cả máy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-1 The port after a restart\n\nAnswer in the answer panel (no code needed).\n\n1. Where would you look first for the setting?Bạn sẽ tìm thiết lập đó ở đâu trước?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-1 The port after a restart — answer key\n\n1. Where would you look first for the setting?Bạn sẽ tìm thiết lập đó ở đâu trước?\n   Answer: a) /etc/atlas/port.txt\n   /etc/atlas/port.txt fits a setting an administrator maintains for the whole machine. The value can be there before the service handles any requests. /var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting. /home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.VI: /etc/atlas/port.txt phù hợp với thiết lập do quản trị viên quản lý cho cả máy. Giá trị có thể đã ở đó từ trước khi dịch vụ nhận yêu cầu đầu tiên. /var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình. /home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>a)</b> <code>/etc/atlas/port.txt</code></p><p>/etc/atlas/port.txt fits a setting an administrator maintains for the whole machine. The value can be there before the service handles any requests. /var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting. /home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.</p><p><i>VI: /etc/atlas/port.txt phù hợp với thiết lập do quản trị viên quản lý cho cả máy. Giá trị có thể đã ở đó từ trước khi dịch vụ nhận yêu cầu đầu tiên. /var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình. /home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Where would you look first for the setting?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn sẽ tìm thiết lập đó ở đâu trước?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>/etc/atlas/port.txt</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>/var/log/atlas/port.txt</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>/home/an/atlas/port.txt</code>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>/etc/atlas/port.txt fits a setting an administrator maintains for the whole machine. The value can be there before the service handles any requests. /var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting. /home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.</p><p><i>VI: /etc/atlas/port.txt phù hợp với thiết lập do quản trị viên quản lý cho cả máy. Giá trị có thể đã ở đó từ trước khi dịch vụ nhận yêu cầu đầu tiên. /var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình. /home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "/var/log/atlas is a good place to check what happened at startup. A log can report the port without being the source of the setting.|||/var/log/atlas giúp kiểm tra chuyện gì xảy ra khi khởi động. Log có thể ghi số cổng đã dùng nhưng không phải nơi đặt cấu hình."
+        },
+        {
+          "loi": "/home/an/atlas belongs to An’s personal tree. The request concerns the whole machine.|||/home/an/atlas thuộc cây thư mục riêng của An. Yêu cầu ở đây áp dụng cho cả máy."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.3-2 A log and a database",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "/var",
+        "logs",
+        "persistent data"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A library service keeps a record of failed checkouts and a database of current loans. Both grow during the day. You are at the top of a practice copy of the Linux tree. Each of the two folders below contains a directory called books.</p><pre>$ ls var/log\nbooks</pre><pre>$ ls var/lib\nbooks</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dịch vụ thư viện ghi lại các lần mượn thất bại và giữ cơ sở dữ liệu những lượt mượn đang mở. Cả hai đều lớn dần trong ngày. Bạn đứng ở gốc cây Linux mẫu. Mỗi thư mục dưới đây đều có một thư mục books.</p><pre>$ ls var/log\nbooks</pre><pre>$ ls var/lib\nbooks</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A library service keeps a record of failed checkouts and a database of current loans. Both grow during the day. You are at the top of a practice copy of the Linux tree. Each of the two folders below contains a directory called books.|||Dịch vụ thư viện ghi lại các lần mượn thất bại và giữ cơ sở dữ liệu những lượt mượn đang mở. Cả hai đều lớn dần trong ngày. Bạn đứng ở gốc cây Linux mẫu. Mỗi thư mục dưới đây đều có một thư mục books.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Both names end in books. Compare the middle components.|||Cả hai tên đều kết thúc bằng books. So thành phần ở giữa.",
+        "The service updates its loan records whenever a book goes out or comes back.|||Dịch vụ cập nhật dữ liệu mỗi lần có người mượn hoặc trả sách.",
+        "Look for the branch that holds application data under /var.|||Tìm nhánh chứa dữ liệu ứng dụng bên dưới /var."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-2 A log and a database\n\nAnswer in the answer panel (no code needed).\n\n1. Which path would you check for the loan database?Bạn sẽ kiểm tra đường dẫn nào để tìm cơ sở dữ liệu lượt mượn?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-2 A log and a database — answer key\n\n1. Which path would you check for the loan database?Bạn sẽ kiểm tra đường dẫn nào để tìm cơ sở dữ liệu lượt mượn?\n   Answer: b) /var/lib/books\n   /var/lib/books is the usual location for the service’s changing data. A loan stays in the database until the service updates it. /var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records. /etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.VI: /var/lib/books là nơi thường đặt dữ liệu thay đổi của dịch vụ. Một lượt mượn nằm trong cơ sở dữ liệu cho tới khi dịch vụ cập nhật nó. /var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở. /etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> <code>/var/lib/books</code></p><p>/var/lib/books is the usual location for the service’s changing data. A loan stays in the database until the service updates it. /var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records. /etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.</p><p><i>VI: /var/lib/books là nơi thường đặt dữ liệu thay đổi của dịch vụ. Một lượt mượn nằm trong cơ sở dữ liệu cho tới khi dịch vụ cập nhật nó. /var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở. /etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which path would you check for the loan database?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn sẽ kiểm tra đường dẫn nào để tìm cơ sở dữ liệu lượt mượn?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>/var/log/books</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>/var/lib/books</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>/etc/books</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>/var/lib/books is the usual location for the service’s changing data. A loan stays in the database until the service updates it. /var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records. /etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.</p><p><i>VI: /var/lib/books là nơi thường đặt dữ liệu thay đổi của dịch vụ. Một lượt mượn nằm trong cơ sở dữ liệu cho tới khi dịch vụ cập nhật nó. /var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở. /etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "/var/log/books holds the history of events such as failed checkouts. Those entries serve a different purpose from the current loan records.|||/var/log/books giữ lịch sử sự kiện như các lần mượn thất bại. Các dòng log này có mục đích khác với dữ liệu lượt mượn đang mở."
+        },
+        {
+          "loi": "/etc/books would hold configuration such as the loan period. The list of current borrowers changes during normal use.|||/etc/books có thể chứa cấu hình như thời hạn mượn. Danh sách người đang mượn thay đổi khi dịch vụ hoạt động."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.3-3 The next boot",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 6,
+      "points": 20,
+      "concepts": [
+        "/run",
+        "/tmp",
+        "/var/tmp"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A conversion job leaves an unfinished result on a Linux lab machine. You can recreate it later, but you want to resume after tomorrow’s reboot. Choose a temporary location intended to survive a reboot.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một công việc chuyển đổi dữ liệu để lại kết quả dở dang trên máy Linux thực hành. Bạn có thể làm lại sau này nhưng muốn tiếp tục sau lần khởi động lại ngày mai. Hãy chọn nơi lưu tạm được thiết kế để dùng qua lần khởi động lại.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A conversion job leaves an unfinished result on a Linux lab machine. You can recreate it later, but you want to resume after tomorrow’s reboot. Choose a temporary location intended to survive a reboot.|||Một công việc chuyển đổi dữ liệu để lại kết quả dở dang trên máy Linux thực hành. Bạn có thể làm lại sau này nhưng muốn tiếp tục sau lần khởi động lại ngày mai. Hãy chọn nơi lưu tạm được thiết kế để dùng qua lần khởi động lại.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "The result is temporary, but you need it across two boots.|||Kết quả chỉ dùng tạm nhưng bạn cần nó qua hai lần khởi động máy.",
+        "Rule out the directory for state since the current boot.|||Loại thư mục dành cho trạng thái từ lần khởi động hiện tại.",
+        "Compare the two paths that end in tmp.|||So hai đường dẫn kết thúc bằng tmp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-3 The next boot\n\nAnswer in the answer panel (no code needed).\n\n1. Where would you save the unfinished result?Bạn sẽ lưu kết quả dở dang ở đâu?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-3 The next boot — answer key\n\n1. Where would you save the unfinished result?Bạn sẽ lưu kết quả dở dang ở đâu?\n   Answer: b) /var/tmp\n   /var/tmp is intended for temporary files that need to survive a reboot. It can still be cleaned up later. /tmp can be cleared during a reboot, so you could lose the unfinished result. /run holds state for the current boot, such as process IDs. A new boot starts that state afresh.VI: /var/tmp dành cho file tạm cần tồn tại qua lần khởi động lại. Hệ thống vẫn có thể dọn file này về sau. /tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở. /run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> <code>/var/tmp</code></p><p>/var/tmp is intended for temporary files that need to survive a reboot. It can still be cleaned up later. /tmp can be cleared during a reboot, so you could lose the unfinished result. /run holds state for the current boot, such as process IDs. A new boot starts that state afresh.</p><p><i>VI: /var/tmp dành cho file tạm cần tồn tại qua lần khởi động lại. Hệ thống vẫn có thể dọn file này về sau. /tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở. /run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Where would you save the unfinished result?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn sẽ lưu kết quả dở dang ở đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>/run</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>/var/tmp</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>/tmp</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>/var/tmp is intended for temporary files that need to survive a reboot. It can still be cleaned up later. /tmp can be cleared during a reboot, so you could lose the unfinished result. /run holds state for the current boot, such as process IDs. A new boot starts that state afresh.</p><p><i>VI: /var/tmp dành cho file tạm cần tồn tại qua lần khởi động lại. Hệ thống vẫn có thể dọn file này về sau. /tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở. /run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "/tmp can be cleared during a reboot, so you could lose the unfinished result.|||/tmp có thể bị dọn khi khởi động lại, khiến bạn mất kết quả đang làm dở."
+        },
+        {
+          "loi": "/run holds state for the current boot, such as process IDs. A new boot starts that state afresh.|||/run giữ trạng thái của lần khởi động hiện tại, chẳng hạn mã tiến trình. Lần khởi động mới tạo lại trạng thái đó từ đầu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "1.3-4 Two copies of a command",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 8,
+      "points": 30,
+      "concepts": [
+        "/usr/local/bin",
+        "/usr/bin",
+        "relative paths"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "linux",
+        "bash",
+        "shell"
+      ],
+      "problemHtml": "<p>A package provides check in /usr/bin. Your team installed its own script of the same name in /usr/local/bin. In the practice tree, bin at the root links to usr/bin. You are standing in usr/bin. List the team script by its relative path without changing directories.</p><pre>$ ls\ncheck</pre><pre>$ ls ../local/bin\ncheck</pre><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một gói phần mềm cung cấp check trong /usr/bin. Nhóm bạn tự cài script cùng tên vào /usr/local/bin. Trong cây mẫu, bin ở gốc là liên kết tới usr/bin. Bạn đang đứng ở usr/bin. Hãy liệt kê script của nhóm bằng đường dẫn tương đối mà vẫn đứng nguyên chỗ.</p><pre>$ ls\ncheck</pre><pre>$ ls ../local/bin\ncheck</pre><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": "A package provides check in /usr/bin. Your team installed its own script of the same name in /usr/local/bin. In the practice tree, bin at the root links to usr/bin. You are standing in usr/bin. List the team script by its relative path without changing directories.|||Một gói phần mềm cung cấp check trong /usr/bin. Nhóm bạn tự cài script cùng tên vào /usr/local/bin. Trong cây mẫu, bin ở gốc là liên kết tới usr/bin. Bạn đang đứng ở usr/bin. Hãy liệt kê script của nhóm bằng đường dẫn tương đối mà vẫn đứng nguyên chỗ.",
+      "outputSpec": "One choice that fits the situation.|||Một phương án phù hợp với tình huống.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Find the common parent of usr/bin and usr/local/bin.|||Tìm thư mục cha chung của usr/bin và usr/local/bin.",
+        "One .. takes you from usr/bin to usr.|||Một .. đưa bạn từ usr/bin lên usr.",
+        "From usr, follow local, then bin, then check.|||Từ usr, đi qua local, rồi bin, rồi đến check."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-4 Two copies of a command\n\nAnswer in the answer panel (no code needed).\n\n1. Which path reaches the script in usr/local/bin?Đường dẫn nào tới script trong usr/local/bin?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# 1.3-4 Two copies of a command — answer key\n\n1. Which path reaches the script in usr/local/bin?Đường dẫn nào tới script trong usr/local/bin?\n   Answer: d) ls ../local/bin/check\n   ls ../local/bin/check goes up to usr and then down into local/bin. That is the branch for the team’s manually installed script. ls ./check names the packaged copy in the current usr/bin directory. ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again. ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.VI: ls ../local/bin/check lên usr rồi đi xuống local/bin. Đây là nhánh chứa script nhóm tự cài. ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại. ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp. ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> <code>ls ../local/bin/check</code></p><p>ls ../local/bin/check goes up to usr and then down into local/bin. That is the branch for the team’s manually installed script. ls ./check names the packaged copy in the current usr/bin directory. ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again. ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.</p><p><i>VI: ls ../local/bin/check lên usr rồi đi xuống local/bin. Đây là nhánh chứa script nhóm tự cài. ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại. ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp. ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Which path reaches the script in usr/local/bin?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đường dẫn nào tới script trong usr/local/bin?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>ls ./local/bin/check</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>ls ./check</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>ls ../../bin/check</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>ls ../local/bin/check</code>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>ls ../local/bin/check goes up to usr and then down into local/bin. That is the branch for the team’s manually installed script. ls ./check names the packaged copy in the current usr/bin directory. ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again. ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.</p><p><i>VI: ls ../local/bin/check lên usr rồi đi xuống local/bin. Đây là nhánh chứa script nhóm tự cài. ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại. ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp. ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "ls ./check names the packaged copy in the current usr/bin directory.|||ls ./check chỉ bản do gói phần mềm cung cấp trong usr/bin hiện tại."
+        },
+        {
+          "loi": "ls ../../bin/check goes up to the root of the tree. Here bin is a link to usr/bin, so this reaches the packaged copy again.|||ls ../../bin/check lên gốc cây. Ở đây bin là liên kết tới usr/bin, nên bạn lại gặp bản do gói phần mềm cung cấp."
+        },
+        {
+          "loi": "ls ./local/bin/check looks for local inside usr/bin. The local directory is beside bin under usr.|||ls ./local/bin/check tìm local bên trong usr/bin. Thư mục local nằm cạnh bin dưới usr."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.3 Listing a directory link",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "ln",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p usr/bin\ntouch usr/bin/chay\nln -s usr/bin bin\nls bin\nls -d bin</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p usr/bin\ntouch usr/bin/chay\nln -s usr/bin bin\nls bin\nls -d bin</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.3 Listing a directory link\n\nAnswer in the answer panel (no code needed).\n\n1. The commands below create a symlink bin -> usr/bin and run ls bin followed by ls -d bin. What will be printed?Đoạn lệnh sau tạo một symlink bin -> usr/bin rồi chạy ls bin và ls -d bin. Màn hình sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nchay\nbin\n\nls follows the directory symlink and lists chay. With -d it lists the link name bin itself.\n\nKhi không có cờ `-d` hay `-l`, `ls bin` tự động đi theo symlink `bin` vào thư mục đích `usr/bin` và liệt kê nội dung bên trong là `chay`. Ngược lại, cờ `-d` bảo `ls` chỉ hiển thị chính bản thân mục `bin` chứ không mở bên trong nó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>chay\nbin</pre><p>ls follows the directory symlink and lists chay. With -d it lists the link name bin itself.</p>",
+      "solutionExplanationHtmlVi": "<pre>chay\nbin</pre><p>Khi không có cờ <code>-d</code> hay <code>-l</code>, <code>ls bin</code> tự động đi theo symlink <code>bin</code> vào thư mục đích <code>usr/bin</code> và liệt kê nội dung bên trong là <code>chay</code>. Ngược lại, cờ <code>-d</code> bảo <code>ls</code> chỉ hiển thị chính bản thân mục <code>bin</code> chứ không mở bên trong nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The commands below create a symlink <code>bin -&gt; usr/bin</code> and run <code>ls bin</code> followed by <code>ls -d bin</code>. What will be printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tạo một symlink <code>bin -&gt; usr/bin</code> rồi chạy <code>ls bin</code> và <code>ls -d bin</code>. Màn hình sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>chay\nchay</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>bin\nbin</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>usr/bin\nbin</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>chay\nbin</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>ls follows the directory symlink and lists chay. With -d it lists the link name bin itself.</p><p><i>VI: Khi không có cờ <code>-d</code> hay <code>-l</code>, <code>ls bin</code> tự động đi theo symlink <code>bin</code> vào thư mục đích <code>usr/bin</code> và liệt kê nội dung bên trong là <code>chay</code>. Ngược lại, cờ <code>-d</code> bảo <code>ls</code> chỉ hiển thị chính bản thân mục <code>bin</code> chứ không mở bên trong nó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.3 List the first 4 entries in the configuration directory",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "head",
+        "ls",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You just logged in to a simulated web server. The <code>may-chu/etc</code> directory holds several service configuration files, and you only want a quick peek at the <b>first 4 entries</b> in default <code>ls</code> order.</p><p>List the first 4 entries inside <code>may-chu/etc</code> and save the output to <code>ket-qua.txt</code>.</p><p>&gt; Tip: append <code>&gt; ket-qua.txt</code> to the end of your command to write its output into a file instead of printing it to the screen.</p><p>Expected format of <code>ket-qua.txt</code> (one entry per line, 4 lines total):</p><pre>entry-1\nentry-2\nentry-3\nentry-4</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa đăng nhập vào một máy chủ web mô phỏng. Thư mục <code>may-chu/etc</code> chứa nhiều tệp cấu hình dịch vụ, nhưng bạn chỉ muốn xem lướt <b>4 mục đầu tiên</b> theo thứ tự mặc định của <code>ls</code>.</p><p>Hãy liệt kê 4 mục đầu tiên trong <code>may-chu/etc</code> và lưu kết quả vào tệp <code>ket-qua.txt</code>.</p><p>&gt; Nhắc lệnh: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để ghi kết quả vào tệp thay vì in ra màn hình.</p><p>Ví dụ định dạng <code>ket-qua.txt</code> (mỗi mục một dòng, đúng 4 dòng):</p><pre>ten-muc-1\nten-muc-2\nten-muc-3\nten-muc-4</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Pipe ls into head to keep four lines.|||Dùng lệnh `ls` kết hợp dấu ống (pipe) `|` sang lệnh `head` để cắt lấy 4 dòng đầu.",
+        "Run ls may-chu/etc | head -n 4 > ket-qua.txt.|||Gõ `ls may-chu/etc | head -n 4` rồi thêm `> ket-qua.txt` ở cuối để lưu vào tệp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-13-list-the-first-4-entries-in-the-conf.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p may-chu/etc\ntouch may-chu/etc/apt may-chu/etc/cron may-chu/etc/fstab may-chu/etc/hosts may-chu/etc/nginx may-chu/etc/ssh may-chu/etc/sysctl\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-13-list-the-first-4-entries-in-the-conf.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif [ \"$so_dong\" -ne 4 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 4 dòng, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nchuan=$(printf 'apt\\ncron\\nfstab\\nhosts\\n')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Nội dung 4 dòng trong ket-qua.txt chưa khớp 4 mục đầu tiên của may-chu/etc.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Liệt kê may-chu/etc rồi lấy 4 dòng đầu bằng head và ghi vào ket-qua.txt\nls may-chu/etc | head -n 4 > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Piped ls prints one name per line in sorted order. head keeps the first four. Adding -l introduces extra columns.</p><pre>ls may-chu/etc | head -n 4 &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi đưa kết quả của <code>ls</code> qua dấu ống <code>|</code>, <code>ls</code> tự động in mỗi tên một dòng theo thứ tự bảng chữ cái; <code>head -n 4</code> giữ lại 4 dòng đầu tiên và <code>&gt; ket-qua.txt</code> lưu kết quả vào tệp. Lỗi hay gặp là quên <code>head</code> nên lưu cả thư mục, hoặc dùng thêm <code>-l</code> làm thay đổi định dạng thành nhiều cột.</p><pre># Liệt kê may-chu/etc rồi lấy 4 dòng đầu bằng head và ghi vào ket-qua.txt\nls may-chu/etc | head -n 4 &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.3 Reading active cleanup rules",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "grep",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '# cau hinh tmp\\nD /tmp 1777 root root 30d\\nq /var/tmp 1777 root root 10d # giu qua reboot\\n' &gt; tmp.conf\ngrep -v '^#' tmp.conf</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '# cau hinh tmp\\nD /tmp 1777 root root 30d\\nq /var/tmp 1777 root root 10d # giu qua reboot\\n' &gt; tmp.conf\ngrep -v '^#' tmp.conf</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.3 Reading active cleanup rules\n\nAnswer in the answer panel (no code needed).\n\n1. The commands below filter tmp.conf with grep -v '^#'. What is the output?Đoạn lệnh sau lọc tệp cấu hình tmp.conf bằng grep -v '^#'. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nD /tmp 1777 root root 30d\nq /var/tmp 1777 root root 10d # giu qua reboot\n\nThe inverted match discards lines starting with #. The comment at the end of the last rule remains because the line starts with q.\n\nMẫu `'^#'` chỉ khớp những dòng có dấu `#` nằm ngay đầu dòng, nên dòng đầu bị loại bỏ. Dòng thứ ba có `#` nằm ở giữa chứ không ở đầu dòng, và `grep` chỉ lọc nguyên dòng (không cắt bớt cuối dòng), nên cả dòng thứ ba vẫn được giữ nguyên.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>D /tmp 1777 root root 30d\nq /var/tmp 1777 root root 10d # giu qua reboot</pre><p>The inverted match discards lines starting with #. The comment at the end of the last rule remains because the line starts with q.</p>",
+      "solutionExplanationHtmlVi": "<pre>D /tmp 1777 root root 30d\nq /var/tmp 1777 root root 10d # giu qua reboot</pre><p>Mẫu <code>'^#'</code> chỉ khớp những dòng có dấu <code>#</code> nằm ngay đầu dòng, nên dòng đầu bị loại bỏ. Dòng thứ ba có <code>#</code> nằm ở giữa chứ không ở đầu dòng, và <code>grep</code> chỉ lọc nguyên dòng (không cắt bớt cuối dòng), nên cả dòng thứ ba vẫn được giữ nguyên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The commands below filter <code>tmp.conf</code> with <code>grep -v '^#'</code>. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc tệp cấu hình <code>tmp.conf</code> bằng <code>grep -v '^#'</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>D /tmp 1777 root root 30d\nq /var/tmp 1777 root root 10d # giu qua reboot</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>D /tmp 1777 root root 30d\nq /var/tmp 1777 root root 10d</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre># cau hinh tmp</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>D /tmp 1777 root root 30d</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The inverted match discards lines starting with #. The comment at the end of the last rule remains because the line starts with q.</p><p><i>VI: Mẫu <code>'^#'</code> chỉ khớp những dòng có dấu <code>#</code> nằm ngay đầu dòng, nên dòng đầu bị loại bỏ. Dòng thứ ba có <code>#</code> nằm ở giữa chứ không ở đầu dòng, và <code>grep</code> chỉ lọc nguyên dòng (không cắt bớt cuối dòng), nên cả dòng thứ ba vẫn được giữ nguyên.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.3 Filter active rules from a temp-directory cleanup config",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project team has a config file <code>labflow-tmp.conf</code> modeling cleanup rules for <code>/tmp</code> and <code>/var/tmp</code>. It mixes active rules with comment lines starting with <code>#</code>.</p><p>Filter out all comment lines starting with <code>#</code> from <code>labflow-tmp.conf</code> and save <b>only the active configuration lines</b> to <code>ket-qua.txt</code>.</p><p>&gt; Tip: append <code>&gt; ket-qua.txt</code> to the end of your command to save the output to a file.</p><p>Expected format of <code>ket-qua.txt</code> (no <code>#</code> lines):</p><pre>D /tmp ...\nq /var/tmp ...</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> có tệp cấu hình <code>labflow-tmp.conf</code> mô phỏng quy tắc dọn <code>/tmp</code> và <code>/var/tmp</code> trên máy chủ. Tệp này chứa xen kẽ nhiều dòng chú thích bắt đầu bằng dấu <code>#</code>.</p><p>Hãy lọc ra <b>chỉ những dòng cấu hình thật</b> (bỏ mọi dòng bắt đầu bằng <code>#</code>) từ <code>labflow-tmp.conf</code> và lưu vào tệp <code>ket-qua.txt</code>.</p><p>&gt; Nhắc lệnh: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để ghi kết quả vào tệp.</p><p>Ví dụ định dạng <code>ket-qua.txt</code> (không còn dòng <code>#</code>):</p><pre>D /tmp ...\nq /var/tmp ...</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use grep -v to keep lines that fail the match.|||Trong `grep`, cờ `-v` dùng để đảo ngược kết quả (giữ lại các dòng KHÔNG khớp mẫu).",
+        "Match '^#' and redirect the inverted results to ket-qua.txt.|||Mẫu `'^#'` khớp với dấu `#` ở đầu dòng; kết hợp với `-v` và ghi ra `ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-13-filter-active-rules-from-a-temp-dire.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat << 'EOF' > labflow-tmp.conf\n# Cau hinh don thu muc tam cho may chu LabFlow\n# D = lam rong khi khoi dong, q = don file cu theo tuoi\nD /tmp 1777 root root 30d\n# Giu /var/tmp qua lan khoi dong lai\nq /var/tmp 1777 root root 60d\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-13-filter-active-rules-from-a-temp-dire.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nif grep -q '^#' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt vẫn còn dòng chú thích bắt đầu bằng dấu #.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 2 dòng cấu hình, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nchuan=$(printf 'D /tmp 1777 root root 30d\\nq /var/tmp 1777 root root 60d\\n')\nthuc_te=$(cat ket-qua.txt)\nif [ \"$thuc_te\" != \"$chuan\" ]; then\n  echo \"Nội dung trong ket-qua.txt chưa khớp các dòng cấu hình thật của labflow-tmp.conf.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng grep -v '^#' để bỏ qua các dòng chú thích bắt đầu bằng #\ngrep -v '^#' labflow-tmp.conf > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The anchor matches # only at the start of a line. Inverting the match removes comment lines while preserving active rules.</p><pre>grep -v '^#' labflow-tmp.conf &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>grep -v '^#'</code> là thao tác cực kỳ quen thuộc khi đọc tệp cấu hình trong <code>/etc</code> hay <code>/usr/lib/tmpfiles.d/</code>: ký hiệu <code>^#</code> khớp dấu <code>#</code> ở ngay đầu dòng, còn cờ <code>-v</code> đảo ngược để loại bỏ chúng. Lỗi phổ biến nhất là quên <code>-v</code> khiến lệnh in đúng những dòng chú thích cần bỏ.</p><pre># Dùng grep -v '^#' để bỏ qua các dòng chú thích bắt đầu bằng #\ngrep -v '^#' labflow-tmp.conf &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.3 Sorting disk sizes",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "sort",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '2.1G /var/lib\\n890M /var/log\\n412M /var/cache\\n18M /var/backups\\n' &gt; dung-luong.txt\nsort -rn dung-luong.txt | head -n 2</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '2.1G /var/lib\\n890M /var/log\\n412M /var/cache\\n18M /var/backups\\n' &gt; dung-luong.txt\nsort -rn dung-luong.txt | head -n 2</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.3 Sorting disk sizes\n\nAnswer in the answer panel (no code needed).\n\n1. The commands below run sort -rn (instead of sort -rh) on a list of var directory sizes. What two lines are printed?Đoạn lệnh sau dùng sort -rn (nhầm với sort -rh) trên danh sách dung lượng thư mục var. Hai dòng in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n890M /var/log\n412M /var/cache\n\nNumeric sorting ignores the unit suffixes. It ranks 890 and 412 above 2.1, whereas -h would account for the units.\n\nCờ `-n` chỉ so sánh phần số ở đầu dòng (`890`, `412`, `18`, `2.1`) và bỏ qua đơn vị `M`/`G`. Khi đảo ngược giảm dần với `-r`, `890` và `412` đứng đầu còn `2.1G` bị đẩy xuống cuối. Muốn xếp đúng theo đơn vị K/M/G phải dùng `sort -rh`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>890M /var/log\n412M /var/cache</pre><p>Numeric sorting ignores the unit suffixes. It ranks 890 and 412 above 2.1, whereas -h would account for the units.</p>",
+      "solutionExplanationHtmlVi": "<pre>890M /var/log\n412M /var/cache</pre><p>Cờ <code>-n</code> chỉ so sánh phần số ở đầu dòng (<code>890</code>, <code>412</code>, <code>18</code>, <code>2.1</code>) và bỏ qua đơn vị <code>M</code>/<code>G</code>. Khi đảo ngược giảm dần với <code>-r</code>, <code>890</code> và <code>412</code> đứng đầu còn <code>2.1G</code> bị đẩy xuống cuối. Muốn xếp đúng theo đơn vị K/M/G phải dùng <code>sort -rh</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The commands below run <code>sort -rn</code> (instead of <code>sort -rh</code>) on a list of <code>var</code> directory sizes. What two lines are printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau dùng <code>sort -rn</code> (nhầm với <code>sort -rh</code>) trên danh sách dung lượng thư mục <code>var</code>. Hai dòng in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>890M /var/log\n412M /var/cache</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>18M /var/backups\n2.1G /var/lib</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2.1G /var/lib\n18M /var/backups</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2.1G /var/lib\n890M /var/log</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Numeric sorting ignores the unit suffixes. It ranks 890 and 412 above 2.1, whereas -h would account for the units.</p><p><i>VI: Cờ <code>-n</code> chỉ so sánh phần số ở đầu dòng (<code>890</code>, <code>412</code>, <code>18</code>, <code>2.1</code>) và bỏ qua đơn vị <code>M</code>/<code>G</code>. Khi đảo ngược giảm dần với <code>-r</code>, <code>890</code> và <code>412</code> đứng đầu còn <code>2.1G</code> bị đẩy xuống cuối. Muốn xếp đúng theo đơn vị K/M/G phải dùng <code>sort -rh</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.3 List symbolic links in a simulated root directory",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "ls",
+        "grep",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On modern Linux distributions, <code>/bin</code>, <code>/sbin</code>, and <code>/lib</code> are <b>symbolic links (symlinks)</b> pointing into <code>/usr</code>. The <code>goc-linux</code> folder simulates that root layout.</p><p>Run a long listing (<code>ls -l</code>) of <code>goc-linux</code>, filter for <b>only the symlink lines</b> (those containing <code>-&gt;</code>), and save the result to <code>ket-qua.txt</code>.</p><p>&gt; Tip: append <code>&gt; ket-qua.txt</code> to the end of your command to save the output to a file.</p><p>Example line format in <code>ket-qua.txt</code>:</p><pre>lrwxr-xr-x ... bin -&gt; usr/bin</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên các bản Linux đời mới, <code>/bin</code>, <code>/sbin</code> và <code>/lib</code> chỉ còn là <b>liên kết tượng trưng (symlink)</b> trỏ vào trong <code>/usr</code>. Thư mục <code>goc-linux</code> mô phỏng lại cấu trúc thư mục gốc đó.</p><p>Hãy liệt kê dạng danh sách dài (<code>ls -l</code>) của <code>goc-linux</code>, lọc ra <b>chỉ những dòng là symlink</b> (có dấu mũi tên <code>-&gt;</code>), và lưu vào tệp <code>ket-qua.txt</code>.</p><p>&gt; Nhắc lệnh: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để lưu kết quả vào tệp.</p><p>Ví dụ định dạng mỗi dòng trong <code>ket-qua.txt</code>:</p><pre>lrwxr-xr-x ... bin -&gt; usr/bin</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Pipe ls -l goc-linux into grep to find the arrow marker.|||Liệt kê `goc-linux` bằng `ls -l` rồi đưa qua `|` sang `grep` để tìm chuỗi `\"->\"`.",
+        "Use grep -- \"->\" because the pattern starts with a hyphen.|||Chuỗi `\"->\"` bắt đầu bằng dấu `-`, nên cần đặt `--` trước nó (`grep -- \"->\"`) để `grep` không hiểu nhầm là tùy chọn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-13-list-symbolic-links-in-a-simulated-r.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p goc-linux/etc goc-linux/home goc-linux/proc goc-linux/tmp goc-linux/usr/bin goc-linux/usr/lib goc-linux/usr/sbin goc-linux/var\nln -s usr/bin goc-linux/bin\nln -s usr/lib goc-linux/lib\nln -s usr/sbin goc-linux/sbin\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-13-list-symbolic-links-in-a-simulated-r.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang rỗng (kiểm tra xem grep có cần dấu -- trước chuỗi tìm kiếm không).\"\n  exit 1\nfi\n\nif grep -qv '^l' ket-qua.txt; then\n  echo \"Tệp ket-qua.txt đang chứa mục không phải symlink (dòng symlink ở dạng dài bắt đầu bằng chữ l).\"\n  exit 1\nfi\n\nif grep -qv -- '->' ket-qua.txt; then\n  echo \"Có dòng trong ket-qua.txt không hiện mũi tên chỉ đích của symlink.\"\n  exit 1\nfi\n\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 3 dòng symlink, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nfor cap in \"bin -> usr/bin\" \"lib -> usr/lib\" \"sbin -> usr/sbin\"; do\n  if ! grep -Eq \"(^|[[:space:]]|/)($cap)\\$\" ket-qua.txt; then\n    echo \"Thiếu hoặc sai một liên kết tượng trưng trong ket-qua.txt.\"\n    exit 1\n  fi\ndone\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng ls -l để hiện mũi tên -> của symlink, và grep -- \"->\" để tìm chuỗi bắt đầu bằng dấu -\nls -l goc-linux | grep -- \"->\" > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first column distinguishes links from directories, and the arrow identifies a target. The -- protects the pattern from option parsing. Searching for usr would also select the directory.</p><pre>ls -l goc-linux | grep -- \"-&gt;\" &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>ls -l</code> hiện rõ loại mục ở ký tự đầu (<code>l</code> là symlink, <code>d</code> là thư mục thật) cùng đích trỏ tới sau <code>-&gt;</code>. Cần viết <code>grep -- \"-&gt;\"</code> vì chuỗi tìm kiếm bắt đầu bằng dấu <code>-</code>; nếu thiếu <code>--</code>, <code>grep</code> sẽ tưởng <code>-&gt;</code> là cờ không hợp lệ. Lỗi thường gặp khác là lọc theo chữ <code>usr</code> làm dính cả thư mục thật <code>usr</code>.</p><pre># Dùng ls -l để hiện mũi tên -&gt; của symlink, và grep -- \"-&gt;\" để tìm chuỗi bắt đầu bằng dấu -\nls -l goc-linux | grep -- \"-&gt;\" &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.3 Find the top 3 largest directories under var in the orders service",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "du",
+        "sort",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  The setup requires python3 to create the sample files.</p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The orders server just raised a low-disk warning. As usual, the culprit is under <code>var</code> (simulated at <code>don-hang/var/</code>).</p><p>From the current directory, measure the total disk usage of each entry directly under <code>don-hang/var/*</code> in <b>human-readable format</b> (K, M, G), sort them <b>largest first by human-readable size</b>, keep the <b>top 3</b>, and save the result to <code>ket-qua.txt</code>.</p><p>&gt; Tip: append <code>&gt; ket-qua.txt</code> to the end of your pipeline to save the output to a file.</p><p>Example format of <code>ket-qua.txt</code> (3 lines, largest at the top):</p><pre>2.0M\tdon-hang/var/folder-1\n700K\tdon-hang/var/folder-2\n256K\tdon-hang/var/folder-3</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  Cần có python3 để tạo dữ liệu mẫu.</p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Máy chủ xử lý đơn hàng vừa báo cảnh báo sắp đầy đĩa. Như thường lệ, thủ phạm nằm trong thư mục <code>var</code> (mô phỏng tại <code>don-hang/var/</code>).</p><p>Từ thư mục hiện tại, hãy đo tổng dung lượng từng mục con ngay trong <code>don-hang/var/*</code> ở <b>dạng dễ đọc cho người</b> (K, M, G), sắp xếp <b>giảm dần theo đúng đơn vị dung lượng</b>, lấy <b>3 mục lớn nhất</b> và ghi vào tệp <code>ket-qua.txt</code>.</p><p>&gt; Nhắc lệnh: thêm <code>&gt; ket-qua.txt</code> vào cuối chuỗi lệnh để ghi kết quả vào tệp.</p><p>Ví dụ định dạng <code>ket-qua.txt</code> (3 dòng, lớn nhất ở trên cùng):</p><pre>2.0M\tdon-hang/var/thu-muc-1\n700K\tdon-hang/var/thu-muc-2\n256K\tdon-hang/var/thu-muc-3</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use du -sh don-hang/var/* for human-readable directory totals.|||Dùng `du -sh don-hang/var/*` để tính tổng dung lượng từng thư mục con ở dạng dễ đọc (K, M, G).",
+        "Pipe into sort -rh and head -n 3, then save ket-qua.txt.|||Nối sang `sort -rh` (giảm dần theo đơn vị K/M/G, KHÔNG phải `-rn`), rồi `head -n 3`, cuối cùng `> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-13-find-the-top-3-largest-directories-u.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p don-hang/var/lib don-hang/var/log don-hang/var/cache don-hang/var/backups don-hang/var/spool don-hang/var/tmp\npython3 -c '\nfiles = {\n    \"don-hang/var/lib/orders.db\": 2097152,\n    \"don-hang/var/log/orders.log\": 716800,\n    \"don-hang/var/cache/invoices.cache\": 262144,\n    \"don-hang/var/backups/daily.bak\": 65536,\n    \"don-hang/var/spool/mail.queue\": 16384,\n    \"don-hang/var/tmp/upload.part\": 8192,\n}\nfor path, size in files.items():\n    with open(path, \"wb\") as f:\n        f.write(b\"x\" * size)\n'\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-13-find-the-top-3-largest-directories-u.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 3 dòng, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\nif ! awk '{ if ($1 !~ /^[0-9]+([.,][0-9]+)?[KMGTB]$/) exit 1 }' ket-qua.txt; then\n  echo \"Cột dung lượng chưa ở dạng dễ đọc cho người (như K, M, G — kiểm tra cờ -h của du).\"\n  exit 1\nfi\n\nthu_tu=$(awk '{ p=$2; sub(/^\\.\\//, \"\", p); sub(/\\/$/, \"\", p); print p }' ket-qua.txt)\nchuan=$(printf 'don-hang/var/lib\\ndon-hang/var/log\\ndon-hang/var/cache\\n')\nif [ \"$thu_tu\" != \"$chuan\" ]; then\n  echo \"Thứ tự 3 thư mục tốn dung lượng nhất chưa đúng (nhớ sắp xếp giảm dần theo đơn vị K/M/G).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tính tổng dung lượng dạng dễ đọc (-sh), sắp xếp giảm dần theo đơn vị (-rh), lấy 3 dòng đầu\ndu -sh don-hang/var/* 2>/dev/null | sort -rh | head -n 3 > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The -h sort understands that 2.0M exceeds 700K. Numeric sorting compares 2.0 with 700 and misranks var/lib.</p><pre>du -sh don-hang/var/* 2&gt;/dev/null | sort -rh | head -n 3 &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>du -sh</code> tóm gọn tổng dung lượng (<code>-s</code>) kèm đơn vị K/M/G (<code>-h</code>). Phải dùng <code>sort -rh</code> để <code>sort</code> hiểu <code>2.0M</code> lớn hơn <code>700K</code>; nếu dùng nhầm <code>sort -rn</code>, máy chỉ so con số <code>700</code> với <code>2.0</code> nên thư mục <code>var/lib</code> nặng nhất lại tụt xuống cuối danh sách.</p><pre># Tính tổng dung lượng dạng dễ đọc (-sh), sắp xếp giảm dần theo đơn vị (-rh), lấy 3 dòng đầu\ndu -sh don-hang/var/* 2&gt;/dev/null | sort -rh | head -n 3 &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.3 Prove two paths refer to the same program using inode numbers",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "ls",
+        "redirection",
+        "directory listing",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Inside the photo-processing folder <code>anh-studio/</code>, the program <code>nen-anh</code> appears at two paths: <code>anh-studio/bin/nen-anh</code> and <code>anh-studio/usr/bin/nen-anh</code>.</p><p>List both paths in <b>long format with inode numbers</b> (<code>ls -li</code>) to prove they are actually the exact same file on disk (same inode number in the first column), and save the output to <code>ket-qua.txt</code>.</p><p>&gt; Tip: append <code>&gt; ket-qua.txt</code> to the end of your command to save the output to a file.</p><p>Example format of <code>ket-qua.txt</code> (2 lines sharing the same inode number in column 1):</p><pre>1234567 -rwxr-xr-x ... anh-studio/bin/nen-anh\n1234567 -rwxr-xr-x ... anh-studio/usr/bin/nen-anh</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục công cụ xử lý ảnh <code>anh-studio/</code>, bạn thấy chương trình <code>nen-anh</code> xuất hiện ở cả hai đường dẫn: <code>anh-studio/bin/nen-anh</code> và <code>anh-studio/usr/bin/nen-anh</code>.</p><p>Hãy liệt kê <b>dạng danh sách dài kèm số inode</b> (cờ <code>-li</code> của <code>ls</code>) cho cả hai đường dẫn trên để chứng minh chúng thực chất là cùng một tệp trên đĩa (trùng số inode ở cột đầu tiên), rồi ghi kết quả vào <code>ket-qua.txt</code>.</p><p>&gt; Nhắc lệnh: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để ghi kết quả vào tệp.</p><p>Ví dụ định dạng <code>ket-qua.txt</code> (2 dòng có cùng số inode ở cột đầu):</p><pre>1234567 -rwxr-xr-x ... anh-studio/bin/nen-anh\n1234567 -rwxr-xr-x ... anh-studio/usr/bin/nen-anh</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use ls with both paths and add -i for inode numbers.|||Lệnh `ls` nhận nhiều đường dẫn cùng lúc; cờ `-i` in thêm số inode ở cột đầu tiên.",
+        "Run ls -li anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh > ket-qua.txt.|||Chạy `ls -li anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh` và thêm `> ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-13-prove-two-paths-refer-to-the-same-pr.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-studio/usr/bin anh-studio/usr/local/bin\nprintf '#!/bin/sh\\necho \"dang nen anh\"\\n' > anh-studio/usr/bin/nen-anh\nchmod +x anh-studio/usr/bin/nen-anh\nln -s usr/bin anh-studio/bin\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-13-prove-two-paths-refer-to-the-same-pr.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\n\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 2 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 2 dòng ứng với 2 đường dẫn, hiện có $so_dong dòng.\"\n  exit 1\nfi\n\ninode_that=$(ls -i anh-studio/usr/bin/nen-anh | awk '{print $1}')\nif ! awk -v target=\"$inode_that\" '{ if ($1 != target) exit 1 }' ket-qua.txt; then\n  echo \"Cột đầu tiên của hai dòng chưa phải là số inode trùng khớp của chương trình nen-anh.\"\n  exit 1\nfi\n\nif ! awk '{ if ($2 !~ /^-/) exit 1 }' ket-qua.txt; then\n  echo \"Chưa dùng dạng danh sách dài (-l) kèm số inode.\"\n  exit 1\nfi\n\nduong_dan=$(awk '{ p=$NF; sub(/^\\.\\//, \"\", p); print p }' ket-qua.txt | sort)\nchuan=$(printf 'anh-studio/bin/nen-anh\\nanh-studio/usr/bin/nen-anh\\n')\nif [ \"$duong_dan\" != \"$chuan\" ]; then\n  echo \"Cần liệt kê đủ cả hai đường dẫn tới nen-anh (qua bin và qua usr/bin).\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng ls -li để hiện số inode ở cột đầu và thông tin tệp cho cả hai đường dẫn\nls -li anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The bin symlink leads to usr/bin, so both paths reach the same file. Matching inode numbers demonstrate this. Listing only the directory misses the file.</p><pre>ls -li anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Vì <code>anh-studio/bin</code> là symlink trỏ sang <code>usr/bin</code>, hai đường dẫn <code>anh-studio/bin/nen-anh</code> và <code>anh-studio/usr/bin/nen-anh</code> đi tới cùng một tệp vật lý nên <code>ls -li</code> hiển thị cùng một số inode ở cột đầu. Lỗi hay gặp là quên cờ <code>-i</code> (chỉ gõ <code>ls -l</code>), hoặc chỉ gõ tới tên thư mục <code>anh-studio/bin</code> thay vì tới tận tệp <code>nen-anh</code>.</p><pre># Dùng ls -li để hiện số inode ở cột đầu và thông tin tệp cho cả hai đường dẫn\nls -li anh-studio/bin/nen-anh anh-studio/usr/bin/nen-anh &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 1.3 Writing through a symlink",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "echo",
+        "ln",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p usr/bin\necho \"ban-1\" &gt; usr/bin/cong-cu\nln -s usr/bin bin\necho \"ban-2\" &gt; bin/cong-cu\ncat usr/bin/cong-cu</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p usr/bin\necho \"ban-1\" &gt; usr/bin/cong-cu\nln -s usr/bin bin\necho \"ban-2\" &gt; bin/cong-cu\ncat usr/bin/cong-cu</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 1.3 Writing through a symlink\n\nAnswer in the answer panel (no code needed).\n\n1. The commands below create a symlink bin -> usr/bin, write to bin/cong-cu, and then read usr/bin/cong-cu. What will be printed?Đoạn lệnh sau tạo symlink bin -> usr/bin, ghi đè tệp qua đường bin/cong-cu, rồi đọc lại bằng cat usr/bin/cong-cu. Màn hình sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nban-2\n\nThe symlink redirects bin/cong-cu to usr/bin/cong-cu. The second write replaces the contents of the same file.\n\n`bin` chỉ là symlink trỏ sang `usr/bin` — hai con đường dẫn tới đúng một tệp duy nhất, không phải bản sao. Khi ghi bằng `>` vào `bin/cong-cu`, nội dung `ban-1` bị ghi đè thành `ban-2` ngay trên `usr/bin/cong-cu`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>ban-2</pre><p>The symlink redirects bin/cong-cu to usr/bin/cong-cu. The second write replaces the contents of the same file.</p>",
+      "solutionExplanationHtmlVi": "<pre>ban-2</pre><p><code>bin</code> chỉ là symlink trỏ sang <code>usr/bin</code> — hai con đường dẫn tới đúng một tệp duy nhất, không phải bản sao. Khi ghi bằng <code>&gt;</code> vào <code>bin/cong-cu</code>, nội dung <code>ban-1</code> bị ghi đè thành <code>ban-2</code> ngay trên <code>usr/bin/cong-cu</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The commands below create a symlink <code>bin -&gt; usr/bin</code>, write to <code>bin/cong-cu</code>, and then read <code>usr/bin/cong-cu</code>. What will be printed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tạo symlink <code>bin -&gt; usr/bin</code>, ghi đè tệp qua đường <code>bin/cong-cu</code>, rồi đọc lại bằng <code>cat usr/bin/cong-cu</code>. Màn hình sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ban-2</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>usr/bin</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>ban-1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>ban-1\nban-2</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The symlink redirects bin/cong-cu to usr/bin/cong-cu. The second write replaces the contents of the same file.</p><p><i>VI: <code>bin</code> chỉ là symlink trỏ sang <code>usr/bin</code> — hai con đường dẫn tới đúng một tệp duy nhất, không phải bản sao. Khi ghi bằng <code>&gt;</code> vào <code>bin/cong-cu</code>, nội dung <code>ban-1</code> bị ghi đè thành <code>ban-2</code> ngay trên <code>usr/bin/cong-cu</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 1.3 Place 6 LabFlow server files into their proper FHS directories",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "mv",
+        "file paths",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-1-3-cay-thu-muc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You just inherited the server for the <b>LabFlow</b> group project (simulated inside <code>vps-labflow/</code>). The previous maintainer was unsure about the <b>FHS (Filesystem Hierarchy Standard)</b> and dropped 6 new files into <code>vps-labflow/nhap/</code>.</p><p>Use <code>ls</code> to inspect the existing subdirectories under <code>vps-labflow/</code>, then move each file from <code>vps-labflow/nhap/</code> into its proper FHS location (keep the original filenames):</p><ul><li><code>backup-db</code>: a backup script written by your team (installed outside the package manager).</li><li><code>nginx.conf</code>: Nginx web server configuration edited by administrators.</li><li><code>app.log</code>: log file for the <code>labflow</code> service, growing while the service runs.</li><li><code>users.db</code>: database file for the <code>labflow</code> service, growing while the service runs.</li><li><code>ghi-chu-an.txt</code>: personal notes belonging to user <code>an</code>.</li><li><code>viec-do.tmp</code>: temporary work-in-progress file that <b>must survive a reboot</b>.</li></ul><p>&gt; Tip: use <code>mv &lt;source-file&gt; &lt;target-dir&gt;/</code> to move each file (for example: <code>mv vps-labflow/nhap/file vps-labflow/target-dir/</code>). When finished, <code>vps-labflow/nhap/</code> must be empty.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa nhận bàn giao máy chủ cho đồ án nhóm <b>LabFlow</b> (mô phỏng trong thư mục <code>vps-labflow/</code>). Người phụ trách cũ chưa quen chuẩn <b>FHS (Filesystem Hierarchy Standard)</b> nên đã gom tạm 6 tệp mới vào <code>vps-labflow/nhap/</code>.</p><p>Hãy dùng <code>ls</code> khám phá các thư mục con có sẵn bên trong <code>vps-labflow/</code>, rồi di chuyển từng tệp từ <code>vps-labflow/nhap/</code> vào đúng vị trí theo 5 câu hỏi FHS đã học (giữ nguyên tên tệp):</p><ul><li><code>backup-db</code>: script sao lưu cơ sở dữ liệu do nhóm tự viết (cài ngoài trình quản lý gói).</li><li><code>nginx.conf</code>: tệp cấu hình máy chủ web Nginx do quản trị viên chỉnh sửa.</li><li><code>app.log</code>: tệp nhật ký (log) của ứng dụng <code>labflow</code>, phình to dần khi chạy.</li><li><code>users.db</code>: tệp cơ sở dữ liệu của ứng dụng <code>labflow</code>, phình to dần khi chạy.</li><li><code>ghi-chu-an.txt</code>: tệp ghi chú cá nhân của thành viên <code>an</code>.</li><li><code>viec-do.tmp</code>: tệp tạm cho tác vụ đang làm dở, <b>cần sống sót qua một lần khởi động lại máy</b>.</li></ul><p>&gt; Nhắc lệnh: dùng <code>mv &lt;tệp-nguồn&gt; &lt;thư-mục-đích&gt;/</code> để di chuyển tệp (ví dụ: <code>mv vps-labflow/nhap/ten-tep vps-labflow/thu-muc-dich/</code>). Sau khi hoàn tất, thư mục <code>vps-labflow/nhap/</code> phải trống.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Place configuration in etc, logs in var/log, service data in var/lib and personal files under home.|||Áp dụng luật 5 câu hỏi: cấu hình vào `etc`, log vào `var/log`, dữ liệu dịch vụ vào `var/lib`, đồ cá nhân vào `home/<tên>`.",
+        "Use usr/local/bin for custom scripts and var/tmp for temporary data that must survive a reboot.|||Tránh 2 cái bẫy trong bài: script tự viết đặt vào `usr/local/bin` (không đặt vào `usr/bin`), và tệp tạm cần sống sót qua khởi động lại đặt vào `var/tmp` (không đặt vào `tmp`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-13-place-6-labflow-server-files-into-th.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p vps-labflow/nhap \\\n  vps-labflow/etc/nginx \\\n  vps-labflow/usr/bin \\\n  vps-labflow/usr/local/bin \\\n  vps-labflow/var/log/labflow \\\n  vps-labflow/var/lib/labflow \\\n  vps-labflow/var/tmp \\\n  vps-labflow/tmp \\\n  vps-labflow/home/an \\\n  vps-labflow/root \\\n  vps-labflow/opt\n\nprintf '#!/bin/sh\\necho \"backup db\"\\n' > vps-labflow/nhap/backup-db\nprintf 'server { listen 80; }\\n' > vps-labflow/nhap/nginx.conf\nprintf '2026-09-28 INFO LabFlow started\\n' > vps-labflow/nhap/app.log\nprintf 'SQLITE_HEADER_LABFLOW_USERS\\n' > vps-labflow/nhap/users.db\nprintf 'Ghi chu ca nhan cua An\\n' > vps-labflow/nhap/ghi-chu-an.txt\nprintf 'PENDING_BATCH_JOB_42\\n' > vps-labflow/nhap/viec-do.tmp\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-13-place-6-labflow-server-files-into-th.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\n\nif [ -f vps-labflow/usr/bin/backup-db ]; then\n  echo \"Tệp backup-db đang nằm trong usr/bin — nơi trình quản lý gói quản lý và có thể ghi đè khi nâng cấp.\"\n  loi=1\nelif [ ! -f vps-labflow/usr/local/bin/backup-db ]; then\n  echo \"Chưa đặt tệp backup-db vào đúng thư mục dành cho chương trình tự cài.\"\n  loi=1\nelif ! grep -q 'backup db' vps-labflow/usr/local/bin/backup-db; then\n  echo \"Nội dung tệp backup-db đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/etc/nginx/nginx.conf ]; then\n  echo \"Chưa đặt tệp nginx.conf vào đúng thư mục cấu hình dịch vụ.\"\n  loi=1\nelif ! grep -q 'listen 80' vps-labflow/etc/nginx/nginx.conf; then\n  echo \"Nội dung tệp nginx.conf đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/var/log/labflow/app.log ]; then\n  echo \"Chưa đặt tệp app.log vào đúng thư mục nhật ký của ứng dụng.\"\n  loi=1\nelif ! grep -q 'LabFlow started' vps-labflow/var/log/labflow/app.log; then\n  echo \"Nội dung tệp app.log đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/var/lib/labflow/users.db ]; then\n  echo \"Chưa đặt tệp users.db vào đúng thư mục dữ liệu ứng dụng.\"\n  loi=1\nelif ! grep -q 'SQLITE_HEADER_LABFLOW_USERS' vps-labflow/var/lib/labflow/users.db; then\n  echo \"Nội dung tệp users.db đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ ! -f vps-labflow/home/an/ghi-chu-an.txt ]; then\n  echo \"Chưa đặt tệp ghi-chu-an.txt vào đúng thư mục cá nhân của người dùng.\"\n  loi=1\nelif ! grep -q 'Ghi chu ca nhan' vps-labflow/home/an/ghi-chu-an.txt; then\n  echo \"Nội dung tệp ghi-chu-an.txt đã bị thay đổi.\"\n  loi=1\nfi\n\nif [ -f vps-labflow/tmp/viec-do.tmp ]; then\n  echo \"Tệp viec-do.tmp đang nằm trong tmp — thư mục này sẽ bị xoá khi khởi động lại.\"\n  loi=1\nelif [ ! -f vps-labflow/var/tmp/viec-do.tmp ]; then\n  echo \"Chưa đặt tệp viec-do.tmp vào đúng thư mục tạm sống sót qua khởi động lại.\"\n  loi=1\nelif ! grep -q 'PENDING_BATCH_JOB_42' vps-labflow/var/tmp/viec-do.tmp; then\n  echo \"Nội dung tệp viec-do.tmp đã bị thay đổi.\"\n  loi=1\nfi\n\ncon_lai=$(ls -A vps-labflow/nhap | wc -l | tr -d ' ')\nif [ \"$con_lai\" -ne 0 ]; then\n  echo \"Thư mục vps-labflow/nhap vẫn còn tệp chưa được di chuyển hết.\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Script tự viết vào usr/local/bin để trình quản lý gói không ghi đè\nmv vps-labflow/nhap/backup-db vps-labflow/usr/local/bin/\n# Cấu hình dịch vụ vào etc/nginx\nmv vps-labflow/nhap/nginx.conf vps-labflow/etc/nginx/\n# Log phình dần vào var/log/labflow\nmv vps-labflow/nhap/app.log vps-labflow/var/log/labflow/\n# Cơ sở dữ liệu ứng dụng vào var/lib/labflow\nmv vps-labflow/nhap/users.db vps-labflow/var/lib/labflow/\n# Tệp cá nhân của an vào home/an\nmv vps-labflow/nhap/ghi-chu-an.txt vps-labflow/home/an/\n# Tệp tạm cần sống sót qua khởi động lại vào var/tmp\nmv vps-labflow/nhap/viec-do.tmp vps-labflow/var/tmp/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The hierarchy reflects ownership and persistence. Package managers control usr/bin, while tmp may be cleared at reboot.</p><pre>mv vps-labflow/nhap/backup-db vps-labflow/usr/local/bin/\nmv vps-labflow/nhap/nginx.conf vps-labflow/etc/nginx/\nmv vps-labflow/nhap/app.log vps-labflow/var/log/labflow/\nmv vps-labflow/nhap/users.db vps-labflow/var/lib/labflow/\nmv vps-labflow/nhap/ghi-chu-an.txt vps-labflow/home/an/\nmv vps-labflow/nhap/viec-do.tmp vps-labflow/var/tmp/</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi thư mục trong FHS trả lời hai câu hỏi: ai ghi vào đây và nó có sống sót qua lần nâng cấp/khởi động lại không. Hai lỗi đi làm hay gặp nhất là thả script tự viết vào <code>/usr/bin</code> (sẽ bị trình quản lý gói đụng tới, phải đặt vào <code>/usr/local/bin</code>) và để tệp tạm cần qua lần khởi động lại vào <code>/tmp</code> (bị dọn khi reboot, phải đặt vào <code>/var/tmp</code>).</p><pre># Script tự viết vào usr/local/bin để trình quản lý gói không ghi đè\nmv vps-labflow/nhap/backup-db vps-labflow/usr/local/bin/\n# Cấu hình dịch vụ vào etc/nginx\nmv vps-labflow/nhap/nginx.conf vps-labflow/etc/nginx/\n# Log phình dần vào var/log/labflow\nmv vps-labflow/nhap/app.log vps-labflow/var/log/labflow/\n# Cơ sở dữ liệu ứng dụng vào var/lib/labflow\nmv vps-labflow/nhap/users.db vps-labflow/var/lib/labflow/\n# Tệp cá nhân của an vào home/an\nmv vps-labflow/nhap/ghi-chu-an.txt vps-labflow/home/an/\n# Tệp tạm cần sống sót qua khởi động lại vào var/tmp\nmv vps-labflow/nhap/viec-do.tmp vps-labflow/var/tmp/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

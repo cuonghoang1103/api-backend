@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-9-1-giao-dien-cong-dns",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-9-1-giao-dien-cong-dns"
+  },
+  "exercises": [
+    {
+      "title": "Linux 9.1 Counting wildcard addresses",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "cat",
+        "grep",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>cat &lt;&lt;'EOF' | grep '0.0.0.0' | wc -l | tr -d ' '\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      200    127.0.0.1:5432     0.0.0.0:*         users:((\"postgres\",pid=901,fd=5))\ntcp   LISTEN 0      511    0.0.0.0:80         0.0.0.0:*         users:((\"nginx\",pid=812,fd=6))\ntcp   LISTEN 0      511    127.0.0.1:3000     0.0.0.0:*         users:((\"node\",pid=5012,fd=21))\nEOF</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>cat &lt;&lt;'EOF' | grep '0.0.0.0' | wc -l | tr -d ' '\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      200    127.0.0.1:5432     0.0.0.0:*         users:((\"postgres\",pid=901,fd=5))\ntcp   LISTEN 0      511    0.0.0.0:80         0.0.0.0:*         users:((\"nginx\",pid=812,fd=6))\ntcp   LISTEN 0      511    127.0.0.1:3000     0.0.0.0:*         users:((\"node\",pid=5012,fd=21))\nEOF</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.1 Counting wildcard addresses\n\nAnswer in the answer panel (no code needed).\n\n1. This snippet searches for 0.0.0.0 in ss -tulpn-style output and counts matching lines. What does it print?Đoạn lệnh sau lọc chuỗi 0.0.0.0 trong bảng kết quả giống ss -tulpn rồi đếm số dòng. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n3\n\nAll three peer addresses contain the wildcard. Counting whole lines does not identify the local bindings.\n\nCột `Peer Address:Port` của cả 3 dòng `LISTEN` đều chứa `0.0.0.0:*`, nên `grep '0.0.0.0'` khớp cả 2 dòng `127.0.0.1` lẫn dòng `0.0.0.0:80` và đếm được 3 dòng. Muốn chỉ kiểm tra dịch vụ lắng nghe ra ngoài, phải lọc riêng cột 5 (`Local Address:Port`) bằng `awk`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>3</pre><p>All three peer addresses contain the wildcard. Counting whole lines does not identify the local bindings.</p>",
+      "solutionExplanationHtmlVi": "<pre>3</pre><p>Cột <code>Peer Address:Port</code> của cả 3 dòng <code>LISTEN</code> đều chứa <code>0.0.0.0:*</code>, nên <code>grep '0.0.0.0'</code> khớp cả 2 dòng <code>127.0.0.1</code> lẫn dòng <code>0.0.0.0:80</code> và đếm được 3 dòng. Muốn chỉ kiểm tra dịch vụ lắng nghe ra ngoài, phải lọc riêng cột 5 (<code>Local Address:Port</code>) bằng <code>awk</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>This snippet searches for <code>0.0.0.0</code> in <code>ss -tulpn</code>-style output and counts matching lines. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau lọc chuỗi <code>0.0.0.0</code> trong bảng kết quả giống <code>ss -tulpn</code> rồi đếm số dòng. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>4</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>1</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>All three peer addresses contain the wildcard. Counting whole lines does not identify the local bindings.</p><p><i>VI: Cột <code>Peer Address:Port</code> của cả 3 dòng <code>LISTEN</code> đều chứa <code>0.0.0.0:*</code>, nên <code>grep '0.0.0.0'</code> khớp cả 2 dòng <code>127.0.0.1</code> lẫn dòng <code>0.0.0.0:80</code> và đếm được 3 dòng. Muốn chỉ kiểm tra dịch vụ lắng nghe ra ngoài, phải lọc riêng cột 5 (<code>Local Address:Port</code>) bằng <code>awk</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.1 Find the process holding port 3000",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your <b>LabFlow</b> project team cannot start the API on port <code>3000</code> due to <code>address already in use</code>. A teammate saved the output of <code>sudo ss -tulpn</code> into <code>ss-ports.txt</code>.</p><p>Use a single command to filter the one line listening (<code>LISTEN</code>) on <b>port <code>3000</code> specifically</b> (do not match ports <code>30000</code> or <code>30001</code>), and write it to <code>ket-qua.txt</code>.</p><p>Format of <code>ket-qua.txt</code>: preserve the exact original line from <code>ss-ports.txt</code> for port <code>3000</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> không khởi động được API ở cổng <code>3000</code> vì máy báo lỗi <code>address already in use</code>. Đồng đội đã lưu sẵn kết quả lệnh <code>sudo ss -tulpn</code> vào tệp <code>ss-ports.txt</code>.</p><p>Hãy dùng một lệnh để lọc ra duy nhất dòng đang lắng nghe (<code>LISTEN</code>) ở <b>đúng cổng <code>3000</code></b> (không lấy nhầm cổng <code>30000</code> hay <code>30001</code>), rồi ghi vào tệp <code>ket-qua.txt</code>.</p><p>Định dạng <code>ket-qua.txt</code>: giữ nguyên đúng 1 dòng gốc từ <code>ss-ports.txt</code> ứng với cổng <code>3000</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the local address column.|||Trong kết quả `ss -tulpn`, cột thứ 5 là `Local Address:Port` (ví dụ `127.0.0.1:3000`). Nếu chỉ dùng `grep :3000`, lệnh sẽ khớp luôn `:30000` và `:30001`.",
+        "Anchor the port at the end of field five.|||Thử dùng `awk` kiểm tra cột 5 kết thúc bằng `:3000`, ví dụ `awk '$5 ~ /:3000$/' ss-ports.txt > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-91-find-the-process-holding-port-3000.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ss-ports.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      200        127.0.0.1:5432       0.0.0.0:*    users:((\"postgres\",pid=901,fd=5))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=812,fd=6))\ntcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=743,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:30000      0.0.0.0:*    users:((\"grafana\",pid=4120,fd=14))\ntcp   LISTEN 0      511        127.0.0.1:3000       0.0.0.0:*    users:((\"node\",pid=5012,fd=21))\ntcp   LISTEN 0      128        127.0.0.1:30001      0.0.0.0:*    users:((\"redis\",pid=5108,fd=7))\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-91-find-the-process-holding-port-3000.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nlines=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$lines\" -eq 0 ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif [ \"$lines\" -ne 1 ]; then\n  echo \"Tệp ket-qua.txt phải có đúng 1 dòng (hiện có $lines dòng; kiểm tra xem có lọc nhầm cổng khác không).\"\n  exit 1\nfi\nexpected='tcp   LISTEN 0      511        127.0.0.1:3000       0.0.0.0:*    users:((\"node\",pid=5012,fd=21))'\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung ket-qua.txt chưa khớp đúng dòng gốc của cổng 3000 trong ss-ports.txt.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cột 5 là Local Address:Port; neo cuối cột với $ để không khớp nhầm :30000 hay :30001\nawk '$5 ~ /:3000$/' ss-ports.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Matching the complete port avoids treating 30000 or a PID as port 3000.</p><pre>awk '$5 ~ /:3000$/' ss-ports.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh <code>awk '$5 ~ /:3000$/'</code> chỉ kiểm tra cột thứ 5 (<code>Local Address:Port</code>) và dùng dấu <code>$</code> để buộc chuỗi phải kết thúc bằng <code>:3000</code>. Người mới hay dùng <code>grep :3000</code>, khiến kết quả dính thêm các cổng dài hơn như <code>30000</code> và <code>30001</code>.</p><pre># Cột 5 là Local Address:Port; neo cuối cột với $ để không khớp nhầm :30000 hay :30001\nawk '$5 ~ /:3000$/' ss-ports.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.1 DNS status and output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "command substitution",
+        "exit status",
+        "functions"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>fake_dig() { return 0; }\nout=$(fake_dig +short khong-ton-tai.example)\nfake_dig +short khong-ton-tai.example &gt;/dev/null &amp;&amp; echo \"exit-check: ok\"\n[ -n \"$out\" ] &amp;&amp; echo \"output-check: ok\" || echo \"output-check: fail\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>fake_dig() { return 0; }\nout=$(fake_dig +short khong-ton-tai.example)\nfake_dig +short khong-ton-tai.example &gt;/dev/null &amp;&amp; echo \"exit-check: ok\"\n[ -n \"$out\" ] &amp;&amp; echo \"output-check: ok\" || echo \"output-check: fail\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.1 DNS status and output\n\nAnswer in the answer panel (no code needed).\n\n1. fake_dig simulates how dig +short behaves on a non-existent domain (NXDOMAIN): empty output, yet exit status 0. What does the following snippet print?Hàm fake_dig mô phỏng hành vi của dig +short khi truy vấn tên miền không tồn tại (NXDOMAIN): không in gì nhưng vẫn trả về mã thoát 0. Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nexit-check: ok\noutput-check: fail\n\nThe simulated lookup completes successfully but returns no address. An empty answer fails the separate output test.\n\n`dig` coi việc nhận được phản hồi `NXDOMAIN` vẫn là truy vấn thành công nên thoát với mã `0`, làm dòng kiểm tra bằng `&&` in ra `exit-check: ok`. Ngược lại, vì đầu ra rỗng nên `[ -n \"$out\" ]` sai và in `output-check: fail`. Trong script phải kiểm tra đầu ra khác rỗng hoặc dùng `host`/`getent`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>exit-check: ok\noutput-check: fail</pre><p>The simulated lookup completes successfully but returns no address. An empty answer fails the separate output test.</p>",
+      "solutionExplanationHtmlVi": "<pre>exit-check: ok\noutput-check: fail</pre><p><code>dig</code> coi việc nhận được phản hồi <code>NXDOMAIN</code> vẫn là truy vấn thành công nên thoát với mã <code>0</code>, làm dòng kiểm tra bằng <code>&amp;&amp;</code> in ra <code>exit-check: ok</code>. Ngược lại, vì đầu ra rỗng nên <code>[ -n \"$out\" ]</code> sai và in <code>output-check: fail</code>. Trong script phải kiểm tra đầu ra khác rỗng hoặc dùng <code>host</code>/<code>getent</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p><code>fake_dig</code> simulates how <code>dig +short</code> behaves on a non-existent domain (<code>NXDOMAIN</code>): empty output, yet exit status <code>0</code>. What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hàm <code>fake_dig</code> mô phỏng hành vi của <code>dig +short</code> khi truy vấn tên miền không tồn tại (<code>NXDOMAIN</code>): không in gì nhưng vẫn trả về mã thoát <code>0</code>. Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>exit-check: ok\noutput-check: fail</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>exit-check: ok\noutput-check: ok</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>output-check: fail</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>output-check: ok</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The simulated lookup completes successfully but returns no address. An empty answer fails the separate output test.</p><p><i>VI: <code>dig</code> coi việc nhận được phản hồi <code>NXDOMAIN</code> vẫn là truy vấn thành công nên thoát với mã <code>0</code>, làm dòng kiểm tra bằng <code>&amp;&amp;</code> in ra <code>exit-check: ok</code>. Ngược lại, vì đầu ra rỗng nên <code>[ -n \"$out\" ]</code> sai và in <code>output-check: fail</code>. Trong script phải kiểm tra đầu ra khác rỗng hoặc dùng <code>host</code>/<code>getent</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.1 Audit services listening on all interfaces (0.0.0.0)",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You just inherited a <b>photo storage server</b> (<code>photo-srv</code>) and want to audit which services are listening (<code>LISTEN</code>) on all network interfaces (<code>0.0.0.0</code>). The output of <code>sudo ss -tulpn</code> is saved in <code>ss-audit.txt</code>.</p><p>Use a single pipeline to extract the <code>Local Address:Port</code> column (column 5) for lines whose state is <code>LISTEN</code> and whose local address starts with <code>0.0.0.0:</code> (do not get tricked by <code>0.0.0.0:*</code> in the <code>Peer Address:Port</code> column), sort the result with <code>sort</code>, and save it to <code>exposed.txt</code>.</p><p>Example format of <code>exposed.txt</code>:</p><pre>0.0.0.0:22\n0.0.0.0:443</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa tiếp quản máy chủ <b>thư mục ảnh</b> (<code>photo-srv</code>) và cần rà soát nhanh xem dịch vụ nào đang lắng nghe (<code>LISTEN</code>) trên toàn bộ giao diện mạng (<code>0.0.0.0</code>), tức là có thể bị truy cập từ bên ngoài. Kết quả lệnh <code>sudo ss -tulpn</code> đã được lưu trong <code>ss-audit.txt</code>.</p><p>Hãy dùng một đường ống lệnh để lấy cột <code>Local Address:Port</code> (cột thứ 5) của những dòng có trạng thái <code>LISTEN</code> và địa chỉ cục bộ bắt đầu bằng <code>0.0.0.0:</code> (không bị nhầm với <code>0.0.0.0:*</code> ở cột <code>Peer Address:Port</code>), sắp xếp tăng dần bằng <code>sort</code> rồi ghi vào tệp <code>exposed.txt</code>.</p><p>Ví dụ định dạng mỗi dòng trong <code>exposed.txt</code>:</p><pre>0.0.0.0:22\n0.0.0.0:443</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Require LISTEN in column two.|||Đừng dùng `grep '0.0.0.0'` lên cả dòng vì cột `Peer Address:Port` của mọi socket `LISTEN` đều chứa `0.0.0.0:*`, kể cả những dịch vụ chỉ nghe trên `127.0.0.1`.",
+        "Check the beginning of the local address and sort.|||Kiểm tra trực tiếp cột 2 là `LISTEN` và cột 5 bắt đầu bằng `0.0.0.0:` bằng `awk`, rồi dẫn qua `sort > exposed.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-91-audit-services-listening-on-all-inte.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ss-audit.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      200        127.0.0.1:5432       0.0.0.0:*    users:((\"postgres\",pid=901,fd=5))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=812,fd=6))\ntcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=743,fd=3))\ntcp   LISTEN 0      511        127.0.0.1:3000       0.0.0.0:*    users:((\"node\",pid=5012,fd=21))\ntcp   LISTEN 0      128          0.0.0.0:5433       0.0.0.0:*    users:((\"postgres\",pid=998,fd=8))\nudp   UNCONN 0      0            0.0.0.0:68         0.0.0.0:*    users:((\"dhclient\",pid=410,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=812,fd=7))\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-91-audit-services-listening-on-all-inte.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f exposed.txt ]; then\n  echo \"Chưa thấy tệp exposed.txt.\"\n  exit 1\nfi\nif grep -q '127\\.0\\.0\\.1' exposed.txt; then\n  echo \"Tệp exposed.txt có chứa địa chỉ 127.0.0.1; cần lọc đúng cột Local Address:Port.\"\n  exit 1\nfi\nif grep -q ':68$' exposed.txt; then\n  echo \"Tệp exposed.txt có chứa dòng không ở trạng thái LISTEN.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' '0.0.0.0:22' '0.0.0.0:443' '0.0.0.0:5433' '0.0.0.0:80')\nactual=$(cat exposed.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Danh sách trong exposed.txt chưa đúng hoặc chưa được sắp xếp.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ lấy cột 5 của các dòng State=LISTEN có Local Address bắt đầu bằng 0.0.0.0:\nawk '$2 == \"LISTEN\" && $5 ~ /^0\\.0\\.0\\.0:/ { print $5 }' ss-audit.txt | sort > exposed.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The peer column can show a wildcard even when the service listens only on loopback.</p><pre>awk '$2 == \"LISTEN\" &amp;&amp; $5 ~ /^0\\.0\\.0\\.0:/ { print $5 }' ss-audit.txt | sort &gt; exposed.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bảng <code>ss -tulpn</code>, cột 6 (<code>Peer Address:Port</code>) của dòng <code>LISTEN</code> luôn là <code>0.0.0.0:*</code>. Vì vậy phải kiểm tra riêng cột 2 (<code>State == \"LISTEN\"</code>) và cột 5 (<code>Local Address:Port</code>) bằng <code>awk</code> để phân biệt dịch vụ mở ra ngoài (<code>0.0.0.0</code>) với dịch vụ chỉ chạy nội bộ (<code>127.0.0.1</code>).</p><pre># Chỉ lấy cột 5 của các dòng State=LISTEN có Local Address bắt đầu bằng 0.0.0.0:\nawk '$2 == \"LISTEN\" &amp;&amp; $5 ~ /^0\\.0\\.0\\.0:/ { print $5 }' ss-audit.txt | sort &gt; exposed.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.1 Matching a port boundary",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "awk",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>data='tcp LISTEN 0 511 127.0.0.1:30000 0.0.0.0:* users:((\"proxy\",pid=101,fd=4))\ntcp LISTEN 0 511 127.0.0.1:3000 0.0.0.0:* users:((\"node\",pid=202,fd=9))'\nprintf '%s\\n' \"$data\" | grep ':3000' | awk '{print $5}'\nprintf '%s\\n' '---'\nprintf '%s\\n' \"$data\" | awk '$5 ~ /:3000$/ {print $5}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>data='tcp LISTEN 0 511 127.0.0.1:30000 0.0.0.0:* users:((\"proxy\",pid=101,fd=4))\ntcp LISTEN 0 511 127.0.0.1:3000 0.0.0.0:* users:((\"node\",pid=202,fd=9))'\nprintf '%s\\n' \"$data\" | grep ':3000' | awk '{print $5}'\nprintf '%s\\n' '---'\nprintf '%s\\n' \"$data\" | awk '$5 ~ /:3000$/ {print $5}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.1 Matching a port boundary\n\nAnswer in the answer panel (no code needed).\n\n1. Both pipelines look for port 3000 in ss -tulpn lines—one with grep ':3000', the other with awk '$5 ~ /:3000$/'. What is the output?Hai đường ống dưới đây cùng tìm cổng 3000 trong dữ liệu ss -tulpn, một cái dùng grep ':3000', một cái dùng awk '$5 ~ /:3000$/'. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n127.0.0.1:30000\n127.0.0.1:3000\n---\n127.0.0.1:3000\n\nA substring search also finds port 30000. Anchoring the suffix restricts the match to port 3000.\n\n`grep ':3000'` chỉ tìm chuỗi con nên khớp cả `127.0.0.1:30000` lẫn `127.0.0.1:3000`. Còn `awk '$5 ~ /:3000$/'` neo dấu `$` ở cuối cột 5 nên chỉ giữ lại đúng dòng `127.0.0.1:3000`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>127.0.0.1:30000\n127.0.0.1:3000\n---\n127.0.0.1:3000</pre><p>A substring search also finds port 30000. Anchoring the suffix restricts the match to port 3000.</p>",
+      "solutionExplanationHtmlVi": "<pre>127.0.0.1:30000\n127.0.0.1:3000\n---\n127.0.0.1:3000</pre><p><code>grep ':3000'</code> chỉ tìm chuỗi con nên khớp cả <code>127.0.0.1:30000</code> lẫn <code>127.0.0.1:3000</code>. Còn <code>awk '$5 ~ /:3000$/'</code> neo dấu <code>$</code> ở cuối cột 5 nên chỉ giữ lại đúng dòng <code>127.0.0.1:3000</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Both pipelines look for port <code>3000</code> in <code>ss -tulpn</code> lines—one with <code>grep ':3000'</code>, the other with <code>awk '$5 ~ /:3000$/'</code>. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai đường ống dưới đây cùng tìm cổng <code>3000</code> trong dữ liệu <code>ss -tulpn</code>, một cái dùng <code>grep ':3000'</code>, một cái dùng <code>awk '$5 ~ /:3000$/'</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>127.0.0.1:30000\n127.0.0.1:3000\n---\n127.0.0.1:30000\n127.0.0.1:3000</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>127.0.0.1:30000\n127.0.0.1:3000\n---\n127.0.0.1:3000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>127.0.0.1:30000\n---\n127.0.0.1:3000</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>127.0.0.1:3000\n---\n127.0.0.1:3000</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A substring search also finds port 30000. Anchoring the suffix restricts the match to port 3000.</p><p><i>VI: <code>grep ':3000'</code> chỉ tìm chuỗi con nên khớp cả <code>127.0.0.1:30000</code> lẫn <code>127.0.0.1:3000</code>. Còn <code>awk '$5 ~ /:3000$/'</code> neo dấu <code>$</code> ở cuối cột 5 nên chỉ giữ lại đúng dòng <code>127.0.0.1:3000</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.1 Extract active interface, IPv4 address, and default gateway",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "printf",
+        "command substitution",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a <b>web server</b>, you need to summarize the active (<code>UP</code>) network interface and default gateway. The output of <code>ip -brief addr</code> is in <code>ip-addr.txt</code>, and <code>ip route</code> is in <code>ip-route.txt</code>.</p><p>Extract the values from both files and write exactly 3 lines to <code>net-summary.txt</code> in this format:</p><pre>INTERFACE=&lt;name of the interface in UP state from ip-addr.txt&gt;\nIPV4=&lt;IPv4 address of that interface, without the /prefix&gt;\nGATEWAY=&lt;default gateway IP after \"default via\" in ip-route.txt&gt;</pre><p>Ignore the loopback interface <code>lo</code> (<code>UNKNOWN</code>) and any <code>DOWN</code> interfaces.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên <b>máy chủ web</b>, bạn cần lấy nhanh thông tin giao diện mạng thực đang hoạt động (<code>UP</code>) và cổng mặc định (default gateway). Kết quả <code>ip -brief addr</code> đã lưu trong <code>ip-addr.txt</code>, còn <code>ip route</code> lưu trong <code>ip-route.txt</code>.</p><p>Hãy trích thông tin từ hai tệp trên và ghi đúng 3 dòng vào tệp <code>net-summary.txt</code> theo định dạng:</p><pre>INTERFACE=&lt;tên giao diện ở trạng thái UP trong ip-addr.txt&gt;\nIPV4=&lt;địa chỉ IPv4 của giao diện đó, đã bỏ phần /prefix&gt;\nGATEWAY=&lt;địa chỉ IP cổng mặc định sau default via trong ip-route.txt&gt;</pre><p>Chú ý bỏ qua giao diện vòng lặp <code>lo</code> (trạng thái <code>UNKNOWN</code>) và giao diện đang tắt (<code>DOWN</code>).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Find the first UP interface.|||Trong `ip-addr.txt`, cột 1 là tên giao diện, cột 2 là trạng thái (`UP`/`DOWN`/`UNKNOWN`), cột 3 là địa chỉ IPv4 kèm tiền tố mạng (ví dụ `203.0.113.42/24`). Dùng `split($3, a, \"/\")` trong `awk` hoặc `cut -d/ -f1` để bỏ `/24`.",
+        "Split the address at the slash and look for the default route.|||Trong `ip-route.txt`, tìm dòng có cột 1 là `default`; địa chỉ cổng mặc định nằm ở cột 3 (ngay sau `default via`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-91-extract-active-interface-ipv4-addres.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ip-addr.txt\nlo               UNKNOWN        127.0.0.1/8 ::1/128\nens3             UP             203.0.113.42/24 fe80::5054:ff:fe12:3456/64\ndocker0          DOWN           172.17.0.1/16\nEOF\ncat <<'EOF' > ip-route.txt\ndefault via 203.0.113.1 dev ens3 proto static\n172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1\n203.0.113.0/24 dev ens3 proto kernel scope link src 203.0.113.42\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-91-extract-active-interface-ipv4-addres.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f net-summary.txt ]; then\n  echo \"Chưa thấy tệp net-summary.txt.\"\n  exit 1\nfi\nlines=$(wc -l < net-summary.txt | tr -d ' ')\nif [ \"$lines\" -ne 3 ]; then\n  echo \"Tệp net-summary.txt phải có đúng 3 dòng (hiện có $lines dòng).\"\n  exit 1\nfi\nif grep -q '^IPV4=.*/' net-summary.txt; then\n  echo \"Giá trị IPV4 vẫn còn dính phần /prefix (cần bỏ phần sau dấu /).\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' 'INTERFACE=ens3' 'IPV4=203.0.113.42' 'GATEWAY=203.0.113.1')\nactual=$(cat net-summary.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung net-summary.txt chưa đúng định dạng hoặc giá trị mong muốn.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc giao diện UP ở ip-addr.txt, tách bỏ /prefix và đọc cột 3 của dòng default trong ip-route.txt\niface=$(awk '$2 == \"UP\" { print $1; exit }' ip-addr.txt)\nipv4=$(awk '$2 == \"UP\" { split($3, a, \"/\"); print a[1]; exit }' ip-addr.txt)\ngw=$(awk '$1 == \"default\" { print $3; exit }' ip-route.txt)\nprintf 'INTERFACE=%s\\nIPV4=%s\\nGATEWAY=%s\\n' \"$iface\" \"$ipv4\" \"$gw\" > net-summary.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The prefix length belongs to the address record. The gateway comes from the route table.</p><pre>iface=$(awk '$2 == \"UP\" { print $1; exit }' ip-addr.txt)\nipv4=$(awk '$2 == \"UP\" { split($3, a, \"/\"); print a[1]; exit }' ip-addr.txt)\ngw=$(awk '$1 == \"default\" { print $3; exit }' ip-route.txt)\nprintf 'INTERFACE=%s\\nIPV4=%s\\nGATEWAY=%s\\n' \"$iface\" \"$ipv4\" \"$gw\" &gt; net-summary.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>ip -brief addr</code> hiển thị trạng thái giao diện ở cột 2 (<code>lo</code> là <code>UNKNOWN</code>, <code>docker0</code> là <code>DOWN</code>, chỉ <code>ens3</code> là <code>UP</code>) và địa chỉ dạng CIDR ở cột 3 nên cần cắt bỏ phần <code>/24</code>. <code>ip route</code> ghi tuyến đường mặc định bằng dòng bắt đầu bởi <code>default via &lt;gateway&gt; dev &lt;interface&gt;</code>.</p><pre># Lọc giao diện UP ở ip-addr.txt, tách bỏ /prefix và đọc cột 3 của dòng default trong ip-route.txt\niface=$(awk '$2 == \"UP\" { print $1; exit }' ip-addr.txt)\nipv4=$(awk '$2 == \"UP\" { split($3, a, \"/\"); print a[1]; exit }' ip-addr.txt)\ngw=$(awk '$1 == \"default\" { print $3; exit }' ip-route.txt)\nprintf 'INTERFACE=%s\\nIPV4=%s\\nGATEWAY=%s\\n' \"$iface\" \"$ipv4\" \"$gw\" &gt; net-summary.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.1 Remove a stale hosts override without changing its inode",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "cat",
+        "rm",
+        "command substitution"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> project, <code>dig +short api.labflow.local</code> (saved in <code>dig-out.txt</code>) returns the new IP, but the app and <code>getent hosts api.labflow.local</code> (saved in <code>getent-out.txt</code>) connect to an old IP and time out. The culprit is a leftover entry in the local <code>hosts</code> file.</p><p>Compare <code>dig-out.txt</code> and <code>getent-out.txt</code> to identify the stale entry, then <b>remove it from <code>hosts</code></b> while:</p><ul><li>Keeping all other valid lines in <code>hosts</code> untouched.</li><li><b>Preserving the inode of <code>hosts</code></b> (just like a bind-mounted <code>/etc/hosts</code> in a container, where <code>mv</code> or <code>sed -i</code> would fail with <code>Device or resource busy</code>).</li></ul><p>Do not delete existing hidden files in the directory.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong dự án <b>LabFlow</b>, lệnh <code>dig +short api.labflow.local</code> (kết quả lưu trong <code>dig-out.txt</code>) trả về IP mới, nhưng ứng dụng và lệnh <code>getent hosts api.labflow.local</code> (lưu trong <code>getent-out.txt</code>) lại nối tới một IP cũ rồi bị hết giờ chờ (timeout). Nguyên nhân là một dòng cũ còn sót trong tệp <code>hosts</code> đặt sẵn trong thư mục.</p><p>Hãy đối chiếu <code>dig-out.txt</code> và <code>getent-out.txt</code> để tìm dòng gây lệch, sau đó <b>xoá dòng đó khỏi tệp <code>hosts</code></b> nhưng phải:</p><ul><li>Giữ nguyên tất cả các dòng hợp lệ khác trong <code>hosts</code>.</li><li><b>Giữ nguyên inode của tệp <code>hosts</code></b> (mô phỏng tệp <code>/etc/hosts</code> gắn bind-mount trong container, nơi <code>mv</code> ghi đè hoặc <code>sed -i</code> tạo inode mới sẽ gây lỗi <code>Device or resource busy</code>).</li></ul><p>Không xoá các tệp ẩn có sẵn trong thư mục.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the stale address from the lookup result.|||Đọc `dig-out.txt` và `getent-out.txt` để thấy IP cũ đang nằm trong `hosts` làm ứng dụng bỏ qua kết quả DNS.",
+        "Use awk to keep rows whose first field differs from the stale address. Write the result to a temporary file and copy it back into hosts.|||Lọc bỏ dòng cũ ra một tệp tạm (`awk -v ip=\"$stale_ip\" '$1 != ip' hosts > hosts.tmp`), sau đó ghi đè nội dung trực tiếp vào `hosts` bằng `cat hosts.tmp > hosts && rm -f hosts.tmp` thay vì dùng `mv`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-91-remove-a-stale-hosts-override-withou.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '203.0.113.50\\n' > dig-out.txt\nprintf '10.9.9.9        api.labflow.local\\n' > getent-out.txt\ncat <<'EOF' > hosts\n127.0.0.1       localhost\n::1             localhost ip6-localhost ip6-loopback\n10.9.9.9        api.labflow.local\n203.0.113.80    db.labflow.local\n10.9.9.90       web.labflow.local\n# IP cũ: 10.9.9.9\nEOF\nln hosts .hosts-inode-ref\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-91-remove-a-stale-hosts-override-withou.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f hosts ]; then\n  echo \"Tệp hosts không còn tồn tại.\"\n  exit 1\nfi\nif [ ! -f .hosts-inode-ref ]; then\n  echo \"Tệp ẩn kiểm tra inode đã bị xoá; cần giữ nguyên các tệp ẩn có sẵn.\"\n  exit 1\nfi\nif awk '$1 == \"10.9.9.9\" { found=1 } END { exit !found }' hosts; then\n  echo \"Dòng lệch cũ của api.labflow.local vẫn còn trong tệp hosts.\"\n  exit 1\nfi\nif ! [ hosts -ef .hosts-inode-ref ]; then\n  echo \"Inode của tệp hosts đã bị thay đổi (đừng dùng mv hay sed -i, hãy ghi đè trực tiếp nội dung vào tệp).\"\n  exit 1\nfi\nexpected=$(cat <<'EOF'\n127.0.0.1       localhost\n::1             localhost ip6-localhost ip6-loopback\n203.0.113.80    db.labflow.local\n10.9.9.90       web.labflow.local\n# IP cũ: 10.9.9.9\nEOF\n)\nactual=$(cat hosts)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Các dòng hợp lệ còn lại trong tệp hosts bị sai hoặc thiếu.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lấy IP bị lệch từ getent-out.txt, lọc ra tệp tạm rồi ghi đè nội dung bằng > để giữ nguyên inode\nstale_ip=$(awk '{ print $1; exit }' getent-out.txt)\nawk -v ip=\"$stale_ip\" '$1 != ip' hosts > hosts.tmp && cat hosts.tmp > hosts && rm -f hosts.tmp\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Writing through the existing path preserves its inode. Comparing the first field exactly keeps comments and longer addresses intact.</p><pre>stale_ip=$(awk '{ print $1; exit }' getent-out.txt)\nawk -v ip=\"$stale_ip\" '$1 != ip' hosts &gt; hosts.tmp &amp;&amp; cat hosts.tmp &gt; hosts &amp;&amp; rm -f hosts.tmp</pre>",
+      "solutionExplanationHtmlVi": "<p><code>dig</code> hỏi thẳng máy chủ DNS, còn ứng dụng và <code>getent hosts</code> đọc <code>/etc/hosts</code> trước. Khi sửa tệp được bind-mount như <code>/etc/hosts</code> trong container, lệnh <code>cat hosts.tmp &gt; hosts</code> ghi đè nội dung vào chính inode cũ, còn <code>mv</code> hoặc <code>sed -i</code> tạo tệp mới rồi đổi tên nên làm đổi inode và bị từ chối. So sánh chính xác trường đầu bằng awk để không khớp nhầm một địa chỉ dài hơn hoặc một dòng chú thích.</p><pre># Lấy IP bị lệch từ getent-out.txt, lọc ra tệp tạm rồi ghi đè nội dung bằng &gt; để giữ nguyên inode\nstale_ip=$(awk '{ print $1; exit }' getent-out.txt)\nawk -v ip=\"$stale_ip\" '$1 != ip' hosts &gt; hosts.tmp &amp;&amp; cat hosts.tmp &gt; hosts &amp;&amp; rm -f hosts.tmp</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.1 Compare local dig output against 1.1.1.1 to detect stale cache and NXDOMAIN",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "printf",
+        "sort",
+        "command substitution"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>After updating DNS records for the <b>order system</b> (<code>orders.vn</code>), you saved <code>dig</code> outputs inside <code>dns/</code>. Each domain has a pair of files:</p><ul><li><code>&lt;domain&gt;.local</code>: output of <code>dig &lt;domain&gt;</code> (local resolver <code>127.0.0.53</code>)</li><li><code>&lt;domain&gt;.public</code>: output of <code>dig @1.1.1.1 &lt;domain&gt;</code> (querying <code>1.1.1.1</code> directly)</li></ul><p>Extract the <code>A</code> record from <code>;; ANSWER SECTION:</code> (ignoring comment lines starting with <code>;</code>) for each pair, sort alphabetically by domain, and write <code>dns-report.txt</code> using these 3 formats:</p><ul><li><code>&lt;domain&gt; NXDOMAIN</code> if the <code>.public</code> file has no <code>A</code> record.</li><li><code>&lt;domain&gt; OK &lt;ip&gt;</code> if both <code>.local</code> and <code>.public</code> return the same <code>A</code> record IP.</li><li><code>&lt;domain&gt; STALE_CACHE &lt;local_ip&gt;-&gt;&lt;public_ip&gt;</code> if both return an <code>A</code> record IP but they differ (stale local cache).</li></ul><p>Example format of <code>dns-report.txt</code>:</p><pre>api.orders.vn OK 203.0.113.30\nimg.orders.vn STALE_CACHE 203.0.113.10-&gt;203.0.113.55\nold.orders.vn NXDOMAIN</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Sau khi đổi bản ghi DNS cho <b>hệ thống đơn hàng</b> (<code>orders.vn</code>), bạn chụp sẵn kết quả lệnh <code>dig</code> trong thư mục <code>dns/</code>. Mỗi tên miền có một cặp tệp:</p><ul><li><code>&lt;domain&gt;.local</code>: kết quả <code>dig &lt;domain&gt;</code> (từ resolver cục bộ <code>127.0.0.53</code>)</li><li><code>&lt;domain&gt;.public</code>: kết quả <code>dig @1.1.1.1 &lt;domain&gt;</code> (hỏi thẳng <code>1.1.1.1</code>)</li></ul><p>Hãy đọc bản ghi <code>A</code> trong phần <code>;; ANSWER SECTION:</code> (bỏ qua dòng chú thích bắt đầu bằng <code>;</code>) của từng cặp tệp, sắp xếp theo tên miền tăng dần và ghi kết quả vào tệp <code>dns-report.txt</code> theo đúng 3 mẫu sau:</p><ul><li><code>&lt;domain&gt; NXDOMAIN</code> nếu tệp <code>.public</code> không có bản ghi <code>A</code> nào.</li><li><code>&lt;domain&gt; OK &lt;ip&gt;</code> nếu cả <code>.local</code> và <code>.public</code> đều có bản ghi <code>A</code> giống nhau.</li><li><code>&lt;domain&gt; STALE_CACHE &lt;local_ip&gt;-&gt;&lt;public_ip&gt;</code> nếu cả hai có bản ghi <code>A</code> nhưng khác nhau (cache cục bộ đang cũ).</li></ul><p>Ví dụ định dạng <code>dns-report.txt</code>:</p><pre>api.orders.vn OK 203.0.113.30\nimg.orders.vn STALE_CACHE 203.0.113.10-&gt;203.0.113.55\nold.orders.vn NXDOMAIN</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Skip semicolon-prefixed DNS lines.|||Trong kết quả `dig`, dòng câu hỏi cũng có chữ `IN A` nhưng bắt đầu bằng dấu `;`. Dùng `awk '/^[^;]/ && $3 == \"IN\" && $4 == \"A\" { print $5; exit }'` để lấy đúng địa chỉ IP ở phần trả lời.",
+        "Handle a missing public answer before comparing addresses.|||Nhớ kiểm tra `pub_ip` rỗng (`[ -z \"$pub_ip\" ]`) TRƯỚC khi so sánh `loc_ip = pub_ip`, vì với tên miền `NXDOMAIN` cả hai biến đều rỗng nên so sánh bằng sẽ trả về đúng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-91-compare-local-dig-output-against-111.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p dns\ncat <<'EOF' > dns/api.orders.vn.local\n; <<>> DiG 9.18.39 <<>> api.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1001\n;; QUESTION SECTION:\n;api.orders.vn.                 IN      A\n\n;; ANSWER SECTION:\napi.orders.vn.          240     IN      A       203.0.113.30\n\n;; Query time: 4 msec\n;; SERVER: 127.0.0.53#53(127.0.0.53)\nEOF\ncat <<'EOF' > dns/api.orders.vn.public\n; <<>> DiG 9.18.39 <<>> @1.1.1.1 api.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1002\n;; QUESTION SECTION:\n;api.orders.vn.                 IN      A\n\n;; ANSWER SECTION:\napi.orders.vn.          300     IN      A       203.0.113.30\n\n;; Query time: 11 msec\n;; SERVER: 1.1.1.1#53(1.1.1.1)\nEOF\ncat <<'EOF' > dns/img.orders.vn.local\n; <<>> DiG 9.18.39 <<>> img.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1003\n;; QUESTION SECTION:\n;img.orders.vn.                 IN      A\n\n;; ANSWER SECTION:\nimg.orders.vn.          95      IN      A       203.0.113.10\n\n;; Query time: 2 msec\n;; SERVER: 127.0.0.53#53(127.0.0.53)\nEOF\ncat <<'EOF' > dns/img.orders.vn.public\n; <<>> DiG 9.18.39 <<>> @1.1.1.1 img.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1004\n;; QUESTION SECTION:\n;img.orders.vn.                 IN      A\n\n;; ANSWER SECTION:\nimg.orders.vn.          300     IN      A       203.0.113.55\n\n;; Query time: 12 msec\n;; SERVER: 1.1.1.1#53(1.1.1.1)\nEOF\ncat <<'EOF' > dns/old.orders.vn.local\n; <<>> DiG 9.18.39 <<>> old.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 1005\n;; QUESTION SECTION:\n;old.orders.vn.                 IN      A\n\n;; AUTHORITY SECTION:\norders.vn.              600     IN      SOA     ns1.orders.vn. admin.orders.vn. 1 3600 600 86400 300\n\n;; Query time: 8 msec\n;; SERVER: 127.0.0.53#53(127.0.0.53)\nEOF\ncat <<'EOF' > dns/old.orders.vn.public\n; <<>> DiG 9.18.39 <<>> @1.1.1.1 old.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 1006\n;; QUESTION SECTION:\n;old.orders.vn.                 IN      A\n\n;; AUTHORITY SECTION:\norders.vn.              600     IN      SOA     ns1.orders.vn. admin.orders.vn. 1 3600 600 86400 300\n\n;; Query time: 14 msec\n;; SERVER: 1.1.1.1#53(1.1.1.1)\nEOF\ncat <<'EOF' > dns/web.orders.vn.local\n; <<>> DiG 9.18.39 <<>> web.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1007\n;; QUESTION SECTION:\n;web.orders.vn.                 IN      A\n\n;; ANSWER SECTION:\nweb.orders.vn.          45      IN      A       203.0.113.11\n\n;; Query time: 1 msec\n;; SERVER: 127.0.0.53#53(127.0.0.53)\nEOF\ncat <<'EOF' > dns/web.orders.vn.public\n; <<>> DiG 9.18.39 <<>> @1.1.1.1 web.orders.vn\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1008\n;; QUESTION SECTION:\n;web.orders.vn.                 IN      A\n\n;; ANSWER SECTION:\nweb.orders.vn.          300     IN      A       203.0.113.60\n\n;; Query time: 13 msec\n;; SERVER: 1.1.1.1#53(1.1.1.1)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-91-compare-local-dig-output-against-111.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f dns-report.txt ]; then\n  echo \"Chưa thấy tệp dns-report.txt.\"\n  exit 1\nfi\nlines=$(wc -l < dns-report.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Tệp dns-report.txt cần có đúng 4 dòng cho 4 tên miền (hiện có $lines dòng).\"\n  exit 1\nfi\nif grep -q '^old\\.orders\\.vn OK' dns-report.txt; then\n  echo \"Tên miền không tồn tại đang bị phân loại nhầm thành OK thay vì NXDOMAIN.\"\n  exit 1\nfi\nexpected=$(cat <<'EOF'\napi.orders.vn OK 203.0.113.30\nimg.orders.vn STALE_CACHE 203.0.113.10->203.0.113.55\nold.orders.vn NXDOMAIN\nweb.orders.vn STALE_CACHE 203.0.113.11->203.0.113.60\nEOF\n)\nactual=$(cat dns-report.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung dns-report.txt chưa đúng định dạng hoặc kết quả đối chiếu.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Duyệt từng cặp tệp dig, bỏ dòng chú thích (;), kiểm tra rỗng (NXDOMAIN) trước khi so sánh bằng\nfor pub in dns/*.public; do\n  dom=${pub#dns/}\n  dom=${dom%.public}\n  loc=\"dns/${dom}.local\"\n  pub_ip=$(awk '/^[^;]/ && $3 == \"IN\" && $4 == \"A\" { print $5; exit }' \"$pub\")\n  loc_ip=$(awk '/^[^;]/ && $3 == \"IN\" && $4 == \"A\" { print $5; exit }' \"$loc\")\n  if [ -z \"$pub_ip\" ]; then\n    printf '%s NXDOMAIN\\n' \"$dom\"\n  elif [ \"$loc_ip\" = \"$pub_ip\" ]; then\n    printf '%s OK %s\\n' \"$dom\" \"$pub_ip\"\n  else\n    printf '%s STALE_CACHE %s->%s\\n' \"$dom\" \"$loc_ip\" \"$pub_ip\"\n  fi\ndone | sort > dns-report.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An empty pair is not evidence of a healthy lookup. Check the DNS status before assuming a name is absent. Outside this dataset, a missing A record does not establish NXDOMAIN, and different addresses alone do not prove stale caching.</p><pre>for pub in dns/*.public; do\n  dom=${pub#dns/}\n  dom=${dom%.public}\n  loc=\"dns/${dom}.local\"\n  pub_ip=$(awk '/^[^;]/ &amp;&amp; $3 == \"IN\" &amp;&amp; $4 == \"A\" { print $5; exit }' \"$pub\")\n  loc_ip=$(awk '/^[^;]/ &amp;&amp; $3 == \"IN\" &amp;&amp; $4 == \"A\" { print $5; exit }' \"$loc\")\n  if [ -z \"$pub_ip\" ]; then\n    printf '%s NXDOMAIN\\n' \"$dom\"\n  elif [ \"$loc_ip\" = \"$pub_ip\" ]; then\n    printf '%s OK %s\\n' \"$dom\" \"$pub_ip\"\n  else\n    printf '%s STALE_CACHE %s-&gt;%s\\n' \"$dom\" \"$loc_ip\" \"$pub_ip\"\n  fi\ndone | sort &gt; dns-report.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong bộ dữ liệu này, ta so sánh bản ghi A của hai resolver để phân loại từng cặp tệp theo quy ước của đề. Ngoài ra phải lọc bỏ dòng bắt đầu bằng <code>;</code> (vì phần <code>QUESTION SECTION</code> cũng chứa <code>IN A</code>) và kiểm tra kết quả rỗng trước để tránh coi hai kết quả rỗng là khớp nhau. Ngoài bộ dữ liệu này, thiếu bản ghi A chưa đủ kết luận NXDOMAIN, và hai IP khác nhau chưa chứng minh cache cũ.</p><pre># Duyệt từng cặp tệp dig, bỏ dòng chú thích (;), kiểm tra rỗng (NXDOMAIN) trước khi so sánh bằng\nfor pub in dns/*.public; do\n  dom=${pub#dns/}\n  dom=${dom%.public}\n  loc=\"dns/${dom}.local\"\n  pub_ip=$(awk '/^[^;]/ &amp;&amp; $3 == \"IN\" &amp;&amp; $4 == \"A\" { print $5; exit }' \"$pub\")\n  loc_ip=$(awk '/^[^;]/ &amp;&amp; $3 == \"IN\" &amp;&amp; $4 == \"A\" { print $5; exit }' \"$loc\")\n  if [ -z \"$pub_ip\" ]; then\n    printf '%s NXDOMAIN\\n' \"$dom\"\n  elif [ \"$loc_ip\" = \"$pub_ip\" ]; then\n    printf '%s OK %s\\n' \"$dom\" \"$pub_ip\"\n  else\n    printf '%s STALE_CACHE %s-&gt;%s\\n' \"$dom\" \"$loc_ip\" \"$pub_ip\"\n  fi\ndone | sort &gt; dns-report.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.1 Reading interface and route data",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "awk",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>cat &lt;&lt;'EOF' | awk '$2 == \"UP\" { split($3, a, \"/\"); print $1, a[1] }'\nlo               UNKNOWN        127.0.0.1/8 ::1/128\neth0             UP             203.0.113.42/24 fe80::5054:ff:fe12:3456/64\ndocker0          DOWN           172.17.0.1/16\nEOF\ncat &lt;&lt;'EOF' | awk '$1 == \"default\" { print \"gw\", $3, \"via\", $5 }'\ndefault via 203.0.113.1 dev eth0 proto static\n172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1\nEOF</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>cat &lt;&lt;'EOF' | awk '$2 == \"UP\" { split($3, a, \"/\"); print $1, a[1] }'\nlo               UNKNOWN        127.0.0.1/8 ::1/128\neth0             UP             203.0.113.42/24 fe80::5054:ff:fe12:3456/64\ndocker0          DOWN           172.17.0.1/16\nEOF\ncat &lt;&lt;'EOF' | awk '$1 == \"default\" { print \"gw\", $3, \"via\", $5 }'\ndefault via 203.0.113.1 dev eth0 proto static\n172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1\nEOF</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.1 Reading interface and route data\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet below parses ip -brief addr and ip route-style output with awk. What does it print?Đoạn lệnh sau xử lý dữ liệu giống kết quả ip -brief addr và ip route bằng awk. Nó sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\neth0 203.0.113.42\ngw 203.0.113.1 via eth0\n\nThe UP record supplies the interface and address. The default route supplies its gateway and device.\n\nTrong `ip -brief addr`, chỉ `eth0` có cột 2 là `UP` (`lo` là `UNKNOWN`, `docker0` là `DOWN`), và `split($3, a, \"/\")` tách bỏ hậu tố `/24` nên in ra `eth0 203.0.113.42`. Ở lệnh thứ hai, trên dòng bắt đầu bằng `default`, cột 3 là `203.0.113.1` và cột 5 là `eth0`, nên in ra `gw 203.0.113.1 via eth0`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>eth0 203.0.113.42\ngw 203.0.113.1 via eth0</pre><p>The UP record supplies the interface and address. The default route supplies its gateway and device.</p>",
+      "solutionExplanationHtmlVi": "<pre>eth0 203.0.113.42\ngw 203.0.113.1 via eth0</pre><p>Trong <code>ip -brief addr</code>, chỉ <code>eth0</code> có cột 2 là <code>UP</code> (<code>lo</code> là <code>UNKNOWN</code>, <code>docker0</code> là <code>DOWN</code>), và <code>split($3, a, \"/\")</code> tách bỏ hậu tố <code>/24</code> nên in ra <code>eth0 203.0.113.42</code>. Ở lệnh thứ hai, trên dòng bắt đầu bằng <code>default</code>, cột 3 là <code>203.0.113.1</code> và cột 5 là <code>eth0</code>, nên in ra <code>gw 203.0.113.1 via eth0</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet below parses <code>ip -brief addr</code> and <code>ip route</code>-style output with <code>awk</code>. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau xử lý dữ liệu giống kết quả <code>ip -brief addr</code> và <code>ip route</code> bằng <code>awk</code>. Nó sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>eth0 203.0.113.42\ngw 203.0.113.1 via eth0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>eth0 203.0.113.42/24\ngw 203.0.113.1 via eth0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>eth0 203.0.113.42\ngw via via dev</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>lo 127.0.0.1\neth0 203.0.113.42\ngw 203.0.113.1 via eth0</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The UP record supplies the interface and address. The default route supplies its gateway and device.</p><p><i>VI: Trong <code>ip -brief addr</code>, chỉ <code>eth0</code> có cột 2 là <code>UP</code> (<code>lo</code> là <code>UNKNOWN</code>, <code>docker0</code> là <code>DOWN</code>), và <code>split($3, a, \"/\")</code> tách bỏ hậu tố <code>/24</code> nên in ra <code>eth0 203.0.113.42</code>. Ở lệnh thứ hai, trên dòng bắt đầu bằng <code>default</code>, cột 3 là <code>203.0.113.1</code> và cột 5 là <code>eth0</code>, nên in ra <code>gw 203.0.113.1 via eth0</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.1 Write a 4-layer network outage diagnostic script",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-1-giao-dien-cong-dns"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>When operating the <b>order service</b> (<code>order-api</code>), your on-call team saves network diagnostic snapshots in folders (5 sample cases are provided in <code>incidents/</code>). Each folder contains 5 files:</p><ul><li><code>step1_ping_ip.txt</code>: contains <code>EXIT=&lt;exit code&gt;</code> from pinging an IP.</li><li><code>step2_dns.txt</code>: contains <code>GETENT=&lt;ip or empty&gt;</code> and <code>DIG=&lt;ip or empty&gt;</code>.</li><li><code>step3_port.txt</code>: contains <code>PORT=&lt;port number&gt;</code> and <code>EXIT=&lt;nc -zv exit code&gt;</code>.</li><li><code>step4_http.txt</code>: contains <code>HTTP_CODE=&lt;curl HTTP status, e.g. 200, 502, 000&gt;</code>.</li><li><code>ss_server.txt</code>: output of <code>ss -tulpn</code> captured on the server (may be empty).</li></ul><p>Write a script <code>bai.sh</code> (starting with <code>#!/usr/bin/env bash</code> and executable via <code>chmod +x bai.sh</code>) that takes <b>1 argument</b>: the path to an incident directory (which may contain spaces). Follow the 4-step ladder in order, print <b>1 diagnosis label</b> to <code>stdout</code>, and exit <code>0</code>:</p><ol><li><b>Invalid input</b>: missing argument, directory does not exist, or any of the 5 files is missing -&gt; print an error to <code>stderr</code> and exit non-zero.</li><li><b>Layer 1 (Network)</b>: <code>EXIT</code> in <code>step1_ping_ip.txt</code> is not <code>0</code> -&gt; print <code>LAYER1_NETWORK</code>.</li><li><b>Layer 2 (DNS / <code>/etc/hosts</code>)</b>:<ul><li><code>GETENT</code> is empty -&gt; print <code>LAYER2_DNS</code>.</li><li>Both <code>GETENT</code> and <code>DIG</code> are non-empty and differ -&gt; print <code>LAYER2_HOSTS_OVERRIDE</code>.</li></ul></li><li><b>Layer 3 (Port &amp; bind address)</b>: if <code>EXIT</code> in <code>step3_port.txt</code> is not <code>0</code>, search <code>ss_server.txt</code> for a line where column 2 is <code>LISTEN</code> and column 5 ends with <code>:&lt;PORT&gt;</code>:<ul><li>No matching line -&gt; print <code>LAYER3_NOT_LISTENING</code>.</li><li>Matching line where column 5 starts with <code>127.0.0.1:</code> -&gt; print <code>LAYER3_LOOPBACK_ONLY</code>.</li><li>Matching line with another address (e.g. <code>0.0.0.0:</code>) -&gt; print <code>LAYER3_FIREWALL</code>.</li></ul></li><li><b>Layer 4 (HTTP application)</b>: <code>HTTP_CODE</code> is not <code>2xx</code> or <code>3xx</code> -&gt; print <code>LAYER4_APP</code>.</li><li><b>Backlog check</b>: if all 4 layers pass, check the <code>LISTEN</code> line for <code>:&lt;PORT&gt;</code> in <code>ss_server.txt</code>: if <code>Recv-Q</code> (column 3) &gt;= <code>Send-Q</code> (column 4) with <code>Send-Q &gt; 0</code> -&gt; print <code>WARNING_BACKLOG</code>. Otherwise -&gt; print <code>OK</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi vận hành <b>dịch vụ đơn hàng</b> (<code>order-api</code>), đội trực sự cố lưu các ảnh chụp kiểm tra mạng vào từng thư mục riêng (có sẵn 5 ca mẫu trong <code>incidents/</code>). Mỗi thư mục sự cố chứa 5 tệp:</p><ul><li><code>step1_ping_ip.txt</code>: có dòng <code>EXIT=&lt;mã thoát&gt;</code> của bước <code>ping</code> IP.</li><li><code>step2_dns.txt</code>: có dòng <code>GETENT=&lt;ip hoặc rỗng&gt;</code> và <code>DIG=&lt;ip hoặc rỗng&gt;</code>.</li><li><code>step3_port.txt</code>: có dòng <code>PORT=&lt;số cổng&gt;</code> và <code>EXIT=&lt;mã thoát của nc -zv&gt;</code>.</li><li><code>step4_http.txt</code>: có dòng <code>HTTP_CODE=&lt;mã HTTP của curl, ví dụ 200, 502, 000&gt;</code>.</li><li><code>ss_server.txt</code>: kết quả <code>ss -tulpn</code> chụp trên máy chủ (có thể rỗng).</li></ul><p>Hãy viết script <code>bai.sh</code> (bắt đầu bằng <code>#!/usr/bin/env bash</code> và cấp quyền chạy <code>chmod +x bai.sh</code>) nhận <b>1 tham số</b> là đường dẫn thư mục sự cố (có thể chứa dấu cách). Script kiểm tra theo đúng thứ tự bậc thang 4 lớp, in ra <b>đúng 1 dòng kết luận</b> lên <code>stdout</code> và thoát <code>0</code>:</p><ol><li><b>Đầu vào không hợp lệ</b>: thiếu tham số, thư mục không tồn tại, hoặc thiếu bất kỳ tệp nào trong 5 tệp trên -&gt; in lỗi ra <code>stderr</code> và thoát khác <code>0</code>.</li><li><b>Bậc 1 (Mạng)</b>: <code>EXIT</code> trong <code>step1_ping_ip.txt</code> khác <code>0</code> -&gt; in <code>LAYER1_NETWORK</code>.</li><li><b>Bậc 2 (DNS / <code>/etc/hosts</code>)</b>:<ul><li><code>GETENT</code> rỗng -&gt; in <code>LAYER2_DNS</code>.</li><li><code>GETENT</code> và <code>DIG</code> đều khác rỗng nhưng khác nhau -&gt; in <code>LAYER2_HOSTS_OVERRIDE</code>.</li></ul></li><li><b>Bậc 3 (Cổng &amp; bind)</b>: nếu <code>EXIT</code> trong <code>step3_port.txt</code> khác <code>0</code>, tìm trong <code>ss_server.txt</code> dòng có cột 2 là <code>LISTEN</code> và cột 5 kết thúc bằng đúng <code>:&lt;PORT&gt;</code>:<ul><li>Không có dòng nào -&gt; in <code>LAYER3_NOT_LISTENING</code>.</li><li>Có dòng và cột 5 bắt đầu bằng <code>127.0.0.1:</code> -&gt; in <code>LAYER3_LOOPBACK_ONLY</code>.</li><li>Có dòng với địa chỉ khác (ví dụ <code>0.0.0.0:</code>) -&gt; in <code>LAYER3_FIREWALL</code>.</li></ul></li><li><b>Bậc 4 (Ứng dụng HTTP)</b>: <code>HTTP_CODE</code> không thuộc nhóm <code>2xx</code> hay <code>3xx</code> -&gt; in <code>LAYER4_APP</code>.</li><li><b>Hàng đợi kết nối (Backlog)</b>: nếu qua cả 4 bậc, kiểm tra dòng <code>LISTEN</code> ứng với <code>:&lt;PORT&gt;</code> trong <code>ss_server.txt</code>: nếu <code>Recv-Q</code> (cột 3) lớn hơn hoặc bằng <code>Send-Q</code> (cột 4) với <code>Send-Q &gt; 0</code> -&gt; in <code>WARNING_BACKLOG</code>. Ngược lại -&gt; in <code>OK</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Quote the incident directory and use a key-value reader.|||Luôn bọc `\"$dir\"` và `\"$dir/$f\"` trong dấu nháy kép để không vỡ khi tên thư mục có dấu cách. Dùng một hàm nhỏ đọc `KEY=VALUE` bằng `awk -F=`.",
+        "Match the complete port suffix in field five.|||Khi tìm cổng trong `ss_server.txt`, kiểm tra chính xác phần cuối của cột 5 khớp `:<PORT>` (ví dụ dùng `substr` hoặc biểu thức chính quy neo cuối) để `PORT=300` không khớp nhầm `:3000`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-91-write-a-4-layer-network-outage-diagn.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p incidents/case-1-loopback incidents/case-2-hosts incidents/case-3-firewall incidents/case-4-app incidents/case-5-ok\n\ncat <<'EOF' > incidents/case-1-loopback/step1_ping_ip.txt\nEXIT=0\n3 packets transmitted, 3 received, 0% packet loss\nEOF\ncat <<'EOF' > incidents/case-1-loopback/step2_dns.txt\nGETENT=203.0.113.50\nDIG=203.0.113.50\nEOF\ncat <<'EOF' > incidents/case-1-loopback/step3_port.txt\nPORT=3000\nEXIT=1\nEOF\ncat <<'EOF' > incidents/case-1-loopback/step4_http.txt\nHTTP_CODE=000\nEOF\ncat <<'EOF' > incidents/case-1-loopback/ss_server.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      511        127.0.0.1:3000       0.0.0.0:*    users:((\"node\",pid=5012,fd=21))\nEOF\n\ncat <<'EOF' > incidents/case-2-hosts/step1_ping_ip.txt\nEXIT=0\n3 packets transmitted, 3 received, 0% packet loss\nEOF\ncat <<'EOF' > incidents/case-2-hosts/step2_dns.txt\nGETENT=10.9.9.9\nDIG=203.0.113.50\nEOF\ncat <<'EOF' > incidents/case-2-hosts/step3_port.txt\nPORT=80\nEXIT=1\nEOF\ncat <<'EOF' > incidents/case-2-hosts/step4_http.txt\nHTTP_CODE=000\nEOF\ncat <<'EOF' > incidents/case-2-hosts/ss_server.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=812,fd=6))\nEOF\n\ncat <<'EOF' > incidents/case-3-firewall/step1_ping_ip.txt\nEXIT=0\n3 packets transmitted, 3 received, 0% packet loss\nEOF\ncat <<'EOF' > incidents/case-3-firewall/step2_dns.txt\nGETENT=203.0.113.50\nDIG=203.0.113.50\nEOF\ncat <<'EOF' > incidents/case-3-firewall/step3_port.txt\nPORT=8080\nEXIT=1\nEOF\ncat <<'EOF' > incidents/case-3-firewall/step4_http.txt\nHTTP_CODE=000\nEOF\ncat <<'EOF' > incidents/case-3-firewall/ss_server.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      511          0.0.0.0:8080       0.0.0.0:*    users:((\"python3\",pid=2634,fd=3))\nEOF\n\ncat <<'EOF' > incidents/case-4-app/step1_ping_ip.txt\nEXIT=0\n3 packets transmitted, 3 received, 0% packet loss\nEOF\ncat <<'EOF' > incidents/case-4-app/step2_dns.txt\nGETENT=203.0.113.50\nDIG=203.0.113.50\nEOF\ncat <<'EOF' > incidents/case-4-app/step3_port.txt\nPORT=80\nEXIT=0\nEOF\ncat <<'EOF' > incidents/case-4-app/step4_http.txt\nHTTP_CODE=502\nEOF\ncat <<'EOF' > incidents/case-4-app/ss_server.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=812,fd=6))\nEOF\n\ncat <<'EOF' > incidents/case-5-ok/step1_ping_ip.txt\nEXIT=0\n3 packets transmitted, 3 received, 0% packet loss\nEOF\ncat <<'EOF' > incidents/case-5-ok/step2_dns.txt\nGETENT=203.0.113.50\nDIG=203.0.113.50\nEOF\ncat <<'EOF' > incidents/case-5-ok/step3_port.txt\nPORT=443\nEXIT=0\nEOF\ncat <<'EOF' > incidents/case-5-ok/step4_http.txt\nHTTP_CODE=200\nEOF\ncat <<'EOF' > incidents/case-5-ok/ss_server.txt\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=812,fd=7))\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-91-write-a-4-layer-network-outage-diagn.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa thấy tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi (hãy chạy chmod +x bai.sh).\"\n  exit 1\nfi\n\ntmp=\"./.kiem_tmp_$$\"\ntrap 'rm -rf \"$tmp\"' EXIT\nmkdir -p \"$tmp\"\n\n# Kiểm tra thiếu tham số và thư mục không tồn tại\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thiếu tham số.\"\n  exit 1\nfi\nif ./bai.sh \"$tmp/khong-ton-tai\" >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thư mục không tồn tại.\"\n  exit 1\nfi\n\ncheck_case() {\n  case_dir=$1\n  want=$2\n  label=$3\n  got=$(./bai.sh \"$case_dir\" 2>/dev/null)\n  rc=$?\n  if [ \"$rc\" -ne 0 ]; then\n    echo \"Script thoát lỗi ($rc) trên bộ kiểm thử: $label.\"\n    exit 1\n  fi\n  if [ \"$got\" != \"$want\" ]; then\n    echo \"Kết quả chưa đúng trên bộ kiểm thử ($label).\"\n    exit 1\n  fi\n}\n\n# Bộ dữ liệu 1: 5 ca mẫu có sẵn\ncheck_case \"incidents/case-1-loopback\" \"LAYER3_LOOPBACK_ONLY\" \"ca mẫu loopback\"\ncheck_case \"incidents/case-2-hosts\" \"LAYER2_HOSTS_OVERRIDE\" \"ca mẫu lệch hosts\"\ncheck_case \"incidents/case-3-firewall\" \"LAYER3_FIREWALL\" \"ca mẫu tường lửa\"\ncheck_case \"incidents/case-4-app\" \"LAYER4_APP\" \"ca mẫu lỗi HTTP\"\ncheck_case \"incidents/case-5-ok\" \"OK\" \"ca mẫu bình thường\"\n\n# Bộ dữ liệu 2: các ca khó (tên có dấu cách, ss_server.txt rỗng, bẫy trùng tiền tố cổng, backlog đầy, thiếu tệp)\nmkdir -p \"$tmp/su co mang\"\nprintf 'EXIT=1\\n' > \"$tmp/su co mang/step1_ping_ip.txt\"\nprintf 'GETENT=\\nDIG=\\n' > \"$tmp/su co mang/step2_dns.txt\"\nprintf 'PORT=80\\nEXIT=1\\n' > \"$tmp/su co mang/step3_port.txt\"\nprintf 'HTTP_CODE=000\\n' > \"$tmp/su co mang/step4_http.txt\"\n: > \"$tmp/su co mang/ss_server.txt\"\ncheck_case \"$tmp/su co mang\" \"LAYER1_NETWORK\" \"tên thư mục có dấu cách và lỗi mạng\"\n\nmkdir -p \"$tmp/su co dns\"\nprintf 'EXIT=0\\n' > \"$tmp/su co dns/step1_ping_ip.txt\"\nprintf 'GETENT=\\nDIG=\\n' > \"$tmp/su co dns/step2_dns.txt\"\nprintf 'PORT=80\\nEXIT=1\\n' > \"$tmp/su co dns/step3_port.txt\"\nprintf 'HTTP_CODE=000\\n' > \"$tmp/su co dns/step4_http.txt\"\n: > \"$tmp/su co dns/ss_server.txt\"\ncheck_case \"$tmp/su co dns\" \"LAYER2_DNS\" \"lỗi phân giải DNS\"\n\nmkdir -p \"$tmp/su co rong\"\nprintf 'EXIT=0\\n' > \"$tmp/su co rong/step1_ping_ip.txt\"\nprintf 'GETENT=203.0.113.50\\nDIG=203.0.113.50\\n' > \"$tmp/su co rong/step2_dns.txt\"\nprintf 'PORT=300\\nEXIT=1\\n' > \"$tmp/su co rong/step3_port.txt\"\nprintf 'HTTP_CODE=000\\n' > \"$tmp/su co rong/step4_http.txt\"\ncat <<'EOF' > \"$tmp/su co rong/ss_server.txt\"\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      511          0.0.0.0:3000       0.0.0.0:*    users:((\"node\",pid=5012,fd=21))\nEOF\ncheck_case \"$tmp/su co rong\" \"LAYER3_NOT_LISTENING\" \"cổng không lắng nghe và tránh khớp nhầm tiền tố cổng\"\n\nmkdir -p \"$tmp/su co backlog\"\nprintf 'EXIT=0\\n' > \"$tmp/su co backlog/step1_ping_ip.txt\"\nprintf 'GETENT=203.0.113.50\\nDIG=203.0.113.50\\n' > \"$tmp/su co backlog/step2_dns.txt\"\nprintf 'PORT=3000\\nEXIT=0\\n' > \"$tmp/su co backlog/step3_port.txt\"\nprintf 'HTTP_CODE=200\\n' > \"$tmp/su co backlog/step4_http.txt\"\ncat <<'EOF' > \"$tmp/su co backlog/ss_server.txt\"\nNetid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 511    511          0.0.0.0:3000       0.0.0.0:*    users:((\"node\",pid=5012,fd=21))\nEOF\ncheck_case \"$tmp/su co backlog\" \"WARNING_BACKLOG\" \"hàng đợi Recv-Q đầy bằng Send-Q\"\n\nmkdir -p \"$tmp/thieu-tep\"\nprintf 'EXIT=0\\n' > \"$tmp/thieu-tep/step1_ping_ip.txt\"\nif ./bai.sh \"$tmp/thieu-tep\" >/dev/null 2>&1; then\n  echo \"Script phải thoát khác 0 khi thư mục thiếu tệp bắt buộc.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'SCRIPT' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào và đủ 5 tệp bắt buộc\nif [ $# -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 <thư-mục-sự-cố>\" >&2\n  exit 1\nfi\n\ndir=$1\nfor f in step1_ping_ip.txt step2_dns.txt step3_port.txt step4_http.txt ss_server.txt; do\n  if [ ! -f \"$dir/$f\" ]; then\n    echo \"Thiếu tệp bắt buộc: $f\" >&2\n    exit 1\n  fi\ndone\n\nget_val() {\n  awk -F= -v k=\"$1\" '$1 == k { print $2; exit }' \"$2\"\n}\n\n# Bậc 1: kết nối IP\nping_exit=$(get_val EXIT \"$dir/step1_ping_ip.txt\")\nif [ \"$ping_exit\" != \"0\" ]; then\n  echo \"LAYER1_NETWORK\"\n  exit 0\nfi\n\n# Bậc 2: phân giải tên miền và đối chiếu hosts với DNS\ngetent_ip=$(get_val GETENT \"$dir/step2_dns.txt\")\ndig_ip=$(get_val DIG \"$dir/step2_dns.txt\")\nif [ -z \"$getent_ip\" ]; then\n  echo \"LAYER2_DNS\"\n  exit 0\nfi\nif [ -n \"$dig_ip\" ] && [ \"$getent_ip\" != \"$dig_ip\" ]; then\n  echo \"LAYER2_HOSTS_OVERRIDE\"\n  exit 0\nfi\n\n# Bậc 3: kiểm tra cổng và địa chỉ bind trong ss_server.txt\nport=$(get_val PORT \"$dir/step3_port.txt\")\nport_exit=$(get_val EXIT \"$dir/step3_port.txt\")\nlisten_line=$(awk -v p=\":$port\" '$2 == \"LISTEN\" && length($5) >= length(p) && substr($5, length($5) - length(p) + 1) == p { print; exit }' \"$dir/ss_server.txt\")\n\nif [ \"$port_exit\" != \"0\" ]; then\n  if [ -z \"$listen_line\" ]; then\n    echo \"LAYER3_NOT_LISTENING\"\n    exit 0\n  fi\n  local_addr=$(printf '%s\\n' \"$listen_line\" | awk '{ print $5 }')\n  case \"$local_addr\" in\n    127.0.0.1:*)\n      echo \"LAYER3_LOOPBACK_ONLY\"\n      ;;\n    *)\n      echo \"LAYER3_FIREWALL\"\n      ;;\n  esac\n  exit 0\nfi\n\n# Bậc 4: phản hồi HTTP\nhttp_code=$(get_val HTTP_CODE \"$dir/step4_http.txt\")\ncase \"$http_code\" in\n  2??|3??)\n    ;;\n  *)\n    echo \"LAYER4_APP\"\n    exit 0\n    ;;\nesac\n\n# Kiểm tra hàng đợi kết nối Recv-Q so với Send-Q\nif [ -n \"$listen_line\" ]; then\n  is_full=$(printf '%s\\n' \"$listen_line\" | awk '($4 + 0) > 0 && ($3 + 0) >= ($4 + 0) { print \"yes\" }')\n  if [ \"$is_full\" = \"yes\" ]; then\n    echo \"WARNING_BACKLOG\"\n    exit 0\n  fi\nfi\n\necho \"OK\"\nSCRIPT\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Separating the layers prevents a port prefix or a path containing spaces from misleading the diagnosis.</p><pre>cat &lt;&lt;'SCRIPT' &gt; bai.sh\nset -euo pipefail\n\nif [ $# -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thư-mục-sự-cố&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\nfor f in step1_ping_ip.txt step2_dns.txt step3_port.txt step4_http.txt ss_server.txt; do\n  if [ ! -f \"$dir/$f\" ]; then\n    echo \"Thiếu tệp bắt buộc: $f\" &gt;&amp;2\n    exit 1\n  fi\ndone\n\nget_val() {\n  awk -F= -v k=\"$1\" '$1 == k { print $2; exit }' \"$2\"\n}\n\nping_exit=$(get_val EXIT \"$dir/step1_ping_ip.txt\")\nif [ \"$ping_exit\" != \"0\" ]; then\n  echo \"LAYER1_NETWORK\"\n  exit 0\nfi\n\ngetent_ip=$(get_val GETENT \"$dir/step2_dns.txt\")\ndig_ip=$(get_val DIG \"$dir/step2_dns.txt\")\nif [ -z \"$getent_ip\" ]; then\n  echo \"LAYER2_DNS\"\n  exit 0\nfi\nif [ -n \"$dig_ip\" ] &amp;&amp; [ \"$getent_ip\" != \"$dig_ip\" ]; then\n  echo \"LAYER2_HOSTS_OVERRIDE\"\n  exit 0\nfi\n\nport=$(get_val PORT \"$dir/step3_port.txt\")\nport_exit=$(get_val EXIT \"$dir/step3_port.txt\")\nlisten_line=$(awk -v p=\":$port\" '$2 == \"LISTEN\" &amp;&amp; length($5) &gt;= length(p) &amp;&amp; substr($5, length($5) - length(p) + 1) == p { print; exit }' \"$dir/ss_server.txt\")\n\nif [ \"$port_exit\" != \"0\" ]; then\n  if [ -z \"$listen_line\" ]; then\n    echo \"LAYER3_NOT_LISTENING\"\n    exit 0\n  fi\n  local_addr=$(printf '%s\\n' \"$listen_line\" | awk '{ print $5 }')\n  case \"$local_addr\" in\n    127.0.0.1:*)\n      echo \"LAYER3_LOOPBACK_ONLY\"\n      ;;\n    *)\n      echo \"LAYER3_FIREWALL\"\n      ;;\n  esac\n  exit 0\nfi\n\nhttp_code=$(get_val HTTP_CODE \"$dir/step4_http.txt\")\ncase \"$http_code\" in\n  2??|3??)\n    ;;\n  *)\n    echo \"LAYER4_APP\"\n    exit 0\n    ;;\nesac\n\nif [ -n \"$listen_line\" ]; then\n  is_full=$(printf '%s\\n' \"$listen_line\" | awk '($4 + 0) &gt; 0 &amp;&amp; ($3 + 0) &gt;= ($4 + 0) { print \"yes\" }')\n  if [ \"$is_full\" = \"yes\" ]; then\n    echo \"WARNING_BACKLOG\"\n    exit 0\n  fi\nfi\n\necho \"OK\"\nSCRIPT\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script đi tuần tự theo bậc thang 4 lớp (<code>ping IP</code> -&gt; <code>DNS/hosts</code> -&gt; <code>cổng/ss</code> -&gt; <code>HTTP</code>) nên lớp đầu tiên thất bại chính là gốc rễ sự cố. Ngoài ra script bọc dấu nháy kép cho đường dẫn, so khớp đúng hậu tố <code>:&lt;PORT&gt;</code> ở cột <code>Local Address:Port</code> (tránh nhầm <code>:300</code> với <code>:3000</code>), phân biệt <code>127.0.0.1</code> với <code>0.0.0.0</code>, và kiểm tra <code>Recv-Q &gt;= Send-Q</code> để phát hiện hàng đợi kết nối bị nghẽn.</p><pre>cat &lt;&lt;'SCRIPT' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Kiểm tra tham số đầu vào và đủ 5 tệp bắt buộc\nif [ $# -ne 1 ] || [ ! -d \"$1\" ]; then\n  echo \"Cách dùng: $0 &lt;thư-mục-sự-cố&gt;\" &gt;&amp;2\n  exit 1\nfi\n\ndir=$1\nfor f in step1_ping_ip.txt step2_dns.txt step3_port.txt step4_http.txt ss_server.txt; do\n  if [ ! -f \"$dir/$f\" ]; then\n    echo \"Thiếu tệp bắt buộc: $f\" &gt;&amp;2\n    exit 1\n  fi\ndone\n\nget_val() {\n  awk -F= -v k=\"$1\" '$1 == k { print $2; exit }' \"$2\"\n}\n\n# Bậc 1: kết nối IP\nping_exit=$(get_val EXIT \"$dir/step1_ping_ip.txt\")\nif [ \"$ping_exit\" != \"0\" ]; then\n  echo \"LAYER1_NETWORK\"\n  exit 0\nfi\n\n# Bậc 2: phân giải tên miền và đối chiếu hosts với DNS\ngetent_ip=$(get_val GETENT \"$dir/step2_dns.txt\")\ndig_ip=$(get_val DIG \"$dir/step2_dns.txt\")\nif [ -z \"$getent_ip\" ]; then\n  echo \"LAYER2_DNS\"\n  exit 0\nfi\nif [ -n \"$dig_ip\" ] &amp;&amp; [ \"$getent_ip\" != \"$dig_ip\" ]; then\n  echo \"LAYER2_HOSTS_OVERRIDE\"\n  exit 0\nfi\n\n# Bậc 3: kiểm tra cổng và địa chỉ bind trong ss_server.txt\nport=$(get_val PORT \"$dir/step3_port.txt\")\nport_exit=$(get_val EXIT \"$dir/step3_port.txt\")\nlisten_line=$(awk -v p=\":$port\" '$2 == \"LISTEN\" &amp;&amp; length($5) &gt;= length(p) &amp;&amp; substr($5, length($5) - length(p) + 1) == p { print; exit }' \"$dir/ss_server.txt\")\n\nif [ \"$port_exit\" != \"0\" ]; then\n  if [ -z \"$listen_line\" ]; then\n    echo \"LAYER3_NOT_LISTENING\"\n    exit 0\n  fi\n  local_addr=$(printf '%s\\n' \"$listen_line\" | awk '{ print $5 }')\n  case \"$local_addr\" in\n    127.0.0.1:*)\n      echo \"LAYER3_LOOPBACK_ONLY\"\n      ;;\n    *)\n      echo \"LAYER3_FIREWALL\"\n      ;;\n  esac\n  exit 0\nfi\n\n# Bậc 4: phản hồi HTTP\nhttp_code=$(get_val HTTP_CODE \"$dir/step4_http.txt\")\ncase \"$http_code\" in\n  2??|3??)\n    ;;\n  *)\n    echo \"LAYER4_APP\"\n    exit 0\n    ;;\nesac\n\n# Kiểm tra hàng đợi kết nối Recv-Q so với Send-Q\nif [ -n \"$listen_line\" ]; then\n  is_full=$(printf '%s\\n' \"$listen_line\" | awk '($4 + 0) &gt; 0 &amp;&amp; ($3 + 0) &gt;= ($4 + 0) { print \"yes\" }')\n  if [ \"$is_full\" = \"yes\" ]; then\n    echo \"WARNING_BACKLOG\"\n    exit 0\n  fi\nfi\n\necho \"OK\"\nSCRIPT\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

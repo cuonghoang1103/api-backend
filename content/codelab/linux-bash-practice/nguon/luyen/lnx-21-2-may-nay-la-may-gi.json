@@ -1,0 +1,73 @@
+{
+ "bai": [
+  {
+   "TEN_VI": "Ổ nào là SSD, ổ nào là ổ đĩa quay?",
+   "TEN_EN": "Which drive is an SSD, which one spins?",
+   "KHO": "EASY",
+   "MAC": "co",
+   "DE_VI": "An mua lại một máy bàn cũ và muốn cài hệ điều hành lên ổ nhanh. An gửi bạn `lsblk.txt`, kết quả của lệnh liệt kê ổ đĩa trên Linux.\n\nCột `ROTA` cho biết ổ có đĩa quay không: `1` là có (ổ cứng quay, chậm), `0` là không (SSD, nhanh). Cột `TYPE` ghi `disk` cho cả ổ, `part` cho một phần của ổ, `loop` cho ổ giả do phần mềm tạo.\n\nGhi vào `o-nhanh.txt` tên các **ổ thật** (`disk`) là SSD, mỗi dòng một tên, ví dụ:\n```text\nsdz\n```",
+   "DE_EN": "An bought a used desktop and wants to install the system on the fast drive. An sends you `lsblk.txt`, the output of the Linux command that lists drives.\n\nThe `ROTA` column says whether the drive spins: `1` means yes (hard disk, slow), `0` means no (SSD, fast). The `TYPE` column says `disk` for a whole drive, `part` for a piece of one, and `loop` for a fake drive made by software.\n\nWrite to `o-nhanh.txt` the names of the **real drives** (`disk`) that are SSDs, one per line, for example:\n```text\nsdz\n```",
+   "GOI_Y1": "Bạn cần hai điều kiện cùng lúc: cột 2 bằng `0` **và** cột 4 bằng `disk`.",
+   "GOI_Y2": "`awk '$2 == 0 && $4 == \"disk\" {print $1}' lsblk.txt`. Trong `awk`, `&&` nghĩa là cả hai vế phải đúng.",
+   "CHUAN_BI": "cat > lsblk.txt <<'EOF'\nNAME   ROTA   SIZE TYPE MODEL\nloop0     0  63.9M loop\nloop1     0  74.2M loop\nsda       1   1.8T disk DIA QUAY 2000\nsda1      1   1.8T part\nsdb       0 238.5G disk SSD CU 256\nsdb1      0 238.5G part\nnvme0n1   0 953.9G disk SSD MOI 1TB\nnvme0n1p1 0     1G part\nnvme0n1p2 0 952.9G part\nEOF",
+   "KIEM": "if [ ! -s o-nhanh.txt ]; then echo \"Chưa có tệp o-nhanh.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < o-nhanh.txt | sed 's/[[:space:]]*$//' | grep -v '^$' | sort)\nif printf '%s\\n' \"$co\" | grep -q '^loop'; then echo \"Có ổ giả do phần mềm tạo (loop) lọt vào.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qx 'sda'; then echo \"sda có đĩa quay, không phải SSD. Xem lại ý nghĩa của ROTA.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qE 'p[0-9]$|sd[a-z][0-9]'; then echo \"Có một phần của ổ (part) lọt vào. Chỉ ghi tên cả ổ.\"; exit 1; fi\nif [ \"$co\" = 'nvme0n1\nsdb' ]; then exit 0; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" -lt 2 ]; then echo \"Máy này có nhiều hơn một ổ SSD.\"; exit 1; fi\necho \"Mỗi dòng chỉ ghi đúng tên ổ ở cột NAME, không kèm chữ khác.\"; exit 1",
+   "LOI_GIAI": "# Hai điều kiện: không quay và là cả ổ\nawk '$2 == 0 && $4 == \"disk\" {print $1}' lsblk.txt > o-nhanh.txt",
+   "SAI": "# Chỉ xét ROTA nên lấy cả ổ giả và các phần của ổ\nawk '$2 == 0 {print $1}' lsblk.txt > o-nhanh.txt",
+   "GIAI_THICH": "`ROTA` viết tắt của \"rotational\", tức là có quay. An nên cài lên `nvme0n1`, ổ nhanh và rộng nhất, còn `sda` để chứa phim ảnh. Nhiều người nhìn số `1` tưởng là \"tốt\", ở đây lại ngược lại."
+  },
+  {
+   "TEN_VI": "Pin nào còn khoẻ trong năm máy cũ",
+   "TEN_EN": "Which of five used batteries is still healthy",
+   "KHO": "MEDIUM",
+   "MAC": "co",
+   "DE_VI": "Câu lạc bộ được tặng năm laptop cũ. May cần biết máy nào phải thay pin trước buổi học ngày mai.\n\nTệp `pin.tsv` có mỗi máy một dòng, ba cột cách nhau bằng dấu tab: tên máy, dung lượng **lúc mới** và dung lượng **sạc đầy hiện nay**. Dòng đầu là tên cột.\n\nĐộ khoẻ của pin = sạc đầy hiện nay × 100 / lúc mới, bỏ phần lẻ. Kết luận:\n- trên `80`: `tot`\n- từ `60` tới `80`: `tam`\n- dưới `60`: `thay`\n\nGhi vào `bao-cao.txt` mỗi máy một dòng, **pin yếu nhất lên đầu**:\n```text\nmay-vi-du|55|thay\n```",
+   "DE_EN": "A club receives five used laptops. May needs to know which batteries must be replaced before tomorrow's class.\n\nThe file `pin.tsv` has one machine per line with three tab-separated columns: machine name, capacity **when new**, and **full charge today**. The first line holds column names.\n\nBattery health = full charge today × 100 / when new, dropping the decimals. Verdict:\n- above `80`: `tot`\n- from `60` to `80`: `tam`\n- below `60`: `thay`\n\nWrite one line per machine to `bao-cao.txt`, **weakest battery first**:\n```text\nmay-vi-du|55|thay\n```",
+   "GOI_Y1": "`awk -F'\\t' 'NR > 1 { ... }' pin.tsv` bỏ dòng tên cột và tách theo tab. `int(x)` bỏ phần lẻ.",
+   "GOI_Y2": "Tính `k = int($3 * 100 / $2)`, chọn chữ bằng `k > 80 ? \"tot\" : (k >= 60 ? \"tam\" : \"thay\")`, in ba phần cách bằng `|`. Rồi xếp: `sort -t'|' -k2,2n`.",
+   "CHUAN_BI": "printf 'may\\tluc_moi\\tsac_day\\n' > pin.tsv\nprintf 'may-a\\t60000\\t49750\\n' >> pin.tsv\nprintf 'may b\\t50000\\t28900\\n' >> pin.tsv\nprintf 'may-c\\t45000\\t36000\\n' >> pin.tsv\nprintf 'may-d\\t70000\\t6300\\n' >> pin.tsv\nprintf 'may-e\\t57000\\t34250\\n' >> pin.tsv",
+   "KIEM": "if [ ! -s bao-cao.txt ]; then echo \"Chưa có tệp bao-cao.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < bao-cao.txt)\nif printf '%s\\n' \"$co\" | grep -q 'luc_moi\\|^may|'; then echo \"Dòng tên cột đã bị tính như một máy.\"; exit 1; fi\nif ! printf '%s\\n' \"$co\" | grep -q '^may b|'; then echo \"Thiếu máy tên \\\"may b\\\", hoặc tên bị cắt. Tên máy có thể chứa dấu cách.\"; exit 1; fi\nfor d in 'may-a|82|tot' 'may b|57|thay' 'may-c|80|tam' 'may-d|9|thay' 'may-e|60|tam'; do\n  ten=${d%%|*}; dong=$(printf '%s\\n' \"$co\" | grep \"^$ten|\")\n  if [ -z \"$dong\" ]; then echo \"Thiếu dòng của $ten.\"; exit 1; fi\n  if [ \"$dong\" != \"$d\" ]; then\n    if [ \"$(echo \"$dong\" | cut -d'|' -f2)\" != \"$(echo \"$d\" | cut -d'|' -f2)\" ]; then echo \"Độ khoẻ pin của $ten chưa đúng. Nhớ bỏ phần lẻ, không làm tròn lên.\"; else echo \"Kết luận cho $ten chưa đúng với mức trong đề.\"; fi\n    exit 1\n  fi\ndone\nif [ \"$(printf '%s\\n' \"$co\" | cut -d'|' -f2 | tr '\\n' ' ')\" != \"9 57 60 80 82 \" ]; then echo \"Đủ máy rồi, nhưng pin yếu nhất chưa nằm trên đầu.\"; exit 1; fi\nexit 0",
+   "LOI_GIAI": "# -F'\\t' giữ nguyên tên có dấu cách; sort -n xếp theo số chứ không theo chữ\nawk -F'\\t' 'NR > 1 {\n  k = int($3 * 100 / $2)\n  print $1 \"|\" k \"|\" (k > 80 ? \"tot\" : (k >= 60 ? \"tam\" : \"thay\"))\n}' pin.tsv | sort -t'|' -k2,2n > bao-cao.txt",
+   "SAI": "# sort thiếu -n nên 9 đứng sau 82 vì xếp theo chữ\nawk -F'\\t' 'NR > 1 { k = int($3 * 100 / $2); print $1 \"|\" k \"|\" (k > 80 ? \"tot\" : (k >= 60 ? \"tam\" : \"thay\")) }' pin.tsv | sort -t'|' -k2,2 > bao-cao.txt",
+   "GIAI_THICH": "Con số trên từng máy lấy từ `powercfg /batteryreport` ở Windows, mục pin trong System Information ở Mac, hoặc `upower -i` ở Linux. Đừng nhìn phần trăm ở góc màn hình: nó nói pin đang đầy bao nhiêu, không nói pin còn khoẻ bao nhiêu. Máy `may-d` có thể hiện 100 phần trăm khi cắm sạc, mà rút ra là tắt."
+  },
+  {
+   "TEN_VI": "Máy cũ này có nên mua không?",
+   "TEN_EN": "Should we buy this used laptop?",
+   "KHO": "HARD",
+   "MAC": "co",
+   "DE_VI": "Người bán gửi thông tin mấy chiếc laptop cũ, mỗi máy một tệp JSON trong `may/`. Nhóm chờ bạn trả lời máy nào mua được, và nếu không thì vì sao.\n\nViết `bai.sh` nhận một thư mục, in mỗi máy một dòng `tên tệp bỏ .json|kết luận`, theo thứ tự tên tệp. Với mỗi máy, xét **từ trên xuống**, gặp lý do đầu tiên thì dừng:\n1. `khoa_chu_cu` là `true` (máy còn khoá theo tài khoản chủ cũ): `khong: con khoa chu cu`\n2. `quan_ly_boi` có tên (máy thuộc một công ty hay trường): `khong: thuoc to chuc`\n3. `het_ho_tro` (ngày hệ điều hành hết được vá lỗi) sớm hơn `2027-01-01`: `khong: het duoc va loi`\n4. Độ khoẻ pin dưới 60 phần trăm: `mua, tru tien thay pin`\n5. Còn lại: `mua`\n\nĐộ khoẻ pin là `pin.sac_day * 100 / pin.luc_moi`. Nếu có mục nào **không có trong tệp**, coi như chưa biết và in `hoi lai nguoi ban` thay vì đoán. Riêng `quan_ly_boi` là `null` nghĩa là không thuộc ai.",
+   "DE_EN": "A seller sends details of a few used laptops, one JSON file each in `may/`. The group is waiting for you to say which are worth buying, and why not otherwise.\n\nWrite `bai.sh` that takes a folder and prints one line per machine, `file name without .json|verdict`, in file-name order. Check each machine **from top to bottom** and stop at the first reason:\n1. `khoa_chu_cu` is `true` (still locked to the previous owner's account): `khong: con khoa chu cu`\n2. `quan_ly_boi` holds a name (belongs to a company or school): `khong: thuoc to chuc`\n3. `het_ho_tro` (when the system stops getting fixes) is earlier than `2027-01-01`: `khong: het duoc va loi`\n4. Battery health below 60 percent: `mua, tru tien thay pin`\n5. Otherwise: `mua`\n\nBattery health is `pin.sac_day * 100 / pin.luc_moi`. If any field is **missing from the file**, treat it as unknown and print `hoi lai nguoi ban` instead of guessing. `quan_ly_boi` being `null` means it belongs to nobody.",
+   "GOI_Y1": "Xét thiếu mục trước tiên: `has(\"khoa_chu_cu\") and has(\"quan_ly_boi\") and ...`. Hỏi `.khoa_chu_cu` thôi thì mục thiếu cũng trả `null`, trông như không có gì đáng ngại.",
+   "GOI_Y2": "Một biểu thức `jq -r 'if ... then \"...\" elif ... then \"...\" else \"mua\" end'` là đủ. Ngày dạng `2026-10-13` so được thẳng như chữ bằng dấu `<`. Dùng vòng `for f in \"$1\"/*.json` và `basename \"$f\" .json`.",
+   "CHUAN_BI": "mkdir may\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2029-10-09\",\"pin\":{\"luc_moi\":50000,\"sac_day\":43000}}' > may/may-1.json\necho '{\"khoa_chu_cu\":true,\"quan_ly_boi\":null,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":50000,\"sac_day\":49000}}' > may/may-2.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":\"Cong ty Vi Du\",\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":50000,\"sac_day\":49000}}' > may/may-3.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2025-10-14\",\"pin\":{\"luc_moi\":50000,\"sac_day\":20000}}' > may/may-4.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2028-06-30\",\"pin\":{\"luc_moi\":57000,\"sac_day\":31000}}' > may/may-5.json\necho '{\"quan_ly_boi\":null,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":57000,\"sac_day\":55000}}' > may/may-6.json",
+   "KIEM": "if [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nso() {\n  ra=$(bash bai.sh \"$1\" 2>/dev/null)\n  if [ -z \"$ra\" ]; then echo \"$3: bai.sh không in ra gì.\"; exit 1; fi\n  if [ \"$ra\" = \"$2\" ]; then return; fi\n  printf '%s\\n' \"$2\" | while IFS='|' read -r ten kl; do\n    co=$(printf '%s\\n' \"$ra\" | grep \"^$ten|\" | cut -d'|' -f2)\n    if [ \"$co\" != \"$kl\" ]; then echo \"$3: kết luận cho $ten chưa đúng, script đang in [${co:-không có dòng này}].\"; exit 1; fi\n  done || exit 1\n  echo \"$3: có dòng thừa, hoặc thứ tự dòng chưa theo tên tệp.\"; exit 1\n}\nso may 'may-1|mua\nmay-2|khong: con khoa chu cu\nmay-3|khong: thuoc to chuc\nmay-4|khong: het duoc va loi\nmay-5|mua, tru tien thay pin\nmay-6|hoi lai nguoi ban' \"Thư mục may\"\ndon_dep() { rm -f '.kiem-may/a 1.json' .kiem-may/b.json .kiem-may/c.json .kiem-may/d.json; rmdir .kiem-may; }\nmkdir -p .kiem-may && trap don_dep EXIT\necho '{\"khoa_chu_cu\":true,\"quan_ly_boi\":\"Truong Vi Du\",\"het_ho_tro\":\"2020-01-01\",\"pin\":{\"luc_moi\":10,\"sac_day\":1}}' > '.kiem-may/a 1.json'\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2027-01-01\",\"pin\":{\"luc_moi\":50000,\"sac_day\":30000}}' > .kiem-may/b.json\necho '{\"khoa_chu_cu\":false,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":10,\"sac_day\":9}}' > .kiem-may/c.json\necho '{\"khoa_chu_cu\":false,\"quan_ly_boi\":null,\"het_ho_tro\":\"2030-01-01\",\"pin\":{\"luc_moi\":10}}' > .kiem-may/d.json\nso .kiem-may 'a 1|khong: con khoa chu cu\nb|mua\nc|hoi lai nguoi ban\nd|hoi lai nguoi ban' \"Bộ thử khác\"\nexit 0",
+   "LOI_GIAI": "# has() phân biệt \"không có mục này\" với \"có, nhưng là null\"\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nfor f in \"$1\"/*.json; do\n  kl=$(jq -r '\n    if (has(\"khoa_chu_cu\") and has(\"quan_ly_boi\") and has(\"het_ho_tro\") and has(\"pin\")\n        and (.pin | has(\"luc_moi\") and has(\"sac_day\"))) | not then \"hoi lai nguoi ban\"\n    elif .khoa_chu_cu then \"khong: con khoa chu cu\"\n    elif .quan_ly_boi != null then \"khong: thuoc to chuc\"\n    elif .het_ho_tro < \"2027-01-01\" then \"khong: het duoc va loi\"\n    elif .pin.sac_day * 100 / .pin.luc_moi < 60 then \"mua, tru tien thay pin\"\n    else \"mua\" end' \"$f\")\n  echo \"$(basename \"$f\" .json)|$kl\"\ndone\nEOF",
+   "SAI": "# Mục thiếu trả về null, trông như không khoá, nên máy chưa rõ lại thành \"mua\"\ncat > bai.sh <<'EOF'\nfor f in \"$1\"/*.json; do\n  kl=$(jq -r 'if .khoa_chu_cu then \"khong: con khoa chu cu\" elif .quan_ly_boi != null then \"khong: thuoc to chuc\" elif .het_ho_tro < \"2027-01-01\" then \"khong: het duoc va loi\" elif .pin.sac_day * 100 / .pin.luc_moi < 60 then \"mua, tru tien thay pin\" else \"mua\" end' \"$f\")\n  echo \"$(basename \"$f\" .json)|$kl\"\ndone\nEOF",
+   "GIAI_THICH": "Khoá theo tài khoản và máy thuộc tổ chức đứng trên cùng, vì hai thứ đó không tiền nào sửa được: máy có thể bị khoá lại bất cứ lúc nào. Pin yếu chỉ là chuyện tiền, nên nằm cuối. Quan trọng nhất là \"không biết\" khác với \"ổn\": người bán không nói về khoá thì hãy hỏi, đừng tự điền câu trả lời đẹp."
+  }
+ ],
+ "cau": [
+  {
+   "HOI_VI": "Hộp ghi ổ 512 GB, máy lại báo ít hơn. Phép tính này ra bao nhiêu?",
+   "HOI_EN": "The box says 512 GB but the computer shows less. What does this give?",
+   "LENH": "awk 'BEGIN { printf \"%d\\n\", 512 * 1000 * 1000 * 1000 / 1024 / 1024 / 1024 }'",
+   "SAI1": "512",
+   "SAI2": "500",
+   "SAI3": "488",
+   "GIAI_THICH": "Nhà sản xuất đếm 1 GB là một tỉ byte, còn nhiều hệ điều hành chia cho 1024 ba lần. Cùng một lượng byte nên con số nhỏ đi khoảng 7 phần trăm. Không ai lấy mất chỗ của bạn cả.",
+   "DUNG": "476"
+  },
+  {
+   "HOI_VI": "Ngày viết kiểu năm-tháng-ngày xếp được như chữ. Lệnh này in ra gì?",
+   "HOI_EN": "Year-month-day dates sort like plain text. What does this print?",
+   "LENH": "printf '2026-10-13\\n2025-12-31\\n2026-02-28\\n' | sort | head -1",
+   "SAI1": "2026-02-28",
+   "SAI2": "2026-10-13",
+   "SAI3": "2025-10-13",
+   "GIAI_THICH": "Khi viết năm trước, tháng giữa, ngày sau, và đủ hai chữ số, thứ tự chữ cũng là thứ tự thời gian. Kiểu `31/12/2025` thì không được như vậy. Đó là lý do nhật ký máy hay dùng dạng này.",
+   "DUNG": "2025-12-31"
+  }
+ ],
+ "slug": "lnx-21-2-may-nay-la-may-gi",
+ "loi": []
+}

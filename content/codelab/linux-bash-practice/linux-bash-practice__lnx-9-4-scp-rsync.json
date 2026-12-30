@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-9-4-scp-rsync",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-9-4-scp-rsync"
+  },
+  "exercises": [
+    {
+      "title": "Linux 9.4 Directory sync without a slash",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "echo",
+        "rsync",
+        "find"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p src dst\necho hi &gt; src/a.txt\nrsync -a src dst/\nrsync -a src dst/\nfind dst -type f | sort</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p src dst\necho hi &gt; src/a.txt\nrsync -a src dst/\nrsync -a src dst/\nfind dst -type f | sort</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.4 Directory sync without a slash\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ndst/src/a.txt\n\nThe source lacks a trailing slash. Both runs target the same nested directory.\n\nVì `src` không có dấu `/` ở cuối, `rsync` chép cả thư mục `src` vào trong `dst/`, tạo ra `dst/src/a.txt`. `rsync` có tính bền vững khi chạy lại (idempotent), nên lần chạy thứ hai chỉ đối chiếu lại `dst/src/a.txt` chứ không bao giờ lồng thêm `dst/src/src/a.txt`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>dst/src/a.txt</pre><p>The source lacks a trailing slash. Both runs target the same nested directory.</p>",
+      "solutionExplanationHtmlVi": "<pre>dst/src/a.txt</pre><p>Vì <code>src</code> không có dấu <code>/</code> ở cuối, <code>rsync</code> chép cả thư mục <code>src</code> vào trong <code>dst/</code>, tạo ra <code>dst/src/a.txt</code>. <code>rsync</code> có tính bền vững khi chạy lại (idempotent), nên lần chạy thứ hai chỉ đối chiếu lại <code>dst/src/a.txt</code> chứ không bao giờ lồng thêm <code>dst/src/src/a.txt</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>dst/src/src/a.txt</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>dst/a.txt</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>dst/src/a.txt\ndst/src/src/a.txt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>dst/src/a.txt</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The source lacks a trailing slash. Both runs target the same nested directory.</p><p><i>VI: Vì <code>src</code> không có dấu <code>/</code> ở cuối, <code>rsync</code> chép cả thư mục <code>src</code> vào trong <code>dst/</code>, tạo ra <code>dst/src/a.txt</code>. <code>rsync</code> có tính bền vững khi chạy lại (idempotent), nên lần chạy thứ hai chỉ đối chiếu lại <code>dst/src/a.txt</code> chứ không bao giờ lồng thêm <code>dst/src/src/a.txt</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.4 Sync photo folder contents with a trailing slash",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "rsync",
+        "file synchronization",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You have a <code>anh-moi/</code> folder containing new photos (including <code>2025/bien.jpg</code> and a symlink <code>noi-bat.jpg</code>) and a destination folder <code>thu-vien/</code> that already contains <code>ghi-chu.txt</code>.</p><p>Use a <b>single <code>rsync</code> command</b> in archive mode to copy the <b>contents</b> of <code>anh-moi/</code> directly into <code>thu-vien/</code>:</p><ul><li>Result must have <code>thu-vien/bia.jpg</code>, <code>thu-vien/2025/bien.jpg</code>, and preserve the symlink <code>thu-vien/noi-bat.jpg</code>.</li><li>Do not create a nested <code>thu-vien/anh-moi/</code> directory.</li><li>Do not delete the existing <code>thu-vien/ghi-chu.txt</code>.</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn có thư mục <code>anh-moi/</code> chứa ảnh mới (gồm ảnh trong thư mục con <code>2025/</code> và một liên kết tượng trưng <code>noi-bat.jpg</code>) và thư mục đích <code>thu-vien/</code> đang có sẵn tệp <code>ghi-chu.txt</code>.</p><p>Hãy dùng <b>một lệnh <code>rsync</code></b> ở chế độ lưu trữ (<code>archive</code>) để chép toàn bộ <b>nội dung</b> bên trong <code>anh-moi/</code> trực tiếp vào <code>thu-vien/</code>:</p><ul><li>Tạo ra <code>thu-vien/bia.jpg</code>, <code>thu-vien/2025/bien.jpg</code> và giữ nguyên liên kết tượng trưng (symlink) <code>thu-vien/noi-bat.jpg</code>.</li><li>Không tạo thêm tầng lồng <code>thu-vien/anh-moi/</code>.</li><li>Không xoá tệp <code>thu-vien/ghi-chu.txt</code> đang có sẵn.</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use archive mode.|||Cờ `-a` (archive) giúp chép đệ quy đồng thời giữ nguyên quyền, dấu thời gian và liên kết tượng trưng.",
+        "Check the trailing slash on the source.|||Nhớ quy tắc dấu gạch chéo cuối (trailing slash): `anh-moi/` chép nội dung bên trong, còn `anh-moi` sẽ chép cả vỏ thư mục."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-94-sync-photo-folder-contents-with-a-tr.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-moi/2025 thu-vien\necho \"anh bia\" > anh-moi/bia.jpg\necho \"anh bien\" > anh-moi/2025/bien.jpg\nln -s 2025/bien.jpg anh-moi/noi-bat.jpg\necho \"ghi chu cu\" > thu-vien/ghi-chu.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-94-sync-photo-folder-contents-with-a-tr.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ -d thu-vien/anh-moi ]; then\n  echo \"Thư mục anh-moi bị lồng vào trong thu-vien/ (kiểm tra lại dấu gạch chéo cuối ở nguồn).\"\n  err=1\nfi\nif [ ! -f thu-vien/bia.jpg ] || ! cmp -s anh-moi/bia.jpg thu-vien/bia.jpg; then\n  echo \"Thiếu tệp thu-vien/bia.jpg hoặc nội dung chưa khớp với nguồn.\"\n  err=1\nfi\nif [ ! -f thu-vien/2025/bien.jpg ] || ! cmp -s anh-moi/2025/bien.jpg thu-vien/2025/bien.jpg; then\n  echo \"Thiếu tệp thu-vien/2025/bien.jpg hoặc nội dung chưa khớp với nguồn.\"\n  err=1\nfi\nif [ ! -L thu-vien/noi-bat.jpg ]; then\n  echo \"Liên kết tượng trưng thu-vien/noi-bat.jpg chưa được giữ nguyên (cần chế độ archive).\"\n  err=1\nfi\nif [ ! -f thu-vien/ghi-chu.txt ]; then\n  echo \"Tệp thu-vien/ghi-chu.txt vốn có ở đích đã bị mất.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng -a để chép đệ quy và giữ nguyên symlink; dấu / sau anh-moi/ để chép nội dung bên trong\nrsync -a anh-moi/ thu-vien/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The slash selects the contents of the directory. Omitting it copies the directory itself.</p><pre>rsync -a anh-moi/ thu-vien/</pre>",
+      "solutionExplanationHtmlVi": "<p>Với <code>rsync</code>, chỉ dấu <code>/</code> ở cuối <b>thư mục nguồn</b> mới quyết định hành vi: có <code>/</code> là chép nội dung bên trong, không có <code>/</code> là chép cả thư mục nguồn vào trong đích. Cờ <code>-a</code> (<code>archive</code>) gói sẵn đệ quy và giữ nguyên liên kết tượng trưng (symlink), còn việc không dùng <code>--delete</code> giúp giữ lại tệp <code>ghi-chu.txt</code> vốn có ở đích.</p><pre># Dùng -a để chép đệ quy và giữ nguyên symlink; dấu / sau anh-moi/ để chép nội dung bên trong\nrsync -a anh-moi/ thu-vien/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.4 Excluded files in a mirror",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "echo",
+        "rsync",
+        "cat"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p src dst\necho moi-v2 &gt; src/app.txt; echo dev-env &gt; src/.env\necho v1 &gt; dst/app.txt; echo prod &gt; dst/.env; echo cu &gt; dst/old.txt\nrsync -a --delete --exclude='.env' src/ dst/\ncat dst/app.txt dst/.env; test -f dst/old.txt &amp;&amp; echo old || echo xoa</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p src dst\necho moi-v2 &gt; src/app.txt; echo dev-env &gt; src/.env\necho v1 &gt; dst/app.txt; echo prod &gt; dst/.env; echo cu &gt; dst/old.txt\nrsync -a --delete --exclude='.env' src/ dst/\ncat dst/app.txt dst/.env; test -f dst/old.txt &amp;&amp; echo old || echo xoa</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.4 Excluded files in a mirror\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nmoi-v2\nprod\nxoa\n\nThe new file replaces its predecessor. The exclusion preserves the local environment file while deletion removes the obsolete file.\n\n`app.txt` khác kích thước nên được cập nhật thành `moi-v2`. Tệp `.env` nằm trong `--exclude='.env'` nên vừa không bị chép đè từ `src/.env`, vừa không bị `--delete` xoá, vẫn giữ nguyên `prod`. Còn `dst/old.txt` không có ở nguồn và không được loại trừ nên bị `--delete` xoá, khiến nhánh `|| echo xoa` chạy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>moi-v2\nprod\nxoa</pre><p>The new file replaces its predecessor. The exclusion preserves the local environment file while deletion removes the obsolete file.</p>",
+      "solutionExplanationHtmlVi": "<pre>moi-v2\nprod\nxoa</pre><p><code>app.txt</code> khác kích thước nên được cập nhật thành <code>moi-v2</code>. Tệp <code>.env</code> nằm trong <code>--exclude='.env'</code> nên vừa không bị chép đè từ <code>src/.env</code>, vừa không bị <code>--delete</code> xoá, vẫn giữ nguyên <code>prod</code>. Còn <code>dst/old.txt</code> không có ở nguồn và không được loại trừ nên bị <code>--delete</code> xoá, khiến nhánh <code>|| echo xoa</code> chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>moi-v2\nprod\nxoa</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>moi-v2\nprod\nold</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>v1\nprod\nxoa</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>moi-v2\ndev-env\nxoa</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The new file replaces its predecessor. The exclusion preserves the local environment file while deletion removes the obsolete file.</p><p><i>VI: <code>app.txt</code> khác kích thước nên được cập nhật thành <code>moi-v2</code>. Tệp <code>.env</code> nằm trong <code>--exclude='.env'</code> nên vừa không bị chép đè từ <code>src/.env</code>, vừa không bị <code>--delete</code> xoá, vẫn giữ nguyên <code>prod</code>. Còn <code>dst/old.txt</code> không có ở nguồn và không được loại trừ nên bị <code>--delete</code> xoá, khiến nhánh <code>|| echo xoa</code> chạy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.4 Catch same-size, same-mtime edits using --checksum",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "rsync",
+        "file synchronization",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the LabFlow group project, <code>build/</code> has updated <code>config.json</code> and <code>app.js</code> from <code>v1</code> to <code>v2</code>. Both updated files happen to have the <b>exact same byte size</b> and <b>same modification time</b> (<code>mtime</code>) as the older files in <code>release/</code>.</p><p>Use a <b>single <code>rsync</code> command</b> to sync the contents of <code>build/</code> into <code>release/</code> so that <code>rsync</code> compares file contents by <b>checksum</b> and updates both files in <code>release/</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm LabFlow, thư mục <code>build/</code> vừa được cập nhật <code>config.json</code> và <code>app.js</code> từ bản <code>v1</code> sang <code>v2</code>. Hai tệp mới vô tình có <b>cùng kích thước</b> (tính theo byte) và <b>cùng thời gian sửa</b> (<code>mtime</code>) với hai tệp cũ đang nằm trong <code>release/</code>.</p><p>Hãy dùng <b>một lệnh <code>rsync</code></b> để đồng bộ nội dung <code>build/</code> vào <code>release/</code> sao cho <code>rsync</code> so sánh theo <b>mã băm nội dung</b> (<code>checksum</code>) và cập nhật đúng cả hai tệp trong <code>release/</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the checksum option.|||Mặc định `rsync` chỉ kiểm tra nhanh (quick check) theo kích thước và thời gian sửa, nên sẽ bỏ qua hai tệp này nếu chạy `rsync -a` bình thường.",
+        "Keep archive mode and the source slash.|||Thêm cờ `-c` (hoặc `--checksum`) cùng với `-a`, và nhớ dấu `/` ở cuối `build/`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-94-catch-same-size-same-mtime-edits-usi.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p build release\nprintf '{\"ver\":\"v2\"}\\n' > build/config.json\nprintf '{\"ver\":\"v1\"}\\n' > release/config.json\nprintf 'console.log(2);\\n' > build/app.js\nprintf 'console.log(1);\\n' > release/app.js\ntouch -t 202506011200 build/config.json release/config.json build/app.js release/app.js\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-94-catch-same-size-same-mtime-edits-usi.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ -d release/build ]; then\n  echo \"Thư mục build bị lồng vào trong release/ (thiếu dấu gạch chéo cuối ở nguồn).\"\n  err=1\nfi\nif [ ! -f release/config.json ] || ! cmp -s build/config.json release/config.json; then\n  echo \"Tệp release/config.json chưa được cập nhật nội dung mới từ build/.\"\n  err=1\nfi\nif [ ! -f release/app.js ] || ! cmp -s build/app.js release/app.js; then\n  echo \"Tệp release/app.js chưa được cập nhật nội dung mới từ build/.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Thêm -c (--checksum) để rsync băm nội dung thay vì bỏ qua khi kích thước và mtime trùng nhau\nrsync -ac build/ release/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The quick check normally uses size and modification time. Comparing content detects edits with unchanged metadata.</p><pre>rsync -ac build/ release/</pre>",
+      "solutionExplanationHtmlVi": "<p>Kiểm tra nhanh (quick check) mặc định của <code>rsync</code> coi hai tệp có cùng kích thước và cùng <code>mtime</code> là không đổi. Khi thêm <code>-c</code> (<code>--checksum</code>), <code>rsync</code> tính mã băm nội dung của tệp nên phát hiện ra <code>v1</code> khác <code>v2</code> và chép bản mới sang <code>release/</code>.</p><pre># Thêm -c (--checksum) để rsync băm nội dung thay vì bỏ qua khi kích thước và mtime trùng nhau\nrsync -ac build/ release/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.4 Comparing changed content",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "mkdir",
+        "echo",
+        "touch",
+        "rsync"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p src dst\necho AAA &gt; src/a.txt; echo BBB &gt; dst/a.txt\ntouch -t 202501010000 src/a.txt dst/a.txt\nrsync -a src/ dst/; cat dst/a.txt\nrsync -ac src/ dst/; cat dst/a.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p src dst\necho AAA &gt; src/a.txt; echo BBB &gt; dst/a.txt\ntouch -t 202501010000 src/a.txt dst/a.txt\nrsync -a src/ dst/; cat dst/a.txt\nrsync -ac src/ dst/; cat dst/a.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.4 Comparing changed content\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nBBB\nAAA\n\nEqual size and timestamp satisfy the quick check. The checksum pass detects the different contents.\n\nCả hai tệp đều có kích thước 4 byte và cùng dấu thời gian sửa (`202501010000`). Lần đầu `rsync -a` dùng kiểm tra nhanh (quick check) theo kích thước và thời gian nên bỏ qua, `dst/a.txt` vẫn là `BBB`. Lần sau có cờ `-c` (`--checksum`), `rsync` so sánh mã băm nội dung, phát hiện khác nhau và chép `AAA` sang.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>BBB\nAAA</pre><p>Equal size and timestamp satisfy the quick check. The checksum pass detects the different contents.</p>",
+      "solutionExplanationHtmlVi": "<pre>BBB\nAAA</pre><p>Cả hai tệp đều có kích thước 4 byte và cùng dấu thời gian sửa (<code>202501010000</code>). Lần đầu <code>rsync -a</code> dùng kiểm tra nhanh (quick check) theo kích thước và thời gian nên bỏ qua, <code>dst/a.txt</code> vẫn là <code>BBB</code>. Lần sau có cờ <code>-c</code> (<code>--checksum</code>), <code>rsync</code> so sánh mã băm nội dung, phát hiện khác nhau và chép <code>AAA</code> sang.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>BBB\nAAA</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>AAA\nBBB</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>BBB\nBBB</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>AAA\nAAA</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Equal size and timestamp satisfy the quick check. The checksum pass detects the different contents.</p><p><i>VI: Cả hai tệp đều có kích thước 4 byte và cùng dấu thời gian sửa (<code>202501010000</code>). Lần đầu <code>rsync -a</code> dùng kiểm tra nhanh (quick check) theo kích thước và thời gian nên bỏ qua, <code>dst/a.txt</code> vẫn là <code>BBB</code>. Lần sau có cờ <code>-c</code> (<code>--checksum</code>), <code>rsync</code> so sánh mã băm nội dung, phát hiện khác nhau và chép <code>AAA</code> sang.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.4 Mirror a web directory with --delete while protecting .env and uploads/",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "rsync",
+        "globbing",
+        "variables",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are deploying a new build from <code>build/</code> into the web server directory <code>srv-app/</code>. Currently:</p><ul><li><code>build/</code> contains <code>index.html</code>, <code>assets/main.css</code>, plus items that must not be deployed: <code>.git/</code>, <code>.env.local</code>, <code>debug.log</code>.</li><li><code>srv-app/</code> contains stale files to clean up (<code>old.html</code>, <code>assets/legacy.css</code>), as well as production data to protect: <code>.env</code>, <code>.env.production</code>, <code>uploads/</code>, and <code>access.log</code>.</li></ul><p>Use <code>rsync</code> to sync the contents of <code>build/</code> into <code>srv-app/</code> so that:</p><ol><li><code>index.html</code> is updated and <code>assets/main.css</code> is copied into <code>srv-app/</code>.</li><li>Stale files (<code>old.html</code>, <code>assets/legacy.css</code>) are removed using <code>--delete</code>.</li><li>Existing <code>.env*</code> files, <code>uploads/</code>, and <code>*.log</code> files in <code>srv-app/</code> are neither deleted nor overwritten.</li><li><code>.git/</code>, <code>.env.local</code>, and <code>debug.log</code> from <code>build/</code> are not copied to <code>srv-app/</code>.</li></ol><p>Run with <code>-n</code> (<code>--dry-run</code>) first before running for real.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn chuẩn bị triển khai bản dựng mới từ <code>build/</code> sang thư mục chạy máy chủ web <code>srv-app/</code>. Hiện tại:</p><ul><li><code>build/</code> có <code>index.html</code>, <code>assets/main.css</code>, cùng các thứ không được đưa lên máy chủ: <code>.git/</code>, <code>.env.local</code>, <code>debug.log</code>.</li><li><code>srv-app/</code> đang có các tệp cũ cần dọn (<code>old.html</code>, <code>assets/legacy.css</code>), đồng thời đang chứa dữ liệu chạy thật cần bảo vệ: <code>.env</code>, <code>.env.production</code>, thư mục <code>uploads/</code> và <code>access.log</code>.</li></ul><p>Hãy dùng <code>rsync</code> đồng bộ nội dung <code>build/</code> sang <code>srv-app/</code> sao cho:</p><ol><li>Cập nhật <code>index.html</code> và chép <code>assets/main.css</code> vào <code>srv-app/</code>.</li><li>Xoá các tệp thừa cũ (<code>old.html</code>, <code>assets/legacy.css</code>) bằng <code>--delete</code>.</li><li>Không xoá cũng không ghi đè các tệp <code>.env*</code>, thư mục <code>uploads/</code> và tệp <code>*.log</code> ở <code>srv-app/</code>.</li><li>Không chép <code>.git/</code>, <code>.env.local</code> và <code>debug.log</code> từ <code>build/</code> sang <code>srv-app/</code>.</li></ol><p>Nên chạy thử với <code>-n</code> (<code>--dry-run</code>) trước khi chạy thật.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Exclude local settings and uploads.|||Một mẫu loại trừ (exclude pattern) trong `rsync` vừa ngăn không chép từ nguồn, vừa ngăn `--delete` xoá ở đích.",
+        "Use matching exclusions for the mirror and deletion pass.|||Kết hợp `--delete` với các cờ `--exclude='.env*'`, `--exclude='uploads/'`, `--exclude='.git/'`, `--exclude='*.log'` (hoặc đặt các mẫu này vào tệp và dùng `--exclude-from`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-94-mirror-a-web-directory-with-delete-w.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p build/assets build/.git srv-app/assets srv-app/uploads\necho \"<h1>Trang chu v2</h1>\" > build/index.html\necho \"body{color:#111;}\" > build/assets/main.css\necho \"ref: refs/heads/main\" > build/.git/HEAD\necho \"DB_PASS=local-dev\" > build/.env.local\necho \"debug trace\" > build/debug.log\n\necho \"<h1>v1</h1>\" > srv-app/index.html\necho \"trang cu\" > srv-app/old.html\necho \"old css\" > srv-app/assets/legacy.css\necho \"DB_PASS=prod-secret\" > srv-app/.env\necho \"APP_ENV=production\" > srv-app/.env.production\necho \"anh nguoi dung\" > srv-app/uploads/avatar.jpg\necho \"200 GET /\" > srv-app/access.log\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-94-mirror-a-web-directory-with-delete-w.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ -d srv-app/build ]; then\n  echo \"Thư mục build bị lồng vào trong srv-app/ (thiếu dấu gạch chéo cuối ở nguồn).\"\n  err=1\nfi\nif [ ! -f srv-app/index.html ] || ! cmp -s build/index.html srv-app/index.html; then\n  echo \"Tệp srv-app/index.html chưa được cập nhật đúng từ build/.\"\n  err=1\nfi\nif [ ! -f srv-app/assets/main.css ] || ! cmp -s build/assets/main.css srv-app/assets/main.css; then\n  echo \"Tệp srv-app/assets/main.css chưa được chép sang srv-app/.\"\n  err=1\nfi\nif [ -e srv-app/old.html ] || [ -e srv-app/assets/legacy.css ]; then\n  echo \"Các tệp thừa cũ trong srv-app/ (old.html hoặc assets/legacy.css) vẫn chưa bị xoá.\"\n  err=1\nfi\nif [ ! -f srv-app/.env ] || [ \"$(cat srv-app/.env)\" != \"DB_PASS=prod-secret\" ]; then\n  echo \"Tệp srv-app/.env của môi trường chạy thật đã bị xoá hoặc bị ghi đè.\"\n  err=1\nfi\nif [ ! -f srv-app/.env.production ] || [ \"$(cat srv-app/.env.production)\" != \"APP_ENV=production\" ]; then\n  echo \"Tệp srv-app/.env.production đã bị xoá hoặc thay đổi.\"\n  err=1\nfi\nif [ -e srv-app/.env.local ]; then\n  echo \"Tệp build/.env.local không được phép chép sang srv-app/.\"\n  err=1\nfi\nif [ ! -f srv-app/uploads/avatar.jpg ] || [ \"$(cat srv-app/uploads/avatar.jpg)\" != \"anh nguoi dung\" ]; then\n  echo \"Thư mục srv-app/uploads/ đã bị xoá hoặc mất dữ liệu.\"\n  err=1\nfi\nif [ ! -f srv-app/access.log ] || [ \"$(cat srv-app/access.log)\" != \"200 GET /\" ]; then\n  echo \"Tệp srv-app/access.log đã bị xoá hoặc thay đổi.\"\n  err=1\nfi\nif [ -e srv-app/.git ] || [ -e srv-app/debug.log ]; then\n  echo \"Thư mục .git/ hoặc tệp *.log từ build/ không được phép chép sang srv-app/.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng --delete để dọn tệp cũ và --exclude để bảo vệ dữ liệu chạy thật cùng các tệp phát triển\nrsync -a --delete --delete-after \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  --exclude='.git/' \\\n  --exclude='*.log' \\\n  build/ srv-app/\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The exclusions protect destination-only data during synchronization. The deletion phase removes obsolete files outside those exclusions.</p><pre>rsync -a --delete --delete-after \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  --exclude='.git/' \\\n  --exclude='*.log' \\\n  build/ srv-app/</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>rsync</code>, các mẫu <code>--exclude</code> được bảo vệ ở cả hai chiều: nguồn không bị chép sang (<code>.git/</code>, <code>.env.local</code>, <code>debug.log</code>) và đích không bị <code>--delete</code> xoá (<code>.env</code>, <code>.env.production</code>, <code>uploads/</code>, <code>access.log</code>). Nhờ vậy thư mục đích vẫn dọn sạch tệp cũ nhưng không làm hỏng cấu hình hay dữ liệu người dùng.</p><pre># Dùng --delete để dọn tệp cũ và --exclude để bảo vệ dữ liệu chạy thật cùng các tệp phát triển\nrsync -a --delete --delete-after \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  --exclude='.git/' \\\n  --exclude='*.log' \\\n  build/ srv-app/</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.4 Filter actually transferred files from an --itemize-changes report",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Your teammate ran a dry-run <code>rsync -azn --delete --checksum --itemize-changes</code> for the order service to <code>vps</code> and saved the output to <code>ke-hoach.txt</code>.</p><p>Inspect <code>ke-hoach.txt</code> and extract <b>only the paths of regular files that will actually be sent to the remote server</b> (ignoring deletions <code>*deleting</code>, new directories <code>cd+++++++++</code>, directory timestamp updates <code>.d..t......</code>, permission-only file updates <code>.f...p.....</code>, and header/footer lines).</p><p>Write the sorted list of paths, one path per line, into <code>ket-qua.txt</code>.</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>assets/a.css\nindex.html</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồng đội của bạn vừa chạy thử lệnh <code>rsync -azn --delete --checksum --itemize-changes</code> cho dịch vụ đơn hàng lên máy chủ <code>vps</code> và lưu kết quả vào tệp <code>ke-hoach.txt</code>.</p><p>Hãy đọc <code>ke-hoach.txt</code> và lọc ra <b>chỉ những đường dẫn của các tệp thường thực sự sẽ được gửi lên máy chủ</b> (bỏ qua mục bị xoá <code>*deleting</code>, thư mục mới <code>cd+++++++++</code>, cập nhật dấu thời gian thư mục <code>.d..t......</code>, tệp chỉ đổi quyền <code>.f...p.....</code>, và các dòng tóm tắt đầu/cuối).</p><p>Ghi danh sách đường dẫn đã sắp xếp theo thứ tự bảng chữ cái, mỗi đường dẫn một dòng, vào tệp <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng <code>ket-qua.txt</code>:</p><pre>assets/a.css\nindex.html</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the itemized change prefix.|||Trong mã 11 ký tự của `--itemize-changes`, ký tự đầu tiên là `<` nghĩa là đang gửi lên máy chủ từ xa (còn `.` là không truyền nội dung), và ký tự thứ hai là `f` nghĩa là tệp thường (regular file).",
+        "Select transferred regular files and sort their paths.|||Bạn có thể lọc các dòng bắt đầu bằng `<f` bằng `awk '/^<f/ { print $2 }'` hoặc `grep '^<f' | cut -d' ' -f2`, rồi nối ống dẫn sang `sort > ket-qua.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-94-filter-actually-transferred-files-fr.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > ke-hoach.txt\nsending incremental file list\n*deleting   assets/old-banner.png\n*deleting   legacy/checkout-v1.js\n.d..t...... ./\n<f.st...... index.html\n<fc........ config/orders.json\ncd+++++++++ routes/\n<f+++++++++ routes/refund.js\n.f...p..... scripts/health.sh\n<f+++++++++ assets/invoice.css\n.d..t...... assets/\n\nsent 1,420 bytes  received 58 bytes  2,956.00 bytes/sec\ntotal size is 92,410  speedup is 62.52 (DRY RUN)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-94-filter-actually-transferred-files-fr.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\n\nexpected=$(printf 'assets/invoice.css\\nconfig/orders.json\\nindex.html\\nroutes/refund.js')\nactual=$(cat ket-qua.txt)\n\nif [ \"$actual\" != \"$expected\" ]; then\n  if grep -qE 'deleting|old-banner|checkout-v1' ket-qua.txt; then\n    echo \"ket-qua.txt đang lẫn cả mục bị xoá (*deleting).\"\n  elif grep -q 'health.sh' ket-qua.txt; then\n    echo \"ket-qua.txt đang lẫn tệp chỉ đổi quyền (.f...p.....), không có nội dung được gửi.\"\n  elif grep -q 'routes/' ket-qua.txt && grep -q '^routes/$' ket-qua.txt; then\n    echo \"ket-qua.txt đang lẫn thư mục (cd+++++++++), chỉ lấy tệp thường được gửi.\"\n  elif grep -q '<f' ket-qua.txt; then\n    echo \"ket-qua.txt vẫn còn mã thay đổi ở đầu dòng, chỉ cần ghi đường dẫn tệp.\"\n  else\n    echo \"Nội dung hoặc thứ tự sắp xếp trong ket-qua.txt chưa đúng.\"\n  fi\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cột 1 bắt đầu bằng <f nghĩa là tệp thường đang được gửi sang máy chủ từ xa\nawk '/^<f/ { print $2 }' ke-hoach.txt | sort > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The direction marker and file type distinguish data transfers from directory or metadata changes.</p><pre>awk '/^&lt;f/ { print $2 }' ke-hoach.txt | sort &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong <code>--itemize-changes</code>, vị trí 1 cho biết chiều truyền: <code>&lt;</code> là gửi sang đầu xa, <code>.</code> là không truyền nội dung (chỉ cập nhật siêu dữ liệu như quyền <code>p</code> hay thời gian <code>t</code>), <code>c</code> là tạo cục bộ/thư mục mới, <code>*</code> là thông báo như <code>*deleting</code>. Vị trí 2 là loại đối tượng (<code>f</code> là tệp thường, <code>d</code> là thư mục). Do đó mẫu <code>^&lt;f</code> lọc đúng cả tệp mới (<code>&lt;f+++++++++</code>) lẫn tệp sửa nội dung (<code>&lt;f.st......</code>, <code>&lt;fc........</code>).</p><pre># Cột 1 bắt đầu bằng &lt;f nghĩa là tệp thường đang được gửi sang máy chủ từ xa\nawk '/^&lt;f/ { print $2 }' ke-hoach.txt | sort &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.4 Fix scp and rsync commands for custom and default SSH ports",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "scp",
+        "rsync"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The file <code>chuyen.sh</code> contains 3 commands to push a release to host <code>vps</code>, but all 3 have broken flags or syntax. Because this exercise runs locally without network access to <code>vps</code>, you only need to <b>fix <code>chuyen.sh</code></b> (do not run it against a real server).</p><p>Requirements for the 3 commands in <code>chuyen.sh</code>:</p><ol><li>Use <code>scp</code> to upload <code>bao-cao.txt</code> to <code>vps</code> on <b>SSH port <code>2222</code></b> into the directory with a space <code>/srv/my reports/</code>.</li><li>Use <code>scp</code> to copy the entire <code>./dist</code> directory recursively to <code>vps:/srv/backup/</code>.</li><li>Use <code>rsync</code> with archive (<code>-a</code>) and compression (<code>-z</code>), connecting over <b>SSH port <code>2222</code></b>, excluding <code>.env*</code> files, to sync the <b>contents</b> of <code>./dist/</code> into <code>vps:/srv/app/</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tệp <code>chuyen.sh</code> chứa 3 lệnh đẩy bản phát hành lên máy chủ <code>vps</code>, nhưng cả 3 lệnh đều đang viết sai cờ hoặc cú pháp. Vì bài tập chạy cục bộ không có mạng tới <code>vps</code>, bạn chỉ cần <b>sửa đúng tệp <code>chuyen.sh</code></b> (không cần chạy nối tới máy chủ thật).</p><p>Yêu cầu cho từng lệnh trong <code>chuyen.sh</code>:</p><ol><li>Dùng <code>scp</code> đẩy tệp <code>bao-cao.txt</code> lên <code>vps</code> qua <b>cổng SSH <code>2222</code></b> vào thư mục có dấu cách <code>/srv/my reports/</code>.</li><li>Dùng <code>scp</code> đẩy cả thư mục <code>./dist</code> (đệ quy) lên <code>vps:/srv/backup/</code>.</li><li>Dùng <code>rsync</code> với chế độ lưu trữ (<code>-a</code>) và nén (<code>-z</code>), kết nối qua <b>cổng SSH <code>2222</code></b>, loại trừ các tệp <code>.env*</code>, để đồng bộ <b>nội dung</b> thư mục <code>./dist/</code> vào <code>vps:/srv/app/</code>.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use uppercase -P for scp and quote remote paths.|||`scp` dùng cờ `-P` HOA cho cổng (khác với `ssh -p`), cần `-r` cho thư mục, và đường dẫn có dấu cách ở đầu xa phải đặt trong dấu nháy (ví dụ `vps:'/srv/my reports/'`).",
+        "Pass the SSH port through rsync’s remote-shell option.|||Với `rsync`, cổng SSH không mặc định được truyền qua `-e 'ssh -p 2222'`; đừng quên dấu `/` cuối `./dist/` và cờ `--exclude='.env*'`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-94-fix-scp-and-rsync-commands-for-custo.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p dist\necho \"bao cao phat hanh v2\" > bao-cao.txt\necho \"<h1>App v2</h1>\" > dist/index.html\n\ncat <<'EOF' > chuyen.sh\n#!/usr/bin/env bash\nscp -p 2222 bao-cao.txt vps:/srv/my reports/\nscp ./dist vps:/srv/backup/\nrsync -az -p 2222 ./dist vps:/srv/app/\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-94-fix-scp-and-rsync-commands-for-custo.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f chuyen.sh ]; then\n  echo \"Không tìm thấy tệp chuyen.sh.\"\n  exit 1\nfi\n\nmkdir -p .kiem_mock\ntrap 'rm -rf .kiem_mock' EXIT\n\ncat <<'EOF' > .kiem_mock/scp\n#!/usr/bin/env bash\nprintf 'SCP' >> .kiem_mock/calls.log\nfor a in \"$@\"; do\n  printf '\\t%s' \"$a\" >> .kiem_mock/calls.log\ndone\nprintf '\\n' >> .kiem_mock/calls.log\nEOF\n\ncat <<'EOF' > .kiem_mock/rsync\n#!/usr/bin/env bash\nprintf 'RSYNC' >> .kiem_mock/calls.log\nfor a in \"$@\"; do\n  printf '\\t%s' \"$a\" >> .kiem_mock/calls.log\ndone\nprintf '\\n' >> .kiem_mock/calls.log\nEOF\n\nchmod +x .kiem_mock/scp .kiem_mock/rsync\n\nif ! PATH=\"$PWD/.kiem_mock:$PATH\" bash chuyen.sh >/dev/null 2>&1; then\n  echo \"Tệp chuyen.sh có lỗi cú pháp khi thực thi.\"\n  exit 1\nfi\n\nif [ ! -f .kiem_mock/calls.log ]; then\n  echo \"Tệp chuyen.sh không gọi lệnh scp hoặc rsync nào.\"\n  exit 1\nfi\n\npython3 - <<'PY'\nimport sys\n\nwith open(\".kiem_mock/calls.log\", \"r\", encoding=\"utf-8\") as f:\n    rows = [line.rstrip(\"\\n\").split(\"\\t\") for line in f if line.strip()]\n\nscp_calls = [r[1:] for r in rows if r[0] == \"SCP\"]\nrsync_calls = [r[1:] for r in rows if r[0] == \"RSYNC\"]\nerr = 0\n\ndef norm_remote(arg):\n    if not arg.startswith(\"vps:\"):\n        return arg\n    rest = arg[4:]\n    if len(rest) >= 2 and rest[0] == rest[-1] and rest[0] in (\"'\", '\"'):\n        rest = rest[1:-1]\n    return \"vps:\" + rest\n\nbao_cao_call = None\nfor args in scp_calls:\n    if any(a in (\"bao-cao.txt\", \"./bao-cao.txt\") for a in args):\n        bao_cao_call = args\n        break\n\nif bao_cao_call is None:\n    print(\"Thiếu lệnh scp đẩy tệp bao-cao.txt.\")\n    err = 1\nelse:\n    has_cap_P = False\n    has_bad_p = False\n    i = 0\n    while i < len(bao_cao_call):\n        a = bao_cao_call[i]\n        if a == \"-P\" and i + 1 < len(bao_cao_call) and bao_cao_call[i + 1] == \"2222\":\n            has_cap_P = True\n            i += 2\n            continue\n        if a == \"-P2222\":\n            has_cap_P = True\n        if a == \"-p\" and i + 1 < len(bao_cao_call) and bao_cao_call[i + 1] == \"2222\":\n            has_bad_p = True\n        i += 1\n    if has_bad_p or not has_cap_P:\n        print(\"Lệnh scp đẩy bao-cao.txt chưa chỉ định cổng 2222 bằng đúng cờ cổng của scp.\")\n        err = 1\n    dests = [norm_remote(a) for a in bao_cao_call if a.startswith(\"vps:\")]\n    if not any(d in (\"vps:/srv/my reports/\", \"vps:/srv/my reports\") for d in dests):\n        print(\"Đường dẫn đích có dấu cách trên vps ở lệnh scp chưa được bọc dấu nháy đúng cách.\")\n        err = 1\n\ndist_scp_call = None\nfor args in scp_calls:\n    if any(a in (\"dist\", \"./dist\", \"dist/\", \"./dist/\") for a in args):\n        dist_scp_call = args\n        break\n\nif dist_scp_call is None:\n    print(\"Thiếu lệnh scp đẩy thư mục dist.\")\n    err = 1\nelse:\n    has_r = any(a == \"-r\" or (a.startswith(\"-\") and not a.startswith(\"--\") and \"r\" in a[1:]) for a in dist_scp_call)\n    if not has_r:\n        print(\"Lệnh scp đẩy thư mục dist thiếu cờ đệ quy cho thư mục.\")\n        err = 1\n    dests = [norm_remote(a) for a in dist_scp_call if a.startswith(\"vps:\")]\n    if not any(d in (\"vps:/srv/backup/\", \"vps:/srv/backup\") for d in dests):\n        print(\"Đích của lệnh scp đẩy thư mục dist chưa đúng (vps:/srv/backup/).\")\n        err = 1\n\nif not rsync_calls:\n    print(\"Thiếu lệnh rsync đồng bộ dist/ sang vps:/srv/app/.\")\n    err = 1\nelse:\n    args = rsync_calls[0]\n    short_flags = \"\".join(a[1:] for a in args if a.startswith(\"-\") and not a.startswith(\"--\"))\n    has_a = (\"a\" in short_flags) or (\"--archive\" in args)\n    has_z = (\"z\" in short_flags) or (\"--compress\" in args)\n    if not (has_a and has_z):\n        print(\"Lệnh rsync thiếu chế độ archive hoặc nén khi truyền.\")\n        err = 1\n\n    rsh_val = \"\"\n    has_bad_p = False\n    has_exclude_env = False\n    positionals = []\n    i = 0\n    while i < len(args):\n        a = args[i]\n        if a == \"-e\" and i + 1 < len(args):\n            rsh_val = args[i + 1]\n            i += 2\n            continue\n        if a.startswith(\"--rsh=\"):\n            rsh_val = a.split(\"=\", 1)[1]\n            i += 1\n            continue\n        if a == \"--exclude\" and i + 1 < len(args):\n            if args[i + 1] == \".env*\":\n                has_exclude_env = True\n            i += 2\n            continue\n        if a.startswith(\"--exclude=\"):\n            if a.split(\"=\", 1)[1] == \".env*\":\n                has_exclude_env = True\n            i += 1\n            continue\n        if a == \"--exclude-from\" and i + 1 < len(args):\n            try:\n                with open(args[i + 1], \"r\", encoding=\"utf-8\") as ef:\n                    if any(line.strip() == \".env*\" for line in ef):\n                        has_exclude_env = True\n            except OSError:\n                pass\n            i += 2\n            continue\n        if a.startswith(\"--exclude-from=\"):\n            try:\n                with open(a.split(\"=\", 1)[1], \"r\", encoding=\"utf-8\") as ef:\n                    if any(line.strip() == \".env*\" for line in ef):\n                        has_exclude_env = True\n            except OSError:\n                pass\n            i += 1\n            continue\n        if a == \"-p\" and i + 1 < len(args) and args[i + 1] == \"2222\":\n            has_bad_p = True\n            i += 2\n            continue\n        if a.startswith(\"-\"):\n            i += 1\n            continue\n        positionals.append(a)\n        i += 1\n\n    rsh_tokens = rsh_val.split()\n    rsh_ok = (\"ssh\" in rsh_tokens) and (\n        (\"-p\" in rsh_tokens and \"2222\" in rsh_tokens) or (\"-p2222\" in rsh_tokens)\n    )\n    if has_bad_p or not rsh_ok:\n        print(\"Lệnh rsync chưa chỉ định cổng SSH 2222 qua tùy chọn shell đầu xa.\")\n        err = 1\n    if not has_exclude_env:\n        print(\"Lệnh rsync chưa loại trừ các tệp .env*.\")\n        err = 1\n    if not any(p in (\"dist/\", \"./dist/\") for p in positionals):\n        print(\"Thư mục nguồn trong lệnh rsync chưa có dấu gạch chéo cuối để chép nội dung dist/.\")\n        err = 1\n    if not any(norm_remote(p) in (\"vps:/srv/app/\", \"vps:/srv/app\") for p in positionals):\n        print(\"Đích của lệnh rsync chưa đúng (vps:/srv/app/).\")\n        err = 1\n\nsys.exit(err)\nPY\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > chuyen.sh\n#!/usr/bin/env bash\n# scp dùng -P HOA cho cổng; bọc nháy để shell không tách đường dẫn có dấu cách\nscp -P 2222 bao-cao.txt vps:'/srv/my reports/'\n# Chép thư mục bằng scp cần cờ -r\nscp -r ./dist vps:/srv/backup/\n# rsync truyền cổng SSH qua -e, thêm / cuối nguồn để chép nội dung và loại trừ .env*\nrsync -az -e 'ssh -p 2222' --exclude='.env*' ./dist/ vps:/srv/app/\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The tools use different port syntax. A trailing slash selects the source contents, and the exclusion protects local configuration.</p><pre>cat &lt;&lt;'EOF' &gt; chuyen.sh\nscp -P 2222 bao-cao.txt vps:'/srv/my reports/'\nscp -r ./dist vps:/srv/backup/\nrsync -az -e 'ssh -p 2222' --exclude='.env*' ./dist/ vps:/srv/app/\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>scp</code> dùng <code>-P</code> hoa cho cổng vì <code>-p</code> thường đã dành cho việc giữ dấu thời gian; nếu đường dẫn có dấu cách không đặt trong dấu nháy, shell sẽ tách nó thành hai tham số riêng. Với <code>rsync</code>, cờ <code>-p</code> là giữ quyền tệp nên cổng SSH phải khai báo qua <code>-e 'ssh -p 2222'</code>, đi kèm dấu <code>/</code> sau <code>./dist/</code> và <code>--exclude='.env*'</code> để không ghi đè tệp bí mật trên máy chủ.</p><pre>cat &lt;&lt;'EOF' &gt; chuyen.sh\n#!/usr/bin/env bash\n# scp dùng -P HOA cho cổng; bọc nháy để shell không tách đường dẫn có dấu cách\nscp -P 2222 bao-cao.txt vps:'/srv/my reports/'\n# Chép thư mục bằng scp cần cờ -r\nscp -r ./dist vps:/srv/backup/\n# rsync truyền cổng SSH qua -e, thêm / cuối nguồn để chép nội dung và loại trừ .env*\nrsync -az -e 'ssh -p 2222' --exclude='.env*' ./dist/ vps:/srv/app/\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 9.4 Missing and empty sources",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "rsync",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p rong dst\ntouch dst/a.txt dst/b.txt\nrsync -a --delete khong-co/ dst/ 2&gt;/dev/null &amp;&amp; echo ok || echo loi\nfind dst -type f | wc -l | tr -d ' '\nrsync -a --delete rong/ dst/ &amp;&amp; echo ok || echo loi; find dst -type f | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p rong dst\ntouch dst/a.txt dst/b.txt\nrsync -a --delete khong-co/ dst/ 2&gt;/dev/null &amp;&amp; echo ok || echo loi\nfind dst -type f | wc -l | tr -d ' '\nrsync -a --delete rong/ dst/ &amp;&amp; echo ok || echo loi; find dst -type f | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 9.4 Missing and empty sources\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nloi\n2\nok\n0\n\nA missing source causes an error and leaves the destination intact. A valid empty directory can clear it when deletion is enabled.\n\nKhi nguồn không tồn tại (`khong-co/`), `rsync` không vào được thư mục nên thoát khác `0` (`loi`) và không xoá tệp nào (còn `2` tệp). Ngược lại, khi nguồn tồn tại nhưng rỗng (`rong/`), `rsync --delete` làm đúng yêu cầu nhân bản thư mục rỗng: xoá sạch đích (còn `0` tệp) và báo thành công với mã thoát `0` (`ok`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>loi\n2\nok\n0</pre><p>A missing source causes an error and leaves the destination intact. A valid empty directory can clear it when deletion is enabled.</p>",
+      "solutionExplanationHtmlVi": "<pre>loi\n2\nok\n0</pre><p>Khi nguồn không tồn tại (<code>khong-co/</code>), <code>rsync</code> không vào được thư mục nên thoát khác <code>0</code> (<code>loi</code>) và không xoá tệp nào (còn <code>2</code> tệp). Ngược lại, khi nguồn tồn tại nhưng rỗng (<code>rong/</code>), <code>rsync --delete</code> làm đúng yêu cầu nhân bản thư mục rỗng: xoá sạch đích (còn <code>0</code> tệp) và báo thành công với mã thoát <code>0</code> (<code>ok</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ok\n2\nok\n0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>loi\n2\nok\n0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>loi\n0\nok\n0</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>loi\n2\nloi\n2</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A missing source causes an error and leaves the destination intact. A valid empty directory can clear it when deletion is enabled.</p><p><i>VI: Khi nguồn không tồn tại (<code>khong-co/</code>), <code>rsync</code> không vào được thư mục nên thoát khác <code>0</code> (<code>loi</code>) và không xoá tệp nào (còn <code>2</code> tệp). Ngược lại, khi nguồn tồn tại nhưng rỗng (<code>rong/</code>), <code>rsync --delete</code> làm đúng yêu cầu nhân bản thư mục rỗng: xoá sạch đích (còn <code>0</code> tệp) và báo thành công với mã thoát <code>0</code> (<code>ok</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 9.4 Write a safe deployment sync script bai.sh for LabFlow",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "set",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-9-4-scp-rsync"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last week, a failed build in the LabFlow group project left an empty source directory, causing <code>rsync --delete</code> to wipe the deployment directory (including <code>.env</code> and <code>uploads/</code>).</p><p>Write an executable script named <code>bai.sh</code> (<code>chmod +x bai.sh</code>) taking 2 arguments:</p><pre>./bai.sh &lt;source-dir&gt; &lt;dest-dir&gt;</pre><p>Requirements for <code>bai.sh</code>:</p><ol><li>If fewer than 2 arguments are provided, print an error to <code>stderr</code> and exit non-zero.</li><li>If <code>&lt;source-dir&gt;</code> is not an existing directory, exit non-zero without touching <code>&lt;dest-dir&gt;</code>.</li><li>If <code>&lt;source-dir&gt;</code> is <b>empty</b>, exit non-zero without touching <code>&lt;dest-dir&gt;</code>.</li><li>Run a dry-run (<code>-n</code> / <code>--dry-run</code>) first with <code>--delete</code>, <code>--exclude='.env*'</code>, and <code>--exclude='uploads/'</code> to count how many items would be deleted. If the planned deletion count is <b>greater than 3</b>, abort and exit non-zero <b>before deleting any file</b> in <code>&lt;dest-dir&gt;</code>.</li><li>Otherwise, sync the <b>contents</b> of <code>&lt;source-dir&gt;</code> into <code>&lt;dest-dir&gt;</code> with <code>-a</code>, <code>--delete</code>, <code>--delete-after</code>, <code>--max-delete=3</code>, <code>--exclude='.env*'</code>, and <code>--exclude='uploads/'</code>.</li><li>Must handle <b>spaces</b> in <code>&lt;source-dir&gt;</code> or <code>&lt;dest-dir&gt;</code> names safely.</li></ol><p>Sample directories <code>build/</code>, <code>build-rong/</code>, and <code>deploy/</code> are prepared in the current directory for your own testing.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tuần trước, một lần dựng (build) lỗi trong đồ án nhóm LabFlow đã để lại thư mục nguồn rỗng, khiến <code>rsync --delete</code> xoá sạch thư mục triển khai (kể cả <code>.env</code> và <code>uploads/</code>).</p><p>Hãy viết một script có quyền thực thi tên <code>bai.sh</code> (<code>chmod +x bai.sh</code>), nhận 2 tham số theo dạng:</p><pre>./bai.sh &lt;thu-muc-nguon&gt; &lt;thu-muc-dich&gt;</pre><p>Yêu cầu của <code>bai.sh</code>:</p><ol><li>Nếu thiếu tham số (ít hơn 2 tham số), in thông báo lỗi ra <code>stderr</code> và thoát với mã khác <code>0</code>.</li><li>Nếu <code>&lt;thu-muc-nguon&gt;</code> không phải thư mục tồn tại, thoát khác <code>0</code> và không đụng tới <code>&lt;thu-muc-dich&gt;</code>.</li><li>Nếu <code>&lt;thu-muc-nguon&gt;</code> <b>rỗng</b>, thoát khác <code>0</code> và không đụng tới <code>&lt;thu-muc-dich&gt;</code>.</li><li>Chạy thử (<code>-n</code> / <code>--dry-run</code>) trước với <code>--delete</code>, <code>--exclude='.env*'</code> và <code>--exclude='uploads/'</code> để đếm số mục sẽ bị xoá. Nếu số mục dự kiến bị xoá <b>lớn hơn 3</b>, huỷ đồng bộ và thoát khác <code>0</code> <b>trước khi xoá bất kỳ tệp nào</b> ở đích.</li><li>Nếu vượt qua mọi bước kiểm tra, đồng bộ <b>nội dung</b> của <code>&lt;thu-muc-nguon&gt;</code> vào <code>&lt;thu-muc-dich&gt;</code> với <code>-a</code>, <code>--delete</code>, <code>--delete-after</code>, <code>--max-delete=3</code>, <code>--exclude='.env*'</code> và <code>--exclude='uploads/'</code>.</li><li>Chạy đúng ngay cả khi tên <code>&lt;thu-muc-nguon&gt;</code> hoặc <code>&lt;thu-muc-dich&gt;</code> có <b>dấu cách</b>.</li></ol><p>Trong thư mục hiện tại đã tạo sẵn <code>build/</code>, <code>build-rong/</code> và <code>deploy/</code> để bạn tự chạy thử script của mình.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Reject a missing or empty source.|||Kiểm tra nguồn rỗng bằng `[ -z \"$(ls -A \"$src\")\" ]`. Luôn bọc dấu nháy kép quanh `\"$src/\"` và `\"$dst/\"` để không vỡ khi tên thư mục có dấu cách.",
+        "Count planned deletions before the actual synchronization.|||Chỉ dùng `--max-delete=3` không đủ vì nó vẫn xoá 3 tệp đầu tiên rồi mới dừng. Hãy lưu đầu ra của `rsync -ain --delete --exclude='.env*' --exclude='uploads/' \"$src/\" \"$dst/\"` rồi đếm số dòng `^\\*deleting` bằng `grep -c '^\\*deleting' || true` trước khi chạy thật."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-94-write-a-safe-deployment-sync-script-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p build/assets build-rong deploy/uploads\necho \"<h1>LabFlow v2</h1>\" > build/index.html\necho \"body{margin:0;}\" > build/assets/app.css\necho \"SECRET=prod-only\" > deploy/.env\necho \"anh dai dien\" > deploy/uploads/a.jpg\necho \"trang cu\" > deploy/old.html\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-94-write-a-safe-deployment-sync-script-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nerr=0\nif [ ! -f bai.sh ]; then\n  echo \"Chưa tạo tệp bai.sh.\"\n  exit 1\nfi\nif [ ! -x bai.sh ]; then\n  echo \"Tệp bai.sh chưa có quyền thực thi.\"\n  exit 1\nfi\n\nmkdir -p .kiem_tmp\ntrap 'rm -rf .kiem_tmp' EXIT\n\n# Ca 1: Thiếu tham số\nif ./bai.sh >/dev/null 2>&1; then\n  echo \"Script bai.sh không thoát khác 0 khi không truyền tham số.\"\n  err=1\nfi\nif ./bai.sh .kiem_tmp/chi-mot >/dev/null 2>&1; then\n  echo \"Script bai.sh không thoát khác 0 khi chỉ truyền một tham số.\"\n  err=1\nfi\n\n# Ca 2: Thư mục nguồn không tồn tại\nmkdir -p .kiem_tmp/dst_missing\necho \"giu nguyen\" > .kiem_tmp/dst_missing/keep.txt\nif ./bai.sh .kiem_tmp/khong-ton-tai .kiem_tmp/dst_missing >/dev/null 2>&1; then\n  echo \"Script bai.sh không thoát khác 0 khi thư mục nguồn không tồn tại.\"\n  err=1\nfi\nif [ ! -f .kiem_tmp/dst_missing/keep.txt ]; then\n  echo \"Thư mục đích bị ảnh hưởng khi thư mục nguồn không tồn tại.\"\n  err=1\nfi\n\n# Ca 3: Thư mục nguồn rỗng\nmkdir -p .kiem_tmp/src_rong .kiem_tmp/dst_rong\necho \"quan trong\" > .kiem_tmp/dst_rong/index.html\necho \"SECRET=1\" > .kiem_tmp/dst_rong/.env\nif ./bai.sh .kiem_tmp/src_rong .kiem_tmp/dst_rong >/dev/null 2>&1; then\n  echo \"Script bai.sh không chặn trường hợp thư mục nguồn rỗng.\"\n  err=1\nfi\nif [ ! -f .kiem_tmp/dst_rong/index.html ] || [ ! -f .kiem_tmp/dst_rong/.env ]; then\n  echo \"Dữ liệu trong thư mục đích đã bị xoá khi nguồn rỗng.\"\n  err=1\nfi\n\n# Ca 4: Vượt ngưỡng xoá (> 3 mục)\nmkdir -p .kiem_tmp/src_over .kiem_tmp/dst_over/uploads\necho \"moi\" > .kiem_tmp/src_over/new.html\necho \"1\" > .kiem_tmp/dst_over/cu1.html\necho \"2\" > .kiem_tmp/dst_over/cu2.html\necho \"3\" > .kiem_tmp/dst_over/cu3.html\necho \"4\" > .kiem_tmp/dst_over/cu4.html\necho \"SECRET=2\" > .kiem_tmp/dst_over/.env\necho \"img\" > .kiem_tmp/dst_over/uploads/u.jpg\nif ./bai.sh .kiem_tmp/src_over .kiem_tmp/dst_over >/dev/null 2>&1; then\n  echo \"Script bai.sh không dừng lại khi số mục dự kiến bị xoá vượt quá 3.\"\n  err=1\nfi\nremain=$(find .kiem_tmp/dst_over -maxdepth 1 -name 'cu*.html' | wc -l | tr -d ' ')\nif [ \"$remain\" != \"4\" ]; then\n  echo \"Script đã xoá bớt tệp trước khi dừng dù vượt ngưỡng 3 (cần kiểm tra bằng chạy thử trước).\"\n  err=1\nfi\n\n# Ca 5: Đồng bộ bình thường với tên thư mục có dấu cách\nmkdir -p \".kiem_tmp/ban build moi/assets\" \".kiem_tmp/thu muc dich/uploads\"\necho \"<h1>Moi</h1>\" > \".kiem_tmp/ban build moi/index.html\"\necho \"a{}\" > \".kiem_tmp/ban build moi/assets/app.css\"\necho \"cu 1\" > \".kiem_tmp/thu muc dich/old1.html\"\necho \"cu 2\" > \".kiem_tmp/thu muc dich/old2.html\"\necho \"SECRET=prod\" > \".kiem_tmp/thu muc dich/.env\"\necho \"MODE=prod\" > \".kiem_tmp/thu muc dich/.env.prod\"\necho \"u1\" > \".kiem_tmp/thu muc dich/uploads/1.jpg\"\necho \"u2\" > \".kiem_tmp/thu muc dich/uploads/2.jpg\"\necho \"u3\" > \".kiem_tmp/thu muc dich/uploads/3.jpg\"\necho \"u4\" > \".kiem_tmp/thu muc dich/uploads/4.jpg\"\n\nif ! ./bai.sh \".kiem_tmp/ban build moi\" \".kiem_tmp/thu muc dich\" >/dev/null 2>&1; then\n  echo \"Script bai.sh thất bại ở ca bình thường có dấu cách trong tên thư mục (hoặc đếm nhầm tệp bị loại trừ vào số mục xoá).\"\n  err=1\nelse\n  if [ -d \".kiem_tmp/thu muc dich/ban build moi\" ]; then\n    echo \"Thư mục nguồn bị lồng vào đích (thiếu dấu gạch chéo cuối ở nguồn trong bai.sh).\"\n    err=1\n  fi\n  if [ ! -f \".kiem_tmp/thu muc dich/index.html\" ] || ! cmp -s \".kiem_tmp/ban build moi/index.html\" \".kiem_tmp/thu muc dich/index.html\"; then\n    echo \"Tệp index.html chưa được đồng bộ đúng vào thư mục đích.\"\n    err=1\n  fi\n  if [ ! -f \".kiem_tmp/thu muc dich/assets/app.css\" ] || ! cmp -s \".kiem_tmp/ban build moi/assets/app.css\" \".kiem_tmp/thu muc dich/assets/app.css\"; then\n    echo \"Tệp assets/app.css chưa được đồng bộ đúng vào thư mục đích.\"\n    err=1\n  fi\n  if [ -e \".kiem_tmp/thu muc dich/old1.html\" ] || [ -e \".kiem_tmp/thu muc dich/old2.html\" ]; then\n    echo \"Các tệp thừa cũ ở ca bình thường chưa bị xoá.\"\n    err=1\n  fi\n  if [ ! -f \".kiem_tmp/thu muc dich/.env\" ] || [ \"$(cat \".kiem_tmp/thu muc dich/.env\")\" != \"SECRET=prod\" ] || [ ! -f \".kiem_tmp/thu muc dich/.env.prod\" ]; then\n    echo \"Các tệp .env* ở thư mục đích không được bảo vệ.\"\n    err=1\n  fi\n  u_count=$(find \".kiem_tmp/thu muc dich/uploads\" -type f | wc -l | tr -d ' ')\n  if [ \"$u_count\" != \"4\" ]; then\n    echo \"Thư mục uploads/ ở đích không được bảo vệ nguyên vẹn.\"\n    err=1\n  fi\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat <<'EOF' > bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ]; then\n  echo \"Cach dung: $0 <thu-muc-nguon> <thu-muc-dich>\" >&2\n  exit 1\nfi\n\nsrc=$1\ndst=$2\n\n# Chặn khi thư mục nguồn không tồn tại\nif [ ! -d \"$src\" ]; then\n  echo \"Loi: thu muc nguon khong ton tai: $src\" >&2\n  exit 1\nfi\n\n# Chặn khi thư mục nguồn rỗng để tránh --delete xoá sạch đích\nif [ -z \"$(ls -A \"$src\")\" ]; then\n  echo \"Loi: thu muc nguon rong, huy dong bo\" >&2\n  exit 1\nfi\n\n# Chạy thử cùng bộ loại trừ để đếm trước số mục sẽ bị xoá\nplan=$(rsync -ain --delete \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  \"$src/\" \"$dst/\")\n\ndel_count=$(printf '%s\\n' \"$plan\" | grep -c '^\\*deleting' || true)\nif [ \"$del_count\" -gt 3 ]; then\n  echo \"Loi: du kien xoa $del_count muc (vuot nguong 3), huy dong bo\" >&2\n  exit 1\nfi\n\n# Đồng bộ thật với --delete-after và --max-delete=3 làm lớp bảo vệ thứ hai\nrsync -a --delete --delete-after --max-delete=3 \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  \"$src/\" \"$dst/\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A deletion limit alone can remove files before stopping. Previewing with the same exclusions permits an early abort.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ]; then\n  echo \"Cach dung: $0 &lt;thu-muc-nguon&gt; &lt;thu-muc-dich&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nsrc=$1\ndst=$2\n\nif [ ! -d \"$src\" ]; then\n  echo \"Loi: thu muc nguon khong ton tai: $src\" &gt;&amp;2\n  exit 1\nfi\n\nif [ -z \"$(ls -A \"$src\")\" ]; then\n  echo \"Loi: thu muc nguon rong, huy dong bo\" &gt;&amp;2\n  exit 1\nfi\n\nplan=$(rsync -ain --delete \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  \"$src/\" \"$dst/\")\n\ndel_count=$(printf '%s\\n' \"$plan\" | grep -c '^\\*deleting' || true)\nif [ \"$del_count\" -gt 3 ]; then\n  echo \"Loi: du kien xoa $del_count muc (vuot nguong 3), huy dong bo\" &gt;&amp;2\n  exit 1\nfi\n\nrsync -a --delete --delete-after --max-delete=3 \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  \"$src/\" \"$dst/\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Script bảo vệ thư mục đích bằng nhiều lớp phòng vệ: kiểm tra đủ tham số, kiểm tra nguồn tồn tại và không rỗng trước khi gọi <code>rsync</code> (tránh bẫy nguồn rỗng làm <code>--delete</code> xoá sạch đích và thoát <code>0</code>), chạy thử <code>-n</code> kèm đúng bộ <code>--exclude</code> để đếm trước số dòng <code>*deleting</code> (vì <code>--max-delete=3</code> chỉ phanh sau khi đã xoá 3 tệp đầu tiên), và đặt dấu nháy kép quanh <code>\"$src/\"</code>, <code>\"$dst/\"</code> để an toàn với tên có dấu cách.</p><pre>cat &lt;&lt;'EOF' &gt; bai.sh\n#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -lt 2 ]; then\n  echo \"Cach dung: $0 &lt;thu-muc-nguon&gt; &lt;thu-muc-dich&gt;\" &gt;&amp;2\n  exit 1\nfi\n\nsrc=$1\ndst=$2\n\n# Chặn khi thư mục nguồn không tồn tại\nif [ ! -d \"$src\" ]; then\n  echo \"Loi: thu muc nguon khong ton tai: $src\" &gt;&amp;2\n  exit 1\nfi\n\n# Chặn khi thư mục nguồn rỗng để tránh --delete xoá sạch đích\nif [ -z \"$(ls -A \"$src\")\" ]; then\n  echo \"Loi: thu muc nguon rong, huy dong bo\" &gt;&amp;2\n  exit 1\nfi\n\n# Chạy thử cùng bộ loại trừ để đếm trước số mục sẽ bị xoá\nplan=$(rsync -ain --delete \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  \"$src/\" \"$dst/\")\n\ndel_count=$(printf '%s\\n' \"$plan\" | grep -c '^\\*deleting' || true)\nif [ \"$del_count\" -gt 3 ]; then\n  echo \"Loi: du kien xoa $del_count muc (vuot nguong 3), huy dong bo\" &gt;&amp;2\n  exit 1\nfi\n\n# Đồng bộ thật với --delete-after và --max-delete=3 làm lớp bảo vệ thứ hai\nrsync -a --delete --delete-after --max-delete=3 \\\n  --exclude='.env*' \\\n  --exclude='uploads/' \\\n  \"$src/\" \"$dst/\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

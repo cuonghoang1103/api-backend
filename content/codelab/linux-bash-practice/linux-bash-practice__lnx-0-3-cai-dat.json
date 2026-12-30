@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-0-3-cai-dat",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-0-3-cai-dat"
+  },
+  "exercises": [
+    {
+      "title": "Linux 0.3 Two writes and an append",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "echo",
+        "cat",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo \"dong 1\" &gt; ghi-chu.txt\necho \"dong 2\" &gt; ghi-chu.txt\necho \"dong 3\" &gt;&gt; ghi-chu.txt\ncat ghi-chu.txt</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo \"dong 1\" &gt; ghi-chu.txt\necho \"dong 2\" &gt; ghi-chu.txt\necho \"dong 3\" &gt;&gt; ghi-chu.txt\ncat ghi-chu.txt</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.3 Two writes and an append\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\ndong 2\ndong 3\n\nThe second > truncates the file, removing dong 1. The final >> appends dong 3 after dong 2.\n\nLệnh thứ hai dùng một dấu `>` nên ghi đè toàn bộ tệp `ghi-chu.txt`, làm mất `dong 1` và chỉ còn `dong 2`. Lệnh thứ ba dùng `>>` nên nối thêm `dong 3` vào cuối tệp. Vì vậy `cat ghi-chu.txt` in ra `dong 2` rồi `dong 3`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>dong 2\ndong 3</pre><p>The second &gt; truncates the file, removing dong 1. The final &gt;&gt; appends dong 3 after dong 2.</p>",
+      "solutionExplanationHtmlVi": "<pre>dong 2\ndong 3</pre><p>Lệnh thứ hai dùng một dấu <code>&gt;</code> nên ghi đè toàn bộ tệp <code>ghi-chu.txt</code>, làm mất <code>dong 1</code> và chỉ còn <code>dong 2</code>. Lệnh thứ ba dùng <code>&gt;&gt;</code> nên nối thêm <code>dong 3</code> vào cuối tệp. Vì vậy <code>cat ghi-chu.txt</code> in ra <code>dong 2</code> rồi <code>dong 3</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>dong 1\ndong 2\ndong 3</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>dong 3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>dong 1\ndong 3</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>dong 2\ndong 3</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The second &gt; truncates the file, removing dong 1. The final &gt;&gt; appends dong 3 after dong 2.</p><p><i>VI: Lệnh thứ hai dùng một dấu <code>&gt;</code> nên ghi đè toàn bộ tệp <code>ghi-chu.txt</code>, làm mất <code>dong 1</code> và chỉ còn <code>dong 2</code>. Lệnh thứ ba dùng <code>&gt;&gt;</code> nên nối thêm <code>dong 3</code> vào cuối tệp. Vì vậy <code>cat ghi-chu.txt</code> in ra <code>dong 2</code> rồi <code>dong 3</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.3 Check the OS kernel and machine architecture",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "uname",
+        "redirection",
+        "system information",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Before setting up a <b>web server</b> environment, you need to know which kernel the current machine runs, its release version, and its CPU architecture (<code>x86_64</code> or <code>arm64</code>/<code>aarch64</code>).</p><p>Requirements:</p><ul><li>Run <code>uname</code> with the <code>-srm</code> flags to print those three fields on a single line.</li><li>Append <code>&gt; he-thong.txt</code> to the end of the command to write the output into <code>he-thong.txt</code>.</li></ul><p>Example format of the single line in <code>he-thong.txt</code> (actual values depend on your machine):</p><pre>Linux 6.8.0-45-generic x86_64</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trước khi dựng môi trường chạy cho một <b>máy chủ web</b>, bạn cần biết máy hiện tại đang chạy nhân (kernel) nào, phiên bản bao nhiêu và kiến trúc CPU gì (<code>x86_64</code> hay <code>arm64</code>/<code>aarch64</code>).</p><p>Yêu cầu:</p><ul><li>Dùng lệnh <code>uname</code> với bộ cờ <code>-srm</code> để lấy đúng 3 thông tin đó trên một dòng.</li><li>Thêm <code>&gt; he-thong.txt</code> vào cuối lệnh để ghi kết quả vào tệp <code>he-thong.txt</code>.</li></ul><p>Ví dụ định dạng 1 dòng trong <code>he-thong.txt</code> (giá trị thật tuỳ máy của bạn):</p><pre>Linux 6.8.0-45-generic x86_64</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Combine the uname flags -s, -r and -m.|||Lệnh xem thông tin hệ thống trong bài học là `uname`, kết hợp ba cờ `-s`, `-r`, `-m` viết gọn thành `-srm`.",
+        "Run uname -srm > he-thong.txt and inspect it with cat.|||Gõ `uname -srm > he-thong.txt` rồi xem lại nội dung tệp bằng `cat he-thong.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-03-check-the-os-kernel-and-machine-arch.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Không cần tạo tệp dữ liệu trước cho bài này.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-03-check-the-os-kernel-and-machine-arch.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f he-thong.txt ]; then\n  echo \"Thiếu tệp he-thong.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nso_dong=$(wc -l < he-thong.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 1 ]; then\n  echo \"Tệp he-thong.txt cần có đúng 1 dòng (hiện có $so_dong dòng).\"\n  loi=1\nfi\nmong_doi=$(uname -srm)\nthuc_te=$(cat he-thong.txt)\nchi_ten=$(uname -s)\nday_du=$(uname -a)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  if [ \"$thuc_te\" = \"$chi_ten\" ]; then\n    echo \"Tệp he-thong.txt mới chỉ có tên nhân, còn thiếu phiên bản và kiến trúc máy.\"\n  elif [ \"$thuc_te\" = \"$day_du\" ]; then\n    echo \"Tệp he-thong.txt chứa quá nhiều thông tin, đề chỉ cần đúng 3 trường: tên nhân, phiên bản và kiến trúc.\"\n  else\n    echo \"Nội dung he-thong.txt chưa khớp thông tin nhân, phiên bản và kiến trúc của máy hiện tại.\"\n  fi\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# In tên nhân (-s), phiên bản phát hành (-r), kiến trúc máy (-m) rồi ghi vào he-thong.txt\nuname -srm > he-thong.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The flags select kernel name, release and architecture. Plain uname omits two fields and -a includes extra details.</p><pre>uname -srm &gt; he-thong.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>uname -srm</code> in đúng ba thông tin cốt lõi: tên nhân (<code>-s</code>), phiên bản phát hành (<code>-r</code>) và kiến trúc phần cứng (<code>-m</code>). Dấu <code>&gt;</code> chuyển đầu ra vào tệp <code>he-thong.txt</code>. Lỗi hay gặp là chạy <code>uname</code> không cờ (chỉ ra tên nhân) hoặc <code>uname -a</code> (in thừa tên máy và ngày biên dịch).</p><pre># In tên nhân (-s), phiên bản phát hành (-r), kiến trúc máy (-m) rồi ghi vào he-thong.txt\nuname -srm &gt; he-thong.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.3 Checking for installed commands",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "command",
+        "bash",
+        "echo",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>command -v bash &gt;/dev/null &amp;&amp; echo \"co bash\" || echo \"thieu bash\"\ncommand -v lenh-ao-khong-co &gt;/dev/null &amp;&amp; echo \"co lenh-ao\" || echo \"thieu lenh-ao\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>command -v bash &gt;/dev/null &amp;&amp; echo \"co bash\" || echo \"thieu bash\"\ncommand -v lenh-ao-khong-co &gt;/dev/null &amp;&amp; echo \"co lenh-ao\" || echo \"thieu lenh-ao\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.3 Checking for installed commands\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nco bash\nthieu lenh-ao\n\ncommand -v finds bash, so && runs the success branch. The imaginary command fails the lookup, so || runs the fallback. The paths go to /dev/null.\n\n`>/dev/null` ẩn đường dẫn mà `command -v bash` in ra, nên dòng 1 chỉ chạy nhánh `&&` và in `co bash`. Ở dòng 2, `lenh-ao-khong-co` không tồn tại nên `command -v` trả về lỗi, bỏ qua nhánh `&&` và chạy nhánh `||` để in `thieu lenh-ao`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>co bash\nthieu lenh-ao</pre><p>command -v finds bash, so &amp;&amp; runs the success branch. The imaginary command fails the lookup, so || runs the fallback. The paths go to /dev/null.</p>",
+      "solutionExplanationHtmlVi": "<pre>co bash\nthieu lenh-ao</pre><p><code>&gt;/dev/null</code> ẩn đường dẫn mà <code>command -v bash</code> in ra, nên dòng 1 chỉ chạy nhánh <code>&amp;&amp;</code> và in <code>co bash</code>. Ở dòng 2, <code>lenh-ao-khong-co</code> không tồn tại nên <code>command -v</code> trả về lỗi, bỏ qua nhánh <code>&amp;&amp;</code> và chạy nhánh <code>||</code> để in <code>thieu lenh-ao</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>co bash\nthieu lenh-ao</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>co bash\nthieu bash\nthieu lenh-ao</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>co bash\nco lenh-ao</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>/bin/bash\nco bash\nthieu lenh-ao</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>command -v finds bash, so &amp;&amp; runs the success branch. The imaginary command fails the lookup, so || runs the fallback. The paths go to /dev/null.</p><p><i>VI: <code>&gt;/dev/null</code> ẩn đường dẫn mà <code>command -v bash</code> in ra, nên dòng 1 chỉ chạy nhánh <code>&amp;&amp;</code> và in <code>co bash</code>. Ở dòng 2, <code>lenh-ao-khong-co</code> không tồn tại nên <code>command -v</code> trả về lỗi, bỏ qua nhánh <code>&amp;&amp;</code> và chạy nhánh <code>||</code> để in <code>thieu lenh-ao</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.3 Filter valid shell paths",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "grep",
+        "redirection",
+        "quoting",
+        "pattern matching"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> project team is checking which shells are registered on a machine (just like <code>/etc/shells</code> in the lesson). The current directory contains <code>shells.txt</code> with <code>#</code> comments, a blank line, and shell paths.</p><p>Requirements:</p><ul><li>Filter only the lines starting with <code>/</code> from <code>shells.txt</code> using <code>grep '^/'</code>.</li><li>Append <code>&gt; danh-sach-shell.txt</code> to the end of the command to save the output to <code>danh-sach-shell.txt</code>.</li></ul><p>Example of the first 2 lines in <code>danh-sach-shell.txt</code>:</p><pre>/bin/bash\n/bin/dash</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án <b>LabFlow</b> đang rà soát các shell đã đăng ký trên máy (tương tự tệp <code>/etc/shells</code> trong bài học). Thư mục hiện tại có sẵn tệp <code>shells.txt</code> chứa cả dòng chú thích <code>#</code>, dòng trống và đường dẫn các shell.</p><p>Yêu cầu:</p><ul><li>Lọc đúng các dòng bắt đầu bằng ký tự <code>/</code> từ tệp <code>shells.txt</code> bằng <code>grep '^/'</code>.</li><li>Thêm <code>&gt; danh-sach-shell.txt</code> vào cuối lệnh để ghi kết quả vào tệp <code>danh-sach-shell.txt</code>.</li></ul><p>Ví dụ 2 dòng đầu trong <code>danh-sach-shell.txt</code>:</p><pre>/bin/bash\n/bin/dash</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "In grep '^/', the anchor requires a slash at the start.|||Trong `grep '^/'`, dấu `^` yêu cầu ký tự `/` phải nằm ngay đầu dòng.",
+        "Use grep '^/' shells.txt > danh-sach-shell.txt.|||Bạn có thể chạy `grep '^/' shells.txt > danh-sach-shell.txt` hoặc `cat shells.txt | grep '^/' > danh-sach-shell.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-03-filter-valid-shell-paths.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > shells.txt <<'EOF'\n# Danh sach shell hop le (xem /etc/shells hoac chsh -s /bin/zsh)\n# Cac dong bat dau bang # la chu thich\n\n/bin/bash\n/bin/dash\n/bin/sh\n/bin/zsh\n/opt/homebrew/bin/bash\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-03-filter-valid-shell-paths.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f danh-sach-shell.txt ]; then\n  echo \"Thiếu tệp danh-sach-shell.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nif grep -q '^#' danh-sach-shell.txt; then\n  echo \"Tệp danh-sach-shell.txt vẫn còn chứa dòng chú thích bắt đầu bằng #.\"\n  exit 1\nfi\nif grep -q '^$' danh-sach-shell.txt; then\n  echo \"Tệp danh-sach-shell.txt vẫn còn chứa dòng trống.\"\n  exit 1\nfi\nmong_doi=$(printf '/bin/bash\\n/bin/dash\\n/bin/sh\\n/bin/zsh\\n/opt/homebrew/bin/bash\\n')\nthuc_te=$(cat danh-sach-shell.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  echo \"Nội dung danh-sach-shell.txt chưa khớp danh sách đường dẫn shell trong shells.txt.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ lấy các dòng bắt đầu bằng / để bỏ dòng chú thích và dòng trống\ngrep '^/' shells.txt > danh-sach-shell.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Anchoring excludes blank lines and comments containing paths such as /etc/shells. A bare slash matches those comments too.</p><pre>grep '^/' shells.txt &gt; danh-sach-shell.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Dấu <code>^</code> trong biểu thức <code>'^/'</code> neo mẫu tìm kiếm vào đầu dòng, nên các dòng chú thích <code>#</code> (dù bên trong có chứa <code>/etc/shells</code> hay <code>/bin/zsh</code>) và dòng trống đều bị loại bỏ. Lỗi phổ biến là viết <code>grep '/'</code> không có <code>^</code>, làm lọt dòng chú thích vào kết quả.</p><pre># Chỉ lấy các dòng bắt đầu bằng / để bỏ dòng chú thích và dòng trống\ngrep '^/' shells.txt &gt; danh-sach-shell.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.3 Shell paths in a list",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '# danh sach /bin/cu\\n\\n/bin/bash\\n/bin/zsh\\n/bin/sh\\n' &gt; s.txt\ngrep '^/' s.txt | head -n 2</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '# danh sach /bin/cu\\n\\n/bin/bash\\n/bin/zsh\\n/bin/sh\\n' &gt; s.txt\ngrep '^/' s.txt | head -n 2</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.3 Shell paths in a list\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print?Đoạn lệnh sau in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n/bin/bash\n/bin/zsh\n\nThe anchor ^ requires / at the start of the line. The comment and blank line drop out, and head keeps the first two matching paths.\n\n`grep '^/' s.txt` chỉ giữ các dòng bắt đầu bằng `/`, nên bỏ qua dòng chú thích `# danh sach /bin/cu` (vì `/` không ở đầu dòng) và dòng trống, còn lại 3 dòng `/bin/bash`, `/bin/zsh`, `/bin/sh`. Sau đó `head -n 2` cắt lấy đúng 2 dòng đầu là `/bin/bash` và `/bin/zsh`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>/bin/bash\n/bin/zsh</pre><p>The anchor ^ requires / at the start of the line. The comment and blank line drop out, and head keeps the first two matching paths.</p>",
+      "solutionExplanationHtmlVi": "<pre>/bin/bash\n/bin/zsh</pre><p><code>grep '^/' s.txt</code> chỉ giữ các dòng bắt đầu bằng <code>/</code>, nên bỏ qua dòng chú thích <code># danh sach /bin/cu</code> (vì <code>/</code> không ở đầu dòng) và dòng trống, còn lại 3 dòng <code>/bin/bash</code>, <code>/bin/zsh</code>, <code>/bin/sh</code>. Sau đó <code>head -n 2</code> cắt lấy đúng 2 dòng đầu là <code>/bin/bash</code> và <code>/bin/zsh</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre># danh sach /bin/cu\n/bin/bash</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>/bin/bash\n/bin/zsh\n/bin/sh</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre># danh sach /bin/cu</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>/bin/bash\n/bin/zsh</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The anchor ^ requires / at the start of the line. The comment and blank line drop out, and head keeps the first two matching paths.</p><p><i>VI: <code>grep '^/' s.txt</code> chỉ giữ các dòng bắt đầu bằng <code>/</code>, nên bỏ qua dòng chú thích <code># danh sach /bin/cu</code> (vì <code>/</code> không ở đầu dòng) và dòng trống, còn lại 3 dòng <code>/bin/bash</code>, <code>/bin/zsh</code>, <code>/bin/sh</code>. Sau đó <code>head -n 2</code> cắt lấy đúng 2 dòng đầu là <code>/bin/bash</code> và <code>/bin/zsh</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.3 Append shell history settings to bashrc",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "shopt",
+        "redirection",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You are setting up a terminal environment to manage your personal <b>photo folder</b>. The current directory already has a <code>bashrc</code> file with two initial configuration lines. You need to add the shell history configuration from the lesson <b>without erasing</b> the existing lines.</p><p>Requirements:</p><ul><li>Append the exact 4 lines below to the end of <code>bashrc</code>:<pre>HISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize</pre></li><li>Reminder: use <code>&gt;&gt;</code> (such as <code>cat &gt;&gt; bashrc &lt;&lt;'EOF'</code>) to append; a single <code>&gt;</code> will overwrite and erase the existing lines.</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn đang thiết lập môi trường terminal để quản lý <b>thư mục ảnh</b> cá nhân. Thư mục hiện tại đã có sẵn tệp <code>bashrc</code> chứa hai dòng cấu hình ban đầu của thư mục ảnh. Bạn cần bổ sung cấu hình lưu lịch sử lệnh (history) như trong bài học mà <b>không làm mất</b> nội dung cũ.</p><p>Yêu cầu:</p><ul><li>Nối thêm (append) đúng 4 dòng sau vào cuối tệp <code>bashrc</code>:<pre>HISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize</pre></li><li>Nhắc lại: dùng <code>&gt;&gt;</code> (như <code>cat &gt;&gt; bashrc &lt;&lt;'EOF'</code>) để nối vào cuối tệp; dùng một dấu <code>&gt;</code> sẽ ghi đè mất các dòng cũ.</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect bashrc, then use cat >> bashrc <<'EOF' and finish with EOF alone.|||Kiểm tra nội dung hiện có bằng `cat bashrc` trước, rồi dùng `cat >> bashrc <<'EOF'` để gõ thêm 4 dòng và kết thúc bằng một dòng chỉ có `EOF`.",
+        "Check that the original two lines precede the four new ones.|||Sau khi chạy xong, gõ `cat bashrc` để chắc chắn tệp có đủ 6 dòng: 2 dòng cũ ở trên và 4 dòng mới ở dưới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-03-append-shell-history-settings-to-bas.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > bashrc <<'EOF'\n# Cau hinh mac dinh cho thu muc anh\nPHOTOS_DIR=\"anh-goc\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-03-append-shell-history-settings-to-bas.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f bashrc ]; then\n  echo \"Không tìm thấy tệp bashrc.\"\n  exit 1\nfi\nif ! grep -Fxq '# Cau hinh mac dinh cho thu muc anh' bashrc || ! grep -Fxq 'PHOTOS_DIR=\"anh-goc\"' bashrc; then\n  echo \"Nội dung cấu hình cũ trong tệp bashrc đã bị mất hoặc bị sửa.\"\n  loi=1\nfi\nif ! grep -Fxq 'HISTSIZE=100000' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập HISTSIZE trong bashrc.\"\n  loi=1\nfi\nif ! grep -Fxq 'HISTFILESIZE=200000' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập HISTFILESIZE trong bashrc.\"\n  loi=1\nfi\nif ! grep -Fxq 'HISTCONTROL=ignoreboth:erasedups' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập HISTCONTROL trong bashrc.\"\n  loi=1\nfi\nif ! grep -Fxq 'shopt -s histappend cmdhist checkwinsize' bashrc; then\n  echo \"Thiếu hoặc sai dòng thiết lập shopt trong bashrc.\"\n  loi=1\nfi\ndong1=$(head -n 1 bashrc)\nif [ \"$loi\" -eq 0 ] && [ \"$dong1\" != '# Cau hinh mac dinh cho thu muc anh' ]; then\n  echo \"Các dòng mới cần được nối vào cuối tệp, giữ nguyên các dòng cũ ở đầu tệp.\"\n  loi=1\nfi\nso_dong=$(wc -l < bashrc | tr -d ' ')\nif [ \"$loi\" -eq 0 ] && [ \"$so_dong\" -ne 6 ]; then\n  echo \"Số dòng trong bashrc chưa đúng (cần đúng 6 dòng, hiện có $so_dong dòng).\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng >> cùng khối văn bản <<'EOF' để nối 4 dòng vào cuối tệp mà giữ nguyên nội dung cũ\ncat >> bashrc <<'EOF'\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Appending preserves the existing settings. Quoting the heredoc delimiter prevents expansion. A single &gt; would erase old lines.</p><pre>cat &gt;&gt; bashrc &lt;&lt;'EOF'\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>&gt;&gt;</code> mở tệp ở chế độ nối tiếp nên giữ lại nguyên vẹn 2 dòng cấu hình cũ ở đầu tệp <code>bashrc</code>, còn <code>&lt;&lt;'EOF'</code> giúp ghi nhiều dòng mà không bị shell diễn giải ký tự đặc biệt. Lỗi thường gặp nhất của người mới là gõ nhầm <code>&gt;</code> thay vì <code>&gt;&gt;</code>, làm xoá sạch cấu hình cũ.</p><pre># Dùng &gt;&gt; cùng khối văn bản &lt;&lt;'EOF' để nối 4 dòng vào cuối tệp mà giữ nguyên nội dung cũ\ncat &gt;&gt; bashrc &lt;&lt;'EOF'\nHISTSIZE=100000\nHISTFILESIZE=200000\nHISTCONTROL=ignoreboth:erasedups\nshopt -s histappend cmdhist checkwinsize\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.3 Convert text to uppercase portably across macOS and Linux",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "tr",
+        "bash",
+        "cat",
+        "head"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The system exported an <b>order log</b> file <code>ma-don.txt</code> containing 5 lowercase order IDs. A teammate used <code>${x^^}</code> (a bash 4+ feature), which immediately fails with <code>bad substitution</code> on macOS <code>/bin/bash</code> 3.2. Process the file using the portable approach from the lesson.</p><p>Requirements:</p><ul><li>Read <code>ma-don.txt</code> and convert all lowercase letters to UPPERCASE using <code>tr '[:lower:]' '[:upper:]'</code>.</li><li>Keep only the <b>first 3 lines</b> using <code>head -n 3</code> (similar to <code>head -2</code> in the lesson).</li><li>Connect the commands with pipes <code>|</code> and add <code>&gt; top3-hoa.txt</code> at the end to save the result in <code>top3-hoa.txt</code>.</li></ul><p>Example of the first line in <code>top3-hoa.txt</code>:</p><pre>ORD-2026-001</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xuất ra một tệp <b>log đơn hàng</b> <code>ma-don.txt</code> chứa 5 mã đơn viết chữ thường. Một đồng nghiệp từng dùng <code>${x^^}</code> (tính năng của bash 4+) nhưng lệnh đó hỏng ngay với lỗi <code>bad substitution</code> khi chạy trên <code>/bin/bash</code> 3.2 của macOS. Bạn cần xử lý tệp theo cách khả chuyển chạy được trên cả Mac và Linux.</p><p>Yêu cầu:</p><ul><li>Đọc tệp <code>ma-don.txt</code> và đổi toàn bộ chữ thường sang CHỮ HOA bằng <code>tr '[:lower:]' '[:upper:]'</code>.</li><li>Chỉ lấy đúng <b>3 dòng đầu tiên</b> bằng <code>head -n 3</code> (tương tự <code>head -2</code> trong bài học).</li><li>Ghép các lệnh qua dấu ống dẫn <code>|</code> và thêm <code>&gt; top3-hoa.txt</code> ở cuối để ghi kết quả vào tệp <code>top3-hoa.txt</code>.</li></ul><p>Ví dụ dòng đầu tiên trong <code>top3-hoa.txt</code>:</p><pre>ORD-2026-001</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Pipe ma-don.txt through tr '[:lower:]' '[:upper:]' and head -n 3.|||Dùng ống dẫn `|` để đưa đầu ra của `cat ma-don.txt` qua `tr '[:lower:]' '[:upper:]'`, rồi qua `head -n 3`.",
+        "Save the pipeline output to top3-hoa.txt.|||Cấu trúc hoàn chỉnh có dạng `cat ma-don.txt | tr '[:lower:]' '[:upper:]' | head -n 3 > top3-hoa.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-03-convert-text-to-uppercase-portably-a.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > ma-don.txt <<'EOF'\nord-2026-001\nord-2026-002\nord-2026-003\nord-2026-004\nord-2026-005\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-03-convert-text-to-uppercase-portably-a.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f top3-hoa.txt ]; then\n  echo \"Thiếu tệp top3-hoa.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nso_dong=$(wc -l < top3-hoa.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp top3-hoa.txt cần có đúng 3 dòng (hiện có $so_dong dòng).\"\n  exit 1\nfi\nif LC_ALL=C grep -q '[a-z]' top3-hoa.txt; then\n  echo \"Tệp top3-hoa.txt vẫn còn chữ thường, chưa đổi hết sang chữ hoa.\"\n  exit 1\nfi\nmong_doi=$(printf 'ORD-2026-001\\nORD-2026-002\\nORD-2026-003\\n')\nthuc_te=$(cat top3-hoa.txt)\nif [ \"$thuc_te\" != \"$mong_doi\" ]; then\n  echo \"Nội dung top3-hoa.txt chưa khớp 3 mã đơn hàng đầu tiên viết hoa.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng tr để đổi chữ hoa khả chuyển trên cả bash 3.2 (Mac) và bash 5 (Linux), rồi cắt 3 dòng đầu\ncat ma-don.txt | tr '[:lower:]' '[:upper:]' | head -n 3 > top3-hoa.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>POSIX character classes work on both BSD and GNU tools. head limits the output to three lines. Reversing the classes converts to lowercase.</p><pre>cat ma-don.txt | tr '[:lower:]' '[:upper:]' | head -n 3 &gt; top3-hoa.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>tr '[:lower:]' '[:upper:]'</code> hoạt động giống nhau trên cả công cụ BSD của macOS và GNU của Linux, không phụ thuộc phiên bản bash như <code>${x^^}</code>. Nối thêm <code>| head -n 3</code> cắt đúng 3 dòng đầu trước khi ghi vào <code>top3-hoa.txt</code>. Lỗi thường gặp là quên bước <code>head -n 3</code> nên ghi thừa cả 5 dòng, hoặc đổi ngược thứ tự lớp chữ trong <code>tr</code>.</p><pre># Dùng tr để đổi chữ hoa khả chuyển trên cả bash 3.2 (Mac) và bash 5 (Linux), rồi cắt 3 dòng đầu\ncat ma-don.txt | tr '[:lower:]' '[:upper:]' | head -n 3 &gt; top3-hoa.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.3 Verify CLI tool readiness on your machine",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "bash",
+        "command",
+        "grep",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Just like the readiness check on a <b>web server</b> or minimal Ubuntu container in the lesson, record which <code>bash</code> comes first in <code>PATH</code> and check whether <code>grep</code> and a nonexistent command <code>cong-cu-chua-cai</code> are available.</p><p>Requirements: Create <code>kiem-tra.txt</code> with exactly <b>3 lines</b> in this order:</p><ol><li>Line 1: run <code>command -v bash &gt; kiem-tra.txt</code> to record the first <code>bash</code> found in <code>PATH</code>.</li><li>Line 2: check grep. Write ok grep if available or MISSING grep if missing.</li><li>Line 3: run the same pattern as step 2, replacing <code>grep</code> with <code>cong-cu-chua-cai</code>, still appending to <code>kiem-tra.txt</code> with <code>&gt;&gt;</code>.</li></ol><p>Example of the 3 lines in <code>kiem-tra.txt</code> (line 1 depends on your machine's <code>bash</code> path):</p><pre>/bin/bash\nok grep\nMISSING cong-cu-chua-cai</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Giống bước kiểm tra độ sẵn sàng trên một <b>máy chủ web</b> hay container Ubuntu tối giản trong bài học, bạn cần ghi lại đường dẫn của <code>bash</code> đang đứng đầu trong <code>PATH</code>, đồng thời kiểm tra xem <code>grep</code> và lệnh giả định <code>cong-cu-chua-cai</code> có sẵn trên máy hay không.</p><p>Yêu cầu: Tạo tệp <code>kiem-tra.txt</code> gồm đúng <b>3 dòng</b> theo đúng thứ tự:</p><ol><li>Dòng 1: dùng <code>command -v bash &gt; kiem-tra.txt</code> để ghi đường dẫn của <code>bash</code> đầu tiên trong <code>PATH</code>.</li><li>Dòng 2: kiểm tra grep. Ghi ok grep nếu có hoặc MISSING grep nếu thiếu.</li><li>Dòng 3: chạy tương tự bước 2 nhưng thay <code>grep</code> bằng <code>cong-cu-chua-cai</code>, vẫn nối vào <code>kiem-tra.txt</code> bằng <code>&gt;&gt;</code>.</li></ol><p>Ví dụ 3 dòng trong <code>kiem-tra.txt</code> (dòng 1 tuỳ đường dẫn <code>bash</code> trên máy bạn):</p><pre>/bin/bash\nok grep\nMISSING cong-cu-chua-cai</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Create kiem-tra.txt with > and append the next two results with >>.|||Bước 1 dùng `>` để tạo mới `kiem-tra.txt`, còn bước 2 và bước 3 đều phải dùng `>>` để không ghi đè dòng trước.",
+        "Redirect both echo branches individually.|||Hãy đặt `>> kiem-tra.txt` sau cả lệnh `echo \"ok ...\"` lẫn `echo \"MISSING ...\"`; nếu chỉ đặt ở cuối dòng thì dòng `ok grep` sẽ in ra màn hình thay vì vào tệp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-03-verify-cli-tool-readiness-on-your-ma.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Không cần tạo tệp dữ liệu mẫu; lệnh kiểm tra trực tiếp công cụ trên máy hiện tại.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-03-verify-cli-tool-readiness-on-your-ma.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f kiem-tra.txt ]; then\n  echo \"Thiếu tệp kiem-tra.txt trong thư mục hiện tại.\"\n  exit 1\nfi\nso_dong=$(wc -l < kiem-tra.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 3 ]; then\n  echo \"Tệp kiem-tra.txt cần có đúng 3 dòng (hiện có $so_dong dòng).\"\n  loi=1\nfi\ndong1=$(sed -n '1p' kiem-tra.txt)\ndong2=$(sed -n '2p' kiem-tra.txt)\ndong3=$(sed -n '3p' kiem-tra.txt)\nbash_path=$(command -v bash)\nif [ \"$dong1\" != \"$bash_path\" ]; then\n  echo \"Dòng 1 chưa phải là đường dẫn bash đầu tiên trong PATH của máy hiện tại.\"\n  loi=1\nfi\nif [ \"$dong2\" != \"ok grep\" ]; then\n  echo \"Dòng 2 chưa đúng định dạng kết quả kiểm tra lệnh grep.\"\n  loi=1\nfi\nif [ \"$dong3\" != \"MISSING cong-cu-chua-cai\" ]; then\n  echo \"Dòng 3 chưa đúng định dạng kết quả kiểm tra lệnh cong-cu-chua-cai.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dòng 1: ghi đường dẫn bash đầu tiên trong PATH\ncommand -v bash > kiem-tra.txt\n# Dòng 2 và 3: kiểm tra công cụ có sẵn hay không và nối kết quả vào tệp bằng >>\ncommand -v grep >/dev/null && echo \"ok grep\" >> kiem-tra.txt || echo \"MISSING grep\" >> kiem-tra.txt\ncommand -v cong-cu-chua-cai >/dev/null && echo \"ok cong-cu-chua-cai\" >> kiem-tra.txt || echo \"MISSING cong-cu-chua-cai\" >> kiem-tra.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>command -v checks PATH. /dev/null hides the path. &amp;&amp; handles success and || handles failure. Redirection on the last echo alone misses successful lookups.</p><pre>command -v bash &gt; kiem-tra.txt\ncommand -v grep &gt;/dev/null &amp;&amp; echo \"ok grep\" &gt;&gt; kiem-tra.txt || echo \"MISSING grep\" &gt;&gt; kiem-tra.txt\ncommand -v cong-cu-chua-cai &gt;/dev/null &amp;&amp; echo \"ok cong-cu-chua-cai\" &gt;&gt; kiem-tra.txt || echo \"MISSING cong-cu-chua-cai\" &gt;&gt; kiem-tra.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>command -v</code> tìm lệnh trong <code>PATH</code> và trả về mã thoát thành công khi thấy, thất bại khi không thấy. Kết hợp <code>&gt;/dev/null</code> để ẩn đường dẫn thô, <code>&amp;&amp;</code> chạy nhánh khi có lệnh và <code>||</code> chạy nhánh khi thiếu lệnh. Lỗi rất hay gặp là chỉ đặt <code>&gt;&gt; kiem-tra.txt</code> ở cuối cả dòng — khi đó dấu <code>&gt;&gt;</code> chỉ gắn vào lệnh <code>echo</code> phía sau <code>||</code>, làm nhánh <code>ok grep</code> in ra màn hình mà không vào tệp.</p><pre># Dòng 1: ghi đường dẫn bash đầu tiên trong PATH\ncommand -v bash &gt; kiem-tra.txt\n# Dòng 2 và 3: kiểm tra công cụ có sẵn hay không và nối kết quả vào tệp bằng &gt;&gt;\ncommand -v grep &gt;/dev/null &amp;&amp; echo \"ok grep\" &gt;&gt; kiem-tra.txt || echo \"MISSING grep\" &gt;&gt; kiem-tra.txt\ncommand -v cong-cu-chua-cai &gt;/dev/null &amp;&amp; echo \"ok cong-cu-chua-cai\" &gt;&gt; kiem-tra.txt || echo \"MISSING cong-cu-chua-cai\" &gt;&gt; kiem-tra.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.3 Hash marks and comments",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "echo",
+        "tr",
+        "pipelines",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo \"ubuntu 24.04\" | tr '[:lower:]' '[:upper:]' # doi chu hoa\necho \"lab #1\" # ky tu # trong ngoac kep</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo \"ubuntu 24.04\" | tr '[:lower:]' '[:upper:]' # doi chu hoa\necho \"lab #1\" # ky tu # trong ngoac kep</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.3 Hash marks and comments\n\nAnswer in the answer panel (no code needed).\n\n1. What does the following snippet print when run in bash?Đoạn lệnh sau chạy trong bash sẽ in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nUBUNTU 24.04\nlab #1\n\ntr converts lowercase letters to uppercase. An unquoted comment starts at # after a space, while the quoted # remains part of the text.\n\nTrong bash, `#` đứng ngoài dấu ngoặc (và sau khoảng trắng) luôn bắt đầu phần chú thích nên bị bỏ qua — khác với `zsh` tương tác mặc định khi chưa bật `interactivecomments`. Dòng 1 đổi `ubuntu 24.04` thành `UBUNTU 24.04` qua `tr`. Dòng 2 giữ nguyên `#1` vì nằm bên trong dấu ngoặc kép `\"lab #1\"`, và chỉ bỏ phần chú thích phía sau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>UBUNTU 24.04\nlab #1</pre><p>tr converts lowercase letters to uppercase. An unquoted comment starts at # after a space, while the quoted # remains part of the text.</p>",
+      "solutionExplanationHtmlVi": "<pre>UBUNTU 24.04\nlab #1</pre><p>Trong bash, <code>#</code> đứng ngoài dấu ngoặc (và sau khoảng trắng) luôn bắt đầu phần chú thích nên bị bỏ qua — khác với <code>zsh</code> tương tác mặc định khi chưa bật <code>interactivecomments</code>. Dòng 1 đổi <code>ubuntu 24.04</code> thành <code>UBUNTU 24.04</code> qua <code>tr</code>. Dòng 2 giữ nguyên <code>#1</code> vì nằm bên trong dấu ngoặc kép <code>\"lab #1\"</code>, và chỉ bỏ phần chú thích phía sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What does the following snippet print when run in bash?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau chạy trong bash sẽ in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>UBUNTU 24.04 # DOI CHU HOA\nlab #1 # ky tu # trong ngoac kep</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>UBUNTU 24.04\nlab</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>ubuntu 24.04\nLAB #1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>UBUNTU 24.04\nlab #1</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>tr converts lowercase letters to uppercase. An unquoted comment starts at # after a space, while the quoted # remains part of the text.</p><p><i>VI: Trong bash, <code>#</code> đứng ngoài dấu ngoặc (và sau khoảng trắng) luôn bắt đầu phần chú thích nên bị bỏ qua — khác với <code>zsh</code> tương tác mặc định khi chưa bật <code>interactivecomments</code>. Dòng 1 đổi <code>ubuntu 24.04</code> thành <code>UBUNTU 24.04</code> qua <code>tr</code>. Dòng 2 giữ nguyên <code>#1</code> vì nằm bên trong dấu ngoặc kép <code>\"lab #1\"</code>, và chỉ bỏ phần chú thích phía sau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.3 Prepare a cross-platform lab kit for LabFlow",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "cat",
+        "head",
+        "bash"
+      ],
+      "prerequisites": [
+        "lnx-0-3-cai-dat"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The <b>LabFlow</b> team includes developers on Windows (WSL2) and macOS (<code>/bin/bash</code> 3.2), while production runs Ubuntu 24.04 (paired with a Docker container sharing a host folder via <code>-v</code>). The current directory has two files from a teammate:</p><ul><li><code>server-os-release.txt</code>: a copy of the server's <code>/etc/os-release</code>.</li><li><code>win-deploy.sh</code>: a deploy script edited on Windows with two classic Lesson 0.3 bugs: line 1 hardcodes <code>#!/bin/bash</code> (which always hits bash 3.2 on macOS), and lines end with <code>\\r\\n</code> (CRLF), causing <code>$'\\r': command not found</code> on Linux.</li></ul><p>Requirements: Run a sequence of commands to build the <code>lab</code> workspace with these 4 parts:</p><ol><li>Create the nested directory <code>lab/chia-se</code> (the folder to bind-mount into a container with <code>-v</code>) using <code>mkdir -p</code>.</li><li>Create the WSL config file <code>lab/wsl.conf</code> enabling <code>systemd</code> with these exact 2 lines:<pre>[boot]\nsystemd=true</pre></li><li>Extract the first 2 lines (<code>PRETTY_NAME</code> and <code>NAME</code>) from <code>server-os-release.txt</code> into <code>lab/chia-se/he-dieu-hanh.txt</code>.</li><li>Create a clean <code>lab/chia-se/deploy.sh</code> from <code>win-deploy.sh</code>:<ul><li>Line 1 must be <code>#!/usr/bin/env bash</code> (picks the first <code>bash</code> in <code>PATH</code>).</li><li>Lines 2 onward must keep the body of <code>win-deploy.sh</code> with <code>\\r</code> removed (CRLF to LF). Since <code>tail</code> and <code>tr -d</code> are not taught yet, copy this snippet and append it with <code>&gt;&gt;</code>:<pre>tail -n +2 win-deploy.sh | tr -d '\\r'</pre></li></ul></li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm <b>LabFlow</b> có người dùng Windows (WSL2), người dùng macOS (<code>/bin/bash</code> 3.2), còn máy chủ chạy Ubuntu 24.04 (dùng kèm container Docker gắn thư mục chia sẻ qua cờ <code>-v</code>). Trong thư mục hiện tại có sẵn 2 tệp đồng nghiệp gửi sang:</p><ul><li><code>server-os-release.txt</code>: bản sao <code>/etc/os-release</code> của máy chủ.</li><li><code>win-deploy.sh</code>: script triển khai soạn trên Windows nên mắc 2 lỗi kinh điển của bài 0.3: dòng đầu ghi cứng <code>#!/bin/bash</code> (trên Mac luôn chạy bash 3.2) và cuối mỗi dòng dính ký tự <code>\\r</code> (CRLF) khiến Linux báo lỗi <code>$'\\r': command not found</code>.</li></ul><p>Yêu cầu: Gõ một chuỗi lệnh để chuẩn bị trọn bộ thư mục <code>lab</code> gồm đúng 4 phần sau:</p><ol><li>Tạo thư mục lồng nhau <code>lab/chia-se</code> (thư mục chia sẻ sẽ gắn vào container bằng <code>-v</code>) bằng <code>mkdir -p</code>.</li><li>Tạo tệp cấu hình WSL <code>lab/wsl.conf</code> bật <code>systemd</code> theo đúng định dạng trong bài học, gồm 2 dòng:<pre>[boot]\nsystemd=true</pre></li><li>Trích đúng 2 dòng đầu tiên (<code>PRETTY_NAME</code> và <code>NAME</code>) từ <code>server-os-release.txt</code> rồi lưu vào <code>lab/chia-se/he-dieu-hanh.txt</code>.</li><li>Tạo tệp <code>lab/chia-se/deploy.sh</code> sạch từ <code>win-deploy.sh</code>:<ul><li>Dòng 1 phải là <code>#!/usr/bin/env bash</code> (tìm <code>bash</code> mới trong <code>PATH</code>).</li><li>Từ dòng 2 trở đi lấy phần thân của <code>win-deploy.sh</code> nhưng đã xoá ký tự <code>\\r</code> (CRLF sang LF). Vì bài 0.3 chưa dạy <code>tail</code> và <code>tr -d</code>, bạn dùng nguyên đoạn sau rồi nối vào tệp bằng <code>&gt;&gt;</code>:<pre>tail -n +2 win-deploy.sh | tr -d '\\r'</pre></li></ul></li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Create lab/chia-se, write lab/wsl.conf with a heredoc and use head -n 2 on server-os-release.txt.|||Làm lần lượt từng bước: tạo thư mục `lab/chia-se` bằng `mkdir -p`, viết `lab/wsl.conf` bằng `cat > lab/wsl.conf <<'EOF'`, rồi lấy 2 dòng đầu `server-os-release.txt` bằng `head -n 2`.",
+        "Write the Bash shebang first, then append the output of tail -n +2 win-deploy.sh | tr -d '\\r'.|||Với `lab/chia-se/deploy.sh`, ghi dòng shebang bằng `echo '#!/usr/bin/env bash' > lab/chia-se/deploy.sh`, sau đó nối phần thân đã sạch `\\r` bằng `tail -n +2 win-deploy.sh | tr -d '\\r' >> lab/chia-se/deploy.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-03-prepare-a-cross-platform-lab-kit-for.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > server-os-release.txt <<'EOF'\nPRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nID=ubuntu\nEOF\n\nprintf '#!/bin/bash\\r\\necho \"LabFlow deploy start\"\\r\\nuname -srm\\r\\n' > win-deploy.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-03-prepare-a-cross-platform-lab-kit-for.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -d lab/chia-se ]; then\n  echo \"Thiếu thư mục lab/chia-se.\"\n  loi=1\nfi\n\nif [ ! -f lab/wsl.conf ]; then\n  echo \"Thiếu tệp lab/wsl.conf.\"\n  loi=1\nelse\n  so_cr_wsl=$(LC_ALL=C tr -cd '\\r' < lab/wsl.conf | wc -c | tr -d ' ')\n  mong_wsl=$(printf '[boot]\\nsystemd=true\\n')\n  thuc_wsl=$(cat lab/wsl.conf)\n  if [ \"$so_cr_wsl\" -ne 0 ]; then\n    echo \"Tệp lab/wsl.conf đang chứa ký tự xuống dòng Windows (CRLF).\"\n    loi=1\n  elif [ \"$thuc_wsl\" != \"$mong_wsl\" ]; then\n    echo \"Nội dung lab/wsl.conf chưa đúng cấu hình bật systemd cho WSL.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f lab/chia-se/he-dieu-hanh.txt ]; then\n  echo \"Thiếu tệp lab/chia-se/he-dieu-hanh.txt.\"\n  loi=1\nelse\n  mong_os=$(head -n 2 server-os-release.txt)\n  thuc_os=$(cat lab/chia-se/he-dieu-hanh.txt)\n  so_dong_os=$(wc -l < lab/chia-se/he-dieu-hanh.txt | tr -d ' ')\n  if [ \"$so_dong_os\" -ne 2 ] || [ \"$thuc_os\" != \"$mong_os\" ]; then\n    echo \"Tệp lab/chia-se/he-dieu-hanh.txt chưa khớp đúng 2 dòng đầu của server-os-release.txt.\"\n    loi=1\n  fi\nfi\n\nif [ ! -f lab/chia-se/deploy.sh ]; then\n  echo \"Thiếu tệp lab/chia-se/deploy.sh.\"\n  loi=1\nelse\n  so_cr=$(LC_ALL=C tr -cd '\\r' < lab/chia-se/deploy.sh | wc -c | tr -d ' ')\n  if [ \"$so_cr\" -ne 0 ]; then\n    echo \"Tệp lab/chia-se/deploy.sh vẫn còn ký tự xuống dòng Windows (CRLF).\"\n    loi=1\n  fi\n  dong1=$(head -n 1 lab/chia-se/deploy.sh | LC_ALL=C tr -d '\\r')\n  if [ \"$dong1\" != '#!/usr/bin/env bash' ]; then\n    echo \"Dòng shebang đầu tiên của lab/chia-se/deploy.sh chưa dùng dạng tìm bash theo PATH.\"\n    loi=1\n  fi\n  mong_than=$(tail -n +2 win-deploy.sh | LC_ALL=C tr -d '\\r')\n  thuc_than=$(tail -n +2 lab/chia-se/deploy.sh | LC_ALL=C tr -d '\\r')\n  if [ \"$thuc_than\" != \"$mong_than\" ]; then\n    echo \"Phần thân từ dòng 2 trở đi của lab/chia-se/deploy.sh chưa khớp win-deploy.sh.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Tạo thư mục lồng nhau lab/chia-se\nmkdir -p lab/chia-se\n\n# 2. Tạo cấu hình bật systemd cho WSL2\ncat > lab/wsl.conf <<'EOF'\n[boot]\nsystemd=true\nEOF\n\n# 3. Trích 2 dòng đầu của os-release máy chủ\nhead -n 2 server-os-release.txt > lab/chia-se/he-dieu-hanh.txt\n\n# 4. Đổi shebang sang #!/usr/bin/env bash và xoá ký tự \\r (CRLF -> LF)\necho '#!/usr/bin/env bash' > lab/chia-se/deploy.sh\ntail -n +2 win-deploy.sh | tr -d '\\r' >> lab/chia-se/deploy.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>mkdir -p creates parents, wsl.conf enables systemd and head extracts distribution details. The env shebang locates Bash across platforms. Removing carriage returns prevents Windows endings from breaking the script.</p><pre>mkdir -p lab/chia-se\n\ncat &gt; lab/wsl.conf &lt;&lt;'EOF'\n[boot]\nsystemd=true\nEOF\n\nhead -n 2 server-os-release.txt &gt; lab/chia-se/he-dieu-hanh.txt\n\necho '#!/usr/bin/env bash' &gt; lab/chia-se/deploy.sh\ntail -n +2 win-deploy.sh | tr -d '\\r' &gt;&gt; lab/chia-se/deploy.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Chuỗi lệnh trên giải quyết đồng thời bốn việc thực tế khi làm việc đa nền tảng: <code>mkdir -p</code> tạo cả thư mục cha lẫn con; <code>wsl.conf</code> bật <code>systemd</code> cho bản WSL; <code>head -n 2</code> lấy tên bản phân phối từ <code>os-release</code>; và đổi shebang thành <code>#!/usr/bin/env bash</code> kèm <code>tr -d '\\r'</code> để script chạy sạch trên cả Mac (Homebrew bash) lẫn Linux. Lỗi kinh điển khi chép script từ Windows là quên loại bỏ <code>\\r</code>, nhìn bằng <code>cat</code> rất giống bình thường nhưng chạy trên Linux sẽ báo <code>$'\\r': command not found</code>.</p><pre># 1. Tạo thư mục lồng nhau lab/chia-se\nmkdir -p lab/chia-se\n\n# 2. Tạo cấu hình bật systemd cho WSL2\ncat &gt; lab/wsl.conf &lt;&lt;'EOF'\n[boot]\nsystemd=true\nEOF\n\n# 3. Trích 2 dòng đầu của os-release máy chủ\nhead -n 2 server-os-release.txt &gt; lab/chia-se/he-dieu-hanh.txt\n\n# 4. Đổi shebang sang #!/usr/bin/env bash và xoá ký tự \\r (CRLF -&gt; LF)\necho '#!/usr/bin/env bash' &gt; lab/chia-se/deploy.sh\ntail -n +2 win-deploy.sh | tr -d '\\r' &gt;&gt; lab/chia-se/deploy.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-4-2-chmod-chown-umask",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-4-2-chmod-chown-umask"
+  },
+  "exercises": [
+    {
+      "title": "Linux 4.2 Masking file and directory modes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "umask",
+        "touch",
+        "mkdir",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>umask 033\ntouch bao-cao.txt\nmkdir thu-muc\nls -ld bao-cao.txt thu-muc | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>umask 033\ntouch bao-cao.txt\nmkdir thu-muc\nls -ld bao-cao.txt thu-muc | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.2 Masking file and directory modes\n\nAnswer in the answer panel (no code needed).\n\n1. The following commands set umask 033 and create one file and one directory. What is the output?Đoạn lệnh sau đặt umask 033 rồi tạo một tệp và một thư mục. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n-rw-r--r-- bao-cao.txt\ndrwxr--r-- thu-muc\n\nThe mask removes write and execute permission from group and others. Files start without execute bits, while the directory retains owner traversal.\n\n`umask` là mặt nạ gỡ bit, không phải phép trừ số học. Mặt nạ `033` (`----wx-wx`) gỡ `w` và `x` khỏi nhóm và người khác: với tệp khởi tạo `666` (`rw-rw-rw-`) vốn không có `x`, chỉ có bit `w` bị gỡ nên ra `644` (`-rw-r--r--`); với thư mục `777`, cả `w` và `x` bị gỡ nên ra `744` (`drwxr--r--`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>-rw-r--r-- bao-cao.txt\ndrwxr--r-- thu-muc</pre><p>The mask removes write and execute permission from group and others. Files start without execute bits, while the directory retains owner traversal.</p>",
+      "solutionExplanationHtmlVi": "<pre>-rw-r--r-- bao-cao.txt\ndrwxr--r-- thu-muc</pre><p><code>umask</code> là mặt nạ gỡ bit, không phải phép trừ số học. Mặt nạ <code>033</code> (<code>----wx-wx</code>) gỡ <code>w</code> và <code>x</code> khỏi nhóm và người khác: với tệp khởi tạo <code>666</code> (<code>rw-rw-rw-</code>) vốn không có <code>x</code>, chỉ có bit <code>w</code> bị gỡ nên ra <code>644</code> (<code>-rw-r--r--</code>); với thư mục <code>777</code>, cả <code>w</code> và <code>x</code> bị gỡ nên ra <code>744</code> (<code>drwxr--r--</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following commands set <code>umask 033</code> and create one file and one directory. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau đặt <code>umask 033</code> rồi tạo một tệp và một thư mục. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>-rw--wx-wx bao-cao.txt\ndrwxr--r-- thu-muc</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>-----wx-wx bao-cao.txt\nd----wx-wx thu-muc</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>-rw-r--r-- bao-cao.txt\ndrwxr--r-- thu-muc</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>-rw-r--r-- bao-cao.txt\ndrwxr-xr-x thu-muc</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The mask removes write and execute permission from group and others. Files start without execute bits, while the directory retains owner traversal.</p><p><i>VI: <code>umask</code> là mặt nạ gỡ bit, không phải phép trừ số học. Mặt nạ <code>033</code> (<code>----wx-wx</code>) gỡ <code>w</code> và <code>x</code> khỏi nhóm và người khác: với tệp khởi tạo <code>666</code> (<code>rw-rw-rw-</code>) vốn không có <code>x</code>, chỉ có bit <code>w</code> bị gỡ nên ra <code>644</code> (<code>-rw-r--r--</code>); với thư mục <code>777</code>, cả <code>w</code> và <code>x</code> bị gỡ nên ra <code>744</code> (<code>drwxr--r--</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.2 Lock down SSH private key permissions",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "chmod",
+        "file permissions",
+        "Bash",
+        "shell commands"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>You just copied a test SSH key set for the web server into <code>ssh_mau/</code>. Current permissions are:</p><ul><li><code>ssh_mau/</code> is <code>700</code> (already correct)</li><li><code>ssh_mau/id_ed25519</code> (private key) is <code>644</code> — too open, SSH will ignore it</li><li><code>ssh_mau/authorized_keys</code> is <code>664</code> — too open</li><li><code>ssh_mau/id_ed25519.pub</code> (public key) is <code>644</code> (already correct)</li></ul><p>Use <b>one octal <code>chmod</code> command</b> to set both <code>ssh_mau/id_ed25519</code> and <code>ssh_mau/authorized_keys</code> to <code>600</code>, leaving <code>ssh_mau/</code> and <code>ssh_mau/id_ed25519.pub</code> unchanged.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bạn vừa chép bộ khóa SSH dùng thử của máy chủ web vào thư mục <code>ssh_mau/</code>. Hiện tại quyền các tệp bên trong như sau:</p><ul><li><code>ssh_mau/</code> đang là <code>700</code> (đã đúng)</li><li><code>ssh_mau/id_ed25519</code> (khóa riêng tư) đang là <code>644</code> — quá mở, SSH sẽ từ chối sử dụng</li><li><code>ssh_mau/authorized_keys</code> đang là <code>664</code> — quá mở</li><li><code>ssh_mau/id_ed25519.pub</code> (khóa công khai) đang là <code>644</code> (đã đúng)</li></ul><p>Hãy dùng <b>một lệnh <code>chmod</code> ở dạng hệ tám (octal)</b> để đặt quyền <code>600</code> cho hai tệp <code>ssh_mau/id_ed25519</code> và <code>ssh_mau/authorized_keys</code>, giữ nguyên quyền của <code>ssh_mau/</code> và <code>ssh_mau/id_ed25519.pub</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "chmod accepts multiple paths in one command.|||Lệnh `chmod` có thể nhận nhiều đường dẫn tệp cùng lúc trên một dòng.",
+        "Name the two files explicitly so the wildcard does not change the public file.|||Tránh dùng `ssh_mau/*` vì dấu sao sẽ khớp cả khóa công khai `id_ed25519.pub`. Hãy nêu rõ hai tệp cần đặt `600`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-42-lock-down-ssh-private-key-permission.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p ssh_mau\nprintf '%s\\n' 'KHOA RIENG GIA DE TAP' > ssh_mau/id_ed25519\nprintf '%s\\n' 'ssh-ed25519 KHOA-CONG-KHAI-GIA-DE-TAP labflow@web' > ssh_mau/id_ed25519.pub\nprintf '%s\\n' 'ssh-ed25519 KHOA-CONG-KHAI-GIA-DE-TAP deploy@labflow' > ssh_mau/authorized_keys\nchmod 700 ssh_mau\nchmod 644 ssh_mau/id_ed25519 ssh_mau/id_ed25519.pub\nchmod 664 ssh_mau/authorized_keys\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-42-lock-down-ssh-private-key-permission.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nmode_of() {\n  ls -ld \"$1\" | awk '{print substr($1, 1, 10)}'\n}\nerr=0\nfor p in ssh_mau ssh_mau/id_ed25519 ssh_mau/authorized_keys ssh_mau/id_ed25519.pub; do\n  if [ ! -e \"$p\" ]; then\n    echo \"Thiếu tệp hoặc thư mục $p.\"\n    err=1\n  fi\ndone\nif [ \"$err\" -eq 0 ]; then\n  [ \"$(mode_of ssh_mau)\" = \"drwx------\" ] || { echo \"Quyền thư mục ssh_mau đã bị thay đổi, cần giữ nguyên quyền chỉ chủ sở hữu truy cập.\"; err=1; }\n  [ \"$(mode_of ssh_mau/id_ed25519)\" = \"-rw-------\" ] || { echo \"Khóa riêng ssh_mau/id_ed25519 chưa được khóa về quyền chỉ chủ sở hữu đọc và ghi.\"; err=1; }\n  [ \"$(mode_of ssh_mau/authorized_keys)\" = \"-rw-------\" ] || { echo \"Tệp ssh_mau/authorized_keys chưa được khóa về quyền chỉ chủ sở hữu đọc và ghi.\"; err=1; }\n  [ \"$(mode_of ssh_mau/id_ed25519.pub)\" = \"-rw-r--r--\" ] || { echo \"Khóa công khai ssh_mau/id_ed25519.pub đã bị đổi quyền ngoài ý muốn.\"; err=1; }\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng hệ tám 600 đặt tuyệt đối cả 9 bit cho đúng hai tệp nhạy cảm của SSH\nchmod 600 ssh_mau/id_ed25519 ssh_mau/authorized_keys\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An octal mode sets all nine ordinary permission bits. Mode 600 keeps read and write access for the owner while preserving the separate public file and directory.</p><pre>chmod 600 ssh_mau/id_ed25519 ssh_mau/authorized_keys</pre>",
+      "solutionExplanationHtmlVi": "<p>Dạng hệ tám (octal) đặt lại toàn bộ 9 bit quyền một cách tuyệt đối, không phụ thuộc quyền cũ, nên rất phù hợp cho khóa bí mật (<code>600</code> = <code>-rw-------</code>). Lỗi thường gặp là dùng <code>chmod 600 ssh_mau/*</code>, vô tình sửa luôn khóa công khai <code>id_ed25519.pub</code> vốn cần giữ ở <code>644</code>.</p><pre># Dùng hệ tám 600 đặt tuyệt đối cả 9 bit cho đúng hai tệp nhạy cảm của SSH\nchmod 600 ssh_mau/id_ed25519 ssh_mau/authorized_keys</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.2 Implicit and explicit chmod classes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "umask",
+        "touch",
+        "chmod",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>umask 077\ntouch a.sh b.sh\nchmod +x a.sh\nchmod a+x b.sh\nls -l a.sh b.sh | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>umask 077\ntouch a.sh b.sh\nchmod +x a.sh\nchmod a+x b.sh\nls -l a.sh b.sh | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.2 Implicit and explicit chmod classes\n\nAnswer in the answer panel (no code needed).\n\n1. With umask 077, how do chmod +x and chmod a+x behave on two newly created files?Khi umask đang là 077, hai lệnh chmod +x và chmod a+x tác động thế nào lên hai tệp mới tạo?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n-rwx------ a.sh\n-rwx--x--x b.sh\n\nWithout an explicit class, chmod respects the mask. Specifying all classes applies the execute bit to everyone.\n\nKhi bỏ trống chữ chỉ lớp (`+x`), `chmod` tuân theo `umask` hiện tại: vì `umask 077` che hết nhóm và người khác, `chmod +x a.sh` chỉ bật `x` cho chủ sở hữu (`-rwx------`). Ngược lại, `chmod a+x b.sh` nêu rõ lớp `a` nên bỏ qua `umask` và bật `x` cho cả ba lớp (`-rwx--x--x`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>-rwx------ a.sh\n-rwx--x--x b.sh</pre><p>Without an explicit class, chmod respects the mask. Specifying all classes applies the execute bit to everyone.</p>",
+      "solutionExplanationHtmlVi": "<pre>-rwx------ a.sh\n-rwx--x--x b.sh</pre><p>Khi bỏ trống chữ chỉ lớp (<code>+x</code>), <code>chmod</code> tuân theo <code>umask</code> hiện tại: vì <code>umask 077</code> che hết nhóm và người khác, <code>chmod +x a.sh</code> chỉ bật <code>x</code> cho chủ sở hữu (<code>-rwx------</code>). Ngược lại, <code>chmod a+x b.sh</code> nêu rõ lớp <code>a</code> nên bỏ qua <code>umask</code> và bật <code>x</code> cho cả ba lớp (<code>-rwx--x--x</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>With <code>umask 077</code>, how do <code>chmod +x</code> and <code>chmod a+x</code> behave on two newly created files?</p><p style=\"opacity:.75;font-size:.92em\"><i>Khi <code>umask</code> đang là <code>077</code>, hai lệnh <code>chmod +x</code> và <code>chmod a+x</code> tác động thế nào lên hai tệp mới tạo?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>-rwx--x--x a.sh\n-rwx--x--x b.sh</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>-rwxr-xr-x a.sh\n-rwxr-xr-x b.sh</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>-rwx------ a.sh\n-rwx------ b.sh</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>-rwx------ a.sh\n-rwx--x--x b.sh</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Without an explicit class, chmod respects the mask. Specifying all classes applies the execute bit to everyone.</p><p><i>VI: Khi bỏ trống chữ chỉ lớp (<code>+x</code>), <code>chmod</code> tuân theo <code>umask</code> hiện tại: vì <code>umask 077</code> che hết nhóm và người khác, <code>chmod +x a.sh</code> chỉ bật <code>x</code> cho chủ sở hữu (<code>-rwx------</code>). Ngược lại, <code>chmod a+x b.sh</code> nêu rõ lớp <code>a</code> nên bỏ qua <code>umask</code> và bật <code>x</code> cho cả ba lớp (<code>-rwx--x--x</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.2 Add owner execute symbolically without overwriting existing bits",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "chmod",
+        "globbing",
+        "file permissions",
+        "shell execution"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Inside <code>scripts/</code> for the LabFlow group project, three newly downloaded scripts lack the execute bit, and each has different sharing permissions:</p><ul><li><code>scripts/cleanup.sh</code>: currently <code>600</code> (owner only)</li><li><code>scripts/sync.sh</code>: currently <code>640</code> (group readable)</li><li><code>scripts/report.sh</code>: currently <code>644</code> (world readable)</li></ul><p>Use <b>one symbolic <code>chmod</code> command</b> to <b>add execute (<code>x</code>) for the owner only</b> on all three <code>.sh</code> files in <code>scripts/</code>, preserving all existing group and other permissions.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục <code>scripts/</code> của đồ án nhóm LabFlow có ba script mới tải về nên chưa có bit chạy, nhưng mỗi tệp lại có mức chia sẻ riêng:</p><ul><li><code>scripts/cleanup.sh</code>: đang là <code>600</code> (chỉ chủ sở hữu đọc/ghi)</li><li><code>scripts/sync.sh</code>: đang là <code>640</code> (nhóm đọc được)</li><li><code>scripts/report.sh</code>: đang là <code>644</code> (mọi người đọc được)</li></ul><p>Hãy dùng <b>một lệnh <code>chmod</code> dạng ký hiệu (symbolic)</b> để <b>chỉ thêm quyền chạy (<code>x</code>) cho chủ sở hữu</b> của cả ba tệp <code>.sh</code> trong <code>scripts/</code>, giữ nguyên toàn bộ quyền đọc và ghi hiện có của nhóm và người khác.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use the owner class and the addition operator.|||Trong cú pháp ký hiệu của `chmod`, lớp `u` đại diện cho chủ sở hữu (user/owner) và toán tử `+` dùng để thêm bit.",
+        "Apply u+x to the script pattern without replacing existing permissions.|||Đừng dùng `chmod 755` hay `chmod +x` vì chúng sẽ làm thay đổi quyền của nhóm và người ngoài. Dùng `u+x` kết hợp mẫu `scripts/*.sh`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-42-add-owner-execute-symbolically-witho.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p scripts\nprintf '%s\\n' '#!/bin/sh' 'echo cleanup' > scripts/cleanup.sh\nprintf '%s\\n' '#!/bin/sh' 'echo sync' > scripts/sync.sh\nprintf '%s\\n' '#!/bin/sh' 'echo report' > scripts/report.sh\nchmod 755 scripts\nchmod 600 scripts/cleanup.sh\nchmod 640 scripts/sync.sh\nchmod 644 scripts/report.sh\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-42-add-owner-execute-symbolically-witho.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nmode_of() {\n  ls -ld \"$1\" | awk '{print substr($1, 1, 10)}'\n}\nerr=0\nfor f in scripts/cleanup.sh scripts/sync.sh scripts/report.sh; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Thiếu tệp $f.\"\n    err=1\n  fi\ndone\nif [ \"$err\" -eq 0 ]; then\n  [ \"$(mode_of scripts/cleanup.sh)\" = \"-rwx------\" ] || { echo \"Tệp scripts/cleanup.sh có quyền chưa đúng, cần chỉ thêm quyền chạy cho chủ sở hữu và giữ kín với nhóm, người ngoài.\"; err=1; }\n  [ \"$(mode_of scripts/sync.sh)\" = \"-rwxr-----\" ] || { echo \"Tệp scripts/sync.sh có quyền chưa đúng, cần chỉ thêm quyền chạy cho chủ sở hữu và giữ nguyên quyền của nhóm.\"; err=1; }\n  [ \"$(mode_of scripts/report.sh)\" = \"-rwxr--r--\" ] || { echo \"Tệp scripts/report.sh có quyền chưa đúng, cần chỉ thêm quyền chạy cho chủ sở hữu và giữ nguyên quyền đọc hiện có.\"; err=1; }\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng u+x để chỉ bật bit chạy cho chủ sở hữu, giữ nguyên mọi bit khác của từng tệp\nchmod u+x scripts/*.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Symbolic addition changes only the selected bit. A full mode replacement can remove permissions that were already correct.</p><pre>chmod u+x scripts/*.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Cú pháp ký hiệu (<code>u+x</code>) chỉ thay đổi đúng một bit mà bạn cần và để yên phần còn lại, rất an toàn khi các tệp trong cùng thư mục có quyền <code>g</code> và <code>o</code> khác nhau. Ngược lại, <code>chmod 755</code> ghi đè cả 9 bit (làm lộ <code>cleanup.sh</code>), còn <code>chmod +x</code> không ghi chữ <code>u</code> sẽ bật thêm bit chạy cho nhóm và người ngoài tùy theo <code>umask</code>.</p><pre># Dùng u+x để chỉ bật bit chạy cho chủ sở hữu, giữ nguyên mọi bit khác của từng tệp\nchmod u+x scripts/*.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.2 Capital X after recursive chmod",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "chmod",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir app &amp;&amp; touch app/a.env app/b.json\nchmod 600 app/a.env\nchmod -R 755 app\nchmod -R u=rwX,go=rX app\nls -l app/a.env app/b.json | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir app &amp;&amp; touch app/a.env app/b.json\nchmod 600 app/a.env\nchmod -R 755 app\nchmod -R u=rwX,go=rX app\nls -l app/a.env app/b.json | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.2 Capital X after recursive chmod\n\nAnswer in the answer panel (no code needed).\n\n1. After accidentally running chmod -R 755 app, what permissions do the two files in app/ end up with after running chmod -R u=rwX,go=rX app?Sau khi đã lỡ chạy chmod -R 755 app, việc chạy tiếp chmod -R u=rwX,go=rX app cho ra quyền gì trên hai tệp trong app/?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\n-rwxr-xr-x app/a.env\n-rwxr-xr-x app/b.json\n\nThe earlier recursive change made both files executable. Capital X therefore preserves execute permission for them.\n\nChữ `X` hoa kiểm tra xem tệp **đã** có bit chạy hay chưa. Vì lệnh `chmod -R 755 app` trước đó đã bật bit chạy cho cả `a.env` và `b.json`, nên `chmod -R u=rwX,go=rX app` giữ nguyên bit chạy cho tất cả các lớp trên cả hai tệp (`-rwxr-xr-x`), đồng thời không phục hồi được mức `600` của `a.env`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>-rwxr-xr-x app/a.env\n-rwxr-xr-x app/b.json</pre><p>The earlier recursive change made both files executable. Capital X therefore preserves execute permission for them.</p>",
+      "solutionExplanationHtmlVi": "<pre>-rwxr-xr-x app/a.env\n-rwxr-xr-x app/b.json</pre><p>Chữ <code>X</code> hoa kiểm tra xem tệp <b>đã</b> có bit chạy hay chưa. Vì lệnh <code>chmod -R 755 app</code> trước đó đã bật bit chạy cho cả <code>a.env</code> và <code>b.json</code>, nên <code>chmod -R u=rwX,go=rX app</code> giữ nguyên bit chạy cho tất cả các lớp trên cả hai tệp (<code>-rwxr-xr-x</code>), đồng thời không phục hồi được mức <code>600</code> của <code>a.env</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>After accidentally running <code>chmod -R 755 app</code>, what permissions do the two files in <code>app/</code> end up with after running <code>chmod -R u=rwX,go=rX app</code>?</p><p style=\"opacity:.75;font-size:.92em\"><i>Sau khi đã lỡ chạy <code>chmod -R 755 app</code>, việc chạy tiếp <code>chmod -R u=rwX,go=rX app</code> cho ra quyền gì trên hai tệp trong <code>app/</code>?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>-rw------- app/a.env\n-rw-r--r-- app/b.json</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>-rwxr-xr-x app/a.env\n-rwxr-xr-x app/b.json</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>-rw-r--r-- app/a.env\n-rw-r--r-- app/b.json</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>-rwxr--r-- app/a.env\n-rwxr--r-- app/b.json</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The earlier recursive change made both files executable. Capital X therefore preserves execute permission for them.</p><p><i>VI: Chữ <code>X</code> hoa kiểm tra xem tệp <b>đã</b> có bit chạy hay chưa. Vì lệnh <code>chmod -R 755 app</code> trước đó đã bật bit chạy cho cả <code>a.env</code> và <code>b.json</code>, nên <code>chmod -R u=rwX,go=rX app</code> giữ nguyên bit chạy cho tất cả các lớp trên cả hai tệp (<code>-rwxr-xr-x</code>), đồng thời không phục hồi được mức <code>600</code> của <code>a.env</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.2 Normalize a photo directory tree with capital X",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "chmod",
+        "variables",
+        "file permissions",
+        "Bash"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server product photo tree <code>gallery/</code> has inconsistent permissions:</p><ul><li>Directories (<code>gallery</code>, <code>gallery/2025</code>, <code>gallery/2025/raw</code>, <code>gallery/tools</code>) are restricted to <code>700</code> or <code>750</code>.</li><li>Data files (<code>gallery/index.json</code>, <code>gallery/2025/ao-thun.jpg</code>, <code>gallery/2025/raw/goc.jpg</code>) are <code>600</code>, <code>640</code>, <code>660</code> (none have an execute bit).</li><li>Two image scripts (<code>gallery/tools/resize.sh</code>, <code>gallery/tools/watermark.sh</code>) already have the owner execute bit (<code>700</code> and <code>740</code>).</li></ul><p>Use recursive <code>chmod</code> (<code>-R</code>) with capital <b><code>X</code></b> to normalize the entire <code>gallery</code> tree in one command:</p><ul><li>Every directory becomes <code>755</code> (<code>drwxr-xr-x</code>)</li><li>Every data file becomes <code>644</code> (<code>-rw-r--r--</code>, <b>no</b> execute bit)</li><li>Both scripts that already had an execute bit become <code>755</code> (<code>-rwxr-xr-x</code>)</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Thư mục ảnh sản phẩm <code>gallery/</code> cho máy chủ web hiện có quyền không đồng nhất:</p><ul><li>Các thư mục (<code>gallery</code>, <code>gallery/2025</code>, <code>gallery/2025/raw</code>, <code>gallery/tools</code>) đang bị khóa ở <code>700</code> hoặc <code>750</code>.</li><li>Các tệp dữ liệu (<code>gallery/index.json</code>, <code>gallery/2025/ao-thun.jpg</code>, <code>gallery/2025/raw/goc.jpg</code>) đang có quyền <code>600</code>, <code>640</code>, <code>660</code> (chưa tệp nào có bit chạy).</li><li>Hai script xử lý ảnh (<code>gallery/tools/resize.sh</code>, <code>gallery/tools/watermark.sh</code>) đã có sẵn bit chạy của chủ sở hữu (<code>700</code> và <code>740</code>).</li></ul><p>Hãy dùng <code>chmod</code> đệ quy (<code>-R</code>) với ký hiệu chữ <b><code>X</code> hoa</b> để chuẩn hóa toàn bộ cây <code>gallery</code> trong một lệnh:</p><ul><li>Mọi thư mục có quyền <code>755</code> (<code>drwxr-xr-x</code>)</li><li>Mọi tệp dữ liệu có quyền <code>644</code> (<code>-rw-r--r--</code>, <b>không</b> có bit chạy)</li><li>Hai script đã có bit chạy có quyền <code>755</code> (<code>-rwxr-xr-x</code>)</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Capital X applies to directories and files that already have an execute bit.|||Chữ `X` hoa bật quyền chạy chỉ cho thư mục và những tệp vốn đã có sẵn ít nhất một bit chạy.",
+        "Use recursive mode with separate assignments for the owner and the other classes.|||Kết hợp `-R` với hai mệnh đề đặt tuyệt đối theo ký hiệu cho chủ sở hữu (`u=...`) và nhóm/người khác (`go=...`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-42-normalize-a-photo-directory-tree-wit.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p gallery/2025/raw gallery/tools\nprintf '%s\\n' '{\"count\": 2}' > gallery/index.json\nprintf '%s\\n' 'mock-jpg-data-1' > gallery/2025/ao-thun.jpg\nprintf '%s\\n' 'mock-jpg-data-2' > gallery/2025/raw/goc.jpg\nprintf '%s\\n' '#!/bin/sh' 'echo resize' > gallery/tools/resize.sh\nprintf '%s\\n' '#!/bin/sh' 'echo watermark' > gallery/tools/watermark.sh\nchmod 660 gallery/index.json\nchmod 600 gallery/2025/ao-thun.jpg\nchmod 640 gallery/2025/raw/goc.jpg\nchmod 700 gallery/tools/resize.sh\nchmod 740 gallery/tools/watermark.sh\nchmod 750 gallery/2025/raw\nchmod 700 gallery/2025 gallery/tools gallery\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-42-normalize-a-photo-directory-tree-wit.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nmode_of() {\n  ls -ld \"$1\" | awk '{print substr($1, 1, 10)}'\n}\nerr=0\nfor d in gallery gallery/2025 gallery/2025/raw gallery/tools; do\n  if [ ! -d \"$d\" ]; then\n    echo \"Thiếu thư mục $d.\"\n    err=1\n  elif [ \"$(mode_of \"$d\")\" != \"drwxr-xr-x\" ]; then\n    echo \"Thư mục $d chưa có đúng quyền đọc và đi vào cho nhóm và người ngoài.\"\n    err=1\n  fi\ndone\nfor f in gallery/index.json gallery/2025/ao-thun.jpg gallery/2025/raw/goc.jpg; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Thiếu tệp dữ liệu $f.\"\n    err=1\n  elif [ \"$(mode_of \"$f\")\" != \"-rw-r--r--\" ]; then\n    echo \"Tệp dữ liệu $f có quyền sai (không được bật bit chạy và chỉ chủ sở hữu được ghi).\"\n    err=1\n  fi\ndone\nfor s in gallery/tools/resize.sh gallery/tools/watermark.sh; do\n  if [ ! -f \"$s\" ]; then\n    echo \"Thiếu tệp script $s.\"\n    err=1\n  elif [ \"$(mode_of \"$s\")\" != \"-rwxr-xr-x\" ]; then\n    echo \"Script $s chưa giữ được quyền chạy cho các lớp.\"\n    err=1\n  fi\ndone\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chữ X hoa chỉ cấp x cho thư mục và tệp đã có sẵn bit x, để yên tệp ảnh và JSON ở 644\nchmod -R u=rwX,go=rX gallery\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The owner receives read and write access. Group and others receive read access. Capital X keeps directories traversable and existing executables runnable without making ordinary photos executable.</p><pre>chmod -R u=rwX,go=rX gallery</pre>",
+      "solutionExplanationHtmlVi": "<p><code>chmod -R u=rwX,go=rX gallery</code> đặt chủ sở hữu đọc/ghi và nhóm/người ngoài chỉ đọc; riêng bit <code>X</code> hoa chỉ áp dụng cho thư mục (giúp đi vào được) và cho tệp đã có sẵn bit chạy (<code>resize.sh</code>, <code>watermark.sh</code>). Các tệp dữ liệu <code>.jpg</code> và <code>.json</code> chưa có bit chạy nên dừng ở <code>644</code>, tránh cái bẫy của <code>chmod -R 755</code>.</p><pre># Chữ X hoa chỉ cấp x cho thư mục và tệp đã có sẵn bit x, để yên tệp ảnh và JSON ở 644\nchmod -R u=rwX,go=rX gallery</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.2 Use umask to create private and group-readable order log directories",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "umask",
+        "mkdir",
+        "touch",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The order processing system needs two new storage areas with the right default permissions at creation time (without fixing them afterward with <code>chmod</code>):</p><ol><li>Set a private <code>umask</code> so new directories get <code>700</code> and new files get <code>600</code>, then create <code>vault</code> and <code>vault/thanh-toan.csv</code>.</li><li>Change <code>umask</code> to a group-readable mask so new directories get <code>750</code> and new files get <code>640</code> (no permissions for others), then create <code>team-logs</code> and <code>team-logs/orders-2025.log</code>.</li><li>While still under step 2's <code>umask</code>, write its symbolic representation to <code>ket-qua.txt</code> (a single line).</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Hệ thống xử lý đơn hàng cần hai vùng lưu trữ mới với quyền mặc định đúng ngay khi tạo (không cần tạo xong rồi mới <code>chmod</code>):</p><ol><li>Đặt <code>umask</code> ở chế độ riêng tư sao cho thư mục mới tự nhận <code>700</code> và tệp mới tự nhận <code>600</code>, rồi tạo thư mục <code>vault</code> và tệp <code>vault/thanh-toan.csv</code>.</li><li>Đổi <code>umask</code> sang chế độ cho nhóm đọc sao cho thư mục mới tự nhận <code>750</code> và tệp mới tự nhận <code>640</code> (người ngoài không có quyền nào), rồi tạo thư mục <code>team-logs</code> và tệp <code>team-logs/orders-2025.log</code>.</li><li>Khi vẫn đang ở <code>umask</code> của bước 2, ghi kết quả dạng ký hiệu của <code>umask</code> vào tệp <code>ket-qua.txt</code> (một dòng duy nhất).</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "A creation mask removes bits from the requested mode.|||Nhớ rằng `umask` liệt kê các bit cần **gỡ bỏ** khỏi mặc định (`666` cho tệp, `777` cho thư mục). Muốn chặn hẳn nhóm và người ngoài thì gỡ `077`.",
+        "Use umask 027 to remove group write and all access for others. Save the symbolic mask with umask -S.|||Muốn gỡ quyền ghi của nhóm (`2`) và toàn bộ quyền của người ngoài (`7`), dùng `umask 027`. Dùng `umask -S > ket-qua.txt` để lưu dạng ký hiệu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-42-use-umask-to-create-private-and-grou.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Bắt đầu từ thư mục trống\numask 022\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-42-use-umask-to-create-private-and-grou.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nmode_of() {\n  ls -ld \"$1\" | awk '{print substr($1, 1, 10)}'\n}\nerr=0\nif [ ! -d vault ]; then\n  echo \"Chưa tạo thư mục vault.\"\n  err=1\nelif [ \"$(mode_of vault)\" != \"drwx------\" ]; then\n  echo \"Thư mục vault chưa có quyền riêng tư chỉ dành cho chủ sở hữu.\"\n  err=1\nfi\nif [ ! -f vault/thanh-toan.csv ]; then\n  echo \"Chưa tạo tệp vault/thanh-toan.csv.\"\n  err=1\nelif [ \"$(mode_of vault/thanh-toan.csv)\" != \"-rw-------\" ]; then\n  echo \"Tệp vault/thanh-toan.csv chưa có quyền riêng tư chỉ dành cho chủ sở hữu.\"\n  err=1\nfi\nif [ ! -d team-logs ]; then\n  echo \"Chưa tạo thư mục team-logs.\"\n  err=1\nelif [ \"$(mode_of team-logs)\" != \"drwxr-x---\" ]; then\n  echo \"Thư mục team-logs chưa có đúng quyền cho chủ, nhóm và chặn người ngoài.\"\n  err=1\nfi\nif [ ! -f team-logs/orders-2025.log ]; then\n  echo \"Chưa tạo tệp team-logs/orders-2025.log.\"\n  err=1\nelif [ \"$(mode_of team-logs/orders-2025.log)\" != \"-rw-r-----\" ]; then\n  echo \"Tệp team-logs/orders-2025.log chưa có đúng quyền cho chủ, nhóm và chặn người ngoài.\"\n  err=1\nfi\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  err=1\nelse\n  lines=$(wc -l < ket-qua.txt | tr -d ' ')\n  content=$(tr -d '\\r\\n' < ket-qua.txt)\n  if [ \"$lines\" -ne 1 ] || [ \"$content\" != \"u=rwx,g=rx,o=\" ]; then\n    echo \"Nội dung ket-qua.txt chưa khớp dạng ký hiệu của umask ở bước hai.\"\n    err=1\n  fi\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Gỡ toàn bộ quyền nhóm và người ngoài -> thư mục 700, tệp 600\numask 077\nmkdir vault\ntouch vault/thanh-toan.csv\n\n# Gỡ quyền ghi của nhóm và toàn bộ quyền người ngoài -> thư mục 750, tệp 640\numask 027\nmkdir team-logs\ntouch team-logs/orders-2025.log\numask -S > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Starting with 666 for files and 777 for directories, mask 077 yields 600 and 700. Mask 027 yields 640 and 750. Existing entries retain their permissions.</p><pre>umask 077\nmkdir vault\ntouch vault/thanh-toan.csv\n\numask 027\nmkdir team-logs\ntouch team-logs/orders-2025.log\numask -S &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>umask</code> là mặt nạ gỡ bit khỏi <code>666</code> (tệp) và <code>777</code> (thư mục): <code>umask 077</code> tạo <code>600</code>/<code>700</code>, còn <code>umask 027</code> tạo <code>640</code>/<code>750</code> và <code>umask -S</code> hiển thị <code>u=rwx,g=rx,o=</code>. Lỗi hay gặp là để quên <code>umask</code> mặc định (<code>022</code> hoặc <code>002</code>), khiến tệp bí mật âm thầm bị mở quyền đọc cho người khác.</p><pre># Gỡ toàn bộ quyền nhóm và người ngoài -&gt; thư mục 700, tệp 600\numask 077\nmkdir vault\ntouch vault/thanh-toan.csv\n\n# Gỡ quyền ghi của nhóm và toàn bộ quyền người ngoài -&gt; thư mục 750, tệp 640\numask 027\nmkdir team-logs\ntouch team-logs/orders-2025.log\numask -S &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.2 Extract files requiring root from a chown and chgrp log",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "cut",
+        "sort",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>During a LabFlow deployment as regular user <code>an</code>, some <code>chgrp</code> commands to a group <code>an</code> belongs to succeeded, while <code>chown</code> owner changes and <code>chgrp</code> to other groups failed with <code>Operation not permitted</code> (EPERM). The log also contains success lines and unrelated errors (<code>Permission denied</code>, <code>No such file or directory</code>).</p><p>Read <code>logs/deploy-chown.log</code>, extract the <b>file paths from all <code>Operation not permitted</code> lines</b>, strip the surrounding single quotes, remove duplicates, sort alphabetically, and write the result to <code>ket-qua.txt</code>.</p><p>Example format for <code>ket-qua.txt</code>:</p><pre>config/db.yml\ndata/orders.csv</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi triển khai dự án LabFlow bằng tài khoản thường <code>an</code>, một số lệnh <code>chgrp</code> đổi sang nhóm mà <code>an</code> thuộc về đã thành công, nhưng các lệnh <code>chown</code> đổi chủ sở hữu hoặc <code>chgrp</code> sang nhóm khác đều bị từ chối với lỗi đặc trưng <code>Operation not permitted</code> (EPERM). Nhật ký còn lẫn các dòng thành công và lỗi khác (<code>Permission denied</code>, <code>No such file or directory</code>).</p><p>Hãy đọc tệp <code>logs/deploy-chown.log</code>, lọc ra <b>đường dẫn của tất cả các tệp gặp lỗi <code>Operation not permitted</code></b>, bỏ dấu nháy đơn bao quanh, loại bỏ dòng trùng lặp, sắp xếp theo bảng chữ cái và ghi vào <code>ket-qua.txt</code>.</p><p>Ví dụ định dạng mỗi dòng trong <code>ket-qua.txt</code>:</p><pre>config/db.yml\ndata/orders.csv</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Look for the common error message rather than one command name.|||Đừng lọc theo tên lệnh `chown:` vì cả `chown` lẫn `chgrp` đều có thể báo `Operation not permitted`, và `chown` cũng có thể báo lỗi khác như `No such file or directory`.",
+        "Extract the text between single quotes and sort unique paths.|||Lọc bằng `grep 'Operation not permitted'`, tách phần nằm giữa cặp dấu nháy đơn bằng `cut -d\"'\" -f2`, rồi đưa qua `sort -u`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-42-extract-files-requiring-root-from-a-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs\ncat <<'EOF' > logs/deploy-chown.log\nchanged group of 'public/index.html' from an to developers\nchown: changing ownership of 'secrets/api.key': Operation not permitted\nchgrp: changing group of 'uploads/banner.png': Operation not permitted\nchown: cannot access 'tmp/missing.log': No such file or directory\nchanged group of 'public/style.css' from an to developers\nchown: changing ownership of 'config/db.yml': Operation not permitted\ncat: protected/audit.log: Permission denied\nchown: changing ownership of 'secrets/api.key': Operation not permitted\nchgrp: changing group of 'data/orders.csv': Operation not permitted\nchanged ownership of 'public/app.js' from an:an to an:developers\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-42-extract-files-requiring-root-from-a-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa tạo tệp ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(printf '%s\\n' 'config/db.yml' 'data/orders.csv' 'secrets/api.key' 'uploads/banner.png')\nactual=$(cat ket-qua.txt)\ntotal=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$actual\" = \"$expected\" ] && [ \"$total\" -eq 4 ]; then\n  exit 0\nfi\nerr=0\nif grep -q \"'\" ket-qua.txt; then\n  echo \"Các dòng trong ket-qua.txt vẫn còn dấu nháy đơn bao quanh đường dẫn.\"\n  err=1\nfi\nif grep -Eq \"Permission denied|No such file|protected/audit\\.log|tmp/missing\\.log\" ket-qua.txt; then\n  echo \"Tệp ket-qua.txt có lẫn lỗi khác không phải Operation not permitted.\"\n  err=1\nfi\nif grep -q \"public/\" ket-qua.txt; then\n  echo \"Tệp ket-qua.txt có lẫn các tệp đã đổi quyền thành công.\"\n  err=1\nfi\nuniq_cnt=$(sort -u ket-qua.txt | wc -l | tr -d ' ')\nif [ \"$total\" -ne \"$uniq_cnt\" ]; then\n  echo \"Tệp ket-qua.txt vẫn còn đường dẫn bị trùng lặp.\"\n  err=1\nfi\nif [ \"$err\" -eq 0 ]; then\n  echo \"Danh sách trong ket-qua.txt chưa đủ hoặc chưa được sắp xếp theo bảng chữ cái.\"\n  err=1\nfi\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lọc đúng lỗi EPERM (Operation not permitted), lấy đường dẫn trong nháy đơn, sắp xếp và bỏ trùng\ngrep 'Operation not permitted' logs/deploy-chown.log | cut -d\"'\" -f2 | sort -u > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both ownership and group changes can fail for insufficient privileges. Selecting the diagnostic excludes unrelated failures, and deduplication keeps each path once.</p><pre>grep 'Operation not permitted' logs/deploy-chown.log | cut -d\"'\" -f2 | sort -u &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Đổi chủ sở hữu bằng <code>chown</code> luôn cần <code>root</code>, và đổi nhóm bằng <code>chgrp</code> sang nhóm bạn không thuộc về cũng bị chặn — cả hai đều trả về <code>Operation not permitted</code> (EPERM), khác với <code>Permission denied</code> (lỗi bit quyền đọc/ghi). Lọc theo đúng thông báo lỗi đó kết hợp <code>cut -d\"'\" -f2 | sort -u</code> sẽ tách gọn danh sách tệp cần quản trị viên xử lý.</p><pre># Lọc đúng lỗi EPERM (Operation not permitted), lấy đường dẫn trong nháy đơn, sắp xếp và bỏ trùng\ngrep 'Operation not permitted' logs/deploy-chown.log | cut -d\"'\" -f2 | sort -u &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 4.2 A subshell creation mask",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "umask",
+        "touch",
+        "ls",
+        "awk"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>umask 022\n(umask 077; touch a.txt)\ntouch b.txt\nls -l a.txt b.txt | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>umask 022\n(umask 077; touch a.txt)\ntouch b.txt\nls -l a.txt b.txt | awk '{print substr($1,1,10), $NF}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 4.2 A subshell creation mask\n\nAnswer in the answer panel (no code needed).\n\n1. The following commands change umask inside parentheses and then create two files. What is the output?Đoạn lệnh sau đổi umask trong ngoặc tròn rồi tạo hai tệp. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\n-rw------- a.txt\n-rw-r--r-- b.txt\n\nThe inner mask affects only the subshell. The outer shell creates the second file with its original mask.\n\n`umask` là thuộc tính của từng tiến trình: lệnh `(umask 077; touch a.txt)` chạy trong tiến trình con nên `a.txt` nhận `600` (`-rw-------`), nhưng thay đổi đó không ảnh hưởng ngược lại shell cha. Khi ra ngoài ngoặc, shell cha vẫn giữ `umask 022` nên `b.txt` nhận `644` (`-rw-r--r--`).\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>-rw------- a.txt\n-rw-r--r-- b.txt</pre><p>The inner mask affects only the subshell. The outer shell creates the second file with its original mask.</p>",
+      "solutionExplanationHtmlVi": "<pre>-rw------- a.txt\n-rw-r--r-- b.txt</pre><p><code>umask</code> là thuộc tính của từng tiến trình: lệnh <code>(umask 077; touch a.txt)</code> chạy trong tiến trình con nên <code>a.txt</code> nhận <code>600</code> (<code>-rw-------</code>), nhưng thay đổi đó không ảnh hưởng ngược lại shell cha. Khi ra ngoài ngoặc, shell cha vẫn giữ <code>umask 022</code> nên <code>b.txt</code> nhận <code>644</code> (<code>-rw-r--r--</code>).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The following commands change <code>umask</code> inside parentheses and then create two files. What is the output?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau đổi <code>umask</code> trong ngoặc tròn rồi tạo hai tệp. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>-rw------- a.txt\n-rw-r--r-- b.txt</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>-rw-r--r-- a.txt\n-rw-r--r-- b.txt</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>-rwx------ a.txt\n-rw-r--r-- b.txt</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>-rw------- a.txt\n-rw------- b.txt</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The inner mask affects only the subshell. The outer shell creates the second file with its original mask.</p><p><i>VI: <code>umask</code> là thuộc tính của từng tiến trình: lệnh <code>(umask 077; touch a.txt)</code> chạy trong tiến trình con nên <code>a.txt</code> nhận <code>600</code> (<code>-rw-------</code>), nhưng thay đổi đó không ảnh hưởng ngược lại shell cha. Khi ra ngoài ngoặc, shell cha vẫn giữ <code>umask 022</code> nên <code>b.txt</code> nhận <code>644</code> (<code>-rw-r--r--</code>).</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 4.2 Repair the LabFlow app tree after an accidental chmod -R 755",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "find",
+        "sort",
+        "chmod",
+        "umask"
+      ],
+      "prerequisites": [
+        "lnx-4-2-chmod-chown-umask"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On the LabFlow server, a teammate panicked over a config read error (instead of checking the path with <code>namei -l</code>) and ran <code>chmod -R 755 app</code>. Now every data file, <code>.env</code>, and SSH private key inside <code>app/</code> is executable and world-readable.</p><p>Repair the tree following these four steps:</p><ol><li><b>List affected files before changing anything</b>: use <code>find</code> to list all regular files (<code>-type f</code>) under <code>app</code> that currently have the owner execute bit (<code>-perm -u+x</code>), and save them to <code>truoc-khi-sua.txt</code> (one path per line starting with <code>app/</code>, e.g. <code>app/.env</code>).</li><li><b>Reset baseline permissions</b>: use <code>find</code> to set all directories under <code>app</code> to <code>755</code> and all regular files under <code>app</code> to <code>644</code>.</li><li><b>Restore special permissions</b>:<ul><li>Scripts <code>app/scripts/deploy.sh</code> and <code>app/scripts/migrate.sh</code> to <code>755</code></li><li>Secret files <code>app/.env</code> and <code>app/config/db.yml</code> to <code>600</code></li><li>Directory <code>app/ssh</code> to <code>700</code> and private key <code>app/ssh/id_ed25519</code> to <code>600</code> (keep <code>app/ssh/id_ed25519.pub</code> at <code>644</code>)</li></ul></li><li><b>Create a private backup area</b>: set <code>umask 077</code>, then create directory <code>app/backups</code> and file <code>app/backups/init.bak</code> (automatically <code>700</code> and <code>600</code>).</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên máy chủ dự án LabFlow, đồng đội gặp lỗi không đọc được tệp cấu hình (thay vì soi đường dẫn bằng <code>namei -l</code>) đã hoảng loạn chạy <code>chmod -R 755 app</code>. Kết quả là toàn bộ tệp dữ liệu, tệp <code>.env</code>, khóa riêng SSH trong <code>app/</code> đều bị bật bit chạy và mở quyền đọc cho mọi người.</p><p>Hãy xử lý sự cố theo đúng bốn bước sau:</p><ol><li><b>Lập biên bản trước khi sửa</b>: dùng <code>find</code> tìm mọi tệp thường (<code>-type f</code>) trong <code>app</code> đang có bit chạy của chủ sở hữu (<code>-perm -u+x</code>), lưu danh sách vào <code>truoc-khi-sua.txt</code> (mỗi dòng là một đường dẫn bắt đầu bằng <code>app/</code>, ví dụ <code>app/.env</code>).</li><li><b>Đặt lại toàn bộ quyền cơ bản</b>: dùng <code>find</code> đặt mọi thư mục trong <code>app</code> về <code>755</code> và mọi tệp thường trong <code>app</code> về <code>644</code>.</li><li><b>Khôi phục quyền đặc biệt</b>:<ul><li>Hai script <code>app/scripts/deploy.sh</code> và <code>app/scripts/migrate.sh</code> về <code>755</code></li><li>Hai tệp bí mật <code>app/.env</code> và <code>app/config/db.yml</code> về <code>600</code></li><li>Thư mục <code>app/ssh</code> về <code>700</code>, khóa riêng <code>app/ssh/id_ed25519</code> về <code>600</code> (giữ <code>app/ssh/id_ed25519.pub</code> ở <code>644</code>)</li></ul></li><li><b>Tạo khu vực sao lưu riêng tư</b>: đặt <code>umask 077</code>, sau đó tạo thư mục <code>app/backups</code> và tệp <code>app/backups/init.bak</code> (tự nhận quyền <code>700</code> và <code>600</code>).</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Separate regular files from directories before resetting their modes.|||Sau khi đã lỡ chạy `chmod -R 755`, chữ `X` hoa không gỡ được bit chạy vì tệp nào cũng đang có `x`. Phải tách riêng thư mục và tệp bằng hai lệnh `find app -type d -exec chmod ... {} +` và `find app -type f -exec chmod ... {} +`.",
+        "Record executable files before changing them and protect the SSH directory separately.|||Nhớ chạy lệnh `find app -type f -perm -u+x > truoc-khi-sua.txt` ở bước 1 TRƯỚC khi đặt lại tệp về `644`, và nhớ khóa cả thư mục `app/ssh` về `700`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-42-repair-the-labflow-app-tree-after-an.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p app/config app/public app/scripts app/ssh\nprintf '%s\\n' 'DB_PASS=MAT-KHAU-GIA-DE-TAP' > app/.env\nprintf '%s\\n' 'host: 127.0.0.1' 'port: 5432' > app/config/db.yml\nprintf '%s\\n' 'fake-png-bytes' > app/public/logo.png\nprintf '%s\\n' '<h1>LabFlow</h1>' > app/public/index.html\nprintf '%s\\n' '#!/bin/sh' 'echo deploy' > app/scripts/deploy.sh\nprintf '%s\\n' '#!/bin/sh' 'echo migrate' > app/scripts/migrate.sh\nprintf '%s\\n' 'KHOA RIENG GIA DE TAP' > app/ssh/id_ed25519\nprintf '%s\\n' 'ssh-ed25519 KHOA-CONG-KHAI-GIA-DE-TAP labflow@prod' > app/ssh/id_ed25519.pub\nchmod -R 755 app\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-42-repair-the-labflow-app-tree-after-an.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nmode_of() {\n  ls -ld \"$1\" | awk '{print substr($1, 1, 10)}'\n}\nerr=0\n\nif [ ! -f truoc-khi-sua.txt ]; then\n  echo \"Chưa tạo tệp biên bản truoc-khi-sua.txt trước khi sửa quyền.\"\n  err=1\nelse\n  expected_list=$(printf '%s\\n' \\\n    'app/.env' \\\n    'app/config/db.yml' \\\n    'app/public/index.html' \\\n    'app/public/logo.png' \\\n    'app/scripts/deploy.sh' \\\n    'app/scripts/migrate.sh' \\\n    'app/ssh/id_ed25519' \\\n    'app/ssh/id_ed25519.pub' | LC_ALL=C sort)\n  actual_list=$(LC_ALL=C sort truoc-khi-sua.txt)\n  line_cnt=$(wc -l < truoc-khi-sua.txt | tr -d ' ')\n  if [ \"$actual_list\" != \"$expected_list\" ] || [ \"$line_cnt\" -ne 8 ]; then\n    if grep -q '^\\./app/' truoc-khi-sua.txt; then\n      echo \"Đường dẫn trong truoc-khi-sua.txt đang có tiền tố ./ thay vì bắt đầu bằng app/.\"\n    else\n      echo \"Tệp truoc-khi-sua.txt chưa liệt kê đúng 8 tệp thường bị dính bit chạy trước khi sửa.\"\n    fi\n    err=1\n  fi\nfi\n\nfor d in app app/config app/public app/scripts; do\n  if [ ! -d \"$d\" ]; then\n    echo \"Thiếu thư mục $d.\"\n    err=1\n  elif [ \"$(mode_of \"$d\")\" != \"drwxr-xr-x\" ]; then\n    echo \"Thư mục $d chưa có đúng quyền chuẩn cho thư mục ứng dụng.\"\n    err=1\n  fi\ndone\n\nfor f in app/public/logo.png app/public/index.html app/ssh/id_ed25519.pub; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Thiếu tệp $f.\"\n    err=1\n  elif [ \"$(mode_of \"$f\")\" != \"-rw-r--r--\" ]; then\n    echo \"Tệp dữ liệu $f chưa được đưa về quyền chỉ đọc cho nhóm và người ngoài (không có bit chạy).\"\n    err=1\n  fi\ndone\n\nfor s in app/scripts/deploy.sh app/scripts/migrate.sh; do\n  if [ ! -f \"$s\" ]; then\n    echo \"Thiếu script $s.\"\n    err=1\n  elif [ \"$(mode_of \"$s\")\" != \"-rwxr-xr-x\" ]; then\n    echo \"Script $s chưa có lại quyền chạy chuẩn.\"\n    err=1\n  fi\ndone\n\nfor k in app/.env app/config/db.yml app/ssh/id_ed25519; do\n  if [ ! -f \"$k\" ]; then\n    echo \"Thiếu tệp nhạy cảm $k.\"\n    err=1\n  elif [ \"$(mode_of \"$k\")\" != \"-rw-------\" ]; then\n    echo \"Tệp nhạy cảm $k chưa được khóa chặt cho riêng chủ sở hữu.\"\n    err=1\n  fi\ndone\n\nif [ ! -d app/ssh ]; then\n  echo \"Thiếu thư mục app/ssh.\"\n  err=1\nelif [ \"$(mode_of app/ssh)\" != \"drwx------\" ]; then\n  echo \"Thư mục app/ssh chưa được khóa riêng cho chủ sở hữu theo yêu cầu của SSH.\"\n  err=1\nfi\n\nif [ ! -d app/backups ]; then\n  echo \"Chưa tạo thư mục app/backups.\"\n  err=1\nelif [ \"$(mode_of app/backups)\" != \"drwx------\" ]; then\n  echo \"Thư mục app/backups chưa có quyền riêng tư cho chủ sở hữu.\"\n  err=1\nfi\n\nif [ ! -f app/backups/init.bak ]; then\n  echo \"Chưa tạo tệp app/backups/init.bak.\"\n  err=1\nelif [ \"$(mode_of app/backups/init.bak)\" != \"-rw-------\" ]; then\n  echo \"Tệp app/backups/init.bak chưa có quyền riêng tư cho chủ sở hữu.\"\n  err=1\nfi\n\nexit \"$err\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# 1. Liệt kê mọi tệp thường đang dính bit chạy trước khi sửa\nfind app -type f -perm -u+x | sort > truoc-khi-sua.txt\n\n# 2. Đặt lại tường minh thư mục 755 và tệp thường 644 bằng find\nfind app -type d -exec chmod 755 {} +\nfind app -type f -exec chmod 644 {} +\n\n# 3. Khôi phục quyền đặc biệt cho script, tệp bí mật và thư mục SSH\nchmod 755 app/scripts/deploy.sh app/scripts/migrate.sh\nchmod 600 app/.env app/config/db.yml app/ssh/id_ed25519\nchmod 700 app/ssh\n\n# 4. Tạo khu vực sao lưu bằng umask riêng tư 077\numask 077\nmkdir app/backups\ntouch app/backups/init.bak\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Capital X cannot undo a blanket executable mode because all files already qualify. Reset the ordinary modes first, then restore executable scripts and protect private data.</p><pre>find app -type f -perm -u+x | sort &gt; truoc-khi-sua.txt\n\nfind app -type d -exec chmod 755 {} +\nfind app -type f -exec chmod 644 {} +\n\nchmod 755 app/scripts/deploy.sh app/scripts/migrate.sh\nchmod 600 app/.env app/config/db.yml app/ssh/id_ed25519\nchmod 700 app/ssh\n\numask 077\nmkdir app/backups\ntouch app/backups/init.bak</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi đã lỡ chạy <code>chmod -R 755</code>, mọi tệp đều có sẵn bit chạy nên <code>chmod -R u=rwX,go=rX</code> không gỡ được bit chạy trên ảnh, HTML hay khóa công khai. Cách sửa đúng là ghi lại hiện trạng bằng <code>find</code>, đặt lại toàn bộ thư mục về <code>755</code> và tệp về <code>644</code> bằng <code>find ... -exec chmod ... {} +</code>, rồi cấp lại đúng quyền cho script, tệp bí mật và thư mục SSH.</p><pre># 1. Liệt kê mọi tệp thường đang dính bit chạy trước khi sửa\nfind app -type f -perm -u+x | sort &gt; truoc-khi-sua.txt\n\n# 2. Đặt lại tường minh thư mục 755 và tệp thường 644 bằng find\nfind app -type d -exec chmod 755 {} +\nfind app -type f -exec chmod 644 {} +\n\n# 3. Khôi phục quyền đặc biệt cho script, tệp bí mật và thư mục SSH\nchmod 755 app/scripts/deploy.sh app/scripts/migrate.sh\nchmod 600 app/.env app/config/db.yml app/ssh/id_ed25519\nchmod 700 app/ssh\n\n# 4. Tạo khu vực sao lưu bằng umask riêng tư 077\numask 077\nmkdir app/backups\ntouch app/backups/init.bak</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

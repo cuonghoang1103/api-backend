@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-19-4-chay-du-an",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-19-4-chay-du-an"
+  },
+  "exercises": [
+    {
+      "title": "Linux 19.4 A temporary port override",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "unset",
+        "bash",
+        "echo",
+        "parameter expansion"
+      ],
+      "prerequisites": [
+        "lnx-19-4-chay-du-an"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>unset PORT\nPORT=4000 bash -c 'echo \"trong: $PORT\"'\necho \"ngoai: ${PORT:-trong rong}\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>unset PORT\nPORT=4000 bash -c 'echo \"trong: $PORT\"'\necho \"ngoai: ${PORT:-trong rong}\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.4 A temporary port override\n\nAnswer in the answer panel (no code needed).\n\n1. How long does a variable placed before a command live? What does this print?Biến đặt trước lệnh sống được bao lâu? Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ntrong: 4000\nngoai: trong rong\n\nThe temporary assignment reaches the child only. The parent still uses its fallback.\n\n`PORT=4000 lệnh` chỉ đưa biến cho đúng lệnh đó. Lệnh chạy xong, cửa sổ terminal của bạn vẫn như cũ. Rất tiện để thử một cổng khác mà không phải dọn gì sau đó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>trong: 4000\nngoai: trong rong</pre><p>The temporary assignment reaches the child only. The parent still uses its fallback.</p>",
+      "solutionExplanationHtmlVi": "<pre>trong: 4000\nngoai: trong rong</pre><p><code>PORT=4000 lệnh</code> chỉ đưa biến cho đúng lệnh đó. Lệnh chạy xong, cửa sổ terminal của bạn vẫn như cũ. Rất tiện để thử một cổng khác mà không phải dọn gì sau đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>How long does a variable placed before a command live? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Biến đặt trước lệnh sống được bao lâu? Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>trong: 4000\nngoai: trong rong</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>trong: \nngoai: 4000</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>trong: \nngoai: trong rong</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>trong: 4000\nngoai: 4000</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The temporary assignment reaches the child only. The parent still uses its fallback.</p><p><i>VI: <code>PORT=4000 lệnh</code> chỉ đưa biến cho đúng lệnh đó. Lệnh chạy xong, cửa sổ terminal của bạn vẫn như cũ. Rất tiện để thử một cổng khác mà không phải dọn gì sau đó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.4 Who is holding port 21510?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "printf",
+        "command substitution",
+        "positional arguments"
+      ],
+      "prerequisites": [
+        "lnx-19-4-chay-du-an"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An starts the project and hits <code>EADDRINUSE</code>: another program already uses the port. An is about to kill everything named <code>node</code> when you say stop.</p><p>An sends you three files saved from that machine:</p><ul><li><code>loi.txt</code>: the startup error.</li><li><code>lsof.txt</code>: programs touching that port.</li><li><code>ps.txt</code>: running programs.</li></ul><p>Only the program <b>waiting for clients on the port</b> (the word <code>LISTEN</code>) holds it. Write exactly 2 lines to <code>tra-loi.txt</code>: its PID, and the full command that started it (the <code>COMMAND</code> column in <code>ps.txt</code>):</p><pre>pid=1234\nlenh=python3 vi-du.py --cong 80</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An chạy dự án thì gặp lỗi <code>EADDRINUSE</code>, nghĩa là cổng đã có chương trình khác dùng. An định tắt đại mọi thứ có chữ <code>node</code>, bạn kịp bảo dừng lại.</p><p>An gửi bạn ba tệp đã lưu từ máy mình:</p><ul><li><code>loi.txt</code>: lỗi khi khởi động.</li><li><code>lsof.txt</code>: các chương trình đang dính tới cổng đó.</li><li><code>ps.txt</code>: danh sách chương trình đang chạy.</li></ul><p>Chỉ chương trình đang <b>chờ khách ở cổng</b> (chữ <code>LISTEN</code>) mới là kẻ giữ cổng. Ghi vào <code>tra-loi.txt</code> đúng 2 dòng: số PID của nó, và lệnh đầy đủ đã khởi động nó (cột <code>COMMAND</code> trong <code>ps.txt</code>):</p><pre>pid=1234\nlenh=python3 vi-du.py --cong 80</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Find the listener for the reported port.|||Xem số cổng trong `loi.txt` trước, rồi lọc `lsof.txt` lấy dòng có `LISTEN`. Cột thứ hai là PID.",
+        "Look up its PID in the process snapshot.|||Tìm đúng PID đó trong `ps.txt`: `awk '$1 == 5120' ps.txt` in dòng có cột đầu bằng 5120 (thay bằng số của bạn)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-194-who-is-holding-port-21510.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > loi.txt <<'EOF'\nError: listen EADDRINUSE: address already in use 127.0.0.1:21510\n    at Server.setupListenHandle [as _listen2] (node:net:1907:16)\n  code: 'EADDRINUSE', port: 21510\nEOF\ncat > lsof.txt <<'EOF'\nCOMMAND    PID USER   FD   TYPE  DEVICE SIZE/OFF NODE NAME\nchrome    4410 an     31u  IPv4  881201      0t0  TCP 127.0.0.1:53122->127.0.0.1:21510 (ESTABLISHED)\nnode      4812 an     22u  IPv4  881144      0t0  TCP 127.0.0.1:21510 (LISTEN)\nnode      4812 an     24u  IPv4  881202      0t0  TCP 127.0.0.1:21510->127.0.0.1:53122 (ESTABLISHED)\nEOF\ncat > ps.txt <<'EOF'\n  PID     ELAPSED COMMAND\n 4410    05:12:40 /opt/chrome/chrome\n 4731    02:03:11 node tro-ly-soan-thao.js\n 4812 1-03:22:09 node server.js --thu-muc bai-tap-cu\n 5230    00:00:02 npm start\n14812    00:10:00 node sao-luu.js\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-194-who-is-holding-port-21510.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s tra-loi.txt ]; then echo \"Chưa có tệp tra-loi.txt, hoặc tệp đang trống.\"; exit 1; fi\nsach=$(tr -d '\\r' < tra-loi.txt | sed 's/[[:space:]]*$//')\npid=$(printf '%s\\n' \"$sach\" | sed -n 's/^pid=//p')\nlenh=$(printf '%s\\n' \"$sach\" | sed -n 's/^lenh=//p')\nif [ -z \"$pid\" ] || [ -z \"$lenh\" ]; then echo \"tra-loi.txt cần hai dòng bắt đầu bằng pid= và lenh= .\"; exit 1; fi\nif [ \"$pid\" = 4410 ]; then echo \"PID này chỉ đang kết nối tới cổng, nó không giữ cổng. Để ý chữ trong ngoặc ở cuối dòng.\"; exit 1; fi\nif [ \"$pid\" != 4812 ]; then echo \"PID chưa đúng. Tìm dòng có LISTEN trong lsof.txt.\"; exit 1; fi\nif [ \"$lenh\" != \"node server.js --thu-muc bai-tap-cu\" ]; then echo \"PID đúng rồi, nhưng lệnh chưa khớp với cột COMMAND của PID đó trong ps.txt.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Lấy PID ở dòng LISTEN, rồi in phần lệnh của đúng PID đó trong ps.txt\npid=$(awk '/LISTEN/ {print $2}' lsof.txt)\nlenh=$(awk -v p=\"$pid\" '$1 == p {$1 = \"\"; $2 = \"\"; sub(/^ +/, \"\"); print}' ps.txt)\nprintf 'pid=%s\\nlenh=%s\\n' \"$pid\" \"$lenh\" > tra-loi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The listening record identifies the process. The second snapshot gives its command and arguments.</p><pre>pid=$(awk '/LISTEN/ {print $2}' lsof.txt)\nlenh=$(awk -v p=\"$pid\" '$1 == p {$1 = \"\"; $2 = \"\"; sub(/^ +/, \"\"); print}' ps.txt)\nprintf 'pid=%s\\nlenh=%s\\n' \"$pid\" \"$lenh\" &gt; tra-loi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Thủ phạm là một bản dự án cũ An quên tắt từ hôm qua: cột <code>ELAPSED</code> ghi đã chạy hơn một ngày. Giờ An chỉ cần tắt đúng PID đó bằng <code>kill 4812</code>. Nếu tắt mọi <code>node</code>, An sẽ mất luôn trợ lý soạn thảo và việc sao lưu đang chạy.</p><pre># Lấy PID ở dòng LISTEN, rồi in phần lệnh của đúng PID đó trong ps.txt\npid=$(awk '/LISTEN/ {print $2}' lsof.txt)\nlenh=$(awk -v p=\"$pid\" '$1 == p {$1 = \"\"; $2 = \"\"; sub(/^ +/, \"\"); print}' ps.txt)\nprintf 'pid=%s\\nlenh=%s\\n' \"$pid\" \"$lenh\" &gt; tra-loi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.4 Checking a background job",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "sleep",
+        "kill",
+        "echo",
+        "wait"
+      ],
+      "prerequisites": [
+        "lnx-19-4-chay-du-an"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>sleep 5 &amp; p=$!\nkill -0 $p &amp;&amp; echo \"con song\"\nkill $p; wait $p 2&gt;/dev/null\nkill -0 $p 2&gt;/dev/null || echo \"da tat\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>sleep 5 &amp; p=$!\nkill -0 $p &amp;&amp; echo \"con song\"\nkill $p; wait $p 2&gt;/dev/null\nkill -0 $p 2&gt;/dev/null || echo \"da tat\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 19.4 Checking a background job\n\nAnswer in the answer panel (no code needed).\n\n1. Does kill -0 stop a program? What does this print?kill -0 có tắt chương trình không? Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ncon song\nda tat\n\nThe first probe finds the running child. Termination and wait finish before the second probe.\n\nTín hiệu số `0` không làm gì chương trình, chỉ cho biết nó còn đó hay không. Sau `kill` thật và `wait`, câu hỏi `kill -0` trả lời \"không\" nên vế sau `||` chạy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>con song\nda tat</pre><p>The first probe finds the running child. Termination and wait finish before the second probe.</p>",
+      "solutionExplanationHtmlVi": "<pre>con song\nda tat</pre><p>Tín hiệu số <code>0</code> không làm gì chương trình, chỉ cho biết nó còn đó hay không. Sau <code>kill</code> thật và <code>wait</code>, câu hỏi <code>kill -0</code> trả lời \"không\" nên vế sau <code>||</code> chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Does <code>kill -0</code> stop a program? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>kill -0</code> có tắt chương trình không? Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>con song\nda tat</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>con song</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>da tat</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>con song\ncon song</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first probe finds the running child. Termination and wait finish before the second probe.</p><p><i>VI: Tín hiệu số <code>0</code> không làm gì chương trình, chỉ cho biết nó còn đó hay không. Sau <code>kill</code> thật và <code>wait</code>, câu hỏi <code>kill -0</code> trả lời \"không\" nên vế sau <code>||</code> chạy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 19.4 PORT on the command line must beat the .env file",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "bash",
+        "du",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-19-4-chay-du-an"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May wants two copies of the project running at once and types <code>PORT=4000 bash chay.sh</code>, yet both open on port <code>21510</code>. May is waiting to compare them side by side.</p><p>Fix <code>chay.sh</code> so the port is chosen in this order:</p><ol><li><code>PORT</code> typed before the command, if any.</li><li>Otherwise <code>PORT</code> from <code>.env</code>.</li><li>Otherwise (or when there is no <code>.env</code> file) <code>3000</code>.</li></ol><p>The script still prints exactly 1 line as before, for example <code>May chu Quan Nho chay o cong 4000</code>. The shop name still comes from <code>TEN_QUAN</code> in <code>.env</code>, or <code>Khong ten</code> when missing. Do not edit <code>.env</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May muốn chạy hai bản dự án cùng lúc nên gõ <code>PORT=4000 bash chay.sh</code>, nhưng bản nào cũng mở ở cổng <code>21510</code>. May đang chờ để so hai bản cạnh nhau.</p><p>Sửa <code>chay.sh</code> sao cho cổng được chọn theo thứ tự:</p><ol><li><code>PORT</code> gõ trước lệnh, nếu có.</li><li>Nếu không, lấy <code>PORT</code> trong <code>.env</code>.</li><li>Nếu không có cả hai (hoặc không có tệp <code>.env</code>), dùng <code>3000</code>.</li></ol><p>Script vẫn in đúng 1 dòng như cũ, ví dụ <code>May chu Quan Nho chay o cong 4000</code>. Tên quán vẫn lấy từ <code>TEN_QUAN</code> trong <code>.env</code>, và nếu thiếu thì là <code>Khong ten</code>. Đừng sửa tệp <code>.env</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Save the incoming port before reading the local settings.|||Dòng `. ./.env` gán lại `PORT`, đè mất giá trị May gõ. Hãy cất giá trị đó vào một biến khác **trước khi** đọc `.env`.",
+        "Choose the saved value first, then the file setting and finally the default.|||`cong_go=${PORT:-}` ở đầu, đọc `.env`, rồi `PORT=${cong_go:-${PORT:-3000}}`. Nhớ chỉ đọc `.env` khi tệp có thật: `if [ -f .env ]`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-194-port-on-the-command-line-must-beat-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > .env <<'EOF'\nPORT=21510\nTEN_QUAN=\"Quan Nho\"\nEOF\ncat > chay.sh <<'EOF'\n#!/usr/bin/env bash\n# Khoi dong ban gia lap cua du an\n. ./.env\necho \"May chu $TEN_QUAN chay o cong $PORT\"\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-194-port-on-the-command-line-must-beat-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s chay.sh ]; then echo \"Không thấy chay.sh, hoặc tệp đang trống.\"; exit 1; fi\nif [ \"$(cat .env 2>/dev/null)\" != 'PORT=21510\nTEN_QUAN=\"Quan Nho\"' ]; then echo \"Tệp .env phải giữ nguyên.\"; exit 1; fi\nunset PORT TEN_QUAN\nmkdir -p .kiem-tam && cp chay.sh .kiem-tam/ && cd .kiem-tam || exit 1\ntrap 'cd .. && rm -f .kiem-tam/chay.sh .kiem-tam/.env; rmdir .kiem-tam 2>/dev/null' EXIT\nthu() { if [ \"$1\" != \"$2\" ]; then echo \"$3 Script in ra: $1\"; exit 1; fi; }\nprintf 'PORT=5151\\nTEN_QUAN=\"Quan Xa Hon\"\\n' > .env\nthu \"$(PORT=4000 bash chay.sh 2>&1)\" \"May chu Quan Xa Hon chay o cong 4000\" \"Khi gõ PORT=4000 trước lệnh, cổng phải là 4000.\"\nthu \"$(bash chay.sh 2>&1)\" \"May chu Quan Xa Hon chay o cong 5151\" \"Khi không gõ gì thêm, cổng phải lấy từ .env (bộ thử ghi 5151).\"\nprintf 'TEN_QUAN=Bep\\n' > .env\nthu \"$(bash chay.sh 2>&1)\" \"May chu Bep chay o cong 3000\" \"Khi .env không có PORT, cổng phải là 3000.\"\nrm -f .env\nthu \"$(PORT=4001 bash chay.sh 2>&1)\" \"May chu Khong ten chay o cong 4001\" \"Khi không có tệp .env, script vẫn phải chạy và không in lỗi.\"\nthu \"$(bash chay.sh 2>&1)\" \"May chu Khong ten chay o cong 3000\" \"Khi không có gì cả, cổng phải là 3000.\"\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Cất PORT người dùng gõ trước khi .env đè lên\ncat > chay.sh <<'EOF'\n#!/usr/bin/env bash\n# Khoi dong ban gia lap cua du an\ncong_go=${PORT:-}\nif [ -f .env ]; then . ./.env; fi\nPORT=${cong_go:-${PORT:-3000}}\necho \"May chu ${TEN_QUAN:-Khong ten} chay o cong $PORT\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Sourcing assignments can overwrite an incoming variable. Preserving it separately gives the invocation priority.</p><pre>cat &gt; chay.sh &lt;&lt;'EOF'\ncong_go=${PORT:-}\nif [ -f .env ]; then . ./.env; fi\nPORT=${cong_go:-${PORT:-3000}}\necho \"May chu ${TEN_QUAN:-Khong ten} chay o cong $PORT\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Viết <code>PORT=4000 bash chay.sh</code> chỉ đặt biến cho đúng lần chạy đó. Khi script đọc <code>.env</code>, dòng <code>PORT=21510</code> bên trong là một phép gán bình thường nên đè lên. Vì vậy phải cất giá trị cũ rồi mới đọc. Các thư viện đọc <code>.env</code> phổ biến cũng theo quy ước này: thứ bạn gõ trên dòng lệnh thắng.</p><pre># Cất PORT người dùng gõ trước khi .env đè lên\ncat &gt; chay.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\n# Khoi dong ban gia lap cua du an\ncong_go=${PORT:-}\nif [ -f .env ]; then . ./.env; fi\nPORT=${cong_go:-${PORT:-3000}}\necho \"May chu ${TEN_QUAN:-Khong ten} chay o cong $PORT\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 19.4 Wait until the server is ready, don't guess with sleep",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "trap",
+        "cat",
+        "bash",
+        "wait"
+      ],
+      "prerequisites": [
+        "lnx-19-4-chay-du-an"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The team has a flaky automated test: it calls the server before the server has finished starting. An patched it with <code>sleep 10</code>, which is slow and still fails. Everyone is waiting for you to write a proper <code>bai.sh</code>.</p><p><code>may-chu.sh</code> in this folder is a fake server. Once started it creates the file <code>san-sang</code> and keeps running. Sometimes it dies right away.</p><p><code>bai.sh</code> must:</p><ol><li>Run <code>bash may-chu.sh</code> in the <b>background</b>, sending everything it prints to <code>may-chu.log</code>.</li><li>Wait until the file <code>san-sang</code> exists, checking a few times per second, for <b>at most 5 seconds</b>.</li><li>When ready, print <code>san sang</code> and exit with code <code>0</code>.</li><li>If the server dies early, print <code>may chu chet som</code> and exit with code <code>1</code> <b>immediately</b>, without waiting out the time. If 5 seconds pass, print <code>qua gio</code>, also with code <code>1</code>.</li><li>Whatever happens, the fake server must be stopped when <code>bai.sh</code> ends.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm có bài thử tự động hay đỏ vô cớ: nó gọi máy chủ khi máy chủ còn chưa khởi động xong. An đã chữa tạm bằng <code>sleep 10</code>, chậm mà vẫn đỏ. Cả nhóm chờ bạn viết <code>bai.sh</code> tử tế.</p><p><code>may-chu.sh</code> trong thư mục là máy chủ giả. Khi khởi động xong nó tạo tệp <code>san-sang</code>, rồi chạy mãi. Đôi khi nó chết ngay từ đầu.</p><p><code>bai.sh</code> cần làm:</p><ol><li>Chạy <code>bash may-chu.sh</code> ở <b>nền</b>, ghi mọi thứ nó in ra vào <code>may-chu.log</code>.</li><li>Đợi tới khi có tệp <code>san-sang</code>, xem lại vài lần mỗi giây, <b>tối đa 5 giây</b>.</li><li>Sẵn sàng thì in <code>san sang</code> và thoát mã <code>0</code>.</li><li>Máy chủ chết sớm thì in <code>may chu chet som</code> và thoát mã <code>1</code> <b>ngay</b>, không đợi hết giờ. Hết 5 giây mà chưa xong thì in <code>qua gio</code>, cũng thoát mã <code>1</code>.</li><li>Dù kết quả nào, khi <code>bai.sh</code> kết thúc thì máy chủ giả cũng phải được tắt.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Save the background PID immediately.|||`$!` giữ PID của lệnh nền vừa chạy. `kill -0 \"$pid\" 2>/dev/null` không tắt gì cả, chỉ hỏi \"tiến trình này còn sống không?\".",
+        "Poll for the ready file with a bounded loop and install cleanup on exit.|||Vòng lặp 25 lần, mỗi lần: có tệp `san-sang` thì xong, `kill -0` báo chết thì thoát mã 1, còn lại `sleep 0.2`. Đặt `trap 'kill \"$pid\" 2>/dev/null' EXIT` ngay sau khi có `pid` để luôn dọn máy chủ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-194-wait-until-the-server-is-ready-dont.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > may-chu.sh <<'EOF'\n#!/usr/bin/env bash\n# May chu gia: khoi dong mat khoang 1 giay\necho \"dang khoi dong\"\nsleep 1\ntouch san-sang\necho \"da mo cua\"\nexec sleep 30\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-194-wait-until-the-server-is-ready-dont.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nmkdir -p .kiem-tam && cp bai.sh .kiem-tam/ && cd .kiem-tam || exit 1\ntrap 'for p in $(cat pid 2>/dev/null); do kill \"$p\" 2>/dev/null; done; cd .. && rm -f .kiem-tam/bai.sh .kiem-tam/may-chu.sh .kiem-tam/may-chu.log .kiem-tam/san-sang .kiem-tam/pid .kiem-tam/ra; rmdir .kiem-tam 2>/dev/null' EXIT\nthu() { # $1 ten, $2 ma mong, $3 chu mong, $4 giay toi da\n  rm -f san-sang may-chu.log pid\n  bd=$SECONDS; bash bai.sh > ra 2>&1; ma=$?; lau=$((SECONDS - bd))\n  if ! grep -q \"$3\" ra; then echo \"$1: mong in ra \\\"$3\\\", bài in ra: $(head -2 ra | tr '\\n' ' ')\"; exit 1; fi\n  if [ \"$ma\" != \"$2\" ]; then echo \"$1: mong thoát mã $2, bài thoát mã $ma.\"; exit 1; fi\n  if [ \"$lau\" -gt \"$4\" ]; then echo \"$1: bài đợi $lau giây, lâu hơn mức cần thiết.\"; exit 1; fi\n  if [ ! -s may-chu.log ]; then echo \"$1: may-chu.log trống, chữ của máy chủ chưa được ghi vào đó.\"; exit 1; fi\n  sleep 0.3\n  if [ -s pid ] && kill -0 \"$(cat pid)\" 2>/dev/null; then echo \"$1: bai.sh đã xong mà máy chủ giả vẫn còn chạy.\"; exit 1; fi\n}\nprintf 'echo $$ > pid\\necho loi cau hinh >&2\\nexit 1\\n' > may-chu.sh\nthu \"Máy chủ chết ngay từ đầu\" 1 \"may chu chet som\" 2\nprintf 'echo $$ > pid\\necho dang mo\\nsleep 1\\ntouch san-sang\\nexec sleep 20\\n' > may-chu.sh\nthu \"Máy chủ khởi động mất 1 giây\" 0 \"san sang\" 3\nprintf 'echo $$ > pid\\necho treo roi\\nexec sleep 20\\n' > may-chu.sh\nthu \"Máy chủ bị treo\" 1 \"qua gio\" 8\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# trap EXIT chạy ở mọi lối ra nên máy chủ luôn được tắt\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nbash may-chu.sh > may-chu.log 2>&1 &\npid=$!\ntrap 'kill \"$pid\" 2>/dev/null; wait \"$pid\" 2>/dev/null' EXIT\nfor _ in $(seq 1 25); do\n  if [ -f san-sang ]; then echo \"san sang\"; exit 0; fi\n  if ! kill -0 \"$pid\" 2>/dev/null; then echo \"may chu chet som\"; exit 1; fi\n  sleep 0.2\ndone\necho \"qua gio\"\nexit 1\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A running process may still be initializing. Check readiness and early termination separately, then stop the test service on every exit path.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nbash may-chu.sh &gt; may-chu.log 2&gt;&amp;1 &amp;\npid=$!\ntrap 'kill \"$pid\" 2&gt;/dev/null; wait \"$pid\" 2&gt;/dev/null' EXIT\nfor _ in $(seq 1 25); do\n  if [ -f san-sang ]; then echo \"san sang\"; exit 0; fi\n  if ! kill -0 \"$pid\" 2&gt;/dev/null; then echo \"may chu chet som\"; exit 1; fi\n  sleep 0.2\ndone\necho \"qua gio\"\nexit 1\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>sleep</code> cố định luôn sai một trong hai đường: máy nhanh thì phí thời gian, máy chậm thì vẫn hụt. Hỏi đi hỏi lại vài lần mỗi giây thì xong lúc nào biết lúc đó. Câu hỏi <code>kill -0</code> giúp bạn không ngồi đợi một chương trình đã chết. Trong dự án thật, tệp <code>san-sang</code> thường được thay bằng một lần gọi <code>curl</code> tới trang kiểm tra sức khoẻ của máy chủ.</p><pre># trap EXIT chạy ở mọi lối ra nên máy chủ luôn được tắt\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nbash may-chu.sh &gt; may-chu.log 2&gt;&amp;1 &amp;\npid=$!\ntrap 'kill \"$pid\" 2&gt;/dev/null; wait \"$pid\" 2&gt;/dev/null' EXIT\nfor _ in $(seq 1 25); do\n  if [ -f san-sang ]; then echo \"san sang\"; exit 0; fi\n  if ! kill -0 \"$pid\" 2&gt;/dev/null; then echo \"may chu chet som\"; exit 1; fi\n  sleep 0.2\ndone\necho \"qua gio\"\nexit 1\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

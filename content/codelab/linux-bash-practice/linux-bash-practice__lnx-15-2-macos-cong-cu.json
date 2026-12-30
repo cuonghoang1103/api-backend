@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-15-2-macos-cong-cu",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-15-2-macos-cong-cu"
+  },
+  "exercises": [
+    {
+      "title": "Linux 15.2 PATH priority on macOS",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "printf",
+        "chmod",
+        "PATH"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p d_brew d_sys\nprintf '#!/bin/sh\\necho \"brew 2.51.1\"\\n' &gt; d_brew/mygit\nprintf '#!/bin/sh\\necho \"apple 2.54.0\"\\n' &gt; d_sys/mygit\nchmod +x d_brew/mygit d_sys/mygit\n(PATH=\"$PWD/d_brew:$PWD/d_sys:$PATH\"; mygit)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p d_brew d_sys\nprintf '#!/bin/sh\\necho \"brew 2.51.1\"\\n' &gt; d_brew/mygit\nprintf '#!/bin/sh\\necho \"apple 2.54.0\"\\n' &gt; d_sys/mygit\nchmod +x d_brew/mygit d_sys/mygit\n(PATH=\"$PWD/d_brew:$PWD/d_sys:$PATH\"; mygit)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.2 PATH priority on macOS\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet creates two mygit scripts in different folders and sets PATH the way Homebrew precedes /usr/bin on macOS. What does it print?Đoạn lệnh sau tạo hai bản mygit ở hai thư mục khác nhau rồi đặt PATH giống cách Homebrew đứng trước /usr/bin trên macOS. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nbrew 2.51.1\n\nThe first matching directory in PATH supplies the executable regardless of version.\n\nShell luôn chọn tệp thực thi đầu tiên tìm thấy theo thứ tự từ trái sang phải trong `PATH`, bất kể phiên bản phía sau có mới hơn hay không. Vì `$PWD/d_brew` đứng trước `$PWD/d_sys`, bản `brew 2.51.1` được chạy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>brew 2.51.1</pre><p>The first matching directory in PATH supplies the executable regardless of version.</p>",
+      "solutionExplanationHtmlVi": "<pre>brew 2.51.1</pre><p>Shell luôn chọn tệp thực thi đầu tiên tìm thấy theo thứ tự từ trái sang phải trong <code>PATH</code>, bất kể phiên bản phía sau có mới hơn hay không. Vì <code>$PWD/d_brew</code> đứng trước <code>$PWD/d_sys</code>, bản <code>brew 2.51.1</code> được chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet creates two <code>mygit</code> scripts in different folders and sets <code>PATH</code> the way Homebrew precedes <code>/usr/bin</code> on macOS. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau tạo hai bản <code>mygit</code> ở hai thư mục khác nhau rồi đặt <code>PATH</code> giống cách Homebrew đứng trước <code>/usr/bin</code> trên macOS. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>apple 2.54.0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>brew 2.51.1\napple 2.54.0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>mygit: command not found</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>brew 2.51.1</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first matching directory in PATH supplies the executable regardless of version.</p><p><i>VI: Shell luôn chọn tệp thực thi đầu tiên tìm thấy theo thứ tự từ trái sang phải trong <code>PATH</code>, bất kể phiên bản phía sau có mới hơn hay không. Vì <code>$PWD/d_brew</code> đứng trước <code>$PWD/d_sys</code>, bản <code>brew 2.51.1</code> được chạy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.2 Filter failed services from launchctl list output",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "positional arguments",
+        "short-circuit evaluation",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team saved the output of <code>launchctl list</code> from a Mac into <code>launchctl-list.txt</code>. It has three tab-separated columns: <code>PID</code>, <code>Status</code> (last exit status; a negative number is the negative signal number that stopped the job, e.g. <code>-9</code> for <code>SIGKILL</code>), and <code>Label</code>.</p><p>Filter all services whose <code>Status</code> column is <b>not <code>0</code></b> (including both positive and negative numbers), skip the header line, keep the original order, and write to <code>ket-qua.txt</code> with each line formatted as:</p><pre>&lt;Label&gt; &lt;Status&gt;</pre><p>Example:</p><pre>vn.labflow.worker -9</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm đồ án LabFlow xuất sẵn danh sách tác vụ nền trên máy Mac bằng lệnh <code>launchctl list</code> vào tệp <code>launchctl-list.txt</code>. Tệp có 3 cột cách nhau bằng tab: <code>PID</code>, <code>Status</code> (mã thoát lần cuối; số âm là tín hiệu đã dừng tác vụ, ví dụ <code>-9</code> là <code>SIGKILL</code>), và <code>Label</code>.</p><p>Hãy lọc ra các dịch vụ có cột <code>Status</code> <b>khác <code>0</code></b> (bao gồm cả số dương lẫn số âm), bỏ dòng tiêu đề, giữ nguyên thứ tự xuất hiện, và ghi vào tệp <code>ket-qua.txt</code> theo đúng định dạng mỗi dòng:</p><pre>&lt;Label&gt; &lt;Status&gt;</pre><p>Ví dụ:</p><pre>vn.labflow.worker -9</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the second column after the header.|||Dùng `awk` với điều kiện bỏ dòng đầu (`NR > 1`) và kiểm tra cột thứ hai khác `0` (`$2 != 0`).",
+        "Select nonzero statuses and print the service labels.|||In ra cột 3 rồi tới cột 2 (`print $3, $2`) và chuyển hướng kết quả vào `ket-qua.txt` bằng `>`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-152-filter-failed-services-from-launchc.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '%s\\t%s\\t%s\\n' 'PID' 'Status' 'Label' > launchctl-list.txt\nprintf '%s\\t%s\\t%s\\n' '2720' '0' 'homebrew.mxcl.postgresql@14' >> launchctl-list.txt\nprintf '%s\\t%s\\t%s\\n' '-' '0' 'com.apple.Spotlight' >> launchctl-list.txt\nprintf '%s\\t%s\\t%s\\n' '-' '-9' 'vn.labflow.worker' >> launchctl-list.txt\nprintf '%s\\t%s\\t%s\\n' '-' '127' 'vn.labflow.sao-luu' >> launchctl-list.txt\nprintf '%s\\t%s\\t%s\\n' '412' '0' 'homebrew.mxcl.redis' >> launchctl-list.txt\nprintf '%s\\t%s\\t%s\\n' '-' '1' 'vn.labflow.gui-mail' >> launchctl-list.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-152-filter-failed-services-from-launchc.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa có tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif grep -q '^Label ' ket-qua.txt; then\n  echo \"Vẫn còn dòng tiêu đề trong ket-qua.txt.\"\n  exit 1\nfi\nexpected=$(printf 'vn.labflow.worker -9\\nvn.labflow.sao-luu 127\\nvn.labflow.gui-mail 1\\n')\nactual=$(cat ket-qua.txt)\nif [ \"$actual\" != \"$expected\" ]; then\n  if ! grep -q 'vn\\.labflow\\.worker -9' ket-qua.txt; then\n    echo \"Thiếu dịch vụ có mã thoát âm (bị dừng bởi tín hiệu).\"\n    exit 1\n  fi\n  echo \"Nội dung hoặc thứ tự trong ket-qua.txt chưa đúng yêu cầu.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ dòng tiêu đề (NR > 1) và lấy mọi dịch vụ có cột Status khác 0 (kể cả số âm như -9)\nawk 'NR > 1 && $2 != 0 { print $3, $2 }' launchctl-list.txt > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The status field reports the previous termination. A negative value represents a signal.</p><pre>awk 'NR &gt; 1 &amp;&amp; $2 != 0 { print $3, $2 }' launchctl-list.txt &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trong kết quả <code>launchctl list</code>, cột <code>Status</code> bằng <code>0</code> là thành công, số dương là mã thoát lỗi (ví dụ <code>127</code> thường là lỗi <code>PATH</code>), còn số âm là tín hiệu đã kết thúc tiến trình (ví dụ <code>-9</code> là <code>SIGKILL</code>). Điều kiện <code>$2 != 0</code> bắt đủ cả hai nhóm lỗi, còn <code>NR &gt; 1</code> bỏ qua dòng tiêu đề.</p><pre># Bỏ dòng tiêu đề (NR &gt; 1) và lấy mọi dịch vụ có cột Status khác 0 (kể cả số âm như -9)\nawk 'NR &gt; 1 &amp;&amp; $2 != 0 { print $3, $2 }' launchctl-list.txt &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.2 A minimal launch environment",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "printf",
+        "chmod",
+        "export"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p hb_bin\nprintf '#!/bin/sh\\necho ok\\n' &gt; hb_bin/jq_demo\nchmod +x hb_bin/jq_demo\n(export PATH=\"$PWD/hb_bin:$PATH\" APP_ENV=prod\n env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash -c 'jq_demo 2&gt;/dev/null; echo \"rc=$? env=${APP_ENV:-rong}\"')</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p hb_bin\nprintf '#!/bin/sh\\necho ok\\n' &gt; hb_bin/jq_demo\nchmod +x hb_bin/jq_demo\n(export PATH=\"$PWD/hb_bin:$PATH\" APP_ENV=prod\n env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash -c 'jq_demo 2&gt;/dev/null; echo \"rc=$? env=${APP_ENV:-rong}\"')</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.2 A minimal launch environment\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet simulates how launchd starts a job with a bare environment via env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin. What does it print?Đoạn lệnh sau mô phỏng cách launchd khởi chạy một tác vụ với môi trường sạch env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\nrc=127 env=rong\n\nThe clean environment removes the custom path and exported setting. The missing command returns 127.\n\n`env -i` xoá sạch mọi biến môi trường cũ (kể cả `APP_ENV` và `PATH` chứa `hb_bin`) rồi chỉ truyền `PATH=/usr/bin:/bin:/usr/sbin:/sbin`. Do đó `jq_demo` không được tìm thấy (mã thoát `127`) và `APP_ENV` bị rỗng nên rơi về giá trị mặc định `rong`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>rc=127 env=rong</pre><p>The clean environment removes the custom path and exported setting. The missing command returns 127.</p>",
+      "solutionExplanationHtmlVi": "<pre>rc=127 env=rong</pre><p><code>env -i</code> xoá sạch mọi biến môi trường cũ (kể cả <code>APP_ENV</code> và <code>PATH</code> chứa <code>hb_bin</code>) rồi chỉ truyền <code>PATH=/usr/bin:/bin:/usr/sbin:/sbin</code>. Do đó <code>jq_demo</code> không được tìm thấy (mã thoát <code>127</code>) và <code>APP_ENV</code> bị rỗng nên rơi về giá trị mặc định <code>rong</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet simulates how <code>launchd</code> starts a job with a bare environment via <code>env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin</code>. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau mô phỏng cách <code>launchd</code> khởi chạy một tác vụ với môi trường sạch <code>env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin</code>. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ok\nrc=0 env=prod</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>rc=1 env=rong</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>rc=127 env=rong</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>rc=127 env=prod</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The clean environment removes the custom path and exported setting. The missing command returns 127.</p><p><i>VI: <code>env -i</code> xoá sạch mọi biến môi trường cũ (kể cả <code>APP_ENV</code> và <code>PATH</code> chứa <code>hb_bin</code>) rồi chỉ truyền <code>PATH=/usr/bin:/bin:/usr/sbin:/sbin</code>. Do đó <code>jq_demo</code> không được tìm thấy (mã thoát <code>127</code>) và <code>APP_ENV</code> bị rỗng nên rơi về giá trị mặc định <code>rong</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.2 Generate a team Brewfile from brew leaves",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "printf",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The web server team wants a <code>Brewfile</code> at the repo root so new Mac teammates can install all required tools with a single <code>brew bundle install</code>.</p><p>Two files exported from a reference Mac are in the current directory:</p><ul><li><code>leaves.txt</code>: output of <code>brew leaves</code> (only packages explicitly requested).</li><li><code>all-formulae.txt</code>: output of <code>brew list --formula</code> (includes transitive dependencies).</li></ul><p>Using only the leaf packages, create <code>Brewfile</code> keeping the same order, with each line formatted as:</p><pre>brew \"&lt;package-name&gt;\"</pre><p>Example:</p><pre>brew \"jq\"</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm phát triển máy chủ web muốn tạo tệp <code>Brewfile</code> ở gốc dự án để thành viên mới trên máy Mac cài đủ công cụ chỉ bằng một lệnh <code>brew bundle install</code>.</p><p>Trong thư mục hiện tại đã có hai tệp xuất từ máy chuẩn:</p><ul><li><code>leaves.txt</code>: kết quả của <code>brew leaves</code> (chỉ các gói người dùng chủ động cài).</li><li><code>all-formulae.txt</code>: kết quả của <code>brew list --formula</code> (bao gồm cả các thư viện phụ thuộc).</li></ul><p>Hãy chỉ dùng danh sách gói lá để tạo tệp <code>Brewfile</code>, giữ nguyên thứ tự, mỗi dòng có đúng cú pháp:</p><pre>brew \"&lt;ten-goi&gt;\"</pre><p>Ví dụ:</p><pre>brew \"jq\"</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Use each leaf formula as a record.|||Chỉ dùng tệp `leaves.txt` để tránh đưa các thư viện phụ thuộc (`gmp`, `oniguruma`, `pcre2`) vào `Brewfile`.",
+        "Format each name as a quoted brew entry.|||Có thể dùng một lệnh `awk` hoặc `sed` để bọc mỗi dòng thành `brew \"<ten-goi>\"` rồi ghi vào `Brewfile`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-152-generate-a-team-brewfile-from-brew-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf 'bash\\ncoreutils\\ngnu-sed\\njq\\nripgrep\\n' > leaves.txt\nprintf 'bash\\nca-certificates\\ncoreutils\\ngmp\\ngnu-sed\\njq\\noniguruma\\npcre2\\nripgrep\\n' > all-formulae.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-152-generate-a-team-brewfile-from-brew-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f Brewfile ]; then\n  echo \"Chưa có tệp Brewfile.\"\n  exit 1\nfi\nif [ ! -s Brewfile ]; then\n  echo \"Tệp Brewfile đang rỗng.\"\n  exit 1\nfi\nif grep -Eq 'oniguruma|gmp|pcre2|ca-certificates' Brewfile; then\n  echo \"Brewfile đang chứa các gói phụ thuộc; chỉ nên lấy từ danh sách gói lá.\"\n  exit 1\nfi\nexpected=$(printf 'brew \"bash\"\\nbrew \"coreutils\"\\nbrew \"gnu-sed\"\\nbrew \"jq\"\\nbrew \"ripgrep\"\\n')\nactual=$(cat Brewfile)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung hoặc cú pháp từng dòng trong Brewfile chưa đúng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ lấy các gói chủ động cài từ leaves.txt và bọc theo cú pháp Brewfile\nawk '{ printf \"brew \\\"%s\\\"\\n\", $0 }' leaves.txt > Brewfile\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The leaf list identifies top-level installed formulae. A Brewfile records the tools for another machine. The leaf list can differ from the tools the team actually intends to keep.</p><pre>awk '{ printf \"brew \\\"%s\\\"\\n\", $0 }' leaves.txt &gt; Brewfile</pre>",
+      "solutionExplanationHtmlVi": "<p><code>brew leaves</code> chỉ liệt kê các gói bạn thực sự cần cài, còn Homebrew sẽ tự quản lý thư viện phụ thuộc. Dùng <code>leaves.txt</code> giúp <code>Brewfile</code> gọn, sạch và không khoá cứng những gói trung gian không cần thiết. Danh sách gói lá có thể khác danh sách công cụ nhóm thực sự muốn giữ.</p><pre># Chỉ lấy các gói chủ động cài từ leaves.txt và bọc theo cú pháp Brewfile\nawk '{ printf \"brew \\\"%s\\\"\\n\", $0 }' leaves.txt &gt; Brewfile</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.2 Tool availability checks",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "command",
+        "echo",
+        "short-circuit evaluation",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>command -v khong_co_gsed &gt;/dev/null 2&gt;&amp;1 &amp;&amp; SED=gsed || SED=sed\necho \"tool=$SED\"\ncommand -v sh &gt;/dev/null 2&gt;&amp;1 &amp;&amp; SH=bash || SH=sh\necho \"shell=$SH\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>command -v khong_co_gsed &gt;/dev/null 2&gt;&amp;1 &amp;&amp; SED=gsed || SED=sed\necho \"tool=$SED\"\ncommand -v sh &gt;/dev/null 2&gt;&amp;1 &amp;&amp; SH=bash || SH=sh\necho \"shell=$SH\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.2 Tool availability checks\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet uses the command -v ... && ... || ... detection pattern (like picking gsed vs sed across Mac and Linux). What does it print?Đoạn lệnh sau dùng mẫu command -v ... && ... || ... (giống mẹo tự chọn gsed hay sed giữa Mac và Linux). Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\ntool=sed\nshell=bash\n\nThe missing tool selects the fallback. The second conditional tests sh but assigns the literal name bash.\n\nỞ dòng đầu, `khong_co_gsed` không tồn tại nên `command -v` trả mã khác `0`, shell bỏ qua nhánh `&&` và chạy nhánh `||` để gán `SED=sed`. Ở dòng ba, `sh` có sẵn nên `command -v sh` thành công, chạy `SH=bash` (thoát `0`) và bỏ qua nhánh `||`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>tool=sed\nshell=bash</pre><p>The missing tool selects the fallback. The second conditional tests sh but assigns the literal name bash.</p>",
+      "solutionExplanationHtmlVi": "<pre>tool=sed\nshell=bash</pre><p>Ở dòng đầu, <code>khong_co_gsed</code> không tồn tại nên <code>command -v</code> trả mã khác <code>0</code>, shell bỏ qua nhánh <code>&amp;&amp;</code> và chạy nhánh <code>||</code> để gán <code>SED=sed</code>. Ở dòng ba, <code>sh</code> có sẵn nên <code>command -v sh</code> thành công, chạy <code>SH=bash</code> (thoát <code>0</code>) và bỏ qua nhánh <code>||</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet uses the <code>command -v ... &amp;&amp; ... || ...</code> detection pattern (like picking <code>gsed</code> vs <code>sed</code> across Mac and Linux). What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau dùng mẫu <code>command -v ... &amp;&amp; ... || ...</code> (giống mẹo tự chọn <code>gsed</code> hay <code>sed</code> giữa Mac và Linux). Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>tool=sed\nshell=sh</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>tool=\nshell=bash</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>tool=sed\nshell=bash</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>tool=gsed\nshell=bash</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The missing tool selects the fallback. The second conditional tests sh but assigns the literal name bash.</p><p><i>VI: Ở dòng đầu, <code>khong_co_gsed</code> không tồn tại nên <code>command -v</code> trả mã khác <code>0</code>, shell bỏ qua nhánh <code>&amp;&amp;</code> và chạy nhánh <code>||</code> để gán <code>SED=sed</code>. Ở dòng ba, <code>sh</code> có sẵn nên <code>command -v sh</code> thành công, chạy <code>SH=bash</code> (thoát <code>0</code>) và bỏ qua nhánh <code>||</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.2 Switch service config from Homebrew Cellar paths to stable opt symlinks",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "ln",
+        "sed",
+        "mv",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The working directory contains a simulated Homebrew layout (<code>homebrew/Cellar/</code> and <code>homebrew/opt/</code>) and a web server config file <code>dich-vu.conf</code>. Currently <code>dich-vu.conf</code> points directly to versioned paths under <code>homebrew/Cellar/</code>, which break after a <code>brew upgrade</code>.</p><p>Complete two tasks:</p><ol><li>Create the missing symbolic link <code>homebrew/opt/redis</code> pointing relatively to <code>../Cellar/redis/7.2.4</code> (matching the existing <code>node</code> and <code>postgresql@14</code> symlinks in <code>homebrew/opt/</code>).</li><li>Update <code>dich-vu.conf</code> so every path of the form <code>homebrew/Cellar/&lt;package&gt;/&lt;version&gt;/</code> becomes <code>homebrew/opt/&lt;package&gt;/</code>, leaving other lines (such as <code>log_dir=logs/web</code>) untouched.</li></ol><p>Example line after the change:</p><pre>node=homebrew/opt/node/bin/node</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục làm việc có cây thư mục giả lập cấu trúc Homebrew (<code>homebrew/Cellar/</code> và <code>homebrew/opt/</code>) cùng tệp cấu hình máy chủ web <code>dich-vu.conf</code>. Hiện tại <code>dich-vu.conf</code> đang trỏ trực tiếp vào các đường dẫn chứa số phiên bản trong <code>homebrew/Cellar/</code> nên mỗi lần <code>brew upgrade</code> sẽ bị hỏng.</p><p>Hãy thực hiện hai việc sau:</p><ol><li>Tạo liên kết tượng trưng (symlink) còn thiếu là <code>homebrew/opt/redis</code> trỏ theo đường dẫn tương đối tới <code>../Cellar/redis/7.2.4</code> (giống hai liên kết <code>node</code> và <code>postgresql@14</code> đã có sẵn trong <code>homebrew/opt/</code>).</li><li>Sửa tệp <code>dich-vu.conf</code> để đổi mọi đường dẫn dạng <code>homebrew/Cellar/&lt;ten-goi&gt;/&lt;phien-ban&gt;/</code> thành <code>homebrew/opt/&lt;ten-goi&gt;/</code>, giữ nguyên các dòng khác (như <code>log_dir=logs/web</code>).</li></ol><p>Ví dụ một dòng sau khi sửa:</p><pre>node=homebrew/opt/node/bin/node</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Create a relative link under opt.|||Dùng `ln -s ../Cellar/redis/7.2.4 homebrew/opt/redis` để tạo liên kết tượng trưng tương đối giống các gói còn lại.",
+        "Replace versioned Cellar paths with the stable prefix.|||Dùng `sed -E` (ghi ra tệp tạm rồi `mv` để chạy được cả trên Mac lẫn Linux) để khớp cả tên gói lẫn thư mục phiên bản sau `homebrew/Cellar/`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-152-switch-service-config-from-homebrew.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p homebrew/Cellar/node/22.1.0/bin\nmkdir -p homebrew/Cellar/postgresql@14/14.11/bin\nmkdir -p homebrew/Cellar/redis/7.2.4/bin\nmkdir -p homebrew/opt\nprintf '#!/bin/sh\\necho node\\n' > homebrew/Cellar/node/22.1.0/bin/node\nprintf '#!/bin/sh\\necho postgres\\n' > homebrew/Cellar/postgresql@14/14.11/bin/postgres\nprintf '#!/bin/sh\\necho redis\\n' > homebrew/Cellar/redis/7.2.4/bin/redis-server\nchmod +x homebrew/Cellar/node/22.1.0/bin/node \\\n         homebrew/Cellar/postgresql@14/14.11/bin/postgres \\\n         homebrew/Cellar/redis/7.2.4/bin/redis-server\nln -s ../Cellar/node/22.1.0 homebrew/opt/node\nln -s ../Cellar/postgresql@14/14.11 homebrew/opt/postgresql@14\ncat > dich-vu.conf <<'EOF'\nnode=homebrew/Cellar/node/22.1.0/bin/node\npostgres=homebrew/Cellar/postgresql@14/14.11/bin/postgres\nredis=homebrew/Cellar/redis/7.2.4/bin/redis-server\nlog_dir=logs/web\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-152-switch-service-config-from-homebrew.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -L homebrew/opt/redis ]; then\n  echo \"Chưa tạo liên kết tượng trưng homebrew/opt/redis.\"\n  exit 1\nfi\ntarget=$(python3 -c 'import os; print(os.readlink(\"homebrew/opt/redis\"))')\nif [ \"$target\" != \"../Cellar/redis/7.2.4\" ]; then\n  echo \"Liên kết homebrew/opt/redis chưa trỏ đúng đường dẫn tương đối tới phiên bản trong Cellar.\"\n  exit 1\nfi\nif [ ! -x homebrew/opt/redis/bin/redis-server ]; then\n  echo \"Liên kết homebrew/opt/redis không dẫn tới tệp thực thi hợp lệ.\"\n  exit 1\nfi\nif [ ! -f dich-vu.conf ]; then\n  echo \"Không thấy tệp dich-vu.conf.\"\n  exit 1\nfi\nif grep -q 'Cellar' dich-vu.conf; then\n  echo \"Tệp dich-vu.conf vẫn còn đường dẫn trỏ vào Cellar.\"\n  exit 1\nfi\nexpected=$(printf 'node=homebrew/opt/node/bin/node\\npostgres=homebrew/opt/postgresql@14/bin/postgres\\nredis=homebrew/opt/redis/bin/redis-server\\nlog_dir=logs/web\\n')\nactual=$(cat dich-vu.conf)\nif [ \"$actual\" != \"$expected\" ]; then\n  echo \"Nội dung dich-vu.conf chưa đúng đường dẫn dạng homebrew/opt/<ten-goi>/.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Tạo liên kết ổn định trong opt/ trỏ tới bản hiện tại trong Cellar/\nln -s ../Cellar/redis/7.2.4 homebrew/opt/redis\n# Thay Cellar/<ten-goi>/<phien-ban>/ bằng opt/<ten-goi>/ qua tệp tạm để tương thích cả BSD và GNU sed\nsed -E 's#homebrew/Cellar/([^/]+)/[^/]+/#homebrew/opt/\\1/#g' dich-vu.conf > dich-vu.conf.tmp && mv dich-vu.conf.tmp dich-vu.conf\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The stable link separates configuration from the installed version. Version changes then require updating the target instead of every consumer.</p><pre>ln -s ../Cellar/redis/7.2.4 homebrew/opt/redis\nsed -E 's#homebrew/Cellar/([^/]+)/[^/]+/#homebrew/opt/\\1/#g' dich-vu.conf &gt; dich-vu.conf.tmp &amp;&amp; mv dich-vu.conf.tmp dich-vu.conf</pre>",
+      "solutionExplanationHtmlVi": "<p>Homebrew lưu từng phiên bản trong <code>Cellar/&lt;ten&gt;/&lt;phien-ban&gt;</code> nhưng luôn duy trì liên kết ổn định <code>opt/&lt;ten&gt;</code>. Tệp cấu hình và <code>plist</code> phải trỏ qua <code>opt/&lt;ten&gt;</code> (không chứa số phiên bản) để không gãy sau khi nâng cấp gói. Dùng tệp tạm rồi <code>mv</code> tránh khác biệt giữa <code>sed -i</code> trên macOS (BSD) và Linux (GNU).</p><pre># Tạo liên kết ổn định trong opt/ trỏ tới bản hiện tại trong Cellar/\nln -s ../Cellar/redis/7.2.4 homebrew/opt/redis\n# Thay Cellar/&lt;ten-goi&gt;/&lt;phien-ban&gt;/ bằng opt/&lt;ten-goi&gt;/ qua tệp tạm để tương thích cả BSD và GNU sed\nsed -E 's#homebrew/Cellar/([^/]+)/[^/]+/#homebrew/opt/\\1/#g' dich-vu.conf &gt; dich-vu.conf.tmp &amp;&amp; mv dich-vu.conf.tmp dich-vu.conf</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.2 Summarize macOS diagnostics from sysctl, vm_stat, and lsof outputs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "sed",
+        "awk",
+        "sort",
+        "paste"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A teammate captured three diagnostic outputs from a Mac running the order service:</p><ul><li><code>sysctl.txt</code>: output of <code>sysctl -n hw.ncpu hw.memsize</code> (line 1 is CPU count, line 2 is total RAM in bytes).</li><li><code>vm_stat.txt</code>: output of <code>vm_stat</code> (first line shows <code>page size</code>, and <code>Pages free:</code> has a trailing period <code>.</code>).</li><li><code>lsof.txt</code>: output of <code>lsof -nP -iTCP -sTCP:LISTEN</code> listing listening TCP ports.</li></ul><p>Parse the three files and write <code>bao-cao.txt</code> with exactly 4 lines in this order:</p><pre>cpu=&lt;cpu_count&gt;\nram_gb=&lt;total_ram_GB&gt;\nfree_mb=&lt;free_ram_MB&gt;\nports=&lt;listening_ports&gt;</pre><p>Calculation rules:</p><ul><li><code>ram_gb</code>: integer division of total bytes by <code>1073741824</code> (<code>1024^3</code>).</li><li><code>free_mb</code>: <code>Pages free</code> count multiplied by the page size shown in <code>vm_stat.txt</code> (<code>16384</code> bytes), integer-divided by <code>1048576</code> (<code>1024^2</code>).</li><li><code>ports</code>: TCP port numbers in <code>(LISTEN)</code> state (including IPv6 lines like <code>[::1]:3000</code>), deduplicated, sorted numerically in ascending order, joined by commas <code>,</code> (e.g. <code>3000,5432,8080</code>).</li></ul><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Đồng nghiệp chụp lại ba tệp chẩn đoán từ máy Mac chạy dịch vụ đơn hàng và gửi cho bạn:</p><ul><li><code>sysctl.txt</code>: kết quả <code>sysctl -n hw.ncpu hw.memsize</code> (dòng 1 là số CPU, dòng 2 là tổng RAM tính bằng byte).</li><li><code>vm_stat.txt</code>: kết quả <code>vm_stat</code> (dòng đầu ghi kích thước trang <code>page size</code>, dòng <code>Pages free:</code> ghi số trang trống có dấu chấm <code>.</code> ở cuối).</li><li><code>lsof.txt</code>: kết quả <code>lsof -nP -iTCP -sTCP:LISTEN</code> liệt kê các cổng TCP đang lắng nghe.</li></ul><p>Hãy xử lý ba tệp trên và ghi vào tệp <code>bao-cao.txt</code> đúng 4 dòng theo thứ tự:</p><pre>cpu=&lt;so_cpu&gt;\nram_gb=&lt;tong_ram_GB&gt;\nfree_mb=&lt;bo_nho_trong_MB&gt;\nports=&lt;cac_cong_LISTEN&gt;</pre><p>Quy ước tính:</p><ul><li><code>ram_gb</code>: tổng byte chia nguyên cho <code>1073741824</code> (<code>1024^3</code>).</li><li><code>free_mb</code>: số trang <code>Pages free</code> nhân với kích thước trang ghi trong <code>vm_stat.txt</code> (<code>16384</code> byte), rồi chia nguyên cho <code>1048576</code> (<code>1024^2</code>).</li><li><code>ports</code>: chỉ lấy số cổng TCP đang <code>(LISTEN)</code> (kể cả dòng IPv6 dạng <code>[::1]:3000</code>), loại trùng lặp, sắp xếp tăng dần theo số, nối bằng dấu phẩy <code>,</code> (ví dụ <code>3000,5432,8080</code>).</li></ul><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the page size before converting memory counts.|||Trong `vm_stat.txt`, nhớ xoá dấu chấm `.` cuối số trang trống bằng `gsub(/\\./, \"\", $3)` hoặc `tr -d '.'`, và lấy đúng kích thước trang `16384` byte (không phải `4096` byte như Linux x86).",
+        "Take the last colon-separated port field and deduplicate.|||Với `lsof.txt`, tách cột `NAME` (cột 9) theo dấu `:` và lấy phần tử cuối cùng để xử lý đúng cả IPv4 lẫn IPv6 `[::1]:3000`, sau đó nối `sort -nu | paste -s -d ',' -`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-152-summarize-macos-diagnostics-from-sy.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nprintf '10\\n34359738368\\n' > sysctl.txt\ncat > vm_stat.txt <<'EOF'\nMach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8192.\nPages active:                                 455902.\nPages inactive:                               210400.\nPages wired down:                             128000.\nEOF\ncat > lsof.txt <<'EOF'\nCOMMAND     PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode       1204 admin   22u  IPv4 0x445e09cdba163526      0t0  TCP 127.0.0.1:3000 (LISTEN)\nnode       1204 admin   23u  IPv6 0xb75e8239d915d340      0t0  TCP [::1]:3000 (LISTEN)\npostgres   2720 admin    7u  IPv4 0x445e09cdba169999      0t0  TCP 127.0.0.1:5432 (LISTEN)\nnginx       812 admin    6u  IPv4 0x445e09cdba161111      0t0  TCP *:8080 (LISTEN)\nredis-ser  3100 admin    8u  IPv4 0x445e09cdba162222      0t0  TCP 127.0.0.1:6379 (LISTEN)\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-152-summarize-macos-diagnostics-from-sy.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bao-cao.txt ]; then\n  echo \"Chưa có tệp bao-cao.txt.\"\n  exit 1\nfi\nif ! grep -qx 'cpu=10' bao-cao.txt; then\n  echo \"Giá trị cpu trong bao-cao.txt chưa đúng.\"\n  exit 1\nfi\nif ! grep -qx 'ram_gb=32' bao-cao.txt; then\n  echo \"Giá trị ram_gb trong bao-cao.txt chưa đúng.\"\n  exit 1\nfi\nif ! grep -qx 'free_mb=128' bao-cao.txt; then\n  echo \"Giá trị free_mb chưa đúng (hãy kiểm tra kích thước trang trong vm_stat.txt).\"\n  exit 1\nfi\nif ! grep -qx 'ports=3000,5432,6379,8080' bao-cao.txt; then\n  echo \"Danh sách ports chưa đúng (kiểm tra lọc trùng và sắp xếp tăng dần theo số).\"\n  exit 1\nfi\nlines=$(wc -l < bao-cao.txt | tr -d ' ')\nif [ \"$lines\" -ne 4 ]; then\n  echo \"Tệp bao-cao.txt phải có đúng 4 dòng.\"\n  exit 1\nfi\nexpected=$(printf 'cpu=10\\nram_gb=32\\nfree_mb=128\\nports=3000,5432,6379,8080\\n')\nif [ \"$(cat bao-cao.txt)\" != \"$expected\" ]; then\n  echo \"Thứ tự các dòng trong bao-cao.txt chưa đúng.\"\n  exit 1\nfi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đọc số CPU và tổng RAM (byte) từ sysctl.txt\ncpu=$(sed -n '1p' sysctl.txt)\nram_bytes=$(sed -n '2p' sysctl.txt)\nram_gb=$((ram_bytes / 1073741824))\n\n# Lấy kích thước trang (16384 byte) và số trang trống (bỏ dấu chấm cuối) từ vm_stat.txt\npage_size=$(awk 'NR == 1 { for (i = 1; i <= NF; i++) if ($i ~ /^[0-9]+$/) print $i }' vm_stat.txt)\npages_free=$(awk '/^Pages free:/ { gsub(/\\./, \"\", $3); print $3 }' vm_stat.txt)\nfree_mb=$((pages_free * page_size / 1048576))\n\n# Lấy số cổng sau dấu ':' cuối cùng, loại trùng và sắp xếp tăng dần theo số\nports=$(awk 'NR > 1 && $10 == \"(LISTEN)\" { n = split($9, a, \":\"); print a[n] }' lsof.txt | sort -nu | paste -s -d ',' -)\n\nprintf 'cpu=%s\\nram_gb=%s\\nfree_mb=%s\\nports=%s\\n' \"$cpu\" \"$ram_gb\" \"$free_mb\" \"$ports\" > bao-cao.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The snapshot determines page size. Taking the last component also handles IPv6 addresses.</p><pre>cpu=$(sed -n '1p' sysctl.txt)\nram_bytes=$(sed -n '2p' sysctl.txt)\nram_gb=$((ram_bytes / 1073741824))\n\npage_size=$(awk 'NR == 1 { for (i = 1; i &lt;= NF; i++) if ($i ~ /^[0-9]+$/) print $i }' vm_stat.txt)\npages_free=$(awk '/^Pages free:/ { gsub(/\\./, \"\", $3); print $3 }' vm_stat.txt)\nfree_mb=$((pages_free * page_size / 1048576))\n\nports=$(awk 'NR &gt; 1 &amp;&amp; $10 == \"(LISTEN)\" { n = split($9, a, \":\"); print a[n] }' lsof.txt | sort -nu | paste -s -d ',' -)\n\nprintf 'cpu=%s\\nram_gb=%s\\nfree_mb=%s\\nports=%s\\n' \"$cpu\" \"$ram_gb\" \"$free_mb\" \"$ports\" &gt; bao-cao.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trên máy Mac Apple Silicon, <code>vm_stat</code> đếm bộ nhớ theo trang <code>16384</code> byte (16 KB) và đặt dấu chấm <code>.</code> cuối mỗi số. Trong <code>lsof -nP -iTCP -sTCP:LISTEN</code>, một dịch vụ lắng nghe cả IPv4 lẫn IPv6 sẽ xuất hiện hai dòng cùng số cổng, nên cần tách phần sau dấu <code>:</code> cuối cùng và dùng <code>sort -nu</code> để loại trùng.</p><pre># Đọc số CPU và tổng RAM (byte) từ sysctl.txt\ncpu=$(sed -n '1p' sysctl.txt)\nram_bytes=$(sed -n '2p' sysctl.txt)\nram_gb=$((ram_bytes / 1073741824))\n\n# Lấy kích thước trang (16384 byte) và số trang trống (bỏ dấu chấm cuối) từ vm_stat.txt\npage_size=$(awk 'NR == 1 { for (i = 1; i &lt;= NF; i++) if ($i ~ /^[0-9]+$/) print $i }' vm_stat.txt)\npages_free=$(awk '/^Pages free:/ { gsub(/\\./, \"\", $3); print $3 }' vm_stat.txt)\nfree_mb=$((pages_free * page_size / 1048576))\n\n# Lấy số cổng sau dấu ':' cuối cùng, loại trùng và sắp xếp tăng dần theo số\nports=$(awk 'NR &gt; 1 &amp;&amp; $10 == \"(LISTEN)\" { n = split($9, a, \":\"); print a[n] }' lsof.txt | sort -nu | paste -s -d ',' -)\n\nprintf 'cpu=%s\\nram_gb=%s\\nfree_mb=%s\\nports=%s\\n' \"$cpu\" \"$ram_gb\" \"$free_mb\" \"$ports\" &gt; bao-cao.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.2 Fix a broken LaunchAgent (.plist) file before loading it into launchd",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cat",
+        "PATH",
+        "redirection",
+        "variables"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A teammate wrote <code>vn.labflow.sao-luu.plist</code> to back up a photo folder nightly at 02:30 on a Mac, but it has an XML typo and both classic <code>launchd</code> mistakes.</p><p>Fix <code>vn.labflow.sao-luu.plist</code> in place so it meets all four requirements:</p><ol><li>Fix the mismatched closing XML tag (<code>&lt;/integr&gt;</code> to <code>&lt;/integer&gt;</code>) so the file is valid Apple plist XML.</li><li>Change <code>ProgramArguments</code> into an array of <b>3 separate <code>&lt;string&gt;</code> elements</b> using absolute paths (no <code>~</code>, no single combined command string): <code>/bin/bash</code>, <code>/Users/an/bin/sao-luu.sh</code>, and <code>--nhanh</code>.</li><li>Add an <code>EnvironmentVariables</code> <code>&lt;dict&gt;</code> containing key <code>PATH</code> set to <code>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</code> so Homebrew tools are found.</li><li>Keep <code>Label</code> as <code>vn.labflow.sao-luu</code>, <code>StartCalendarInterval</code> with integer <code>Hour</code> = <code>2</code> and <code>Minute</code> = <code>30</code>, and <code>StandardErrorPath</code> as <code>/Users/an/logs/sao-luu.err.log</code>.</li></ol><p>Quick validation tip: on macOS run <code>plutil -lint vn.labflow.sao-luu.plist</code>; on both macOS and Linux run:</p><pre>python3 -c \"import plistlib; print(plistlib.load(open('vn.labflow.sao-luu.plist', 'rb')))\"</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Một đồng nghiệp viết tệp <code>vn.labflow.sao-luu.plist</code> để tự động sao lưu thư mục ảnh hằng đêm lúc 02:30 trên máy Mac, nhưng tệp bị lỗi cú pháp và gặp đủ hai lỗi kinh điển của <code>launchd</code>.</p><p>Hãy sửa trực tiếp tệp <code>vn.labflow.sao-luu.plist</code> sao cho đáp ứng đủ 4 yêu cầu:</p><ol><li>Sửa thẻ XML đóng sai (<code>&lt;/integr&gt;</code> thành <code>&lt;/integer&gt;</code>) để tệp hợp lệ theo chuẩn Apple plist.</li><li>Sửa <code>ProgramArguments</code> thành mảng <b>3 phần tử <code>&lt;string&gt;</code> riêng biệt</b>, dùng đường dẫn tuyệt đối (không dùng <code>~</code> và không gộp vào một chuỗi): <code>/bin/bash</code>, <code>/Users/an/bin/sao-luu.sh</code>, và <code>--nhanh</code>.</li><li>Thêm khoá <code>EnvironmentVariables</code> (kiểu <code>&lt;dict&gt;</code>) chứa khoá <code>PATH</code> với giá trị <code>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</code> để tác vụ gọi được công cụ Homebrew.</li><li>Giữ nguyên <code>Label</code> là <code>vn.labflow.sao-luu</code>, <code>StartCalendarInterval</code> là <code>Hour</code> = <code>2</code> và <code>Minute</code> = <code>30</code> (kiểu <code>&lt;integer&gt;</code>), và <code>StandardErrorPath</code> là <code>/Users/an/logs/sao-luu.err.log</code>.</li></ol><p>Gợi ý kiểm tra nhanh tệp plist hợp lệ: trên Mac chạy <code>plutil -lint vn.labflow.sao-luu.plist</code>; trên cả Mac và Linux chạy:</p><pre>python3 -c \"import plistlib; print(plistlib.load(open('vn.labflow.sao-luu.plist', 'rb')))\"</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Separate the executable and its arguments.|||`launchd` không chạy qua shell nên `ProgramArguments` phải tách từng đối số thành một thẻ `<string>` riêng, không hiểu dấu `~` và không tách dấu cách.",
+        "Include an explicit PATH in the environment dictionary.|||Mặc định `launchd` chỉ cấp `PATH=/usr/bin:/bin:/usr/sbin:/sbin`; thêm khối `<key>EnvironmentVariables</key><dict><key>PATH</key><string>...</string></dict>` ngang cấp với `Label`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-152-fix-a-broken-launchagent-plist-file.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > vn.labflow.sao-luu.plist <<'EOF'\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n  <key>Label</key>\n  <string>vn.labflow.sao-luu</string>\n  <key>ProgramArguments</key>\n  <array>\n    <string>~/bin/sao-luu.sh --nhanh</string>\n  </array>\n  <key>StartCalendarInterval</key>\n  <dict>\n    <key>Hour</key>\n    <integer>2</integr>\n    <key>Minute</key>\n    <integer>30</integer>\n  </dict>\n  <key>StandardErrorPath</key>\n  <string>/Users/an/logs/sao-luu.err.log</string>\n</dict>\n</plist>\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-152-fix-a-broken-launchagent-plist-file.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f vn.labflow.sao-luu.plist ]; then\n  echo \"Không tìm thấy tệp vn.labflow.sao-luu.plist.\"\n  exit 1\nfi\npython3 - <<'PY'\nimport plistlib, sys\n\ntry:\n    with open(\"vn.labflow.sao-luu.plist\", \"rb\") as f:\n        data = plistlib.load(f)\nexcept Exception:\n    print(\"Tệp plist bị lỗi cú pháp XML.\")\n    sys.exit(1)\n\nif not isinstance(data, dict):\n    print(\"Phần gốc của tệp plist phải là một dict.\")\n    sys.exit(1)\n\nif data.get(\"Label\") != \"vn.labflow.sao-luu\":\n    print(\"Khoá Label bị thiếu hoặc sai giá trị.\")\n    sys.exit(1)\n\nif data.get(\"ProgramArguments\") != [\"/bin/bash\", \"/Users/an/bin/sao-luu.sh\", \"--nhanh\"]:\n    print(\"ProgramArguments phải là mảng 3 chuỗi riêng biệt với đường dẫn tuyệt đối.\")\n    sys.exit(1)\n\nsched = data.get(\"StartCalendarInterval\")\nif (\n    not isinstance(sched, dict)\n    or type(sched.get(\"Hour\")) is not int\n    or type(sched.get(\"Minute\")) is not int\n    or sched.get(\"Hour\") != 2\n    or sched.get(\"Minute\") != 30\n):\n    print(\"StartCalendarInterval phải có Hour=2 và Minute=30 kiểu số nguyên.\")\n    sys.exit(1)\n\nenv = data.get(\"EnvironmentVariables\")\nif not isinstance(env, dict) or not isinstance(env.get(\"PATH\"), str):\n    print(\"Thiếu EnvironmentVariables chứa khoá PATH.\")\n    sys.exit(1)\n\nparts = env[\"PATH\"].split(\":\")\nif \"/opt/homebrew/bin\" not in parts or \"/usr/bin\" not in parts or \"/bin\" not in parts:\n    print(\"PATH trong EnvironmentVariables phải chứa /opt/homebrew/bin, /usr/bin và /bin.\")\n    sys.exit(1)\nif parts.index(\"/opt/homebrew/bin\") > parts.index(\"/usr/bin\"):\n    print(\"Trong PATH, /opt/homebrew/bin cần đứng trước /usr/bin.\")\n    sys.exit(1)\n\nif data.get(\"StandardErrorPath\") != \"/Users/an/logs/sao-luu.err.log\":\n    print(\"Khoá StandardErrorPath bị thiếu hoặc sai giá trị.\")\n    sys.exit(1)\nPY\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Viết lại tệp plist đúng chuẩn XML, tách riêng 3 phần tử ProgramArguments và khai báo PATH có Homebrew\ncat > vn.labflow.sao-luu.plist <<'EOF'\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n  <key>Label</key>\n  <string>vn.labflow.sao-luu</string>\n  <key>ProgramArguments</key>\n  <array>\n    <string>/bin/bash</string>\n    <string>/Users/an/bin/sao-luu.sh</string>\n    <string>--nhanh</string>\n  </array>\n  <key>StartCalendarInterval</key>\n  <dict>\n    <key>Hour</key>\n    <integer>2</integer>\n    <key>Minute</key>\n    <integer>30</integer>\n  </dict>\n  <key>EnvironmentVariables</key>\n  <dict>\n    <key>PATH</key>\n    <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>\n  </dict>\n  <key>StandardErrorPath</key>\n  <string>/Users/an/logs/sao-luu.err.log</string>\n</dict>\n</plist>\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>launchd receives an argument vector rather than a shell command string. A minimal environment can omit Homebrew tools.</p><pre>cat &gt; vn.labflow.sao-luu.plist &lt;&lt;'EOF'\n&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n&lt;!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\"&gt;\n&lt;plist version=\"1.0\"&gt;\n&lt;dict&gt;\n  &lt;key&gt;Label&lt;/key&gt;\n  &lt;string&gt;vn.labflow.sao-luu&lt;/string&gt;\n  &lt;key&gt;ProgramArguments&lt;/key&gt;\n  &lt;array&gt;\n    &lt;string&gt;/bin/bash&lt;/string&gt;\n    &lt;string&gt;/Users/an/bin/sao-luu.sh&lt;/string&gt;\n    &lt;string&gt;--nhanh&lt;/string&gt;\n  &lt;/array&gt;\n  &lt;key&gt;StartCalendarInterval&lt;/key&gt;\n  &lt;dict&gt;\n    &lt;key&gt;Hour&lt;/key&gt;\n    &lt;integer&gt;2&lt;/integer&gt;\n    &lt;key&gt;Minute&lt;/key&gt;\n    &lt;integer&gt;30&lt;/integer&gt;\n  &lt;/dict&gt;\n  &lt;key&gt;EnvironmentVariables&lt;/key&gt;\n  &lt;dict&gt;\n    &lt;key&gt;PATH&lt;/key&gt;\n    &lt;string&gt;/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin&lt;/string&gt;\n  &lt;/dict&gt;\n  &lt;key&gt;StandardErrorPath&lt;/key&gt;\n  &lt;string&gt;/Users/an/logs/sao-luu.err.log&lt;/string&gt;\n&lt;/dict&gt;\n&lt;/plist&gt;\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p><code>launchd</code> truyền thẳng mảng <code>ProgramArguments</code> cho <code>execve</code> mà không đi qua shell, nên gộp nhiều từ vào một <code>&lt;string&gt;</code> sẽ khiến hệ thống tìm tệp có tên chứa cả dấu cách và báo lỗi. Đồng thời, khai báo <code>EnvironmentVariables</code> với <code>PATH</code> có <code>/opt/homebrew/bin</code> trước <code>/usr/bin</code> giúp tác vụ không bị mã thoát <code>127</code> khi gọi công cụ cài qua Homebrew.</p><pre># Viết lại tệp plist đúng chuẩn XML, tách riêng 3 phần tử ProgramArguments và khai báo PATH có Homebrew\ncat &gt; vn.labflow.sao-luu.plist &lt;&lt;'EOF'\n&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n&lt;!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\"&gt;\n&lt;plist version=\"1.0\"&gt;\n&lt;dict&gt;\n  &lt;key&gt;Label&lt;/key&gt;\n  &lt;string&gt;vn.labflow.sao-luu&lt;/string&gt;\n  &lt;key&gt;ProgramArguments&lt;/key&gt;\n  &lt;array&gt;\n    &lt;string&gt;/bin/bash&lt;/string&gt;\n    &lt;string&gt;/Users/an/bin/sao-luu.sh&lt;/string&gt;\n    &lt;string&gt;--nhanh&lt;/string&gt;\n  &lt;/array&gt;\n  &lt;key&gt;StartCalendarInterval&lt;/key&gt;\n  &lt;dict&gt;\n    &lt;key&gt;Hour&lt;/key&gt;\n    &lt;integer&gt;2&lt;/integer&gt;\n    &lt;key&gt;Minute&lt;/key&gt;\n    &lt;integer&gt;30&lt;/integer&gt;\n  &lt;/dict&gt;\n  &lt;key&gt;EnvironmentVariables&lt;/key&gt;\n  &lt;dict&gt;\n    &lt;key&gt;PATH&lt;/key&gt;\n    &lt;string&gt;/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin&lt;/string&gt;\n  &lt;/dict&gt;\n  &lt;key&gt;StandardErrorPath&lt;/key&gt;\n  &lt;string&gt;/Users/an/logs/sao-luu.err.log&lt;/string&gt;\n&lt;/dict&gt;\n&lt;/plist&gt;\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 15.2 Launch service statuses",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "printf",
+        "awk",
+        "positional arguments",
+        "exit status"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'PID\\tStatus\\tLabel\\n2720\\t0\\thomebrew.mxcl.postgres\\n-\\t-9\\tvn.labflow.worker\\n-\\t127\\tvn.labflow.backup\\n' | \\\nawk 'NR&gt;1 &amp;&amp; $2 != 0 {\n  loai = ($2 &lt; 0) ? \"signal \" (-$2) : \"exit \" $2\n  print $3 \":\", loai\n}'</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'PID\\tStatus\\tLabel\\n2720\\t0\\thomebrew.mxcl.postgres\\n-\\t-9\\tvn.labflow.worker\\n-\\t127\\tvn.labflow.backup\\n' | \\\nawk 'NR&gt;1 &amp;&amp; $2 != 0 {\n  loai = ($2 &lt; 0) ? \"signal \" (-$2) : \"exit \" $2\n  print $3 \":\", loai\n}'</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 15.2 Launch service statuses\n\nAnswer in the answer panel (no code needed).\n\n1. The snippet parses sample launchctl list output, where a negative Status represents the signal that stopped the job. What does it print?Đoạn lệnh sau phân tích đầu ra mẫu của launchctl list, trong đó số âm ở cột Status biểu thị tín hiệu đã dừng tác vụ. Kết quả in ra là gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nvn.labflow.worker: signal 9\nvn.labflow.backup: exit 127\n\nThe negative status identifies signal nine. The positive code represents an exit status.\n\n`awk` bỏ dòng tiêu đề (`NR>1`) và dòng có `Status` bằng `0` (`homebrew.mxcl.postgres`). Với `-9`, điều kiện `$2 < 0` đúng nên `(-$2)` đảo dấu thành `9` (`signal 9`); còn `127` lớn hơn `0` nên in `exit 127`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>vn.labflow.worker: signal 9\nvn.labflow.backup: exit 127</pre><p>The negative status identifies signal nine. The positive code represents an exit status.</p>",
+      "solutionExplanationHtmlVi": "<pre>vn.labflow.worker: signal 9\nvn.labflow.backup: exit 127</pre><p><code>awk</code> bỏ dòng tiêu đề (<code>NR&gt;1</code>) và dòng có <code>Status</code> bằng <code>0</code> (<code>homebrew.mxcl.postgres</code>). Với <code>-9</code>, điều kiện <code>$2 &lt; 0</code> đúng nên <code>(-$2)</code> đảo dấu thành <code>9</code> (<code>signal 9</code>); còn <code>127</code> lớn hơn <code>0</code> nên in <code>exit 127</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The snippet parses sample <code>launchctl list</code> output, where a negative <code>Status</code> represents the signal that stopped the job. What does it print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau phân tích đầu ra mẫu của <code>launchctl list</code>, trong đó số âm ở cột <code>Status</code> biểu thị tín hiệu đã dừng tác vụ. Kết quả in ra là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>vn.labflow.worker: signal 9\nvn.labflow.backup: exit 127</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>homebrew.mxcl.postgres: exit 0\nvn.labflow.worker: signal 9\nvn.labflow.backup: exit 127</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>vn.labflow.backup: exit 127</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>vn.labflow.worker: signal -9\nvn.labflow.backup: exit 127</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The negative status identifies signal nine. The positive code represents an exit status.</p><p><i>VI: <code>awk</code> bỏ dòng tiêu đề (<code>NR&gt;1</code>) và dòng có <code>Status</code> bằng <code>0</code> (<code>homebrew.mxcl.postgres</code>). Với <code>-9</code>, điều kiện <code>$2 &lt; 0</code> đúng nên <code>(-$2)</code> đảo dấu thành <code>9</code> (<code>signal 9</code>); còn <code>127</code> lớn hơn <code>0</code> nên in <code>exit 127</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 15.2 Write a report script that runs safely under a bare launchd environment and Keychain",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "set",
+        "env",
+        "cd"
+      ],
+      "prerequisites": [
+        "lnx-15-2-macos-cong-cu"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The LabFlow team needs a nightly order-report script <code>bai.sh</code> to run under <code>launchd</code> on macOS. The working directory provides:</p><ul><li><code>homebrew/bin/security</code>: a mock of macOS <code>security find-generic-password -s &lt;service&gt; -w</code> (reads from mock <code>keychain.db</code>; exits with code <code>44</code> if the service is not found).</li><li><code>don-hang.csv</code>: sample order log with columns <code>id,status,amount</code>.</li></ul><p>Write <code>bai.sh</code> accepting exactly 3 arguments:</p><pre>bai.sh &lt;csv_file&gt; &lt;service_name&gt; &lt;report_file&gt;</pre><p>Requirements:</p><ol><li>Must succeed under a bare <code>launchd</code> environment:<br><code>env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash bai.sh don-hang.csv labflow-orders bao-cao.txt</code><br>The script must prepend <code>homebrew/bin</code> to the <b>front of <code>PATH</code></b> (before <code>/usr/bin</code>) so it calls the mock <code>security</code> binary (do not read <code>keychain.db</code> directly).</li><li>If the argument count is not <code>3</code> or <code>&lt;csv_file&gt;</code> is not an existing file: print an error to <code>stderr</code>, do not create <code>&lt;report_file&gt;</code>, and exit with code <code>2</code>.</li><li>Fetch the token using <code>security find-generic-password -s \"&lt;service_name&gt;\" -w</code>. If that command fails (e.g. exit <code>44</code> for a missing item), exit with that <b>exact exit code</b> and do not create <code>&lt;report_file&gt;</code>.</li><li>Count rows whose <code>status</code> column equals <code>PAID</code> (<code>paid_count</code>) and sum their <code>amount</code> column (<code>paid_total</code>). For an empty file or no <code>PAID</code> rows, both are <code>0</code>.</li><li>Write exactly these 4 lines to <code>&lt;report_file&gt;</code> (never print or write the raw token to <code>stdout</code> or the report file):</li></ol><pre>service=&lt;service_name&gt;\ntoken_len=&lt;token_length&gt;\npaid_count=&lt;paid_order_count&gt;\npaid_total=&lt;paid_order_total&gt;</pre><ol><li>Safely handle spaces in <code>&lt;csv_file&gt;</code> and <code>&lt;report_file&gt;</code>.</li></ol><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Nhóm LabFlow cần một script <code>bai.sh</code> tổng hợp log đơn hàng hằng đêm trên máy Mac qua <code>launchd</code>. Trong thư mục hiện tại đã dựng sẵn:</p><ul><li><code>homebrew/bin/security</code>: lệnh giả lập <code>security find-generic-password -s &lt;ten-dich-vu&gt; -w</code> của macOS (lấy token từ kho giả lập <code>keychain.db</code>; nếu không tìm thấy dịch vụ sẽ thoát mã <code>44</code>).</li><li><code>don-hang.csv</code>: tệp đơn hàng mẫu gồm 3 cột <code>id,status,amount</code>.</li></ul><p>Hãy viết <code>bai.sh</code> nhận đúng 3 tham số:</p><pre>bai.sh &lt;tep_csv&gt; &lt;ten_dich_vu&gt; &lt;tep_bao_cao&gt;</pre><p>Các yêu cầu bắt buộc:</p><ol><li>Chạy được dưới môi trường <code>launchd</code> sạch:<br><code>env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash bai.sh don-hang.csv labflow-orders bao-cao.txt</code><br>Script phải tự đưa thư mục <code>homebrew/bin</code> lên <b>đầu <code>PATH</code></b> (trước <code>/usr/bin</code>) để gọi đúng lệnh <code>security</code> giả lập (không đọc trực tiếp <code>keychain.db</code>).</li><li>Nếu số tham số khác <code>3</code> hoặc <code>&lt;tep_csv&gt;</code> không phải tệp tồn tại: in lỗi ra <code>stderr</code>, không tạo <code>&lt;tep_bao_cao&gt;</code>, và thoát mã <code>2</code>.</li><li>Lấy token bằng <code>security find-generic-password -s \"&lt;ten_dich_vu&gt;\" -w</code>. Nếu lệnh thất bại (ví dụ không có dịch vụ, trả mã <code>44</code>): thoát với <b>đúng mã thoát đó</b>, không tạo <code>&lt;tep_bao_cao&gt;</code>.</li><li>Tính số đơn có cột <code>status</code> là <code>PAID</code> (<code>paid_count</code>) và tổng cột <code>amount</code> của chúng (<code>paid_total</code>). Nếu tệp CSV rỗng hoặc không có đơn <code>PAID</code> nào thì cả hai bằng <code>0</code>.</li><li>Ghi vào <code>&lt;tep_bao_cao&gt;</code> đúng 4 dòng sau (tuyệt đối không in hay ghi giá trị token ra <code>stdout</code> hoặc tệp báo cáo):</li></ol><pre>service=&lt;ten_dich_vu&gt;\ntoken_len=&lt;so_ky_tu_cua_token&gt;\npaid_count=&lt;so_don_PAID&gt;\npaid_total=&lt;tong_tien_PAID&gt;</pre><ol><li>Xử lý an toàn khi đường dẫn <code>&lt;tep_csv&gt;</code> hoặc <code>&lt;tep_bao_cao&gt;</code> có dấu cách.</li></ol><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Resolve the local tool directory first.|||Đầu script, tính thư mục chứa `bai.sh` bằng `script_dir=$(cd \"$(dirname \"$0\")\" && pwd)` rồi `export PATH=\"$script_dir/homebrew/bin:$PATH\"` để ưu tiên `homebrew/bin` trước `/usr/bin`.",
+        "Save the lookup status and report only the token length.|||Lưu mã thoát ngay sau khi gọi `security` (`rc=$?`), tính độ dài token bằng `${#token}`, luôn bọc tên tệp trong dấu nháy kép `\"$csv_file\"`, và dùng `END { printf \"%d %d\\n\", count + 0, total + 0 }` trong `awk` để tệp rỗng vẫn ra `0 0`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-152-write-a-report-script-that-runs-saf.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p homebrew/bin\ncat > homebrew/bin/security <<'EOF'\n#!/bin/bash\nif [ \"$1\" != \"find-generic-password\" ]; then\n  echo \"security: unsupported subcommand\" >&2\n  exit 2\nfi\nshift\nsvc=\"\"\nwant_pw=0\nwhile [ $# -gt 0 ]; do\n  case \"$1\" in\n    -s) svc=\"$2\"; shift 2 ;;\n    -w) want_pw=1; shift ;;\n    *) shift ;;\n  esac\ndone\nif [ -z \"$svc\" ] || [ \"$want_pw\" -ne 1 ]; then\n  echo \"security: missing -s or -w\" >&2\n  exit 2\nfi\ndb=\"${0%/*}/../../keychain.db\"\nif [ ! -f \"$db\" ]; then\n  echo \"security: SecKeychainSearchCopyNext: The specified item could not be found in the keychain.\" >&2\n  exit 44\nfi\nwhile IFS='=' read -r k v || [ -n \"$k\" ]; do\n  if [ \"$k\" = \"$svc\" ]; then\n    printf '%s\\n' \"$v\"\n    exit 0\n  fi\ndone < \"$db\"\necho \"security: SecKeychainSearchCopyNext: The specified item could not be found in the keychain.\" >&2\nexit 44\nEOF\nchmod +x homebrew/bin/security\n\ncat > keychain.db <<'EOF'\nlabflow-orders=tok-9941-secret-alpha\nlabflow-photos=tok-7712-secret\nEOF\n\ncat > don-hang.csv <<'EOF'\nid,status,amount\nORD-01,PAID,120000\nORD-02,CANCELLED,50000\nORD-03,PAID,85000\nORD-04,PENDING,40000\nORD-05,PAID,95000\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-152-write-a-report-script-that-runs-saf.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -f bai.sh ]; then\n  echo \"Chưa có tệp bai.sh.\"\n  exit 1\nfi\nif grep -v '^[[:space:]]*#' bai.sh | grep -q 'keychain\\.db'; then\n  echo \"bai.sh phải gọi lệnh security thay vì đọc trực tiếp keychain.db.\"\n  exit 1\nfi\n\ntmp_dir=\".kiem_b6_$$\"\nmkdir -p \"$tmp_dir\"\ntrap 'rm -rf \"$tmp_dir\"' EXIT\n\nout1=\"$tmp_dir/out1.txt\"\nstdout1=$(env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash bai.sh don-hang.csv labflow-orders \"$out1\" 2>\"$tmp_dir/err1.txt\")\nrc1=$?\nif [ \"$rc1\" -ne 0 ]; then\n  echo \"bai.sh thất bại (mã $rc1) khi chạy dưới môi trường launchd sạch (env -i).\"\n  exit 1\nfi\nif printf '%s' \"$stdout1\" | grep -q 'tok-9941-secret-alpha'; then\n  echo \"bai.sh không được in giá trị token ra stdout.\"\n  exit 1\nfi\nif [ ! -f \"$out1\" ]; then\n  echo \"bai.sh chưa tạo tệp báo cáo đầu ra.\"\n  exit 1\nfi\nif grep -q 'tok-9941-secret-alpha' \"$out1\"; then\n  echo \"Tệp báo cáo không được chứa giá trị token gốc.\"\n  exit 1\nfi\nexp1=$(printf 'service=labflow-orders\\ntoken_len=21\\npaid_count=3\\npaid_total=300000\\n')\nif [ \"$(cat \"$out1\")\" != \"$exp1\" ]; then\n  echo \"Kết quả trên bộ dữ liệu chuẩn chưa đúng định dạng hoặc số liệu.\"\n  exit 1\nfi\n\ncsv_sp=\"$tmp_dir/don hang thang 9.csv\"\nout2=\"$tmp_dir/bao cao 9.txt\"\nprintf 'id,status,amount\\nA-1,PAID,50000\\nA-2,PAID,25000\\nA-3,REFUND,10000\\n' > \"$csv_sp\"\nenv -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash bai.sh \"$csv_sp\" labflow-photos \"$out2\" >/dev/null 2>&1\nrc2=$?\nif [ \"$rc2\" -ne 0 ] || [ ! -f \"$out2\" ]; then\n  echo \"bai.sh bị lỗi khi tên tệp đầu vào hoặc đầu ra có dấu cách.\"\n  exit 1\nfi\nexp2=$(printf 'service=labflow-photos\\ntoken_len=15\\npaid_count=2\\npaid_total=75000\\n')\nif [ \"$(cat \"$out2\")\" != \"$exp2\" ]; then\n  echo \"Kết quả chưa đúng với tệp có dấu cách hoặc dịch vụ thứ hai.\"\n  exit 1\nfi\n\ncsv_empty=\"$tmp_dir/rong.csv\"\nout3=\"$tmp_dir/out3.txt\"\n: > \"$csv_empty\"\nenv -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash bai.sh \"$csv_empty\" labflow-photos \"$out3\" >/dev/null 2>&1\nrc3=$?\nif [ \"$rc3\" -ne 0 ] || [ ! -f \"$out3\" ]; then\n  echo \"bai.sh bị lỗi khi tệp CSV đầu vào rỗng.\"\n  exit 1\nfi\nexp3=$(printf 'service=labflow-photos\\ntoken_len=15\\npaid_count=0\\npaid_total=0\\n')\nif [ \"$(cat \"$out3\")\" != \"$exp3\" ]; then\n  echo \"Khi tệp CSV rỗng, paid_count và paid_total phải bằng 0.\"\n  exit 1\nfi\n\nenv -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash bai.sh don-hang.csv labflow-orders >/dev/null 2>&1\nrc4=$?\nif [ \"$rc4\" -ne 2 ]; then\n  echo \"Khi thiếu tham số, bai.sh phải thoát mã 2.\"\n  exit 1\nfi\n\nout5=\"$tmp_dir/out5.txt\"\nenv -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash bai.sh don-hang.csv khong-ton-tai \"$out5\" >/dev/null 2>&1\nrc5=$?\nif [ \"$rc5\" -ne 44 ]; then\n  echo \"Khi không tìm thấy dịch vụ trong Keychain, bai.sh phải thoát đúng mã 44.\"\n  exit 1\nfi\nif [ -e \"$out5\" ]; then\n  echo \"Không được tạo tệp báo cáo khi lệnh security thất bại.\"\n  exit 1\nfi\n\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "cat > bai.sh <<'EOF'\n#!/bin/bash\nset -u\n\n# Đặt homebrew/bin lên đầu PATH để chạy đúng cả dưới môi trường launchd sạch (env -i)\nscript_dir=$(cd \"$(dirname \"$0\")\" && pwd)\nexport PATH=\"$script_dir/homebrew/bin:$PATH\"\n\nif [ \"$#\" -ne 3 ]; then\n  echo \"Cach dung: $0 <tep_csv> <ten_dich_vu> <tep_bao_cao>\" >&2\n  exit 2\nfi\n\ncsv_file=\"$1\"\nservice_name=\"$2\"\nout_file=\"$3\"\n\nif [ ! -f \"$csv_file\" ]; then\n  echo \"Khong tim thay tep du lieu: $csv_file\" >&2\n  exit 2\nfi\n\n# Lấy bí mật từ Keychain qua security và giữ nguyên mã thoát nếu thất bại\ntoken=$(security find-generic-password -s \"$service_name\" -w)\nrc=$?\nif [ \"$rc\" -ne 0 ]; then\n  exit \"$rc\"\nfi\ntoken_len=${#token}\n\n# Cộng dồn đơn PAID; thêm + 0 trong END để tệp rỗng vẫn xuất 0 0\nstats=$(awk -F',' '\n  NR > 1 && $2 == \"PAID\" { count++; total += $3 }\n  END { printf \"%d %d\\n\", count + 0, total + 0 }\n' \"$csv_file\")\npaid_count=${stats%% *}\npaid_total=${stats#* }\n\nprintf 'service=%s\\ntoken_len=%s\\npaid_count=%s\\npaid_total=%s\\n' \\\n  \"$service_name\" \"$token_len\" \"$paid_count\" \"$paid_total\" > \"$out_file\"\nEOF\nchmod +x bai.sh\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The simulated lookup can fail independently of CSV processing. Keeping the value private and reporting zero totals for empty input makes the report predictable.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nset -u\n\nscript_dir=$(cd \"$(dirname \"$0\")\" &amp;&amp; pwd)\nexport PATH=\"$script_dir/homebrew/bin:$PATH\"\n\nif [ \"$#\" -ne 3 ]; then\n  echo \"Cach dung: $0 &lt;tep_csv&gt; &lt;ten_dich_vu&gt; &lt;tep_bao_cao&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ncsv_file=\"$1\"\nservice_name=\"$2\"\nout_file=\"$3\"\n\nif [ ! -f \"$csv_file\" ]; then\n  echo \"Khong tim thay tep du lieu: $csv_file\" &gt;&amp;2\n  exit 2\nfi\n\ntoken=$(security find-generic-password -s \"$service_name\" -w)\nrc=$?\nif [ \"$rc\" -ne 0 ]; then\n  exit \"$rc\"\nfi\ntoken_len=${#token}\n\nstats=$(awk -F',' '\n  NR &gt; 1 &amp;&amp; $2 == \"PAID\" { count++; total += $3 }\n  END { printf \"%d %d\\n\", count + 0, total + 0 }\n' \"$csv_file\")\npaid_count=${stats%% *}\npaid_total=${stats#* }\n\nprintf 'service=%s\\ntoken_len=%s\\npaid_count=%s\\npaid_total=%s\\n' \\\n  \"$service_name\" \"$token_len\" \"$paid_count\" \"$paid_total\" &gt; \"$out_file\"\nEOF\nchmod +x bai.sh</pre>",
+      "solutionExplanationHtmlVi": "<p>Khi chạy dưới <code>launchd</code>, <code>PATH</code> chỉ có <code>/usr/bin:/bin:/usr/sbin:/sbin</code> nên script phải chủ động đưa <code>homebrew/bin</code> lên đầu <code>PATH</code> (trước <code>/usr/bin</code>, giống cách Homebrew ưu tiên <code>/opt/homebrew/bin</code>). Ngoài ra, việc lấy token từ <code>security</code> mà không ghi token ra tệp hay <code>stdout</code>, giữ đúng mã thoát <code>44</code>, và bọc nháy kép toàn bộ tên tệp giúp script chạy bền vững trong thực tế.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\n#!/bin/bash\nset -u\n\n# Đặt homebrew/bin lên đầu PATH để chạy đúng cả dưới môi trường launchd sạch (env -i)\nscript_dir=$(cd \"$(dirname \"$0\")\" &amp;&amp; pwd)\nexport PATH=\"$script_dir/homebrew/bin:$PATH\"\n\nif [ \"$#\" -ne 3 ]; then\n  echo \"Cach dung: $0 &lt;tep_csv&gt; &lt;ten_dich_vu&gt; &lt;tep_bao_cao&gt;\" &gt;&amp;2\n  exit 2\nfi\n\ncsv_file=\"$1\"\nservice_name=\"$2\"\nout_file=\"$3\"\n\nif [ ! -f \"$csv_file\" ]; then\n  echo \"Khong tim thay tep du lieu: $csv_file\" &gt;&amp;2\n  exit 2\nfi\n\n# Lấy bí mật từ Keychain qua security và giữ nguyên mã thoát nếu thất bại\ntoken=$(security find-generic-password -s \"$service_name\" -w)\nrc=$?\nif [ \"$rc\" -ne 0 ]; then\n  exit \"$rc\"\nfi\ntoken_len=${#token}\n\n# Cộng dồn đơn PAID; thêm + 0 trong END để tệp rỗng vẫn xuất 0 0\nstats=$(awk -F',' '\n  NR &gt; 1 &amp;&amp; $2 == \"PAID\" { count++; total += $3 }\n  END { printf \"%d %d\\n\", count + 0, total + 0 }\n' \"$csv_file\")\npaid_count=${stats%% *}\npaid_total=${stats#* }\n\nprintf 'service=%s\\ntoken_len=%s\\npaid_count=%s\\npaid_total=%s\\n' \\\n  \"$service_name\" \"$token_len\" \"$paid_count\" \"$paid_total\" &gt; \"$out_file\"\nEOF\nchmod +x bai.sh</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

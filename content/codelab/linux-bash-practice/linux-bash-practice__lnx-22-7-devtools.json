@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-22-7-devtools",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-22-7-devtools"
+  },
+  "exercises": [
+    {
+      "title": "Linux 22.7 An HTML response in a JSON parser",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "jq",
+        "echo",
+        "head"
+      ],
+      "prerequisites": [
+        "lnx-22-7-devtools"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '&lt;html&gt;Dang bao tri&lt;/html&gt;' &gt; a.txt\njq -r .ten a.txt 2&gt;/dev/null || echo \"khong phai JSON, bat dau bang: $(head -c 1 a.txt)\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '&lt;html&gt;Dang bao tri&lt;/html&gt;' &gt; a.txt\njq -r .ten a.txt 2&gt;/dev/null || echo \"khong phai JSON, bat dau bang: $(head -c 1 a.txt)\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 22.7 An HTML response in a JSON parser\n\nAnswer in the answer panel (no code needed).\n\n1. The server returns HTML while the code expects JSON. What does this print?Trang trả về HTML trong khi mã chờ JSON. Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\nkhong phai JSON, bat dau bang: <\n\nThe parser rejects the HTML document. The fallback reads the first character to identify the unexpected format.\n\nKý tự đầu tiên là `<`, dấu mở của HTML. Trình duyệt gặp đúng chuyện này thì báo `Unexpected token '<'`. Thấy câu đó, hãy mở thẻ Response để xem máy chủ thực sự gửi về cái gì.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>khong phai JSON, bat dau bang: &lt;</pre><p>The parser rejects the HTML document. The fallback reads the first character to identify the unexpected format.</p>",
+      "solutionExplanationHtmlVi": "<pre>khong phai JSON, bat dau bang: &lt;</pre><p>Ký tự đầu tiên là <code>&lt;</code>, dấu mở của HTML. Trình duyệt gặp đúng chuyện này thì báo <code>Unexpected token '&lt;'</code>. Thấy câu đó, hãy mở thẻ Response để xem máy chủ thực sự gửi về cái gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>The server returns HTML while the code expects JSON. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trang trả về HTML trong khi mã chờ JSON. Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>khong phai JSON, bat dau bang: &lt;</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>Dang bao tri</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>khong phai JSON, bat dau bang: h</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>null</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The parser rejects the HTML document. The fallback reads the first character to identify the unexpected format.</p><p><i>VI: Ký tự đầu tiên là <code>&lt;</code>, dấu mở của HTML. Trình duyệt gặp đúng chuyện này thì báo <code>Unexpected token '&lt;'</code>. Thấy câu đó, hãy mở thẻ Response để xem máy chủ thực sự gửi về cái gì.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 22.7 Which request makes the page slow?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "jq",
+        "pipelines",
+        "redirection",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-22-7-devtools"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May opens the restaurant's site and waits forever. In the browser May presses F12, opens the <b>Network</b> tab (which records every request the page makes) and saves it. You receive <code>mang.har</code>, which is really a JSON file.</p><p>The requests are in <code>.log.entries</code>. Each has its address in <code>.request.url</code>, its status code in <code>.response.status</code>, and its total time in <code>.time</code> (milliseconds).</p><p>Write to <code>cham-nhat.txt</code> the <b>three slowest requests</b>, slowest first, as <code>time code address</code>:</p><pre>900 200 https://quan.example/vi-du</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May mở trang quán ăn mà đợi mãi. Trong trình duyệt, May bấm phím F12, mở thẻ <b>Network</b> (nơi ghi mọi lần trang gọi ra ngoài) và bấm lưu lại. Bạn nhận được <code>mang.har</code>, thực ra là một tệp JSON.</p><p>Danh sách lần gọi nằm ở <code>.log.entries</code>. Mỗi lần gọi có địa chỉ ở <code>.request.url</code>, mã trả lời ở <code>.response.status</code> và tổng thời gian ở <code>.time</code> (phần nghìn giây).</p><p>Ghi vào <code>cham-nhat.txt</code> <b>ba lần gọi lâu nhất</b>, lâu nhất lên đầu, dạng <code>thời-gian mã địa-chỉ</code>:</p><pre>900 200 https://quan.example/vi-du</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Sort the HAR entries by request time and select the three longest.|||`jq` tự xếp được: `.log.entries | sort_by(.time)` xếp từ nhỏ tới lớn, `reverse` đảo lại, `.[:3]` lấy ba cái đầu.",
+        "Use raw jq output to combine duration, status and URL.|||Ghép chữ trong jq: `\"\\(.time) \\(.response.status) \\(.request.url)\"`, nhớ `-r` để bỏ ngoặc kép và `.[]` để đi vào từng lần gọi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-227-which-request-makes-the-page-slow.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\njq -n '{log: {version: \"1.2\", entries: [\n  [\"/\", 200, 120], [\"/kieu.css\", 200, 35], [\"/api/mon\", 200, 2140], [\"/anh/bia.jpg\", 200, 980],\n  [\"/ma.js\", 200, 88], [\"/api/khuyen-mai\", 404, 41], [\"/anh/pho.jpg\", 200, 1015], [\"/bieu-tuong.png\", 304, 9]\n] | map({request: {method: \"GET\", url: (\"https://quan.example\" + .[0])}, response: {status: .[1]}, time: .[2]})}}' > mang.har\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-227-which-request-makes-the-page-slow.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s cham-nhat.txt ]; then echo \"Chưa có tệp cham-nhat.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < cham-nhat.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -q '\"'; then echo \"Còn dính dấu ngoặc kép.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 3 ]; then echo \"cham-nhat.txt cần đúng 3 dòng.\"; exit 1; fi\ncase $co in \"2140 \"*) ;; *) echo \"Dòng đầu chưa phải lần gọi lâu nhất. Nếu bạn dùng sort, nhớ xếp theo số.\"; exit 1 ;; esac\nif [ \"$co\" != '2140 200 https://quan.example/api/mon\n1015 200 https://quan.example/anh/pho.jpg\n980 200 https://quan.example/anh/bia.jpg' ]; then echo \"Ba lần gọi, thứ tự hoặc dạng dòng chưa đúng.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# jq hiểu .time là số nên xếp đúng\njq -r '.log.entries | sort_by(.time) | reverse | .[:3][] | \"\\(.time) \\(.response.status) \\(.request.url)\"' mang.har > cham-nhat.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A few slow requests can dominate page load. The report identifies the individual calls rather than attributing the delay to the entire network.</p><pre>jq -r '.log.entries | sort_by(.time) | reverse | .[:3][] | \"\\(.time) \\(.response.status) \\(.request.url)\"' mang.har &gt; cham-nhat.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Trang chậm hiếm khi vì \"mạng yếu\" chung chung, thường là do một hai lần gọi. Ở đây <code>/api/mon</code> mất hơn hai giây nên đáng sửa trước, sau đó là hai tấm ảnh. Trong trình duyệt, bấm vào tiêu đề cột Time cũng ra đúng thứ tự này. Trước khi gửi tệp <code>.har</code> cho ai, nhớ rằng nó chứa cả cookie đăng nhập.</p><pre># jq hiểu .time là số nên xếp đúng\njq -r '.log.entries | sort_by(.time) | reverse | .[:3][] | \"\\(.time) \\(.response.status) \\(.request.url)\"' mang.har &gt; cham-nhat.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 22.7 Repeated console messages",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "wc",
+        "tr",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-22-7-devtools"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'gia.js:27 null\\ngia.js:27 null\\nanh.png 404\\ngia.js:27 null\\n' &gt; console.txt\nwc -l &lt; console.txt | tr -d ' '\nsort -u console.txt | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'gia.js:27 null\\ngia.js:27 null\\nanh.png 404\\ngia.js:27 null\\n' &gt; console.txt\nwc -l &lt; console.txt | tr -d ' '\nsort -u console.txt | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 22.7 Repeated console messages\n\nAnswer in the answer panel (no code needed).\n\n1. Many red lines in the Console. How many kinds of errors are there really?Nhiều dòng đỏ trong Console, thực ra có mấy loại lỗi?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n4\n2\n\nThe first count includes every console line. Sorting and removing duplicates leaves two distinct messages.\n\nBốn dòng đỏ nhưng chỉ có hai nguyên nhân: một dòng mã chạy hỏng ba lần, và một tấm ảnh thiếu. Gom lại trước khi hoảng. Sửa `gia.js:27` là ba dòng biến mất cùng lúc.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>4\n2</pre><p>The first count includes every console line. Sorting and removing duplicates leaves two distinct messages.</p>",
+      "solutionExplanationHtmlVi": "<pre>4\n2</pre><p>Bốn dòng đỏ nhưng chỉ có hai nguyên nhân: một dòng mã chạy hỏng ba lần, và một tấm ảnh thiếu. Gom lại trước khi hoảng. Sửa <code>gia.js:27</code> là ba dòng biến mất cùng lúc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Many red lines in the Console. How many kinds of errors are there really?</p><p style=\"opacity:.75;font-size:.92em\"><i>Nhiều dòng đỏ trong Console, thực ra có mấy loại lỗi?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>4\n4</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>4\n3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>2\n2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>4\n2</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first count includes every console line. Sorting and removing duplicates leaves two distinct messages.</p><p><i>VI: Bốn dòng đỏ nhưng chỉ có hai nguyên nhân: một dòng mã chạy hỏng ba lần, và một tấm ảnh thiếu. Gom lại trước khi hoảng. Sửa <code>gia.js:27</code> là ba dòng biến mất cùng lúc.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 22.7 Share a curl command without sharing the key",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "sed",
+        "pipelines",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-22-7-devtools"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An hits an error on the order page and clicks <b>Copy as cURL</b>: the browser turns that request into a command others can run exactly. An is about to paste it into a group chat when May steps in: it contains the <b>cookie</b> and login token, and whoever has them can enter An's account.</p><p>From <code>lenh.txt</code>, create <code>gui.txt</code>, a curl command that is safe to send:</p><ul><li>Remove every line carrying a secret: <code>-H</code> lines with <code>cookie:</code> or <code>authorization:</code> (upper or lower case), and the <code>-b</code> line (another way to send cookies).</li><li>Keep every other line word for word, in order.</li><li>The command must still run: every line except the last ends with <code>\\</code>, and <b>the last line does not</b>.</li></ul><p>The sample uses GIA and GIA-DE-TAP as dummy labels.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An gặp lỗi ở trang đặt món và bấm <b>Copy as cURL</b>: trình duyệt chép lần gọi đó thành một lệnh để người khác chạy lại y hệt. An sắp dán lệnh vào nhóm chat chung thì May ngăn lại: trong đó có <b>cookie</b> và mã đăng nhập, ai có chúng thì vào được tài khoản của An.</p><p>Từ <code>lenh.txt</code>, tạo <code>gui.txt</code> là lệnh curl an toàn để gửi:</p><ul><li>Bỏ hẳn các dòng mang bí mật: dòng <code>-H</code> có <code>cookie:</code> hoặc <code>authorization:</code> (chữ hoa hay thường đều bỏ), và dòng <code>-b</code> (một cách khác để gửi cookie).</li><li>Giữ nguyên từng chữ mọi dòng còn lại, đúng thứ tự.</li><li>Lệnh vẫn chạy được: mỗi dòng trừ dòng cuối kết thúc bằng dấu <code>\\</code>, còn <b>dòng cuối thì không</b>.</li></ul><p>Trong mẫu, GIA và GIA-DE-TAP chỉ là nhãn minh hoạ.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Remove authentication and cookie headers regardless of case, including the cookie option.|||`grep -v` bỏ dòng khớp, `-i` không phân biệt hoa thường, `-E` cho phép viết nhiều lựa chọn bằng dấu `|`. Đừng chỉ tìm chữ `cookie`: có dòng khác nhắc tới chữ đó mà không phải bí mật.",
+        "Remove the final continuation character while preserving the other lines.|||Lọc: `grep -viE \"^ *(-H '(cookie|authorization):|-b )\" lenh.txt`. Rồi bỏ dấu `\\` ở dòng cuối: `sed '$ s/ *\\\\$//'`, trong đó dấu `$` đầu tiên nghĩa là \"dòng cuối cùng\"."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-227-share-a-curl-command-without-sharin.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat > lenh.txt <<'EOF'\ncurl 'https://quan.example/api/don' \\\n  -X 'POST' \\\n  -H 'accept: application/json' \\\n  -H 'Authorization: GIA' \\\n  -H 'content-type: application/json' \\\n  -H 'referer: https://quan.example/chinh-sach-cookie' \\\n  --data-raw '{\"mon\":\"pho\",\"so_luong\":2,\"ghi_chu\":\"khong hanh\"}' \\\n  -b 'GIA-DE-TAP' \\\n  -H 'cookie: GIA-DE-TAP'\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-227-share-a-curl-command-without-sharin.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s gui.txt ]; then echo \"Chưa có tệp gui.txt, hoặc tệp đang trống.\"; exit 1; fi\nif grep -qi 'authorization:' gui.txt; then echo \"Mã đăng nhập (authorization) vẫn còn trong gui.txt.\"; exit 1; fi\nif grep -qiE '(^ *-b |^ *-H .cookie:)' gui.txt; then echo \"Cookie vẫn còn trong gui.txt. Nó có thể đi theo hai cách khác nhau.\"; exit 1; fi\nif ! grep -q 'chinh-sach-cookie' gui.txt; then echo \"Bạn bỏ nhầm một dòng chỉ nhắc tới chữ cookie chứ không chứa bí mật.\"; exit 1; fi\nif ! grep -qF -- '--data-raw' gui.txt; then echo \"Phần nội dung gửi đi (--data-raw) đã mất, người nhận sẽ không chạy lại được lỗi.\"; exit 1; fi\nif tail -1 gui.txt | grep -q '\\\\[[:space:]]*$'; then echo \"Dòng cuối vẫn còn dấu \\\\ nên lệnh chưa kết thúc: terminal sẽ ngồi chờ thêm.\"; exit 1; fi\nif [ \"$(cat gui.txt)\" != \"$(printf '%s\\n' \"curl 'https://quan.example/api/don' \\\\\" \"  -X 'POST' \\\\\" \"  -H 'accept: application/json' \\\\\" \"  -H 'content-type: application/json' \\\\\" \"  -H 'referer: https://quan.example/chinh-sach-cookie' \\\\\" \"  --data-raw '{\\\"mon\\\":\\\"pho\\\",\\\"so_luong\\\":2,\\\"ghi_chu\\\":\\\"khong hanh\\\"}'\")\" ]; then echo \"Các dòng còn lại phải giữ nguyên từng chữ, và mọi dòng trừ dòng cuối kết thúc bằng dấu \\\\ .\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ bỏ dòng mà tên tiêu đề đúng là cookie hay authorization, rồi dọn dấu \\ ở dòng cuối\ngrep -viE \"^ *(-H '(cookie|authorization):|-b )\" lenh.txt | sed '$ s/ *\\\\$//' > gui.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A copied request can include login credentials. Keep the useful request details, then check the body, URL and other headers for sensitive data before sharing.</p><pre>grep -viE \"^ *(-H '(cookie|authorization):|-b )\" lenh.txt | sed '$ s/ *\\\\$//' &gt; gui.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Lệnh curl sao chép từ trình duyệt mang theo cả chìa khoá đăng nhập. Bỏ phần đó đi, người nhận vẫn thấy đủ địa chỉ, cách gọi và nội dung gửi, họ tự thay chìa khoá của họ. Nếu đã lỡ dán ở nơi công khai thì hãy đăng xuất khỏi mọi thiết bị để chìa khoá cũ hết hiệu lực. Đây là dữ liệu giả. Với lệnh thật, kiểm tra thêm phần thân, tham số URL và các tiêu đề khác trước khi chia sẻ.</p><pre># Chỉ bỏ dòng mà tên tiêu đề đúng là cookie hay authorization, rồi dọn dấu \\ ở dòng cuối\ngrep -viE \"^ *(-H '(cookie|authorization):|-b )\" lenh.txt | sed '$ s/ *\\\\$//' &gt; gui.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 22.7 Read a HAR file for someone who is stuck",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "jq",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-22-7-devtools"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Every week the team receives a few <code>.har</code> files with the note \"the site is broken\". The lead asks you for <code>doc-har.sh</code> to point at the broken part automatically.</p><p><code>bash doc-har.sh mang.har</code> walks through <code>.log.entries</code> in order. For each request with a problem it prints <code>path: verdict</code>, using only the <b>first</b> verdict that applies:</p><ol><li><code>.response.status</code> is <code>0</code>: <code>bi chan hoac mat mang</code></li><li>code <code>500</code> or above: <code>loi may chu &lt;code&gt;</code></li><li>code <code>400</code> or above: <code>loi phia goi &lt;code&gt;</code></li><li>the path starts with <code>/api/</code> but <code>.response.content.mimeType</code> does not start with <code>application/json</code>: <code>tra ve khong phai JSON</code></li><li><code>.timings.wait</code> (time spent waiting for the server to think) is above <code>1000</code>: <code>may chu nghi lau &lt;number&gt; ms</code></li><li><code>.timings.receive</code> (download time) is above <code>1000</code>: <code>tai ve lau &lt;number&gt; ms</code></li></ol><p><code>path</code> is the address without <code>https://site-name</code> and without everything from <code>?</code> on. No problems at all: print <code>khong thay loi</code>. File is not valid JSON: message to stderr, code <code>2</code>. All other cases: code <code>0</code>.</p><p>The <code>mimeType</code> field may be absent; treat it as an empty string.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Mỗi tuần nhóm nhận vài tệp <code>.har</code> kèm câu \"trang của em bị lỗi\". Trưởng nhóm nhờ bạn viết <code>doc-har.sh</code> để nó tự chỉ ra chỗ hỏng.</p><p><code>bash doc-har.sh mang.har</code> đi qua <code>.log.entries</code> theo thứ tự. Với mỗi lần gọi có vấn đề, in <code>đường: kết-luận</code>, chỉ lấy kết luận <b>đầu tiên</b> đúng trong danh sách:</p><ol><li><code>.response.status</code> là <code>0</code>: <code>bi chan hoac mat mang</code></li><li>mã từ <code>500</code>: <code>loi may chu &lt;mã&gt;</code></li><li>mã từ <code>400</code>: <code>loi phia goi &lt;mã&gt;</code></li><li>đường bắt đầu bằng <code>/api/</code> mà <code>.response.content.mimeType</code> không bắt đầu bằng <code>application/json</code>: <code>tra ve khong phai JSON</code></li><li><code>.timings.wait</code> (thời gian đợi máy chủ nghĩ) lớn hơn <code>1000</code>: <code>may chu nghi lau &lt;số&gt; ms</code></li><li><code>.timings.receive</code> (thời gian tải về) lớn hơn <code>1000</code>: <code>tai ve lau &lt;số&gt; ms</code></li></ol><p><code>đường</code> là địa chỉ đã bỏ phần <code>https://tên-trang</code> và bỏ mọi thứ từ dấu <code>?</code>. Không có vấn đề nào: in <code>khong thay loi</code>. Tệp không phải JSON hợp lệ: báo ra stderr, mã <code>2</code>. Các trường hợp khác mã <code>0</code>.</p><p>Mục <code>mimeType</code> có thể vắng mặt, khi đó coi như chuỗi rỗng.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Extract the path without the scheme, host or query string.|||Để jq làm gần hết. Lấy đường: `.request.url | sub(\"^https?://[^/]+\"; \"\") | sub(\"\\\\?.*\"; \"\")`. Cất vào biến bằng `as $d |` để dùng lại.",
+        "Use ordered conditions and validate the JSON before reporting findings.|||Chuỗi `if ... elif ... else empty end` cho đúng một kết luận, và `empty` nghĩa là không in gì. Kiểm tệp trước bằng `jq -e . \"$1\" > /dev/null 2>&1`. Gom kết quả vào biến để biết có rỗng không."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-227-read-a-har-file-for-someone-who-is-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\njq -n '{log: {entries: [\n  [\"/\", 200, \"text/html\", 80, 20], [\"/api/mon?trang=2\", 200, \"text/html; charset=utf-8\", 60, 5],\n  [\"/api/don\", 500, \"application/json\", 40, 2], [\"/api/toi\", 401, \"application/json\", 12, 1],\n  [\"/api/bao-cao\", 200, \"application/json; charset=utf-8\", 3200, 15], [\"/anh/bia.jpg\", 200, \"image/jpeg\", 30, 4100],\n  [\"/theo-doi.js\", 0, \"\", 0, 0], [\"/kieu.css\", 304, \"text/css\", 9, 0]\n] | map({request: {url: (\"https://quan.example\" + .[0])}, response: {status: .[1], content: {mimeType: .[2]}}, timings: {wait: .[3], receive: .[4]}})}}' > mang.har\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-227-read-a-har-file-for-someone-who-is-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s doc-har.sh ]; then echo \"Chưa có tệp doc-har.sh, hoặc tệp đang trống.\"; exit 1; fi\ntrap 'rm -f .kiem.har' EXIT\nra=$(bash doc-har.sh mang.har 2>/dev/null); ma=$?\nif [ -z \"$ra\" ]; then echo \"doc-har.sh mang.har không in ra gì.\"; exit 1; fi\nmong='/api/mon: tra ve khong phai JSON\n/api/don: loi may chu 500\n/api/toi: loi phia goi 401\n/api/bao-cao: may chu nghi lau 3200 ms\n/anh/bia.jpg: tai ve lau 4100 ms\n/theo-doi.js: bi chan hoac mat mang'\nif [ \"$ra\" != \"$mong\" ]; then\n  thua=$(printf '%s\\n' \"$ra\" | grep -vxF \"$mong\" | head -1)\n  if [ -n \"$thua\" ]; then echo \"Có dòng chưa đúng: $thua\"; else echo \"Còn thiếu ít nhất một lần gọi có vấn đề, hoặc sai thứ tự.\"; fi\n  exit 1\nfi\nif [ $ma != 0 ]; then echo \"Đọc được tệp thì mã thoát là 0, hiện là $ma.\"; exit 1; fi\ngoi() { printf '{\"request\":{\"url\":\"%s\"},\"response\":{\"status\":%s,\"content\":{%s}},\"timings\":{\"wait\":%s,\"receive\":%s}}' \"$1\" \"$2\" \"$3\" \"$4\" \"$5\"; }\nprintf '{\"log\":{\"entries\":[%s,%s,%s,%s]}}' \"$(goi 'http://a.example:3000/api/x' 503 '' 9000 9000)\" \"$(goi 'https://a.example/api/y?u=https://b.example/z' 200 '' 5 5)\" \"$(goi 'https://a.example/apixyz' 200 '\"mimeType\":\"text/html\"' 1000 1000)\" \"$(goi 'https://a.example/w' 200 '\"mimeType\":\"text/html\"' 1001 5000)\" > .kiem.har\nra=$(bash doc-har.sh .kiem.har 2>/dev/null)\nif [ \"$ra\" != '/api/x: loi may chu 503\n/api/y: tra ve khong phai JSON\n/w: may chu nghi lau 1001 ms' ]; then echo \"Với một tệp HAR khác, kết quả chưa đúng. Script in:\"; printf '%s\\n' \"${ra:-không có gì}\" | head -5; exit 1; fi\nprintf '{\"log\":{\"entries\":[%s]}}' \"$(goi 'https://a.example/' 200 '\"mimeType\":\"text/html\"' 1 1)\" > .kiem.har\nif [ \"$(bash doc-har.sh .kiem.har 2>/dev/null)\" != 'khong thay loi' ]; then echo \"Khi mọi lần gọi đều ổn, script cần in khong thay loi.\"; exit 1; fi\necho '<html>khong phai har</html>' > .kiem.har\nra=$(bash doc-har.sh .kiem.har 2>/dev/null); ma=$?\nif [ $ma != 2 ] || [ -n \"$ra\" ]; then echo \"Khi tệp không phải JSON, script cần báo ra stderr và thoát mã 2 (hiện mã $ma).\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Mỗi lần gọi đi qua một chuỗi if/elif nên chỉ nhận kết luận đầu tiên\ncat > doc-har.sh <<'EOF'\n#!/usr/bin/env bash\nif ! jq -e . \"$1\" > /dev/null 2>&1; then echo \"Khong doc duoc tep HAR: $1\" >&2; exit 2; fi\nra=$(jq -r '.log.entries[]\n  | (.request.url | sub(\"^https?://[^/]+\"; \"\") | sub(\"\\\\?.*\"; \"\")) as $d\n  | .response.status as $m\n  | (.response.content.mimeType // \"\") as $loai\n  | if $m == 0 then \"\\($d): bi chan hoac mat mang\"\n    elif $m >= 500 then \"\\($d): loi may chu \\($m)\"\n    elif $m >= 400 then \"\\($d): loi phia goi \\($m)\"\n    elif ($d | startswith(\"/api/\")) and ($loai | startswith(\"application/json\") | not) then \"\\($d): tra ve khong phai JSON\"\n    elif .timings.wait > 1000 then \"\\($d): may chu nghi lau \\(.timings.wait) ms\"\n    elif .timings.receive > 1000 then \"\\($d): tai ve lau \\(.timings.receive) ms\"\n    else empty end' \"$1\")\necho \"${ra:-khong thay loi}\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A successful status can still carry HTML instead of JSON. Inspecting the content type and timing reveals problems that the status alone misses.</p><pre>cat &gt; doc-har.sh &lt;&lt;'EOF'\nif ! jq -e . \"$1\" &gt; /dev/null 2&gt;&amp;1; then echo \"Khong doc duoc tep HAR: $1\" &gt;&amp;2; exit 2; fi\nra=$(jq -r '.log.entries[]\n  | (.request.url | sub(\"^https?://[^/]+\"; \"\") | sub(\"\\\\?.*\"; \"\")) as $d\n  | .response.status as $m\n  | (.response.content.mimeType // \"\") as $loai\n  | if $m == 0 then \"\\($d): bi chan hoac mat mang\"\n    elif $m &gt;= 500 then \"\\($d): loi may chu \\($m)\"\n    elif $m &gt;= 400 then \"\\($d): loi phia goi \\($m)\"\n    elif ($d | startswith(\"/api/\")) and ($loai | startswith(\"application/json\") | not) then \"\\($d): tra ve khong phai JSON\"\n    elif .timings.wait &gt; 1000 then \"\\($d): may chu nghi lau \\(.timings.wait) ms\"\n    elif .timings.receive &gt; 1000 then \"\\($d): tai ve lau \\(.timings.receive) ms\"\n    else empty end' \"$1\")\necho \"${ra:-khong thay loi}\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Dòng <code>/api/mon</code> là loại lỗi khó chịu nhất: mã 200, trông như thành công, nhưng trả về một trang HTML. Trong thẻ Console nó hiện thành <code>Unexpected token '&lt;'</code>. Còn \"nghĩ lâu\" và \"tải lâu\" là hai bệnh khác nhau: bệnh đầu chữa ở máy chủ, bệnh sau chữa bằng cách làm tấm ảnh nhẹ đi.</p><pre># Mỗi lần gọi đi qua một chuỗi if/elif nên chỉ nhận kết luận đầu tiên\ncat &gt; doc-har.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nif ! jq -e . \"$1\" &gt; /dev/null 2&gt;&amp;1; then echo \"Khong doc duoc tep HAR: $1\" &gt;&amp;2; exit 2; fi\nra=$(jq -r '.log.entries[]\n  | (.request.url | sub(\"^https?://[^/]+\"; \"\") | sub(\"\\\\?.*\"; \"\")) as $d\n  | .response.status as $m\n  | (.response.content.mimeType // \"\") as $loai\n  | if $m == 0 then \"\\($d): bi chan hoac mat mang\"\n    elif $m &gt;= 500 then \"\\($d): loi may chu \\($m)\"\n    elif $m &gt;= 400 then \"\\($d): loi phia goi \\($m)\"\n    elif ($d | startswith(\"/api/\")) and ($loai | startswith(\"application/json\") | not) then \"\\($d): tra ve khong phai JSON\"\n    elif .timings.wait &gt; 1000 then \"\\($d): may chu nghi lau \\(.timings.wait) ms\"\n    elif .timings.receive &gt; 1000 then \"\\($d): tai ve lau \\(.timings.receive) ms\"\n    else empty end' \"$1\")\necho \"${ra:-khong thay loi}\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

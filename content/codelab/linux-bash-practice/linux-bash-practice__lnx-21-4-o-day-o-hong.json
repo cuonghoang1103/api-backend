@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-4-o-day-o-hong",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-4-o-day-o-hong"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.4 Sorting mixed units",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "printf",
+        "sort",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-21-4-o-day-o-hong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf '900K\\n2M\\n30K\\n' &gt; a.txt\nsort -rn a.txt | head -1\nsort -rh a.txt | head -1</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf '900K\\n2M\\n30K\\n' &gt; a.txt\nsort -rn a.txt | head -1\nsort -rh a.txt | head -1</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.4 Sorting mixed units\n\nAnswer in the answer panel (no code needed).\n\n1. Sorting sizes with K and M. Which command gets it right?Xếp dung lượng có chữ K, M. Lệnh nào hiểu đúng?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n900K\n2M\n\nNumeric sorting ignores the unit suffixes. Human-readable sorting compares the actual size scale.\n\nCờ `-n` chỉ đọc con số đứng đầu, nên thấy 900 lớn hơn 2. Cờ `-h` hiểu cả chữ `K`, `M`, `G` phía sau. Vì vậy `du -sh` phải đi với `sort -h`, còn `du -k` đi với `sort -n`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>900K\n2M</pre><p>Numeric sorting ignores the unit suffixes. Human-readable sorting compares the actual size scale.</p>",
+      "solutionExplanationHtmlVi": "<pre>900K\n2M</pre><p>Cờ <code>-n</code> chỉ đọc con số đứng đầu, nên thấy 900 lớn hơn 2. Cờ <code>-h</code> hiểu cả chữ <code>K</code>, <code>M</code>, <code>G</code> phía sau. Vì vậy <code>du -sh</code> phải đi với <code>sort -h</code>, còn <code>du -k</code> đi với <code>sort -n</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Sorting sizes with <code>K</code> and <code>M</code>. Which command gets it right?</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp dung lượng có chữ <code>K</code>, <code>M</code>. Lệnh nào hiểu đúng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>900K\n900K</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>2M\n2M</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>900K\n2M</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>30K\n2M</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Numeric sorting ignores the unit suffixes. Human-readable sorting compares the actual size scale.</p><p><i>VI: Cờ <code>-n</code> chỉ đọc con số đứng đầu, nên thấy 900 lớn hơn 2. Cờ <code>-h</code> hiểu cả chữ <code>K</code>, <code>M</code>, <code>G</code> phía sau. Vì vậy <code>du -sh</code> phải đi với <code>sort -h</code>, còn <code>du -k</code> đi với <code>sort -n</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.4 Disk full: which three files are the largest?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "find",
+        "cut",
+        "du",
+        "sort"
+      ],
+      "prerequisites": [
+        "lnx-21-4-o-day-o-hong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>May cannot save a presentation because the disk is full. Before cleaning, May wants to know the <b>three largest files</b> under <code>nha/</code> and will decide what to keep.</p><p>Write their paths to <code>to-nhat.txt</code>, largest first, one per line, starting with <code>nha/</code>:</p><pre>nha/vi-du/tep.bin</pre><p>Files are nested several folders deep, and some names contain spaces. Do not delete anything.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>May không lưu được bài thuyết trình vì ổ đầy. Trước khi dọn, May muốn biết <b>ba tệp to nhất</b> trong thư mục <code>nha/</code> để tự quyết định giữ hay bỏ.</p><p>Ghi vào <code>to-nhat.txt</code> đường dẫn của ba tệp đó, to nhất lên đầu, mỗi dòng một tệp, bắt đầu bằng <code>nha/</code>:</p><pre>nha/vi-du/tep.bin</pre><p>Tệp nằm sâu trong nhiều lớp thư mục, và có tên chứa dấu cách. Đừng xoá gì cả.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Measure individual files with du.|||`find nha -type f -exec du -k {} +` in dung lượng (KB) và đường dẫn của mọi tệp, dù nằm sâu tới đâu.",
+        "Sort the sizes and use the tab separator to retain spaces.|||Xếp bằng `sort -rn`, lấy `head -3`, rồi bỏ cột số. `du` ngăn hai cột bằng tab nên `cut -f2` giữ được tên có dấu cách."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-214-disk-full-which-three-files-are-the.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p 'nha/Tai Ve/cu' nha/phim/2025/thang-3 nha/bai-tap nha/.bo-dem\ntao() { head -c \"$(($1 * 1024))\" /dev/zero > \"$2\"; }\ntao 900 'nha/Tai Ve/cu/bo cai dat.iso'\ntao 700 nha/.bo-dem/anh-thu-nho.db\ntao 520 nha/phim/2025/thang-3/dam-cuoi.mov\ntao 300 nha/phim/2025/gioi-thieu.mov\ntao 260 'nha/Tai Ve/sach.pdf'\ntao 90 nha/bai-tap/bao-cao.docx\ntao 60 nha/bai-tap/hinh.png\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-214-disk-full-which-three-files-are-the.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ \"$(find nha -type f | wc -l | tr -d ' ')\" != 7 ]; then echo \"Trong nha/ có tệp bị mất hoặc thêm. Ở đây chỉ cần tìm, chưa dọn gì. Gõ luyen lam-lai để thử lại.\"; exit 1; fi\nif [ ! -s to-nhat.txt ]; then echo \"Chưa có tệp to-nhat.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < to-nhat.txt | sed -e 's/[[:space:]]*$//' -e 's|^\\./||')\nif ! printf '%s\\n' \"$co\" | grep -qx 'nha/Tai Ve/cu/bo cai dat.iso'; then echo \"Thiếu tệp to nhất, hoặc tên của nó bị cắt ở dấu cách.\"; exit 1; fi\nif ! printf '%s\\n' \"$co\" | grep -q 'bo-dem/anh-thu-nho.db'; then echo \"Còn sót một tệp to nằm trong thư mục ẩn (tên bắt đầu bằng dấu chấm).\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 3 ]; then echo \"to-nhat.txt cần đúng 3 dòng, chỉ gồm tệp chứ không gồm thư mục.\"; exit 1; fi\nif [ \"$co\" = 'nha/Tai Ve/cu/bo cai dat.iso\nnha/.bo-dem/anh-thu-nho.db\nnha/phim/2025/thang-3/dam-cuoi.mov' ]; then exit 0; fi\necho \"Ba dòng chưa đúng: xem lại thứ tự từ to tới nhỏ, và mỗi dòng chỉ ghi đường dẫn.\"; exit 1\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# find đi vào mọi lớp, kể cả thư mục ẩn; cut -f2 cắt theo tab nên giữ tên có dấu cách\nfind nha -type f -exec du -k {} + | sort -rn | head -3 | cut -f2 > to-nhat.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The report ranks allocated disk usage rather than apparent byte length. Treat the complete path as one field.</p><pre>find nha -type f -exec du -k {} + | sort -rn | head -3 | cut -f2 &gt; to-nhat.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Chỗ đầy thường không nằm ở bài làm mà ở bộ cài đã dùng xong, phim, và thư mục ẩn mà mắt không thấy. Tìm trước, hỏi chủ nhân, rồi mới dọn. Muốn xem theo thư mục thay vì theo tệp thì dùng <code>du -sh nha/*</code>, nhưng nhớ rằng <code>*</code> bỏ qua thư mục ẩn.</p><pre># find đi vào mọi lớp, kể cả thư mục ẩn; cut -f2 cắt theo tab nên giữ tên có dấu cách\nfind nha -type f -exec du -k {} + | sort -rn | head -3 | cut -f2 &gt; to-nhat.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.4 Size versus content",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "echo",
+        "wc",
+        "cmp",
+        "command substitution"
+      ],
+      "prerequisites": [
+        "lnx-21-4-o-day-o-hong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>echo 'diem: 8' &gt; a.txt; echo 'diem: 3' &gt; b.txt\n[ \"$(wc -c &lt; a.txt)\" = \"$(wc -c &lt; b.txt)\" ] &amp;&amp; echo \"cung co\"\ncmp -s a.txt b.txt || echo \"khac noi dung\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>echo 'diem: 8' &gt; a.txt; echo 'diem: 3' &gt; b.txt\n[ \"$(wc -c &lt; a.txt)\" = \"$(wc -c &lt; b.txt)\" ] &amp;&amp; echo \"cung co\"\ncmp -s a.txt b.txt || echo \"khac noi dung\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.4 Size versus content\n\nAnswer in the answer panel (no code needed).\n\n1. Two files of the same size, one letter apart. What does this print?Hai tệp cùng cỡ, khác một chữ. Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "a)\ncung co\nkhac noi dung\n\nThe two lines have the same byte length but contain different digits. cmp checks their contents.\n\nCỡ tệp bằng nhau không có nghĩa là giống nhau. `cmp -s` so từng byte và báo khác qua mã thoát, nên câu sau `||` được in. Kiểm bản sao lưu thì phải so tới nội dung.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>cung co\nkhac noi dung</pre><p>The two lines have the same byte length but contain different digits. cmp checks their contents.</p>",
+      "solutionExplanationHtmlVi": "<pre>cung co\nkhac noi dung</pre><p>Cỡ tệp bằng nhau không có nghĩa là giống nhau. <code>cmp -s</code> so từng byte và báo khác qua mã thoát, nên câu sau <code>||</code> được in. Kiểm bản sao lưu thì phải so tới nội dung.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Two files of the same size, one letter apart. What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai tệp cùng cỡ, khác một chữ. Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>cung co\nkhac noi dung</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>khac noi dung</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>cung co</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>cung co\ncung noi dung</pre>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The two lines have the same byte length but contain different digits. cmp checks their contents.</p><p><i>VI: Cỡ tệp bằng nhau không có nghĩa là giống nhau. <code>cmp -s</code> so từng byte và báo khác qua mã thoát, nên câu sau <code>||</code> được in. Kiểm bản sao lưu thì phải so tới nội dung.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.4 Can this backup be trusted?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "cmp",
+        "cd",
+        "find",
+        "read"
+      ],
+      "prerequisites": [
+        "lnx-21-4-o-day-o-hong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An's drive is failing. Tomorrow it goes in for repair and will be wiped. An says \"it's backed up\", but the copy was once interrupted. You have tonight to check.</p><p><code>goc/</code> is the original data and <code>ban-sao/</code> is the copy. Find every file in <code>goc/</code> that is <b>missing</b> from <code>ban-sao/</code> or present there with <b>different content</b>.</p><p>Write their paths relative to <code>goc/</code> to <code>chep-lai.txt</code>, sorted (<code>sort</code>), one per line:</p><pre>anh/vi-du.jpg</pre><p>Files that exist only in <code>ban-sao/</code> are fine, leave them out. Some files have the same size but different content, so comparing sizes is not enough. Only make the list, no copying yet.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Ổ của An sắp hỏng, sáng mai mang đi bảo hành và người ta sẽ xoá sạch. An nói \"sao lưu rồi\", nhưng tiến trình chép từng bị ngắt giữa chừng. Bạn có tối nay để kiểm.</p><p><code>goc/</code> là dữ liệu gốc, <code>ban-sao/</code> là bản đã chép. Hãy tìm mọi tệp trong <code>goc/</code> mà <code>ban-sao/</code> <b>không có</b> hoặc có nhưng <b>nội dung khác</b>.</p><p>Ghi vào <code>chep-lai.txt</code> đường dẫn của chúng tính từ trong <code>goc/</code>, xếp theo thứ tự chữ (<code>sort</code>), mỗi dòng một tệp:</p><pre>anh/vi-du.jpg</pre><p>Tệp chỉ có ở <code>ban-sao/</code> thì không sao, đừng ghi. Có tệp cùng cỡ mà nội dung khác, nên so cỡ là chưa đủ. Chỉ cần lập danh sách, chưa phải chép.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Walk the original tree from its root.|||`cmp -s a b` so từng byte, không in gì, và báo khác nhau qua mã thoát. Tệp không tồn tại cũng tính là khác.",
+        "Compare each file with its corresponding backup using cmp.|||`cd goc`, rồi `find . -type f | while IFS= read -r f; do cmp -s \"$f\" \"../ban-sao/$f\" || echo \"${f#./}\"; done | sort`. Phần `${f#./}` bỏ hai ký tự `./` ở đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-214-can-this-backup-be-trusted.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p goc/anh/he goc/bai-tap 'goc/ghi chu' goc/trong\nprintf 'anh bien so 1 ....\\n' > goc/anh/he/bien-1.jpg\nprintf 'anh bien so 2 ....\\n' > goc/anh/he/bien-2.jpg\nprintf 'chan dung\\n' > goc/anh/chan-dung.jpg\nprintf 'bao cao cuoi ky, ban day du\\n' > goc/bai-tap/bao-cao.txt\nprintf 'diem: 8\\n' > goc/bai-tap/diem.txt\nprintf 'mua sua, mua banh\\n' > 'goc/ghi chu/di cho.txt'\nprintf 'so nha moi\\n' > 'goc/ghi chu/dia chi.txt'\n: > goc/trong/rong.txt\ncp -R goc ban-sao\nprintf 'anh bien so X ....\\n' > ban-sao/anh/he/bien-2.jpg\nprintf 'bao cao cuoi' > ban-sao/bai-tap/bao-cao.txt\nrm 'ban-sao/ghi chu/di cho.txt' ban-sao/trong/rong.txt\nprintf 'tep cu cua lan truoc\\n' > ban-sao/bai-tap/nhap-cu.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-214-can-this-backup-be-trusted.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s chep-lai.txt ]; then echo \"Chưa có tệp chep-lai.txt, hoặc tệp đang trống.\"; exit 1; fi\nif [ \"$(find goc -type f | wc -l | tr -d ' ')\" != 8 ] || [ -e 'ban-sao/ghi chu/di cho.txt' ] || ! grep -q X ban-sao/anh/he/bien-2.jpg; then echo \"Dữ liệu trong goc/ hoặc ban-sao/ đã bị đổi. Bài này chỉ cần lập danh sách. Gõ luyen lam-lai để thử lại.\"; exit 1; fi\nco=$(tr -d '\\r' < chep-lai.txt | sed -e 's/[[:space:]]*$//' -e 's|^\\./||')\nif printf '%s\\n' \"$co\" | grep -q '^goc/\\|^/'; then echo \"Đường dẫn cần tính từ bên trong goc/, không kèm chữ goc/ ở đầu.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'nhap-cu'; then echo \"Có tệp chỉ nằm ở bản sao. Nó không cần chép lại.\"; exit 1; fi\nco_dong() { printf '%s\\n' \"$co\" | grep -qxF \"$1\"; }\nif ! co_dong 'ghi chu/di cho.txt'; then echo \"Thiếu ít nhất một tệp không có trong bản sao, hoặc tên có dấu cách bị cắt.\"; exit 1; fi\nif ! co_dong 'trong/rong.txt'; then echo \"Thiếu một tệp trống (0 byte) không có trong bản sao. Tệp trống vẫn là tệp.\"; exit 1; fi\nif ! co_dong 'bai-tap/bao-cao.txt'; then echo \"Có tệp bị chép dở, mới được một nửa, mà danh sách chưa ghi.\"; exit 1; fi\nif ! co_dong 'anh/he/bien-2.jpg'; then echo \"Có tệp cùng cỡ nhưng nội dung khác mà danh sách chưa ghi.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" != 4 ]; then echo \"Danh sách có dòng thừa: có tệp vẫn giống hệt bản gốc.\"; exit 1; fi\nif [ \"$co\" != \"$(printf '%s\\n' \"$co\" | LC_ALL=C sort)\" ]; then echo \"Đủ tệp rồi, nhưng chưa xếp theo thứ tự chữ.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# cmp -s so từng byte; thiếu tệp ở bên kia cũng cho mã khác 0\n(cd goc && find . -type f | while IFS= read -r f; do\n  cmp -s \"$f\" \"../ban-sao/$f\" || echo \"${f#./}\"\ndone) | LC_ALL=C sort > chep-lai.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Comparing bytes reveals changed or missing copies even when their names and sizes look correct.</p><pre>(cd goc &amp;&amp; find . -type f | while IFS= read -r f; do\n  cmp -s \"$f\" \"../ban-sao/$f\" || echo \"${f#./}\"\ndone) | LC_ALL=C sort &gt; chep-lai.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Số tệp gần bằng nhau vẫn chưa nói lên điều gì: ở đây có một tệp chép dở và một tệp sai đúng một chữ. Một bản sao chỉ đáng tin khi đã được so nội dung. <code>diff -rq goc ban-sao</code> cho câu trả lời tương tự bằng một lệnh, rất hợp để nhìn nhanh bằng mắt.</p><pre># cmp -s so từng byte; thiếu tệp ở bên kia cũng cho mã khác 0\n(cd goc &amp;&amp; find . -type f | while IFS= read -r f; do\n  cmp -s \"$f\" \"../ban-sao/$f\" || echo \"${f#./}\"\ndone) | LC_ALL=C sort &gt; chep-lai.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.4 A backup script that tells the truth",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cmp",
+        "cat",
+        "bash",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-21-4-o-day-o-hong"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>Last week An used the wrong port and the external drive never showed up, yet the backup script created a folder with the same name on the internal disk and said \"done\". An does not want to be fooled again and asks you for <code>sao-luu.sh</code>.</p><p><code>bash sao-luu.sh &lt;source&gt; &lt;destination&gt;</code> must:</p><ol><li>If <code>&lt;source&gt;</code> or <code>&lt;destination&gt;</code> <b>does not exist</b>, write an error to stderr, exit with code <code>2</code>, and <b>not create</b> the destination. A missing destination means the drive is not plugged in.</li><li>Copy every file from source to destination, keeping the folder tree, including hidden files and names with spaces.</li><li><b>Delete nothing</b> at the destination, even files no longer in the source.</li><li>Compare the <b>content</b> of each file afterwards. All match: print <code>xong: &lt;count&gt; tep khop</code> and exit with <code>0</code>. Some do not: print <code>chua xong: &lt;count&gt; tep khong khop</code> and exit with <code>1</code>.</li></ol><p>Files are counted from the source. <code>goc/</code> and <code>o-ngoai/</code> are ready for you to experiment with.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Tuần trước An cắm nhầm cổng, ổ ngoài không lên, vậy mà script sao lưu vẫn tạo một thư mục cùng tên ngay trên ổ trong rồi báo \"xong\". An không muốn bị lừa lần nữa và nhờ bạn viết <code>sao-luu.sh</code>.</p><p><code>bash sao-luu.sh &lt;nguồn&gt; &lt;đích&gt;</code> cần làm:</p><ol><li>Nếu <code>&lt;nguồn&gt;</code> hoặc <code>&lt;đích&gt;</code> <b>chưa tồn tại</b>, báo lỗi ra stderr, thoát mã <code>2</code>, và <b>không tạo</b> thư mục đích. Đích chưa có nghĩa là ổ ngoài chưa cắm.</li><li>Chép mọi tệp trong nguồn sang đích, giữ cây thư mục, kể cả tệp ẩn và tên có dấu cách.</li><li><b>Không xoá gì</b> ở đích, dù tệp đó không còn ở nguồn.</li><li>So lại <b>nội dung</b> từng tệp sau khi chép. Khớp hết: in <code>xong: &lt;số tệp&gt; tep khop</code>, thoát mã <code>0</code>. Còn tệp không khớp: in <code>chua xong: &lt;số tệp&gt; tep khong khop</code>, thoát mã <code>1</code>.</li></ol><p>Số tệp đếm theo nguồn. Có sẵn <code>goc/</code> và <code>o-ngoai/</code> để bạn thử.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Include hidden entries when copying the source contents.|||`cp -R \"$1/.\" \"$2/\"` chép cả tệp ẩn, nhờ dấu chấm ở cuối. Đừng tin mã thoát của riêng `cp`: hãy so lại bằng `cmp -s`.",
+        "Feed the verification loop with process substitution.|||Đếm trong vòng `while` nhận đầu vào từ `< <(cd \"$1\" && find . -type f)`. Nếu viết `find ... | while ...` thì vòng lặp chạy trong một shell con, biến đếm mất khi vòng lặp xong."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-214-a-backup-script-that-tells-the-trut.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p 'goc/anh he' goc/bai o-ngoai/cu\nprintf 'bien\\n' > 'goc/anh he/bien 1.jpg'\nprintf 'bao cao\\n' > goc/bai/bao-cao.txt\nprintf 'cau hinh\\n' > goc/.cau-hinh\nprintf 'da xoa o may nhung van can giu\\n' > o-ngoai/cu/giu-lai.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-214-a-backup-script-that-tells-the-trut.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s sao-luu.sh ]; then echo \"Chưa có tệp sao-luu.sh, hoặc tệp đang trống.\"; exit 1; fi\nif [ -e .kiem-tam ]; then echo \"Còn sót thư mục .kiem-tam từ lần chấm trước. Hãy đổi tên nó (mv .kiem-tam kiem-cu) rồi gõ luyen kiem lại.\"; exit 1; fi\ndon_dep() {\n  rm -f '.kiem-tam/n g/a b/1.txt' '.kiem-tam/n g/.an' '.kiem-tam/n g/2.txt' '.kiem-tam/n g/3.txt' '.kiem-tam/d/a b/1.txt' .kiem-tam/d/.an .kiem-tam/d/2.txt/giu .kiem-tam/d/2.txt/2.txt .kiem-tam/d/3.txt .kiem-tam/d/cu.txt .kiem-tam/ra .kiem-tam/loi\n  if [ -f .kiem-tam/d/2.txt ]; then rm -f .kiem-tam/d/2.txt; fi\n  rmdir '.kiem-tam/n g/a b' '.kiem-tam/n g' '.kiem-tam/d/a b' .kiem-tam/d/2.txt .kiem-tam/d 2>/dev/null\n  rm -f '.kiem-tam/chua-cam/a b/1.txt' .kiem-tam/chua-cam/.an .kiem-tam/chua-cam/2.txt .kiem-tam/chua-cam/3.txt '.kiem-tam/chua-cam/n g/a b/1.txt' '.kiem-tam/chua-cam/n g/.an' '.kiem-tam/chua-cam/n g/2.txt' '.kiem-tam/chua-cam/n g/3.txt'\n  rmdir '.kiem-tam/chua-cam/a b' '.kiem-tam/chua-cam/n g/a b' '.kiem-tam/chua-cam/n g' .kiem-tam/chua-cam .kiem-tam 2>/dev/null\n}\ntrap don_dep EXIT\nmkdir -p '.kiem-tam/n g/a b' .kiem-tam/d\nN='.kiem-tam/n g'; D=.kiem-tam/d\nprintf 'mot\\n' > \"$N/a b/1.txt\"; printf 'an\\n' > \"$N/.an\"; printf 'hai\\n' > \"$N/2.txt\"; printf 'ba ba\\n' > \"$N/3.txt\"\nprintf 'giu\\n' > \"$D/cu.txt\"; printf 'ba xa\\n' > \"$D/3.txt\"\ntouch -t 202611010900 \"$N/3.txt\" \"$D/3.txt\"\nbash sao-luu.sh \"$N\" .kiem-tam/chua-cam > .kiem-tam/ra 2> .kiem-tam/loi; ma=$?\nif [ -e .kiem-tam/chua-cam ]; then echo \"Đích chưa tồn tại (ổ chưa cắm) mà script vẫn tự tạo ra nó.\"; exit 1; fi\nif [ $ma != 2 ]; then echo \"Đích chưa tồn tại thì script cần thoát mã 2, hiện là $ma.\"; exit 1; fi\nif [ -s .kiem-tam/ra ] || [ ! -s .kiem-tam/loi ]; then echo \"Khi đích chưa tồn tại, câu báo lỗi cần đi ra stderr.\"; exit 1; fi\nbash sao-luu.sh .kiem-tam/khong-co \"$D\" > .kiem-tam/ra 2>&1; ma=$?\nif [ $ma != 2 ]; then echo \"Nguồn không tồn tại thì script cần thoát mã 2, hiện là $ma.\"; exit 1; fi\nbash sao-luu.sh \"$N\" \"$D\" > .kiem-tam/ra 2> .kiem-tam/loi; ma=$?\nif [ ! -f \"$D/a b/1.txt\" ]; then echo \"Tệp nằm trong thư mục có dấu cách chưa được chép sang, hoặc sai cây thư mục.\"; exit 1; fi\nif [ ! -f \"$D/.an\" ]; then echo \"Tệp ẩn (tên bắt đầu bằng dấu chấm) chưa được chép.\"; exit 1; fi\nif [ ! -f \"$D/cu.txt\" ]; then echo \"Một tệp chỉ có ở đích đã bị xoá. Sao lưu thì không được xoá gì ở đích.\"; exit 1; fi\nif ! cmp -s \"$N/3.txt\" \"$D/3.txt\"; then echo \"Có tệp ở đích cùng cỡ, cùng ngày nhưng khác nội dung, và script chưa chép lại nó.\"; exit 1; fi\nif [ $ma != 0 ] || ! grep -qx 'xong: 4 tep khop' .kiem-tam/ra; then echo \"Chép tốt cả 4 tệp, nhưng câu báo cuối hoặc mã thoát chưa đúng. Script in: $(head -1 .kiem-tam/ra), mã $ma.\"; exit 1; fi\nrm -f .kiem-tam/d/2.txt; mkdir .kiem-tam/d/2.txt; printf 'x\\n' > .kiem-tam/d/2.txt/giu\nbash sao-luu.sh \"$N\" \"$D\" > .kiem-tam/ra 2> .kiem-tam/loi; ma=$?\nif [ ! -f .kiem-tam/d/2.txt/giu ]; then echo \"Script đã xoá dữ liệu có sẵn ở đích.\"; exit 1; fi\nif grep -q '^xong' .kiem-tam/ra; then echo \"Có một tệp không chép được mà script vẫn báo xong.\"; exit 1; fi\nif [ $ma != 1 ] || ! grep -qx 'chua xong: 1 tep khong khop' .kiem-tam/ra; then echo \"Khi có 1 tệp không khớp, câu báo hoặc mã thoát chưa đúng. Script in: $(head -1 .kiem-tam/ra), mã $ma.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chỉ tin kết quả sau khi đã so lại từng tệp bằng cmp\ncat > sao-luu.sh <<'EOF'\n#!/usr/bin/env bash\nnguon=$1\ndich=$2\nfor d in \"$nguon\" \"$dich\"; do\n  if [ ! -d \"$d\" ]; then echo \"Khong thay thu muc: $d\" >&2; exit 2; fi\ndone\ncp -R \"$nguon/.\" \"$dich/\"\ntong=0\nhong=0\nwhile IFS= read -r f; do\n  tong=$((tong + 1))\n  cmp -s \"$nguon/$f\" \"$dich/$f\" || hong=$((hong + 1))\ndone < <(cd \"$nguon\" && find . -type f)\nif [ \"$hong\" -gt 0 ]; then echo \"chua xong: $hong tep khong khop\"; exit 1; fi\necho \"xong: $tong tep khop\"\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A successful copy alone does not prove that the destination matches. Comparing each file provides an independent result.</p><pre>cat &gt; sao-luu.sh &lt;&lt;'EOF'\nnguon=$1\ndich=$2\nfor d in \"$nguon\" \"$dich\"; do\n  if [ ! -d \"$d\" ]; then echo \"Khong thay thu muc: $d\" &gt;&amp;2; exit 2; fi\ndone\ncp -R \"$nguon/.\" \"$dich/\"\ntong=0\nhong=0\nwhile IFS= read -r f; do\n  tong=$((tong + 1))\n  cmp -s \"$nguon/$f\" \"$dich/$f\" || hong=$((hong + 1))\ndone &lt; &lt;(cd \"$nguon\" &amp;&amp; find . -type f)\nif [ \"$hong\" -gt 0 ]; then echo \"chua xong: $hong tep khong khop\"; exit 1; fi\necho \"xong: $tong tep khop\"\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Dòng <code>mkdir -p</code> tưởng là chu đáo lại chính là thủ phạm tuần trước: nó biến \"chưa cắm ổ\" thành \"sao lưu vào chính ổ sắp hỏng\". Script tốt thà dừng và nói rõ còn hơn đoán. Bước so lại bằng <code>cmp</code> biến chữ \"xong\" thành một câu có bằng chứng.</p><pre># Chỉ tin kết quả sau khi đã so lại từng tệp bằng cmp\ncat &gt; sao-luu.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nnguon=$1\ndich=$2\nfor d in \"$nguon\" \"$dich\"; do\n  if [ ! -d \"$d\" ]; then echo \"Khong thay thu muc: $d\" &gt;&amp;2; exit 2; fi\ndone\ncp -R \"$nguon/.\" \"$dich/\"\ntong=0\nhong=0\nwhile IFS= read -r f; do\n  tong=$((tong + 1))\n  cmp -s \"$nguon/$f\" \"$dich/$f\" || hong=$((hong + 1))\ndone &lt; &lt;(cd \"$nguon\" &amp;&amp; find . -type f)\nif [ \"$hong\" -gt 0 ]; then echo \"chua xong: $hong tep khong khop\"; exit 1; fi\necho \"xong: $tong tep khop\"\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

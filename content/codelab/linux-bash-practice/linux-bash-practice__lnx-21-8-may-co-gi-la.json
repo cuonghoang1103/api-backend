@@ -1,0 +1,418 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-21-8-may-co-gi-la",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-21-8-may-co-gi-la"
+  },
+  "exercises": [
+    {
+      "title": "Linux 21.8 Hidden directory entries",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "mkdir",
+        "touch",
+        "ls",
+        "wc"
+      ],
+      "prerequisites": [
+        "lnx-21-8-may-co-gi-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir d &amp;&amp; touch d/a.txt d/.an.txt\nls d | wc -l | tr -d ' '\nls -A d | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir d &amp;&amp; touch d/a.txt d/.an.txt\nls d | wc -l | tr -d ' '\nls -A d | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.8 Hidden directory entries\n\nAnswer in the answer panel (no code needed).\n\n1. Does * show hidden files? What does this print?Tệp ẩn có hiện ra khi dùng dấu * không? Đoạn này in ra gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "c)\n1\n2\n\nThe ordinary listing omits the hidden file. The uppercase flag includes it without counting the special directory entries.\n\n`ls` thường giấu mọi tên bắt đầu bằng dấu chấm. Cờ `-A` hiện chúng, nhưng không kể `.` và `..`. Khi đi tìm thứ lạ, luôn dùng `-A`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>1\n2</pre><p>The ordinary listing omits the hidden file. The uppercase flag includes it without counting the special directory entries.</p>",
+      "solutionExplanationHtmlVi": "<pre>1\n2</pre><p><code>ls</code> thường giấu mọi tên bắt đầu bằng dấu chấm. Cờ <code>-A</code> hiện chúng, nhưng không kể <code>.</code> và <code>..</code>. Khi đi tìm thứ lạ, luôn dùng <code>-A</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Does <code>*</code> show hidden files? What does this print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tệp ẩn có hiện ra khi dùng dấu <code>*</code> không? Đoạn này in ra gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>1\n1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>1\n4</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1\n2</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2\n2</pre>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The ordinary listing omits the hidden file. The uppercase flag includes it without counting the special directory entries.</p><p><i>VI: <code>ls</code> thường giấu mọi tên bắt đầu bằng dấu chấm. Cờ <code>-A</code> hiện chúng, nhưng không kể <code>.</code> và <code>..</code>. Khi đi tìm thứ lạ, luôn dùng <code>-A</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.8 Are there strange lines in the hosts file?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "awk",
+        "sort",
+        "positional arguments",
+        "loops"
+      ],
+      "prerequisites": [
+        "lnx-21-8-may-co-gi-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>A neighbor opened the bank's site and noticed it looked slightly off, and has not typed a password yet. Well done! They ask you to take a look.</p><p>The <b>hosts</b> file is a notebook inside the computer: any site name written there uses the address from the notebook without asking anyone. Attackers add lines to send people to fake sites. You have a copy, <code>hosts.txt</code>.</p><p>Normal lines:</p><ul><li>lines starting with <code>#</code> are comments;</li><li>the addresses <code>127.0.0.1</code> and <code>::1</code> are the machine itself; <code>0.0.0.0</code> is used to block ads;</li><li><code>192.0.2.20</code> is the printer at home.</li></ul><p>Write to <code>ten-la.txt</code> every <b>site name</b> sent to any other address, one per line, sorted (<code>sort</code>). One hosts line may contain several names.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Bác hàng xóm mở trang ngân hàng thì thấy trang trông hơi khác, và bác chưa gõ mật khẩu. Tốt quá! Bác nhờ bạn xem giúp.</p><p>Tệp <b>hosts</b> là cuốn sổ tay trong máy: tên trang nào có ghi ở đây thì máy dùng luôn địa chỉ trong sổ, không hỏi ai nữa. Kẻ xấu hay thêm dòng vào đây để dẫn người ta tới trang giả. Bạn có bản chép <code>hosts.txt</code>.</p><p>Những dòng bình thường:</p><ul><li>dòng bắt đầu bằng <code>#</code> là ghi chú;</li><li>địa chỉ <code>127.0.0.1</code>, <code>::1</code> là chính máy đó; <code>0.0.0.0</code> dùng để chặn quảng cáo;</li><li><code>192.0.2.20</code> là máy in trong nhà bác.</li></ul><p>Ghi vào <code>ten-la.txt</code> mọi <b>tên trang</b> bị dẫn tới địa chỉ khác những địa chỉ trên, mỗi dòng một tên, xếp theo chữ (<code>sort</code>). Một dòng trong hosts có thể chứa nhiều tên.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Strip inline comments first.|||Trong `awk`, cột 1 là địa chỉ, từ cột 2 trở đi là các tên. Bỏ dòng ghi chú và dòng trống trước.",
+        "Check the address and iterate over every hostname in the remaining row.|||`for (i = 2; i <= NF; i++) print $i` in mọi tên trên một dòng. Gặp phần ghi chú ở cuối dòng thì bỏ bằng `sub(/#.*/, \"\")` ngay từ đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-218-are-there-strange-lines-in-the-host.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n{\n  echo '# So tay ten may'\n  echo '127.0.0.1   localhost'\n  echo '::1         localhost'\n  echo '0.0.0.0     quang-cao.example theo-doi.example'\n  echo '192.0.2.20  may-in.nha'\n  echo '# 203.0.113.66 ghi-chu-cu.example'\n  i=0; while [ $i -lt 40 ]; do echo; i=$((i + 1)); done\n  echo '203.0.113.66   ngan-hang.example www.ngan-hang.example'\n  printf '203.0.113.66\\tthu-dien-tu.example   # dong bo\\n'\n  echo '127.0.0.1   du-an.test'\n} > hosts.txt\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-218-are-there-strange-lines-in-the-host.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s ten-la.txt ]; then echo \"Chưa có tệp ten-la.txt, hoặc tệp đang trống.\"; exit 1; fi\nco=$(tr -d '\\r' < ten-la.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -q 'ghi-chu-cu'; then echo \"Có tên nằm trong dòng ghi chú (#) lọt vào. Máy không dùng dòng đó.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -q 'quang-cao\\|theo-doi\\|may-in\\|localhost\\|du-an'; then echo \"Có dòng bình thường lọt vào. Xem lại danh sách địa chỉ bình thường trong đề.\"; exit 1; fi\nif printf '%s\\n' \"$co\" | grep -qE '^[0-9]|#|dong bo'; then echo \"Chỉ ghi tên trang, không kèm địa chỉ hay ghi chú.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$co\" | wc -l | tr -d ' ')\" -lt 3 ]; then echo \"Còn thiếu tên. Kéo xuống hết tệp, và nhớ một dòng có thể chứa nhiều tên.\"; exit 1; fi\nif [ \"$co\" != 'ngan-hang.example\nthu-dien-tu.example\nwww.ngan-hang.example' ]; then echo \"Đủ số dòng nhưng tên hoặc thứ tự chưa đúng.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bỏ ghi chú trước, rồi in mọi tên của những dòng có địa chỉ lạ\nawk '{ sub(/#.*/, \"\") }\nNF > 1 && $1 != \"127.0.0.1\" && $1 != \"::1\" && $1 != \"0.0.0.0\" && $1 != \"192.0.2.20\" {\n  for (i = 2; i <= NF; i++) print $i\n}' hosts.txt | LC_ALL=C sort > ten-la.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The exercise’s address list defines its exceptions. One line can associate several names with the same address. A listening address shows potential exposure. Actual reachability depends on routing and firewall rules.</p><pre>awk '{ sub(/#.*/, \"\") }\nNF &gt; 1 &amp;&amp; $1 != \"127.0.0.1\" &amp;&amp; $1 != \"::1\" &amp;&amp; $1 != \"0.0.0.0\" &amp;&amp; $1 != \"192.0.2.20\" {\n  for (i = 2; i &lt;= NF; i++) print $i\n}' hosts.txt | LC_ALL=C sort &gt; ten-la.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Kẻ xấu chèn mấy chục dòng trống để ai mở tệp ra cũng tưởng đã hết. Để máy lọc thì không bị lừa kiểu đó. Bác hàng xóm nên ngắt mạng, dùng <b>máy khác</b> để gọi ngân hàng và đổi mật khẩu thư điện tử, rồi mới dọn máy này. Địa chỉ lắng nghe chỉ cho biết khả năng mở ra mạng, còn truy cập thực tế phụ thuộc định tuyến và tường lửa.</p><pre># Bỏ ghi chú trước, rồi in mọi tên của những dòng có địa chỉ lạ\nawk '{ sub(/#.*/, \"\") }\nNF &gt; 1 &amp;&amp; $1 != \"127.0.0.1\" &amp;&amp; $1 != \"::1\" &amp;&amp; $1 != \"0.0.0.0\" &amp;&amp; $1 != \"192.0.2.20\" {\n  for (i = 2; i &lt;= NF; i++) print $i\n}' hosts.txt | LC_ALL=C sort &gt; ten-la.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.8 Trailing spaces in a list",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "sort",
+        "wc",
+        "tr"
+      ],
+      "prerequisites": [
+        "lnx-21-8-may-co-gi-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf 'ngan-hang.example\\nngan-hang.example \\nngan-hang.example\\n' | sort -u | wc -l | tr -d ' '</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf 'ngan-hang.example\\nngan-hang.example \\nngan-hang.example\\n' | sort -u | wc -l | tr -d ' '</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 21.8 Trailing spaces in a list\n\nAnswer in the answer panel (no code needed).\n\n1. A name is written on two lines. How many lines remain after sort -u?Tên bị ghi vào hai dòng trong sổ. sort -u còn lại mấy dòng?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\n2\n\nA trailing space makes one record distinct. The other two are identical and collapse into one.\n\nDòng giữa có một dấu cách thừa ở cuối, nên với máy đó là dòng khác. Còn lại 2 dòng, dù mắt thấy giống hệt. Gặp kết quả \"trùng mà không gộp\", hãy soi bằng `cat -A` trên Linux hoặc `cat -e` trên Mac.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>2</pre><p>A trailing space makes one record distinct. The other two are identical and collapse into one.</p>",
+      "solutionExplanationHtmlVi": "<pre>2</pre><p>Dòng giữa có một dấu cách thừa ở cuối, nên với máy đó là dòng khác. Còn lại 2 dòng, dù mắt thấy giống hệt. Gặp kết quả \"trùng mà không gộp\", hãy soi bằng <code>cat -A</code> trên Linux hoặc <code>cat -e</code> trên Mac.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>A name is written on two lines. How many lines remain after <code>sort -u</code>?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tên bị ghi vào hai dòng trong sổ. <code>sort -u</code> còn lại mấy dòng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>0</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>3</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>2</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>A trailing space makes one record distinct. The other two are identical and collapse into one.</p><p><i>VI: Dòng giữa có một dấu cách thừa ở cuối, nên với máy đó là dòng khác. Còn lại 2 dòng, dù mắt thấy giống hệt. Gặp kết quả \"trùng mà không gộp\", hãy soi bằng <code>cat -A</code> trên Linux hoặc <code>cat -e</code> trên Mac.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 21.8 Is the download really what the authors released?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "command",
+        "cut",
+        "read",
+        "echo"
+      ],
+      "prerequisites": [
+        "lnx-21-8-may-co-gi-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The club is about to install software on 20 machines from a memory card that has been passed around. May wants to be sure no file was swapped or damaged on the way.</p><p>The authors publish <code>SHA256SUMS</code>: each line holds a <b>hash</b> (a fingerprint of the file, one changed letter makes it completely different) and a file name. The files are in <code>tai-ve/</code>.</p><p>Recompute the hash of each file named in <code>SHA256SUMS</code> and write one line per file to <code>ket-qua.txt</code>, in the same order as <code>SHA256SUMS</code>:</p><pre>dung file-name\nsai file-name\nthieu file-name</pre><p><code>dung</code> means it matches, <code>sai</code> that it differs, and <code>thieu</code> that the file is not in <code>tai-ve/</code>. To compute a hash: <code>sha256sum file</code> on Linux, <code>shasum -a 256 file</code> on Mac.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Câu lạc bộ sắp cài phần mềm cho 20 máy từ một thẻ nhớ được chuyền tay. May muốn chắc rằng không tệp nào bị thay hay hỏng trên đường đi.</p><p>Người phát hành đăng kèm <code>SHA256SUMS</code>: mỗi dòng gồm một <b>mã băm</b> (dấu vân tay của tệp, đổi một chữ là khác hẳn) và tên tệp. Các tệp nằm trong <code>tai-ve/</code>.</p><p>Tính lại mã băm của từng tệp có tên trong <code>SHA256SUMS</code>, rồi ghi vào <code>ket-qua.txt</code> mỗi tệp một dòng, đúng thứ tự trong <code>SHA256SUMS</code>:</p><pre>dung ten-tep\nsai ten-tep\nthieu ten-tep</pre><p>Trong đó <code>thieu</code> là không có tệp đó trong <code>tai-ve/</code>. Lệnh tính mã băm: <code>sha256sum tệp</code> trên Linux, <code>shasum -a 256 tệp</code> trên Mac.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Read the digest and the remaining filename together.|||Đọc từng dòng: `while read -r ma ten; do ... done < SHA256SUMS`. `read` cho phần còn lại của dòng vào biến cuối, nên tên có dấu cách vẫn trọn vẹn.",
+        "Check existence before comparing the calculated value.|||Lấy riêng mã băm bằng `| cut -d' ' -f1`, so với `$ma` bằng `[ \"$that\" = \"$ma\" ]`. Kiểm `[ -f \"tai-ve/$ten\" ]` trước để biết tệp có thiếu không."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-218-is-the-download-really-what-the-aut.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nbam() { if command -v sha256sum > /dev/null; then sha256sum \"$1\"; else shasum -a 256 \"$1\"; fi | cut -d' ' -f1; }\nmkdir tai-ve\nprintf 'bo go tieng viet, ban 3\\n' > tai-ve/bo-go.bin\nprintf 'trinh nen tep, ban 7\\n' > 'tai-ve/nen tep.bin'\nprintf 'trinh soan thao, ban 12\\n' > tai-ve/soan-thao.bin\nprintf 'huong dan cai dat\\n' > tai-ve/huong-dan.txt\nprintf 'trinh xem phim\\n' > tai-ve/xem-phim.bin\nfor f in soan-thao.bin bo-go.bin xem-phim.bin 'nen tep.bin' huong-dan.txt; do echo \"$(bam \"tai-ve/$f\")  $f\"; done > SHA256SUMS\nprintf 'trinh soan thao, ban 1Z\\n' > tai-ve/soan-thao.bin\nrm tai-ve/xem-phim.bin\nprintf 'qua tang kem\\n' > tai-ve/qua-tang.bin\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-218-is-the-download-really-what-the-aut.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s ket-qua.txt ]; then echo \"Chưa có tệp ket-qua.txt, hoặc tệp đang trống.\"; exit 1; fi\nif [ \"$(wc -l < SHA256SUMS | tr -d ' ')\" != 5 ] || [ -e tai-ve/xem-phim.bin ] || ! grep -q '1Z' tai-ve/soan-thao.bin; then echo \"SHA256SUMS hoặc các tệp trong tai-ve/ đã bị đổi. Bài này chỉ cần kiểm. Gõ luyen lam-lai để thử lại.\"; exit 1; fi\nco=$(tr -d '\\r' < ket-qua.txt | sed 's/[[:space:]]*$//')\nif printf '%s\\n' \"$co\" | grep -q 'qua-tang'; then echo \"Có một tệp không nằm trong SHA256SUMS. Chỉ báo những tệp có tên trong đó.\"; exit 1; fi\nif ! printf '%s\\n' \"$co\" | grep -q 'nen tep.bin'; then echo \"Thiếu tệp có dấu cách trong tên, hoặc tên bị cắt.\"; exit 1; fi\nkl() { printf '%s\\n' \"$co\" | grep \"^[a-z]* $1\\$\" | cut -d' ' -f1; }\nif [ \"$(kl xem-phim.bin)\" != thieu ]; then echo \"Có tệp không nằm trong tai-ve/, dòng của nó phải là thieu.\"; exit 1; fi\nif [ \"$(kl soan-thao.bin)\" != sai ]; then echo \"Có tệp đã bị đổi một chữ mà kết quả chưa báo sai.\"; exit 1; fi\nif [ \"$co\" != 'sai soan-thao.bin\ndung bo-go.bin\nthieu xem-phim.bin\ndung nen tep.bin\ndung huong-dan.txt' ]; then echo \"Các kết luận gần đúng hết, nhưng còn dòng sai hoặc thứ tự khác với SHA256SUMS.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chọn lệnh có trên máy, rồi so mã băm từng tệp\nbam() { if command -v sha256sum > /dev/null; then sha256sum \"$1\"; else shasum -a 256 \"$1\"; fi | cut -d' ' -f1; }\nwhile read -r ma ten; do\n  if [ ! -f \"tai-ve/$ten\" ]; then echo \"thieu $ten\"\n  elif [ \"$(bam \"tai-ve/$ten\")\" = \"$ma\" ]; then echo \"dung $ten\"\n  else echo \"sai $ten\"; fi\ndone < SHA256SUMS > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last read variable retains spaces in the filename. A matching digest confirms consistency with the supplied manifest, whose authenticity must be established separately.</p><pre>bam() { if command -v sha256sum &gt; /dev/null; then sha256sum \"$1\"; else shasum -a 256 \"$1\"; fi | cut -d' ' -f1; }\nwhile read -r ma ten; do\n  if [ ! -f \"tai-ve/$ten\" ]; then echo \"thieu $ten\"\n  elif [ \"$(bam \"tai-ve/$ten\")\" = \"$ma\" ]; then echo \"dung $ten\"\n  else echo \"sai $ten\"; fi\ndone &lt; SHA256SUMS &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mã băm trả lời đúng một câu: \"tệp này có giống hệt tệp gốc không\". Nó không nói tệp gốc tốt hay xấu, nên <code>SHA256SUMS</code> phải lấy từ trang chính thức, không lấy từ chính chiếc thẻ nhớ đó. Hai công cụ trên còn làm sẵn việc này bằng cờ <code>-c</code>: <code>sha256sum -c SHA256SUMS</code>.</p><pre># Chọn lệnh có trên máy, rồi so mã băm từng tệp\nbam() { if command -v sha256sum &gt; /dev/null; then sha256sum \"$1\"; else shasum -a 256 \"$1\"; fi | cut -d' ' -f1; }\nwhile read -r ma ten; do\n  if [ ! -f \"tai-ve/$ten\" ]; then echo \"thieu $ten\"\n  elif [ \"$(bam \"tai-ve/$ten\")\" = \"$ma\" ]; then echo \"dung $ten\"\n  else echo \"sai $ten\"; fi\ndone &lt; SHA256SUMS &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 21.8 What did that strange installer add?",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "cat",
+        "bash",
+        "echo",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-21-8-may-co-gi-la"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>An has a good habit: once a month An saves the list of things that <b>start by themselves when the computer boots</b>. Yesterday An installed something suspicious. Now there are two snapshots, <code>truoc/</code> and <code>sau/</code>, where each file is one startup item. An is waiting to hear what changed.</p><p>Write <code>bai.sh</code> that takes two folders: <code>bash bai.sh truoc sau</code>. Print one line per change, sorted by <b>file name</b>:</p><ul><li><code>+ name</code>: a new item</li><li><code>- name</code>: an item that is gone</li><li><code>~ name</code>: still there, but its content differs</li></ul><p>Print nothing for unchanged items. Names may contain spaces, and files starting with a dot (hidden files) count too, because bad things like to hide there.</p><p>Exit code: <code>0</code> when nothing changed, <code>1</code> when something did, <code>2</code> if either folder does not exist (error to stderr).</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>An có thói quen tốt: mỗi tháng chép lại danh sách những thứ <b>tự chạy khi mở máy</b>. Hôm qua An lỡ cài một phần mềm lạ. Giờ có hai ảnh chụp, <code>truoc/</code> và <code>sau/</code>, mỗi tệp trong đó là một mục tự chạy. An chờ bạn cho biết đã có gì đổi.</p><p>Viết <code>bai.sh</code> nhận hai thư mục: <code>bash bai.sh truoc sau</code>. In mỗi thay đổi một dòng, xếp theo <b>tên tệp</b>:</p><ul><li><code>+ tên</code>: mục mới có</li><li><code>- tên</code>: mục đã mất</li><li><code>~ tên</code>: mục vẫn còn nhưng nội dung khác</li></ul><p>Mục không đổi thì không in. Tên có thể chứa dấu cách, và tệp bắt đầu bằng dấu chấm (tệp ẩn) cũng phải được tính, vì thứ xấu hay trốn ở đó.</p><p>Mã thoát: <code>0</code> nếu không có gì đổi, <code>1</code> nếu có, <code>2</code> nếu một trong hai thư mục không tồn tại (báo lỗi ra stderr).</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Combine both directory listings and remove duplicates.|||Gộp tên của cả hai bên thành một danh sách không lặp trước, rồi hỏi từng tên: có ở bên nào, và nếu có ở cả hai thì `cmp -s` có giống không.",
+        "Compare common names by content and include hidden files.|||`{ ls -A \"$1\"; ls -A \"$2\"; } | sort -u` cho danh sách gộp, cờ `-A` lấy cả tệp ẩn. Đọc bằng `while IFS= read -r t`. Muốn biết có thay đổi không, gom kết quả vào một biến rồi xem biến có rỗng không."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-218-what-did-that-strange-installer-add.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir truoc sau\nprintf 'chay=/ung-dung/dong-bo\\n' | tee truoc/dong-bo.muc > sau/dong-bo.muc\nprintf 'chay=/ung-dung/go-chu --nhe\\n' > 'truoc/bo go chu.muc'\nprintf 'chay=/thu-muc-chung/.an/go-chu --nhe\\n' > 'sau/bo go chu.muc'\nprintf 'chay=/ung-dung/nhac\\n' > truoc/nhac.muc\nprintf 'chay=/thu-muc-chung/.an/cap-nhat lap=60\\n' > sau/.cap-nhat.muc\nprintf 'chay=/ung-dung/bang-ghi\\n' | tee truoc/bang-ghi.muc > sau/bang-ghi.muc\nprintf 'chay=/thu-muc-chung/tro-giup\\n' > sau/tro-giup.muc\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-218-what-did-that-strange-installer-add.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nif [ ! -s bai.sh ]; then echo \"Chưa có tệp bai.sh, hoặc tệp đang trống.\"; exit 1; fi\nsx() { LC_ALL=C sort; }\nra=$(bash bai.sh truoc sau 2>/dev/null); ma=$?\nif ! printf '%s\\n' \"$ra\" | grep -qxF -- '+ .cap-nhat.muc'; then echo \"Có một mục mới là tệp ẩn mà script chưa thấy.\"; exit 1; fi\nif ! printf '%s\\n' \"$ra\" | grep -qxF -- '~ bo go chu.muc'; then echo \"Có một mục vẫn còn tên cũ nhưng nội dung đã đổi. Script chưa báo đúng (coi chừng tên có dấu cách).\"; exit 1; fi\nif ! printf '%s\\n' \"$ra\" | grep -qxF -- '- nhac.muc'; then echo \"Có một mục đã mất mà script chưa báo.\"; exit 1; fi\nif printf '%s\\n' \"$ra\" | grep -q 'dong-bo\\|bang-ghi'; then echo \"Có mục không hề đổi mà script vẫn in ra.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$ra\" | sx)\" != \"$(printf -- '+ .cap-nhat.muc\\n~ bo go chu.muc\\n- nhac.muc\\n+ tro-giup.muc\\n' | sx)\" ]; then echo \"Danh sách thay đổi còn thiếu hoặc thừa dòng.\"; exit 1; fi\nif [ \"$(printf '%s\\n' \"$ra\" | grep -v cap-nhat)\" != '~ bo go chu.muc\n- nhac.muc\n+ tro-giup.muc' ]; then echo \"Đủ dòng rồi, nhưng chưa xếp theo tên tệp.\"; exit 1; fi\nif [ $ma != 1 ]; then echo \"Có thay đổi thì mã thoát phải là 1, hiện là $ma.\"; exit 1; fi\nra=$(bash bai.sh truoc truoc 2>/dev/null); ma=$?\nif [ -n \"$ra\" ] || [ $ma != 0 ]; then echo \"So một thư mục với chính nó thì không được in gì, và mã thoát là 0.\"; exit 1; fi\nra=$(bash bai.sh truoc khong-co 2>/dev/null); ma=$?\nif [ -n \"$ra\" ] || [ $ma != 2 ]; then echo \"Khi một thư mục không tồn tại: báo lỗi ra stderr và thoát mã 2. Script đang thoát mã $ma.\"; exit 1; fi\nexit 0\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Duyệt danh sách tên gộp, mỗi tên chỉ rơi vào một trong bốn trường hợp\ncat > bai.sh <<'EOF'\n#!/usr/bin/env bash\nfor d in \"$1\" \"$2\"; do\n  if [ ! -d \"$d\" ]; then echo \"Khong thay thu muc: $d\" >&2; exit 2; fi\ndone\nra=$({ ls -A \"$1\"; ls -A \"$2\"; } | LC_ALL=C sort -u | while IFS= read -r t; do\n  if [ ! -e \"$1/$t\" ]; then echo \"+ $t\"\n  elif [ ! -e \"$2/$t\" ]; then echo \"- $t\"\n  elif ! cmp -s \"$1/$t\" \"$2/$t\"; then echo \"~ $t\"; fi\ndone)\nif [ -z \"$ra\" ]; then exit 0; fi\nprintf '%s\\n' \"$ra\"\nexit 1\nEOF\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A name can be new, removed or changed. Comparing the union captures all three cases.</p><pre>cat &gt; bai.sh &lt;&lt;'EOF'\nfor d in \"$1\" \"$2\"; do\n  if [ ! -d \"$d\" ]; then echo \"Khong thay thu muc: $d\" &gt;&amp;2; exit 2; fi\ndone\nra=$({ ls -A \"$1\"; ls -A \"$2\"; } | LC_ALL=C sort -u | while IFS= read -r t; do\n  if [ ! -e \"$1/$t\" ]; then echo \"+ $t\"\n  elif [ ! -e \"$2/$t\" ]; then echo \"- $t\"\n  elif ! cmp -s \"$1/$t\" \"$2/$t\"; then echo \"~ $t\"; fi\ndone)\nif [ -z \"$ra\" ]; then exit 0; fi\nprintf '%s\\n' \"$ra\"\nexit 1\nEOF</pre>",
+      "solutionExplanationHtmlVi": "<p>Mục đáng ngại nhất ở đây là dòng <code>~</code>: tên quen thuộc vẫn đó, nhưng giờ nó chạy một tệp trong thư mục ẩn. Chỉ so danh sách tên thì sẽ không bao giờ thấy. Ảnh chụp lúc máy còn sạch là thứ quý nhất, nên hãy lưu một bản ngay hôm nay, khi chưa có chuyện gì.</p><pre># Duyệt danh sách tên gộp, mỗi tên chỉ rơi vào một trong bốn trường hợp\ncat &gt; bai.sh &lt;&lt;'EOF'\n#!/usr/bin/env bash\nfor d in \"$1\" \"$2\"; do\n  if [ ! -d \"$d\" ]; then echo \"Khong thay thu muc: $d\" &gt;&amp;2; exit 2; fi\ndone\nra=$({ ls -A \"$1\"; ls -A \"$2\"; } | LC_ALL=C sort -u | while IFS= read -r t; do\n  if [ ! -e \"$1/$t\" ]; then echo \"+ $t\"\n  elif [ ! -e \"$2/$t\" ]; then echo \"- $t\"\n  elif ! cmp -s \"$1/$t\" \"$2/$t\"; then echo \"~ $t\"; fi\ndone)\nif [ -z \"$ra\" ]; then exit 0; fi\nprintf '%s\\n' \"$ra\"\nexit 1\nEOF</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

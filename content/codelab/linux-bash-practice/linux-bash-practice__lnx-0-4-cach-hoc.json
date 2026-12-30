@@ -1,0 +1,826 @@
+{
+  "trackSlug": "linux-bash-practice",
+  "moduleSlug": "lnx-0-4-cach-hoc",
+  "lesson": {
+    "course": "linux-bash",
+    "slug": "lnx-0-4-cach-hoc"
+  },
+  "exercises": [
+    {
+      "title": "Linux 0.4 Two command separators",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "command",
+        "echo",
+        "short-circuit evaluation",
+        "quoting"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>command -v khong-ton-tai &amp;&amp; echo \"BUOC_1\"\ncommand -v khong-ton-tai ; echo \"BUOC_2\"\necho \"XONG\"</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>command -v khong-ton-tai &amp;&amp; echo \"BUOC_1\"\ncommand -v khong-ton-tai ; echo \"BUOC_2\"\necho \"XONG\"</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.4 Two command separators\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print? (Assume khong-ton-tai does not exist on the machine.)Đoạn lệnh sau sẽ in ra gì trên màn hình? (Biết rằng lệnh khong-ton-tai không có trên máy.)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nBUOC_2\nXONG\n\nThe failed lookup skips BUOC_1 after &&. A semicolon starts the next command regardless of status, so BUOC_2 and XONG both print.\n\n`command -v khong-ton-tai` thất bại (mã thoát khác 0) và không in gì. Ở dòng đầu, `&&` dừng chuỗi lại nên `echo \"BUOC_1\"` không chạy. Ở dòng hai, `;` luôn chạy lệnh kế tiếp bất kể lệnh trước thất bại, nên `BUOC_2` vẫn được in ra, theo sau là `XONG`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>BUOC_2\nXONG</pre><p>The failed lookup skips BUOC_1 after &amp;&amp;. A semicolon starts the next command regardless of status, so BUOC_2 and XONG both print.</p>",
+      "solutionExplanationHtmlVi": "<pre>BUOC_2\nXONG</pre><p><code>command -v khong-ton-tai</code> thất bại (mã thoát khác 0) và không in gì. Ở dòng đầu, <code>&amp;&amp;</code> dừng chuỗi lại nên <code>echo \"BUOC_1\"</code> không chạy. Ở dòng hai, <code>;</code> luôn chạy lệnh kế tiếp bất kể lệnh trước thất bại, nên <code>BUOC_2</code> vẫn được in ra, theo sau là <code>XONG</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print? (Assume <code>khong-ton-tai</code> does not exist on the machine.)</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau sẽ in ra gì trên màn hình? (Biết rằng lệnh <code>khong-ton-tai</code> không có trên máy.)</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>BUOC_1\nBUOC_2\nXONG</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>BUOC_2\nXONG</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>XONG</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>BUOC_1\nXONG</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The failed lookup skips BUOC_1 after &amp;&amp;. A semicolon starts the next command regardless of status, so BUOC_2 and XONG both print.</p><p><i>VI: <code>command -v khong-ton-tai</code> thất bại (mã thoát khác 0) và không in gì. Ở dòng đầu, <code>&amp;&amp;</code> dừng chuỗi lại nên <code>echo \"BUOC_1\"</code> không chạy. Ở dòng hai, <code>;</code> luôn chạy lệnh kế tiếp bất kể lệnh trước thất bại, nên <code>BUOC_2</code> vẫn được in ra, theo sau là <code>XONG</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.4 Check what pwd is and where it lives",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "type",
+        "pwd",
+        "redirection",
+        "working directory"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In the <b>LabFlow</b> group project, a teammate says <code>pwd</code> exists both as a shell builtin and as a separate external program on the machine.</p><p>Use <code>type</code> with the right flag to list <b>all</b> definitions and locations of <code>pwd</code>, and save the output to <code>ket-qua.txt</code>.</p><p>Reminder on saving output to a file: add <code>&gt; ket-qua.txt</code> at the end of your command to write its output to <code>ket-qua.txt</code>.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong đồ án nhóm <b>LabFlow</b>, một thành viên nói lệnh <code>pwd</code> vừa có sẵn bên trong shell (builtin), vừa có một tệp chương trình riêng trên máy.</p><p>Hãy dùng lệnh <code>type</code> với cờ phù hợp để liệt kê <b>tất cả</b> các định nghĩa và vị trí của lệnh <code>pwd</code>, rồi lưu kết quả vào tệp <code>ket-qua.txt</code>.</p><p>Nhắc cách ghi kết quả vào tệp: thêm <code>&gt; ket-qua.txt</code> vào cuối lệnh để ghi toàn bộ kết quả ra tệp <code>ket-qua.txt</code>.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Plain type shows the first match. Look for the flag that lists all sources.|||Lệnh `type` khi chạy một mình chỉ báo kết quả đầu tiên nó tìm thấy. Bạn cần thêm một cờ một chữ cái để liệt kê tất cả các nguồn.",
+        "Try type -a pwd first, then redirect to ket-qua.txt.|||Thử gõ `type -a pwd` trên màn hình trước để xem kết quả gồm mấy dòng, rồi thêm `> ket-qua.txt` vào cuối lệnh."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-04-check-what-pwd-is-and-where-it-lives.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Không cần tạo tệp dữ liệu trước cho bài này.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-04-check-what-pwd-is-and-where-it-lives.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng.\"\n  exit 1\nfi\nif ! grep -q \"builtin\" ket-qua.txt; then\n  echo \"Kết quả chưa cho thấy pwd là lệnh tích hợp (builtin) của shell.\"\n  loi=1\nfi\nif ! grep -q \"/pwd\" ket-qua.txt; then\n  echo \"Kết quả mới hiện một nguồn, chưa liệt kê đường dẫn tệp chương trình ngoài của pwd.\"\n  loi=1\nfi\nso_dong=$(grep -c \".\" ket-qua.txt | tr -d ' ')\nso_khop=$(grep -c \"pwd\" ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -ne \"$so_khop\" ]; then\n  echo \"Tệp ket-qua.txt có dòng không thuộc về lệnh pwd.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng cờ -a của type để liệt kê cả lệnh tích hợp (builtin) lẫn tệp chương trình ngoài của pwd\ntype -a pwd > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The builtin appears first, followed by external executables. Without -a, Bash stops at the builtin.</p><pre>type -a pwd &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>type -a pwd</code> hiển thị mọi nơi shell có thể gọi <code>pwd</code>: đầu tiên là lệnh tích hợp trong shell (<code>pwd is a shell builtin</code>), sau đó là tệp chương trình ngoài (như <code>/bin/pwd</code> hoặc <code>/usr/bin/pwd</code>). Nếu quên cờ <code>-a</code>, <code>type pwd</code> chỉ dừng ở kết quả đầu tiên nên bạn không thấy bản chương trình ngoài.</p><pre># Dùng cờ -a của type để liệt kê cả lệnh tích hợp (builtin) lẫn tệp chương trình ngoài của pwd\ntype -a pwd &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.4 Status after a fallback",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 2,
+      "points": 10,
+      "concepts": [
+        "command",
+        "echo",
+        "exit status",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>command -v khong-ton-tai || echo \"DU_PHONG\"\necho $?</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>command -v khong-ton-tai || echo \"DU_PHONG\"\necho $?</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.4 Status after a fallback\n\nAnswer in the answer panel (no code needed).\n\n1. What will the following commands print? (Assume khong-ton-tai does not exist on the machine.)Đoạn lệnh sau sẽ in ra gì? (Biết rằng lệnh khong-ton-tai không có trên máy.)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "b)\nDU_PHONG\n0\n\nThe lookup fails, so || runs echo. The successful echo sets $? to zero before the next command reads it.\n\nVì `command -v khong-ton-tai` thất bại (mã 1), nhánh dự phòng sau `||` là `echo \"DU_PHONG\"` được chạy và in `DU_PHONG`. Lệnh `echo` chạy thành công nên trả về mã thoát `0`; do đó dòng `echo $?` ngay sau đó in `0` (mã thoát của lệnh chạy gần nhất), không còn là `1` của `command -v`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>DU_PHONG\n0</pre><p>The lookup fails, so || runs echo. The successful echo sets $? to zero before the next command reads it.</p>",
+      "solutionExplanationHtmlVi": "<pre>DU_PHONG\n0</pre><p>Vì <code>command -v khong-ton-tai</code> thất bại (mã 1), nhánh dự phòng sau <code>||</code> là <code>echo \"DU_PHONG\"</code> được chạy và in <code>DU_PHONG</code>. Lệnh <code>echo</code> chạy thành công nên trả về mã thoát <code>0</code>; do đó dòng <code>echo $?</code> ngay sau đó in <code>0</code> (mã thoát của lệnh chạy gần nhất), không còn là <code>1</code> của <code>command -v</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>What will the following commands print? (Assume <code>khong-ton-tai</code> does not exist on the machine.)</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn lệnh sau sẽ in ra gì? (Biết rằng lệnh <code>khong-ton-tai</code> không có trên máy.)</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>DU_PHONG\n1</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>DU_PHONG\n0</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>1</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>0</pre>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The lookup fails, so || runs echo. The successful echo sets $? to zero before the next command reads it.</p><p><i>VI: Vì <code>command -v khong-ton-tai</code> thất bại (mã 1), nhánh dự phòng sau <code>||</code> là <code>echo \"DU_PHONG\"</code> được chạy và in <code>DU_PHONG</code>. Lệnh <code>echo</code> chạy thành công nên trả về mã thoát <code>0</code>; do đó dòng <code>echo $?</code> ngay sau đó in <code>0</code> (mã thoát của lệnh chạy gần nhất), không còn là <code>1</code> của <code>command -v</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.4 Look up documentation for the cd builtin",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "help",
+        "bash",
+        "cd",
+        "redirection"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>While working in the terminal, you want to quickly check the syntax and flags of <code>cd</code> without digging through the huge <code>man bash</code> page. Because <code>cd</code> is a bash builtin, bash has its own built-in manual for it.</p><p>Use bash's builtin help command to get the full usage text for <code>cd</code>, and save it to <code>huong-dan-cd.txt</code>.</p><p>Reminder on saving output to a file: add <code>&gt; huong-dan-cd.txt</code> at the end of your command.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Khi làm việc trên terminal, bạn muốn xem nhanh cú pháp và các cờ của lệnh <code>cd</code> nhưng không muốn mở cả trang <code>man bash</code> dài hàng nghìn dòng. Vì <code>cd</code> là lệnh tích hợp (builtin) của bash, nó có sách hướng dẫn riêng ngay trong bash.</p><p>Hãy dùng lệnh tra cứu dành riêng cho lệnh tích hợp của bash để lấy toàn bộ phần hướng dẫn của <code>cd</code>, và ghi vào tệp <code>huong-dan-cd.txt</code>.</p><p>Nhắc cách ghi kết quả vào tệp: thêm <code>&gt; huong-dan-cd.txt</code> vào cuối lệnh.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Bash provides help for builtins such as cd. Keep the full output.|||Trong bash, các lệnh tích hợp (builtin) như `cd`, `set`, `export` có lệnh tra cứu riêng tên là `help`. Chú ý lấy toàn bộ nội dung, không cắt bớt bằng `head`.",
+        "Run help cd > huong-dan-cd.txt in Bash.|||Gõ `help cd > huong-dan-cd.txt` trong bash."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-04-look-up-documentation-for-the-cd-bui.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Không cần tạo tệp dữ liệu trước cho bài này.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-04-look-up-documentation-for-the-cd-bui.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f huong-dan-cd.txt ]; then\n  echo \"Chưa thấy tệp huong-dan-cd.txt.\"\n  exit 1\nfi\nif [ ! -s huong-dan-cd.txt ]; then\n  echo \"Tệp huong-dan-cd.txt đang rỗng.\"\n  exit 1\nfi\ndong_dau=$(head -n 1 huong-dan-cd.txt)\ncase \"$dong_dau\" in\n  \"cd: cd \"*) ;;\n  *)\n    echo \"Dòng đầu của huong-dan-cd.txt không phải trang hướng dẫn của lệnh tích hợp cd.\"\n    loi=1\n    ;;\nesac\nso_dong=$(wc -l < huong-dan-cd.txt | tr -d ' ')\nif [ \"$so_dong\" -lt 5 ]; then\n  echo \"Nội dung huong-dan-cd.txt quá ngắn, chưa phải toàn bộ phần hướng dẫn của cd.\"\n  loi=1\nfi\nif ! grep -qi \"directory\" huong-dan-cd.txt; then\n  echo \"Nội dung huong-dan-cd.txt không chứa phần mô tả của lệnh cd.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng help (lệnh tra cứu riêng của bash cho các builtin) để lấy toàn bộ hướng dẫn của cd\nhelp cd > huong-dan-cd.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>help cd lists all options without searching the Bash manual. Piping to head drops details. Zsh lacks this Bash command.</p><pre>help cd &gt; huong-dan-cd.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>cd</code> là lệnh tích hợp (builtin) của bash chứ không phải chương trình ngoài. Trong bash, <code>help cd</code> in ngay toàn bộ phần hướng dẫn và các cờ của <code>cd</code> mà không cần tìm trong <code>man bash</code>. Lỗi hay gặp là chép nguyên ví dụ <code>help cd | head -n 2</code> khiến kết quả bị cắt ngắn mất hết phần mô tả cờ. (Lưu ý: lệnh <code>help</code> là của bash; trên zsh sẽ không có lệnh này.)</p><pre># Dùng help (lệnh tra cứu riêng của bash cho các builtin) để lấy toàn bộ hướng dẫn của cd\nhelp cd &gt; huong-dan-cd.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.4 Filtering error messages",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 2,
+      "points": 20,
+      "concepts": [
+        "printf",
+        "grep",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>printf \"INFO timeout\\nERROR disk\\nerror Timeout\\nERROR timeout\\n\" | grep -i \"error\" | grep -i \"timeout\" | head -n 1</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>printf \"INFO timeout\\nERROR disk\\nerror Timeout\\nERROR timeout\\n\" | grep -i \"error\" | grep -i \"timeout\" | head -n 1</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.4 Filtering error messages\n\nAnswer in the answer panel (no code needed).\n\n1. Which line will the following pipeline print?Chuỗi lệnh nối ống (pipeline) sau sẽ in ra dòng nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\nerror Timeout\n\nThe first grep keeps error lines regardless of case. The second keeps only timeouts, and head selects the first surviving line.\n\nĐọc từng chặng từ trái sang phải: `grep -i \"error\"` không phân biệt hoa thường nên loại `INFO timeout` và giữ 3 dòng (`ERROR disk`, `error Timeout`, `ERROR timeout`). Tiếp theo `grep -i \"timeout\"` giữ 2 dòng (`error Timeout`, `ERROR timeout`). Cuối cùng `head -n 1` chỉ lấy dòng đầu tiên, tức `error Timeout`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>error Timeout</pre><p>The first grep keeps error lines regardless of case. The second keeps only timeouts, and head selects the first surviving line.</p>",
+      "solutionExplanationHtmlVi": "<pre>error Timeout</pre><p>Đọc từng chặng từ trái sang phải: <code>grep -i \"error\"</code> không phân biệt hoa thường nên loại <code>INFO timeout</code> và giữ 3 dòng (<code>ERROR disk</code>, <code>error Timeout</code>, <code>ERROR timeout</code>). Tiếp theo <code>grep -i \"timeout\"</code> giữ 2 dòng (<code>error Timeout</code>, <code>ERROR timeout</code>). Cuối cùng <code>head -n 1</code> chỉ lấy dòng đầu tiên, tức <code>error Timeout</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>Which line will the following pipeline print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Chuỗi lệnh nối ống (pipeline) sau sẽ in ra dòng nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>ERROR timeout</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>error Timeout\nERROR timeout</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>INFO timeout</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>error Timeout</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The first grep keeps error lines regardless of case. The second keeps only timeouts, and head selects the first surviving line.</p><p><i>VI: Đọc từng chặng từ trái sang phải: <code>grep -i \"error\"</code> không phân biệt hoa thường nên loại <code>INFO timeout</code> và giữ 3 dòng (<code>ERROR disk</code>, <code>error Timeout</code>, <code>ERROR timeout</code>). Tiếp theo <code>grep -i \"timeout\"</code> giữ 2 dòng (<code>error Timeout</code>, <code>ERROR timeout</code>). Cuối cùng <code>head -n 1</code> chỉ lấy dòng đầu tiên, tức <code>error Timeout</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.4 Find tar's gzip compression flag in ten seconds",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "tar",
+        "grep",
+        "gzip",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>On a <b>web server</b>, you need to compress a log folder with <code>tar</code> using <code>gzip</code>, but you do not remember which flag enables gzip compression. Instead of reading the entire manual or searching the web, use the 10-second lookup move:</p><p>Pipe the <code>--help</code> summary of <code>tar</code> into a case-insensitive <code>grep</code> for <code>gzip</code>, and save the filtered output to <code>ket-qua.txt</code>.</p><p>Reminder on saving output to a file: add <code>&gt; ket-qua.txt</code> at the end of the pipeline.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trên <b>máy chủ web</b>, bạn cần nén một thư mục log bằng lệnh <code>tar</code> theo chuẩn <code>gzip</code>, nhưng không nhớ chính xác cờ nén là chữ gì. Thay vì đọc hết cả trang hướng dẫn dài hoặc lên mạng tìm, hãy áp dụng cách tra nhanh trong 10 giây:</p><p>Lấy bản tóm tắt <code>--help</code> của <code>tar</code>, nối qua ống (<code>|</code>) vào <code>grep</code> (không phân biệt chữ hoa chữ thường) để lọc đúng các dòng nhắc tới <code>gzip</code>, rồi ghi kết quả vào tệp <code>ket-qua.txt</code>.</p><p>Nhắc cách ghi kết quả vào tệp: thêm <code>&gt; ket-qua.txt</code> vào cuối chuỗi lệnh.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Pipe tar --help into a case-insensitive grep for gzip.|||Bạn cần hai chặng nối với nhau bằng dấu ống `|`: chặng đầu in tóm tắt của `tar` với `--help`, chặng sau lọc từ `gzip` bằng `grep -i`.",
+        "Save tar --help | grep -i gzip > ket-qua.txt.|||Cấu trúc là `tar --help | grep -i gzip > ket-qua.txt`. (Với những công cụ BSD trên Mac không có `--help`, bạn có thể mở `man <lệnh>` rồi gõ `/từ` để tìm.)"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-04-find-tars-gzip-compression-flag-in-t.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\n# Không cần tạo tệp dữ liệu trước cho bài này.\n:\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-04-find-tars-gzip-compression-flag-in-t.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f ket-qua.txt ]; then\n  echo \"Chưa thấy tệp ket-qua.txt.\"\n  exit 1\nfi\nif [ ! -s ket-qua.txt ]; then\n  echo \"Tệp ket-qua.txt đang rỗng (kiểm tra lại từ khoá và cờ không phân biệt hoa thường).\"\n  exit 1\nfi\nif ! grep -qi \"gzip\" ket-qua.txt; then\n  echo \"Tệp ket-qua.txt không có dòng nào nhắc tới gzip.\"\n  loi=1\nfi\nif ! grep -q -- \"-z\" ket-qua.txt; then\n  echo \"Tệp ket-qua.txt chưa chứa dòng định nghĩa cờ nén gzip của tar.\"\n  loi=1\nfi\nso_dong=$(wc -l < ket-qua.txt | tr -d ' ')\nif [ \"$so_dong\" -gt 5 ]; then\n  echo \"Tệp ket-qua.txt còn quá nhiều dòng ($so_dong dòng), bạn chưa lọc bớt kết quả --help.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Đưa phần tóm tắt --help của tar qua ống vào grep -i để tìm ngay dòng có cờ nén gzip\ntar --help | grep -i gzip > ket-qua.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The filter narrows the help text to the line describing -z. The -i flag handles capitalization differences.</p><pre>tar --help | grep -i gzip &gt; ket-qua.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Đưa <code>--help</code> qua ống vào <code>grep -i</code> giúp bạn thu gọn hàng chục hoặc hàng trăm dòng hướng dẫn xuống còn đúng 1 dòng chứa cờ <code>-z</code> trên cả GNU <code>tar</code> (Linux) lẫn BSD <code>tar</code> (Mac). Lỗi thường gặp là quên lọc qua <code>grep</code>, hoặc quên cờ <code>-i</code> khi gõ từ khoá viết hoa/thường khác với bản tóm tắt.</p><pre># Đưa phần tóm tắt --help của tar qua ống vào grep -i để tìm ngay dòng có cờ nén gzip\ntar --help | grep -i gzip &gt; ket-qua.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.4 Dissect an unfamiliar pipeline stage by stage on order logs",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "grep",
+        "timeout",
+        "head",
+        "pipelines"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>The current directory already contains an <b>order log</b> file named <code>don-hang.log</code>. A teammate sends you a 3-stage pipeline:</p><pre>grep -i \"ERROR\" don-hang.log | grep -i \"timeout\" | head -n 2</pre><p>Apply the technique for reading unfamiliar commands — split at each pipe (<code>|</code>) and add one stage at a time — saving each stage's output to a separate file:</p><ul><li><code>chang-1.txt</code>: output of stage 1 alone (<code>grep -i \"ERROR\" don-hang.log</code>).</li><li><code>chang-2.txt</code>: output of stage 1 piped into stage 2 (<code>... | grep -i \"timeout\"</code>).</li><li><code>chang-3.txt</code>: output of all 3 stages together (<code>... | head -n 2</code>).</li></ul><p>Reminder on saving output to a file: add <code>&gt; filename</code> at the end of each command.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục hiện tại đã có sẵn tệp <b>log đơn hàng</b> tên là <code>don-hang.log</code>. Đồng đội gửi cho bạn một dòng lệnh gồm 3 chặng nối bằng dấu ống (<code>|</code>):</p><pre>grep -i \"ERROR\" don-hang.log | grep -i \"timeout\" | head -n 2</pre><p>Hãy áp dụng kỹ thuật đọc lệnh lạ — chẻ tại các dấu <code>|</code> và chạy thêm từng chặng một — rồi lưu kết quả của từng chặng vào ba tệp riêng:</p><ul><li><code>chang-1.txt</code>: kết quả khi chỉ chạy chặng 1 (<code>grep -i \"ERROR\" don-hang.log</code>).</li><li><code>chang-2.txt</code>: kết quả khi chạy chặng 1 nối ống sang chặng 2 (<code>... | grep -i \"timeout\"</code>).</li><li><code>chang-3.txt</code>: kết quả khi chạy đủ cả 3 chặng (<code>... | head -n 2</code>).</li></ul><p>Nhắc cách ghi kết quả vào tệp: thêm <code>&gt; tên-tệp</code> vào cuối mỗi lệnh.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Keep the first stage before adding grep -i \"timeout\" to exclude INFO lines.|||Ở chặng 2, bạn phải giữ nguyên chặng 1 ở phía trước rồi mới nối `| grep -i \"timeout\"`; nếu chạy riêng `grep -i \"timeout\" don-hang.log` thì sẽ lọc cả các dòng `INFO`.",
+        "Build three successive pipelines and save each to chang-1.txt, chang-2.txt and chang-3.txt.|||Chạy lần lượt ba lệnh, mỗi lệnh thêm một chặng ống rồi chuyển hướng lần lượt sang `> chang-1.txt`, `> chang-2.txt`, `> chang-3.txt`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-04-dissect-an-unfamiliar-pipeline-stage.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\ncat <<'EOF' > don-hang.log\n2026-09-25 08:01 INFO order=101 created\n2026-09-25 08:02 INFO config timeout=30s\n2026-09-25 08:05 ERROR order=102 payment timeout\n2026-09-25 08:06 ERROR order=103 invalid card\n2026-09-25 08:10 error order=104 gateway Timeout\n2026-09-25 08:12 ERROR order=105 out of stock\n2026-09-25 08:15 ERROR order=106 bank timeout\n2026-09-25 08:19 Error order=107 db timeout\nEOF\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-04-dissect-an-unfamiliar-pipeline-stage.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nfor f in chang-1.txt chang-2.txt chang-3.txt; do\n  if [ ! -f \"$f\" ]; then\n    echo \"Chưa thấy tệp $f.\"\n    loi=1\n  fi\ndone\nif [ \"$loi\" -ne 0 ]; then\n  exit 1\nfi\n\nc1=$(wc -l < chang-1.txt | tr -d ' ')\nif [ \"$c1\" -ne 6 ] || grep -q \"INFO\" chang-1.txt || ! grep -q \"order=102\" chang-1.txt || ! grep -q \"order=104\" chang-1.txt || ! grep -q \"order=107\" chang-1.txt; then\n  echo \"Tệp chang-1.txt chưa đúng kết quả chặng 1 (kiểm tra lại cờ không phân biệt hoa thường).\"\n  loi=1\nfi\n\nc2=$(wc -l < chang-2.txt | tr -d ' ')\nif [ \"$c2\" -ne 4 ] || grep -q \"INFO\" chang-2.txt || grep -q \"invalid card\" chang-2.txt || ! grep -q \"order=104\" chang-2.txt || ! grep -q \"order=107\" chang-2.txt; then\n  echo \"Tệp chang-2.txt chưa đúng kết quả chặng 2 (phải lọc tiếp từ đầu ra của chặng 1).\"\n  loi=1\nfi\n\nc3=$(wc -l < chang-3.txt | tr -d ' ')\nif [ \"$c3\" -ne 2 ] || ! grep -q \"order=102\" chang-3.txt || ! grep -q \"order=104\" chang-3.txt; then\n  echo \"Tệp chang-3.txt chưa đúng kết quả chặng 3 (chỉ giữ 2 dòng đầu sau chặng 2).\"\n  loi=1\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Chặng 1: lọc tất cả dòng lỗi không phân biệt hoa thường (6 dòng)\ngrep -i \"ERROR\" don-hang.log > chang-1.txt\n# Chặng 2: từ kết quả chặng 1, lọc tiếp các dòng có từ timeout (4 dòng)\ngrep -i \"ERROR\" don-hang.log | grep -i \"timeout\" > chang-2.txt\n# Chặng 3: giữ lại 2 dòng đầu tiên từ kết quả chặng 2 (2 dòng)\ngrep -i \"ERROR\" don-hang.log | grep -i \"timeout\" | head -n 2 > chang-3.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each stage receives the preceding output. Eight lines become six errors, four timeouts and finally two lines. Searching the original file for timeout alone includes INFO.</p><pre>grep -i \"ERROR\" don-hang.log &gt; chang-1.txt\ngrep -i \"ERROR\" don-hang.log | grep -i \"timeout\" &gt; chang-2.txt\ngrep -i \"ERROR\" don-hang.log | grep -i \"timeout\" | head -n 2 &gt; chang-3.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Mỗi dấu ống (<code>|</code>) truyền đầu ra của chặng trước làm đầu vào cho chặng sau: từ 8 dòng gốc -&gt; chặng 1 còn 6 dòng lỗi -&gt; chặng 2 còn 4 dòng lỗi timeout -&gt; chặng 3 còn 2 dòng đầu. Nếu chạy riêng <code>grep -i \"timeout\" don-hang.log</code> ở chặng 2 mà không nối từ chặng 1, dòng <code>INFO config timeout=30s</code> sẽ bị lọt vào.</p><pre># Chặng 1: lọc tất cả dòng lỗi không phân biệt hoa thường (6 dòng)\ngrep -i \"ERROR\" don-hang.log &gt; chang-1.txt\n# Chặng 2: từ kết quả chặng 1, lọc tiếp các dòng có từ timeout (4 dòng)\ngrep -i \"ERROR\" don-hang.log | grep -i \"timeout\" &gt; chang-2.txt\n# Chặng 3: giữ lại 2 dòng đầu tiên từ kết quả chặng 2 (2 dòng)\ngrep -i \"ERROR\" don-hang.log | grep -i \"timeout\" | head -n 2 &gt; chang-3.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.4 Safely switch directories and clean temp files with && and ||",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "rm",
+        "cd",
+        "echo",
+        "short-circuit evaluation"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p>In this <b>photo folder</b> workspace, you currently have:</p><ul><li><code>quan-trong.tmp</code> in the root directory (<b>must NOT be deleted</b>).</li><li><code>anh-goc/</code> containing two <code>.jpg</code> photos to keep and two <code>.tmp</code> temp files to remove.</li><li><code>anh-tam/</code>, which <b>does not exist</b>.</li></ul><p>If you chain with <code>;</code> like <code>cd anh-tam ; rm *.tmp</code>, <code>cd</code> fails yet <code>rm *.tmp</code> still runs in the root directory and wipes <code>quan-trong.tmp</code>!</p><p>Run two safe command chains:</p><ol><li>Try entering <code>anh-tam</code> and removing <code>*.tmp</code>, chained with <code>&amp;&amp;</code> so it stops if <code>cd</code> fails; attach <code>||</code> at the end to write <code>BO_QUA_ANH_TAM</code> to <code>bao-cao.txt</code> (using <code>&gt; bao-cao.txt</code>) when the earlier step fails.</li><li>Chain with <code>&amp;&amp;</code> to enter <code>anh-goc</code>, remove <code>*.tmp</code> inside it, return to the root directory (using <code>cd ..</code>), and append <code>DA_DON_ANH_GOC</code> to <code>bao-cao.txt</code> (using <code>&gt;&gt; bao-cao.txt</code>).</li></ol><p>Expected final state: <code>quan-trong.tmp</code> and the <code>.jpg</code> files remain intact, the <code>.tmp</code> files in <code>anh-goc/</code> are deleted, and <code>bao-cao.txt</code> contains exactly 2 lines:</p><pre>BO_QUA_ANH_TAM\nDA_DON_ANH_GOC</pre><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p>Trong thư mục bài tập của một <b>thư mục ảnh</b> hiện có:</p><ul><li>Tệp <code>quan-trong.tmp</code> ở thư mục gốc (<b>tuyệt đối không được xoá</b>).</li><li>Thư mục <code>anh-goc/</code> chứa hai ảnh <code>.jpg</code> cần giữ và hai tệp rác <code>.tmp</code> cần xoá.</li><li>Thư mục <code>anh-tam/</code> <b>không tồn tại</b>.</li></ul><p>Nếu dùng dấu <code>;</code> như <code>cd anh-tam ; rm *.tmp</code>, lệnh <code>cd</code> thất bại nhưng <code>rm *.tmp</code> vẫn chạy ngay ở thư mục gốc và xoá mất <code>quan-trong.tmp</code>!</p><p>Hãy chạy hai chuỗi lệnh an toàn:</p><ol><li>Thử đi vào <code>anh-tam</code> rồi xoá <code>*.tmp</code>, nhưng nối bằng <code>&amp;&amp;</code> để dừng ngay nếu <code>cd</code> thất bại; đồng thời nối <code>||</code> ở cuối để ghi dòng <code>BO_QUA_ANH_TAM</code> vào tệp <code>bao-cao.txt</code> (dùng <code>&gt; bao-cao.txt</code>) khi bước trước lỗi.</li><li>Nối bằng <code>&amp;&amp;</code> để đi vào <code>anh-goc</code>, xoá các tệp <code>*.tmp</code> trong đó, quay lại thư mục gốc (dùng <code>cd ..</code>), rồi ghi nối thêm dòng <code>DA_DON_ANH_GOC</code> vào cuối tệp <code>bao-cao.txt</code> (dùng <code>&gt;&gt; bao-cao.txt</code>).</li></ol><p>Kết quả cuối cùng: <code>quan-trong.tmp</code> và các tệp <code>.jpg</code> còn nguyên, các tệp <code>.tmp</code> trong <code>anh-goc/</code> đã bị xoá, và <code>bao-cao.txt</code> gồm đúng 2 dòng:</p><pre>BO_QUA_ANH_TAM\nDA_DON_ANH_GOC</pre><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "In A && B || C, failure of A skips B and triggers C.|||Với `A && B || C`: khi `A` thất bại, shell bỏ qua `B` (nên `rm *.tmp` không chạy) và chạy nhánh dự phòng `C` sau `||`.",
+        "Use cd anh-tam && rm *.tmp || echo \"BO_QUA_ANH_TAM\" > bao-cao.txt. Chain the successful cleanup and return with &&.|||Chuỗi thứ nhất: `cd anh-tam && rm *.tmp || echo \"BO_QUA_ANH_TAM\" > bao-cao.txt`. Chuỗi thứ hai nối các bước `cd anh-goc`, `rm *.tmp`, `cd ..`, và `echo \"DA_DON_ANH_GOC\" >> bao-cao.txt` bằng `&&`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-04-safely-switch-directories-and-clean-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p anh-goc\nprintf \"du lieu quan trong o thu muc goc\\n\" > quan-trong.tmp\nprintf \"anh 01\\n\" > anh-goc/su-kien-01.jpg\nprintf \"anh 02\\n\" > anh-goc/su-kien-02.jpg\nprintf \"tam 01\\n\" > anh-goc/nhap-01.tmp\nprintf \"tam 02\\n\" > anh-goc/nhap-02.tmp\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-04-safely-switch-directories-and-clean-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nif [ ! -f quan-trong.tmp ]; then\n  echo \"Tệp quan-trong.tmp ở thư mục gốc đã bị xoá nhầm (không được dùng dấu ; sau cd).\"\n  loi=1\nfi\nif [ ! -f anh-goc/su-kien-01.jpg ] || [ ! -f anh-goc/su-kien-02.jpg ]; then\n  echo \"Ảnh .jpg trong thư mục anh-goc đã bị mất.\"\n  loi=1\nfi\nif [ -f anh-goc/nhap-01.tmp ] || [ -f anh-goc/nhap-02.tmp ]; then\n  echo \"Vẫn còn tệp .tmp chưa được xoá trong thư mục anh-goc.\"\n  loi=1\nfi\nif [ ! -f bao-cao.txt ]; then\n  echo \"Chưa thấy tệp bao-cao.txt.\"\n  exit 1\nfi\ndong1=$(sed -n '1p' bao-cao.txt)\ndong2=$(sed -n '2p' bao-cao.txt)\nso_dong=$(wc -l < bao-cao.txt | tr -d ' ')\nif [ \"$so_dong\" -ne 2 ] || [ \"$dong1\" != \"BO_QUA_ANH_TAM\" ] || [ \"$dong2\" != \"DA_DON_ANH_GOC\" ]; then\n  echo \"Nội dung tệp bao-cao.txt chưa khớp đúng 2 dòng theo yêu cầu.\"\n  loi=1\nfi\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Dùng && để chặn rm khi cd anh-tam lỗi, và || để ghi thông báo dự phòng vào bao-cao.txt\ncd anh-tam && rm *.tmp || echo \"BO_QUA_ANH_TAM\" > bao-cao.txt\n# Dùng && nối từng bước trong anh-goc rồi quay về gốc bằng cd .. và ghi nối thêm bằng >>\ncd anh-goc && rm *.tmp && cd .. && echo \"DA_DON_ANH_GOC\" >> bao-cao.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The failed cd prevents rm from running in the starting directory. The fallback records the skipped step. A semicolon would run the next command despite failure.</p><pre>cd anh-tam &amp;&amp; rm *.tmp || echo \"BO_QUA_ANH_TAM\" &gt; bao-cao.txt\ncd anh-goc &amp;&amp; rm *.tmp &amp;&amp; cd .. &amp;&amp; echo \"DA_DON_ANH_GOC\" &gt;&gt; bao-cao.txt</pre>",
+      "solutionExplanationHtmlVi": "<p><code>&amp;&amp;</code> chỉ chạy lệnh kế tiếp khi lệnh trước trả về mã thoát <code>0</code> (thành công), nên <code>cd anh-tam &amp;&amp; rm *.tmp</code> không bao giờ xoá nhầm tệp ở thư mục gốc khi <code>anh-tam</code> không tồn tại. Khi đó <code>||</code> bắt lấy trạng thái thất bại để chạy phương án dự phòng <code>echo \"BO_QUA_ANH_TAM\" &gt; bao-cao.txt</code>. Ngược lại, dấu <code>;</code> luôn chạy lệnh kế bất chấp <code>cd</code> đã lỗi.</p><pre># Dùng &amp;&amp; để chặn rm khi cd anh-tam lỗi, và || để ghi thông báo dự phòng vào bao-cao.txt\ncd anh-tam &amp;&amp; rm *.tmp || echo \"BO_QUA_ANH_TAM\" &gt; bao-cao.txt\n# Dùng &amp;&amp; nối từng bước trong anh-goc rồi quay về gốc bằng cd .. và ghi nối thêm bằng &gt;&gt;\ncd anh-goc &amp;&amp; rm *.tmp &amp;&amp; cd .. &amp;&amp; echo \"DA_DON_ANH_GOC\" &gt;&gt; bao-cao.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    },
+    {
+      "title": "Linux 0.4 Temporary file suffixes",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 2,
+      "points": 30,
+      "concepts": [
+        "mkdir",
+        "printf",
+        "rm",
+        "ls"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Assume a fresh, empty directory in Bash with the default shell options. Choose the output that matches every line, including spaces and blank lines.</p><pre>mkdir -p kho\nprintf \"\" &gt; kho/a.log &amp;&amp; printf \"\" &gt; kho/b.tmp &amp;&amp; printf \"\" &gt; kho/c.log.tmp\nrm kho/*.tmp\nls kho</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giả sử Bash dùng tuỳ chọn mặc định và bắt đầu trong thư mục trống. Chọn kết quả khớp từng dòng, kể cả khoảng trắng và dòng trống.</p><pre>mkdir -p kho\nprintf \"\" &gt; kho/a.log &amp;&amp; printf \"\" &gt; kho/b.tmp &amp;&amp; printf \"\" &gt; kho/c.log.tmp\nrm kho/*.tmp\nls kho</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Read the command from left to right and track the arguments passed to each program.|||Đọc lệnh từ trái sang phải và theo dõi đối số của từng chương trình.",
+        "Count the lines and check the spaces before comparing the text.|||Đếm số dòng và kiểm tra khoảng trắng trước khi so chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Linux 0.4 Temporary file suffixes\n\nAnswer in the answer panel (no code needed).\n\n1. After running the following commands, which filename will ls kho print?Sau khi chạy đoạn lệnh sau, ls kho sẽ in ra tên tệp nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "d)\na.log\n\nThe pattern *.tmp matches both b.tmp and c.log.tmp because each ends in .tmp. Only a.log remains.\n\nShell khai triển mẫu glob `kho/*.tmp` trước khi đưa cho `rm`: mọi tên tệp kết thúc bằng `.tmp` đều khớp, bao gồm cả `kho/b.tmp` lẫn `kho/c.log.tmp`. Vì vậy cả hai tệp đó đều bị xoá và trong `kho/` chỉ còn lại `a.log`. Đây là lý do luôn nên xem trước bằng `ls` cùng mẫu glob trước khi chạy `rm`.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<pre>a.log</pre><p>The pattern *.tmp matches both b.tmp and c.log.tmp because each ends in .tmp. Only a.log remains.</p>",
+      "solutionExplanationHtmlVi": "<pre>a.log</pre><p>Shell khai triển mẫu glob <code>kho/*.tmp</code> trước khi đưa cho <code>rm</code>: mọi tên tệp kết thúc bằng <code>.tmp</code> đều khớp, bao gồm cả <code>kho/b.tmp</code> lẫn <code>kho/c.log.tmp</code>. Vì vậy cả hai tệp đó đều bị xoá và trong <code>kho/</code> chỉ còn lại <code>a.log</code>. Đây là lý do luôn nên xem trước bằng <code>ls</code> cùng mẫu glob trước khi chạy <code>rm</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<p>After running the following commands, which filename will <code>ls kho</code> print?</p><p style=\"opacity:.75;font-size:.92em\"><i>Sau khi chạy đoạn lệnh sau, <code>ls kho</code> sẽ in ra tên tệp nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<pre>a.log\nb.tmp\nc.log.tmp</pre>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<pre>a.log\nc.log.tmp</pre>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<pre>b.tmp\nc.log.tmp</pre>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<pre>a.log</pre>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The pattern *.tmp matches both b.tmp and c.log.tmp because each ends in .tmp. Only a.log remains.</p><p><i>VI: Shell khai triển mẫu glob <code>kho/*.tmp</code> trước khi đưa cho <code>rm</code>: mọi tên tệp kết thúc bằng <code>.tmp</code> đều khớp, bao gồm cả <code>kho/b.tmp</code> lẫn <code>kho/c.log.tmp</code>. Vì vậy cả hai tệp đó đều bị xoá và trong <code>kho/</code> chỉ còn lại <code>a.log</code>. Đây là lý do luôn nên xem trước bằng <code>ls</code> cùng mẫu glob trước khi chạy <code>rm</code>.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Confusing the command typed at the prompt with the text it prints.|||Nhầm lệnh gõ ở dấu nhắc với chữ lệnh in ra."
+        },
+        {
+          "loi": "Ignoring blank lines or spaces inside a line.|||Bỏ qua dòng trống hoặc khoảng trắng giữa dòng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Linux 0.4 Safely clean temp files and archive logs for LabFlow handoff",
+      "language": "text",
+      "difficulty": "HARD",
+      "estimatedMinutes": 12,
+      "points": 30,
+      "concepts": [
+        "pwd",
+        "ls",
+        "rm",
+        "tar"
+      ],
+      "prerequisites": [
+        "lnx-0-4-cach-hoc"
+      ],
+      "tags": [
+        "linux",
+        "bash"
+      ],
+      "problemHtml": "<p>Open a new terminal, type bash and press Enter.  </p><h4>Setup</h4><p>Open the setup.sh tab, read it and paste it into Bash. It creates a fresh temporary directory, enters it and prints its path after Lab.</p><h4>Your task</h4><p>Type your own commands at the prompt in the printed directory. Paths in the task start there.</p><p><b>Real-world workplace scenario (LabFlow / web server):</b> Your team lead asks for last week's application logs in <code>logs/</code> as a single compressed archive <code>logs.tar.gz</code> to investigate a <code>db timeout</code> incident. However, <code>logs/</code> also contains stray <code>.tmp</code> files that must not end up in the archive.</p><p>Follow the safe cleanup and archiving workflow:</p><ol><li><b>Confirm where you are:</b> save the current working directory (<code>pwd</code>) to <code>vi-tri.txt</code>.</li><li><b>Preview what will be deleted:</b> run <code>ls</code> with the pattern <code>logs/*.tmp</code> and save the preview list to <code>rac-da-xem.txt</code>.</li><li><b>Clean temp files before archiving:</b> delete <code>logs/*.tmp</code> (keeping all <code>.log</code> files), then archive and gzip-compress the <code>logs</code> directory into <code>logs.tar.gz</code> (if you forget the <code>tar</code> flags, look them up with <code>tar --help | grep -i</code>). Chaining dependent steps with <code>&amp;&amp;</code> is recommended.</li><li><b>Verify the archive without extracting:</b> list the contents of <code>logs.tar.gz</code> using <code>tar</code> (without extracting) and save that listing to <code>noi-dung-goi.txt</code>.</li></ol><p>Reminder on saving output to a file: add <code>&gt; filename</code> at the end of a command.</p><h4>Check</h4><p>After your attempt, open the check.sh tab, read it and paste it into the terminal. It may reveal the answer. A successful check ends with ĐẠT. If you see CHƯA ĐẠT, use the message above it to fix your work.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the same Bash session. The check starts from the lab directory even after you enter a subdirectory.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mở terminal mới, gõ bash rồi nhấn Enter.  </p><h4>Chuẩn bị</h4><p>Mở tab setup.sh, đọc rồi dán toàn bộ vào Bash. Lệnh tạo thư mục tạm riêng, chuyển vào đó và in đường dẫn sau chữ Lab.</p><h4>Tự làm</h4><p>Tự gõ lệnh ở dấu nhắc trong thư mục vừa in ra. Các đường dẫn trong đề tính từ đó.</p><p><b>Tình huống đi làm thật (LabFlow / máy chủ web):</b> Trưởng nhóm cần bạn bàn giao toàn bộ log ứng dụng tuần trước trong thư mục <code>logs/</code> dưới dạng một tệp nén <code>logs.tar.gz</code> để điều tra lỗi <code>db timeout</code>. Tuy nhiên, trong <code>logs/</code> đang lẫn các tệp tạm <code>.tmp</code> không được phép lọt vào gói nén.</p><p>Hãy thực hiện đúng quy trình an toàn trước khi xoá và đóng gói:</p><ol><li><b>Xác nhận vị trí hiện tại:</b> ghi đường dẫn thư mục làm việc hiện tại (<code>pwd</code>) vào tệp <code>vi-tri.txt</code>.</li><li><b>Xem trước tệp sẽ bị xoá:</b> dùng <code>ls</code> với mẫu <code>logs/*.tmp</code> để kiểm tra danh sách tệp tạm và lưu vào <code>rac-da-xem.txt</code>.</li><li><b>Dọn tệp tạm rồi mới nén:</b> xoá các tệp <code>logs/*.tmp</code> (giữ nguyên các tệp <code>.log</code>), sau đó nén thư mục <code>logs</code> thành tệp nén gzip tên <code>logs.tar.gz</code> (nếu quên cờ <code>tar</code>, hãy tự tra bằng <code>tar --help | grep -i</code>). Khuyến khích nối các bước phụ thuộc nhau bằng <code>&amp;&amp;</code>.</li><li><b>Kiểm tra gói không cần giải nén:</b> liệt kê danh sách tệp bên trong <code>logs.tar.gz</code> bằng <code>tar</code> (không giải nén ra đĩa) và ghi vào <code>noi-dung-goi.txt</code>.</li></ol><p>Nhắc cách ghi kết quả vào tệp: thêm <code>&gt; tên-tệp</code> vào cuối lệnh.</p><h4>Kiểm tra</h4><p>Sau khi làm, mở tab check.sh, đọc rồi dán vào terminal. Nội dung có thể gợi ra đáp án. Dòng cuối khi thành công là ĐẠT. Nếu thấy CHƯA ĐẠT, đọc thông báo phía trên để sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng cùng phiên Bash. Khối kiểm tự bắt đầu từ thư mục gốc của bài kể cả khi bạn đã vào thư mục con.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Run the check after completing the task.|||Chạy khối kiểm sau khi làm bài.",
+          "output": "ĐẠT",
+          "explanation": "Look at the last line of the terminal output.|||Xem dòng cuối trong terminal."
+        }
+      ],
+      "hintsJson": [
+        "Preview logs/*.tmp with ls, remove those files, archive logs and list the archive.|||Nhớ thứ tự: xem trước bằng `ls logs/*.tmp` -> xoá `logs/*.tmp` -> nén `logs` thành `logs.tar.gz` -> liệt kê nội dung gói bằng `tar -tzf`. Đừng nén trước khi xoá tệp tạm.",
+        "Use tar -czf logs.tar.gz logs and tar -tzf logs.tar.gz > noi-dung-goi.txt.|||Cờ tạo gói nén gzip là `-czf` (`tar -czf logs.tar.gz logs`), còn cờ liệt kê nội dung gói nén không giải nén là `-tzf` (`tar -tzf logs.tar.gz > noi-dung-goi.txt`)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "setup.sh",
+          "language": "text",
+          "code": "if ct_lab=$(mktemp -d \"${TMPDIR:-/tmp}/linux-04-safely-clean-temp-files-and-archive-.XXXXXXXX\") && cd -- \"$ct_lab\"; then\n  ct_lab=$(pwd -P)\nmkdir -p logs\nprintf \"2026-09-25 INFO start\\n2026-09-25 ERROR db timeout\\n\" > logs/app-25.log\nprintf \"2026-09-26 INFO start\\n2026-09-26 ERROR db timeout\\n\" > logs/app-26.log\nprintf \"2026-09-27 INFO start\\n2026-09-27 ERROR db timeout\\n\" > logs/app-27.log\nprintf \"buffer 25\\n\" > logs/debug-25.tmp\nprintf \"buffer 26\\n\" > logs/debug-26.tmp\n  printf \"Lab: %s\\n\" \"$ct_lab\"\nelse\n  printf '%s\\n' 'CHƯA ĐẠT. Cannot enter the lab directory / Không vào được thư mục bài tập.'\nfi\n"
+        },
+        {
+          "name": "check.sh",
+          "language": "text",
+          "code": "# Nội dung kiểm có thể gợi ra đáp án. Hãy làm bài trước khi đọc. / This check may reveal the answer.\nif [ -z \"${ct_lab:-}\" ] || [ ! -d \"$ct_lab\" ] || [[ $ct_lab != */linux-04-safely-clean-temp-files-and-archive-.???????? ]]; then\n  printf '%s\\n' 'CHƯA ĐẠT. Return to the lab directory / Hãy trở lại thư mục bài tập.'\nelif (\n  cd -- \"$ct_lab\" || exit 1\nloi=0\nhien_tai=$(pwd)\n\nif [ ! -f vi-tri.txt ] || [ \"$(cat vi-tri.txt)\" != \"$hien_tai\" ]; then\n  echo \"Tệp vi-tri.txt chưa có hoặc không khớp đường dẫn thư mục hiện tại.\"\n  loi=1\nfi\n\nif [ ! -f rac-da-xem.txt ]; then\n  echo \"Chưa thấy tệp rac-da-xem.txt ghi lại danh sách xem trước trước khi xoá.\"\n  loi=1\nelse\n  if ! grep -q \"debug-25.tmp\" rac-da-xem.txt || ! grep -q \"debug-26.tmp\" rac-da-xem.txt; then\n    echo \"Tệp rac-da-xem.txt chưa liệt kê đủ các tệp .tmp trong logs/.\"\n    loi=1\n  fi\n  if grep -q \"\\.log\" rac-da-xem.txt; then\n    echo \"Tệp rac-da-xem.txt bị lẫn cả tệp .log, mẫu xem trước chưa chỉ riêng tệp tạm.\"\n    loi=1\n  fi\nfi\n\nif [ -f logs/debug-25.tmp ] || [ -f logs/debug-26.tmp ]; then\n  echo \"Trong thư mục logs/ vẫn còn tệp .tmp chưa được xoá.\"\n  loi=1\nfi\nif [ ! -f logs/app-25.log ] || [ ! -f logs/app-26.log ] || [ ! -f logs/app-27.log ]; then\n  echo \"Tệp log chính (.log) trong thư mục logs/ đã bị xoá nhầm.\"\n  loi=1\nfi\n\nif [ ! -f logs.tar.gz ]; then\n  echo \"Chưa thấy tệp nén logs.tar.gz.\"\n  loi=1\nelse\n  if ! gzip -t logs.tar.gz 2>/dev/null; then\n    echo \"Tệp logs.tar.gz chưa được nén bằng gzip (thiếu cờ nén khi đóng gói).\"\n    loi=1\n  else\n    ds_goi=$(tar -tzf logs.tar.gz 2>/dev/null)\n    if [ -z \"$ds_goi\" ]; then\n      echo \"Không đọc được danh sách tệp bên trong logs.tar.gz.\"\n      loi=1\n    else\n      if ! printf \"%s\\n\" \"$ds_goi\" | grep -q \"app-25.log\" || \\\n         ! printf \"%s\\n\" \"$ds_goi\" | grep -q \"app-26.log\" || \\\n         ! printf \"%s\\n\" \"$ds_goi\" | grep -q \"app-27.log\"; then\n        echo \"Gói logs.tar.gz chưa có đủ ba tệp log trong thư mục logs/.\"\n        loi=1\n      fi\n      if printf \"%s\\n\" \"$ds_goi\" | grep -q \"\\.tmp\"; then\n        echo \"Gói logs.tar.gz vẫn chứa tệp rác .tmp — cần xoá tệp tạm trước khi nén.\"\n        loi=1\n      fi\n    fi\n  fi\nfi\n\nif [ ! -f noi-dung-goi.txt ]; then\n  echo \"Chưa thấy tệp noi-dung-goi.txt ghi danh sách nội dung gói nén.\"\n  loi=1\nelse\n  if ! grep -q \"app-25.log\" noi-dung-goi.txt || \\\n     ! grep -q \"app-26.log\" noi-dung-goi.txt || \\\n     ! grep -q \"app-27.log\" noi-dung-goi.txt; then\n    echo \"Tệp noi-dung-goi.txt chưa liệt kê đủ ba tệp log trong gói.\"\n    loi=1\n  fi\n  if grep -q \"\\.tmp\" noi-dung-goi.txt; then\n    echo \"Tệp noi-dung-goi.txt có chứa tệp .tmp không thuộc danh sách log sạch.\"\n    loi=1\n  fi\nfi\n\nexit \"$loi\"\n); then\n  printf '%s\\n' 'ĐẠT'\nelse\n  ct_status=$?\n  printf 'CHƯA ĐẠT. Check failed / Lệnh kiểm thất bại (%s)\\n' \"$ct_status\"\nfi\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.sh",
+          "language": "text",
+          "code": "# Bước 1: kiểm tra vị trí đang đứng trước khi chạy lệnh xoá\npwd > vi-tri.txt\n# Bước 2: xem trước chính xác những tệp khớp mẫu logs/*.tmp\nls logs/*.tmp > rac-da-xem.txt\n# Bước 3 & 4: nối bằng && để chỉ đóng gói sau khi xoá sạch .tmp, rồi kiểm tra nội dung gói không cần giải nén\nrm logs/*.tmp && tar -czf logs.tar.gz logs && tar -tzf logs.tar.gz > noi-dung-goi.txt\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Check pwd first. Remove temporary files before packaging. Inspect the archive without extracting it. The -z flag supplies gzip compression regardless of extension.</p><pre>pwd &gt; vi-tri.txt\nls logs/*.tmp &gt; rac-da-xem.txt\nrm logs/*.tmp &amp;&amp; tar -czf logs.tar.gz logs &amp;&amp; tar -tzf logs.tar.gz &gt; noi-dung-goi.txt</pre>",
+      "solutionExplanationHtmlVi": "<p>Quy trình an toàn gồm đúng 4 nhịp: kiểm <code>pwd</code> -&gt; xem trước bằng <code>ls logs/*.tmp</code> -&gt; xoá <code>rm logs/*.tmp</code> rồi mới đóng gói <code>tar -czf logs.tar.gz logs</code> -&gt; tự kiểm chứng lại gói bằng <code>tar -tzf logs.tar.gz</code> mà không cần giải nén. Lỗi hay gặp là nén trước khi xoá tệp tạm, hoặc quên cờ <code>-z</code> khiến tệp không thực sự được nén gzip dù đặt đuôi <code>.tar.gz</code>.</p><pre># Bước 1: kiểm tra vị trí đang đứng trước khi chạy lệnh xoá\npwd &gt; vi-tri.txt\n# Bước 2: xem trước chính xác những tệp khớp mẫu logs/*.tmp\nls logs/*.tmp &gt; rac-da-xem.txt\n# Bước 3 &amp; 4: nối bằng &amp;&amp; để chỉ đóng gói sau khi xoá sạch .tmp, rồi kiểm tra nội dung gói không cần giải nén\nrm logs/*.tmp &amp;&amp; tar -czf logs.tar.gz logs &amp;&amp; tar -tzf logs.tar.gz &gt; noi-dung-goi.txt</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the check in a different terminal session.|||Chạy khối kiểm ở cửa sổ terminal khác."
+        },
+        {
+          "loi": "Pasting the setup again before checking creates a fresh directory.|||Dán lại khối chuẩn bị trước khi kiểm sẽ tạo thư mục mới."
+        }
+      ]
+    }
+  ]
+}

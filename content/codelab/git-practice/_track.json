@@ -7,7 +7,7 @@
   "status": "PUBLISHED",
   "capNhatMoTa": true,
   "level": "BEGINNER",
-  "description": "Chương 1–3. Đọc trạng thái, xem lịch sử, tách nhánh và xử lý xung đột trong kho mẫu. Tự làm trên máy và tập trả lời phỏng vấn.",
+  "description": "Chương 1–6. Đọc trạng thái, xem lịch sử, tách nhánh, hoàn tác, đồng bộ kho và duyệt pull request. Tự làm trên máy và tập trả lời phỏng vấn.",
   "modules": [
     {
       "slug": "git-1-1-ba-cai-cay",
@@ -116,6 +116,102 @@
       "name": "3.6 Branches and merges: one branch per task, and a conflict you resolved calmly",
       "level": "BEGINNER",
       "description": "1 đề · Ba nhánh và cổng đang tranh luận"
+    },
+    {
+      "slug": "git-4-1-ban-do-hoan-tac",
+      "name": "4.1 The undo map: which command touches which tree",
+      "level": "BEGINNER",
+      "description": "7 đề · Một tệp, hai lần sửa · Giữ lần sửa cuối · Hoàn tác xoá đã chọn · Cứu cấu hình đã xoá · Nhầm nhánh nhận · Giữ thử nghiệm riêng · Hoàn tác mà giữ bản sửa"
+    },
+    {
+      "slug": "git-4-2-reset",
+      "name": "4.2 git reset: soft, mixed, hard",
+      "level": "BEGINNER",
+      "description": "6 đề · Lùi nhánh, giữ vùng chờ · Reset mặc định · Một commit thay thế · Tách phiếu gộp · Bản vá trong vùng chờ sau reset · Ba chế độ reset"
+    },
+    {
+      "slug": "git-4-3-revert",
+      "name": "4.3 git revert: the only safe undo on shared history",
+      "level": "BEGINNER",
+      "description": "6 đề · Sai sót đã công bố · Lịch sử sau revert · Xác minh trước khi gửi · Hoàn tác lần nhập · Nhập lại cùng nhánh · Hoàn tác khi nhóm đang dùng"
+    },
+    {
+      "slug": "git-4-4-reflog",
+      "name": "4.4 git reflog: nothing is ever really lost",
+      "level": "BEGINNER",
+      "description": "6 đề · Đầu nhánh biến mất · Mốc tra cứu di động · Đặt tên trước khi chuyển · Cứu bản sửa và giữ main · Máy thứ hai · Khoảng thời gian cứu việc"
+    },
+    {
+      "slug": "git-4-5-stash",
+      "name": "4.5 git stash: parking work without committing",
+      "level": "BEGINNER",
+      "description": "6 đề · Tệp mới khi bị gián đoạn · Khôi phục phần đã chọn · Gián đoạn tạm thời · Ghi chú khẩn · Pop thất bại · Kế hoạch khi bị gián đoạn"
+    },
+    {
+      "slug": "git-moc-5",
+      "name": "4.6 Undo without fear: an UNDO.md for your team, proven by a drill",
+      "level": "BEGINNER",
+      "description": "1 đề · Diễn tập cứu việc"
+    },
+    {
+      "slug": "git-5-1-remote-fetch-pull",
+      "name": "5.1 What a remote is, and why fetch ≠ pull",
+      "level": "BEGINNER",
+      "description": "6 đề · Bản theo dõi cũ · Sau khi tải về · Xem trước · Hàng chờ duyệt · Hai lịch sử · Trạng thái sạch"
+    },
+    {
+      "slug": "git-5-2-xac-thuc",
+      "name": "5.2 Authenticating with GitHub: SSH, tokens, credentials",
+      "level": "BEGINNER",
+      "description": "6 đề · Trình hỗ trợ có rủi ro · Trình hỗ trợ tạm thời · Kiểm lần đổi trình hỗ trợ · Gỡ cấu hình riêng · URL bị lộ · Xác thực và quyền"
+    },
+    {
+      "slug": "git-5-3-push",
+      "name": "5.3 Pushing: tracking branches, tags, and deletions",
+      "level": "BEGINNER",
+      "description": "6 đề · Công bố lần đầu · Thẻ phát hành · Gửi bản phát hành · Xử lý lần đẩy bị từ chối · Cần fetch trước · Giải thích lần từ chối"
+    },
+    {
+      "slug": "git-5-4-fork-upstream",
+      "name": "5.4 Forks and upstream: contributing to someone else's project",
+      "level": "BEGINNER",
+      "description": "6 đề · Hai đích · Cập nhật bản fork · Gốc mới · Đóng góp trên bản fork · Nhầm đích gửi · Đường đóng góp"
+    },
+    {
+      "slug": "git-moc-6",
+      "name": "5.5 Remotes done right: tracking branches, tags and a tidy GitHub",
+      "level": "BEGINNER",
+      "description": "1 đề · Diễn tập phát hành cục bộ"
+    },
+    {
+      "slug": "git-6-1-giai-phau-pr",
+      "name": "6.1 Anatomy of a pull request that actually gets reviewed",
+      "level": "BEGINNER",
+      "description": "6 đề · Tiêu đề dễ duyệt · Bản nháp cục bộ · Bằng chứng cho người duyệt · Bản nháp pull request · Lượt duyệt quá lớn · Phút đầu của người duyệt"
+    },
+    {
+      "slug": "git-6-2-review",
+      "name": "6.2 Reviewing: giving and receiving feedback",
+      "level": "BEGINNER",
+      "description": "6 đề · Góp ý chặn · Commit sửa tiếp · Trả lời kèm bằng chứng · Trả lời yêu cầu sửa · Quyết định duyệt · Phản hồi khi bất đồng"
+    },
+    {
+      "slug": "git-6-3-chien-luoc-merge",
+      "name": "6.3 Merge strategies: merge, squash, or rebase",
+      "level": "BEGINNER",
+      "description": "6 đề · Một cha · Trước commit gộp · Lần nhập gọn · So lịch sử sau gộp · Vì sao xoá bị từ chối · Chọn cách nhập"
+    },
+    {
+      "slug": "git-6-4-bao-ve-nhanh",
+      "name": "6.4 Branch protection, CODEOWNERS & required checks",
+      "level": "BEGINNER",
+      "description": "6 đề · Nhóm phụ trách thanh toán · Quy tắc rộng ở cuối · Ghi quy tắc trên máy · Duyệt chính sách · Kiểm tra chờ mãi · main được bảo vệ"
+    },
+    {
+      "slug": "git-moc-7",
+      "name": "6.5 Pull requests and real code review, behind a protected main",
+      "level": "BEGINNER",
+      "description": "1 đề · Mô phỏng vòng duyệt"
     }
   ]
 }

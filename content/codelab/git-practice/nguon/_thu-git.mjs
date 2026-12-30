@@ -15,7 +15,7 @@ function run(code, id) {
     env, cwd:root, encoding:'utf8', timeout:15000
   })
   if (r.error) throw r.error
-  assert.equal(r.status, 0, id + '\n' + code + '\n' + r.stderr + r.stdout)
+  assert.equal(r.status, 0, id + '\n' + r.stderr.slice(-500))
   return r.stdout.replace(/\n$/, '')
 }
 

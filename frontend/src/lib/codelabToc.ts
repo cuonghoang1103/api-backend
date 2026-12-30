@@ -55,6 +55,9 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 1() { return dich('Mô hình: ảnh chụp, không phải bản khác biệt', 'The model: snapshots, not diffs'); },
     get 2() { return dich('Đọc lịch sử: khảo cổ trên chính mã của bạn', 'Reading history: archaeology on your own code'); },
     get 3() { return dich('Nhánh & hợp nhất', 'Branching & merging'); },
+    get 4() { return dich('Hoàn tác: lưới an toàn', 'Undo: the safety net'); },
+    get 5() { return dich('Remote & GitHub', 'Remotes & GitHub'); },
+    get 6() { return dich('Pull request & code review', 'Pull requests & code review'); },
   },
   'spring-boot-practice': {
     get 3() { return dich('Lõi Spring, nhìn từ bên trong', 'Spring core, from the inside'); },

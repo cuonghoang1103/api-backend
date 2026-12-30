@@ -1,0 +1,47 @@
+import {lines,base,add,put,log,status,graph,staged,short,read,predict,incident,pick,arrange,work,talk} from './_de.mjs'
+const changed=lines(base,put('api.txt','port=81'),'git add api.txt',put('api.txt','port=82'))
+const deleted=lines(base,'git rm -q api.txt')
+const both=lines('git restore --staged api.txt','git restore api.txt')
+const inspect=lines(short,'git diff --cached','git show HEAD:api.txt')
+const wrong=lines(base,add('ping','ok','Add ping'))
+const a=[
+pick(read,changed,lines(short,'git diff --cached','git diff'),'git show :api.txt',
+'One file, two edits|Một tệp, hai lần sửa~You want to cancel only the staging step.|Bạn muốn chỉ huỷ bước đưa vào vùng chờ.~Which copy would plain restore use as its source?|restore thường sẽ lấy bản nào làm nguồn?~Read the second diff.|Đọc diff thứ hai.~Find the value before 82.|Tìm giá trị trước 82.',
+['port=81','port=80','port=82','An empty file|Tệp trống'],
+'The two diffs share 81 at their boundary. Plain restore reads the index, so it would replace 82 with 81.|Hai diff gặp nhau ở 81. Restore thường đọc vùng chờ nên sẽ thay 82 bằng 81.~The committed 80 would require an explicit HEAD source.|Muốn lấy 80 đã commit phải chỉ rõ nguồn HEAD.~The disk copy already has 82, which is the destination.|Bản trên đĩa đã có 82 và là đích ghi.~The indexed file is present, so there is content to restore.|Tệp có trong vùng chờ nên có nội dung để khôi phục.',
+'You selected HEAD and would overwrite both edits on disk.|Bạn chọn HEAD nên sẽ ghi đè cả hai lần sửa trên đĩa.~You treated restore as unstage and risked losing 82.|Bạn coi restore là gỡ khỏi vùng chờ nên có nguy cơ mất 82.'),
+pick(predict,changed,'git restore --staged api.txt',lines(short,'cat api.txt'),
+'Keep the last edit|Giữ lần sửa cuối~HEAD has 80, the index has 81 and disk has 82.|HEAD có 80, vùng chờ có 81 và đĩa có 82.~What remains on disk and in staging?|Trên đĩa và trong vùng chờ còn gì?~Find the destination flag.|Tìm cờ chỉ đích.~Compare the index with HEAD.|So vùng chờ với HEAD.',
+['82, nothing staged|82, không có gì chờ','81, nothing staged|81, không có gì chờ','80, nothing staged|80, không có gì chờ','82, still staged|82, vẫn có bản chờ'],
+'The flag targets the index. Git copies 80 there from HEAD and the disk still holds 82.|Cờ nhắm vào vùng chờ. Git chép 80 từ HEAD vào đó và đĩa vẫn giữ 82.~The original 81 was the staged version, now replaced.|81 là bản trong vùng chờ vừa bị thay.~The value 80 moves only into the index.|Giá trị 80 chỉ chuyển vào vùng chờ.~The two matching copies now leave no staged difference.|Hai bản khớp nhau nên không còn chênh lệch trong vùng chờ.',
+'You moved the disk copy to 81 in your prediction and confused the target.|Bạn dự đoán bản trên đĩa về 81 nên nhầm đích.~You counted 81 as staged after the command and missed the index reset.|Bạn vẫn tính 81 trong vùng chờ nên bỏ sót lần đặt lại.'),
+arrange(deleted,short,['git diff --cached -- api.txt','git restore --staged api.txt','git restore api.txt','cat api.txt'],lines(status,'cat api.txt'),
+'Undo a staged deletion|Hoàn tác xoá đã chọn~The file is missing and the deletion awaits commit.|Tệp đã mất và việc xoá đang chờ commit.~Inspect the deletion, restore the index first, then the file and read it.|Xem lần xoá, khôi phục vùng chờ trước rồi khôi phục tệp và đọc nó.~Find the source for the disk copy.|Tìm nguồn cho bản trên đĩa.~The path must exist in the index first.|Đường dẫn phải có trong vùng chờ trước.',
+'The preview shows the deleted port line. Restoring the index from HEAD brings that entry back.|Bản xem trước hiện dòng cổng đã xoá. Lấy lại vùng chờ từ HEAD khôi phục mục đó.~Plain restore can now read the recovered entry. The last command confirms port=80 on disk.|Restore thường giờ đọc được mục đã cứu. Lệnh cuối xác nhận port=80 trên đĩa.',
+'You restored disk first and Git found no indexed path.|Bạn khôi phục đĩa trước nên Git không tìm được đường dẫn trong vùng chờ.~You stopped after unstaging and left the file missing.|Bạn dừng sau khi gỡ khỏi vùng chờ nên tệp vẫn thiếu.'),
+work(
+'Recover a deleted configuration|Cứu cấu hình đã xoá~A teammate staged the removal of the only API configuration.|Đồng đội đã chọn xoá cấu hình API duy nhất.~Recover the committed file without adding a commit. Verify the original history and the clean tree.|Khôi phục tệp đã commit mà không thêm commit. Xác minh lịch sử gốc và thư mục sạch.~Check the deletion in the index.|Kiểm lần xoá ở vùng chờ.~Retrieve the file from HEAD in two stages.|Lấy tệp từ HEAD qua hai bước.',
+ deleted,lines(inspect,both),lines(short,'cat api.txt',log),
+'The deletion affects disk and the index. HEAD still contains port=80.|Việc xoá ảnh hưởng đĩa và vùng chờ. HEAD vẫn chứa port=80.~Restoring the staged entry gives the working copy a source. The final status is empty and Set port remains the only commit.|Khôi phục mục trong vùng chờ cấp nguồn cho bản làm việc. Trạng thái cuối trống và Set port vẫn là commit duy nhất.',
+'You recreated an empty file and lost the port setting.|Bạn tạo lại tệp rỗng nên mất cấu hình cổng.~You committed the deletion and added an unwanted history entry.|Bạn commit việc xoá nên thêm một mục ngoài yêu cầu.'),
+pick(incident,wrong,graph,lines('git switch -q -c fix/ping','git branch -f main HEAD^',graph),
+'Wrong destination|Nhầm nhánh nhận~Add ping landed on unpublished main. The tree is clean and you want to keep that commit.|Add ping nằm trên main chưa công bố. Thư mục sạch và bạn muốn giữ commit ấy.~Which first command saves it and switches away from main?|Lệnh đầu nào giữ commit và chuyển khỏi main?~Keep a name for the tip.|Giữ tên cho đầu nhánh.~Look for creation plus switching.|Tìm lệnh vừa tạo vừa chuyển.',
+['git switch -c fix/ping','git branch fix/ping','git switch --detach HEAD','git switch -c fix/ping HEAD^'],
+'The current tip contains Add ping. Creating and switching to fix/ping keeps that exact commit reachable before moving main.|Đầu hiện tại chứa Add ping. Tạo và chuyển sang fix/ping giữ đúng commit đó trước khi dời main.~A plain branch command leaves main checked out.|Lệnh branch thường vẫn để main đang mở.~Detaching switches away without creating a permanent name.|Tách HEAD chuyển đi mà không tạo tên lâu dài.~Starting at HEAD^ would protect Set port instead.|Bắt đầu từ HEAD^ sẽ giữ Set port.',
+'You created a branch without switching and Git refused to move checked-out main.|Bạn tạo nhánh mà không chuyển nên Git từ chối dời main đang mở.~You started at the parent and left the fix without its own reference.|Bạn bắt đầu ở cha nên bản sửa thiếu tham chiếu riêng.'),
+pick(incident,lines(base,put('api.txt','port=91')),lines(short,'git diff'),lines('git diff -- api.txt','cp api.txt backup','git restore api.txt','cat backup api.txt'),
+'Protect a local experiment|Giữ thử nghiệm riêng~You need the old port on disk but want to keep the experiment outside the index.|Bạn cần cổng cũ trên đĩa nhưng muốn giữ thử nghiệm ngoài vùng chờ.~Which action should precede restore?|Thao tác nào nên làm trước restore?~Check where 91 exists.|Kiểm nơi có 91.~Keep a separate copy.|Giữ một bản riêng.',
+['cp api.txt backup','git branch backup','git tag backup','git diff --stat'],
+'The only copy of 91 is on disk. Copying it to backup lets you restore 80 without losing the experiment.|Bản duy nhất chứa 91 nằm trên đĩa. Chép sang backup giúp lấy lại 80 mà vẫn giữ thử nghiệm.~A branch names the last commit, which contains 80.|Nhánh chỉ commit cuối chứa 80.~A tag also points to a committed object.|Thẻ cũng trỏ tới đối tượng đã ghi.~The statistics count changed lines without recording their content.|Thống kê đếm dòng đổi mà không ghi nội dung.',
+'You saved a branch and found only the committed port there.|Bạn lưu nhánh nên chỉ tìm được cổng đã commit ở đó.~You restored before copying and lost the local experiment.|Bạn restore trước khi chép nên mất thử nghiệm riêng.'),
+talk(changed,lines('git diff','git diff --cached'),
+'Undo without losing edits|Hoàn tác mà giữ bản sửa~You are pairing with a junior developer.|Bạn đang làm cùng một bạn mới.~How would you unstage this change without losing the last edit?|Bạn gỡ thay đổi này khỏi vùng chờ mà vẫn giữ lần sửa cuối thế nào?~Identify the three values.|Nhận diện ba giá trị.~Distinguish the two restore targets.|Phân biệt hai đích của restore.',
+'The first diff tells me the disk file has 82 while the index holds 81. The second shows that HEAD still has 80. I would use git restore --staged api.txt to put 80 back into the index and keep 82 on disk. I would then check that the cached diff is empty and the plain diff shows 80 changing to 82. Plain restore would overwrite my latest edit.|Diff đầu cho biết trên đĩa có 82 còn vùng chờ giữ 81. Diff sau cho thấy HEAD vẫn có 80. Tôi dùng git restore --staged api.txt để đưa 80 trở lại vùng chờ và giữ 82 trên đĩa. Sau đó tôi kiểm diff vùng chờ trống và diff thường hiện 80 đổi thành 82. Restore thường sẽ ghi đè lần sửa mới nhất.',
+'Identify 81 in the index.|Chỉ ra 81 trong vùng chờ.~Name the safe command.|Nêu lệnh an toàn.~Verify the remaining edit.|Xác minh lần sửa còn lại.',
+'How would you preserve 81 as well?|Bạn sẽ giữ cả 81 thế nào?',
+'You used plain restore and overwrote 82.|Bạn dùng restore thường nên ghi đè 82.~You checked only HEAD and missed the pending disk change.|Bạn chỉ kiểm HEAD nên bỏ sót lần sửa trên đĩa.')]
+import b from './_42.mjs'
+import c from './_43.mjs'
+import d from './_44.mjs'
+import e from './_45.mjs'
+export default [a,b,c,d,e]

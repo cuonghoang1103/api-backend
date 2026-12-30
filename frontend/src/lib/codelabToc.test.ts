@@ -39,9 +39,13 @@ describe('soChuongCuaModule', () => {
       mod(3, 'git-moc-3', '2.6 Read your own history'),
       mod(4, 'git-3-1-nhanh-la-gi', '3.1 Branches'),
       mod(5, 'git-moc-4', '3.6 Branches and merges'),
+      mod(6, 'git-moc-5', '4.6 Undo'),
+      mod(7, 'git-moc-6', '5.5 Remotes'),
+      mod(8, 'git-moc-7', '6.5 Review'),
     ];
     const ml = dungMucLuc('git-practice', ds);
-    assert.deepEqual(ml.nhom.map(g => g.so), [1, 2, 3]);
+    assert.deepEqual(ml.nhom.map(g => g.so), [1, 2, 3, 4, 5, 6]);
+    assert.equal(ml.nhom[5].ten, 'Chương 6 — Pull request & code review');
     assert.equal(ml.nhom[2].ten, 'Chương 3 — Nhánh & hợp nhất');
     datNgonDich('en');
     try {

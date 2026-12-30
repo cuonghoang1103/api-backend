@@ -24,11 +24,14 @@ function audit(d, e, sample, id) {
   }
   for (const [i, html] of prompt.entries()) {
     assert.ok(!html.replaceAll('|||||||','').includes('|||'),id+' dấu phân cách trong HTML')
-    assert.ok(html.includes(esc(pair(story,id)[i])) && html.includes(pair(ask,id)[i]),id)
+    assert.ok(html.includes(esc(pair(story,id)[i])) && thuanChu(html).includes(thuanChu(esc(pair(ask,id)[i]))),id)
     if (show) assert.ok(html.includes(pre(lines(show,seen))),id+' đầu ra đề')
     if (check) assert.ok(answer[i].includes(pre(lines(check,result))),id+' đầu ra giải')
     for (const reason of d.why) assert.ok(answer[i].includes(esc(pair(reason,id)[i])),id)
+    const sentences = d.why.map(r=>pair(r,id)[i]).join(' ').match(/[.!?](?:\s|$)/g)?.length
+    assert.ok(sentences>=4 && sentences<=7,id+' số câu '+sentences)
     if (kind==='manual') {
+      assert.ok(html.includes('<ol>') && html.includes('Git Bash'),id)
       assert.ok(html.includes(pre(setup(d.repo))) && html.includes(pre(check)) && html.includes(pre(result)),id)
     }
   }
@@ -42,7 +45,8 @@ function audit(d, e, sample, id) {
   }
   if (kind==='interview') {
     assert.equal(e.gradeKind,'manual',id)
-    assert.ok(d.rubric.length>=2,id)
+    assert.ok(d.rubric.length>=3 && d.rubric.length<=4,id)
+    pair(d.follow,id)
     for (const r of d.rubric) pair(r,id)
     return
   }
@@ -59,10 +63,12 @@ function audit(d, e, sample, id) {
   } else {
     assert.equal(e.gradeKind,'choice',id)
     assert.equal(options.length,4,id)
-    assert.equal(d.why.length,4,id)
-    const choices = options.map(s=>s.includes('|||')?pair(s,id).map(esc).join('<br>'):c(s))
+    assert.ok(d.why.length>=4,id+' thiếu giải thích từng phương án')
+    const choices = options.map(s=>s.includes('|||')?pair(s,id).map(esc).join('|||'):c(s))
     assert.deepEqual([...shown].sort(),choices.slice().sort(),id)
     assert.equal(actual[0],choices[0],id)
+    assert.ok(shown.every(s=>!s.includes('<br>')),id)
+    assert.ok(e.mistakesJson.every(m=>!d.why.includes(m.loi)),id)
     const lengths = shown.filter(s=>s!==actual[0]).map(s=>thuanChu(s).length)
     assert.ok(thuanChu(actual[0]).length<=Math.max(...lengths)*1.5,id+' đáp án dài')
     return q

@@ -555,7 +555,7 @@ glob GO SAI            147 ms      10.379          0
 <p>Thirty-six times faster, because it did thirty-six times less. The 10,379 bytes are Preflight and nothing else — exactly the <code>@tailwind base</code> figure from lesson 8.3. Not one utility was generated.</p>
 
 <div class="callout warn">
-<p><strong>Why this is worse than an error.</strong> The build exits zero. There is no warning that the globs matched no files. In CI it passes. The deploy succeeds. The site ships with a stylesheet containing a browser reset and no styling at all — and the first person to notice is a user looking at an unstyled page. Meanwhile the build-time graph shows a dramatic improvement.</p>
+<p><strong>Why this is worse than an error.</strong> The build exits zero. Tailwind 3.4 does print one line, <code>warn - No utility classes were detected in your source files</code>, but a warning does not fail anything and it scrolls past in the CI log; Tailwind 4 prints nothing at all. In CI it passes. The deploy succeeds. The site ships with a stylesheet containing a browser reset and no styling at all — and the first person to notice is a user looking at an unstyled page. Meanwhile the build-time graph shows a dramatic improvement.</p>
 </div>
 
 <h3>The fingerprint</h3>
@@ -641,7 +641,7 @@ glob GO SAI            147 ms      10.379          0
 <p>Nhanh gấp ba mươi sáu lần, vì nó LÀM ÍT hơn ba mươi sáu lần. 10.379 byte ấy là Preflight và KHÔNG GÌ KHÁC — đúng con số <code>@tailwind base</code> từ bài 8.3. KHÔNG một tiện ích nào được phát sinh.</p>
 
 <div class="callout warn">
-<p><strong>Vì sao chuyện này TỆ HƠN một lỗi.</strong> Bản dựng thoát KHÔNG. KHÔNG có cảnh báo nào rằng các glob khớp KHÔNG file nào. Ở CI nó QUA. Cú deploy THÀNH CÔNG. Trang web được giao với một bảng kiểu chứa một cú reset trình duyệt và KHÔNG kiểu dáng nào cả — và người ĐẦU TIÊN nhận ra là một NGƯỜI DÙNG nhìn vào một trang không có kiểu. Trong khi đó biểu đồ thời-gian-dựng cho thấy một cải thiện NGOẠN MỤC.</p>
+<p><strong>Vì sao chuyện này TỆ HƠN một lỗi.</strong> Bản dựng thoát với mã 0. Tailwind 3.4 có in đúng một dòng <code>warn - No utility classes were detected in your source files</code>, nhưng cảnh báo không làm hỏng gì cả và trôi qua trong log CI; Tailwind 4 thì không in gì. Ở CI nó QUA. Cú deploy THÀNH CÔNG. Trang web được giao với một bảng kiểu chứa một cú reset trình duyệt và KHÔNG kiểu dáng nào cả — và người ĐẦU TIÊN nhận ra là một NGƯỜI DÙNG nhìn vào một trang không có kiểu. Trong khi đó biểu đồ thời-gian-dựng cho thấy một cải thiện NGOẠN MỤC.</p>
 </div>
 
 <h3>Dấu vân tay</h3>

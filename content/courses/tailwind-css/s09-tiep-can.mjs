@@ -125,18 +125,18 @@ primary sm      rgb(228, 230, 235)  on rgb(48, 48, 49)     14px  ratio=10,56 PAS
 
 <pre><code class="language-python">for v in range(256):
     h = '#%02x%02x%02x' % (v, v, v)
-    if ratio(h, bg) &gt;= 4.5: best = h    # darkest that still passes, on light bg
+    if ratio(h, bg) &gt;= 4.5: best = h    # lightest that still passes, on light bg
 </code></pre>
 
-<div class="out">darkest neutral grey reaching 4,5 on #f0f2f5 (light surface) -> #6e6e6e  (4,55)
-darkest neutral grey reaching 4,5 on #ffffff (light card)    -> #767676  (4,54)
-lightest neutral grey reaching 4,5 on #303031 (dark surface) -> #979797  (4,51)
+<div class="out">lightest neutral grey reaching 4,5 on #f0f2f5 (light surface) -> #6e6e6e  (4,55)
+lightest neutral grey reaching 4,5 on #ffffff (light card)    -> #767676  (4,54)
+darkest neutral grey reaching 4,5 on #303031 (dark surface) -> #979797  (4,51)
 
 current #8a8d91:  on #f0f2f5 = 2,97      on #303031 = 3,95
 </div>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5.4 on white. One value covers both placements.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">light theme: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chosen against the <em>surface</em>, not the card, because surface is the harder background — the same value then scores 5.10 on white. One value covers both placements.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">dark theme: <code>#8a8d91</code> → <code>#979797</code></span><span class="lz-d">The token stops being theme-independent, which is the actual defect. Its lightness has to move in opposite directions for the two backgrounds; one hex cannot do both.</span></div>
 <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2,537 call sites, zero touched</span><span class="lz-d">This is Chapter 6&#39;s mechanism collecting its dividend: because every one of those uses reads <code>var(--text-muted)</code>, two lines in <code>globals.css</code> fix all of them, and no <code>.tsx</code> file changes.</span></div>
 </div>
@@ -259,18 +259,18 @@ primary sm      rgb(228, 230, 235)  tren rgb(48, 48, 49)     14px  ti so=10,56 D
 
 <pre><code class="language-python">for v in range(256):
     h = '#%02x%02x%02x' % (v, v, v)
-    if ratio(h, bg) &gt;= 4.5: best = h    # dam nhat ma van dat, tren nen sang
+    if ratio(h, bg) &gt;= 4.5: best = h    # sang nhat ma van dat, tren nen sang
 </code></pre>
 
-<div class="out">xam trung tinh DAM nhat dat 4,5 tren #f0f2f5 (surface sang) -> #6e6e6e  (4,55)
-xam trung tinh DAM nhat dat 4,5 tren #ffffff (card sang)    -> #767676  (4,54)
-xam trung tinh SANG nhat dat 4,5 tren #303031 (surface toi) -> #979797  (4,51)
+<div class="out">xam trung tinh SANG nhat dat 4,5 tren #f0f2f5 (surface sang) -> #6e6e6e  (4,55)
+xam trung tinh SANG nhat dat 4,5 tren #ffffff (card sang)    -> #767676  (4,54)
+xam trung tinh DAM nhat dat 4,5 tren #303031 (surface toi) -> #979797  (4,51)
 
 hien tai #8a8d91:  tren #f0f2f5 = 2,97      tren #303031 = 3,95
 </div>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">theme sáng: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chọn theo nền <em>surface</em> chứ không theo card, vì surface là nền KHÓ hơn — cùng giá trị ấy khi đặt trên nền trắng cho 5,4. Một giá trị phủ cả hai chỗ.</span></div>
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">theme sáng: <code>#8a8d91</code> → <code>#6e6e6e</code></span><span class="lz-d">Chọn theo nền <em>surface</em> chứ không theo card, vì surface là nền KHÓ hơn — cùng giá trị ấy khi đặt trên nền trắng cho 5,10. Một giá trị phủ cả hai chỗ.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">theme tối: <code>#8a8d91</code> → <code>#979797</code></span><span class="lz-d">Token thôi độc-lập-với-theme, mà đó CHÍNH LÀ khiếm khuyết. Độ sáng của nó phải đi theo hai hướng NGƯỢC nhau cho hai nền; một mã hex không làm được cả hai.</span></div>
 <div class="lz-step"><span class="lz-k">✓</span><span class="lz-t">2.537 chỗ gọi, KHÔNG đụng cái nào</span><span class="lz-d">Đây là cơ chế của Chương 6 đang thu lãi: vì mọi lượt dùng đều đọc <code>var(--text-muted)</code>, hai dòng trong <code>globals.css</code> vá hết, và KHÔNG file <code>.tsx</code> nào phải đổi.</span></div>
 </div>

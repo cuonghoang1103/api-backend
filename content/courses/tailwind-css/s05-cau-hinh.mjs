@@ -112,15 +112,15 @@ B (thay the):   2 quy tac
 <p>This matters because hardcoding <code>'2rem'</code> in three config keys means a scale change silently misses two of them. The function form keeps one source of truth, which is the same argument as naming a repeated arbitrary value in lesson 1.2.</p>
 
 <div class="pitfall">
-<p><strong>Trap — extending <code>colors</code> with a key that shadows a default family.</strong> Adding <code>extend: { colors: { gray: { … } } }</code> does not merge with Tailwind's <code>gray</code> — it <em>replaces</em> that family entirely, even though you are inside <code>extend</code>. Merging happens one level deep, so extending <code>colors</code> merges families, and a family you supply overwrites the whole default family of that name. If you want to adjust two shades of grey, you must respell all eleven.</p>
+<p><strong>Trap — changing the SHAPE of a default family inside <code>extend</code>.</strong> <code>extend</code> merges nested objects all the way down. Measured on 3.4.19: <code>extend: { colors: { gray: { 500: '#888888' } } }</code> changes <code>bg-gray-500</code> and leaves <code>bg-gray-700</code> at its default, so adjusting two shades of grey means writing two shades. What does wipe the family is a different shape: <code>gray: '#888888'</code> is a single string, it replaces the whole object, and <code>bg-gray-700</code> stops existing without a warning.</p>
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> <code>theme.extend.x</code> merges into the default scale while <code>theme.x</code> replaces it wholesale — measured, that difference silently deletes <code>p-4</code> and <code>text-red-500</code> — and the merge is only one level deep, so extending a colour family overwrites that entire family rather than adding to it.</p>
+<p><strong>One sentence.</strong> <code>theme.extend.x</code> merges into the default scale while <code>theme.x</code> replaces it wholesale — measured, that difference silently deletes <code>p-4</code> and <code>text-red-500</code> — and the merge is deep, so overriding one shade keeps the rest of the family, unless you replace the family object with a single string.</p>
 </div>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — the full key list, the <code>extend</code> semantics, and the closest thing to a statement of the one-level-deep merge rule.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — the full key list and the <code>extend</code> semantics, including the examples that add one shade to an existing colour family.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Customizing spacing</span><span class="lc-sub">tailwindcss.com/docs/customizing-spacing — which utilities read the spacing scale, and therefore how many classes one added key produces.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind source — resolveConfig</span><span class="lc-sub">github.com/tailwindlabs/tailwindcss — the merge implementation itself. Reading it is the fastest way to settle any question about what merges and what replaces.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 1 — the scale this config extends</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — what the defaults are, and the 1,398 arbitrary values this repo pays for not extending <code>fontSize</code>.</span></span></div>
@@ -219,15 +219,15 @@ B (thay the):   2 quy tac
 <p>Chuyện này quan trọng vì đóng cứng <code>'2rem'</code> ở ba khoá config nghĩa là một cú đổi thang ÂM THẦM bỏ sót hai cái. Dạng hàm giữ MỘT nguồn sự thật, cùng lập luận với việc đặt tên cho một giá trị tuỳ ý lặp lại ở bài 1.2.</p>
 
 <div class="pitfall">
-<p><strong>Bẫy — mở rộng <code>colors</code> bằng một khoá TRÙNG TÊN một họ mặc định.</strong> Thêm <code>extend: { colors: { gray: { … } } }</code> KHÔNG trộn với <code>gray</code> của Tailwind — nó <em>THAY THẾ</em> trọn họ ấy, DÙ bạn đang ở bên trong <code>extend</code>. Việc trộn chỉ diễn ra SÂU MỘT TẦNG, nên mở rộng <code>colors</code> thì trộn các HỌ, và một họ bạn cung cấp GHI ĐÈ trọn họ mặc định cùng tên. Nếu bạn muốn chỉnh hai sắc xám, bạn phải viết lại cả mười một.</p>
+<p><strong>Bẫy — đổi HÌNH DẠNG của một họ mặc định bên trong <code>extend</code>.</strong> <code>extend</code> trộn các object lồng nhau tới tận cùng. Đo trên 3.4.19: <code>extend: { colors: { gray: { 500: '#888888' } } }</code> chỉ đổi <code>bg-gray-500</code>, còn <code>bg-gray-700</code> giữ nguyên mặc định, nên muốn chỉnh hai sắc xám thì chỉ cần viết đúng hai sắc. Thứ xoá sạch cả họ là đổi hình dạng: <code>gray: '#888888'</code> là một chuỗi đơn, nó thay trọn cái object, và <code>bg-gray-700</code> thôi tồn tại mà không có cảnh báo nào.</p>
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> <code>theme.extend.x</code> TRỘN vào thang mặc định còn <code>theme.x</code> THAY THẾ nó trọn gói — đo được, khác biệt ấy âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code> — và phép trộn chỉ SÂU MỘT TẦNG, nên mở rộng một họ màu sẽ GHI ĐÈ trọn họ ấy chứ không thêm vào nó.</p>
+<p><strong>Một câu.</strong> <code>theme.extend.x</code> TRỘN vào thang mặc định còn <code>theme.x</code> THAY THẾ nó trọn gói — đo được, khác biệt ấy âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code> — và phép trộn đi SÂU tới tận cùng, nên đè một sắc thì các sắc còn lại của họ vẫn nguyên, trừ khi bạn thay cả họ bằng một chuỗi màu đơn.</p>
 </div>
 
 <h3>Nguồn</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — danh sách khoá đầy đủ, ngữ nghĩa <code>extend</code>, và thứ gần nhất với một lời phát biểu về luật trộn-sâu-một-tầng.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Theme configuration</span><span class="lc-sub">tailwindcss.com/docs/theme — danh sách khoá đầy đủ và ngữ nghĩa <code>extend</code>, kèm ví dụ thêm một sắc vào họ màu có sẵn.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Customizing spacing</span><span class="lc-sub">tailwindcss.com/docs/customizing-spacing — những tiện ích nào ĐỌC thang spacing, và do đó một khoá thêm vào sinh ra bao nhiêu lớp.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind source — resolveConfig</span><span class="lc-sub">github.com/tailwindlabs/tailwindcss — chính phần cài đặt phép trộn. Đọc nó là cách NHANH NHẤT để dứt điểm mọi câu hỏi về cái gì trộn và cái gì thay thế.</span></span></div>
 <div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chương 1 — cái thang mà config này mở rộng</span><span class="lc-sub">/courses/tailwind-css/learn${REF} — các mặc định là gì, và 1.398 giá trị tuỳ ý mà kho này TRẢ GIÁ vì không mở rộng <code>fontSize</code>.</span></span></div>
@@ -1117,7 +1117,7 @@ module.exports = {
 <h2>What Chapter 5 measured</h2>
 <p class="lead">Eight questions, twelve minutes. This chapter is mostly about auditing what you already wrote, so several answers are counts rather than concepts.</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">5.1 — extend vs replace</span><span class="lz-lnote">measured: <code>theme.x</code> silently deletes <code>p-4</code> and <code>text-red-500</code>. The merge is one level deep, so a colour family you supply overwrites the whole default family</span></div>
+<div class="lz-layer"><span class="lz-lname">5.1 — extend vs replace</span><span class="lz-lnote">measured: <code>theme.x</code> silently deletes <code>p-4</code> and <code>text-red-500</code>. The merge is deep: overriding one shade keeps the other ten, but a single string replaces the whole family</span></div>
 <div class="lz-layer"><span class="lz-lname">5.2 — the dead config</span><span class="lz-lnote">four light-theme colours at 0 uses against four dark ones at 2,677 — and that zero is the recorded cause of a screen that stayed black in light mode</span></div>
 <div class="lz-layer"><span class="lz-lname">5.3 — naming</span><span class="lz-lnote">the test: would a design change make this name a lie? <code>darkbg</code> encodes a theme; <code>text-primary/secondary/muted</code> encodes roles and is used 4,304 times across both themes</span></div>
 <div class="lz-layer"><span class="lz-lname">5.4 — the false alarm</span><span class="lz-lnote">13 animations declared, 4 used. My guard audit reported 6 unguarded — wrong, because it checked only the variant and not the CSS media query at line 2509</span></div>
@@ -1129,7 +1129,7 @@ module.exports = {
 <h2>Chương 5 đã đo được gì</h2>
 <p class="lead">Tám câu, mười hai phút. Chương này phần lớn nói về SOÁT cái bạn đã viết, nên vài đáp án là CON SỐ chứ không phải khái niệm.</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">5.1 — extend đối lập thay thế</span><span class="lz-lnote">đo được: <code>theme.x</code> âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code>. Phép trộn SÂU MỘT TẦNG, nên một họ màu bạn cung cấp GHI ĐÈ trọn họ mặc định</span></div>
+<div class="lz-layer"><span class="lz-lname">5.1 — extend đối lập thay thế</span><span class="lz-lnote">đo được: <code>theme.x</code> âm thầm XOÁ <code>p-4</code> và <code>text-red-500</code>. Phép trộn đi SÂU: đè một sắc thì mười sắc kia còn nguyên, nhưng một chuỗi màu đơn thì thay trọn cả họ</span></div>
 <div class="lz-layer"><span class="lz-lname">5.2 — config CHẾT</span><span class="lz-lnote">bốn màu theme sáng dùng 0 lần đối chiếu bốn màu tối dùng 2.677 — và số không ấy là nguyên nhân ĐƯỢC GHI LẠI của một màn hình đen kịt trong theme sáng</span></div>
 <div class="lz-layer"><span class="lz-lname">5.3 — đặt tên</span><span class="lz-lnote">phép kiểm: một thay đổi thiết kế có làm cái tên này thành LỜI NÓI DỐI không? <code>darkbg</code> mã hoá một theme; <code>text-primary/secondary/muted</code> mã hoá VAI TRÒ và được dùng 4.304 lần ở cả hai theme</span></div>
 <div class="lz-layer"><span class="lz-lname">5.4 — báo động giả</span><span class="lz-lnote">13 hoạt ảnh khai, 4 dùng. Cuộc soát chốt của tôi báo 6 cái không chốt — SAI, vì nó chỉ kiểm biến thể mà không kiểm media query CSS ở dòng 2509</span></div>
@@ -1154,8 +1154,8 @@ module.exports = {
           {
             question: 'Inside `extend`, you add `colors: { gray: { 500: "#888" } }`. What happens to Tailwind\'s other gray shades?|||Bên trong `extend`, bạn thêm `colors: { gray: { 500: "#888" } }`. Các sắc xám khác của Tailwind ra sao?',
             options: [
-              'They are GONE — the merge is only one level deep, so a family you supply replaces the entire default family of that name, even inside extend|||Chúng BIẾN MẤT — phép trộn chỉ SÂU MỘT TẦNG, nên một họ bạn cung cấp THAY THẾ trọn họ mặc định cùng tên, KỂ CẢ bên trong extend',
-              'They are preserved; only gray-500 is overridden|||Chúng được giữ nguyên; chỉ gray-500 bị đè',
+              'They are kept: extend merges nested objects, so only gray-500 changes|||Chúng còn nguyên: extend trộn cả object lồng nhau, nên chỉ gray-500 đổi',
+              'They are gone: a family you supply inside extend replaces the default family of that name|||Chúng biến mất: một họ bạn khai trong extend thay trọn họ mặc định cùng tên',
               'The build fails because gray already exists|||Bản dựng hỏng vì gray đã tồn tại',
               'Tailwind renames the default family to gray-default|||Tailwind đổi tên họ mặc định thành gray-default',
             ],

@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khoá Tailwind — bài 5.1 dạy extend xoá trọn họ màu (TW-EXTEND)
+- **Triệu chứng:** bài và quiz nói thêm một sắc vào gray trong extend thì mười sắc kia biến mất; dựng thật thì chỉ bg-gray-500 đổi, bg-gray-700 còn nguyên. Đề PT2 câu 8 và video lại nói đúng, nên người học gặp hai câu trả lời ngược nhau.
+- **Nguyên nhân:** content/courses/tailwind-css/s05-cau-hinh.mjs suy ra "trộn sâu một tầng" mà không đo; Tailwind 3.4 trộn object lồng nhau tới tận cùng, chỉ khi thay cả họ bằng một chuỗi màu thì họ ấy mới mất.
+- **Cách sửa:** đo lại trên 3.4.19 rồi viết lại mục Bẫy, câu tóm, phần ôn và câu quiz ở cả hai thứ tiếng (commit cùng mục này).
+- **Ảnh hưởng:** người học chép lại cả mười một sắc không cần thiết và trả lời sai đề, không ảnh hưởng dữ liệu.
+- **Bài học:** khi đầu tệp đề ghi "giáo trình lệch với máy" thì phải sửa luôn giáo trình, đừng chỉ ra đề theo máy.
+
+### 30/12/2026 — Web khoá Tailwind — phần tương phản và chẩn đoán gọi ngược tên (TW-NGUOC)
+- **Triệu chứng:** bài 9.1 và đề PT3 gọi #6e6e6e là xám "đậm nhất còn đạt 4,5" trên nền sáng (đúng ra là sáng nhất), ghi 5,4 thay vì 5,10; bài 10.1 nói DevTools gạch ngang kẻ thắng; bài 8.4 nói glob hỏng không có cảnh báo nào.
+- **Nguyên nhân:** content/courses/tailwind-css/s09-tiep-can.mjs, s10-chan-doan.mjs, s08-kich-thuoc.mjs và content/exams/TAILWIND-CSS-PT3.mjs (câu 9, mô tả hàm xamGanNhat ở câu 32).
+- **Cách sửa:** sửa cả hai thứ tiếng; tính lại tỉ số theo công thức WCAG; chạy CLI 3.4.19 thấy có dòng warn "No utility classes were detected", mã thoát vẫn 0 (commit cùng mục này).
+- **Ảnh hưởng:** câu 32 của PT3 làm theo chữ thì ra #000000 và trượt, dù hiểu bài.
+- **Bài học:** hàm quét "gần ngưỡng nhất" thì phải thử hai đầu dải để biết đang gọi tên đầu nào.
+
+### 30/12/2026 — Web khoá Tailwind — ba câu đề có mã không chứng minh được đáp án (TW-DE)
+- **Triệu chứng:** PT3 câu 25 để className của người gọi nằm trong {...props} nên nó thay hẳn chuỗi của cva; câu 21 hỏi margin-top "kế thừa" dù margin không kế thừa; FE câu 20 và 25 nói sai về @apply và về p-huge không có trong mã nguồn.
+- **Nguyên nhân:** content/exams/TAILWIND-CSS-PT3.mjs và TAILWIND-CSS-FE.mjs, mã minh hoạ viết tay không chạy thử.
+- **Cách sửa:** viết lại đoạn mã của câu 25 và lời giải (p-8 phát sinh trước cả px-3 lẫn py-2), đổi câu 21 sang color, gộp bản FE đã sửa từ 26/12; giải lại độc lập 140 câu.
+- **Ảnh hưởng:** người làm đề có thể chọn đúng theo mã mà bị chấm sai.
+- **Bài học:** mã trong câu hỏi trắc nghiệm cũng phải dựng thật như mã trong câu lập trình.
+
 ### 30/12/2026 — Web khoá Spring Boot — bài 6.1 nói ddl-auto=validate kiểm cả nullable, unique, length (SB-VALIDATE)
 - **Triệu chứng:** bài viết @Column(nullable, unique, length) được dùng khi Hibernate kiểm schema. Chạy thật với cột cho phép null, có giá trị trùng, dài 80 thì ứng dụng vẫn khởi động.
 - **Nguyên nhân:** content/courses/spring-boot/s06-jpa.mjs gộp chung "sinh schema" và "kiểm schema"; Hibernate 7.4 chỉ kiểm bảng, cột, kiểu dữ liệu (đo trên H2 2.3.232).

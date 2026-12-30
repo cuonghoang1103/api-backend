@@ -1149,9 +1149,9 @@ colors: {
             points: 1,
           },
           {
-            question: 'A variable is referenced but never defined. What happens?|||Một biến được tham chiếu mà KHÔNG BAO GIỜ được định nghĩa. Chuyện gì xảy ra?',
+            question: '`color: var(--text-secondry)` uses a variable that is never defined, and there is no fallback. What happens?|||`color: var(--text-secondry)` dùng một biến KHÔNG BAO GIỜ được định nghĩa, và không có giá trị dự phòng. Chuyện gì xảy ra?',
             options: [
-              'It is invalid at computed-value time, so the declaration is DISCARDED and the element inherits its parent\'s value — often close enough to look intentional, with no error anywhere|||Nó KHÔNG hợp lệ lúc tính giá trị, nên khai báo bị VỨT và thẻ KẾ THỪA giá trị của cha — thường đủ gần để trông như có chủ ý, mà KHÔNG có lỗi ở đâu cả',
+              'It is invalid at computed-value time, so `color` behaves as unset and takes the parent\'s value — often close enough to look intentional, with no error anywhere|||Nó KHÔNG hợp lệ lúc tính giá trị, nên `color` coi như chưa đặt và KẾ THỪA giá trị của cha — thường đủ gần để trông như có chủ ý, mà KHÔNG có lỗi ở đâu cả',
               'The browser logs a console warning|||Trình duyệt ghi một cảnh báo console',
               'The property falls back to its CSS initial value|||Thuộc tính rơi về giá trị khởi tạo CSS của nó',
               'Tailwind refuses to generate the class|||Tailwind từ chối phát sinh cái lớp',

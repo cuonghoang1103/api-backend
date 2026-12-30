@@ -39,7 +39,7 @@
  * software-requirements (xanh; A.11), software-development-project (đỏ; R.1 tới R.5).
  * 30/12/2026 GỠ linux-bash (xanh): Chương 19, 21 và 22 còn 25 bài giảng chưa có video (19.1–19.7, 21.1–21.10, 22.1–22.8). Đủ video thì gắn lại xanh.
  * 30/12/2026 lên xanh sau khi giải lại đề và soát lời video: rag-vector-search, nginx, deploy-vps, prisma-orm, nextjs (đã có 5 đề Code Lab SEO cho Chương 17).
- * redis để đỏ: video 7.2 nói khoá hết hạn không huỷ giao dịch (sai), video 0.3 và 4.1 nói ngưỡng 128. Ảnh slide đã dựng lại bản v2. tailwind-css để đỏ: 31 bài Chương 5–11 chưa có slide.
+ * redis để đỏ: video 7.2 nói khoá hết hạn không huỷ giao dịch (sai), video 0.3 và 4.1 nói ngưỡng 128. Ảnh slide đã dựng lại bản v2. tailwind-css xanh từ 30/12 (đã đủ slide Chương 5–11).
  * 30/12/2026 (chiều) TRẢ LẠI xanh ba khoá vừa đủ video: linux-bash (134/134), software-requirements (132/132), front-end-web-development-with-react (45/45).
  */
 export type MauDone = 'xanh' | 'do';
@@ -118,7 +118,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'statistics-and-probability': { mau: 'do', ngay: '24/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · MAS291 (bốn bài luyện đề tự quay)' },
   'introduction-to-computer-science': { mau: 'do', ngay: '24/12/2026', ghiChu: '44/44 bài giảng có video giọng mới · CSI104' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
-  'tailwind-css': { mau: 'do', ngay: '30/12/2026', ghiChu: '55/55 bài giảng có video giọng mới · Code Lab 160 đề · quiz 12 chương · đề FE/PE/PT · thiếu ảnh slide Chương 5 tới 11 (31 bài)' },
+  'tailwind-css': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '55/55 bài giảng có video giọng mới · slide đủ 11 chương · Code Lab 160 đề · quiz 12 chương · đề FE/PE/PT' },
 });
 
 export function khoaDu100(slug: string | null | undefined): KhoaDu100 | null {

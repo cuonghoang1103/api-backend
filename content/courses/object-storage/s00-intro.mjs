@@ -1104,14 +1104,14 @@ model PendingUpload {
 </div>
 
 <div class="callout">
-<p><strong>One sentence.</strong> Bucket (a globally unique container) + key (up to 1024 UTF-8 bytes, unique within the bucket) + object (data + system metadata + user metadata + ETag) — three simple concepts that every S3 API operation rests on; this repo tracks them in a Postgres MediaFile table so it never has to list the bucket.</p>
+<p><strong>One sentence.</strong> Bucket (a globally unique container) + key (up to 1024 UTF-8 bytes, unique within the bucket) + object (data + system metadata + user metadata + ETag) — three simple concepts that every S3 API operation rests on; the application keeps the key or public URL in its own database rows, so it never has to list the bucket.</p>
 </div>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>PUT an object with an explicit <code>ContentType</code> and <code>CacheControl</code>, then <code>HeadObject</code> it and read back the system metadata (Content-Type, Content-Length, ETag, Last-Modified).</li>
 <li>PUT an object carrying a custom user-metadata header <code>x-amz-meta-source</code>; <code>HeadObject</code> again and confirm it round-trips under <code>Metadata</code>.</li>
 <li>Compare ETags: a small single-part PUT (ETag = MD5) vs a multipart upload (ETag = <code>hash-N</code>) — note they differ in form.</li>
-<li>Open <code>prisma/schema.prisma</code> in this repo and map each <code>MediaFile</code> column (key, bucket, size, mimeType) to what you just read off the object.</li>
+<li>Open <code>prisma/schema.prisma</code> in this repo, find <code>PendingUpload</code>, and map its <code>r2Key</code>, <code>fileSize</code> and <code>mimeType</code> columns to what you just read off the object; then explain why <code>User.avatarUrl</code> stores a URL and not a key.</li>
 </ol>
 <p><strong>Done when:</strong> you read both system and user metadata off a real object, and can explain why the ETag is not always an MD5.</p></div>
 
@@ -1214,7 +1214,7 @@ $ curl -s -o /dev/null -w "%{http_code}  %{url_effective}\\n" "http://localhost:
   <div class="kv"><span class="k">Object</span><span class="v">The blob plus its metadata and ETag; 0 to 5 TB.</span></div>
   <div class="kv"><span class="k">System metadata</span><span class="v">Content-Type, Content-Length, Cache-Control, ETag, Last-Modified.</span></div>
   <div class="kv"><span class="k">User metadata</span><span class="v">Custom <code>x-amz-meta-*</code> pairs (&lt;2 KB total).</span></div>
-  <div class="kv"><span class="k">MediaFile table</span><span class="v">This repo's Postgres row per object, so it never lists the bucket.</span></div>
+  <div class="kv"><span class="k">Key in the database</span><span class="v">The app stores each key (or public URL) in its own rows, so it never lists the bucket.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -1309,14 +1309,14 @@ model PendingUpload {
 </div>
 
 <div class="callout">
-<p><strong>Một câu.</strong> Bucket (container, unique toàn cục) + key (đến 1024 UTF-8 byte, unique trong bucket) + object (data + system metadata + user metadata + ETag) — 3 concept đơn giản mà mọi S3 API operation dựa trên; kho này track trong Postgres MediaFile table để không phải list bucket.</p>
+<p><strong>Một câu.</strong> Bucket (container, unique toàn cục) + key (đến 1024 UTF-8 byte, unique trong bucket) + object (data + system metadata + user metadata + ETag) — 3 concept đơn giản mà mọi S3 API operation dựa trên; ứng dụng giữ key hoặc URL công khai trong chính các dòng của cơ sở dữ liệu, nên không bao giờ phải list bucket.</p>
 </div>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>PUT một object với <code>ContentType</code> và <code>CacheControl</code> rõ ràng, rồi <code>HeadObject</code> và đọc lại system metadata (Content-Type, Content-Length, ETag, Last-Modified).</li>
 <li>PUT một object mang header user-metadata <code>x-amz-meta-source</code>; <code>HeadObject</code> lại và xác nhận nó quay về dưới <code>Metadata</code>.</li>
 <li>So ETag: một PUT đơn part nhỏ (ETag = MD5) vs một multipart upload (ETag = <code>hash-N</code>) — để ý khác form.</li>
-<li>Mở <code>prisma/schema.prisma</code> trong kho và ánh xạ từng cột <code>MediaFile</code> (key, bucket, size, mimeType) với cái bạn vừa đọc được từ object.</li>
+<li>Mở <code>prisma/schema.prisma</code> trong kho, tìm <code>PendingUpload</code>, rồi ánh xạ các cột <code>r2Key</code>, <code>fileSize</code>, <code>mimeType</code> với cái bạn vừa đọc được từ object; sau đó giải thích vì sao <code>User.avatarUrl</code> lưu URL chứ không lưu key.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn đọc được cả system lẫn user metadata của một object thật, và giải thích được vì sao ETag không phải lúc nào cũng là MD5.</p></div>
 
@@ -1419,7 +1419,7 @@ $ curl -s -o /dev/null -w "%{http_code}  %{url_effective}\\n" "http://localhost:
   <div class="kv"><span class="k">Object</span><span class="v">Blob cộng metadata và ETag; từ 0 đến 5 TB.</span></div>
   <div class="kv"><span class="k">System metadata</span><span class="v">Content-Type, Content-Length, Cache-Control, ETag, Last-Modified.</span></div>
   <div class="kv"><span class="k">User metadata</span><span class="v">Cặp <code>x-amz-meta-*</code> tự đặt (&lt;2 KB tổng).</span></div>
-  <div class="kv"><span class="k">MediaFile table</span><span class="v">Row Postgres mỗi object của kho này, để không phải list bucket.</span></div>
+  <div class="kv"><span class="k">Key trong database</span><span class="v">Ứng dụng lưu từng key (hoặc URL công khai) trong dòng của mình, nên không phải list bucket.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
@@ -1457,7 +1457,7 @@ $ curl -s -o /dev/null -w "%{http_code}  %{url_effective}\\n" "http://localhost:
           {
             question: 'Best practice for tracking objects at scale?|||Best practice để track object ở scale?',
             options: [
-              'Store keys in your DB (Postgres MediaFile table). Do NOT list buckets — prefix scan is O(N) and expensive|||Lưu key trong DB (Postgres MediaFile table). KHÔNG list bucket — prefix scan là O(N) và đắt',
+              'Store the key or public URL in your own DB rows. Do NOT list buckets — prefix scan is O(N) and expensive|||Lưu key hoặc URL công khai trong dòng của DB. KHÔNG list bucket — prefix scan là O(N) và đắt',
               'Rely on S3 listing|||Dựa vào listing S3',
               'Use S3 tags exclusively|||Chỉ dùng tags S3',
               'Cache in Redis|||Cache trong Redis',

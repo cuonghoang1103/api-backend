@@ -28,8 +28,8 @@ export default {
 
 <h3>Column B — TRUE ONLY WHERE MEASURED</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">This repo: 331 lines of r2.ts + 291 lines of upload.service.ts</span><span class="lz-lnote">Your numbers will differ. The lazy-init and wrapper patterns still hold</span></div>
-<div class="lz-layer"><span class="lz-lname">R2 versus S3 differs by 46× at 10 TB/month of egress</span><span class="lz-lnote">The exact figure depends on the scenario. Measure it on your own repo</span></div>
+<div class="lz-layer"><span class="lz-lname">This repo: 331 lines of r2.ts on 18/08/2026, 475 by November</span><span class="lz-lnote">Even in one repo the number drifts. The lazy-init and wrapper patterns still hold</span></div>
+<div class="lz-layer"><span class="lz-lname">R2 versus S3 differs by ~62× at 10 TB/month of egress ($923 vs $14.85)</span><span class="lz-lnote">The exact figure depends on the scenario. Measure it on your own repo</span></div>
 <div class="lz-layer"><span class="lz-lname">Cache hit ratio ~95% for immutable assets</span><span class="lz-lnote">Your number depends on your traffic pattern</span></div>
 </div>
 
@@ -67,7 +67,7 @@ export default {
 <h3>📌 Summary</h3>
 <ul><li>Keep the Column-A rules (flat keys, signature scope, CORS, multipart cleanup) — they hold everywhere.</li><li>Re-measure the Column-B numbers (code size, R2-vs-S3 delta, cache ratio) on your own repo.</li><li>Distrust pricing and security intuitions (Column C) — read the docs and measure before concluding, and carry each number with the conditions it was taken under.</li></ul>
 <div class="pitfall">
-<p><strong>Trap — moving a Column B claim into Column A when you quote it later.</strong> The three columns in this lesson exist because most storage advice is a Column B statement — true where it was measured — repeated as if it were Column A. &quot;R2 is cheaper&quot; holds when egress dominates and reverses when Class A requests do; &quot;multipart is faster&quot; holds above a size threshold and is slower below it. The measurements here are labelled with their conditions precisely so the conditions travel with them. When you carry a number out of this course, carry the sentence that says where it was taken — a claim without its conditions is how Column C entries are created.</p>
+<p><strong>Trap — moving a Column B claim into Column A when you quote it later.</strong> The three columns in this lesson exist because most storage advice is a Column B statement — true where it was measured — repeated as if it were Column A. &quot;R2 is cheaper&quot; holds by ~62× when egress dominates and shrinks to about 1.15× when writes do (at the 11/2026 prices, $4.50 against $5 per million; it only reverses with R2 Infrequent Access, $9 per million); &quot;multipart is faster&quot; holds above a size threshold and is slower below it. The measurements here are labelled with their conditions precisely so the conditions travel with them. When you carry a number out of this course, carry the sentence that says where it was taken — a claim without its conditions is how Column C entries are created.</p>
 </div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS S3 pricing</span><span class="lc-sub">aws.amazon.com/s3/pricing — the authoritative list, with the Class A / Class B split this lesson uses.</span></span></div>
 <div class="link-card"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Cloudflare R2 pricing</span><span class="lc-sub">developers.cloudflare.com/r2/pricing — zero egress, and the operation classes that replace it as the variable cost.</span></span></div>
@@ -89,8 +89,8 @@ export default {
 
 <h3>Cột B — CHỈ ĐÚNG KHI ĐO</h3>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-lname">Kho này 331 dòng r2.ts + 291 dòng upload.service.ts</span><span class="lz-lnote">Số bạn khác. Nguyên tắc lazy init + wrapper pattern giữ nguyên</span></div>
-<div class="lz-layer"><span class="lz-lname">R2 vs S3 chênh 46× cho 10 TB/mo egress</span><span class="lz-lnote">Số cụ thể phụ thuộc scenario. Đo trên kho bạn</span></div>
+<div class="lz-layer"><span class="lz-lname">Kho này: r2.ts 331 dòng ngày 18/08/2026, tới tháng 11 đã 475 dòng</span><span class="lz-lnote">Ngay trong một kho con số cũng trôi. Nguyên tắc lazy init + wrapper pattern giữ nguyên</span></div>
+<div class="lz-layer"><span class="lz-lname">R2 vs S3 chênh ~62× cho 10 TB/tháng egress ($923 vs $14.85)</span><span class="lz-lnote">Số cụ thể phụ thuộc scenario. Đo trên kho bạn</span></div>
 <div class="lz-layer"><span class="lz-lname">Cache hit ratio ~95% cho immutable assets</span><span class="lz-lnote">Số bạn phụ thuộc traffic pattern</span></div>
 </div>
 
@@ -128,7 +128,7 @@ export default {
 <h3>📌 Tóm tắt</h3>
 <ul><li>Giữ các luật Cột A (flat keys, signature scope, CORS, dọn multipart) — chúng đúng ở mọi nơi.</li><li>Đo lại các số Cột B (code size, delta R2-vs-S3, cache ratio) trên chính kho của bạn.</li><li>Nghi ngờ trực giác về pricing và security (Cột C) — đọc doc và đo trước khi kết luận, và mang mỗi con số kèm điều kiện nó được đo.</li></ul>
 <div class="pitfall">
-<p><strong>Bẫy — chuyển một khẳng định ở Cột B sang Cột A khi bạn trích lại nó về sau.</strong> Ba cột trong bài này tồn tại vì phần lớn lời khuyên về lưu trữ đều là một phát biểu Cột B — đúng ở nơi nó được đo — rồi được nhắc lại như thể nó là Cột A. &quot;R2 rẻ hơn&quot; đúng khi phí truyền ra chiếm chủ đạo và đảo ngược khi request Class A chiếm chủ đạo; &quot;multipart nhanh hơn&quot; đúng trên một ngưỡng kích thước và chậm hơn ở dưới ngưỡng đó. Các phép đo ở đây được ghi kèm điều kiện chính là để điều kiện đi theo chúng. Khi bạn mang một con số ra khỏi khoá này, hãy mang theo cả cái câu nói rõ nó được đo ở đâu — một khẳng định tách khỏi điều kiện của nó chính là cách các mục ở Cột C ra đời.</p>
+<p><strong>Bẫy — chuyển một khẳng định ở Cột B sang Cột A khi bạn trích lại nó về sau.</strong> Ba cột trong bài này tồn tại vì phần lớn lời khuyên về lưu trữ đều là một phát biểu Cột B — đúng ở nơi nó được đo — rồi được nhắc lại như thể nó là Cột A. &quot;R2 rẻ hơn&quot; đúng tới ~62 lần khi phí truyền ra chiếm chủ đạo, và co lại còn khoảng 1,15 lần khi lượt ghi chiếm chủ đạo (theo giá tháng 11/2026: $4.50 so với $5 mỗi triệu; chỉ đảo ngược khi dùng R2 Infrequent Access, $9 mỗi triệu); &quot;multipart nhanh hơn&quot; đúng trên một ngưỡng kích thước và chậm hơn ở dưới ngưỡng đó. Các phép đo ở đây được ghi kèm điều kiện chính là để điều kiện đi theo chúng. Khi bạn mang một con số ra khỏi khoá này, hãy mang theo cả cái câu nói rõ nó được đo ở đâu — một khẳng định tách khỏi điều kiện của nó chính là cách các mục ở Cột C ra đời.</p>
 </div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">AWS S3 pricing</span><span class="lc-sub">aws.amazon.com/s3/pricing — bảng giá chính thức, kèm phần chia Class A / Class B mà bài này dùng.</span></span></div>
 <div class="link-card"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Cloudflare R2 pricing</span><span class="lc-sub">developers.cloudflare.com/r2/pricing — truyền ra bằng không, và các lớp thao tác thay thế nó làm chi phí biến đổi.</span></span></div>
@@ -189,7 +189,7 @@ export default {
           {
             question: 'Cost for media app with 10 TB/mo egress: S3 vs R2?|||Cost cho media app với 10 TB/mo egress: S3 vs R2?',
             options: [
-              'S3 ~$928/mo (egress dominant $900), R2 ~$20/mo (zero egress). ~46x cheaper for R2 — main reason to choose R2|||S3 ~$928/mo (egress dominant $900), R2 ~$20/mo (zero egress). ~46x rẻ hơn R2 — lý do chính chọn R2',
+              'S3 ~$923/mo (egress is ~$891 of it), R2 ~$15/mo (zero egress). ~62x cheaper for R2 — main reason to choose R2|||S3 ~$923/tháng (egress chiếm ~$891), R2 ~$15/tháng (zero egress). R2 rẻ hơn ~62 lần — lý do chính chọn R2',
               'Same|||Bằng nhau',
               'R2 more expensive|||R2 đắt hơn',
               'Depends|||Phụ thuộc',

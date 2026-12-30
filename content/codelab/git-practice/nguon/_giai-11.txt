@@ -1,0 +1,51 @@
+11.1/1
+Ticket 12 is the target because the recorded message contains Closes #12. The local graph puts Add fee on fix/cart, so the instruction is waiting for integration. Reading the branch name alone would miss the closing phrase in the message body.
+Phiếu 12 là đích vì lời nhắn ghi sẵn chứa Closes #12. Đồ thị cục bộ đặt Add fee trên fix/cart nên chỉ dẫn còn chờ nhập nhánh. Chỉ đọc tên nhánh sẽ bỏ sót cụm đóng phiếu trong phần thân.
+11.1/2
+Ask for the steps, expected behaviour and actual outcome so the developer can reproduce the failure. The file list contains fee, but that does not tell you which input broke the cart. A longer title alone would leave the missing evidence unresolved.
+Hãy hỏi các bước, hành vi mong đợi và kết quả thực tế để lập trình viên tái hiện lỗi. Danh sách tệp có fee nhưng chưa cho biết đầu vào nào làm giỏ hàng lỗi. Chỉ kéo dài tiêu đề vẫn thiếu bằng chứng cần thiết.
+11.1/3
+Link the cart change to the ticket in the recorded message.;Create fix/cart before making the change so main stays at Set port.;Write the sample fee of 15000 to the new file.;Stage fee so it enters the proposed snapshot.;Record Fix cart with the closing phrase in the body.;Read the full message to check that the body survived.;The log shows Closes #12 below Fix cart and the graph still places the fix on its own branch.
+Liên kết bản sửa giỏ hàng với phiếu trong lời nhắn đã ghi.;Tạo fix/cart trước khi sửa để main vẫn ở Set port.;Ghi phí mẫu 15000 vào tệp mới.;Chọn fee để tệp vào bản chụp đề xuất.;Ghi Fix cart kèm cụm đóng phiếu trong phần thân.;Đọc lời nhắn đầy đủ để kiểm tra phần thân.;Log hiện Closes #12 dưới Fix cart và đồ thị vẫn đặt bản sửa trên nhánh riêng.
+11.1/4
+Turn the symptom into an example another developer can repeat.;Write the input -1, expected rejection and actual negative total in issue.md.;Select the completed report so it enters the next snapshot.;Record Describe cart bug as a local change for review.;The committed text lists the reproduction step and both outcomes.
+Biến triệu chứng thành ví dụ để người khác chạy lại.;Ghi đầu vào -1, mong đợi bị từ chối và tổng âm thực tế trong issue.md.;Chọn báo cáo đã viết xong để đưa vào bản chụp tiếp theo.;Ghi Describe cart bug trên máy để duyệt.;Nội dung đã commit liệt kê bước tái hiện và hai kết quả.
+11.1/5
+I would record the negative total with the smallest input that reproduces it and describe the expected rejection. The graph places Add fee on fix/cart, so I would link the proposal to the ticket. I would verify the ticket status after integration rather than assume the local commit closed it.
+Tôi sẽ ghi tổng âm cùng đầu vào nhỏ nhất tái hiện lỗi rồi mô tả yêu cầu từ chối. Đồ thị đặt Add fee trên fix/cart nên tôi sẽ liên kết đề xuất với phiếu. Tôi sẽ kiểm trạng thái phiếu sau khi nhập thay vì đoán commit cục bộ đã đóng phiếu.
+11.2/1
+The recorded lint failure identifies console.log on line 2 because the check forbids debugging output. The log prints that line before the removal message, and the local check confirms the same cause. The export on line 1 remains valid.
+Log lint đã ghi chỉ ra console.log ở dòng 2 vì phép kiểm cấm đầu ra gỡ lỗi. Nhật ký in dòng đó trước yêu cầu gỡ và phép kiểm cục bộ xác nhận cùng nguyên nhân. Lệnh export ở dòng 1 vẫn hợp lệ.
+11.2/2
+The build is skipped because the shell runs it only if lint succeeds. The script reports a failure on console.log and the file list still lacks dist. An absent bundle here does not indicate a failed build command.
+Bước dựng bị bỏ qua vì shell chỉ chạy khi lint đạt. Script báo lỗi tại console.log và danh sách tệp vẫn thiếu dist. Việc thiếu gói dựng ở đây không có nghĩa lệnh dựng đã trượt.
+11.2/3
+Remove the debugging statement because the check explicitly rejects console.log. The first run reports line 2 and the corrected run prints lint: ok. Renaming the job would leave the offending text in the file.
+Bỏ dòng gỡ lỗi vì phép kiểm nêu rõ console.log bị từ chối. Lượt đầu báo dòng 2 và lượt sau khi sửa in lint: ok. Đổi tên tác vụ vẫn để đoạn gây lỗi trong tệp.
+11.2/4
+Reproduce the failure before checking the correction.;Run lint on the original file and expect exit code 1 so the rehearsal can continue.;Rewrite src/cart.js with the export alone to remove the debug statement.;Run lint again to verify that the same rule now passes.;Build only after the corrected source passes the check.;The bundle contains the export and status still marks src/cart.js modified.
+Tái hiện lần trượt trước khi kiểm bản sửa.;Chạy lint trên tệp gốc và xác nhận mã thoát 1 để tiếp tục diễn tập.;Ghi lại src/cart.js chỉ với dòng export để gỡ lệnh gỡ lỗi.;Chạy lại lint để xác nhận cùng quy tắc nay đạt.;Chỉ dựng sau khi mã đã sửa qua kiểm tra.;Gói dựng chứa export còn trạng thái vẫn báo src/cart.js đã sửa.
+11.2/5
+Commit the source only after verifying both local checks.;Remove console.log while preserving the total export.;Check the corrected source before building.;Generate the bundle from the clean source.;Read dist/app.js to confirm the output still exports total.;Select src/cart.js alone because dist is generated.;Record Remove debug after validating the result.;Look for lint: ok, the export statement and clean main.
+Commit mã nguồn sau khi xác minh cả hai phép kiểm cục bộ.;Gỡ console.log và giữ dòng export total.;Kiểm tra mã đã sửa trước khi dựng.;Tạo gói từ mã đã qua kiểm tra.;Đọc dist/app.js để xác nhận đầu ra vẫn export total.;Chỉ chọn src/cart.js vì dist được sinh tự động.;Ghi Remove debug sau khi kiểm tra kết quả.;Tìm lint: ok, dòng export và main sạch.
+11.2/6
+Give the reviewer a local lint result and a measured bundle size.;Inspect the source diff before removing the debug statement.;Preserve the export while replacing the faulty source.;Save the successful lint output in lint.log before building.;Build the corrected bundle so there is a file to measure.;Record the byte count of dist/app.js in bytes.;The first lines show lint: ok and 24, while both report files remain untracked.
+Cung cấp kết quả lint cục bộ và kích thước gói đã đo.;Xem diff mã nguồn trước khi gỡ dòng gỡ lỗi.;Giữ export khi thay mã bị lỗi.;Lưu kết quả lint đạt trong lint.log trước khi dựng.;Dựng gói đã sửa để có tệp cần đo.;Ghi số byte của dist/app.js vào bytes.;Hai dòng đầu hiện lint: ok và 24, còn hai tệp báo cáo chưa theo dõi.
+11.3/1
+Use a private report because the policy explicitly calls for private reports. The policy lookup confirms that route. A public issue would expose the details before maintainers could prepare a correction.
+Gửi báo cáo riêng vì chính sách yêu cầu private reports. Phép tra chính sách xác nhận kênh đó. Phiếu công khai sẽ lộ chi tiết trước khi người quản lý có thể chuẩn bị bản sửa.
+11.3/2
+Security updates can propose a patched dependency when a correction becomes available. The exercise identifies library=1.1 in deps and the log records the dependency. An alert alone informs the maintainer without creating the proposed update.
+Cập nhật bảo mật có thể đề xuất gói phụ thuộc đã vá khi có bản sửa. Bài tập xác định library=1.1 trong deps và log ghi nhận gói phụ thuộc. Riêng cảnh báo chỉ báo tin cho người quản lý mà chưa tạo đề xuất cập nhật.
+11.3/3
+Share the reporting instructions while keeping actual reports private.;Write the private route and required evidence in SECURITY.md.;Stage the policy so the reviewed text matches the next snapshot.;Inspect the staged instructions before recording them.;Commit the reporting policy under Document reporting.;The tracked list includes SECURITY.md alongside policy.
+Chia sẻ hướng dẫn nhưng giữ báo cáo thật ở kênh riêng.;Ghi kênh riêng và bằng chứng cần có trong SECURITY.md.;Chọn chính sách để nội dung duyệt khớp bản sắp ghi.;Xem hướng dẫn đã chọn trước khi ghi.;Commit chính sách với tên Document reporting.;Danh sách theo dõi có SECURITY.md cùng policy.
+11.3/4
+Tell reporters where to send a private description and what evidence to include.;Write the affected version and reproduction requirements into the reporting guide.;Stage SECURITY.md after both instructions are ready.;Record the guide so contributors can find it in the repository.;The two committed lines name private reporting and reproduction steps.
+Cho người báo biết nơi gửi mô tả riêng và dữ kiện cần kèm.;Ghi yêu cầu về phiên bản bị ảnh hưởng và cách tái hiện vào hướng dẫn.;Chọn SECURITY.md khi có đủ hai chỉ dẫn.;Ghi hướng dẫn để người đóng góp tìm được trong kho.;Hai dòng đã ghi nêu báo cáo riêng và bước tái hiện.
+11.3/5
+I would direct the reporter to the private channel named in the policy. The lookup explicitly says private reports, so I would request the affected version and reproduction steps there. A public discussion can wait until the team has coordinated disclosure.
+Tôi sẽ hướng người báo tới kênh riêng nêu trong chính sách. Phép tra ghi rõ private reports nên tôi sẽ hỏi phiên bản bị ảnh hưởng và bước tái hiện tại đó. Trao đổi công khai có thể đợi đến khi nhóm thống nhất cách công bố.
+11.4/1
+Connect the local ticket, review state and test to one recorded change.;Start fix/cart to isolate the rehearsal from main.;Record the negative quantity and both outcomes in issue.md.;Link ticket 12 to fix/cart in the local review board.;Write the positive quantity check before supplying a sample.;Use 1 as a passing input for the script.;Run the check to verify the positive case before recording the result.;Select the two records and the two test files together.;Commit the local change with the closing instruction for ticket 12.;The board reads In review and the full message includes Closes #12.
+Nối phiếu cục bộ, trạng thái duyệt và phép thử vào cùng thay đổi.;Tạo fix/cart để tách diễn tập khỏi main.;Ghi số lượng âm và hai kết quả trong issue.md.;Liên kết phiếu 12 với fix/cart trên bảng duyệt cục bộ.;Viết phép kiểm số lượng dương trước khi cấp mẫu.;Dùng 1 làm đầu vào đạt cho script.;Chạy phép kiểm xác minh trường hợp dương trước khi ghi kết quả.;Chọn hai tệp ghi chép và hai tệp kiểm thử cùng nhau.;Commit thay đổi cục bộ kèm chỉ dẫn đóng phiếu 12.;Bảng ghi In review và lời nhắn đầy đủ có Closes #12.

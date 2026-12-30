@@ -1,0 +1,51 @@
+8.1/1
+Stage test before amending because the replacement reads the index. The resulting file list includes guide and test. Reversing those commands would leave test ready for another commit instead.
+Chọn test trước khi amend vì bản thay thế đọc index. Danh sách kết quả có cả guide và test. Đảo hai lệnh sẽ để test chờ một commit khác.
+8.1/2
+Only the ID changes among the fields shown because the test changes the snapshot. Both entries say Add guide, but 84c57c5 becomes 616ef0a. Keeping the subject cannot keep the hash when the tree changes.
+Trong hai trường hiện ra chỉ mã đổi vì kiểm thử làm đổi bản chụp. Hai mục đều ghi Add guide nhưng 84c57c5 thành 616ef0a. Giữ tiêu đề không giữ được mã khi tree thay đổi.
+8.1/3
+Keep a reference to the old guide while preparing the replacement.;Name the original tip before so it survives the amendment.;Select the new test file for the replacement snapshot.;Check that test is staged before changing history.;Amend the private tip without editing its subject.;The graph shows Add guide twice with different IDs and before at the original.
+Giữ tham chiếu tới hướng dẫn cũ khi chuẩn bị bản thay thế.;Đặt tên before cho đầu gốc để giữ được nó sau amend.;Chọn tệp test mới cho bản chụp thay thế.;Kiểm tra test đã chọn trước khi sửa lịch sử.;Amend đầu riêng mà giữ tiêu đề.;Đồ thị hiện Add guide hai lần với mã khác nhau và before ở bản gốc.
+8.1/4
+Compare the old and new guide versions after adding the missing test.;Check the private branch and untracked file before changing the tip.;Save the original Add guide for the later comparison.;Stage test so the replacement includes its content.;Replace the tip while preserving its subject.;The new Add guide includes test while before retains the earlier snapshot.
+So hai bản hướng dẫn sau khi thêm kiểm thử còn thiếu.;Xem nhánh riêng và tệp chưa theo dõi trước khi đổi đầu.;Lưu Add guide ban đầu để đối chiếu sau.;Chọn test để bản thay thế chứa nội dung đó.;Thay đầu nhánh và giữ tiêu đề.;Add guide mới có test còn before giữ bản chụp cũ.
+8.1/5
+Publish a new test commit because teammates have already pulled Add guide. The log shows Add test above the unchanged 84c57c5. Amending main would replace the shared ID and force others to reconcile histories.
+Gửi commit kiểm thử mới vì đồng đội đã kéo Add guide. Log hiện Add test trên 84c57c5 còn nguyên. Amend main sẽ thay mã chung và khiến người khác phải xử lý lịch sử lệch nhau.
+8.2/1
+The server refuses the update because the saved expectation predates the teammate’s note. The rejection says stale info for mine. A lease protects the newer server tip from being replaced silently.
+Máy chủ từ chối vì mã dự kiến đã lưu có trước ghi chú của đồng đội. Thông báo ghi stale info cho mine. Lease bảo vệ đầu mới trên máy chủ khỏi bị âm thầm thay thế.
+8.2/2
+Fetch and inspect the new history because someone else has updated mine. The result lists Peer note above Add guide. Simply replacing the expected ID and retrying would risk overwriting that shared work.
+Fetch rồi xem lịch sử mới vì người khác đã cập nhật mine. Kết quả liệt kê Peer note trên Add guide. Chỉ thay mã dự kiến rồi thử lại có thể ghi đè bài đã chia sẻ.
+8.2/3
+The hub accepts Document setup because the expected ID still matches the private remote tip. The check reads the new subject from the server. Add guide remains the saved old position rather than the current remote tip.
+Kho chung nhận Document setup vì mã dự kiến vẫn khớp đầu nhánh riêng ở xa. Phép kiểm đọc tiêu đề mới từ máy chủ. Add guide là vị trí cũ đã lưu chứ không còn là đầu hiện tại ở xa.
+8.2/4
+Preserve both starting positions before replacing the private tip.;Verify that mine is clean and ready for the private rewrite.;Read the actual server ID before choosing the expected value.;Save the local starting position as before.;Keep the observed remote position under remote-copy for the lease.;Rename the unpublished change to Document setup without editing the files.;Send mine only if the server still matches remote-copy.;The graph puts both saved names at Add guide and origin/mine at Document setup.
+Giữ cả hai vị trí ban đầu trước khi thay đầu nhánh riêng.;Xác nhận mine sạch và sẵn sàng sửa lịch sử riêng.;Đọc mã máy chủ thực tế trước khi chọn giá trị dự kiến.;Lưu vị trí cục bộ ban đầu dưới tên before.;Giữ vị trí đã thấy ở kho xa dưới tên remote-copy cho lease.;Đổi tên thay đổi riêng thành Document setup mà không sửa tệp.;Chỉ gửi mine nếu máy chủ vẫn khớp remote-copy.;Đồ thị đặt hai tên đã lưu tại Add guide và origin/mine tại Document setup.
+8.2/5
+Check ownership and the exact remote position before rewriting the private branch.;Confirm the working copy is clean so the amendment includes no stray changes.;Identify the original Add guide position on mine in the graph.;Compare the hub’s current branch ID with the local tracking name.;Preserve the old local tip as before.;Save the verified server position as remote-copy before amending.;Change the subject while retaining the original file snapshot.;Require an exact match with remote-copy when publishing mine.;The saved names still point to 84c57c5 and both active tips name Document setup.
+Kiểm tra người dùng nhánh và vị trí xa chính xác trước khi viết lại nhánh riêng.;Xác nhận bản làm việc sạch để lần sửa không mang theo thay đổi ngoài ý muốn.;Tìm vị trí Add guide gốc trên mine trong đồ thị.;So mã nhánh hiện tại ở kho chung với tên theo dõi trên máy.;Giữ đầu cục bộ cũ dưới tên before.;Lưu vị trí máy chủ đã kiểm dưới tên remote-copy trước khi amend.;Đổi tiêu đề và giữ bản chụp tệp ban đầu.;Yêu cầu khớp đúng remote-copy khi gửi mine.;Hai tên đã lưu vẫn trỏ 84c57c5 và cả hai đầu đang dùng đều tên Document setup.
+8.3/1
+Search the change in the count of DEMO_ONLY across all named histories. The output lists Remove demo and Add demo because both changed that count. A plain working-file search misses the marker after its removal.
+Tìm lần số lượng DEMO_ONLY thay đổi trong mọi lịch sử có tên. Kết quả liệt kê Remove demo và Add demo vì cả hai làm đổi số lượng. Tìm riêng tệp đang làm sẽ bỏ sót dấu đã gỡ.
+8.3/2
+Revoke the real credential first because older copies may still work. The harmless exercise marker remains visible in the historical settings snapshot. Deleting the file neither invalidates a credential nor protects copies already obtained.
+Thu hồi thông tin truy cập thật trước vì bản sao cũ có thể vẫn dùng được. Dấu giả trong bài vẫn hiện ở bản chụp settings trước đây. Xoá tệp không vô hiệu thông tin truy cập và cũng không bảo vệ bản đã bị sao chép.
+8.3/3
+Use all references to cover named histories, including archive. The match identifies settings at 75c35a0, where the graph places archive. Searching only HEAD happens to reach that ancestor here but could miss separate branches.
+Dùng mọi tham chiếu để phủ các lịch sử có tên, gồm archive. Kết quả xác định settings ở 75c35a0, nơi đồ thị đặt archive. Chỉ tìm HEAD tình cờ tới được tổ tiên ấy trong kho này nhưng có thể bỏ sót nhánh riêng.
+8.3/4
+Distinguish the edits that changed the marker from snapshots containing it.;List count changes across all references to identify the introduction and removal.;Search the historical files for DEMO_ONLY to locate the matching path.;Read the current settings to confirm the marker is gone there.;Inspect status after the queries to check that no files changed.;The log names both edits but the path search reports the earlier settings snapshot.
+Phân biệt lần sửa làm đổi dấu giả với bản chụp có chứa nó.;Liệt kê lần đổi số lượng qua mọi tham chiếu để tìm lúc thêm và gỡ.;Tìm DEMO_ONLY trong tệp lịch sử để xác định đường dẫn khớp.;Đọc settings hiện tại để xác nhận dấu đã biến mất ở đó.;Xem trạng thái sau khi tra để chắc tệp không đổi.;Log nêu hai lần sửa nhưng phép tìm đường dẫn chỉ báo bản settings trước.
+8.3/5
+Collect evidence without changing shared history.;Save the commits changing the count of DEMO_ONLY in changes.;Save matching snapshot paths in paths to show where the marker actually existed.;The first report names Remove demo and Add demo, while the second identifies settings at 75c35a0.
+Thu thập bằng chứng mà giữ lịch sử chung.;Lưu commit đổi số lần xuất hiện DEMO_ONLY vào changes.;Ghi đường dẫn bản chụp khớp vào paths để biết dấu từng ở đâu.;Báo cáo đầu nêu Remove demo và Add demo, còn báo cáo sau chỉ settings ở 75c35a0.
+8.3/6
+I would report the exposure and revoke the real credential without copying it into the message. The exercise log shows Add demo and Remove demo, which proves why a current cleanup alone is insufficient. I would coordinate verification of affected copies with the team.
+Tôi sẽ báo sự cố và thu hồi thông tin truy cập thật mà không chép giá trị vào lời nhắn. Log bài tập hiện Add demo và Remove demo, cho thấy chỉ dọn bản hiện tại chưa đủ. Tôi sẽ phối hợp kiểm tra các bản sao bị ảnh hưởng với nhóm.
+8.4/1
+Preserve evidence before rewriting the private page history.;Confirm that page is clean before starting the rewrite.;Inspect the unpublished commits to identify the correction and marker history.;Keep the original page tip under before.;Save the marker history while the original IDs are still available.;Fold the fixup into its target while retaining the separate test.;Check the evidence file, the ready page and the empty comparison with before.
+Giữ bằng chứng trước khi viết lại lịch sử riêng của page.;Xác nhận page sạch trước khi bắt đầu.;Xem commit chưa gửi để xác định bản sửa và lịch sử dấu giả.;Giữ đầu page cũ dưới tên before.;Lưu lịch sử dấu khi mã gốc vẫn còn.;Gộp fixup vào đích và giữ riêng kiểm thử.;Kiểm tra tệp evidence, trang ready và phép so trống với before.

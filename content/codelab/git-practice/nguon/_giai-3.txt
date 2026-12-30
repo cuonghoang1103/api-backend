@@ -1,0 +1,93 @@
+3.1/1
+Main still points to Set port because the new commit advanced only ping. The check prints Set port for main. Creating ping gave both names the same starting point, but subsequent changes on ping did not move main.
+Main vẫn trỏ Set port vì commit mới chỉ dời ping. Phép kiểm in Set port cho main. Lúc tạo ping hai tên cùng điểm xuất phát nhưng các thay đổi sau trên ping không dời main.
+3.1/2
+Only main received Add guide because creating docs did not switch the active branch. The graph puts HEAD and main beside Add guide and docs beside Set port. Both branches share the old commit, not the new one.
+Chỉ main nhận Add guide vì tạo docs chưa chuyển nhánh đang mở. Đồ thị đặt HEAD và main cạnh Add guide còn docs cạnh Set port. Hai nhánh cùng có commit cũ nhưng chỉ main có bản mới.
+3.1/3
+Give the detached fix a name while it is still easy to reach.;Confirm that the current subject is Fix probe before naming it.;Point rescue at the current commit while HEAD still identifies the fix.;Return to main after preserving the reference.;Read the latest subject through rescue to check the saved position.;The graph keeps Fix probe at rescue and HEAD at main.
+Đặt tên cho bản sửa tách rời khi còn dễ truy cập.;Xác nhận tiêu đề hiện tại là Fix probe trước khi đặt tên.;Cho rescue trỏ tới commit đang mở khi HEAD còn chỉ bản sửa.;Về main sau khi giữ tham chiếu.;Đọc tiêu đề cuối qua rescue để xem vị trí vừa lưu.;Đồ thị giữ Fix probe ở rescue và HEAD ở main.
+3.1/4
+Keep Add ping on a new branch before moving local main back.;Check that main is clean so no edits travel with the switch.;Identify Add ping and its parent Set port in the log.;Create and open fix/ping at Add ping so the work has a stable name.;Move inactive main to the parent while fix/ping still holds the correction.;The graph shows fix/ping at Add ping and main at Set port, with ok in the check.
+Giữ Add ping trên nhánh mới trước khi lùi main cục bộ.;Xem main có sạch để tránh mang theo phần sửa khi chuyển.;Tìm Add ping và cha Set port trong log.;Tạo và mở fix/ping ở Add ping để bài làm có tên cố định.;Dời main đang nghỉ về cha trong khi fix/ping giữ bản sửa.;Đồ thị hiện fix/ping tại Add ping và main tại Set port, phép kiểm in ok.
+3.1/5
+Create rescue at HEAD because it currently points directly to Fix probe. The check places rescue beside 53c7a33 even after returning to main. Switching first would make a new branch start at Set port unless you supplied the old ID.
+Tạo rescue ở HEAD vì vị trí này đang trỏ thẳng tới Fix probe. Phép kiểm đặt rescue cạnh 53c7a33 ngay cả khi về main. Chuyển trước khiến nhánh mới bắt đầu từ Set port nếu bạn không chỉ rõ mã cũ.
+3.1/6
+A branch is another name for a commit, so creating docs takes no second folder. Both names point at ff7643e in the listing, and the star marks main as active. I would use a worktree if I needed a separate directory for simultaneous edits.
+Branch là tên trỏ một commit nên tạo docs không sinh thư mục thứ hai. Hai tên cùng trỏ ff7643e trong danh sách và dấu sao đánh dấu main đang mở. Nếu cần thư mục riêng để sửa song song tôi sẽ dùng worktree.
+3.2/1
+HEAD^1 is Set zone because main was active when rate was merged. The first parent ID matches 6021d01 on the graph. Set limit was the incoming tip and became the second parent.
+HEAD^1 là Set zone vì lúc nhập rate bạn đang mở main. Mã cha đầu khớp 6021d01 trên đồ thị. Set limit là đầu nhánh được nhập nên trở thành cha thứ hai.
+3.2/2
+The newest subject is Set limit because main can advance directly to rate. Both names appear beside b004080 in the result. A message supplied to merge only describes a new merge commit, which the fast-forward skips.
+Tiêu đề mới nhất là Set limit vì main có thể tiến thẳng tới rate. Hai tên cùng hiện cạnh b004080 trong kết quả. Lời nhắn cho merge chỉ dùng khi tạo commit nhập mới, còn fast-forward bỏ qua bước đó.
+3.2/3
+Make the integration visible even though the history is linear.;Start rate before editing so main stays at Set port.;Write 10 to limit on the feature branch.;Stage the new file before recording its contents.;Create Set limit as the incoming tip.;Return to main so it receives the integration.;Prevent a fast-forward to create the named integration point.;Integrate rate has two parent IDs, ff7643e and b004080.
+Tạo mốc nhập rõ ràng dù lịch sử thẳng.;Tạo rate trước khi sửa để main vẫn ở Set port.;Ghi 10 vào limit trên nhánh tính năng.;Chọn tệp mới trước khi ghi nội dung.;Tạo Set limit làm đầu nhánh sẽ nhập.;Về main để nhánh này nhận thay đổi.;Chặn fast-forward để tạo mốc nhập có tên.;Integrate rate có hai mã cha ff7643e và b004080.
+3.2/4
+Join the independent settings while preserving their histories.;Confirm that main has no pending changes before integration.;Check that Set zone and Set limit are on separate lines of development.;Merge rate into main under Integrate rate so both settings enter the result.;Look for both parent IDs below the graph and check the limit and zone readings.
+Ghép hai cấu hình độc lập mà vẫn giữ lịch sử.;Xác nhận main không còn thay đổi chờ xử lý trước khi nhập.;Kiểm tra Set zone và Set limit nằm trên hai đường phát triển riêng.;Nhập rate vào main với tên Integrate rate để giữ cả hai cấu hình.;Tìm hai mã cha dưới đồ thị rồi kiểm tra giá trị limit và zone.
+3.2/5
+The fast-forward gate stops because neither tip contains the other. The graph shows Set zone and Set limit branching from Set port. Independent file edits could merge cleanly, but joining those histories would require a new commit.
+Điều kiện fast-forward chặn vì không đầu nhánh nào chứa đầu kia. Đồ thị hiện Set zone và Set limit cùng rẽ từ Set port. Hai tệp độc lập có thể nhập sạch nhưng nối hai lịch sử cần commit mới.
+3.2/6
+I would test the combined service before approving release. Integrate rate lists two parents and the file list contains limit and zone, so Git joined the edits successfully. Those lines cannot show whether the two settings work together at runtime.
+Tôi sẽ kiểm thử dịch vụ sau khi ghép trước khi duyệt phát hành. Integrate rate liệt kê hai cha và danh sách tệp có limit cùng zone nên Git đã nhập thành công. Những dòng đó chưa cho biết hai cấu hình có hoạt động cùng nhau khi chạy hay không.
+3.3/1
+The base contains port=80 because that was the version before the branches diverged. Reading the first conflict entry returns that value. Port 8080 belongs to main and 443 arrived from tls, so neither represents the common base.
+Gốc chung chứa port=80 vì đó là bản trước khi hai nhánh rẽ. Đọc mục xung đột đầu tiên trả về giá trị này. Cổng 8080 thuộc main còn 443 đến từ tls nên cả hai đều là bản sửa sau điểm tách.
+3.3/2
+The resolution is staged but the merge remains open because git add only replaces the competing entries. M in the first column identifies the selected file, while Use TLS still identifies the other tip. A clean conflict list alone cannot prove a commit was created.
+Bản giải quyết đã được chọn nhưng merge vẫn mở vì git add chỉ thay các mục xung đột. Chữ M ở cột đầu chỉ tệp đã chọn còn Use TLS vẫn là đầu bên kia. Hết mục xung đột chưa chứng minh đã tạo commit.
+3.3/3
+Replace both competing values with the agreed third value.;Write only port=8443 to api.txt to remove both old choices and their markers.;Stage the saved file so Git recognizes the resolution.;Check the staged patch before it becomes history.;Finish the merge as Resolve port after the check passes.;The output shows port=8443 above a graph with two parents.
+Thay hai giá trị cạnh tranh bằng giá trị thứ ba đã thống nhất.;Chỉ ghi port=8443 vào api.txt để bỏ hai lựa chọn cũ và dấu xung đột.;Chọn tệp đã lưu để Git nhận bản giải quyết.;Kiểm tra patch đã chọn trước khi ghi vào lịch sử.;Hoàn tất lần nhập với tên Resolve port sau khi phép kiểm đạt.;Kết quả hiện port=8443 phía trên đồ thị có hai cha.
+3.3/4
+Keep the proxy and TLS settings under separate names.;Identify the unresolved api.txt before opening the file.;Read the markers to locate 8080 and 443 on opposite sides.;Write the two independent keys in the agreed order.;Stage api.txt so the two lines replace the conflict entries.;Check the selected version for leftover markers.;Record Keep both ports only after validating the resolution.;The first two lines show both keys and the subject below has two parent IDs.
+Giữ cấu hình proxy và TLS dưới hai tên riêng.;Xác định api.txt còn xung đột trước khi mở tệp.;Đọc dấu phân cách để tìm 8080 và 443 ở hai phía.;Ghi hai khoá riêng theo thứ tự đã thống nhất.;Chọn api.txt để hai dòng thay các mục xung đột.;Kiểm tra bản đã chọn xem còn dấu xung đột không.;Ghi Keep both ports sau khi kiểm tra bản giải quyết.;Hai dòng đầu hiện cả hai khoá và tiêu đề bên dưới có hai mã cha.
+3.3/5
+Check the staged diff because the intern already added the file with its markers intact. Git reports leftover markers at lines 1, 3 and 5. Plain git diff --check compares disk with the index, so it can miss identical bad copies.
+Kiểm tra diff vùng chờ vì bạn thực tập đã chọn tệp còn nguyên dấu xung đột. Git báo dấu còn sót ở dòng 1, 3 và 5. Git diff --check thường so đĩa với index nên có thể bỏ sót hai bản lỗi giống nhau.
+3.3/6
+I would inspect the selected 8443 line and run the staged check before committing. The M in the first column shows that Git accepted the file, but MERGE_HEAD still marks an open merge. I would finish it and confirm both parents before handoff.
+Tôi sẽ xem dòng 8443 đã chọn và kiểm tra vùng chờ trước khi commit. Chữ M ở cột đầu cho biết Git đã nhận tệp nhưng MERGE_HEAD vẫn đánh dấu merge đang mở. Tôi sẽ hoàn tất rồi xác nhận cả hai cha trước khi bàn giao.
+3.4/1
+Set zone is the new parent because rebase replayed Set limit on top of main. The graph places rate immediately above Set zone. Set port remains the older base of the saved history on before.
+Set zone là cha mới vì rebase phát lại Set limit trên main. Đồ thị đặt rate ngay trên Set zone. Set port vẫn là gốc cũ của lịch sử giữ ở before.
+3.4/2
+Replaying the patch changes its parent, so Git gives it a new ID while retaining the subject. The rows show b004080 changing to 417d249 with Set limit on both. Identical file changes alone cannot preserve an ID when the parent changes.
+Phát lại patch đổi commit cha nên Git cấp mã mới và giữ tiêu đề. Hai dòng hiện b004080 đổi thành 417d249 nhưng đều ghi Set limit. Riêng nội dung sửa giống nhau chưa đủ giữ mã khi cha thay đổi.
+3.4/3
+Keep the old private history available while replaying the feature.;Identify Set limit in the range before moving rate.;Save its original tip as before while the old parent is still visible.;Replay the limit change on main after making the backup.;Compare both lines of development to see where the new commit landed.;The rate tip follows Set zone while before still points to the older Set limit.
+Giữ lịch sử riêng cũ khi phát lại tính năng.;Tìm Set limit trong khoảng trước khi dời rate.;Lưu đầu ban đầu dưới tên before khi cha cũ còn hiện.;Phát lại thay đổi giới hạn lên main sau khi lưu dự phòng.;So hai đường phát triển để xem commit mới nằm ở đâu.;Đầu rate nối sau Set zone còn before vẫn trỏ tới Set limit cũ.
+3.4/4
+Change the base of rate while preserving the limit itself.;Confirm the private branch is clean before replaying edits.;Read the exclusive range to verify that only Set limit needs replay.;Name the old tip before to keep a comparison point.;Replay the feature on main so Set zone becomes its parent.;Compare limit across the saved and new tips after the replay.;The parent reads Set zone and both copies of limit contain 10.
+Đổi gốc rate mà giữ nguyên giới hạn.;Xác nhận nhánh riêng sạch trước khi phát lại.;Xem khoảng riêng để chắc chỉ Set limit cần phát lại.;Đặt tên before cho đầu cũ để có mốc so.;Phát lại tính năng trên main để Set zone thành cha.;So limit giữa đầu đã lưu và đầu mới sau khi phát lại.;Cha có tên Set zone và cả hai bản limit đều chứa 10.
+3.4/5
+Keep the incoming replay at 443 because the commit being reapplied contains the TLS change. The file check prints port=443 on tls. During rebase the current side is the new base, so taking that side would keep the proxy port instead.
+Giữ bản phát lại ở 443 vì commit đang được áp dụng lại chứa thay đổi TLS. Phép kiểm in port=443 trên tls. Trong rebase, phía hiện tại là gốc mới nên chọn phía đó sẽ giữ cổng proxy.
+3.4/6
+I would merge main into rate because teammates already depend on the existing history. The graph shows Set zone and Set limit on different lines, so the merge would keep both tips reachable. Rebasing rate would replace a commit that other people already use.
+Tôi sẽ nhập main vào rate vì đồng đội đã làm tiếp trên lịch sử hiện có. Đồ thị hiện Set zone và Set limit trên hai đường riêng nên merge sẽ giữ được cả hai đầu. Rebase rate sẽ thay commit người khác đang dùng.
+3.5/1
+Add page should receive the correction because the subject after fixup! names its target. The check returns Add page even though Test page lies between the two commits. Choosing the nearest neighbour would fold a page edit into the test.
+Add page cần nhận bản sửa vì tiêu đề sau fixup! nêu đích. Phép kiểm trả Add page dù Test page nằm giữa hai commit. Chọn mục gần nhất sẽ gộp phần sửa trang vào kiểm thử.
+3.5/2
+Autosquash moves the correction beside Add page and folds it in, leaving the test separate. The resulting subjects read Add page then Test page. A third fixup entry would mean the correction had not been folded.
+Autosquash đưa bản sửa về cạnh Add page rồi gộp vào đó, giữ kiểm thử riêng. Tiêu đề kết quả là Add page rồi Test page. Nếu còn mục fixup thứ ba thì bản sửa chưa được gộp.
+3.5/3
+Fold the page correction into its original change while keeping the test separate.;Read the three subjects in replay order so the intended target is clear.;Save the old tip before changing the history.;Run autosquash to move the correction beside Add page and combine them.;Read page from the parent of Test page to verify the earlier snapshot.;The two subjects remain separate and the parent already contains ready.
+Gộp bản sửa trang vào thay đổi ban đầu và giữ kiểm thử riêng.;Đọc ba tiêu đề theo thứ tự phát lại để thấy đích cần gộp.;Lưu đầu cũ trước khi sửa lịch sử.;Chạy autosquash để đưa bản sửa về cạnh Add page và gộp hai bản.;Đọc page ở cha của Test page để xem bản chụp trước.;Hai tiêu đề vẫn riêng và cha đã chứa ready.
+3.5/4
+Make the first snapshot reviewable without altering the final files.;Check that page has no pending edits before rewriting it.;Inspect Add page, Test page and the correction to identify the target.;Keep the original tip under before for comparison.;Fold the correction into Add page while leaving Test page independent.;Compare the final files against before to detect accidental changes.;The first two subjects remain, the page reads ready and the comparison is empty.
+Đưa trang đã sửa vào bản đầu để dễ duyệt mà vẫn giữ nội dung cuối.;Kiểm tra page không còn phần sửa dở trước khi viết lại.;Xem Add page, Test page và bản sửa để xác định đích.;Giữ đầu gốc dưới tên before để đối chiếu.;Gộp bản sửa vào Add page và để Test page riêng.;So các tệp cuối với before để phát hiện thay đổi ngoài ý muốn.;Hai tiêu đề đầu vẫn còn, trang ghi ready và phép so trống.
+3.5/5
+Start retry at before because that name still points to the original three commits. The graph places retry beside before and shows the separate rewritten page history. Starting at page would reproduce the result you wanted to reconsider.
+Tạo retry từ before vì tên đó vẫn chỉ ba commit gốc. Đồ thị đặt retry cạnh before và hiện lịch sử page đã sửa riêng. Bắt đầu từ page sẽ lặp lại kết quả bạn muốn làm lại.
+3.5/6
+I would save the current tip and move the correction directly below Add page in the replay list. The log names that target after fixup!, while Test page has its own purpose. Choosing fixup keeps the original subject and leaving the test as pick keeps its snapshot independent.
+Tôi sẽ lưu đầu hiện tại rồi dời bản sửa ngay dưới Add page trong danh sách phát lại. Log nêu đích sau fixup! còn Test page có mục đích riêng. Chọn fixup giúp giữ tiêu đề cũ và giữ pick cho kiểm thử giúp bản chụp đó độc lập.
+3.6/1
+Resolve the shared port first and then prepare a clean guide change.;Trace the branches to locate the independent TLS edit.;Start the TLS integration and confirm that Git paused for resolution.;Identify api.txt as the conflicting path.;Read both port choices before replacing them.;Give proxy and TLS separate keys with 8080 and 443.;Select the agreed configuration to replace the unresolved entries.;Check for leftover markers before committing.;Record the merge and explain why both ports are necessary.;Start feat/help on the resolved main.;Write the initial guide while on the feature.;Select guide so Git tracks it.;Record the draft under Add guide.;Replace draft with ready for the correction.;Attach the fixup subject to the second edit.;Check for pending work before rewriting history.;Inspect the pair of guide commits to confirm the target.;Preserve their original tip as before.;Fold the fixup into Add guide to keep one guide change.;Return to main so it receives the corrected guide.;Advance main to feat/help without adding another integration commit.;The graph puts both names at Add guide above Integrate TLS, and the file checks show both ports and ready.
+Giải quyết cổng chung trước rồi chuẩn bị bản hướng dẫn gọn.;Xem đồ thị để tìm lần sửa TLS độc lập.;Nhập TLS và xác nhận Git dừng chờ giải quyết.;Xác định đường dẫn xung đột là api.txt.;Đọc hai lựa chọn cổng trước khi thay.;Ghi hai khoá proxy và TLS với 8080 và 443.;Chọn cấu hình đã thống nhất để thay các mục xung đột.;Kiểm tra dấu còn sót trước khi commit.;Ghi lần nhập kèm lý do cần hai cổng.;Tạo feat/help từ main đã giải quyết.;Viết bản hướng dẫn đầu trên nhánh tính năng.;Chọn guide để Git theo dõi.;Ghi bản nháp với tên Add guide.;Thay draft bằng ready để sửa nội dung.;Gắn tiêu đề fixup cho lần sửa thứ hai.;Xem việc còn dở trước khi viết lại lịch sử.;Xem hai commit hướng dẫn để xác định đích.;Giữ đầu ban đầu dưới tên before.;Gộp fixup vào Add guide để còn một lần sửa hướng dẫn.;Về main để nhận bản hướng dẫn đã sửa.;Tua thẳng main tới feat/help để tránh thêm commit nhập.;Đồ thị đặt hai tên ở Add guide trên Integrate TLS, còn phép kiểm tệp hiện cả hai cổng và ready.

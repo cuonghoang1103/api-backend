@@ -1,0 +1,51 @@
+14.1/1
+Stage Selected Ranges corresponds to git add -p because both can select part of a file. The diff shows changes to day and zone in lich.js, so staging the whole path would include both. In the terminal you may need to edit the proposed hunk to isolate the day line.
+Stage Selected Ranges tương ứng với git add -p vì cả hai cho phép chọn một phần tệp. Diff hiện thay đổi day và zone trong lich.js nên chọn cả đường dẫn sẽ lấy cả hai. Trong terminal có thể cần sửa hunk đề xuất để tách riêng dòng ngày.
+14.1/2
+Complete Merge stages api.txt so Git can replace the conflicting entries with Mia’s saved result. The UU line and three numbered entries show why saving alone was insufficient. Continuing the merge would try to finish the entire operation.
+Complete Merge chọn api.txt để Git thay các mục xung đột bằng bản Mia đã lưu. Dòng UU và ba mục có số cho thấy vì sao chỉ lưu tệp chưa đủ. Tiếp tục merge sẽ thử hoàn tất cả lần nhập.
+14.1/3
+Sync Changes runs pull before push so incoming work can be integrated first. The check identifies Move port as the local tip but does not execute the button. Fetch alone would stop before integrating the downloaded changes.
+Sync Changes chạy pull trước push để nhập việc sắp nhận trước. Phép kiểm xác định Move port là đầu cục bộ nhưng không chạy nút bấm. Riêng fetch sẽ dừng trước bước nhập thay đổi vừa tải.
+14.1/4
+Move the selection back to Changes while keeping the edits on disk.;Reproduce the plus button by staging both edits in lich.js.;Restore only the index entry so the disk file stays untouched.;The space before M means that both edits are now unstaged.
+Chuyển phần đã chọn về Changes và giữ sửa đổi trên đĩa.;Mô phỏng nút cộng bằng cách chọn cả hai thay đổi trong lich.js.;Chỉ khôi phục mục index để tệp trên đĩa giữ nguyên.;Khoảng trắng trước M báo cả hai lần sửa giờ nằm ngoài vùng chờ.
+14.2/1
+Blame annotates the specific line with the commit that last changed it. The row for port=81 starts with 05f44e9c, matching Move port in the log. A plain history listing would not connect that line directly to its editor.
+Blame chú thích dòng cụ thể bằng commit sửa nó lần cuối. Dòng port=81 bắt đầu bằng 05f44e9c, khớp Move port trong log. Danh sách lịch sử thường chưa gắn trực tiếp dòng đó với người sửa.
+14.2/2
+The graph option draws ancestry and the all option includes other references. The displayed view connects Move port to Set port and labels main. A statistics listing counts changes without drawing the parent links.
+Tuỳ chọn graph vẽ quan hệ tổ tiên còn all lấy các tham chiếu khác. Hình hiện Move port nối với Set port và có nhãn main. Danh sách thống kê đếm thay đổi mà không vẽ liên kết cha.
+14.2/3
+Use the file history to understand the change and the line annotation to identify it.;Read patches for api.txt to see how the port evolved.;Trace line one to the last edit after locating the relevant patch.;The subject check names Move port for the change to 81.
+Dùng lịch sử tệp để hiểu thay đổi rồi truy nguồn dòng để xác định lần sửa.;Đọc patch của api.txt để thấy cổng đổi thế nào.;Truy nguồn dòng đầu sau khi tìm bản vá liên quan.;Phép kiểm tiêu đề nêu Move port cho lần đổi sang 81.
+14.2/4
+Keep the new guide on a documentation branch.;Create docs before writing the file so main stays untouched.;Write the requested instruction into guide.;Select the new path because Git does not track it yet.;Record the selected guide on docs.;The final subject is Guide at 980d69d.
+Giữ hướng dẫn mới trên nhánh tài liệu.;Tạo docs trước khi viết tệp để main giữ nguyên.;Ghi chỉ dẫn yêu cầu vào guide.;Chọn đường dẫn mới vì Git chưa theo dõi.;Ghi hướng dẫn đã chọn trên docs.;Tiêu đề cuối là Guide tại 980d69d.
+14.3/1
+The repository value local@vale.example wins because it is read after the global file and conditional include. The last source line names .git/config and the effective lookup repeats that address. Rin’s profile supplies a default that the local setting overrides.
+Giá trị trong kho local@vale.example thắng vì Git đọc sau tệp toàn cục và phần nạp có điều kiện. Dòng nguồn cuối nêu .git/config và phép tra hiện lại địa chỉ đó. Hồ sơ Rin cung cấp mặc định bị cấu hình cục bộ ghi đè.
+14.3/2
+Remove the local override to reveal the two different defaults.;Introduce the temporary email in work so it masks the conditional profile.;Remove only that local value to expose the profile again.;Work now reads rin@vale.example from profile.cfg and play reads teo@lume.example from global.cfg.
+Gỡ cấu hình ghi đè để thấy hai giá trị mặc định riêng.;Đặt email tạm trong work để che hồ sơ nạp theo điều kiện.;Gỡ riêng giá trị cục bộ để hồ sơ hiện lại.;Work đọc rin@vale.example từ profile.cfg còn play đọc teo@lume.example từ global.cfg.
+14.3/3
+Give the one-line history view a name within this repository.;Store lg as the local expansion for the latest subject and ID.;Test the shortcut after defining it.;The source line names .git/config and shows log --oneline -1.
+Đặt tên cho cách xem lịch sử một dòng riêng trong kho này.;Lưu lg làm lệnh tắt cục bộ để xem tiêu đề và mã mới nhất.;Thử lối tắt sau khi khai báo.;Dòng nguồn nêu .git/config và hiện log --oneline -1.
+14.3/4
+Compare the temporary override with the effective setting after removing it.;Set the test address locally in play.;Read its local origin while the override still exists.;Remove the temporary value so the default can take effect.;Read the effective address and source after that removal.;The final comparison shows play using global.cfg while work uses profile.cfg.
+So giá trị ghi đè tạm với cấu hình có hiệu lực sau khi bỏ nó.;Đặt địa chỉ thử ở cấp kho trong play.;Đọc nguồn cục bộ khi phần ghi đè còn tồn tại.;Gỡ giá trị tạm để mặc định có hiệu lực.;Đọc địa chỉ đang dùng và nguồn sau khi gỡ.;Phép so cuối hiện play dùng global.cfg còn work dùng profile.cfg.
+14.4/1
+The index contains LF because the text rule normalizes the staged content. The colors.txt row reads i/lf and w/crlf. CRLF describes the disk file that Rin saved on Windows.
+Index chứa LF vì quy tắc văn bản chuẩn hoá nội dung đã chọn. Dòng colors.txt ghi i/lf và w/crlf. CRLF mô tả tệp Rin lưu trên đĩa ở Windows.
+14.4/2
+Apply the shared rule to the file that was already tracked.;Write the LF rule for text files before normalizing their contents.;Stage the rule so the next snapshot includes it.;Reapply normalization to colors.txt because the rule alone would leave the old bytes staged.;Record the rule and normalized file together.;Look for i/lf and attr/text eol=lf on the colors.txt row.
+Áp dụng quy tắc chung cho tệp đã được theo dõi.;Ghi quy tắc LF cho tệp văn bản trước khi chuẩn hoá.;Chọn tệp quy tắc để bản chụp tiếp theo có nó.;Chuẩn hoá lại colors.txt vì riêng quy tắc vẫn để dữ liệu cũ trong vùng chờ.;Ghi quy tắc và tệp đã chuẩn hoá cùng nhau.;Tìm i/lf và attr/text eol=lf ở dòng colors.txt.
+14.4/3
+Use an intermediate name so the filesystem can distinguish both moves.;Move Book.java to a spelling that differs by more than case.;Move temp.java to the lowercase target while the original name is absent.;Commit the rename after both moves.;The tracked list spells the final name book.java.
+Dùng tên trung gian để hệ tệp phân biệt được hai lần đổi.;Đổi Book.java sang tên khác hẳn cả cách viết hoa thường.;Đổi temp.java thành tên viết thường khi tên ban đầu đã vắng.;Commit lần đổi tên sau hai bước.;Danh sách theo dõi ghi tên cuối là book.java.
+14.4/4
+Record the executable flag in Git so it travels with the script.;Set the executable bit on the index entry for run.sh without relying on Windows permissions.;Commit the mode change after updating the entry.;The tree row starts with 100755 beside run.sh.
+Ghi quyền chạy trong Git để nó đi cùng script.;Đặt quyền thực thi trên mục index của run.sh mà không dựa vào quyền Windows.;Commit thay đổi chế độ sau khi cập nhật mục đó.;Dòng tree bắt đầu bằng 100755 cạnh run.sh.
+14.5/1
+Fix both the line endings and the tracked spelling in one snapshot.;Write a shared LF rule for text files.;Select the rule before applying it to existing content.;Normalize colors.txt under the new attribute.;Move Book.java to a distinct temporary name to avoid a case collision.;Finish the rename as book.java while the old spelling is absent.;Commit both portability changes together.;The listing shows i/lf for colors.txt and the lowercase book.java path.
+Sửa cả kiểu xuống dòng lẫn tên được theo dõi trong một bản chụp.;Ghi quy tắc LF chung cho tệp văn bản.;Chọn quy tắc trước khi áp dụng vào nội dung cũ.;Chuẩn hoá colors.txt theo thuộc tính mới.;Đổi Book.java sang tên tạm khác hẳn để tránh trùng tên khi bỏ qua hoa thường.;Đổi tiếp thành book.java khi tên cũ đã vắng.;Commit cả hai thay đổi để dùng trên hai hệ.;Danh sách hiện i/lf cho colors.txt và đường dẫn book.java viết thường.

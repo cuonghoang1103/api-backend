@@ -1,0 +1,24 @@
+15.1/1
+Use the root README to introduce Lio and give readers a concrete demo.;Write the name, API work and Harbor demo into README.md.;Stage the finished profile so the new text reaches Git.;Record Profile before inspecting the saved version.;The three committed lines end with Demo: Harbor.
+Dùng README ở gốc để giới thiệu Lio và nêu demo cụ thể.;Ghi tên, công việc API và demo Harbor vào README.md.;Chọn hồ sơ đã viết xong để Git nhận nội dung mới.;Ghi Profile trước khi xem bản đã lưu.;Ba dòng đã commit kết thúc bằng Demo: Harbor.
+15.2/1
+The goal is to make Vite use a string pointing to the project subdirectory.;Write the intended prefix to vite.config.js, noting that the shell strips the inner quotes in this sample.;Stage the file to inspect exactly which bytes Git receives.;Commit Base to preserve that version for the comparison.;The output shows base: /harbor/ without quotes, so the sample records a regular expression instead of the required string and does not verify a working build.
+Mục tiêu là để Vite dùng chuỗi trỏ tới thư mục con của dự án.;Ghi tiền tố dự định vào vite.config.js và chú ý shell bỏ dấu nháy bên trong ở mẫu này.;Chọn tệp để xem đúng dữ liệu Git nhận.;Commit Base để giữ bản đó cho phép đối chiếu.;Kết quả hiện base: /harbor/ thiếu dấu nháy nên mẫu ghi biểu thức chính quy thay vì chuỗi cần thiết và chưa xác nhận dựng được trang.
+15.3/1
+Describe the development environment in a tracked configuration file.;Create .devcontainer so the JSON file has its expected parent directory.;Write the name Harbor and the requested image into devcontainer.json.;Stage the new file rather than relying on the directory alone.;Record Container to share the configuration with the team.;The committed JSON shows both fields, which verifies the local file without starting a session.
+Mô tả môi trường phát triển trong tệp cấu hình được theo dõi.;Tạo .devcontainer để tệp JSON có đúng thư mục cha.;Ghi tên Harbor và image yêu cầu trong devcontainer.json.;Chọn tệp mới vì riêng thư mục chưa đủ.;Ghi Container để chia sẻ cấu hình với nhóm.;JSON đã commit hiện cả hai trường, xác nhận tệp trên máy mà chưa mở phiên làm việc.
+15.4/1
+Push docs to origin because that name points to Rin’s fork. The URL check returns fork.git, whereas upstream points to hub.git. Selecting upstream would direct the proposal to the original project.
+Push docs tới origin vì tên đó chỉ fork của Rin. Phép kiểm URL trả fork.git còn upstream trỏ hub.git. Chọn upstream sẽ gửi đề xuất thẳng tới dự án gốc.
+15.4/2
+The final line is a sign-off because the lowercase -s option adds a contributor declaration. The message shows Signed-off-by followed by the name and email. A verified cryptographic signature would require a different signing operation.
+Dòng cuối là sign-off vì cờ -s chữ thường thêm lời xác nhận đóng góp. Lời nhắn hiện Signed-off-by kèm tên và email. Chữ ký mật mã đã xác minh cần thao tác ký khác.
+15.4/3
+Fetch upstream to refresh the tracking reference while leaving the checkout alone. The remote listing identifies hub.git as upstream and the branch check still names main. Pull would also try to integrate the new work.
+Fetch upstream để cập nhật tham chiếu theo dõi mà chưa đổi checkout. Danh sách remote chỉ hub.git là upstream và phép kiểm nhánh vẫn nêu main. Pull còn thử nhập việc mới.
+15.4/4
+Prepare the contribution on its own branch and send it to the fork.;Start docs before creating the guide so main stays unchanged.;Write the Harbor heading into README.md.;Stage the new file for the contribution.;Record Explain port with the requested sign-off.;Publish docs to origin and establish tracking for future updates.;The fork’s message contains Explain port and the Signed-off-by line.
+Chuẩn bị đóng góp trên nhánh riêng rồi gửi tới fork.;Tạo docs trước khi viết hướng dẫn để main giữ nguyên.;Ghi tiêu đề Harbor vào README.md.;Chọn tệp mới cho phần đóng góp.;Ghi Explain port kèm sign-off theo yêu cầu.;Gửi docs tới origin và đặt theo dõi cho lần cập nhật sau.;Lời nhắn ở fork chứa Explain port và dòng Signed-off-by.
+15.5/1
+Give visitors a command they can actually run.;Write the Harbor heading and the command to run check.sh in README.md.;Create the script that prints Ready so the documented command has a target.;Select the guide and script together to keep them consistent.;Record Demo before trying the instructions from the saved version.;The README names bash check.sh and running it prints Ready.
+Cho khách một lệnh họ có thể chạy được.;Ghi tiêu đề Harbor và lệnh chạy check.sh vào README.md.;Tạo script in Ready để lệnh trong hướng dẫn có tệp đích.;Chọn hướng dẫn cùng script để giữ hai phần khớp nhau.;Ghi Demo trước khi thử chỉ dẫn từ bản đã lưu.;README nêu bash check.sh và khi chạy lệnh đó sẽ in Ready.

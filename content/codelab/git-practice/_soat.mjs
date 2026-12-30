@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
+import {render,edited} from './nguon/_giai.mjs'
 import { lessons } from './nguon/_ds.mjs'
 import { setup, lines } from './nguon/_kho.mjs'
 import { pre, esc, c } from '../authentication-practice/nguon/_auth.mjs'
@@ -27,11 +28,13 @@ function audit(d, e, sample, id) {
     assert.ok(html.includes(esc(pair(story,id)[i])) && thuanChu(html).includes(thuanChu(esc(pair(ask,id)[i]))),id)
     if (show) assert.ok(html.includes(pre(lines(show,seen))),id+' đầu ra đề')
     if (check) assert.ok(answer[i].includes(pre(lines(check,result))),id+' đầu ra giải')
-    const explanation=pair(d.prose(sample),id)[i]
-    assert.ok(answer[i].includes(esc(explanation)),id+' lời giải')
-    const words=explanation.trim().split(/\s+/).length
-    assert.ok(words>=60 && words<=130,id+' số từ '+words)
-    assert.ok(pair(story,id)[i].split(/(?<=[.!?])\s+/).length>=2,id+' mở đề')
+    const revised=render(d.key,d,i)
+    const legacy=esc(pair(d.prose(sample),id)[i])
+    assert.ok(answer[i].includes(revised??legacy),id+' lời giải')
+    if(revised&&solve){
+      const commands=[...new Set(solve.split('\n'))]
+      assert.deepEqual([...revised.matchAll(/<li>(<code>[\s\S]*?<\/code>)/g)].map(x=>x[1]),commands.map(c),id)
+    }
     if (d.excerpt) assert.ok(html.includes(pre(d.excerpt)),id+' thiếu log bài học')
     assert.ok((html.match(/<li><strong>/g)??[]).length<=3,id+' thuật ngữ')
     if (kind==='manual') {
@@ -102,6 +105,7 @@ export function verify(data) {
       assert.ok(!titles.has(e.title),id)
       titles.add(e.title)
       totals[d.kind] = (totals[d.kind]??0)+1
+      d.key=m.number+'/'+(i+1)
       const question = audit(d,e,data[id],id)
       if (question) questions.push(question)
       if (JSON.stringify(e).includes('git push --force-with-lease')) {

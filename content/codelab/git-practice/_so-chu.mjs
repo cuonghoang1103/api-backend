@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {lessons} from './nguon/_ds.mjs'
 
-const ref='4a5b467ee'
+const ref='0f85a45d5'
 const root='content/codelab/git-practice/'
 const read=(name,old)=>old ? execFileSync('git',['show',ref+':'+root+name],{encoding:'utf8'}) :
  readFileSync(new URL(name,import.meta.url),'utf8')
@@ -15,35 +15,14 @@ function compare(a,b,path){
    for(const key of new Set([...Object.keys(a),...Object.keys(b)])) compare(a[key],b[key],path+'.'+key)
  }else diffs.push(path)
 }
-function project(e,old,d,id,sample){
- const {problemHtml,problemHtmlVi,inputSpec,outputSpec,mistakesJson,solutionExplanationHtml,solutionExplanationHtmlVi,...fixed}=structuredClone(e)
- const blocks=html=>html.match(/<pre>[\s\S]*?<\/pre>/g)??[]
- fixed.codeBlocks=[problemHtml,problemHtmlVi,solutionExplanationHtml,solutionExplanationHtmlVi].map(blocks)
- fixed.mistakeFields=mistakesJson.map(({loi,...other})=>other)
- const rewriteStory=Number(id.split('.')[0])<14
- if(!rewriteStory)fixed.inputSpec=inputSpec
- if(!rewriteStory||d.kind!=='manual')fixed.outputSpec=outputSpec
- if(d.kind==='manual')return fixed
- if(d.kind==='interview'){
-   const ans=fixed.solutionCodeJson[0]
-   const suffix='\n'+[...d.rubric,d.follow].join('\n')+'\n'
-   if(!ans.code.endsWith(suffix))diffs.push(id+'.rubric')
-   ans.code=ans.code.slice(-suffix.length)
-   return fixed
+function project(e){
+ const {solutionExplanationHtml,solutionExplanationHtmlVi,...fixed}=e
+ const compareBlock=html=>{
+   const at=html.search(/<p>(?:Check against the sample repository|Đối chiếu trên kho mẫu)<\/p>/)
+   if(at>=0)return html.slice(at)
+   return html.slice(html.indexOf('<ol>'))
  }
- const question=fixed.testsJson.cauHoi[0]
- if(question.giaiThich)question.giaiThich=blocks(question.giaiThich)
- const starter=fixed.starterCodeJson[0]
- if(rewriteStory){
-   const prefix=inputSpec+'\n'
-   if(!starter.code.startsWith(prefix))diffs.push(id+'.story')
-   starter.code=starter.code.slice(prefix.length)
- }
- const answer=fixed.solutionCodeJson[0]
- const prefix=(d.solve??d.options[0])+'\n'
- const tail=(d.check+'\n'+sample.result).replace(/[ \t]+$/gm,'').trimEnd()+'\n'
- if(!answer.code.startsWith(prefix)||!answer.code.endsWith(tail))diffs.push(id+'.answer')
- answer.code=answer.code.slice(0,prefix.length)+answer.code.slice(-tail.length)
+ fixed.sampleBlocks=[solutionExplanationHtml,solutionExplanationHtmlVi].map(compareBlock)
  return fixed
 }
 compare(track,JSON.parse(read('_track.json',false)),'track')
@@ -57,7 +36,7 @@ for(const [index,{slug}] of track.modules.entries()){
  const [old,current]=[true,false].map(f=>JSON.parse(read(name,f)))
  const m=lessons[index]
  if(m.slug!==slug)diffs.push(slug+'.module')
- const convert=(payload,old)=>({...payload,exercises:payload.exercises.map((e,i)=>project(e,old,m.tasks[i],m.number+'/'+(i+1),samples[slug+'/'+(i+1)]))})
+ const convert=payload=>({...payload,exercises:payload.exercises.map(project)})
  compare(convert(old,true),convert(current,false),slug)
  count+=current.exercises.length
 }

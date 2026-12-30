@@ -1,0 +1,93 @@
+2.1/1
+Set limit is unique to rate because the range starts on the right and excludes everything reachable from main. The graph shows Set port below both tips, leaving b004080 alone in the result. Set zone belongs to the reverse range.
+Set limit chỉ có ở rate vì khoảng bắt đầu từ bên phải rồi loại mọi commit đi tới được từ main. Đồ thị đặt Set port dưới cả hai đầu nên kết quả chỉ còn b004080. Set zone thuộc khoảng theo chiều ngược lại.
+2.1/2
+Set port passes both filters because it mentions the requested text and touches api.txt. The printed subject confirms that intersection. Raise port changes the same path but its subject fails the message filter.
+Set port qua cả hai bộ lọc vì tiêu đề khớp đoạn cần tìm và thay đổi có đụng api.txt. Kết quả in đúng tiêu đề ấy. Raise port sửa cùng đường dẫn nhưng tiêu đề không qua bộ lọc lời nhắn.
+2.1/3
+Build the feature on rate and compare it from main.;Create rate before adding the limit so the base remains unchanged.;Write 10 to the new limit file before selecting it.;Stage the new path because Git has never tracked it.;Record Set limit on rate before switching away.;Return to main so HEAD identifies the base for the range.;List commits exclusive to rate while the two names point at different tips.;The graph places Set limit on rate and Set port on main.
+Làm tính năng trên rate rồi đứng ở main để so.;Tạo rate trước khi thêm giới hạn để nhánh gốc giữ nguyên.;Ghi 10 vào tệp limit mới trước khi chọn.;Chọn đường dẫn mới vì Git chưa theo dõi tệp.;Ghi Set limit trên rate trước khi chuyển đi.;Về main để HEAD chỉ gốc của khoảng so.;Liệt kê commit riêng của rate khi hai tên chỉ hai đầu khác nhau.;Đồ thị đặt Set limit trên rate và Set port trên main.
+2.1/4
+Filter by both the file and the person who wrote the change.;Select Seli’s author address within the history of limit and save the short ID and subject to audit without staging it.;The report contains only 6615d6b Raise cap because the second entry in the full history belongs to Mira Vell.
+Lọc theo cả tệp lẫn người viết thay đổi.;Chọn địa chỉ tác giả của Seli trong lịch sử limit rồi lưu mã ngắn và tiêu đề vào audit mà chưa chọn tệp báo cáo.;Báo cáo chỉ chứa 6615d6b Raise cap vì mục còn lại trong lịch sử đầy đủ thuộc Mira Vell.
+2.1/5
+Read main..origin/main to see the incoming work because the tracking tip is on the right. The result names Set limit while the graph places Set zone on local main. Reversing the range would list your own outgoing change.
+Đọc main..origin/main để xem việc sắp nhận vì đầu theo dõi ở bên phải. Kết quả nêu Set limit còn đồ thị đặt Set zone ở main trên máy. Đảo khoảng sẽ liệt kê chính việc bạn sắp gửi.
+2.1/6
+I start from the name on the right and remove the history reachable from the left. The graph shows Set limit on rate and Set zone on main, so main..rate isolates the first change and rate..main isolates the second. Set port belongs to both histories and drops out either way.
+Tôi bắt đầu từ tên bên phải rồi loại lịch sử đi tới được từ bên trái. Đồ thị đặt Set limit trên rate và Set zone trên main nên main..rate lấy thay đổi đầu còn rate..main lấy thay đổi thứ hai. Set port thuộc cả hai lịch sử nên bị loại ở cả hai chiều.
+2.2/1
+Main added zone after the split, so rate never had it to delete. Comparing the two tips shows D zone, but the comparison from the common ancestor shows only A limit. The deletion marker describes a difference between snapshots rather than an action by the author of rate.
+Main thêm zone sau khi tách nhánh nên rate chưa từng có tệp đó để xoá. So hai đầu hiện D zone nhưng so từ tổ tiên chung chỉ thấy A limit. Dấu xoá mô tả chênh lệch giữa hai bản chụp chứ không kết luận tác giả rate đã xoá tệp.
+2.2/2
+The first lookup reads v1 and the second reads HEAD, so the values are 80 then 90. The two output lines show exactly that sequence. Reversing them would treat the current branch as the first source even though the tag was queried first.
+Lần tra đầu đọc v1 còn lần sau đọc HEAD nên kết quả là 80 rồi 90. Hai dòng đầu ra hiện đúng thứ tự đó. Đảo hai số sẽ coi nhánh hiện tại là nguồn đầu tiên dù lệnh đã tra thẻ trước.
+2.2/3
+Keep a fixed name for the old value before changing the port.;Attach v1 to the snapshot containing 80 before the new commit.;Replace the port in api.txt with 90.;Record Move port so HEAD points to the updated snapshot.;Compare v1 on the left with HEAD on the right to show the direction of change.;Read the file at v1 independently to check the old value.;The patch removes port=80 and adds port=90, while the final lookup still returns 80.
+Giữ tên cố định cho giá trị cũ trước khi đổi cổng.;Gắn v1 vào bản chứa 80 trước khi tạo commit mới.;Thay cổng trong api.txt bằng 90.;Ghi Move port để HEAD trỏ đến bản mới.;So v1 bên trái với HEAD bên phải để thấy chiều thay đổi.;Đọc riêng tệp ở v1 để kiểm tra giá trị cũ.;Patch bỏ port=80 và thêm port=90, còn lần tra cuối vẫn trả 80.
+2.2/4
+Compare the branch tips first, then isolate the proposed feature from its common base.;Record both endpoint differences in endpoints.txt to capture what changed on either side.;Use three dots to compare the common ancestor with rate and save that narrower view in review.txt.;Only the first report shows D zone, both show A limit and status marks both reports untracked.
+So hai đầu nhánh trước rồi tách riêng tính năng từ gốc chung.;Ghi chênh lệch hai đầu vào endpoints.txt để thấy thay đổi của cả hai phía.;Dùng ba dấu chấm để so tổ tiên chung với rate rồi lưu phần riêng đó vào review.txt.;Chỉ báo cáo đầu hiện D zone, cả hai hiện A limit và trạng thái báo hai tệp chưa theo dõi.
+2.2/5
+Use main...rate because the three-dot diff takes the common ancestor as its starting point and rate as its destination. The output lists limit alone. Reversing the names would select work on main, including zone.
+Dùng main...rate vì diff ba dấu chấm lấy tổ tiên chung làm điểm xuất phát và rate làm đích. Kết quả chỉ liệt kê limit. Đảo hai tên sẽ chọn việc trên main, gồm cả zone.
+2.2/6
+I would read v1:api.txt with git show because it selects a stored version without changing the checkout. The output gives port=80 and status still names main. Switching to the tag would also expose the old file but would interrupt my current work.
+Tôi sẽ dùng git show với v1:api.txt vì lệnh đọc bản đã lưu mà không đổi checkout. Kết quả hiện port=80 và trạng thái vẫn nêu main. Chuyển sang thẻ cũng đọc được tệp nhưng sẽ làm gián đoạn việc hiện tại.
+2.3/1
+Raise cap set the current value because its patch replaces CAP=2 with CAP=4. The ordinary blame result points to a later edit, but the check shows the numeric change itself. Indent cap only touched the spacing of that line.
+Raise cap đặt giá trị hiện tại vì patch thay CAP=2 bằng CAP=4. Kết quả blame thường trỏ tới lần sửa sau nhưng phép kiểm hiện chính dòng đổi số. Indent cap chỉ sửa khoảng trắng trên dòng ấy.
+2.3/2
+The count search finds Introduce cap because that commit added the first occurrence of CAP. The result contains just that subject. Raise cap changes the number while leaving one occurrence of the same name on both sides.
+Phép tìm theo số lần xuất hiện trả về Introduce cap vì commit đó thêm CAP lần đầu. Kết quả chỉ có tiêu đề ấy. Raise cap đổi con số nhưng cả trước lẫn sau đều có đúng một lần xuất hiện của tên CAP.
+2.3/3
+Separate the last formatting edit from the change that set the value.;Trace line one as it stands to see who last touched limits.;Ignore whitespace to look past the indentation and identify the earlier edit.;Inspect the parent patch because the latest commit only adjusted spacing.;The Raise cap patch shows CAP=2 becoming CAP=4.
+Tách lần định dạng cuối khỏi lần sửa đã đặt giá trị.;Truy nguồn dòng đầu để biết ai sửa limits gần nhất.;Bỏ qua khoảng trắng để lần qua chỗ thụt lề và tìm lần sửa trước.;Xem patch của commit cha vì commit mới nhất chỉ chỉnh khoảng trắng.;Patch Raise cap hiện CAP=2 đổi thành CAP=4.
+2.3/4
+Use the change in the number of matches to find both ends of the flag’s history.;Save the subjects of commits that changed the count of LEGACY in opts, skipping the later comment.;Read the parent of the comment commit to see the deletion itself.;The report starts with Remove flag and Enable flag, and the patch shows the removed LEGACY line.
+Dựa vào số lần xuất hiện thay đổi để tìm cả lúc thêm lẫn gỡ cờ.;Lưu tiêu đề các commit làm đổi số lần xuất hiện LEGACY trong opts, bỏ qua chú thích sau.;Đọc commit cha của lần thêm chú thích để xem chính lần xoá.;Báo cáo bắt đầu bằng Remove flag rồi Enable flag, còn patch hiện dòng LEGACY bị xoá.
+2.3/5
+Use --follow for rules because the old edits were recorded under limits. The output continues past Rename limits to Raise cap and Introduce cap. Listing all branches with the current path alone would still miss those earlier names.
+Dùng --follow cho rules vì các lần sửa cũ được ghi dưới tên limits. Kết quả đi qua Rename limits tới Raise cap và Introduce cap. Liệt kê mọi nhánh mà chỉ lọc đường dẫn hiện tại vẫn bỏ sót các lần sửa dưới tên cũ.
+2.3/6
+I would search changed lines because CAP stayed present when its value changed from 2 to 4. The line search returns both Raise cap and Introduce cap, while the count search only returns Introduce cap. Using -S alone overlooks the increase because neither side contains an extra occurrence.
+Tôi sẽ tìm trong các dòng đã đổi vì CAP vẫn có mặt khi giá trị chuyển từ 2 sang 4. Phép tìm dòng trả cả Raise cap và Introduce cap, còn tìm theo số lượng chỉ hiện Introduce cap. Riêng -S bỏ sót lần tăng vì hai phía có cùng số lần xuất hiện.
+2.4/1
+Investigate Tighten quota first because bisect identified it as the first failing revision. Its patch removes 3 and adds 2, which explains why the third request fails. Add FAQ is a later failing version that inherited the lower limit.
+Hãy điều tra Tighten quota trước vì bisect xác định đó là bản lỗi đầu tiên. Patch bỏ 3 và thêm 2 nên yêu cầu thứ ba bị từ chối. Add FAQ là bản lỗi về sau đã nhận giới hạn thấp hơn từ trước.
+2.4/2
+Exit code 125 tells bisect to skip a revision that cannot be tested. The log records a skip for the revision ID instead of a passing verdict. Marking it good would eliminate part of the search interval without evidence that the feature worked.
+Mã thoát 125 báo bisect bỏ qua bản không kiểm thử được. Nhật ký ghi skip cạnh mã bản đó thay vì kết luận đạt. Đánh dấu tốt sẽ loại một phần khoảng tìm kiếm khi chưa có bằng chứng tính năng hoạt động.
+2.4/3
+Let Git narrow the interval by running the same test at each selected revision.;Put the failing HEAD before the passing good tag so the search has both endpoints.;Test for exactly 3 in limit, which gives Git a consistent pass or failure.;Read the first bad commit while the search log is still available.;End the session after reading the result to restore the original checkout.;The status line shows main again after the search.
+Để Git thu hẹp khoảng bằng cùng phép thử ở từng bản được chọn.;Đặt HEAD bị lỗi trước thẻ good đạt để xác định hai mốc.;Kiểm tra limit có đúng số 3 để Git nhận kết quả đạt hay trượt nhất quán.;Đọc commit lỗi đầu khi nhật ký tìm kiếm còn tồn tại.;Kết thúc phiên sau khi xem kết quả để trở về bản mở ban đầu.;Dòng trạng thái hiện lại main sau khi tìm xong.
+2.4/4
+Let Git divide the suspect interval and test the limit automatically.;Read 3 at good to establish the passing example.;Read 2 at HEAD to confirm that the newer version fails the same condition.;Supply the failing endpoint first and the passing one second.;Check for a line containing exactly 3 in limit so a match counts as good.;Save the first failure to finding while the session log still exists.;Return to main after saving the evidence because reset clears the search.;The report names Tighten quota, and status shows main with only finding untracked.
+Để Git chia đôi khoảng nghi ngờ rồi tự kiểm tra giới hạn.;Đọc số 3 ở good để xác định bản đạt.;Đọc số 2 ở HEAD để xác nhận bản mới trượt cùng điều kiện.;Khai mốc hỏng trước rồi mốc tốt sau.;Tìm dòng chỉ chứa số 3 trong limit để khớp thì tính là đạt.;Lưu bản lỗi đầu vào finding khi nhật ký phiên còn tồn tại.;Về main sau khi ghi bằng chứng vì reset xoá phiên tìm kiếm.;Báo cáo nêu Tighten quota và trạng thái hiện main với chỉ finding chưa theo dõi.
+2.4/5
+Use the bisect cleanup command because it ends the search and restores the original checkout. The status changes from detached HEAD to main. Switching to main alone would leave the bisect session active.
+Dùng lệnh kết thúc bisect vì lệnh kết thúc tìm kiếm và khôi phục bản mở ban đầu. Trạng thái chuyển từ HEAD tách rời về main. Chỉ chuyển về main vẫn để phiên bisect hoạt động.
+2.4/6
+I would pause and repeat the test under the same conditions until the result is reliable. The log shows Git already narrowed the search between known good and bad revisions. A guess based on one unstable run could discard the half containing the actual failure.
+Tôi sẽ tạm dừng và chạy lại trong cùng điều kiện đến khi kết quả đáng tin cậy. Nhật ký cho thấy Git đã thu hẹp khoảng giữa bản đạt và bản lỗi. Đoán theo một lần chạy thất thường có thể loại nhầm nửa chứa lỗi thật.
+2.5/1
+Cite Adjust delay because its patch changed WAIT from 30 to 300. Searching for 300 identifies that subject and the diff confirms both values. Indent worker appears later in line history because it only added spaces.
+Hãy dẫn Adjust delay vì patch đổi WAIT từ 30 thành 300. Tìm theo số 300 cho ra tiêu đề đó và diff xác nhận cả hai giá trị. Indent worker hiện sau trong lịch sử dòng vì chỉ thêm khoảng trắng.
+2.5/2
+The shortcut returns Indent worker because it selects the most recent edit to worker. That exact subject appears in the result. Adjust delay introduced 300 earlier, so the last edit alone cannot identify the cause.
+Lệnh tắt trả về Indent worker vì nó chọn lần sửa worker mới nhất. Kết quả hiện đúng tiêu đề ấy. Adjust delay đưa 300 vào trước đó nên riêng lần sửa cuối chưa đủ để tìm nguyên nhân.
+2.5/3
+Trace the setting to the change that introduced the larger number.;Find WAIT so the next commands can focus on worker.;Ignore whitespace when attributing line one so indentation does not hide the value change.;Search for the introduction of 300 to cross-check the subject.;Inspect the patch two commits back after confirming the likely change.;The Adjust delay patch replaces WAIT=30 with WAIT=300.
+Lần theo cấu hình đến thay đổi đưa con số lớn hơn vào.;Tìm WAIT để các lệnh sau tập trung vào worker.;Bỏ qua khoảng trắng khi truy nguồn dòng đầu để thụt lề không che mất lần đổi giá trị.;Tìm lần đưa 300 vào để đối chiếu tiêu đề.;Xem patch lùi hai commit sau khi đã xác định thay đổi nghi ngờ.;Patch Adjust delay thay WAIT=30 bằng WAIT=300.
+2.5/4
+Repair the delay while keeping the later formatting change.;Find the change in the count of 300 before editing worker.;Inspect Adjust delay to confirm the original value was 30.;Write 30 back with the two spaces preserved.;Stage only worker once the corrected line is ready.;Review the proposed change to catch accidental whitespace edits.;Record the fix with the introducing subject in the message body.;The body names Adjust delay and the patch shows the indented WAIT=30 line.
+Sửa độ trễ và giữ nguyên lần định dạng sau đó.;Tìm lần số lượng 300 thay đổi trước khi sửa worker.;Xem Adjust delay để xác nhận giá trị ban đầu là 30.;Ghi lại 30 và giữ hai dấu cách.;Chỉ chọn worker khi dòng đã sửa xong.;Xem thay đổi đề xuất để phát hiện nếu vô tình sửa khoảng trắng.;Ghi bản sửa kèm tiêu đề gây lỗi trong phần thân.;Phần thân nêu Adjust delay và patch hiện dòng WAIT=30 có thụt lề.
+2.5/5
+Check the deployed revision and effective WAIT because the repository alone cannot explain the runtime delay. The file shows 30 while the worker still waits 300 seconds. The local author and date would not reveal an outdated deployment or an operator override.
+Hãy kiểm tra bản đã triển khai và WAIT thực tế vì riêng kho mã chưa giải thích được độ trễ lúc chạy. Tệp hiện 30 trong khi tiến trình vẫn chờ 300 giây. Tên tác giả và giờ ghi trên máy không cho biết máy chủ đang chạy bản cũ hay người vận hành đã ghi đè giá trị.
+2.5/6
+I would report that Adjust delay changed WAIT from 30 to 300, as the patch shows. To verify independently, run a bisect test that accepts WAIT=30 even with leading spaces. That avoids blaming the later indentation edit and lets us compare the finding with the deployed configuration.
+Tôi sẽ báo Adjust delay đổi WAIT từ 30 thành 300 như patch cho thấy. Để kiểm chứng độc lập, hãy chạy bisect với phép thử chấp nhận WAIT=30 kể cả có dấu cách đầu dòng. Như vậy nhóm tránh quy lỗi cho lần thụt lề sau đó và có thể đối chiếu với cấu hình đang chạy.
+2.6/1
+Build a report that lets a teammate reproduce the regression from history.;Start the report with Authors before appending the counts.;Count commits at HEAD so the report covers this repository.;Append the Line heading to preserve the earlier section.;Trace line one of limit to record who set 2.;Open Count for the independent search.;Find the commit that changed the number of occurrences of 2.;Start Patch before appending the comparison.;Summarize differences between good and HEAD.;Append the actual patch that changed the limit.;Read good to establish the passing value of 3.;Read HEAD to confirm the failing value of 2.;Set the failing and passing endpoints in that order.;Test each selected revision for an exact 3.;Add the Bisect heading before saving the conclusion.;Save the first bad commit while the log is still available.;End the session after recording the evidence.;The Line, Count and Bisect sections point to Tighten quota, and status shows main with the report untracked.
+Tạo báo cáo để đồng đội tự tái hiện lỗi từ lịch sử.;Mở báo cáo bằng Authors trước khi nối số liệu.;Đếm commit ở HEAD để báo cáo xét đúng kho này.;Nối tiêu đề Line để giữ mục trước.;Truy nguồn dòng đầu của limit để ghi ai đặt số 2.;Mở Count cho phép tìm độc lập.;Tìm commit đổi số lần xuất hiện của 2.;Mở Patch trước khi nối phép so.;Tóm tắt chênh lệch giữa good và HEAD.;Nối bản vá đã đổi giới hạn.;Đọc good để xác nhận số 3 đạt.;Đọc HEAD để xác nhận số 2 trượt.;Đặt mốc lỗi rồi mốc đạt theo thứ tự ấy.;Thử từng bản được chọn với điều kiện đúng số 3.;Thêm tiêu đề Bisect trước khi lưu kết luận.;Ghi commit lỗi đầu khi nhật ký còn tồn tại.;Kết thúc phiên sau khi đã lưu bằng chứng.;Các mục Line, Count và Bisect cùng chỉ Tighten quota, còn trạng thái hiện main với báo cáo chưa theo dõi.

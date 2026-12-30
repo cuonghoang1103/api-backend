@@ -1,0 +1,51 @@
+10.1/1
+Room has nothing staged because each worktree has its own index. The check reads port=80 there even though main has selected 82. Sharing history does not share the pending patch.
+Room chưa chọn gì vì mỗi worktree có index riêng. Phép kiểm đọc port=80 ở đó dù main đã chọn 82. Dùng chung lịch sử không đồng nghĩa dùng chung patch đang chờ.
+10.1/2
+Create a new branch because main and patch are already checked out. The listing shows both names, and Git refused the repeated checkout. Reusing main would invite edits from two directories to the same active branch.
+Tạo nhánh mới vì main và patch đều đang mở. Danh sách hiện cả hai tên và Git đã từ chối lần mở trùng. Dùng lại main sẽ khiến hai thư mục cùng sửa một nhánh đang hoạt động.
+10.1/3
+Keep the port fix in a second working directory.;Create room on patch while main stays open in the original checkout.;Write port 81 only in room/api.txt.;Record Fix port from room to advance patch rather than main.;Read the committed file through patch to check the result.;The graph places Fix port on patch and HEAD on main at Set port.
+Giữ bản sửa cổng trong thư mục làm việc thứ hai.;Tạo room trên patch khi main vẫn mở trong checkout gốc.;Chỉ ghi cổng 81 vào room/api.txt.;Ghi Fix port từ room để dời patch thay vì main.;Đọc tệp đã commit qua patch để kiểm tra kết quả.;Đồ thị đặt Fix port trên patch và HEAD trên main tại Set port.
+10.1/4
+Give the fix a separate checkout so main keeps port 80.;Open room on the new patch branch at the original position.;Edit only the copy inside room to set 81.;Commit the tracked file from that directory so the change belongs to patch.;The two branch readings are 81 for patch and 80 for main.
+Cho bản sửa checkout riêng để main giữ cổng 80.;Mở room trên nhánh patch mới tại vị trí ban đầu.;Chỉ sửa bản trong room thành 81.;Commit tệp đã theo dõi từ thư mục ấy để thay đổi thuộc patch.;Hai dòng đọc nhánh hiện 81 cho patch và 80 cho main.
+10.1/5
+Retire the extra directory while preserving its branch.;Check room for pending edits before removing the checkout.;Remove the clean linked worktree without deleting patch.;Only main appears in the worktree list and the branch list still includes patch.
+Gỡ thư mục phụ mà giữ nhánh của nó.;Kiểm tra room còn sửa dở không trước khi gỡ checkout.;Gỡ worktree liên kết đã sạch mà không xoá patch.;Danh sách bản mở chỉ còn main và danh sách nhánh vẫn có patch.
+10.2/1
+Mode 160000 records a commit ID because vendor is a submodule. The tree entry reads 160000 commit followed by the library ID. A file blob would hold bytes rather than select a library revision.
+Chế độ 160000 ghi mã commit vì vendor là submodule. Mục tree ghi 160000 commit rồi tới mã thư viện. Blob tệp sẽ chứa dữ liệu thay vì chọn một bản thư viện.
+10.2/2
+Initialize and update vendor to the revision pinned by the parent. The minus sign shows the clone lacks a populated checkout and the check reads hello afterward. Fetching alone does not initialize that missing directory.
+Khởi tạo rồi cập nhật vendor tới bản kho cha đã ghim. Dấu trừ cho biết bản sao chưa có nội dung thư viện và phép kiểm sau đó đọc hello. Chỉ fetch chưa khởi tạo thư mục còn thiếu.
+10.2/3
+Record a library version that another clone can reproduce.;Add the local lib repository at vendor with file transport enabled only for this command.;Verify the staged gitlink before recording the selection.;Commit the library reference together with its configuration.;Read the committed entry to compare its ID with the staged one.;The listing includes .gitmodules and vendor with mode 160000.
+Ghi phiên bản thư viện để bản sao khác lấy lại được.;Thêm kho lib cục bộ tại vendor và chỉ bật giao thức tệp cho lệnh này.;Kiểm tra gitlink đã chọn trước khi ghi mốc.;Commit tham chiếu thư viện cùng cấu hình.;Đọc mục đã ghi để so mã với bản đã chọn.;Danh sách có .gitmodules và vendor với chế độ 160000.
+10.2/4
+Populate reader with the exact version the parent recorded.;Inspect the missing library status before fetching it.;Initialize vendor in reader using the local transport and the recorded commit.;The library status and tree show the same ID and guide reads hello.
+Đưa đúng phiên bản kho cha ghi vào reader.;Xem trạng thái thư viện còn thiếu trước khi tải.;Khởi tạo vendor trong reader bằng giao thức tệp cục bộ và commit đã ghi.;Trạng thái thư viện và tree hiện cùng mã, còn guide ghi hello.
+10.2/5
+Advance the parent’s library reference only after creating the new library commit.;Write revised in the source library’s guide.;Record Revise guide in lib so the update is available to vendor.;Download the new library history inside vendor.;Select the new origin/main commit directly in the submodule.;Stage vendor in the parent to record the new gitlink.;Commit Update pin so other clones can fetch that version.;The vendor entry begins with 160000 and the patch shows the old and new IDs.
+Dời mốc thư viện của kho cha sau khi tạo commit mới ở thư viện.;Ghi revised vào guide của thư viện nguồn.;Ghi Revise guide ở lib để vendor lấy được bản mới.;Tải lịch sử thư viện mới trong vendor.;Chọn trực tiếp commit origin/main mới ở submodule.;Chọn vendor ở kho cha để ghi gitlink mới.;Commit Update pin để bản sao khác lấy được bản đó.;Mục vendor bắt đầu bằng 160000 và patch hiện mã cũ lẫn mới.
+10.3/1
+The history retains ui/label because sparse checkout limits files on disk only. The tracked list marks ui/label with S while api/port has H. There is no need for a second copy of the file to read it from HEAD.
+Lịch sử giữ ui/label vì sparse checkout chỉ giới hạn tệp trên đĩa. Danh sách theo dõi đánh dấu S cho ui/label còn api/port có H. Không cần bản sao tệp thứ hai để đọc nó từ HEAD.
+10.3/2
+The size field describes the original asset because the LFS pointer replaces that data in Git. The comparison shows a 132-byte pointer and a 1048576-byte file. Using 132 would measure the description rather than the asset.
+Trường size mô tả tài nguyên gốc vì con trỏ LFS thay dữ liệu ấy trong Git. Phép so hiện con trỏ 132 byte và tệp 1048576 byte. Dùng 132 sẽ đo bản mô tả thay vì tài nguyên.
+10.3/3
+Add ui to the sparse selection because the build needs both packages. The file check prints ok from ui/label. Setting the selection to ui alone would replace api and leave another missing dependency.
+Thêm ui vào lựa chọn thưa vì bản dựng cần cả hai gói. Phép kiểm in ok từ ui/label. Đặt lựa chọn thành riêng ui sẽ thay api và khiến thiếu phần phụ thuộc khác.
+10.3/4
+Read the hidden UI file before restoring the full working tree.;Limit the checkout to api so the UI path stays off disk.;Check the current selection before reading the missing path.;Read ui/label from HEAD while the sparse restriction remains active.;Disable the restriction after the history lookup to restore all paths.;The file list includes both packages and the UI label reads ok.
+Đọc tệp UI đang ẩn trước khi mở lại toàn bộ working tree.;Giới hạn checkout ở api để UI vắng trên đĩa.;Kiểm tra lựa chọn hiện tại trước khi đọc đường dẫn thiếu.;Đọc ui/label từ HEAD khi giới hạn thưa vẫn bật.;Tắt giới hạn sau khi tra lịch sử để mở lại mọi đường dẫn.;Danh sách tệp có cả hai gói và nhãn UI ghi ok.
+10.3/5
+Keep one package on disk while preserving both tracked paths.;Select api alone to restrict the visible files.;Inspect tracking flags so the hidden UI path remains identifiable.;The list names api/port and ui/label, while the selected directory is api and the history lookup returns ok.
+Chỉ giữ một gói trên đĩa trong khi Git vẫn theo dõi cả hai đường dẫn.;Chọn riêng api để giới hạn tệp hiện ra.;Xem cờ theo dõi để vẫn nhận ra đường dẫn UI đang ẩn.;Danh sách nêu api/port và ui/label, thư mục được chọn là api và lần tra lịch sử trả ok.
+10.3/6
+Store a small pointer under logo.psd while keeping the asset intact.;Generate the pointer with LFS or the local fallback that records the digest and byte count.;Store the pointer as a blob and retain its ID for the index entry.;Stage the rule that identifies PSD files as LFS assets.;Register the pointer under logo.psd without replacing the working file.;Commit the selected rule and pointer after both entries are ready.;The output contrasts the 1048576-byte original with the 132-byte pointer and shows its three fields.
+Lưu con trỏ nhỏ dưới tên logo.psd và giữ tài nguyên gốc.;Tạo con trỏ bằng LFS hoặc cách dự phòng cục bộ ghi mã băm và số byte.;Lưu con trỏ thành blob rồi giữ mã để ghi mục index.;Chọn quy tắc nhận diện tệp PSD là tài nguyên LFS.;Đăng ký con trỏ dưới tên logo.psd mà không thay tệp đang làm.;Commit quy tắc cùng con trỏ khi hai mục đã sẵn sàng.;Kết quả so bản gốc 1048576 byte với con trỏ 132 byte và hiện ba trường của nó.
+10.4/1
+Document the repository layout in a separate checkout.;Open room on layout to isolate the decision from main.;Record the shared API and UI plan in STRUCTURE.;Write the LFS rule for PSD files alongside the decision.;Select both documents inside room so its index holds the changes.;Record Document layout on the feature branch.;The graph shows layout at Document layout while HEAD remains on main at Set port.
+Ghi quyết định bố trí kho trong checkout riêng.;Mở room trên layout để tách việc khỏi main.;Ghi kế hoạch gộp API và UI vào STRUCTURE.;Ghi quy tắc LFS cho PSD cạnh quyết định đó.;Chọn hai tài liệu trong room để index ở đó giữ thay đổi.;Ghi Document layout trên nhánh tính năng.;Đồ thị hiện layout tại Document layout còn HEAD vẫn ở main tại Set port.

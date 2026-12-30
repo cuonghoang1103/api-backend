@@ -1,0 +1,51 @@
+7.1/1
+Develop lacks Fix port because it diverged at Set port. The range returns ed5db98 Fix port alone. Plan v2 already belongs to develop, so it is outside the incoming range.
+Develop thiếu Fix port vì hai nhánh rẽ ở Set port. Khoảng chỉ trả ed5db98 Fix port. Plan v2 đã thuộc develop nên nằm ngoài phần sắp nhận.
+7.1/2
+Merge main into develop to keep both shared histories. Bring fix forward joins Fix port with Plan v2 in the graph. Reversing the direction would send the draft into the release.
+Nhập main vào develop để giữ cả hai lịch sử chung. Bring fix forward nối Fix port với Plan v2 trong đồ thị. Đảo chiều sẽ đưa bản nháp vào bản phát hành.
+7.1/3
+Release from main because it already contains Fix port without the draft. The graph places Plan v2 on develop alone. Using develop would include work that is still unfinished.
+Phát hành từ main vì nhánh đã có Fix port mà chưa chứa bản nháp. Đồ thị đặt Plan v2 riêng trên develop. Dùng develop sẽ kèm việc còn dang dở.
+7.1/4
+Bring the fix forward without releasing Plan v2.;Open develop so it receives the change.;Check the incoming range for Fix port before it becomes part of develop.;Join main to the active history under Bring fix forward.;Read api.txt from the merged snapshot to verify the corrected port.;The graph retains both parents and the file shows 81.
+Đưa bản sửa sang bản kế tiếp mà chưa phát hành Plan v2.;Mở develop để nhánh này nhận thay đổi.;Tìm Fix port trong khoảng sắp nhận trước khi nó vào develop.;Nhập main vào nhánh đang mở với tên Bring fix forward.;Đọc api.txt từ bản vừa nhập để kiểm tra cổng đã sửa.;Đồ thị giữ cả hai cha và tệp hiện 81.
+7.1/5
+Base the new guide on development work that already includes the fix.;Switch to develop before bringing in the release change.;Merge main to retain Plan v2 and the corrected port together.;Start feature/docs from that combined history.;Write start into the new guide.;Select guide while the feature is active.;Record Add guide on the documentation branch.;Add guide sits above Bring fix forward in the graph.
+Tạo hướng dẫn trên nền phát triển đã có bản sửa.;Chuyển sang develop trước khi nhận thay đổi phát hành.;Nhập main để giữ cùng lúc Plan v2 và cổng đã sửa.;Tạo feature/docs từ lịch sử kết hợp.;Ghi start vào guide mới.;Chọn guide khi đang mở nhánh tính năng.;Ghi Add guide trên nhánh tài liệu.;Add guide nằm trên Bring fix forward trong đồ thị.
+7.1/6
+I would keep the supported versions separate because the current release needs Fix port while Plan v2 is unfinished. The graph shows those changes on different lines. I can bring the correction into develop without making the draft part of today’s release.
+Tôi sẽ giữ hai phiên bản riêng vì bản đang chạy cần Fix port còn Plan v2 chưa xong. Đồ thị hiện hai thay đổi trên hai đường khác nhau. Tôi có thể đưa bản sửa vào develop mà chưa đưa bản nháp vào bản phát hành hôm nay.
+7.2/1
+Choose v1.0.0 because its annotated tag can carry a message. The type listing shows tag for v1.0.0 and commit for scratch. The latter is a lightweight name pointing straight to the commit.
+Chọn v1.0.0 vì tag chú thích có lời nhắn riêng. Danh sách kiểu hiện tag cho v1.0.0 và commit cho scratch. Scratch chỉ là tên nhẹ trỏ thẳng tới commit.
+7.2/2
+The default description selects v1.0.0 because Git looks for annotated tags. The result prints v1.0.0 even though the current commit carries v1.1.0-rc1. That candidate is lightweight and would require a broader search.
+Mô tả mặc định chọn v1.0.0 vì Git tìm tag chú thích. Kết quả in v1.0.0 dù commit hiện tại có v1.1.0-rc1. Ứng viên ấy là thẻ nhẹ nên cần mở rộng phép tìm.
+7.2/3
+Give the compatible guide release its own annotated version.;Inspect the candidate and previous release before assigning a new name.;Tag the current guide as v1.1.0 with its own message.;Check the object type to distinguish an annotation from a lightweight label.;Ask Git for the nearest annotated version after creating the tag.;The final description is v1.1.0 and its object type is tag.
+Gắn phiên bản chú thích riêng cho bản hướng dẫn tương thích.;Xem ứng viên và bản trước khi đặt tên mới.;Gắn tag v1.1.0 có lời nhắn riêng cho hướng dẫn hiện tại.;Tra kiểu đối tượng để phân biệt thẻ chú thích với thẻ nhẹ.;Hỏi Git phiên bản chú thích gần nhất sau khi tạo thẻ.;Mô tả cuối là v1.1.0 và kiểu đối tượng là tag.
+7.2/4
+Treat the hyphenated candidate as earlier than the final release.;Set the local suffix preference before listing versions so rc1 sorts first.;Create the annotated final tag at the current tip.;The listing places v1.1.0-rc1 immediately before v1.1.0.
+Xếp bản ứng viên có hậu tố gạch nối trước bản chính.;Đặt hậu tố cục bộ trước khi liệt kê để rc1 đứng trước.;Tạo tag chú thích bản chính ở đầu hiện tại.;Danh sách đặt v1.1.0-rc1 ngay trước v1.1.0.
+7.2/5
+Choose 2.0.0 because removing a supported route breaks existing clients. The tag list identifies 1.0.0 as the stable baseline. Version 1.1.0 would signal a compatible addition instead.
+Chọn 2.0.0 vì bỏ tuyến đang hỗ trợ sẽ làm máy khách cũ lỗi. Danh sách tag chỉ 1.0.0 là mốc ổn định. Số 1.1.0 báo thêm tính năng tương thích.
+7.3/1
+Start at v1.0.0 because it identifies the deployed snapshot. The graph puts Preview above the tag on main. Starting from main would ship that unfinished work with the patch.
+Bắt đầu tại v1.0.0 vì đó là bản chụp đang chạy. Đồ thị đặt Preview phía trên tag trên main. Tạo từ main sẽ gửi cả việc dang dở cùng patch.
+7.3/2
+Cherry-pick with -x copies Fix port and records its original ID. The result shows bd17056 above Preview on main while hotfix remains at ed5db98. A merge would join the two histories rather than copy just the requested change.
+Cherry-pick với -x chép Fix port và ghi mã gốc. Kết quả hiện bd17056 trên Preview ở main còn hotfix vẫn ở ed5db98. Merge sẽ nối hai lịch sử thay vì chỉ chép thay đổi cần thiết.
+7.3/3
+Keep Preview out of the patch release and carry the fix back separately.;Start hotfix at the deployed tag rather than the newer main.;Change api.txt to 81 on that isolated branch.;Record Fix port so the corrected snapshot can receive a tag.;Mark the patch before returning to development.;Switch to main to choose the destination of the copied change.;Apply only the hotfix and preserve its origin in the message.;The two Fix port entries have distinct IDs and only main contains Preview.
+Loại Preview khỏi bản vá phát hành rồi chuyển riêng bản sửa về.;Tạo hotfix tại thẻ đang chạy thay vì main mới hơn.;Đổi api.txt thành 81 trên nhánh tách riêng.;Ghi Fix port để có bản chụp đã sửa cho thẻ.;Đánh dấu bản vá trước khi về nhánh phát triển.;Về main để chọn đích nhận thay đổi được chép.;Chỉ áp dụng bản vá và giữ nguồn trong lời nhắn.;Hai mục Fix port có mã khác nhau và chỉ main chứa Preview.
+7.3/4
+Compare the patch snapshot with the development history after copying the fix.;Branch from v1.0.0 so the patch starts with the released files.;Write port 81 in the release copy of api.txt.;Commit the tracked change before tagging it.;Attach v1.0.1 to the new release snapshot.;Return to main where Preview is still present.;Copy Fix port with a source reference for later verification.;The tag lists only api.txt with port 81 and the message on main names ed5db98.
+So bản chụp vá với lịch sử phát triển sau khi chép bản sửa.;Tách nhánh từ v1.0.0 để dùng tệp đã phát hành.;Ghi cổng 81 vào bản api.txt của nhánh phát hành.;Commit thay đổi đã theo dõi trước khi gắn thẻ.;Gắn v1.0.1 cho bản phát hành mới.;Về main nơi Preview vẫn còn.;Chép Fix port kèm tham chiếu nguồn để kiểm tra sau.;Thẻ chỉ liệt kê api.txt với cổng 81 và lời nhắn trên main nêu ed5db98.
+7.3/5
+Record the approved feature and version in one release snapshot.;Inspect the range from v1.0.0 to confirm Preview is included.;Set VERSION to 1.1.0 for this compatible addition.;Describe the newly available Preview in CHANGELOG.;Stage both files so the note and version agree in history.;Create Release 1.1.0 before moving the release label into place.;Tag that exact commit with an annotation about Preview.;The first two lines show 1.1.0 and Preview available above the release subject.
+Ghi tính năng đã duyệt cùng phiên bản vào một bản chụp phát hành.;Xem khoảng từ v1.0.0 để xác nhận có Preview.;Đặt VERSION bằng 1.1.0 cho tính năng tương thích.;Ghi Preview đã có trong CHANGELOG.;Chọn cả hai tệp để ghi chú và phiên bản khớp trong lịch sử.;Tạo Release 1.1.0 trước khi đặt nhãn phát hành.;Gắn tag chú thích về Preview vào đúng commit ấy.;Hai dòng đầu hiện 1.1.0 và Preview available phía trên tiêu đề phát hành.
+7.4/1
+Prepare the guide independently and publish the documented release from main.;Create feature/guide before writing the new file.;Set guide to ready on the feature.;Select the new guide before recording it.;Commit Add guide so main can receive the change.;Return to main to choose the release destination.;Advance it directly to the reviewed feature.;Write 1.0.0 to VERSION for the first release.;Record Guide available in the changelog.;Write the team workflow alongside the release data.;Stage all three release documents together.;Record Release 1.0.0 so the tag includes those documents.;Annotate the exact release commit as v1.0.0.;Send both main and the tag to the local hub.;The hub log shows Release 1.0.0 above Add guide and the tag listing names v1.0.0.
+Chuẩn bị hướng dẫn riêng rồi gửi bản phát hành có ghi chép từ main.;Tạo feature/guide trước khi viết tệp mới.;Đặt guide thành ready trên nhánh tính năng.;Chọn hướng dẫn mới trước khi ghi.;Commit Add guide để main nhận thay đổi.;Về main để chọn đích phát hành.;Tua thẳng tới tính năng đã duyệt.;Ghi 1.0.0 vào VERSION cho bản đầu.;Ghi Guide available vào nhật ký thay đổi.;Viết quy trình nhóm cùng dữ liệu phát hành.;Chọn cả ba tài liệu phát hành.;Ghi Release 1.0.0 để thẻ bao gồm các tài liệu này.;Gắn tag chú thích v1.0.0 vào đúng commit phát hành.;Gửi cả main lẫn thẻ tới kho chung cục bộ.;Log kho chung hiện Release 1.0.0 trên Add guide và danh sách thẻ nêu v1.0.0.

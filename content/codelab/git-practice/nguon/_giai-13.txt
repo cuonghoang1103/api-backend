@@ -1,0 +1,51 @@
+13.1/1
+Give Repair login the name rescue before leaving the detached checkout. The graph puts rescue at a7319a2 even after HEAD returns to main. Switching first would remove the direct pointer to the fix.
+Đặt tên rescue cho Repair login trước khi rời checkout tách rời. Đồ thị đặt rescue tại a7319a2 kể cả khi HEAD về main. Chuyển trước sẽ làm mất con trỏ trực tiếp đến bản sửa.
+13.1/2
+Choose HEAD@{1} because the reflog puts Add guide just before the return to main. Reading the file there gives ready. HEAD@{0} records the switch to main, while HEAD@{2} records the earlier switch to feature.
+Chọn HEAD@{1} vì reflog ghi Add guide ngay trước lần về main. Đọc tệp tại đó trả ready. HEAD@{0} ghi lần về main, còn HEAD@{2} ghi lần chuyển sang feature trước khi viết hướng dẫn.
+13.1/3
+Cancel the merge because the working tree was clean before the conflict. The check returns to main with port=8080 and no pending paths. Aborting a rebase would target a different operation that is not active.
+Huỷ merge vì working tree sạch trước khi xung đột. Phép kiểm về main với port=8080 và không còn đường dẫn chờ xử lý. Huỷ rebase sẽ nhắm thao tác khác đang không chạy.
+13.1/4
+Revert the shared commit so teammates receive a new correction. The output shows Revert "Wrong port" and port=80. Amending would replace the commit that teammates already pulled.
+Revert commit chung để đồng đội nhận bản sửa mới. Kết quả hiện Revert "Wrong port" và port=80. Amend sẽ thay commit mà đồng đội đã kéo.
+13.1/5
+Use the position saved by the reset to preserve the former tip.;Read the recent movements to confirm that Wrong port preceded the reset.;Inspect api.txt at ORIG_HEAD before relying on that reference.;Create rescue there while main remains at Set port.;Read the file through rescue to verify the new name.;The graph places saved and rescue together at Wrong port.
+Dùng vị trí reset đã lưu để giữ đầu cũ.;Xem các lần di chuyển gần đây để xác nhận Wrong port có trước reset.;Xem api.txt ở ORIG_HEAD trước khi dựa vào tham chiếu đó.;Tạo rescue tại đó trong khi main vẫn ở Set port.;Đọc tệp qua rescue để xác minh tên mới.;Đồ thị đặt saved và rescue cùng tại Wrong port.
+13.1/6
+Recover the dropped stash only after verifying the candidate.;Find the single dangling commit without counting reflog references in this fresh lab.;Read api.txt from that candidate to confirm the expected 82.;Restore the verified commit to the stash list with a descriptive name.;Apply the saved edits without removing the entry.;The list shows Recovered port and the file reads port=82 with M in the second column.
+Cứu stash đã bỏ sau khi kiểm tra bản nghi ngờ.;Tìm commit không còn tham chiếu duy nhất trong kho mới khi bỏ qua reflog.;Đọc api.txt từ bản đó để xác nhận giá trị 82.;Đưa commit đã kiểm tra trở lại danh sách stash với tên dễ nhận.;Áp dụng phần sửa mà giữ nguyên mục đã cất.;Danh sách hiện Recovered port và tệp ghi port=82 với M ở cột thứ hai.
+13.1/7
+Save the draft separately before moving the unpublished guide.;Identify the untracked probe and current branch before changing anything.;Confirm where Add guide sits relative to Set port.;Include probe in the stash so it survives the branch move.;Open docs at Add guide before moving main.;Move inactive main back to its parent while docs retains the guide.;Recover probe without dropping the saved entry.;The graph shows docs at Add guide and main at Set port, and status lists probe again.
+Cất bản nháp riêng trước khi dời hướng dẫn chưa gửi.;Xác định probe chưa theo dõi và nhánh hiện tại trước khi thay đổi.;Xem Add guide nằm ở đâu so với Set port.;Cất cả probe vào stash để giữ khi dời nhánh.;Mở docs tại Add guide trước khi dời main.;Lùi main đang nghỉ về cha trong khi docs giữ hướng dẫn.;Lấy lại probe mà không bỏ mục đã cất.;Đồ thị hiện docs ở Add guide và main ở Set port, trạng thái lại liệt kê probe.
+13.1/8
+I would identify the deployed version and verify that Wrong port caused the regression. The shared log places that change above Set port, so I would revert it through review and test the restored setting. I would check the running version afterward because a push alone does not prove deployment.
+Tôi sẽ tìm bản đã triển khai và xác minh Wrong port gây lỗi. Log chung đặt thay đổi đó trên Set port nên tôi sẽ revert qua duyệt và thử cấu hình đã khôi phục. Tôi sẽ kiểm tra lại phiên bản đang chạy vì riêng lần push chưa chứng minh đã triển khai.
+13.2/1
+The missing test is untracked, so Add guide never included it. Status shows ?? test while the proposal lists only A guide. The guide was added successfully, which rules out a deletion of that file.
+Kiểm thử còn thiếu chưa được theo dõi nên Add guide chưa chứa nó. Trạng thái hiện ?? test còn đề xuất chỉ liệt kê A guide. Hướng dẫn đã được thêm thành công nên không có chuyện xoá tệp ấy.
+13.2/2
+Add trace introduced trace.log because its patch added the debug output after the documentation change. The graph puts 9c14eb5 above Add guide and the file check reads debug. Add guide concerns the documentation alone.
+Add trace đưa trace.log vào vì patch của nó thêm đầu ra debug sau lần sửa tài liệu. Đồ thị đặt 9c14eb5 trên Add guide và phép đọc tệp trả debug. Add guide chỉ liên quan tài liệu.
+13.2/3
+The remaining edit is api.txt because it was changed on disk without being committed. Status shows M in the second column and the diff replaces 80 with 81. Notes already appears in the outgoing change list.
+Phần sửa còn lại là api.txt vì tệp đã đổi trên đĩa mà chưa commit. Trạng thái hiện M ở cột hai và diff thay 80 bằng 81. Notes đã có trong danh sách sắp gửi.
+13.2/4
+Fetch origin to refresh what the local copy knows about the hub. The incoming range then lists Set zone. Status alone uses the last local tracking position and cannot detect a newer server commit.
+Fetch origin để cập nhật thông tin bản sao biết về kho chung. Khoảng sắp nhận sau đó liệt kê Set zone. Status chỉ dùng vị trí theo dõi lưu trên máy nên không tự phát hiện commit mới trên máy chủ.
+13.2/5
+Compare outgoing commits with the working files to see what will travel.;Refresh origin/main before inspecting the range.;List commits reachable only from the proposed tip.;Review the path changes against the updated base.;Check the proposed patch for whitespace or marker errors.;Inspect disk status separately to see untracked files.;Draft and A draft appear in the comparison while probe remains outside it.
+So commit sắp gửi với tệp đang làm để biết phần nào sẽ đi cùng.;Làm mới origin/main trước khi xem khoảng.;Liệt kê commit chỉ đi tới được từ đầu đề xuất.;Xem thay đổi đường dẫn so với gốc đã cập nhật.;Kiểm tra patch đề xuất có lỗi khoảng trắng hay dấu xung đột không.;Xem trạng thái trên đĩa riêng để tìm tệp chưa theo dõi.;Draft và A draft hiện trong phép so còn probe ở ngoài.
+13.2/6
+Preserve the shared history while reversing the unwanted log addition.;Fetch the latest tracking reference before deciding what to undo.;Identify Add trace as the last outgoing change.;Confirm the file list includes both guide and trace.log.;Check the proposal for patch errors before making the correction.;Reverse Add trace with a new commit on docs.;The history still includes both original subjects and the proposed files now show only A guide.
+Giữ lịch sử chung khi đảo lần thêm log ngoài ý muốn.;Fetch tham chiếu mới nhất trước khi quyết định đảo gì.;Xác định Add trace là thay đổi cuối sắp gửi.;Xác nhận danh sách có cả guide và trace.log.;Xem lỗi patch trong đề xuất trước khi sửa.;Đảo Add trace bằng commit mới trên docs.;Lịch sử vẫn có hai tiêu đề gốc còn tệp đề xuất chỉ hiện A guide.
+13.2/7
+Use a separate working directory for the urgent request.;Identify the existing staged port edit and untracked probe.;Read the selected patch before opening the second checkout.;Create room on urgent from main so the draft stays in the original index.;Write urgent to notice inside room.;Select notice in room only.;Record Add notice from the second directory to advance urgent.;The graph shows urgent at Add notice while main still has M in the first column beside api.txt.
+Dùng thư mục làm việc riêng cho yêu cầu gấp.;Xác định lần sửa cổng đã chọn và probe chưa theo dõi.;Đọc patch đã chọn trước khi mở checkout thứ hai.;Tạo room trên urgent từ main để bản nháp giữ ở index gốc.;Ghi urgent vào notice trong room.;Chỉ chọn notice ở room.;Ghi Add notice từ thư mục thứ hai để dời urgent.;Đồ thị hiện urgent tại Add notice còn main vẫn có M cột đầu cạnh api.txt.
+13.2/8
+I would refresh the tracking reference and compare the outgoing range with the local edits. The report lists Update notes and A notes, while the second status column marks api.txt. I would review that separate port change before deciding whether to include it in another commit.
+Tôi sẽ làm mới tham chiếu theo dõi rồi so khoảng sắp gửi với phần sửa cục bộ. Báo cáo liệt kê Update notes và A notes, còn cột trạng thái thứ hai đánh dấu api.txt. Tôi sẽ xem riêng bản sửa cổng trước khi quyết định có ghi nó vào commit khác không.
+13.3/1
+Preserve the detached guide before documenting the rescue process on main.;Confirm that HEAD is detached before switching away.;Identify Fix guide as the commit worth preserving.;Give the current commit a durable name while it is still open.;Return to main after creating rescue.;Write the three recovery procedures into RUNBOOK.md.;Select the new guide for the documentation change.;Record Document recovery on main separately from the saved fix.;The graph shows rescue at Fix guide and main at Document recovery.
+Giữ hướng dẫn tách rời trước khi ghi quy trình cứu hộ trên main.;Xác nhận HEAD tách rời trước khi chuyển đi.;Xác định Fix guide là commit cần giữ.;Đặt tên ổn định cho commit khi vẫn đang mở.;Về main sau khi tạo rescue.;Ghi ba quy trình cứu việc vào RUNBOOK.md.;Chọn tài liệu mới cho lần cập nhật hướng dẫn.;Ghi Document recovery trên main riêng với bản sửa đã lưu.;Đồ thị hiện rescue tại Fix guide và main tại Document recovery.

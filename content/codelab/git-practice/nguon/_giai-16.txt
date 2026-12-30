@@ -1,0 +1,75 @@
+16.1/1
+Stage db.example alone because it is the shared sample. Status lists build/ and db.local as untracked alongside it. Adding everything would include those private paths before any ignore rule exists.
+Chỉ chọn db.example vì đây là mẫu dùng chung. Trạng thái liệt kê build/ và db.local chưa theo dõi cạnh tệp đó. Chọn tất cả sẽ lấy cả đường dẫn riêng khi chưa có quy tắc bỏ qua.
+16.1/2
+Teo should copy db.example because it is tracked in the template commit. Rin’s listing shows db.example beside README but marks db.local with !!. The local settings were deliberately excluded.
+Teo nên chép db.example vì tệp được theo dõi trong commit mẫu. Danh sách của Rin hiện db.example cạnh README nhưng đánh dấu db.local bằng !!. Cấu hình riêng đã được chủ động loại ra.
+16.1/3
+Pull with --ff-only in b because Teo’s branch can advance directly to Template. His copy still shows README while the server log includes the new subject. Fetch alone would update a tracking reference without bringing the sample onto disk.
+Pull với --ff-only ở b vì nhánh Teo có thể tiến thẳng tới Template. Bản của bạn ấy vẫn hiện README trong khi log máy chủ đã có tiêu đề mới. Riêng fetch sẽ cập nhật tham chiếu theo dõi mà chưa đưa mẫu ra đĩa.
+16.1/4
+Share the sample and rule together while keeping local files private.;Ignore build/ and local settings before selecting files in a.;Stage only the rule and example so the private copy stays out.;Record Template before sending the change to the hub.;Push main from a so Teo can retrieve it.;Advance main in b to the shared version.;The list in b includes db.example and Rin still sees !! db.local.
+Gửi mẫu và quy tắc cùng nhau, giữ tệp riêng trên máy.;Bỏ qua build/ và cấu hình riêng trước khi chọn tệp ở a.;Chỉ chọn quy tắc và mẫu để loại bản riêng.;Ghi Template trước khi gửi đến kho chung.;Push main từ a để Teo lấy được.;Đưa main trong b tới bản chung.;Danh sách ở b có db.example và Rin vẫn thấy !! db.local.
+16.1/5
+Start the documentation on a current base rather than editing main directly.;Update main in b to include Template.;Create docs from that updated position.;Write the review reminder into b/notes.;Select notes in b so the new path is included.;Record Rules on docs alone.;Publish docs and establish its tracking link.;The status pairs docs with origin/docs and the hub lists both docs and main.
+Bắt đầu tài liệu trên gốc mới thay vì sửa thẳng main.;Cập nhật main trong b để có Template.;Tạo docs từ vị trí mới.;Ghi lời nhắc duyệt vào b/notes.;Chọn notes tại b để lấy đường dẫn mới.;Ghi Rules riêng trên docs.;Gửi docs và đặt liên kết theo dõi.;Trạng thái ghép docs với origin/docs và kho chung liệt kê docs cùng main.
+16.1/6
+Update the base before starting the new review branch.;Pull while b is still on main to bring in the sample.;Create review so the check stays separate from main.;Write ok to b/check on the new branch.;Stage the check before recording it.;Commit Check while review is active.;Publish review with tracking to make it visible to the team.;The status names origin/review and the hub lists review separately.
+Cập nhật gốc trước khi tạo nhánh review mới.;Pull khi b còn ở main để nhận tệp mẫu.;Tạo review để tách phép kiểm khỏi main.;Ghi ok vào b/check trên nhánh mới.;Chọn tệp kiểm tra trước khi ghi.;Commit Check khi review đang mở.;Gửi review kèm theo dõi để nhóm thấy được.;Trạng thái nêu origin/review còn kho chung liệt kê review riêng.
+16.2/1
+Menu is the only subject reachable from origin/main but absent from HEAD. The result prints 27f0d21 Menu because Start is shared. Book belongs to the local side and would appear with the range reversed.
+Menu là tiêu đề duy nhất đi tới được từ origin/main mà HEAD chưa có. Kết quả in 27f0d21 Menu vì Start dùng chung. Book thuộc phía cục bộ và sẽ hiện nếu đảo khoảng.
+16.2/2
+Both sides modified README because they rewrote the same first line. UU and the three index entries show that Git still needs a resolution. A double deletion would have a different status code.
+Hai bên đều sửa README vì cùng viết lại dòng đầu. UU và ba mục index cho thấy Git còn cần bản giải quyết. Xoá ở cả hai phía sẽ có mã trạng thái khác.
+16.2/3
+Stage README to replace its conflicting entries with the saved file. Git still showed UU after the editor saved it, and the check identifies README as unresolved. Committing first would fail because the index has not accepted the resolution.
+Chọn README để thay các mục xung đột bằng tệp đã lưu. Git vẫn báo UU sau khi trình soạn thảo lưu và phép kiểm nêu README còn xung đột. Commit trước sẽ thất bại vì index chưa nhận bản giải quyết.
+16.2/4
+Bring Teo’s menu into the book branch before sending it for review.;Merge the downloaded origin/main into feat/book in a to keep both files.;Publish the combined feature with tracking so Teo can find it.;Fetch in b after the branch reaches the hub.;The listing shows origin/feat/book in b and both menu and book in a.
+Đưa trình đơn của Teo vào nhánh sách trước khi gửi duyệt.;Nhập origin/main đã tải vào feat/book ở a để giữ cả hai tệp.;Gửi tính năng đã ghép kèm theo dõi để Teo tìm được.;Fetch trong b sau khi nhánh lên kho chung.;Danh sách hiện origin/feat/book ở b và cả menu lẫn book ở a.
+16.2/5
+Resolve the single conflicting line by keeping both links.;Write Book followed by Menu in a/README without the conflict markers.;Stage the saved result so Git replaces the conflicting versions.;Record Links to finish the merge after the resolution.;The file shows both lines and the final row contains two parent IDs.
+Giải quyết dòng xung đột bằng cách giữ hai liên kết.;Ghi Book rồi Menu trong a/README và bỏ dấu xung đột.;Chọn bản đã lưu để Git thay các bản cạnh tranh.;Ghi Links để hoàn tất merge sau khi giải quyết.;Tệp hiện cả hai dòng và dòng cuối có hai mã cha.
+16.2/6
+Finish the resolution before Teo retrieves the feature.;Accept the edited README in a because saving did not clear UU.;Record the merge as Links after replacing the conflicting entries.;Send feat/book with tracking so the hub contains the merge.;Refresh the references in b after publication.;Read the remote version without switching Teo’s checkout.;Teo sees Book and Menu and Rin’s status names origin/feat/book.
+Hoàn tất bản giải quyết trước khi Teo tải tính năng.;Chọn README đã sửa ở a vì chỉ lưu chưa xoá UU.;Ghi lần nhập với tên Links sau khi thay các mục xung đột.;Gửi feat/book kèm theo dõi để kho chung có commit nhập.;Làm mới tham chiếu ở b sau khi gửi.;Đọc bản xa mà không đổi checkout của Teo.;Teo thấy Book và Menu còn trạng thái của Rin nêu origin/feat/book.
+16.3/1
+Start fix from v1.0.0 because the tag identifies what the team submitted. The comparison lists menu as a later addition on main. Starting at main would include that unfinished preview.
+Tạo fix từ v1.0.0 vì tag chỉ bản nhóm đã nộp. Phép so liệt kê menu là phần thêm sau trên main. Tạo từ main sẽ kèm bản thử chưa hoàn tất ấy.
+16.3/2
+Only limit changed because the patch starts at the submitted tag. The path comparison prints limit alone. Menu belongs to the separate Preview commit on main.
+Chỉ limit đổi vì bản vá bắt đầu từ thẻ đã nộp. Phép so đường dẫn chỉ in limit. Menu thuộc commit Preview riêng trên main.
+16.3/3
+Use cherry-pick with -x to copy the single fix and retain its source ID. The log identifies Raise limit as the tip of fix. Omitting -x would apply the change but leave out the source line.
+Dùng cherry-pick với -x để chép riêng bản sửa và giữ mã nguồn gốc. Log xác định Raise limit là đầu fix. Bỏ -x vẫn áp dụng thay đổi nhưng thiếu dòng nguồn.
+16.3/4
+Build a corrected release without including the experimental menu.;Start fix at the submitted version before touching the limit.;Write 2 to the release copy in a/limit.;Stage that file so it is included in the correction.;Record Raise limit before placing the release tag.;Annotate the corrected snapshot as v1.0.1.;Send the new tag explicitly to the local hub.;The hub lists both tags and the new tree contains only limit with value 2.
+Tạo bản phát hành đã sửa mà không kèm trình đơn thử nghiệm.;Tạo fix tại bản đã nộp trước khi sửa giới hạn.;Ghi 2 vào bản phát hành trong a/limit.;Chọn tệp đó để đưa vào bản sửa.;Ghi Raise limit trước khi gắn thẻ.;Gắn tag chú thích v1.0.1 cho bản đã sửa.;Gửi riêng thẻ mới tới kho chung cục bộ.;Kho chung liệt kê hai thẻ và tree mới chỉ chứa limit bằng 2.
+16.3/5
+Carry the correction into the preview without losing its menu.;Copy the fix into a’s main with the original ID in the message.;Publish the corrected preview so Teo can update b.;Advance b to the shared tip without creating another commit.;The message includes the source ID and the final values are 2 and Beta.
+Đưa bản sửa vào bản thử mà vẫn giữ trình đơn.;Chép bản sửa sang main ở a kèm mã gốc trong lời nhắn.;Gửi bản thử đã chỉnh để Teo cập nhật b.;Đưa b tới đầu chung mà không tạo commit mới.;Lời nhắn chứa mã nguồn và hai giá trị cuối là 2 cùng Beta.
+16.3/6
+Give Teo a corrected tag he can inspect from b.;Create fix from v1.0.0 to exclude Preview.;Set the release limit to 2 in a.;Stage the corrected limit before committing it.;Record Raise limit so the new tag has a corrected target.;Create the annotated patch label at that commit.;Publish v1.0.1 before Teo tries to fetch it.;Fetch tags in b so the new name becomes available.;Read limit at the new tag without switching Teo’s branch.;The release listing names v1.0.1 and the file reads 2.
+Cho Teo thẻ đã sửa để bạn ấy xem từ b.;Tạo fix từ v1.0.0 để loại Preview.;Đặt giới hạn phát hành thành 2 ở a.;Chọn limit đã sửa trước khi commit.;Ghi Raise limit để thẻ mới có đích đã sửa.;Tạo nhãn vá chú thích tại commit đó.;Gửi v1.0.1 trước khi Teo tải.;Tải thẻ ở b để có tên mới.;Đọc limit ở thẻ mới mà không chuyển nhánh Teo.;Danh sách phát hành nêu v1.0.1 và tệp ghi 2.
+16.4/1
+Create recovered at HEAD@{1} because the reflog places Map just before the return to main. The file at that position reads Lake. Using HEAD alone would create a branch at Start.
+Tạo recovered tại HEAD@{1} vì reflog đặt Map ngay trước lần về main. Tệp ở vị trí đó ghi Lake. Dùng riêng HEAD sẽ tạo nhánh tại Start.
+16.4/2
+Amend with --reset-author and --no-edit because the commit is private and only its author needs correction. The old lookup shows test@vale.example and the hub still has Start. Plain amend would retain the original author.
+Amend với --reset-author và --no-edit vì commit còn riêng và chỉ cần sửa tác giả. Phép tra cũ hiện test@vale.example còn kho chung vẫn ở Start. Amend thường sẽ giữ tác giả cũ.
+16.4/3
+Each side is one commit ahead of the other because Map and Menu diverged at Start. Status says ahead 1 and behind 1, and the count prints 1 twice. Counting both changes as local would include Teo’s remote commit.
+Mỗi phía đi trước bên kia một commit vì Map và Menu rẽ từ Start. Trạng thái báo ahead 1 và behind 1, còn phép đếm in hai số 1. Tính cả hai là việc cục bộ sẽ lấy nhầm commit trên kho xa của Teo.
+16.4/4
+Recover the deleted branch through the local record before publishing it.;Read the last three movements to find Map before the switch.;Verify that the candidate’s map contains Lake.;Create recovered at that position without leaving main.;Publish the recovered branch so Teo can fetch it.;Refresh b’s tracking references after the push.;Teo reads Lake from the recovered branch and Rin remains on main.
+Cứu nhánh đã xoá qua nhật ký cục bộ trước khi gửi.;Đọc ba lần di chuyển cuối để tìm Map trước lần chuyển nhánh.;Xác nhận map của bản nghi ngờ chứa Lake.;Tạo recovered tại đó mà vẫn ở main.;Gửi nhánh đã cứu để Teo lấy được.;Làm mới tham chiếu theo dõi ở b sau lần push.;Teo đọc Lake từ nhánh đã cứu và Rin vẫn ở main.
+16.4/5
+Correct the private note before sharing it.;Set the new email in a first so Git has the intended identity.;Replace the unpublished commit with the configured author while keeping its subject.;Send the corrected main after the amendment.;Advance b to the corrected version.;The log in b pairs rin@vale.example with Note.
+Sửa ghi chú riêng trước khi gửi.;Đặt email mới ở a trước để Git có đúng danh tính.;Thay commit chưa gửi bằng bản dùng tác giả hiện tại và giữ tiêu đề.;Gửi main đã sửa sau amend.;Đưa b tới bản đã sửa.;Log ở b ghép rin@vale.example với Note.
+16.4/6
+Join the two changes before retrying the rejected publication.;Merge the downloaded Menu into a’s main to preserve both histories.;Publish the combined tip so the hub can advance normally.;Pull into b once the hub contains Map.;List b’s files after updating its checkout.;Both logs show the merge and b lists map and menu.
+Nối hai thay đổi trước khi thử gửi lại.;Nhập Menu đã tải vào main của a để giữ cả hai lịch sử.;Gửi đầu đã ghép để kho chung tiến bình thường.;Pull vào b khi kho chung đã có Map.;Liệt kê tệp ở b sau khi cập nhật checkout.;Cả hai log hiện lần nhập và b liệt kê map cùng menu.
+16.5/1
+Ship a minimal patch and carry its correction into the preview separately.;Create fix from the submitted v1.0.0 rather than the preview.;Set the release limit to 2.;Stage the changed file in a.;Record Raise limit before creating its tag.;Mark the corrected release as v1.0.1.;Publish that tag separately so its contents stay independent of main.;Return to main for the development correction.;Copy just the fix with its source hash.;Publish the updated main to the local hub.;Let Teo fast-forward b to the corrected preview.;Fetch the published release tags in b.;The tag contains only limit at 2, while Teo’s main still contains Beta and the message names the source commit.
+Gửi bản vá tối thiểu rồi chuyển riêng bản sửa sang bản thử.;Tạo fix từ v1.0.0 đã nộp thay vì bản thử.;Đặt giới hạn phát hành bằng 2.;Chọn tệp đã đổi trong a.;Ghi Raise limit trước khi tạo thẻ.;Đánh dấu bản phát hành đã sửa bằng v1.0.1.;Gửi riêng thẻ để nội dung độc lập với main.;Về main để sửa bản phát triển.;Chép riêng bản sửa kèm mã gốc.;Gửi main đã cập nhật tới kho chung cục bộ.;Để Teo tua thẳng b tới bản thử đã sửa.;Tải các thẻ phát hành đã gửi về b.;Thẻ chỉ có limit bằng 2 còn main của Teo vẫn có Beta và lời nhắn nêu commit nguồn.

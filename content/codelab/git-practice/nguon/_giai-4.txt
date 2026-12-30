@@ -1,0 +1,96 @@
+4.1/1
+Plain restore takes 81 from the index because its destination is the working file. The check prints port=81 after the operation. Expecting 80 would confuse the staged version with HEAD, and this command would overwrite the later 82.
+Restore thường lấy 81 từ index vì đích là tệp đang làm. Phép kiểm in port=81 sau thao tác. Đoán 80 là nhầm bản đã chọn với HEAD, còn lệnh này sẽ ghi đè lần sửa thành 82.
+4.1/2
+The staged option copies 80 from HEAD into the index while leaving 82 on disk. The space before M confirms that nothing is staged. Expecting 81 on disk would mean restoring the working file instead.
+Tuỳ chọn --staged chép 80 từ HEAD vào index và giữ 82 trên đĩa. Khoảng trắng trước M xác nhận vùng chờ không còn thay đổi. Nếu chờ số 81 trên đĩa thì bạn đang hình dung thao tác khôi phục bản làm việc.
+4.1/3
+Recover the missing index entry before asking Git to restore the disk file.;Inspect the selected deletion to confirm which line disappeared.;Retrieve api.txt from HEAD so the index again has a source for restoration.;Use that entry to recreate api.txt on disk.;Read the file directly to confirm the port survived.;The check shows main without pending edits and port=80.
+Khôi phục mục bị mất trong index trước khi lấy lại tệp trên đĩa.;Xem lần xoá đã chọn để xác định dòng nào biến mất.;Lấy api.txt từ HEAD để vùng chờ lại có nguồn khôi phục.;Dùng mục ấy tạo lại api.txt trên đĩa.;Đọc trực tiếp tệp để xác nhận cổng còn nguyên.;Phép kiểm hiện main không còn sửa đổi cùng port=80.
+4.1/4
+Undo the deletion in two stages without creating another commit.;Inspect the first status column to locate the staged deletion.;Review the patch to see the missing port setting.;Read the committed file first to verify the source is intact.;Restore the index entry so the next command can find api.txt.;Recreate the working file from that recovered entry.;The result reads port=80 and still ends at Set port with no status entries.
+Huỷ lần xoá qua hai bước mà không tạo commit mới.;Xem cột trạng thái đầu để tìm lần xoá đã chọn.;Đọc patch để thấy cấu hình cổng bị mất.;Xem tệp đã ghi để chắc nguồn còn nguyên.;Khôi phục mục vùng chờ để lệnh sau tìm được api.txt.;Tạo lại tệp trên đĩa từ mục vừa cứu.;Kết quả hiện port=80 và vẫn dừng ở Set port với trạng thái trống.
+4.1/5
+Create and switch to fix/ping at the current tip so Add ping has a second name. The graph shows HEAD on fix/ping at c904b2d. Creating a branch without switching would leave main active and prevent the planned move of its pointer.
+Tạo và chuyển sang fix/ping ở đầu hiện tại để Add ping có thêm tên. Đồ thị hiện HEAD ở fix/ping tại c904b2d. Chỉ tạo nhánh mà chưa chuyển thì main vẫn đang mở và Git sẽ chặn thao tác dời con trỏ đó.
+4.1/6
+Copy api.txt to backup first because restore will replace the disk experiment. The check shows 91 in backup and 80 in the restored file. A plain diff can reveal the edit but does not preserve a separate copy for later use.
+Chép api.txt sang backup trước vì restore sẽ thay bản thử trên đĩa. Phép kiểm hiện 91 trong backup và 80 ở tệp đã khôi phục. Diff thường cho thấy phần sửa nhưng không giữ bản sao riêng để dùng lại.
+4.1/7
+I would restore only the index from HEAD to preserve the latest disk edit. The two diffs put 81 between the committed 80 and the working value 82. After unstaging, the staged comparison is empty and the ordinary diff shows 80 becoming 82.
+Tôi sẽ chỉ khôi phục index từ HEAD để giữ lần sửa mới nhất trên đĩa. Hai diff cho thấy 81 nằm giữa bản đã ghi 80 và giá trị đang sửa 82. Sau khi bỏ chọn, diff vùng chờ trống còn diff thường hiện 80 đổi thành 82.
+4.2/1
+A soft reset moves HEAD to the parent but leaves the staged copy intact. The readings show 80 at the tip and 90 in both other copies, with M in the first column. Mixed reset would also replace the index with 80.
+Reset soft dời HEAD về cha nhưng giữ bản đã chọn. Kết quả hiện 80 ở đầu nhánh và 90 trong hai bản còn lại, với chữ M ở cột đầu. Reset mixed sẽ thay cả index bằng 80.
+4.2/2
+Git defaults to mixed reset when the target is a commit, so HEAD and the index both return to 80. The disk still holds 90, matching the M in the second column. Soft reset would have kept 90 staged.
+Git mặc định dùng reset mixed khi đích là commit nên HEAD và index cùng về 80. Đĩa vẫn giữ 90, khớp chữ M ở cột thứ hai. Reset soft sẽ giữ 90 trong vùng chờ.
+4.2/3
+Replace the private port commit while retaining an easy route to the original.;Identify Move port and its parent before moving the tip.;Keep the old commit reachable through saved.;Move back to Set port while leaving 90 staged for reuse.;Record the retained patch under Tune API.;The graph shows two tips with a shared parent and saved still names Move port.
+Thay commit cổng riêng và giữ đường về bản gốc.;Xác định Move port và cha của nó trước khi dời đầu.;Giữ đường tới commit cũ qua saved.;Lùi về Set port nhưng để 90 trong vùng chờ cho lần ghi tiếp.;Ghi patch đã giữ dưới tên Tune API.;Đồ thị hiện hai đầu chung cha và saved vẫn chỉ Move port.
+4.2/4
+Separate the two changes by clearing the selection while keeping the files.;Confirm a clean checkout before moving the private tip.;Find the combined commit and its parent in history.;Preserve the combined version as saved before the reset.;Return the index to the parent while retaining the edits on disk.;Select only api.txt so the first change is isolated.;Record the port change before staging the guide.;Select the new guide after the port is safely recorded.;Commit the documentation separately.;The log lists guide under Add guide and api.txt under Move port.
+Tách hai thay đổi bằng cách bỏ chọn mà vẫn giữ tệp.;Xác nhận checkout sạch trước khi dời đầu riêng.;Tìm commit gộp và cha trong lịch sử.;Giữ bản gộp dưới tên saved trước khi reset.;Đưa index về bản cha và giữ phần sửa trên đĩa.;Chỉ chọn api.txt để tách thay đổi đầu.;Ghi lần đổi cổng trước khi chọn hướng dẫn.;Chọn guide mới sau khi đã ghi cổng.;Commit tài liệu riêng.;Log liệt kê guide dưới Add guide và api.txt dưới Move port.
+4.2/5
+Restore only the index entry to unstage the port without moving HEAD. The three values are 80, 80 and 90, confirming that the edit survived on disk. Plain restore would write to the disk file instead and keep the selection.
+Chỉ khôi phục mục index để bỏ chọn cổng mà không dời HEAD. Ba giá trị là 80, 80 và 90, xác nhận bản sửa vẫn còn trên đĩa. Restore thường sẽ ghi vào tệp trên đĩa và giữ nguyên lựa chọn.
+4.2/6
+I would save Move port first because it is the private tip I may need again. A soft reset retains the combined patch in the index, whereas mixed resets the selection and preserves the disk edits. For splitting the work I would choose mixed so I can stage each file separately.
+Tôi sẽ giữ Move port trước vì có thể cần lại đầu nhánh riêng ấy. Reset soft giữ patch gộp trong index, còn mixed bỏ chọn và giữ sửa đổi trên đĩa. Muốn tách việc tôi chọn mixed để có thể chọn từng tệp riêng.
+4.3/1
+Revert creates a correction after Raise port, preserving the history teammates already have. The new subject is Revert "Raise port" and the port returns to 80. Resetting the local tip would not create a correction that others can pull.
+Revert tạo bản sửa sau Raise port và bảo toàn lịch sử đồng đội đã có. Tiêu đề mới là Revert "Raise port" và cổng về 80. Reset đầu cục bộ sẽ không tạo bản sửa để người khác kéo về.
+4.3/2
+There are three commits because revert appends an inverse change. The output lists the revert, Raise port and Set port, then prints port=80. Counting only two would assume the faulty commit had vanished.
+Có ba commit vì revert thêm thay đổi ngược. Kết quả liệt kê lần đảo, Raise port và Set port rồi in port=80. Đếm hai commit là giả định bản lỗi đã biến mất.
+4.3/3
+Publish a new correction once you know it restores the original setting.;Inspect the change to 90 so the intended reversal is clear.;Reverse Raise port without replacing the shared snapshot.;Read the restored value from the new commit before sending it.;Publish the correction to the local hub after checking the file.;The server log places Revert "Raise port" above the original change.
+Gửi bản sửa mới khi đã biết nó khôi phục đúng cấu hình gốc.;Xem lần đổi sang 90 để xác định việc cần đảo.;Đảo Raise port mà không thay bản chụp chung.;Đọc giá trị đã khôi phục từ commit mới trước khi gửi.;Gửi bản sửa lên kho cục bộ sau khi kiểm tra tệp.;Log máy chủ đặt Revert "Raise port" trên thay đổi ban đầu.
+4.3/4
+Undo the feature by comparing the merge with the old main.;Follow the graph to identify the two histories joined by Join rate.;Read the ordered parent IDs to confirm that Set zone came first.;Use the first parent as the baseline so the reversal keeps zone.;The new revert sits above Join rate and the file list still contains zone.
+Đảo phần tính năng bằng cách so lần nhập với main cũ.;Theo đồ thị để tìm hai lịch sử Join rate đã nối.;Đọc thứ tự mã cha để xác nhận Set zone đứng trước.;Dùng cha thứ nhất làm mốc để lần đảo giữ zone.;Commit hoàn tác mới đứng trên Join rate và danh sách tệp vẫn có zone.
+4.3/5
+The feature tip is already an ancestor because the revert changed files while preserving the merge. Git says Already up to date and the list still lacks limit. Merging the same tip again cannot restore content that a later commit removed.
+Đầu tính năng đã là tổ tiên vì revert đổi tệp nhưng giữ lịch sử nhập. Git báo Already up to date và danh sách vẫn thiếu limit. Nhập lại cùng đầu nhánh không thể khôi phục nội dung commit sau đã gỡ.
+4.3/6
+I would keep Raise port in history because both logs already show it. I would revert the change, verify the old setting of 80 and publish the correction after review. That lets teammates pull normally without reconciling a rewritten branch.
+Tôi sẽ giữ Raise port trong lịch sử vì cả hai log đã có nó. Tôi sẽ revert thay đổi, xác nhận cổng cũ 80 rồi gửi bản sửa sau khi duyệt. Như vậy đồng đội kéo bình thường mà không phải xử lý nhánh viết lại.
+4.4/1
+HEAD@{1} identifies Fix cache because the last movement was the switch back to main. Reading patch there prints ok. HEAD@{0} instead describes the current checkout after the switch.
+HEAD@{1} chỉ Fix cache vì lần di chuyển cuối là chuyển về main. Đọc patch ở đó in ok. HEAD@{0} mô tả bản đang mở sau lần chuyển.
+4.4/2
+The change moves to HEAD@{2} because switching to inspect adds a new reflog entry. The log now lists that switch, the return to main and then Fix cache. The old selector HEAD@{1} now points to the return to main.
+Bản sửa chuyển thành HEAD@{2} vì chuyển sang inspect thêm một mục reflog. Nhật ký giờ liệt kê lần chuyển đó, lần về main rồi Fix cache. Cách chọn cũ HEAD@{1} giờ chỉ lần về main.
+4.4/3
+Locate the lost commit and name it before switching again.;Read the recent HEAD movements to locate Fix cache just before the return to main.;Create rescue at that position before the selector changes.;Open rescue now that the commit has a stable name.;Read patch from the recovered checkout to verify its contents.;The graph places HEAD and rescue at Fix cache rather than Set port.
+Tìm commit bị mất rồi đặt tên trước khi chuyển lần nữa.;Xem các lần dời HEAD để tìm Fix cache ngay trước lần về main.;Tạo rescue tại đó trước khi số thứ tự đổi.;Mở rescue khi commit đã có tên ổn định.;Đọc patch từ bản mở đã cứu để xác minh nội dung.;Đồ thị đặt HEAD và rescue tại Fix cache thay vì Set port.
+4.4/4
+Recover the branch name while keeping main open.;Locate Fix cache in the local reflog before any further checkout.;Read patch directly from the candidate to verify the contents.;Create rescue at the verified position without switching away.;The graph places rescue at Fix cache, shows ok and keeps HEAD on main.
+Cứu tên nhánh trong khi vẫn mở main.;Tìm Fix cache trong reflog cục bộ trước khi chuyển nhánh lần nữa.;Đọc patch trực tiếp từ bản nghi ngờ để xác minh nội dung.;Tạo rescue tại vị trí vừa kiểm tra mà không chuyển nhánh.;Đồ thị đặt rescue ở Fix cache, hiện ok và giữ HEAD trên main.
+4.4/5
+Search the original clone because its reflog records the switch away from fix. The local entry lets you read ok from patch. A teammate’s clone cannot supply that checkout record just because it shares the original main history.
+Tìm ở bản sao ban đầu vì reflog tại đó ghi lần rời fix. Mục cục bộ giúp đọc ok từ patch. Bản sao của đồng đội không tự có nhật ký chuyển nhánh đó chỉ vì cùng lịch sử main ban đầu.
+4.4/6
+I would inspect the original reflog and verify patch at the entry labelled Fix cache. The listing places it just below the last switch, so I can create rescue there without opening it. Switching immediately could change both the current files and the numbered selector.
+Tôi sẽ xem reflog gốc và kiểm tra patch ở mục Fix cache. Danh sách đặt mục đó ngay dưới lần chuyển cuối nên tôi có thể tạo rescue ở đó mà chưa mở nhánh. Chuyển ngay có thể đổi cả tệp hiện tại lẫn số thứ tự mục.
+4.5/1
+Use stash push with -u because probe is new and untracked. The saved entry names port work and the check includes both api.txt and probe. Plain stash would leave probe on disk during the interruption.
+Dùng stash push với -u vì probe là tệp mới chưa theo dõi. Mục đã cất mang tên port work và phép kiểm có cả api.txt cùng probe. Stash thường sẽ để probe lại trên đĩa khi tạm dừng.
+4.5/2
+The result is MM because restoring with --index recreates both edit layers. The readings show 81 staged and 82 on disk, plus ?? probe. Restoring only the working copy would lose the original staging distinction.
+Kết quả là MM vì khôi phục với --index dựng lại hai lớp sửa đổi. Các dòng đọc hiện 81 đã chọn và 82 trên đĩa cùng ?? probe. Chỉ lấy bản làm việc sẽ mất phân biệt phần đã chọn ban đầu.
+4.5/3
+Keep the saved entry as a fallback after restoring the work.;Save both port edits and include the untracked probe under port work.;Confirm the entry name before choosing what to restore.;Recover the original index and disk versions without dropping the entry.;Read status after applying to check both layers.;MM api.txt and ?? probe reappear while port work remains listed.
+Giữ mục đã cất làm dự phòng sau khi lấy lại bài.;Cất hai lần sửa cổng cùng probe chưa theo dõi dưới tên port work.;Xác nhận tên mục trước khi quyết định lấy lại bản nào.;Lấy lại index và bản trên đĩa mà chưa bỏ mục đã cất.;Xem trạng thái sau khi áp dụng để kiểm tra cả hai lớp.;MM api.txt và ?? probe trở lại trong khi port work vẫn còn trong danh sách.
+4.5/4
+Isolate the urgent notice from the unfinished port experiment.;Save both versions and probe before touching the notice.;Check that the workspace is clear so the next commit stays focused.;Write urgent to the new notice file.;Select just notice while the other edits are safely stored.;Record Add notice before recovering the draft.;Restore the staged split and drop the entry after success.;The log starts with Add notice, MM returns and the stash list is empty.
+Tách thông báo gấp khỏi lần thử cổng dang dở.;Cất hai bản cùng probe trước khi động tới thông báo.;Kiểm tra bản làm việc sạch để commit sau chỉ chứa thông báo.;Ghi urgent vào tệp notice mới.;Chỉ chọn notice khi phần sửa khác đã được cất.;Ghi Add notice trước khi lấy lại bản nháp.;Khôi phục phần đã chọn như cũ rồi bỏ mục khi thành công.;Log bắt đầu bằng Add notice, MM trở lại và danh sách stash trống.
+4.5/5
+Resolve and verify api.txt before dropping the stash because pop stopped at a conflict. The markers show 90 from the updated branch and 81 from the saved work, and port work is still listed. Dropping it immediately would remove a fallback before you know the resolution is correct.
+Giải quyết và kiểm tra api.txt trước khi bỏ stash vì pop dừng ở xung đột. Dấu phân cách hiện 90 từ nhánh mới và 81 từ phần đã cất, còn port work vẫn trong danh sách. Bỏ ngay sẽ mất đường lui khi chưa biết bản giải quyết đúng chưa.
+4.5/6
+I would save the unfinished work with -u because the two question marks identify probe as untracked. MM means I also need to preserve the staging split, so I would restore with --index. I would check both values before removing the saved entry.
+Tôi sẽ cất việc với -u vì hai dấu hỏi cho biết probe chưa theo dõi. MM nghĩa là tôi còn cần giữ ranh giới phần đã chọn nên sẽ khôi phục với --index. Tôi sẽ kiểm tra cả hai giá trị trước khi bỏ mục đã cất.
+4.6/1
+Keep reset experiments on drill and correct the shared change through a new commit.;Write the six cases to UNDO.md so teammates can distinguish private and shared actions.;Create drill to isolate the experiment from main.;Check the branch before changing its tip.;Inspect the last two subjects to identify the change to preserve.;Save the original tip before resetting it.;Move back one commit while keeping the port change staged.;Check the short status after both resets to see M move from the first column to the second.;Reset the index to the current HEAD while preserving the edit on disk.;Read recent positions to find the original tip after both resets.;Name that position rescue before other operations change its number.;Select api.txt alone to avoid recording the report.;Record Reapply on drill while still on the trial branch.;Return to main so the public correction targets the right history.;Reverse the published port change without rewriting shared history.;Send the new correction to the local hub after reverting.;The report marks private resets unsafe on shared branches and the hub log shows the revert.
+Giữ thử nghiệm reset trên drill và sửa lỗi chung bằng commit mới.;Ghi sáu trường hợp vào UNDO.md để nhóm phân biệt việc riêng với việc chung.;Tạo drill để tách lần thử khỏi main.;Kiểm tra nhánh trước khi dời đầu.;Xem hai tiêu đề cuối để tìm thay đổi cần giữ.;Lưu đầu cũ trước khi reset.;Lùi một commit và giữ lần sửa cổng trong vùng chờ.;Xem trạng thái ngắn sau cả hai lần reset để thấy M chuyển từ cột đầu sang cột hai.;Đưa index về HEAD hiện tại và giữ bản sửa trên đĩa.;Xem các vị trí gần đây để tìm đầu cũ sau hai lần reset.;Đặt tên rescue cho vị trí đó trước khi số thứ tự đổi.;Chỉ chọn api.txt để tránh ghi báo cáo vào lịch sử.;Ghi Reapply on drill khi còn ở nhánh thử.;Về main để sửa đúng lịch sử chung.;Đảo thay đổi cổng đã gửi mà không viết lại lịch sử.;Gửi bản sửa tới kho chung cục bộ sau khi revert.;Báo cáo đánh dấu reset riêng không an toàn trên nhánh chung và log kho chung hiện lần hoàn tác.

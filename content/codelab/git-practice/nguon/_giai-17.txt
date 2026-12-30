@@ -1,0 +1,45 @@
+17.1/1
+Verify the installed tool and then identify the correct clone.;Check the Git version in the terminal you just opened.;Enter Code/harbor inside the lab before inspecting status.;Read the current branch from that directory.;The root path ends with Code/harbor.
+Kiểm tra công cụ đã cài rồi xác định đúng bản sao.;Xem phiên bản Git trong terminal vừa mở.;Vào Code/harbor trong kho mẫu trước khi xem trạng thái.;Đọc nhánh hiện tại từ thư mục đó.;Đường dẫn gốc kết thúc bằng Code/harbor.
+17.2/1
+Set defaults in the lab’s isolated global configuration.;Save Teo Lume as the name for future commits.;Set the associated email before creating any new history.;Choose input to normalize CRLF on addition while leaving LF on checkout.;The three lines show Teo Lume, teo@lume.example and core.autocrlf=input.
+Đặt mặc định trong cấu hình toàn cục riêng của kho mẫu.;Lưu Teo Lume làm tên dùng cho commit sau.;Đặt email tương ứng trước khi tạo lịch sử mới.;Chọn input để chuẩn hoá CRLF khi thêm và giữ LF khi checkout.;Ba dòng hiện Teo Lume, teo@lume.example và core.autocrlf=input.
+17.2/2
+Use --show-origin because Rin needs the source of the effective value. The lookup shows false from .git/config while the global check returns true. Reading only the global value would hide the repository override.
+Dùng --show-origin vì Rin cần nguồn của giá trị đang dùng. Phép tra hiện false từ .git/config còn kiểm tra toàn cục trả true. Chỉ đọc giá trị toàn cục sẽ che phần ghi đè cấp kho.
+17.3/1
+The rejected account is lio-old because the recorded denial names it after denied to. Vale appears before the repository name as its owner. The local email in the comparison identifies a commit author rather than the account used to push.
+Tài khoản bị từ chối là lio-old vì log ghi tên đó sau denied to. Vale đứng trước tên kho với vai trò chủ kho. Email cục bộ trong phép đối chiếu xác định tác giả commit chứ không xác định tài khoản dùng để push.
+17.4/1
+Share a safe template while excluding machine-specific files.;Write rules for build, distribution files, private preferences and db.properties before selecting anything.;Put the example mode in a separate template that the rules allow.;Select only the rule and sample for the shared snapshot.;Record Template once both files are ready.;The list includes db.properties.example while the private file and generated paths have !! markers.
+Chia sẻ mẫu an toàn và loại tệp riêng của máy.;Ghi quy tắc cho build, sản phẩm phân phối, tuỳ chọn riêng và db.properties trước khi chọn tệp.;Ghi chế độ mẫu trong tệp riêng được phép theo dõi.;Chỉ chọn quy tắc và mẫu cho bản chụp chung.;Ghi Template khi cả hai tệp đã sẵn sàng.;Danh sách có db.properties.example còn tệp riêng và đường dẫn sinh tự động có dấu !!.
+17.5/1
+Accept the invitation on the invited account because Rin has already verified the URL and login. The recorded message says Repository not found while the invitation is pending. Changing the commit email would not grant access.
+Nhận lời mời bằng tài khoản được mời vì Rin đã kiểm tra URL và tài khoản. Log ghi Repository not found khi lời mời vẫn chờ. Đổi email commit không cấp quyền truy cập.
+17.6/1
+Get a separate copy with history rather than relying on the extracted archive.;Clone hub.git into harbor to retrieve its commits and configure origin.;Inspect status in harbor to avoid reading the outer lab.;The remote listing names hub.git and the latest subject is Set port.
+Lấy bản sao riêng có lịch sử thay vì dựa vào thư mục giải nén.;Clone hub.git vào harbor để lấy commit và đặt origin.;Xem trạng thái trong harbor để tránh đọc kho ngoài.;Danh sách remote nêu hub.git và tiêu đề mới nhất là Set port.
+17.6/2
+Enter the new clone before asking it about the remote and history.;Create harbor from the local hub so the directory exists.;Enter harbor to make it the working directory for the following checks.;Read its origin URL before checking the history.;Inspect the latest commit inside the new repository.;Status shows main tracking origin/main in the clone.
+Vào bản sao mới trước khi hỏi kho xa và lịch sử.;Tạo harbor từ kho chung cục bộ để có thư mục đích.;Vào harbor để các phép kiểm sau chạy tại đây.;Đọc URL origin trước khi xem lịch sử.;Xem commit mới nhất trong kho vừa tạo.;Trạng thái hiện main theo dõi origin/main ở bản sao.
+17.7/1
+Push nt-34-dang-nhap with -u because the recorded message says it has no upstream branch. The branch listing shows no tracking label beside that name. Naming the branch without -u would not explicitly set tracking.
+Push nt-34-dang-nhap với -u vì log báo chưa có nhánh theo dõi. Danh sách nhánh thiếu nhãn theo dõi cạnh tên đó. Chỉ nêu tên nhánh mà thiếu -u chưa yêu cầu đặt theo dõi.
+17.7/2
+Keep the card’s work on a separate branch and publish it with tracking.;Create nt-34-dang-nhap before editing so main remains unchanged.;Write Draft to the new login file.;Stage login because the path is new.;Record the card key in the commit subject.;Send the feature and set its tracking partner on the first push.;The listing pairs nt-34-dang-nhap with the same name under origin.
+Giữ việc của thẻ trên nhánh riêng rồi gửi kèm theo dõi.;Tạo nt-34-dang-nhap trước khi sửa để main giữ nguyên.;Ghi Draft vào tệp login mới.;Chọn login vì đường dẫn này mới.;Ghi mã thẻ trong tiêu đề commit.;Gửi tính năng và đặt nhánh theo dõi trong lần push đầu.;Danh sách ghép nt-34-dang-nhap với tên tương ứng dưới origin.
+17.8/1
+Bring the menu onto Teo’s disk before refreshing the editor.;Advance b’s clean main to the hub version without a merge commit.;Check that Teo’s main is clean after updating.;The status names origin/main and b/menu now reads Home.
+Đưa trình đơn về máy Teo trước khi làm mới trình soạn thảo.;Đưa main sạch ở b tới bản chung mà không tạo commit nhập.;Kiểm tra main của Teo sạch sau cập nhật.;Trạng thái nêu origin/main còn b/menu giờ ghi Home.
+17.8/2
+Update local main first and then integrate it into the draft.;Open main in b so the pull targets the correct branch.;Bring in the menu from the shared repository by fast-forwarding.;Return to nt-40-trang-chu before integrating main.;Merge the updated main into the draft to preserve both lines of work.;The final status names nt-40-trang-chu and the file list contains home and menu.
+Cập nhật main cục bộ trước rồi nhập vào bản nháp.;Mở main trong b để pull nhắm đúng nhánh.;Nhận trình đơn từ kho chung bằng tua thẳng.;Về nt-40-trang-chu trước khi nhập main.;Nhập main đã cập nhật vào bản nháp để giữ cả hai phần việc.;Trạng thái cuối nêu nt-40-trang-chu và danh sách có home cùng menu.
+17.9/1
+Rename the existing branch while preserving its history.;Confirm that master is the current branch before renaming it.;Give the active branch the name main rather than creating a second one.;The final branch lookup prints main.
+Đổi tên nhánh hiện có và giữ lịch sử.;Xác nhận master là nhánh hiện tại trước khi đổi.;Đặt tên main cho nhánh đang mở thay vì tạo nhánh thứ hai.;Lần tra nhánh cuối in main.
+17.10/1
+The merge message carries the card key in nt-21-trang-chu. The recorded log matches that lowercase spelling as well as NT-21 in the regular subject. The pull request number is 2, so it cannot account for the match.
+Lời nhắn merge chứa mã thẻ trong tên nt-21-trang-chu. Log ghi sẵn khớp cách viết thường ấy lẫn NT-21 trong tiêu đề thường. Số đề xuất là 2 nên không giải thích được lần khớp.
+17.11/1
+Verify the complete route from Rin’s file to Teo’s checkout.;Write Demo into the new plan file in a.;Stage plan in a so it can travel in the next commit.;Record Plan on Rin’s main.;Publish that commit to the local hub before Teo pulls.;Update main in b directly to the published tip.;Both status lines are clean and the hub shows Plan while Teo reads Demo.
+Kiểm tra đường đi từ tệp của Rin tới checkout của Teo.;Ghi Demo vào tệp plan mới trong a.;Chọn plan trong a để tệp đi cùng commit sau.;Ghi Plan trên main của Rin.;Gửi commit tới kho chung trước khi Teo pull.;Cập nhật main trong b thẳng tới đầu vừa gửi.;Hai dòng trạng thái đều sạch, kho chung hiện Plan còn Teo đọc Demo.

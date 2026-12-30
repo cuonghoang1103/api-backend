@@ -1,0 +1,75 @@
+5.1/1
+Fetch origin updates the tracking name without integrating the change. The graph puts origin/main at Set zone and HEAD at Set port, with behind 1 in status. Pull would also attempt to update main.
+Fetch origin cập nhật tên theo dõi mà chưa nhập thay đổi. Đồ thị đặt origin/main ở Set zone và HEAD ở Set port, trạng thái báo behind 1. Pull còn thử cập nhật main.
+5.1/2
+Only origin/main among the listed branches gets Set zone because fetch refreshes tracking references. The graph shows main still at Set port and status reports one commit behind. Expecting both branches to advance overlooks the separate integration step.
+Trong các nhánh được hỏi, chỉ origin/main nhận Set zone vì fetch làm mới tham chiếu theo dõi. Đồ thị hiện main vẫn ở Set port và trạng thái báo chậm một commit. Đoán cả hai cùng tiến sẽ bỏ qua bước nhập nhánh riêng.
+5.1/3
+Inspect the incoming change before letting it update main.;Download the new server position so the comparison uses current information.;Read the range while it still contains Set zone.;Advance main only if it can reach the new tip directly.;Read zone from the resulting commit to check its contents.;The graph puts main and origin/main together at Set zone and the file reads east.
+Xem thay đổi sắp nhận trước khi cập nhật main.;Tải vị trí mới của máy chủ để phép so dùng thông tin hiện tại.;Đọc khoảng khi nó còn chứa Set zone.;Chỉ dời main nếu có thể tiến thẳng tới đầu mới.;Đọc zone từ commit kết quả để kiểm tra nội dung.;Đồ thị đặt main và origin/main cùng ở Set zone còn tệp ghi east.
+5.1/4
+Preserve the incoming list before the two pointers coincide.;Refresh origin/main so the report includes the server’s latest commit.;Save the short ID and subject in review before integration empties the range.;Move main to the downloaded tip without creating a merge commit.;The report contains 5c2bac0 Set zone and status marks review with two question marks.
+Giữ danh sách sắp nhận trước khi hai con trỏ trùng nhau.;Làm mới origin/main để báo cáo có commit mới nhất trên máy chủ.;Lưu mã ngắn và tiêu đề vào review trước khi nhập làm trống khoảng.;Dời main tới đầu vừa tải mà không tạo commit nhập.;Báo cáo chứa 5c2bac0 Set zone và trạng thái đánh dấu review bằng hai dấu hỏi.
+5.1/5
+The fast-forward-only option rejects the update because both sides advanced independently. Git reports diverging branches and cannot advance main directly. A plain merge could join the two files by creating the very commit the team wants to avoid.
+Tuỳ chọn chỉ fast-forward từ chối vì cả hai phía có commit riêng. Git báo hai nhánh phân kỳ và không thể dời thẳng main. Merge thường có thể ghép hai tệp bằng chính commit nhóm muốn tránh tạo.
+5.1/6
+Status compares main with the last known origin/main on this machine. The server log already shows Set zone even though the local status looks current. I would fetch and inspect the incoming range before choosing how to integrate it.
+Status so main với origin/main mới nhất máy này biết. Log máy chủ đã hiện Set zone dù trạng thái cục bộ có vẻ cập nhật. Tôi sẽ fetch rồi xem khoảng sắp nhận trước khi chọn cách nhập.
+5.2/1
+The store helper persists credentials in plain text if Git saves them later. The lookup prints store alongside the local destination hub.git. In-memory storage would require cache, and this exercise uses no actual credentials.
+Trình hỗ trợ store lưu thông tin truy cập dạng văn bản rõ nếu Git lưu chúng sau đó. Phép tra in store cùng đích cục bộ hub.git. Muốn giữ trong bộ nhớ cần cache, còn bài này không dùng thông tin truy cập thật.
+5.2/2
+Git saves cache --timeout=300 as the local helper value because the quoted text is one setting. The lookup prints that entire string. The previous store setting is replaced and the timeout is 300 seconds rather than 30.
+Git lưu cache --timeout=300 làm giá trị trình hỗ trợ cục bộ vì chuỗi trong ngoặc là một cấu hình. Phép tra in nguyên chuỗi ấy. Giá trị store cũ được thay thế và thời hạn là 300 giây chứ không phải 30.
+5.2/3
+Change the credential helper independently of the repository destination.;Read the current store setting before replacing it.;Choose cache with a 300-second timeout for this repository.;List the local values again to verify the exact option.;Inspect origin separately to confirm its destination stayed intact.;The first line reads cache --timeout=300 and the second reads hub.git.
+Đổi trình hỗ trợ xác thực riêng với đích kho.;Đọc cấu hình store trước khi thay thế.;Chọn cache với thời hạn 300 giây cho kho này.;Liệt kê lại giá trị cục bộ để xác minh đúng tuỳ chọn.;Xem riêng origin để chắc đích vẫn giữ nguyên.;Dòng đầu ghi cache --timeout=300 và dòng thứ hai ghi hub.git.
+5.2/4
+Remove the local helper without touching the remote configuration.;Verify that the local override is store before removing it.;Unset just that key so the URL and branch configuration remain available.;The result retains remote.origin.url=hub.git and main tracking origin/main without a local helper line.
+Gỡ trình hỗ trợ cục bộ mà giữ cấu hình kho xa.;Xác nhận giá trị ghi đè là store trước khi gỡ.;Bỏ riêng khoá ấy để URL và cấu hình nhánh vẫn còn.;Kết quả giữ remote.origin.url=hub.git và main theo dõi origin/main mà không có dòng trình hỗ trợ cục bộ.
+5.2/5
+Revoke the exposed token first because anyone with the screenshot may still use it. The current URL shows only hub.git, so it cannot tell you whether the old token remains valid. Renaming the remote would only change a local nickname.
+Thu hồi token bị lộ trước vì người có ảnh chụp vẫn có thể dùng nó. URL hiện chỉ ghi hub.git nên không cho biết token cũ còn hiệu lực không. Đổi tên remote chỉ thay bí danh trên máy.
+5.2/6
+I would ask which remote and branch the developer targeted and request the error with sensitive details removed. The URL identifies hub.git here, but reading a project does not establish write access. I would check account permissions and branch rules before changing any credential setting.
+Tôi sẽ hỏi bạn ấy nhắm remote và nhánh nào rồi xin thông báo lỗi đã bỏ dữ liệu nhạy cảm. URL ở đây xác định hub.git nhưng đọc được dự án chưa chứng minh có quyền ghi. Tôi sẽ kiểm tra quyền tài khoản và quy tắc nhánh trước khi đổi cấu hình xác thực.
+5.3/1
+The push needs -u because rate has no tracking partner yet. The resulting listing pairs rate with origin/rate at Add limit. Naming rate without -u would publish it but would not explicitly request tracking.
+Lần push cần -u vì rate chưa có nhánh theo dõi. Danh sách kết quả ghép rate với origin/rate tại Add limit. Chỉ nêu rate mà thiếu -u vẫn gửi được nhánh nhưng chưa yêu cầu đặt theo dõi.
+5.3/2
+The server receives rate because the push selects that branch explicitly. The remote listing contains main and rate but no v1. Creating a tag on a commit does not make a normal branch push publish that tag.
+Máy chủ nhận rate vì lệnh push chọn rõ nhánh đó. Danh sách kho xa chứa main và rate nhưng thiếu v1. Gắn tag lên commit không khiến lần đẩy nhánh thường gửi luôn thẻ ấy.
+5.3/3
+Publish the feature and its release name as separate references.;Send rate first and request tracking for future updates.;Attach a release message to the current feature tip.;Send v1 explicitly because the first push selected the branch alone.;Query the server after publication so the new tag can appear.;Look for origin/rate in the branch list and both v1 entries in the tag listing.
+Gửi tính năng và tên bản phát hành thành hai tham chiếu riêng.;Gửi rate trước và yêu cầu theo dõi cho lần cập nhật sau.;Gắn lời nhắn phát hành vào đầu tính năng hiện tại.;Gửi riêng v1 vì lần push đầu chỉ chọn nhánh.;Tra máy chủ sau khi gửi để thấy thẻ mới.;Tìm origin/rate trong danh sách nhánh và hai mục v1 trong danh sách thẻ.
+5.3/4
+Join the two histories locally before trying the push again.;Observe the rejected update and inspect the local state without discarding Add limit.;Fetch Set zone to refresh the stale tracking reference.;Read the incoming range before it becomes part of main.;Join both sides in Integrate zone so the server tip becomes an ancestor.;Retry the ordinary push now that both changes are present.;The server log places Integrate zone above Add limit and Set zone.
+Nối hai lịch sử trên máy trước khi thử đẩy lại.;Xem lần cập nhật bị từ chối và kiểm tra trạng thái trên máy mà vẫn giữ Add limit.;Fetch Set zone để làm mới tham chiếu theo dõi cũ.;Đọc khoảng sắp nhận trước khi nó trở thành một phần main.;Ghép hai phía trong Integrate zone để đầu máy chủ trở thành tổ tiên.;Thử push bình thường khi đã có cả hai thay đổi.;Log máy chủ đặt Integrate zone trên Add limit và Set zone.
+5.3/5
+Fetch origin first because the rejected push indicates that the server has newer work. The incoming range then shows Set zone. Retrying before refreshing and integrating would propose the same incomplete history.
+Fetch origin trước vì lần push bị từ chối cho thấy máy chủ có việc mới hơn. Khoảng sắp nhận sau đó hiện Set zone. Thử lại trước khi cập nhật và nhập nhánh sẽ gửi cùng lịch sử còn thiếu.
+5.3/6
+The hub rejected my push because my Add limit tip lacks the server’s Set zone. I would fetch, review the incoming change and merge it into my branch. Once the combined commit contains both histories I can retry the normal push.
+Kho chung từ chối lần push vì đầu Add limit của tôi thiếu Set zone trên máy chủ. Tôi sẽ fetch, xem thay đổi sắp nhận rồi nhập vào nhánh mình. Khi commit gộp chứa cả hai lịch sử tôi có thể đẩy lại bình thường.
+5.4/1
+Fetch from upstream because that name identifies the original project. The remote list pairs upstream with hub.git, and the check finds Set zone there. Origin points to the older fork at copy.git.
+Fetch từ upstream vì tên đó chỉ dự án gốc. Danh sách kho xa ghép upstream với hub.git và phép kiểm tìm thấy Set zone ở đó. Origin trỏ tới fork cũ hơn ở copy.git.
+5.4/2
+Main and upstream/main now contain Set zone because the local branch advanced to the original project’s tip. The graph groups those names at 5c2bac0. Origin/main remains at Set port because the fork has received no push.
+Main và upstream/main giờ chứa Set zone vì nhánh cục bộ đã tiến tới đầu dự án gốc. Đồ thị nhóm hai tên ở 5c2bac0. Origin/main vẫn ở Set port vì chưa có lần push tới fork.
+5.4/3
+Start the guide branch from the latest original history.;Download the changes from hub.git under upstream.;Inspect the range before moving main so Set zone remains visible.;Advance local main to upstream/main without a merge commit.;Create docs after the update so it inherits the new base.;The graph groups docs, main and upstream/main at Set zone while origin/main stays behind.
+Tạo nhánh hướng dẫn từ lịch sử gốc mới nhất.;Tải thay đổi từ hub.git qua upstream.;Xem khoảng trước khi dời main để còn thấy Set zone.;Tua thẳng main cục bộ tới upstream/main mà không tạo commit nhập.;Tạo docs sau cập nhật để nhận gốc mới.;Đồ thị nhóm docs, main và upstream/main tại Set zone còn origin/main vẫn ở sau.
+5.4/4
+Use the original project as the starting point and the fork as the destination.;Fetch upstream to refresh the original project’s tip.;Inspect the incoming range before it disappears.;Advance main to include Set zone without joining divergent histories.;Start docs from the new tip so the guide includes that base.;Write help to guide on the feature branch.;Select guide alone so only the new documentation is recorded.;Record Add guide above the upstream change.;Send docs to origin with tracking for later reviews.;The graph places origin/docs at Add guide above Set zone.
+Dùng dự án gốc làm điểm xuất phát và fork làm đích.;Fetch upstream để cập nhật đầu dự án gốc.;Xem khoảng sắp nhận trước khi nó trống.;Đưa main tới Set zone mà không nối lịch sử phân kỳ.;Tạo docs từ đầu mới để hướng dẫn có gốc ấy.;Ghi help vào guide trên nhánh tính năng.;Chỉ chọn guide để ghi riêng tài liệu mới.;Ghi Add guide trên thay đổi từ upstream.;Gửi docs tới origin kèm theo dõi để dùng khi duyệt.;Đồ thị đặt origin/docs ở Add guide trên Set zone.
+5.4/5
+Send docs to origin because the writable copy is copy.git. The check shows origin/docs tracking the published branch. Sending docs to upstream would target the original project where you lack write permission.
+Gửi docs tới origin vì bản có quyền ghi là copy.git. Phép kiểm hiện origin/docs theo dõi nhánh vừa gửi. Gửi docs tới upstream sẽ nhắm kho gốc nơi bạn thiếu quyền ghi.
+5.4/6
+I would update local main from upstream, which the remote list maps to hub.git. Then I would create docs, commit the guide and send the branch to origin at copy.git. I could propose the change for review from that fork without pushing to the original.
+Tôi sẽ cập nhật main cục bộ từ upstream, tên mà danh sách remote ghép với hub.git. Sau đó tôi tạo docs, commit hướng dẫn và gửi nhánh tới origin ở copy.git. Tôi có thể đề xuất thay đổi từ fork đó mà không đẩy vào kho gốc.
+5.5/1
+Update the base, preserve the incoming report and publish the feature and tag separately.;Fetch from the local hub so origin/main includes Set zone.;Save the missing history to incoming before the range becomes empty.;Advance main directly to the updated tip.;Start rate there so the feature inherits the zone setting.;Write 3 into the new limit file.;Stage the new path before committing.;Record Add quota on rate.;Send rate with tracking for future updates.;Create annotated v1 with the message Release at the new commit.;Publish v1 separately because the branch push did not include it.;The report names Set zone and the server listing shows both rate and v1.
+Cập nhật gốc, giữ báo cáo sắp nhận rồi gửi riêng tính năng và thẻ.;Fetch từ kho chung cục bộ để origin/main có Set zone.;Lưu lịch sử còn thiếu vào incoming trước khi khoảng trống.;Tua thẳng main tới đầu vừa cập nhật.;Tạo rate ở đó để tính năng nhận cấu hình vùng.;Ghi 3 vào tệp limit mới.;Chọn đường dẫn mới trước khi commit.;Ghi Add quota trên rate.;Gửi rate kèm theo dõi để cập nhật về sau.;Tạo tag chú thích v1 với lời nhắn Release tại commit mới.;Gửi riêng v1 vì lần push nhánh chưa chứa thẻ.;Báo cáo nêu Set zone và danh sách máy chủ có cả rate lẫn v1.

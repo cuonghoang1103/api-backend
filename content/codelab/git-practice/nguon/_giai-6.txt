@@ -1,0 +1,75 @@
+6.1/1
+Use TLS for the API names both the change and the affected component. The patch lists api.txt and changes the port, matching ticket 17. A vague title about updates would hide that scope.
+Dùng TLS cho API nêu cả thay đổi lẫn thành phần chịu tác động. Patch liệt kê api.txt và đổi cổng đúng như phiếu 17. Tiêu đề chung chung về cập nhật sẽ che mất phạm vi ấy.
+6.1/2
+Only api.txt appears because the comparison reads committed snapshots. The check lists api.txt separately from ?? PR.md. Writing a draft on disk does not add it to the proposed history.
+Chỉ api.txt hiện vì phép so đọc bản chụp đã commit. Phép kiểm liệt kê api.txt riêng với ?? PR.md. Viết bản nháp trên đĩa chưa đưa nó vào lịch sử đề xuất.
+6.1/3
+Build the description from evidence gathered before writing it.;Inspect the feature patch to identify the port change relative to the common base.;Verify the exact 443 line before quoting the test.;Record the reason, change, check and ticket in the local draft.;Read the draft to confirm it represents the work actually tested.;The four lines end with Closes #17 and status still marks PR.md untracked.
+Viết mô tả dựa trên bằng chứng đã kiểm tra.;Xem patch tính năng để xác định lần đổi cổng so với gốc chung.;Kiểm tra đúng dòng 443 trước khi dẫn phép thử.;Ghi lý do, thay đổi, phép kiểm và phiếu vào bản nháp.;Đọc bản nháp để xác nhận mô tả đúng phần đã thử.;Bốn dòng kết thúc bằng Closes #17 và trạng thái vẫn báo PR.md chưa theo dõi.
+6.1/4
+Keep the review notes separate from the code change.;Read the proposed diff to confirm the scope before describing it.;Check the precise port setting rather than claiming a live TLS test.;Write the evidence and closing phrase to PR.md without staging it.;The checked patch names only api.txt and the separate draft ends with Closes #17.
+Giữ ghi chú duyệt riêng với thay đổi mã.;Đọc diff đề xuất để xác nhận phạm vi trước khi mô tả.;Kiểm tra đúng cấu hình cổng thay vì tuyên bố đã thử kết nối TLS thật.;Ghi bằng chứng và cụm đóng phiếu vào PR.md mà chưa chọn tệp.;Patch chỉ nêu api.txt còn bản nháp riêng kết thúc bằng Closes #17.
+6.1/5
+Separate formatting because it distracts from the port change. The log lists Format guide separately from Use TLS, so the author can isolate the unrelated work. Hiding the file list would leave the same changes in the proposal.
+Tách phần định dạng vì nó làm người duyệt khó tập trung vào lần đổi cổng. Log liệt kê Format guide riêng với Use TLS nên tác giả có thể tách việc ngoài phạm vi. Ẩn danh sách tệp vẫn giữ các thay đổi ấy trong đề xuất.
+6.1/6
+I would explain that the proxy rejected 80 and link ticket 17. The patch shows the switch to 443 in api.txt, and I would include the exact command that verified this line. That gives the reviewer evidence without claiming an end-to-end connection test.
+Tôi sẽ giải thích proxy từ chối 80 và liên kết phiếu 17. Patch hiện lần chuyển sang 443 trong api.txt và tôi sẽ ghi lệnh kiểm đúng dòng đó. Như vậy người duyệt có bằng chứng mà tôi không khẳng định đã thử kết nối đầu cuối.
+6.2/1
+A limit of zero blocks requests, so the useful comment asks for 3 to be restored. The file check prints 0 against the requirement to allow three. A naming suggestion would leave the actual failure unresolved.
+Giới hạn bằng không chặn yêu cầu nên góp ý hữu ích cần yêu cầu khôi phục 3. Phép kiểm tệp in 0 trong khi yêu cầu cho phép ba lượt. Gợi ý đổi tên sẽ để nguyên lỗi thực tế.
+6.2/2
+The proposed diff is empty because Restore quota brings the file back to its original value. The log still shows both Set default and Restore quota. Counting the commits alone would suggest changes even though their effects cancel.
+Diff đề xuất trống vì Restore quota đưa tệp về giá trị gốc. Log vẫn hiện cả Set default và Restore quota. Chỉ đếm commit sẽ tưởng còn thay đổi dù hai lần sửa triệt tiêu nhau.
+6.2/3
+Verify the correction before recording it and writing the reply.;Restore the required value of 3 in limit.;Confirm the exact line so the test evidence is available.;Record Restore quota after the check succeeds.;Write the observed result and test command in reply.md.;The new subject appears above Set default and the reply names the precise check.
+Kiểm tra bản sửa trước khi ghi và trả lời.;Khôi phục mức 3 theo yêu cầu trong limit.;Xác nhận đúng dòng để có bằng chứng kiểm thử.;Ghi Restore quota sau khi phép kiểm đạt.;Viết kết quả và lệnh kiểm vào reply.md.;Tiêu đề mới hiện trên Set default và câu trả lời nêu đúng phép kiểm.
+6.2/4
+Respond to the reviewer with a separate correction and verifiable evidence.;Inspect the proposal to confirm the change that reduced the limit to zero.;Restore 3 in the tracked limit file.;Record the correction as a follow-up to preserve the review history.;Check the exact value before reporting success.;Write the verified command in reply.md outside the patch.;The log begins with Restore quota and status marks reply.md untracked.
+Trả lời người duyệt bằng bản sửa riêng kèm bằng chứng kiểm được.;Xem đề xuất để xác nhận lần giảm giới hạn về không.;Khôi phục 3 trong tệp limit đã theo dõi.;Ghi bản sửa nối tiếp để giữ lịch sử duyệt.;Kiểm tra chính xác giá trị trước khi báo thành công.;Ghi lệnh đã kiểm chứng trong reply.md ngoài patch.;Log bắt đầu bằng Restore quota và trạng thái báo reply.md chưa theo dõi.
+6.2/5
+Request changes because the proposed value violates a stated requirement. The check prints 0 although the service must accept three requests. Approval would let the blocking regression through without correction.
+Hãy yêu cầu sửa vì giá trị đề xuất vi phạm yêu cầu đã nêu. Phép kiểm in 0 dù dịch vụ phải nhận ba yêu cầu. Duyệt ngay sẽ để lỗi chặn này đi tiếp mà chưa khắc phục.
+6.2/6
+I would point to the change from 3 to 0 and explain how this service interprets zero. Since the reviewer expects three requests, I would ask us to verify the interpretation against the ticket and run a boundary test. If the requirement is three, I would restore that value.
+Tôi sẽ chỉ lần đổi từ 3 thành 0 và giải thích dịch vụ hiểu số không thế nào. Vì người duyệt mong ba lượt, tôi sẽ đề nghị đối chiếu cách hiểu với phiếu và thử ở ngưỡng giới hạn. Nếu yêu cầu là ba, tôi sẽ khôi phục giá trị ấy.
+6.3/1
+A squash combines the two changes into one new commit with a single parent. The summary for Allow three requests lists both limit and test. An ordinary fast-forward would retain the two separate commits from rate.
+Squash gộp hai thay đổi vào một commit mới có một cha. Tóm tắt Allow three requests liệt kê cả limit lẫn test. Fast-forward thông thường sẽ giữ hai commit riêng từ rate.
+6.3/2
+Both files are staged because squash prepares the combined snapshot and stops before committing. The two A entries identify limit and test while the latest subject remains Set port. Expecting two new commits confuses this operation with a fast-forward.
+Cả hai tệp đã được chọn vì squash chuẩn bị bản chụp gộp rồi dừng trước commit. Hai chữ A đánh dấu limit và test trong khi tiêu đề cuối vẫn là Set port. Đoán có hai commit mới là nhầm với fast-forward.
+6.3/3
+Prepare one reviewable change while keeping the feature history separate.;Combine the changes from rate in the index without advancing main yet.;Check that both new paths are selected before committing.;Record the combined patch under the agreed subject.;Inspect the parent list to confirm the new commit has just one parent.;The graph shows Allow three requests directly above ff7643e on main.
+Chuẩn bị một thay đổi dễ duyệt và giữ riêng lịch sử tính năng.;Gộp thay đổi từ rate trong index mà chưa dời main.;Kiểm tra cả hai đường dẫn mới đã được chọn trước khi commit.;Ghi patch gộp với tiêu đề đã thống nhất.;Xem danh sách cha để xác nhận commit mới có đúng một cha.;Đồ thị hiện Allow three requests ngay trên ff7643e ở main.
+6.3/4
+Compare file equality separately from the number of commits.;Inspect the graph to identify the two original rate changes.;Prepare their combined effect on main without joining the two histories.;Check the selected file names before recording the result.;Create the single Allow three requests commit from that selection.;The two histories contain two and three commits respectively, while the file comparison is empty.
+So nội dung tệp riêng với số commit.;Xem đồ thị để tìm hai thay đổi gốc của rate.;Chuẩn bị kết quả gộp trên main mà không nối hai lịch sử.;Xem tên tệp đã chọn trước khi ghi kết quả.;Tạo commit duy nhất Allow three requests từ phần đã chọn.;Hai lịch sử có lần lượt hai và ba commit, còn phép so tệp trống.
+6.3/5
+Git refuses deletion because the tip of rate is not an ancestor of main. The warning says the branch is not fully merged even after the files were combined. Equal snapshots cannot prove that the original commits became part of main.
+Git từ chối xoá vì đầu rate không phải tổ tiên của main. Cảnh báo nói nhánh chưa nhập đầy đủ dù các tệp đã được gộp. Hai bản chụp giống nhau chưa chứng minh commit gốc đã vào lịch sử main.
+6.3/6
+I would squash the two rate changes into one commit with a clear ticket subject. The graph shows Add quota and Test quota as separate steps, but the team wants one unit to undo. A single reversal can then remove the feature and its test together.
+Tôi sẽ squash hai thay đổi trên rate thành một commit có tiêu đề rõ nội dung phiếu. Đồ thị hiện Add quota và Test quota riêng nhưng nhóm muốn hoàn tác trong một lần. Khi đó một commit đảo có thể gỡ cả tính năng lẫn kiểm thử.
+6.4/1
+The last matching rule assigns the path to @team-pay. The listing places /api/pay/ after the general API pattern and the default. Choosing @team-api would stop at an earlier match.
+Quy tắc khớp cuối cùng phân công đường dẫn cho @team-pay. Danh sách đặt /api/pay/ sau mẫu API chung và mặc định. Chọn @team-api sẽ dừng ở lần khớp trước.
+6.4/2
+The new final wildcard assigns api/pay/rate to @team-ops because it matches every path. The listing shows that rule below the payment entry. The more specific pattern does not override a later match in this file.
+Mẫu đại diện cuối mới giao api/pay/rate cho @team-ops vì nó khớp mọi đường dẫn. Danh sách hiện quy tắc đó dưới mục thanh toán. Mẫu hẹp hơn không thắng lần khớp sau trong tệp này.
+6.4/3
+Place the default rule first so later matches can refine the assignment.;Create .github before writing the rules file.;Write the common, API and payment patterns in that order.;Stage CODEOWNERS after all three lines are present.;Record the rule file under Set owners.;The committed listing ends with /api/pay/ @team-pay.
+Đặt quy tắc mặc định trước để lần khớp sau thu hẹp phân công.;Tạo .github trước khi ghi tệp quy tắc.;Ghi lần lượt mẫu chung, API và thanh toán.;Chọn CODEOWNERS khi đã đủ ba dòng.;Ghi tệp quy tắc với tên Set owners.;Danh sách đã ghi kết thúc bằng /api/pay/ @team-pay.
+6.4/4
+Document the proposed checks without changing the server settings.;Read CODEOWNERS to verify the payment owner before drafting the policy.;Write the base, review and test requirements, owner and update rule to policy.md.;Select the policy alone for review.;Record the proposal under Describe gate.;The four committed lines name main and @team-pay and require a refresh before merging.
+Ghi đề xuất kiểm tra mà chưa đổi cấu hình máy chủ.;Đọc CODEOWNERS để xác định nhóm thanh toán trước khi soạn.;Ghi nhánh đích, yêu cầu duyệt và kiểm thử, nhóm phụ trách cùng quy tắc cập nhật vào policy.md.;Chỉ chọn tệp chính sách để duyệt.;Ghi đề xuất dưới tên Describe gate.;Bốn dòng đã commit nêu main và @team-pay cùng yêu cầu cập nhật trước khi nhập.
+6.4/5
+Check the path filter first because only guide changed and the required job runs for API paths. That mismatch explains the pending result. Changing the title or author would still leave the job without a matching path.
+Kiểm tra bộ lọc đường dẫn trước vì chỉ guide thay đổi trong khi tác vụ bắt buộc chạy cho đường dẫn API. Sự lệch nhau ấy giải thích trạng thái chờ. Đổi tiêu đề hoặc tác giả vẫn không tạo đường dẫn khớp cho tác vụ.
+6.4/6
+I would require a PR with owner approval and passing checks on main. The final payment rule assigns @team-pay, so that is the group whose review matters here. A written policy alone cannot stop direct updates without a server rule.
+Tôi sẽ yêu cầu PR có duyệt của nhóm phụ trách cùng phép kiểm đạt trên main. Quy tắc thanh toán cuối giao @team-pay nên cần ý kiến nhóm đó. Chỉ ghi chính sách vào tệp thì chưa chặn được cập nhật trực tiếp nếu máy chủ thiếu quy tắc.
+6.5/1
+Prepare a corrected proposal without committing the final integration.;Create .github for the shared template.;Write the five required review headings before staging the file.;Select the template alone to separate it from the quota fix.;Record Add template on quota.;Set limit to 2 as required by ticket 21.;Record the tracked correction as Fix quota.;Verify the exact 2 before describing the test.;Write the blocking comment, answer and test in the local review file.;Switch to main to prepare integration on the destination.;Inspect the proposal relative to main before combining it.;Stage the combined effect for approval without recording another commit.;Look for the reply and value 2, then the two paths in the staged list.
+Chuẩn bị đề xuất đã sửa và dừng trước commit nhập cuối.;Tạo .github để chứa mẫu chung.;Ghi năm tiêu đề duyệt trước khi chọn tệp.;Chỉ chọn mẫu để tách khỏi bản sửa giới hạn.;Ghi Add template trên quota.;Đặt limit thành 2 theo phiếu 21.;Ghi bản sửa đã theo dõi với tên Fix quota.;Xác nhận đúng số 2 trước khi mô tả phép kiểm.;Ghi góp ý chặn, trả lời và phép kiểm vào tệp review cục bộ.;Chuyển sang main để chuẩn bị nhập ở nhánh đích.;Xem đề xuất so với main trước khi gộp.;Chọn kết quả gộp chờ duyệt mà chưa ghi commit mới.;Tìm câu trả lời và số 2 rồi xem hai đường dẫn đã chọn.

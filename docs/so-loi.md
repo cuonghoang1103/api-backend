@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web khoá Spring Boot — bài 6.1 nói ddl-auto=validate kiểm cả nullable, unique, length (SB-VALIDATE)
+- **Triệu chứng:** bài viết @Column(nullable, unique, length) được dùng khi Hibernate kiểm schema. Chạy thật với cột cho phép null, có giá trị trùng, dài 80 thì ứng dụng vẫn khởi động.
+- **Nguyên nhân:** content/courses/spring-boot/s06-jpa.mjs gộp chung "sinh schema" và "kiểm schema"; Hibernate 7.4 chỉ kiểm bảng, cột, kiểu dữ liệu (đo trên H2 2.3.232).
+- **Cách sửa:** viết lại ba chỗ ở cả hai thứ tiếng, sửa luôn câu "constructor phải protected" thành public hoặc protected (commit cùng mục này).
+- **Ảnh hưởng:** người học có thể tin validate bắt được thiếu unique hay not null, không ảnh hưởng dữ liệu.
+- **Bài học:** câu nói về một công cụ "kiểm" thì phải thử cả ca nó KHÔNG bắt được.
+
 ### 30/12/2026 — Web khoá Java Core — bài 11 nói sai lúc nào List.copyOf không sao chép (JVC-COPYOF)
 - **Triệu chứng:** bài viết danh sách ListN không chứa null là đủ để List.copyOf trả lại chính nó. Chạy thật với Stream.toList() thì ra bản sao mới.
 - **Nguyên nhân:** content/courses/java-core-chuyen-sau/s11-design-patterns-inside-the-jdk.mjs, hai dòng tóm tắt nhìn vào phần tử, còn JDK nhìn cờ allowNulls của danh sách.

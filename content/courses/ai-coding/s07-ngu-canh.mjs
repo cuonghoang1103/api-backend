@@ -42,10 +42,10 @@ ${G07_1}
 <tr><td>How</td><td>Scan files for the exact string, like <code>grep</code></td><td>Turn code into lists of numbers, find those close to the question</td></tr>
 <tr><td>Strong when</td><td>You know a function name, error code or API path</td><td>You can only describe it in words</td></tr>
 <tr><td>Weak when</td><td>The code uses other words than the question</td><td>You need one exact name, or the index is old</td></tr>
-<tr><td>Example</td><td><a href="https://code.claude.com/docs/en/tools-reference" target="_blank" rel="noopener">Grep in Claude Code</a>, built on ripgrep</td><td><a href="https://docs.github.com/en/copilot/concepts/context/repository-indexing" target="_blank" rel="noopener">GitHub Copilot's semantic index</a></td></tr>
+<tr><td>Example</td><td><a href="https://code.claude.com/docs/en/tools-reference" target="_blank" rel="noopener">grep in Claude Code</a>: run as a shell command on macOS and Linux, a separate Grep tool on Windows</td><td><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing" target="_blank" rel="noopener">GitHub Copilot's semantic index</a></td></tr>
 </tbody>
 </table>
-<p>Tools change their approach quickly, and many use both. While this lesson was being written, Cursor's documentation page about indexing redirected to a <a href="https://docs.grok.com/build/agents-window/agent/tools/search" target="_blank" rel="noopener">Grok Build page</a>, which says the tool matches exact text with an index on your own machine and stores no embeddings of the code. So do not memorise "tool X uses method Y". Check the official page for the version you use.</p>
+<p>Tools change their approach quickly, and many use both. At the end of 2026, Cursor's documentation address leads to the Grok Build docs. Its page about indexing now opens a <a href="https://docs.grok.com/build/agents-window/agent/tools/search" target="_blank" rel="noopener">Grok Build page</a>, which says the tool matches exact text with an index on your own machine and stores no embeddings of the code. So do not memorise "tool X uses method Y". Check the official page for the version you use.</p>
 
 <h3>Where text search fails</h3>
 <p>The first command searches for "đụng giờ", everyday Vietnamese for "the times clash":</p>
@@ -121,7 +121,7 @@ src/nhac.mjs:1
 $ git grep -c --untracked --no-exclude-standard nhacLich
 dist/nhac.js:1
 src/nhac.mjs:1</div>
-<p>One word, three different results, depending on how you search. The first command looks only at files Git tracks. The third adds new files. The last one adds ignored files. Your agent's tools have rules like these too. Claude Code's page says that its Grep tool skips files in <code>.gitignore</code>, while its file-name search does not skip them by default.</p>
+<p>One word, three different results, depending on how you search. The first command looks only at files Git tracks. The third adds new files. The last one adds ignored files. Your agent's tools have rules like these too. Claude Code's page (read 30/12/2026) says that its text search skips files in <code>.gitignore</code>, both the Grep tool and the <code>grep</code> it runs in the shell on macOS and Linux. The Glob tool, which searches file names, does not skip them by default.</p>
 <p>When the agent says "not found", check in this order:</p>
 <ol>
 <li><strong>Where is it?</strong> A session opened in a subfolder may only see that folder.</li>
@@ -201,10 +201,10 @@ src/nhac.mjs:1</div>
 <tr><td>Cách làm</td><td>Quét tệp tìm đúng chuỗi, như <code>grep</code></td><td>Đổi mã thành dãy số, tìm dãy số gần với câu hỏi</td></tr>
 <tr><td>Mạnh khi</td><td>Biết tên hàm, mã lỗi, đường dẫn API</td><td>Chỉ biết mô tả bằng lời</td></tr>
 <tr><td>Yếu khi</td><td>Mã dùng chữ khác với câu hỏi</td><td>Cần đúng một cái tên, hoặc chỉ mục đã cũ</td></tr>
-<tr><td>Ví dụ công cụ</td><td><a href="https://code.claude.com/docs/en/tools-reference" target="_blank" rel="noopener">Grep trong Claude Code</a>, dựa trên ripgrep</td><td><a href="https://docs.github.com/en/copilot/concepts/context/repository-indexing" target="_blank" rel="noopener">Chỉ mục ngữ nghĩa của GitHub Copilot</a></td></tr>
+<tr><td>Ví dụ công cụ</td><td><a href="https://code.claude.com/docs/en/tools-reference" target="_blank" rel="noopener">grep trong Claude Code</a>: chạy như một lệnh shell trên macOS và Linux, là công cụ Grep riêng trên Windows</td><td><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing" target="_blank" rel="noopener">Chỉ mục ngữ nghĩa của GitHub Copilot</a></td></tr>
 </tbody>
 </table>
-<p>Các công cụ đổi cách làm khá nhanh, và nhiều công cụ dùng cả hai. Khi soạn bài, trang tài liệu về lập chỉ mục của Cursor chuyển sang một <a href="https://docs.grok.com/build/agents-window/agent/tools/search" target="_blank" rel="noopener">trang của Grok Build</a>, và trang đó nói công cụ tìm khớp chữ bằng chỉ mục đặt trên máy bạn, không lưu embedding của mã. Vì vậy đừng nhớ "công cụ X dùng cách Y". Hãy tra trang chính thức của bản bạn đang dùng.</p>
+<p>Các công cụ đổi cách làm khá nhanh, và nhiều công cụ dùng cả hai. Cuối năm 2026, địa chỉ tài liệu của Cursor dẫn sang tài liệu của Grok Build. Trang về lập chỉ mục giờ mở ra một <a href="https://docs.grok.com/build/agents-window/agent/tools/search" target="_blank" rel="noopener">trang của Grok Build</a>, và trang đó nói công cụ tìm khớp chữ bằng chỉ mục đặt trên máy bạn, không lưu embedding của mã. Vì vậy đừng nhớ "công cụ X dùng cách Y". Hãy tra trang chính thức của bản bạn đang dùng.</p>
 
 <h3>Tìm theo chữ hỏng ở đâu</h3>
 <div class="out">$ git grep -n 'đụng giờ'; echo "mã thoát: $?"
@@ -279,7 +279,7 @@ src/nhac.mjs:1
 $ git grep -c --untracked --no-exclude-standard nhacLich
 dist/nhac.js:1
 src/nhac.mjs:1</div>
-<p>Cùng một chữ, ba kết quả khác nhau tùy cách tìm. Lệnh đầu chỉ xem tệp Git đang theo dõi. Lệnh thứ ba xem thêm tệp mới. Lệnh cuối xem cả tệp bị bỏ qua. Công cụ của agent cũng có những luật như vậy. Trang của Claude Code ghi rằng công cụ Grep bỏ qua tệp nằm trong <code>.gitignore</code>, còn công cụ tìm theo tên tệp thì mặc định không bỏ qua.</p>
+<p>Cùng một chữ, ba kết quả khác nhau tùy cách tìm. Lệnh đầu chỉ xem tệp Git đang theo dõi. Lệnh thứ ba xem thêm tệp mới. Lệnh cuối xem cả tệp bị bỏ qua. Công cụ của agent cũng có những luật như vậy. Trang của Claude Code (đọc ngày 30/12/2026) ghi rằng phép tìm theo chữ bỏ qua tệp nằm trong <code>.gitignore</code>, cả công cụ Grep lẫn lệnh <code>grep</code> mà nó chạy trong shell trên macOS và Linux. Còn công cụ Glob, tìm theo tên tệp, thì mặc định không bỏ qua.</p>
 <p>Khi agent nói "không tìm thấy", hãy kiểm theo thứ tự:</p>
 <ol>
 <li><strong>Đang đứng ở đâu?</strong> Phiên mở ở thư mục con có thể chỉ thấy thư mục đó.</li>

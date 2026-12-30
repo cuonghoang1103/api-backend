@@ -1,8 +1,8 @@
 // 13.1 Dev Container
 export default [
 { kind:'read', title:['A port only the editor can see','Cổng chỉ trình soạn thảo thấy'], terms:['Dev Container'],
-  story:['The bus board runs in a Dev Container. In VS Code everybody opens it at `localhost:3000`. Today Mai starts the same container from a script, without an editor, and her browser finds nothing. She looks at three things.',
-    'Bảng giờ xe buýt chạy trong một Dev Container. Ai dùng VS Code cũng mở được nó ở `localhost:3000`. Hôm nay Mai bật đúng container ấy bằng script, không qua trình soạn thảo, thì trình duyệt không thấy gì. Cô xem ba thứ.'],
+  story:['The bus board runs in a Dev Container. In VS Code everybody opens it at `localhost:3000`. Today Mai starts the same container from a script, without an editor, and her browser finds nothing. Her script passes `runArgs` to Docker, and the app listens on `0.0.0.0:3000`.',
+    'Bảng giờ xe buýt chạy trong một Dev Container. Ai dùng VS Code cũng mở được nó ở `localhost:3000`. Hôm nay Mai bật đúng container ấy bằng script, không qua trình soạn thảo, thì trình duyệt không thấy gì. Script của Mai chuyển `runArgs` cho Docker, còn ứng dụng nghe ở `0.0.0.0:3000`.'],
   show:'c131a#doc',
   ask:['What is missing so that Mai\'s browser reaches the board?','Còn thiếu gì để trình duyệt của Mai tới được bảng giờ xe?'],
   options:[['A published port, for example `-p` in `runArgs`','Một cổng được mở ra máy, ví dụ `-p` trong `runArgs`'],

@@ -1,8 +1,8 @@
 // 14.3 Tự chạy dịch vụ cho mình
 export default [
 { kind:'read', title:['Who opens when nobody is named?','Không gọi tên thì ai ra mở cửa?'], terms:['proxy'],
-  story:['At home a proxy stands in front of two services, a password vault and a status page. Each one has its own name. A bot from the internet does not know any names. It simply calls the bare IP address, here 203.0.113.9.',
-    'Ở nhà có một proxy đứng trước hai dịch vụ, kho mật khẩu và trang trạng thái. Mỗi bên có một tên riêng. Một con bot trên mạng thì chẳng biết tên nào. Nó cứ gọi thẳng địa chỉ IP, ở đây là 203.0.113.9.'],
+  story:['At home a proxy stands in front of two services, a password vault and a status page. Each one has its own name, and neither `server` block specifies `default_server`. A bot from the internet does not know any names. It simply calls the bare IP address, here 203.0.113.9.',
+    'Ở nhà có một proxy đứng trước hai dịch vụ, kho mật khẩu và trang trạng thái. Mỗi bên có một tên riêng, cả hai khối `server` đều không khai `default_server`. Một con bot trên mạng thì chẳng biết tên nào. Nó cứ gọi thẳng địa chỉ IP, ở đây là 203.0.113.9.'],
   show:'c143a#la',
   ask:['Why does the bot get to see the vault?','Vì sao con bot lại thấy được kho mật khẩu?'],
   options:[['No name fits, so nginx takes the first `server` block','Không tên nào khớp nên nginx lấy khối `server` đầu tiên'],
@@ -22,8 +22,8 @@ export default [
     ['You only test with the right names. The gap shows up with a wrong one.',
       'Bạn chỉ thử bằng tên đúng vì khách cũng gọi vậy. Thật ra phải thử tên sai mới thấy chỗ hở.']] },
 { kind:'predict', title:['The certificate from yesterday','Chứng chỉ của hôm qua'], terms:['CA'],
-  story:['In the office, Caddy serves an internal wiki with `tls internal`: it plays its own CA and keeps the key for it in the volume `caddy_data`. All laptops have been taught to trust this CA. Tonight someone clears up with `docker compose down -v` and starts everything again with the same files.',
-    'Ở văn phòng, Caddy phục vụ một wiki nội bộ với `tls internal`: nó tự làm CA và giữ khoá của CA trong volume `caddy_data`. Mọi laptop đã được cài để tin CA này. Tối nay có người dọn dẹp bằng `docker compose down -v` rồi bật lại tất cả với đúng những tệp cũ.'],
+  story:['In the office, Caddy serves an internal wiki with `tls internal`: it plays its own CA and keeps the key for it in the volume `caddy_data`. Compose created the volume without `external`, and all laptops have been taught to trust this CA. Tonight someone clears up with `docker compose down -v` and starts everything again with the same files.',
+    'Ở văn phòng, Caddy phục vụ một wiki nội bộ với `tls internal`: nó tự làm CA và giữ khoá của CA trong volume `caddy_data`. Volume này do Compose tạo, không khai `external`, và mọi laptop đã được cài để tin CA này. Tối nay có người dọn dẹp bằng `docker compose down -v` rồi bật lại tất cả với đúng những tệp cũ.'],
   ask:['What do the laptops say in the morning?','Sáng ra các laptop báo gì?'],
   options:[['They warn, because the CA is a new one','Báo không tin cậy, vì CA giờ là cái mới'],
     ['Nothing special, the CA has the same name','Không có gì, vì CA vẫn mang tên cũ'],

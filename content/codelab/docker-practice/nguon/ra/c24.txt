@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+MODE=review uid=1002
+ĐẠT

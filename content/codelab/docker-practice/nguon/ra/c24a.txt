@@ -1,0 +1,14 @@
+### doc
+$ cat vars.txt
+MODE="demo"
+$ docker exec dkp-c24a-app printenv MODE
+"demo"
+### kiem
+$ bash check.sh
+MODE=[demo]
+ĐẠT
+### tam
+$ docker exec -e MODE=review dkp-c24a-app2 printenv MODE
+review
+$ docker exec dkp-c24a-app2 printenv MODE
+demo

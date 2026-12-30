@@ -1,0 +1,20 @@
+### doc
+$ docker images --filter reference=dkp-c32a-web
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c32a-web:latest   65645c7bb6a0       75.8MB         21.9MB        
+dkp-c32a-web:v1       d9e853e87e55       13.2MB         3.71MB   U    
+dkp-c32a-web:v2       65645c7bb6a0       75.8MB         21.9MB        
+$ docker container inspect dkp-c32a-old --format '{{.Image}}'
+sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+### lai
+$ docker container inspect dkp-c32a-old --format '{{.Image}}'
+sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+$ docker tag dkp-c32a-web:v2 dkp-c32a-web:latest
+$ docker restart -t 1 dkp-c32a-old
+dkp-c32a-old
+$ docker container inspect dkp-c32a-old --format '{{.Image}}'
+sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+### kiem
+$ bash check.sh
+dkp-c32a-app runs sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+ĐẠT

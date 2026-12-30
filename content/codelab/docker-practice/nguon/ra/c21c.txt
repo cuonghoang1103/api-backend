@@ -1,0 +1,10 @@
+### doc
+$ docker ps --filter name=dkp-c21c
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS                       NAMES
+55794e752630   node:22-alpine   "docker-entrypoint.s…"   3 seconds ago   Up 3 seconds   127.0.0.1:28214->8080/tcp   dkp-c21c-api
+$ docker logs dkp-c21c-api
+listening on http://127.0.0.1:8080
+$ docker exec dkp-c21c-api wget -qO- http://127.0.0.1:8080
+ok
+$ curl -sS http://127.0.0.1:28214/
+curl: (56) Recv failure: Connection reset by peer

@@ -1,0 +1,12 @@
+### doc
+$ docker images --filter reference=dkp-c32b
+IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c32b:latest   65645c7bb6a0       75.8MB         21.9MB        
+dkp-c32b:v1       d9e853e87e55       13.2MB         3.71MB        
+dkp-c32b:v2       65645c7bb6a0       75.8MB         21.9MB        
+$ docker tag dkp-c32b:v1 dkp-c32b:latest
+$ docker images --filter reference=dkp-c32b
+IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c32b:latest   d9e853e87e55       13.2MB         3.71MB        
+dkp-c32b:v1       d9e853e87e55       13.2MB         3.71MB        
+dkp-c32b:v2       65645c7bb6a0       75.8MB         21.9MB        

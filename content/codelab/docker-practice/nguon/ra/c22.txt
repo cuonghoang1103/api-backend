@@ -1,0 +1,10 @@
+### kiem
+$ bash check.sh
+dkp-c22-worker
+ĐẠT
+### bang
+$ docker stats --no-stream dkp-c22-api dkp-c22-worker dkp-c22-cron
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O   PIDS
+b1f01f37a68f   dkp-c22-api      0.00%     380KiB / 128MiB     0.29%     1.51kB / 126B   0B / 0B     1
+b93c4db479cd   dkp-c22-worker   0.00%     60.52MiB / 128MiB   47.28%    974B / 126B     0B / 0B     1
+f0ed188658bb   dkp-c22-cron     0.00%     376KiB / 128MiB     0.29%     1.24kB / 126B   0B / 0B     1

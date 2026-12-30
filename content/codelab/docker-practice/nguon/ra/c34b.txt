@@ -1,0 +1,9 @@
+### doc
+$ docker image inspect alpine:3.20 --format '{{.Os}}/{{.Architecture}}'
+linux/amd64
+$ docker run --rm --pull=never --platform linux/arm64 --name dkp-c34b-arm alpine:3.20 uname -m
+docker: Error response from daemon: image with reference alpine:3.20 was found but does not provide the specified platform (linux/arm64)
+
+Run 'docker run --help' for more information
+$ echo $?
+125

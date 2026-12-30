@@ -1,0 +1,17 @@
+### doc
+$ docker ps -a --filter name=dkp-c25a
+CONTAINER ID   IMAGE         COMMAND                   CREATED         STATUS                         PORTS     NAMES
+52485ecd27f5   alpine:3.20   "sh -c 'echo \"CONFIG…"   7 seconds ago   Restarting (1) 2 seconds ago             dkp-c25a-report
+$ docker logs dkp-c25a-report
+CONFIG_URL is not set
+CONFIG_URL is not set
+CONFIG_URL is not set
+CONFIG_URL is not set
+CONFIG_URL is not set
+CONFIG_URL is not set
+$ docker container inspect dkp-c25a-report --format 'RestartCount={{.RestartCount}}'
+RestartCount=6
+### kiem
+$ bash check.sh
+restart=no status=exited, failure.log: CONFIG_URL is not set
+ĐẠT

@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+dkp-c15-sync: PID 1542232
+ĐẠT

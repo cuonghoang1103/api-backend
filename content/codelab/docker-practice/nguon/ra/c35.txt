@@ -1,0 +1,5 @@
+### kiem
+$ bash check.sh
+dkp-c35-old: removed
+dkp-c35-web: running
+ĐẠT

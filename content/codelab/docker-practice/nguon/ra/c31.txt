@@ -1,0 +1,4 @@
+### kiem
+$ bash check.sh
+dkp-c31.example:5000/shop/api:rc2
+ĐẠT

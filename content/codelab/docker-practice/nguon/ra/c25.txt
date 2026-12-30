@@ -1,0 +1,10 @@
+### kiem
+$ bash check.sh
+restart=on-failure:3 health=healthy
+ĐẠT
+### benh
+$ docker ps --filter name=dkp-c25-sick
+CONTAINER ID   IMAGE         COMMAND      CREATED         STATUS                     PORTS     NAMES
+c5941739fe2f   alpine:3.20   "sleep 1d"   6 seconds ago   Up 5 seconds (unhealthy)             dkp-c25-sick
+$ docker container inspect dkp-c25-sick --format 'RestartCount={{.RestartCount}}'
+RestartCount=0

@@ -1,0 +1,9 @@
+### doc
+$ docker exec dkp-c23b-report id
+uid=1001 gid=0(root) groups=0(root)
+$ docker exec dkp-c23b-report touch /var/log/report.txt
+touch: /var/log/report.txt: Permission denied
+$ docker exec dkp-c23b-report touch /tmp/report.txt
+$ docker exec dkp-c23b-report ls -ld /var/log /tmp
+drwxrwxrwt    1 root     root            20 Dec 30 18:00 /tmp
+drwxr-xr-x    1 root     root             0 Apr 15  2026 /var/log

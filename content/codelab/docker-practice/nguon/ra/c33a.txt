@@ -1,0 +1,10 @@
+### doc
+$ docker images --filter reference=dkp-c33a
+IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+dkp-c33a:1.0   d9e853e87e55       13.2MB         3.71MB        
+$ docker image inspect dkp-c33a:1.0 --format '{{json .RepoDigests}}'
+["alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc","dkp-c33a@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"]
+### kiem
+$ bash check.sh
+dkp-c33a.example:5000/shop/web:1.0
+ĐẠT

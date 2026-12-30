@@ -1,0 +1,14 @@
+### kiem
+$ bash check.sh
+result.bin: 32768 bytes
+ĐẠT
+### doc
+$ docker ps -a --size --filter name=dkp-c35a
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                    PORTS     NAMES             SIZE
+0ceb2aa63399   alpine:3.20   "sleep 1d"               2 seconds ago   Up 1 second                         dkp-c35a-demo     0B (virtual 9.45MB)
+076795180b99   alpine:3.20   "sh -c 'dd if=/dev/z…"   2 seconds ago   Exited (0) 1 second ago             dkp-c35a-export   32.8kB (virtual 9.48MB)
+### rieng
+$ docker ps --size --filter name=dkp-c35a
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS     NAMES        SIZE
+9f07c3639e0f   alpine:3.20   "sleep 1d"               3 seconds ago   Up 3 seconds             dkp-c35a-b   0B (virtual 9.45MB)
+e94a2926952a   alpine:3.20   "sh -c 'dd if=/dev/z…"   3 seconds ago   Up 3 seconds             dkp-c35a-a   52.4MB (virtual 61.9MB)

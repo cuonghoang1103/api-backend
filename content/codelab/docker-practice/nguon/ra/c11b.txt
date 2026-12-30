@@ -1,0 +1,27 @@
+### doc
+$ docker ps -a --filter name=dkp-c11b
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS                     PORTS     NAMES
+176488f15e8f   node:22-alpine   "docker-entrypoint.s…"   4 seconds ago   Exited (1) 2 seconds ago             dkp-c11b-export
+$ docker logs dkp-c11b-export
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/data/orders.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at [eval]:1:15
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/data/orders.json'
+}
+
+Node.js v22.24.0

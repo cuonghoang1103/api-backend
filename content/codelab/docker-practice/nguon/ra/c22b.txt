@@ -1,0 +1,7 @@
+### doc
+$ docker ps -a --filter name=dkp-c22b
+CONTAINER ID   IMAGE         COMMAND      CREATED         STATUS                                PORTS     NAMES
+35b4cc4ba710   alpine:3.20   "sleep 1d"   2 seconds ago   Exited (137) Less than a second ago             dkp-c22b-worker
+$ docker logs dkp-c22b-worker
+$ docker container inspect dkp-c22b-worker --format 'OOMKilled={{.State.OOMKilled}} ExitCode={{.State.ExitCode}}'
+OOMKilled=false ExitCode=137

@@ -1,0 +1,18 @@
+### doc
+$ uname -m
+x86_64
+$ docker run --rm --name dkp-c34a-cpu alpine:3.20 uname -m
+x86_64
+$ docker image inspect alpine:3.20 --format '{{.Os}}/{{.Architecture}}'
+linux/amd64
+### hong
+$ cat hello.sh
+echo "hello from the container"
+$ docker logs dkp-c34a-hello
+exec /hello.sh: exec format error
+$ docker container inspect dkp-c34a-hello --format '{{.State.ExitCode}}'
+255
+### kiem
+$ bash check.sh
+hello from the container
+ĐẠT

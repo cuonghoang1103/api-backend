@@ -1,0 +1,38 @@
+### doc
+$ docker history node:22-alpine
+IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
+83d923b3c744   2 weeks ago   CMD ["node"]                                    0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago   ENTRYPOINT ["docker-entrypoint.sh"]             0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago   COPY docker-entrypoint.sh /usr/local/bin/ # …   4.1kB     buildkit.dockerfile.v0
+<missing>      2 weeks ago   RUN /bin/sh -c apk add --no-cache --virtual …   5.43MB    buildkit.dockerfile.v0
+<missing>      2 weeks ago   ENV YARN_VERSION=1.22.22                        0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago   RUN /bin/sh -c addgroup -g 1000 node     && …   161MB     buildkit.dockerfile.v0
+<missing>      2 weeks ago   ENV NODE_VERSION=22.24.0                        0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago   CMD ["/bin/sh"]                                 0B        buildkit.dockerfile.v0
+<missing>      2 weeks ago   ADD alpine-minirootfs-3.25.1-x86_64.tar.gz /…   10.1MB    buildkit.dockerfile.v0
+### kiem
+$ bash check.sh
+layers=8, history rows=19
+ĐẠT
+### nginx
+$ docker history dkp-c12a:web
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+65645c7bb6a0   20 months ago   RUN /bin/sh -c set -x     && apkArch="$(cat …   39.3MB    buildkit.dockerfile.v0
+<missing>      20 months ago   ENV NJS_RELEASE=1                               0B        buildkit.dockerfile.v0
+<missing>      20 months ago   ENV NJS_VERSION=0.8.10                          0B        buildkit.dockerfile.v0
+<missing>      20 months ago   CMD ["nginx" "-g" "daemon off;"]                0B        buildkit.dockerfile.v0
+<missing>      20 months ago   STOPSIGNAL SIGQUIT                              0B        buildkit.dockerfile.v0
+<missing>      20 months ago   EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
+<missing>      20 months ago   ENTRYPOINT ["/docker-entrypoint.sh"]            0B        buildkit.dockerfile.v0
+<missing>      20 months ago   COPY 30-tune-worker-processes.sh /docker-ent…   8.19kB    buildkit.dockerfile.v0
+<missing>      20 months ago   COPY 20-envsubst-on-templates.sh /docker-ent…   4.1kB     buildkit.dockerfile.v0
+<missing>      20 months ago   COPY 15-local-resolvers.envsh /docker-entryp…   4.1kB     buildkit.dockerfile.v0
+<missing>      20 months ago   COPY 10-listen-on-ipv6-by-default.sh /docker…   4.1kB     buildkit.dockerfile.v0
+<missing>      20 months ago   COPY docker-entrypoint.sh / # buildkit          4.1kB     buildkit.dockerfile.v0
+<missing>      20 months ago   RUN /bin/sh -c set -x     && addgroup -g 101…   5.18MB    buildkit.dockerfile.v0
+<missing>      20 months ago   ENV DYNPKG_RELEASE=1                            0B        buildkit.dockerfile.v0
+<missing>      20 months ago   ENV PKG_RELEASE=1                               0B        buildkit.dockerfile.v0
+<missing>      20 months ago   ENV NGINX_VERSION=1.27.5                        0B        buildkit.dockerfile.v0
+<missing>      20 months ago   LABEL maintainer=NGINX Docker Maintainers <d…   0B        buildkit.dockerfile.v0
+<missing>      22 months ago   CMD ["/bin/sh"]                                 0B        buildkit.dockerfile.v0
+<missing>      22 months ago   ADD alpine-minirootfs-3.21.3-x86_64.tar.gz /…   9.47MB    buildkit.dockerfile.v0

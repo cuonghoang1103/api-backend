@@ -1,0 +1,14 @@
+### doc
+$ docker run -d --name dkp-c11a-mail alpine:3.20 echo "report sent"
+a7e3ebffd52ef153cbafd7010d55d7d69332d064cdd97a833eeb41828908bc50
+$ docker ps --filter name=dkp-c11a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker ps -a --filter name=dkp-c11a
+CONTAINER ID   IMAGE         COMMAND                CREATED         STATUS                     PORTS     NAMES
+a7e3ebffd52e   alpine:3.20   "echo 'report sent'"   2 seconds ago   Exited (0) 2 seconds ago             dkp-c11a-mail
+$ docker logs dkp-c11a-mail
+report sent
+### kiem
+$ bash check.sh
+report.txt: 2
+ĐẠT

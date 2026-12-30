@@ -1,0 +1,16 @@
+### doc
+$ docker ps --filter name=dkp-c15a
+CONTAINER ID   IMAGE         COMMAND      CREATED         STATUS         PORTS     NAMES
+1859cd8bd18a   alpine:3.20   "sleep 1d"   2 seconds ago   Up 2 seconds             dkp-c15a-slow
+$ docker top dkp-c15a-slow
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                1543490             1543437             0                   00:59               ?                   00:00:00            sleep 1d
+$ docker exec dkp-c15a-slow ps
+PID   USER     TIME  COMMAND
+    1 root      0:00 sleep 1d
+    6 root      0:00 ps
+### kiem
+$ bash check.sh
+slow: exit code 137
+fast: exit code 143
+ĐẠT

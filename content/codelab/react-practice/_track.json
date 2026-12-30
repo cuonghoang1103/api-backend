@@ -5,7 +5,7 @@
   "language": "javascript",
   "color": "#087ea4",
   "docsUrl": "https://react.dev/learn",
-  "status": "DRAFT",
+  "status": "PUBLISHED",
   "level": "BEGINNER",
   "description": "Luyện React qua 14 chương, từ component đến vận hành. Bài trên web dùng React 18. Bài VS Code kèm bộ kiểm cục bộ và phiên bản thư viện.",
   "modules": [

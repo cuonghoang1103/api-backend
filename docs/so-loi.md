@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web — Bộ Code Lab React: 4 trên 44 bài VS Code có bài kiểm sai, một lời giải nói sai về Next.js (WEB-91)
+- **Triệu chứng:** Lời giải đúng vẫn bị báo trượt khi chạy trên React 19.3 thật: trần gói 200 KiB nhỏ hơn chính React; bài kiểm không đợi `act`; bài bảo vệ dữ liệu không bấm mở `<summary>`. Bài về `'use client'` bảo thiếu dòng này là build luôn hỏng.
+- **Nguyên nhân:** `content/codelab/react-practice` được soạn và chấm bằng bản giả lập, chưa chạy thư viện thật. `next build` chỉ bắt lỗi khi nhập tên hook trực tiếp; viết `React.useState` thì build qua, trang trả 500.
+- **Cách sửa (commit cùng mục này và các commit trước trong nhánh):** Chạy cả 44 bài trên React 19.3 và Router 8.4: bản đầu phải trượt, bản giải phải đạt. Sửa bốn bài kiểm, đổi đề Next.js sang nhập `useState` theo tên, viết lại lời giải.
+- **Ảnh hưởng:** Bộ bài chưa lên web nên chưa ai gặp.
+- **Bài học:** Bài tập chạy trên máy người học thì phải giải thử bằng đúng thư viện người học sẽ cài.
+
+### 30/12/2026 — Web — Bài Spring Boot 9.1 lúc nào cũng ra 200, bài 3.0 nhầm 404 với 405 (WEB-92)
+- **Triệu chứng:** Bài lọc quyền ở 9.1 in 200 cho mọi đầu vào, viết gì cũng đúng. Bài chữ 3.0 bảo gọi sai phương thức HTTP trả 404.
+- **Nguyên nhân:** `content/codelab/spring-boot-practice`: bộ ca thử chỉ có người đủ quyền; `content/courses/spring-boot/s03a-ban-do.mjs`: người soạn chưa chạy thử trường hợp có đường dẫn mà sai phương thức.
+- **Cách sửa (commit cùng mục này và các commit trước trong nhánh):** Thêm ca chưa đăng nhập và sai vai trò để có đủ 401, 403, 200; sửa bài 3.0 thành 405 khi đường dẫn có mà phương thức không có.
+- **Ảnh hưởng:** Bài 3.0 đang sai trên web tới lượt lên web kế tiếp. Bộ bài tập chưa lên web.
+- **Bài học:** Ca thử của một bài phải cho ra ít nhất hai kết quả khác nhau, nếu không bài đó không kiểm được gì.
+
 ### 30/12/2026 — Đề Socket.IO chấm sai một câu, dạy sai ý ở ba câu khác: thứ tự transport, serverSideEmit, sự kiện room bị xoá
 - **Triệu chứng:** Đề FE câu 2 chấm đúng cho "mảng transports chỉ là danh sách được phép", trong khi PT1 câu 16 cùng khoá đo ra ngược lại; FE câu 30 và PT2 câu 12 bảo quá hạn là mất hết câu trả lời; FE câu 20 bảo không có sự kiện room bị xoá.
 - **Nguyên nhân:** `content/exams/SOCKET-IO-FE.mjs`, `-PT1`, `-PT2`: người soạn chép theo bài chữ cũ, không đối chiếu mã thư viện. Mã thật: `@socket.io/redis-adapter/dist/index.js:663` gọi `ack(lỗi, responses)`; `socket.io-adapter/dist/in-memory-adapter.js:82` phát `delete-room`; client 4.8.3 mở transport đầu trong mảng.

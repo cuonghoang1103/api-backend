@@ -26,5 +26,7 @@
   "75-3": "id | label | rev\n---+-------+----\n7  | Lens  | 5  \n8  | Mic   | 4  ",
   "82-3": "id | days\n---+-----\n1  | 2   \n2  | 2   ",
   "83-3": "code | label\n-----+------\nLENS | Lens \nMIC  | Local",
-  "87-3": "Accepted (the statement succeeds).|||Chạy được (câu lệnh thành công)."
+  "87-3": "Accepted (the statement succeeds).|||Chạy được (câu lệnh thành công).",
+  "152-4": "route | errors\n------+-------\nA     | 3     \nB     | 2     ",
+  "163-4": "fingerprint | total_ms\n------------+---------\nlist        | 210     \ndetail      | 160     "
 }

@@ -304,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The scanner stops halfway through a box. The attendant sees a failure and plans to retry the whole import.</p><p>Java requires checked exceptions to be handled or declared. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-3-5-proxy-aop\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Assuming no rollback-only marker, what happens by default?</li></ul><pre>@Transactional\npublic void receive() throws IOException</pre><h4>Comparison case</h4><pre>partial · rollbackFor=IOException.class\nremaining=0</pre><p>With rollbackFor configured for IOException, the saved entry is rolled back and the count is zero.</p>",
@@ -494,7 +493,6 @@
       "tags": [
         "java",
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

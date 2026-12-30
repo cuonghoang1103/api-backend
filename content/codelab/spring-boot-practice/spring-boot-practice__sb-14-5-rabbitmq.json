@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk acknowledges a message immediately. It stops before saving the receipt and the message is never redelivered.</p><p>An ACK tells the broker that processing succeeded. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-5-rabbitmq\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose when to acknowledge manually.</li></ul><pre>receive → ACK → crash</pre><h4>Comparison case</h4><pre>commit → ACK\nĐã xử lý~Processed</pre><p>The receipt was stored before acknowledgment.</p>",
@@ -304,7 +303,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],
@@ -593,7 +591,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A borrower receives a confirmation. The transaction later rolls back because stock ran out.</p><p>A listener handles an event published by the application. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-3-application-event\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the phase for confirming successful transactions.</li></ul><pre>@TransactionalEventListener</pre><h4>Comparison case</h4><pre>Rollback\nAFTER_ROLLBACK</pre><p>This phase handles rolled-back transactions.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A background job publishes without a transaction. The registered listener stays silent.</p><p>TransactionalEventListener requires an active transaction by default. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-3-application-event\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Identify the reason.</li></ul><pre>fallbackExecution=false</pre><h4>Comparison case</h4><pre>fallbackExecution=true\nCó thể chạy~Can run</pre><p>Fallback permits handling outside a transaction.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

@@ -1,0 +1,51 @@
+=== 214-1
+[vi]
+Tải lại gửi GET /loans/7 tới nginx. Tệp không tồn tại nên nginx phục vụ index.html nội bộ. Địa chỉ trên trình duyệt vẫn giữ số 7 để React định tuyến.
+
+Trả 404 ngay khiến React chưa được khởi động. Dùng tuyến có dấu # tránh cấu hình máy chủ nhưng làm URL khác đi.
+
+[en]
+Reload sends GET /loans/7 to nginx. With no such file, nginx serves index.html internally. The address still contains 7 for React routing.
+
+Returning 404 immediately prevents React from starting. Hash routing avoids server changes but changes URLs.
+
+=== 214-2
+[vi]
+Tìm chuỗi URL trong JavaScript đã phát hành. Khi biến được thay thế, trình duyệt chỉ thấy chuỗi cố định. Cần dựng và phát hành lại với địa chỉ đúng.
+
+Khởi động lại nginx với biến mới vẫn phục vụ mã cũ trong dist. Tệp cấu hình lúc chạy cho phép dùng chung bản dựng nhưng thêm bước tải ban đầu.
+
+[en]
+Find the URL in the shipped JavaScript. After substitution the browser sees a fixed string. Rebuild and publish with the intended address.
+
+Restarting nginx with a new value still serves the old bundle. Runtime configuration allows one build but adds an initial fetch.
+
+=== 214-3
+[vi]
+Đọc /api/loans từ trái sang phải. Sau api là dấu / nên đây là nhánh API. Với /loans/api, chuỗi api nằm cuối nên cả hai phép kiểm đều sai.
+
+[code]
+
+Dùng startsWith cho /api khiến /apiary bị chuyển nhầm. Định tuyến theo danh sách cụ thể giới hạn phạm vi nhưng cần cập nhật khi thêm API.
+
+[en]
+Read /api/loans from the left. A slash follows api so it belongs to the API. In /loans/api the segment is last, so both checks fail.
+
+[code]
+
+Using startsWith on /api misroutes /apiary. Explicit routing narrows scope but requires updates for each API.
+
+=== 214-4
+[vi]
+Với main.x.js app.x.js, cùng mã x vẫn khác tên đầy đủ. Máy chủ chỉ có app.x.js nên không đáp ứng được yêu cầu main.x.js. Kiểm lại chính sách lưu HTML trước khi xóa bản cũ.
+
+[code]
+
+Chỉ so tiền tố app khiến hai bản khác nhau đều có vẻ hợp lệ. Giữ tệp cũ qua một đợt phát hành giúp tab cũ chạy nhưng tốn dung lượng.
+
+[en]
+For main.x.js app.x.js, sharing x does not make the names equal. The server has only app.x.js so main.x.js is missing. Review HTML caching before removing older assets.
+
+[code]
+
+Comparing only the app prefix makes different builds look identical. Keeping old assets across a release helps existing tabs but uses storage.

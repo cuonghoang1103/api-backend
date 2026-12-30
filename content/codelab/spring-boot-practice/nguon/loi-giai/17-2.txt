@@ -1,0 +1,63 @@
+=== 172-1
+[vi]
+Đọc 5555:5432 từ góc nhìn máy chủ. Bên trái là cổng máy chủ, bên phải là cổng của db. Quầy đang ở trong mạng nên đi thẳng tới db:5432.
+
+Nếu thử localhost:5555 từ máy chủ thấy được, bạn vẫn chưa kiểm được đường đi từ quầy. Hai chỗ gọi có hai nghĩa khác nhau cho localhost.
+
+Khi kho chỉ phục vụ ứng dụng, nhóm có thể bỏ hẳn ánh xạ ra máy chủ. Việc gỡ lỗi từ ngoài lúc đó cần cách kết nối khác.
+
+[en]
+Read 5555:5432 from the host’s perspective. The left port belongs to the host and the right to db. The desk is on the shared network, so use db:5432.
+
+A successful localhost:5555 check from the host says nothing about the path from the desk. Localhost refers to different machines in those contexts.
+
+If the database only serves the application, omit the host mapping. External debugging then needs another route.
+
+=== 172-2
+[vi]
+Ba giá trị cùng có mặt thì dòng lệnh thắng. Vì vậy thử từ phải sang trái. Với local test -, bỏ dấu -, gặp test thì dừng.
+
+[code]
+
+Bản đầu gặp local ngay nên không bao giờ thấy test. Nếu chỉ kiểm dòng lệnh và tệp, ca này vẫn sai. Khi cả ba vắng, vòng lặp kết thúc mới trả NONE.
+
+Spring còn nhiều nguồn khác. Lúc trực, hãy kiểm nguồn thực sự cung cấp thuộc tính thay vì đoán từ tên tệp.
+
+[en]
+With all three values present, the command line wins. Scan right to left. For local test -, skip the dash and stop at test.
+
+[code]
+
+The starter encounters local first and never sees test. Checking only the file and command line also fails here. Return NONE only after exhausting the list.
+
+Spring has other sources too. During an incident inspect the source supplying the property rather than guessing from filenames.
+
+=== 172-3
+[vi]
+Lệnh java thường tạo tiến trình con, shell vẫn ở vị trí PID 1. Với exec, Java thay shell và giữ vị trí ấy. Vậy tín hiệu dừng đến đúng nơi.
+
+Tăng thời gian chờ có ích khi ứng dụng đã nhận tín hiệu và đang dọn việc. Trong tình huống này, shell không chuyển tiếp nên thêm thời gian không sửa được nguyên nhân.
+
+Dự án không có bước chuẩn bị có thể bỏ script để giảm một tầng xử lý.
+
+[en]
+Plain java starts a child while the shell remains PID 1. With exec, Java replaces the shell at that position. The stop signal reaches the intended process.
+
+More time helps once the application has received the signal and is draining work. Here the shell forwards nothing, so extending the grace period misses the cause.
+
+A project without setup steps can remove the script entirely.
+
+=== 172-4
+[vi]
+Bạn có một đồng hồ chung. Sau 8 giây còn 22, sau 7 giây nữa còn 15. Không đặt lại đồng hồ giữa hai bước.
+
+[code]
+
+10 6 8 dùng 14 giây, vượt hạn 4 giây. Bài hỏi phần còn lại nên in 0. Nếu cần cảnh báo vượt hạn, hãy lưu riêng phần vượt thay vì để thời gian còn lại âm.
+
+[en]
+There is one clock. After eight seconds, 22 remain. Seven seconds later, 15 remain. The clock never resets between stages.
+
+[code]
+
+10 6 8 uses fourteen seconds, exceeding the budget by four. The remaining time is zero. Track the overrun separately if you need a deadline alert.

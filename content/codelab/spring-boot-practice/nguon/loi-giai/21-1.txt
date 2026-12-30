@@ -1,0 +1,47 @@
+=== 211-1
+[vi]
+Địa chỉ trang là http://localhost:5173. Dấu / đưa trình duyệt về gốc của địa chỉ ấy. Trong bảng Network, tìm dòng 5173 trước khi xem log Spring.
+
+Chọn 8090 vì đó là nơi xử lý sẽ nhầm đích cuối với đích đầu. Gọi thẳng 8090 tiện khi thử API nhưng cần cấu hình CORS.
+
+[en]
+The page is at http://localhost:5173. The slash starts at that origin’s root. Look for 5173 in Network before checking Spring logs.
+
+Picking 8090 confuses the backend with the first destination. Going directly to 8090 simplifies API checks but requires CORS.
+
+=== 211-2
+[vi]
+Thay base bằng giá trị thật trong từng phương án. Chỉ đuôi /loans khớp đúng địa chỉ đã đăng ký. Dấu / cuối không xóa phần api dư.
+
+Ghép /api lần nữa tạo /api/api/loans nên không khớp tuyến. Dùng hàm ghép URL tập trung giúp tránh lặp nhưng cần quy ước dấu / cuối.
+
+[en]
+Substitute the actual base in each option. Only /loans matches the registered route. A trailing slash cannot remove the extra api.
+
+Repeating /api produces /api/api/loans and misses the route. A shared URL builder avoids repetition but needs a trailing slash convention.
+
+=== 211-3
+[vi]
+Đọc dòng đầu như địa chỉ của người gọi. Bỏ /loans vì quyền CORS áp dụng theo origin. Với yêu cầu này Spring cần nhận diện http://localhost:4173.
+
+Giữ 5173 chỉ cho phép máy chủ phát triển cũ. Dùng proxy cùng origin đơn giản hơn nhưng cần cấu hình chuyển tiếp.
+
+[en]
+Read the first line as the caller’s address. Drop /loans because CORS is origin-based. Spring needs to recognize http://localhost:4173.
+
+Keeping 5173 only admits the old development server. A same-origin proxy simplifies access but needs forwarding rules.
+
+=== 211-4
+[vi]
+Giữ tên tham số ở ngoài phép mã hóa. Với A+B, dấu cộng thật thành %2B vì dấu + trần biểu diễn khoảng trắng trong dạng này.
+
+[code]
+
+Ghép thẳng q=A&B khiến B thành tham số riêng. URLSearchParams tiện cho nhiều bộ lọc ở trình duyệt nhưng không chạy trong Java.
+
+[en]
+Keep the key outside the encoding step. In A+B, a literal plus becomes %2B because a bare plus represents a space in this format.
+
+[code]
+
+Raw q=A&B makes B a separate parameter. URLSearchParams handles multiple browser filters but is unavailable in Java.

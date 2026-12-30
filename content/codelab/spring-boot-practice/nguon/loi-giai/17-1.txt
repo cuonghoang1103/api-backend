@@ -1,0 +1,67 @@
+=== 171-1
+[vi]
+Đặt ngón tay vào dòng RUN. Lúc ấy thư mục hiện tại là /src, vậy Maven tạo /src/target/desk.jar trong build. Sang FROM thứ hai, /app là chỗ đặt tệp mới.
+
+COPY thường tìm ở máy gửi context. Cần thêm --from=build để lấy đúng tệp. Đích desk.jar nằm trong /app. Chép vào /src/desk.jar cũng lấy đúng tệp nhưng lệnh chạy sẽ tìm sai nơi.
+
+Khi dự án có nhiều JAR, hãy đặt tên đầu ra rõ ràng trong Maven để tránh lấy nhầm bản phụ.
+
+[en]
+Point to RUN. The working directory is /src, so Maven creates /src/target/desk.jar in build. After the second FROM, /app is the destination.
+
+Plain COPY searches the submitted context. Use --from=build to fetch the artifact. The relative destination desk.jar resolves under /app. Copying to /src/desk.jar would leave the launch command looking in the wrong place.
+
+For projects producing several JARs, set a clear artifact name in Maven to avoid picking a secondary build.
+
+=== 171-2
+[vi]
+Đánh số 00101 từ 0 đến 4. Bước 2 đổi, nên bước 3 dù ghi 0 vẫn dùng đầu ra mới. Chạy lại 2, 3, 4 là ba bước.
+
+[code]
+
+Nếu không thấy 1, indexOf trả -1. Cứ lấy độ dài trừ -1 thì 000 cho 4, nhiều hơn cả số bước. Bản đầu lấy số 1 cuối nên chỉ đếm một bước.
+
+Đây là mô hình một chuỗi. Với nhiều tầng độc lập, Docker có thể dùng lại tầng không phụ thuộc vào thay đổi.
+
+[en]
+Number 00101 from 0 to 4. Step 2 changes, so step 3 consumes new input even though it shows 0. Rebuild steps 2, 3 and 4.
+
+[code]
+
+Without a 1, indexOf returns -1. Subtracting it from the length gives 4 for 000, more than the number of steps. The starter finds the last change and counts only one.
+
+This is a linear model. Docker can reuse an independent stage unaffected by the change.
+
+=== 171-3
+[vi]
+Có hai ràng buộc cứng. D phải sau A. P phải sau cả A, B và D. Vậy P đứng cuối. Còn B đặt ở đâu?
+
+Nếu đặt B trước D thì chỉ sửa một dòng Java cũng làm mất lớp tải thư viện. Đẩy B xuống ngay trước P cho thứ tự A D B P.
+
+Trong dự án nhiều module, còn phải chép các pom con cần cho Maven. Công thức này dựa trên đề đã giới hạn một module.
+
+[en]
+Two hard constraints apply. D follows A. P follows A, B and D, so P comes last. Where should B go?
+
+Putting B before D invalidates the download layer on every Java edit. Move B just before P to get A D B P.
+
+A multi-module project also needs the module POMs. This ordering assumes the single-module build in the question.
+
+=== 171-4
+[vi]
+Khoanh phần đứng trước dấu / đầu tiên. Với src/logs/a, phần đó là src, nên tệp được giữ. Chỉ target/a bị loại, còn hai tệp.
+
+[code]
+
+Đồng nghiệp dùng contains vì thấy chữ logs nằm trong đường dẫn. Ca mẫu vì thế còn 1. Còn target-old/x sẽ bị bỏ nhầm nếu so tiền tố target thiếu dấu /.
+
+Bài này chỉ mô phỏng hai quy tắc. Khi có mẫu phủ định hay ký tự đại diện, hãy kiểm bằng bộ dựng thay vì mở rộng hàm này.
+
+[en]
+Circle the first path component. For src/logs/a it is src, so the file stays. Only target/a disappears, leaving two.
+
+[code]
+
+A colleague uses contains because logs appears in the path. That leaves just one file. A prefix without the slash also drops target-old/x incorrectly.
+
+This model covers two rules. For negation and wildcard patterns, verify with the actual builder rather than extending this routine.

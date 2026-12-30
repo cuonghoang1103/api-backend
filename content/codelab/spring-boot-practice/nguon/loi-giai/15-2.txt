@@ -1,0 +1,71 @@
+=== 152-1
+[vi]
+Nếu chỉ nhìn số trung bình, bạn sẽ gọi người trực máy B. Thử nhìn khách thứ 950 khi xếp 1.000 lượt từ nhanh đến chậm. Ở A, vị trí ấy đã nằm trong nhóm chậm.
+
+Số đo từ histogram ước lượng p95 của A là 1007 ms, qua ngưỡng. B chỉ 353 ms. **Chỉ A** cần kiểm theo quy tắc này.
+
+Nếu muốn biết p95 toàn quầy, cộng số lượt trong từng khoảng thời gian của histogram rồi tính lại. Trung bình hai p95 cho 680 ms, nhưng con số đó không cho biết khách thứ 1.900 trong 2.000 lượt đợi bao lâu.
+
+[en]
+The mean alone would send you to B. Now picture the 950th customer in a list of 1,000 sorted by duration. On A that customer is already in the slow group.
+
+The histogram estimates A’s p95 at 1007 ms, over the limit. B is at 353 ms. **Only A** triggers this rule.
+
+For a desk-wide percentile, combine histogram bucket counts before estimating it. Averaging two p95s gives 680 ms, which cannot tell you how long the 1,900th of 2,000 customers waited.
+
+=== 152-2
+[vi]
+Cứ hình dung đồng hồ đếm lượt ở cửa. Lúc ghi 85 bạn chụp một ảnh, rồi thay đồng hồ mới. Ảnh thứ hai ghi 4, vậy đồng hồ mới đã đếm bốn lượt.
+
+[code]
+
+Nếu đồng hồ vẫn chạy, 2 lên 9 nghĩa là thêm 7. Hai số bằng nhau cho 0. **Chặn số âm** bằng max cũng cho 0 ở ca 85 4, làm mất bốn lượt.
+
+Ngoài đời, giữa hai lần lấy mẫu có thể đã tăng lên 90 rồi mới về 0. Hai ảnh không đủ để biết năm lượt đó. Prometheus dùng nhiều mẫu và ước lượng theo khoảng truy vấn.
+
+[en]
+Imagine a turnstile counter. You photograph it at 85, replace it, then photograph the new counter at 4. The replacement has recorded four entries.
+
+[code]
+
+Without a reset, 2 to 9 adds 7. Equal readings give zero. **Clamping negative differences** also gives zero for 85 4, losing four entries.
+
+In production the counter might have reached 90 before resetting. Two photos cannot reveal those five extra entries. Prometheus uses multiple samples and estimates across the query window.
+
+=== 152-3
+[vi]
+Bạn có thể vẽ bảng, mỗi hàng là một tuyến, mỗi cột là một mã. Đánh dấu ô A:1 hai lần vẫn chỉ chiếm một ô. B:1 nằm ở hàng khác, vậy có hai ô.
+
+[code]
+
+**Thử thêm A:2**. Lúc này có ba ô. Nếu chỉ lấy tuyến, kết quả vẫn là 2. Chỉ lấy mã cũng ra 2, sai vì đã gộp hai ô ở cột 1.
+
+Ở bài 15.2, nhãn theo người dùng tạo 20.000 chuỗi. Trong dự án quầy, giữ tên tuyến ổn định và chuyển mã phiếu sang log giúp tìm từng trường hợp mà không làm phình bộ số đo.
+
+[en]
+Draw a grid with routes as rows and IDs as columns. Marking A:1 twice still occupies one cell. B:1 is on another row, so two cells are occupied.
+
+[code]
+
+**Add A:2.** Three cells are now occupied. Keeping just routes gives 2. Keeping just IDs also gives 2 because the two cells in column 1 collapse.
+
+Lesson 15.2 shows 20,000 series from a user label. At the desk, stable route labels and loan IDs in logs support individual investigations without multiplying metrics.
+
+=== 152-4
+[vi]
+Nhìn dòng B trước. B chỉ có một dòng, nhưng hits bằng 2. Nếu viết COUNT thì B biến mất ngay. Vì vậy cần cộng hits.
+
+[code]
+
+**Thử trên A**. Bỏ dòng 200 trước, cộng 2 và 1 được 3. B được 2. C chỉ có 1 nên bị HAVING loại sau khi cộng. Nếu thêm hai lỗi 599 cho C, nó cùng điểm với A và đứng sau A theo tên.
+
+Trong báo cáo trực, bạn có thể xem thêm tỷ lệ lỗi. Tổng số lượt lỗi giúp ưu tiên nơi nhiều khách bị ảnh hưởng, còn tỷ lệ giúp phát hiện tuyến ít khách nhưng gần như luôn hỏng.
+
+[en]
+Start with B. It has one row but two hits. COUNT would make B disappear, so sum the hits column.
+
+[code]
+
+**Try A.** Drop the 200 row before adding 2 and 1 to get 3. B gets 2. HAVING removes C after aggregation because it has only 1. Add two 599s to C and it ties A, coming second alphabetically.
+
+An on-call report can also include error rates. Absolute counts prioritize customer impact, while rates highlight rarely used routes that almost always fail.

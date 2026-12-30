@@ -11,7 +11,7 @@ let total=0;
 const hints=new Set();
 for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-practice__'))){
   const pathName=path.relative(process.cwd(),path.join(base,file));
-  const isNew=/__sb-(?:7|8|9|10|11|12|13|14)-|__sb-moc-(?:8|9|10|11|12|13|14|15)\./.test(file);
+  const isNew=/__sb-(?:7|8|9|10|11|12|13|14|15|16|17|19|20|21)-|__sb-moc-(?:8|9|10|11|12|13|14|15)\./.test(file);
   const original=isNew?null:JSON.parse(execFileSync('git',['show','519c20b51:'+pathName],{encoding:'utf8'}));
   const published=JSON.parse(fs.readFileSync(pathName));
   const module=(await import('./'+published.moduleSlug+'.mjs')).default;
@@ -62,7 +62,7 @@ for(const file of fs.readdirSync(base).filter(f=>f.startsWith('spring-boot-pract
   }
 }
 const track=JSON.parse(fs.readFileSync(path.join(base,'_track.json')));
-const expected=track.modules.reduce((n,m)=>n+(/lab-|moc-/.test(m.slug)?1:5),0);
+const expected=track.modules.reduce((n,m)=>n+(/lab-|moc-/.test(m.slug)?(/^sb-(19|21)-/.test(m.slug)?2:1):/^sb-(1[5-9]|2[01])-/.test(m.slug)?4:5),0);
 assert.equal(total,expected);
 assert.equal(hints.size,expected*6);
 console.log({total,hints:hints.size,repeatCount:repeats.size});

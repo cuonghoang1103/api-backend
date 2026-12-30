@@ -1,0 +1,55 @@
+=== 173-1
+[vi]
+Viết hai dòng ra giấy. Maven xanh thì bỏ qua, Maven đỏ thì tải. failure() đúng ở dòng thứ hai. always() thỏa dòng đỏ nhưng cũng chạy ở dòng xanh.
+
+Ở đây job chỉ có hai bước. Khi thêm bước khác, failure() có thể đúng vì lỗi xảy ra trước Maven. Muốn phân biệt, hãy đặt id cho bước kiểm rồi xét outcome của chính bước ấy.
+
+[en]
+Write out two cases. Skip upload after success and upload after failure. failure() matches the second case. always() also runs on success.
+
+This job has just two steps. With extra steps, failure() may reflect an earlier error. To distinguish them, give the test step an ID and inspect its outcome.
+
+=== 173-2
+[vi]
+Khi thấy PR, bạn đã biết kết quả. Chỉ còn PUSH mới cần đọc tên nhánh. Java dừng phép hoặc ngay khi vế đầu đúng.
+
+[code]
+
+Đổi PR fix thành PUSH fix thì kết quả chuyển từ RUN sang SKIP. Nhánh Main viết hoa cũng phải bỏ qua vì tên nhánh phân biệt chữ hoa. Nếu dự án muốn kiểm cả nhánh phát hành, cần thêm quy tắc cụ thể.
+
+[en]
+A PR settles the outcome immediately. Only PUSH needs the branch name. Java short-circuits the OR once the first condition succeeds.
+
+[code]
+
+Changing PR fix to PUSH fix changes RUN to SKIP. Uppercase Main also misses the exact branch name. Add a specific rule if release branches need coverage.
+
+=== 173-3
+[vi]
+Hỏi job phải làm gì với kho từ xa. Checkout chỉ lấy bản sao về máy chạy. Biên dịch và ghi báo cáo đều diễn ra trên máy ấy. Vậy contents: read là đủ.
+
+Chọn none vì “chỉ chạy test” quên bước checkout. Chọn write cho cả workflow lại khiến mọi job nhận quyền rộng hơn. Khi tách job phát hành, cấp riêng quyền cần thiết cho nó.
+
+[en]
+Ask what the job does to the remote repository. Checkout retrieves a copy. Compilation and report creation happen on the runner, so contents: read suffices.
+
+Choosing none because the job only tests overlooks checkout. Giving the entire workflow write access broadens every job’s privileges. Grant release permissions separately.
+
+=== 173-4
+[vi]
+Gặp A đầu thì chưa hủy gì. Gặp B cũng vậy. A thứ hai thay A đầu, A thứ ba lại thay A thứ hai. Tổng là 2.
+
+[code]
+
+Dùng một cờ “đã có trùng” làm mất lần hủy thứ hai. Với X X X X, cờ vẫn chỉ cho 1 dù có ba lượt bị thay.
+
+Trong workflow thật, chọn khóa có tên nhánh để các nhóm độc lập. Đây là mô hình đơn giản, không xét lượt đã chạy xong trước khi có bản mới.
+
+[en]
+The first A cancels nothing. Neither does B. The second A replaces the first, and the third A replaces the second. That makes two cancellations.
+
+[code]
+
+A Boolean duplicate flag misses the second cancellation. X X X X still yields 1 with a flag even though three runs were replaced.
+
+In a workflow, include the branch in the group key. This simplified model ignores runs completed before the next update.

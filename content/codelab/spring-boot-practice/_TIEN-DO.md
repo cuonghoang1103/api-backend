@@ -1,3 +1,83 @@
+## Chương 17, 19, 20 và 21
+
+| Bài | Chọn | Java | SQL | Maven |
+|---|---:|---:|---:|---:|
+| 17.1 Dockerfile | 2 | 2 | 0 | 0 |
+| 17.2 Cấu hình | 2 | 2 | 0 | 0 |
+| 17.3 GitHub Actions | 2 | 2 | 0 | 0 |
+| 17.4 Compose | 2 | 2 | 0 | 0 |
+| 17.5 Lab | 0 | 0 | 0 | 1 |
+| 19.1 View | 2 | 2 | 0 | 0 |
+| 19.2 Thymeleaf | 2 | 2 | 0 | 0 |
+| 19.3 Form | 2 | 2 | 0 | 0 |
+| 19.4 Layout | 2 | 2 | 0 | 0 |
+| 19.5 Đăng nhập | 2 | 2 | 0 | 0 |
+| 19.6 Lab | 0 | 0 | 0 | 2 |
+| 20.1 Document | 2 | 2 | 0 | 0 |
+| 20.2 Spring Data | 2 | 2 | 0 | 0 |
+| 20.3 Chỉ mục | 2 | 2 | 0 | 0 |
+| 20.4 Đồng bộ | 2 | 2 | 0 | 0 |
+| 20.5 Lab | 0 | 0 | 0 | 1 |
+| 21.1 SPA | 3 | 1 | 0 | 0 |
+| 21.2 Refresh | 2 | 2 | 0 | 0 |
+| 21.3 Lỗi và CORS | 2 | 2 | 0 | 0 |
+| 21.4 Triển khai | 2 | 2 | 0 | 0 |
+| 21.5 Lab | 0 | 0 | 0 | 2 |
+| Mới | 35 | 33 | 0 | 6 |
+| Cả bộ | 191 | 167 | 30 | 55 |
+
+Sáu dự án mới nằm trong `nguon/du-an`. 175 dùng MockEnvironment. 196 và 196b dựng HTML qua Thymeleaf và MockMvc để kiểm vị trí lỗi, phần đầu trang và tên chứa thẻ. 205 chạy Java trong bộ nhớ. 215 kiểm thuộc tính cookie và việc dùng lại mã đã đổi. 215b kiểm GET, OPTIONS và nguồn bị từ chối trong Spring MVC.
+
+Câu chọn chương 15–16 và 17–21 có ví dụ bằng lời trong dữ liệu, bỏ khối đối chiếu khỏi đề. Mỗi đề trong phạm vi này có hai lỗi thường gặp. Các thẻ trùng đã được gộp. Trong 35 câu chọn mới, vị trí đáp án từ A đến D lần lượt có 11, 9, 8 và 7 câu. Sáu câu có đáp án dài nhất.
+
+### Kiểm từ gốc repo
+
+Đặt D là `content/codelab/spring-boot-practice/nguon`. Lệnh tổng hợp là `node "$D/_kiem.mjs"`. Lượt này chạy từng phần.
+
+- `node "$D/_maven.mjs"` chạy 49 dự án sẵn có. Chạy riêng 175, 196, 196b, 205, 215 và 215b bằng cùng lệnh kèm mã dự án. Tổng 159 test đạt ở 55 bản lời giải. Bản đầu trượt đúng tên test. Sáu bản sai mới đều bị bắt.
+- `node "$D/_kiem-khoa.mjs"` và lượt có `--public` đều qua. `node "$D/_http.mjs"` cần quyền mở cổng loopback. Chạy lại tại 127.0.0.1:8090 nhận 201, 200, 400, 404.
+- `node "$D/_dung.mjs" --all` qua toàn bộ 169 bài Java và mô hình phụ. Mỗi bản khởi đầu và bản sai mẫu trượt ít nhất một ca.
+- `node "$D/_pg.mjs" --track spring-boot-practice` và lượt có `--kho` đều qua 443 đề và 96 ca SQL trên PostgreSQL 14.19 qua socket Unix riêng.
+- `node scripts/kiem-java-vao-ra.mjs --bo spring-boot-practice --song 1` qua 671 ca ở 167 đề, trong đó 337 ca ẩn. Máy chấm chạy lời giải hai lần và kiểm bản đầu.
+- `node --import tsx "$D/_soat.mjs"`, `node "$D/_chu.mjs"` và `node "$D/_soat-java.mjs"` đều qua. Rà 2.658 gợi ý, không thấy câu trùng theo phép kiểm. Đối chiếu 331 ca theo bảng kết quả độc lập. Tính lại 132 ca mới từ lời đề bằng JavaScript và so từng kết quả, không thấy chênh lệch.
+- `node --import tsx --test src/services/codeLab.practice.test.ts frontend/src/lib/codelabToc.test.ts` qua 40 test. TypeScript qua kiểm toàn backend và hai tệp mục lục, dịch vụ. Kiểm cú pháp sáu đoạn TS/TSX sau khi điền đáp án bằng transpileModule. Thiếu Next trong frontend/node_modules nên bỏ qua kiểm toàn frontend. `git diff --check` sạch.
+
+### Năm đề cần duyệt kỹ
+
+17.1-2 giả định các lớp phụ thuộc tuyến tính. 17.3-4 chỉ xét lượt chưa hoàn thành. 19.2-2 mô phỏng hai ký tự, còn 19.6 kiểm HTML thật. 20.5 chỉ mô phỏng phân trang trong Java. 21.5-1 dùng mã ngẫu nhiên trong bộ nhớ, trả mã người mượn để test vòng đời cookie. Chưa chạy Docker, MongoDB hay trình duyệt. Dữ liệu explain lấy từ bài 20.3, dòng 460–462.
+
+### Ghi chú về khóa học
+
+Ở `content/courses/spring-boot/s20-mongodb.mjs`, dòng 122 ghi 16 MB. Dòng 55 ghi giới hạn 16.777.216 byte, chia cho 1.048.576 ở dòng 56 được 16 MiB. Nên thống nhất đơn vị.
+
+Ở `content/courses/spring-boot/s21-react-spring.mjs`, dòng 181 nói mã chèn qua XSS không đọc được biến trong module. Cần phân biệt với khả năng đọc dữ liệu từ phản hồi. Dòng 324 ghi nhận lượt refresh thành công 200 khi trang vẫn mở. HttpOnly bảo vệ giá trị cookie nhưng không bảo vệ thân phản hồi mà JavaScript được phép đọc.
+
+## Chương 15 và 16
+
+| Bài | Chọn | Java | PostgreSQL | Maven |
+|---|---:|---:|---:|---:|
+| 15.1 Actuator | 2 | 2 | 0 | 0 |
+| 15.2 Micrometer | 1 | 2 | 1 | 0 |
+| 15.3 Trace | 2 | 2 | 0 | 0 |
+| 15.4 Lab | 0 | 0 | 0 | 1 |
+| 16.1 HikariCP | 2 | 2 | 0 | 0 |
+| 16.2 Luồng ảo | 2 | 2 | 0 | 0 |
+| 16.3 Đo tải | 2 | 1 | 1 | 0 |
+| 16.4 Spring và Node | 2 | 2 | 0 | 0 |
+| 16.5 Lab | 0 | 0 | 0 | 1 |
+
+30 đề mới. Từ gốc repo, đặt D là `content/codelab/spring-boot-practice/nguon`.
+
+- `node "$D/_maven.mjs" 154 165` chạy riêng từng dự án. Sáu test đạt, hai bản đầu và hai bản sai trượt đúng như dự kiến. Actuator và Micrometer dùng registry Prometheus thật trong bộ nhớ. HikariCP dùng H2 2.3.232.
+- `java -Djdk.tracePinnedThreads=short "$D/_Pin.java"` ghi reason:MONITOR tại dòng 4 trên Java 21.
+- `node "$D/_dung.mjs"` và `node scripts/codelab-xuat-de.mjs --track spring-boot-practice --chi <slug>` dựng từng bài. Với hai bài SQL dùng `node "$D/_pg.mjs" --track spring-boot-practice --chi <slug>` thay lệnh xuất. PostgreSQL 14.19 qua 6 ca mới, kiểm lại 96 ca toàn bộ.
+- `node scripts/kiem-java-vao-ra.mjs --bo spring-boot-practice --chi __<slug>.json --song 1` qua 52 ca mới hai lần. Bản đầu và lỗi mẫu đều bị bắt. `node "$D/_soat-java.mjs"` rà 134 bài, đối chiếu 199 ca, không có sai lệch.
+- `node --import tsx "$D/_soat.mjs"` và `node "$D/_chu.mjs"` qua 369 đề, 2.214 gợi ý, không có câu trùng. `node --import tsx --test frontend/src/lib/codelabToc.test.ts src/services/codeLab.practice.test.ts` qua 40 test. `git diff --check` sạch.
+
+Năm đề cần duyệt kỹ gồm 15.1-2 vì mô hình bỏ ngưỡng kiểm lặp, 15.2-2 vì giả định thời điểm đặt lại, 15.3-4 vì đầu vào đã chuẩn hóa, 16.1-1 vì biểu đồ giả lập và 16.4-2 vì chỉ mô phỏng việc đồng bộ. Chưa chạy trình duyệt hoặc đo tải Tomcat.
+
+Bài 16.1 trong `content/courses/spring-boot/s16-hieu-nang.mjs` có hai điểm lệch giữa số đo và lời giảng. Dòng 18, OUT161A ghi active 0 idle 10 pending 0, nhưng dòng 200 mô tả active 9–10, idle 0–1, pending 90. Cũng trong OUT161A, lỗi chờ ghi 2001 ms và waiting=87, còn dòng 206 trích 2000 ms và waiting=88. Giá trị 90 có thể dùng làm ước tính khi 100 lượt cùng cần 10 kết nối, cần phân biệt với ảnh chụp thật.
+
 ## Vòng 3
 
 | Chương | Chọn | Java | PostgreSQL | Maven | Tổng |

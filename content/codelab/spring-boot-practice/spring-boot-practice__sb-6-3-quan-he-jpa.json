@@ -125,7 +125,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Several tickets refer to one camera. Support wants to predict the number of lookups.</p><p>The first-level cache reuses loaded objects within one persistence context. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read LAZY or JOIN followed by device IDs, with - for no link.</li><li>Count SELECTs including one page query.</li><li>LAZY adds one query per distinct nonempty ID.</li></ul><p>This models one first-level cache. Hibernate also has batch fetching, initialized proxies and second-level caching.</p><h4>Try this input</h4><pre>LAZY 3 3 - 4</pre><pre>3</pre><p>LAZY 3 3 - 4 requires one page query and two device queries for 3 and 4. The total is three.</p>",

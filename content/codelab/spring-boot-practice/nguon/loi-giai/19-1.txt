@@ -1,0 +1,51 @@
+=== 191-1
+[vi]
+Chuỗi catalogue có hai cách hiểu. Với @RestController nó là nội dung gửi đi. Với @Controller, khi không có @ResponseBody, nó là tên trang. Vậy sửa annotation trước khi đụng vào mẫu.
+
+Nếu chỉ thêm .html, khách sẽ thấy catalogue.html trên màn hình. Mở tab Network giúp bạn phân biệt thân văn bản với trang đã dựng.
+
+[en]
+The string catalogue has two meanings. With @RestController it is the body. With @Controller and no @ResponseBody it names a view. Change the annotation first.
+
+Adding .html merely displays catalogue.html. The Network panel helps distinguish plain text from rendered markup.
+
+=== 191-2
+[vi]
+Đọc nguyên văn ba mảnh. views/ đã có dấu gạch, .html đã có dấu chấm. Ghép liền cho views/list.html.
+
+[code]
+
+Ca a/ b .txt lộ lỗi ghi cứng hậu tố. Nếu bỏ qua hậu tố nhập, bạn sẽ tìm a/b.html. Trong ứng dụng thật, tên view nên do controller chọn từ tập đã biết.
+
+[en]
+Read the three pieces literally. views/ already has its slash and .html its dot. Joining them gives views/list.html.
+
+[code]
+
+The case a/ b .txt exposes a hardcoded suffix, producing a/b.html. In production, controllers should select view names from known options.
+
+=== 191-3
+[vi]
+Model giống một bảng tra. Có hàng label → Mic nhưng không có hàng name. Sửa biểu thức thành ${label} thì th:text lấy Mic và đặt vào span.
+
+Viết th:text="name" chỉ cho chữ name. Khi đổi tên một trường, hãy tìm cả nơi gán lẫn nơi đọc để không bỏ sót mẫu dùng chung.
+
+[en]
+Think of Model as a lookup table. It contains label → Mic and no name entry. With ${label}, th:text places Mic inside the span.
+
+Writing th:text="name" produces the word name. When renaming a property, check both assignment sites and shared templates.
+
+=== 191-4
+[vi]
+Tách việc nhận diện khỏi việc lấy đích. Nếu không có tiền tố đúng vị trí, dừng với VIEW. Nếu có, bỏ đúng chín ký tự của redirect: để giữ dấu / đầu đường dẫn.
+
+[code]
+
+oldredirect:/ok chứa đoạn chữ ấy nhưng không bắt đầu bằng nó. Dùng contains sẽ cắt nhầm ngay giữa tên. Spring thật còn tạo phản hồi chuyển hướng, bài này chỉ phân loại chuỗi.
+
+[en]
+Separate recognition from extraction. Return VIEW unless the prefix is at the start. Otherwise remove the nine characters of redirect: and preserve the leading slash.
+
+[code]
+
+oldredirect:/ok contains the marker without starting with it. Using contains cuts through the name. Spring also builds a redirect response, while this model only classifies strings.

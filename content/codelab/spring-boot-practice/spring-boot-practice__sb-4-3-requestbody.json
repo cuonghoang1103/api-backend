@@ -543,7 +543,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>An old printer sends and reads text. The new desk accepts and returns JSON only.</p><p>Content-Type describes the input. Accept describes supported responses. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-4-3-requestbody\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read Content-Type and Accept as json, text or *.</li><li>Accept only json input, otherwise return 415.</li><li>For json return 200 on json or * output acceptance and 406 otherwise.</li></ul><p>This models a local policy. MVC also considers wildcards, quality values and converters.</p><h4>Try this input</h4><pre>text text</pre><pre>415</pre><p>text text fails at input handling. The result is 415 even though the requested output also fails.</p>",

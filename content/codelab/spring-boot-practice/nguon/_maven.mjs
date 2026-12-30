@@ -12,6 +12,8 @@ import './_p8.mjs';
 import './_p9.mjs';
 import './_p11.mjs';
 import './_p4v.mjs';
+import './_p5v.mjs';
+import './_p6v.mjs';
 
 const root = path.resolve(dir,'../../../..');
 const temp = fs.mkdtempSync(path.join(dir,'_mvn-'));
@@ -60,7 +62,7 @@ try {
     assert.equal(a.count,b.count);
     if(mutation){
       const wrong=path.join(temp,key,'wrong');
-      const file=Object.keys(solved).find(f=>f.endsWith('/Desk.java'));
+      const file=projects[key].mutationFile ?? Object.keys(solved).find(f=>f.endsWith('/Desk.java'));
       assert.equal(solved[file].split(mutation[0]).length,2,key);
       save(wrong,{...solved,[file]:solved[file].replace(...mutation)});
       const c=maven(wrong);

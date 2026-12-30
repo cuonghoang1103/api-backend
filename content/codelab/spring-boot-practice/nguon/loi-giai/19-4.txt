@@ -1,0 +1,51 @@
+=== 194-1
+[vi]
+Tưởng tượng div là một ô trống. insert đặt header vào trong ô. replace nhấc cả ô ra và thay bằng header. Bộ chọn main > header chỉ khớp phương án thứ hai.
+
+th:insert giữ div nên header nằm sâu hơn. Đặt header làm thẻ chứa giảm lớp bọc nhưng cần xem cấu trúc fragment.
+
+[en]
+Imagine the div as a placeholder. insert puts the header inside it. replace swaps out the placeholder. The selector main > header matches only the second result.
+
+th:insert keeps the div and nests the header. A header host reduces wrappers but requires checking fragment structure.
+
+=== 194-2
+[vi]
+Hãy thử - /gear trước. Ở gốc, chỉ có /gear. Khi đặt thêm /lab, phần /gear giữ nguyên. Mẫu thật nên dùng biểu thức URL để Spring tự thêm context.
+
+[code]
+
+Nối nguyên dấu - làm sai đường dẫn gốc. th:href với biểu thức URL xử lý thêm tham số nhưng cần mẫu thật.
+
+[en]
+Try - /gear first. At root the result is /gear. Adding /lab preserves the entire /gear suffix. In a real template, a URL expression adds the context automatically.
+
+[code]
+
+Including the dash breaks the root path. A Thymeleaf URL expression handles parameters but needs a template.
+
+=== 194-3
+[vi]
+Đọc biểu thức như lời gọi hàm. Bên trái :: là nơi tìm, bên phải là phần cần lấy. Gear là dữ liệu truyền vào, nên nằm trong ngoặc sau banner.
+
+Đổi tên tệp thành Gear tìm sai mẫu. Dùng Model chung tiện cho nhiều phần nhưng tăng phụ thuộc ngầm.
+
+[en]
+Read the expression as a function call. The left side of :: locates the template and the right chooses the fragment. Gear is the argument inside banner’s parentheses.
+
+Changing the template name to Gear selects the wrong file. A shared Model helps multiple components but adds implicit dependencies.
+
+=== 194-4
+[vi]
+Với desk 7, máy chủ đã xuất desk-7.css. Tạo desk.css7 sẽ trỏ đến tệp khác. Khi đổi sang bản 8, cả đường dẫn trong mẫu và tệp đã xuất cần đổi cùng nhau.
+
+[code]
+
+Bỏ mã khiến URL cũ vẫn được dùng. Tên băm tự đổi theo nội dung nhưng cần bộ dựng.
+
+[en]
+For desk 7 the server publishes desk-7.css. Generating desk.css7 points elsewhere. When moving to revision 8, the template URL and published file must change together.
+
+[code]
+
+Omitting revision reuses the old URL. Content hashes update automatically but need build tooling.

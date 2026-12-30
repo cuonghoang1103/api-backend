@@ -1,0 +1,67 @@
+=== 161-1
+[vi]
+Đọc cột cuối theo chiều dọc. Từ 2 lên 5 rồi 9, hàng đợi tăng. Cùng lúc đó, cả sáu kết nối đều có người giữ.
+
+**Có phải rò rỉ?** Chưa biết. Sáu người có thể trả kết nối rồi sáu người khác mượn ngay, khiến cả ba ảnh đều giống nhau ở cột active. Một truy vấn chậm hay chờ dịch vụ ngoài trong giao dịch đều có thể tạo hình này.
+
+Hãy xem thời gian giữ và nơi mượn. Nếu chỉ tăng pool, bạn có thể chuyển hàng đợi từ ứng dụng sang cơ sở dữ liệu.
+
+[en]
+Read the last column vertically. The queue grows from 2 to 5 to 9 while all six connections remain occupied.
+
+**A leak?** We cannot tell yet. Six borrowers might return connections and six more take them immediately, leaving the active count unchanged. Slow queries and external calls inside transactions can both produce this pattern.
+
+Inspect hold duration and where connections were acquired. Increasing the pool may simply move the queue into the database.
+
+=== 161-2
+[vi]
+Hãy tính bằng **mili giây kết nối**. Sáu kết nối trong một giây cho 6000 mili giây để chia cho các lượt. Mỗi lượt cần 250, vậy được 24.
+
+[code]
+
+Với 3 400, một kết nối làm trung bình 2,5 lượt mỗi giây. Ba kết nối cho 7,5, đề yêu cầu in 7. Nếu chia nguyên 1000 cho 400 trước, bạn chỉ còn 2 rồi in 6.
+
+Đây là trần trung bình dài hạn. Với 2 1500, một giây đầu có thể chưa xong lượt nào. Sau nhiều giây, hai kết nối vẫn phục vụ trung bình hơn một lượt mỗi giây. Khi đo thật, hãy so tốc độ hoàn thành với trần này để tìm phần thời gian bị mất.
+
+[en]
+Count **connection milliseconds**. Six connections supply 6000 milliseconds per second. Each request needs 250, giving 24.
+
+[code]
+
+With 3 400, one connection averages 2.5 requests per second. Three give 7.5, so print 7. Integer division of 1000 by 400 first gives 2 and then 6.
+
+This is a long-run ceiling. With 2 1500, no request may finish in the first second. Over time the pair averages more than one completion per second. Compare actual throughput with this ceiling to investigate lost time.
+
+=== 161-3
+[vi]
+Dòng 28 cho biết **nơi không mượn được**. Muốn tìm nơi giữ quá lâu, hãy quay lại lần gọi đầu. Quầy chỉ có một khách, một kết nối, và hàm đã trả kết quả nhưng active vẫn là 1.
+
+Đóng ResultSet không đóng connection. Đưa connection vào đầu danh sách tài nguyên của try để Java đóng theo thứ tự ngược lại, kể cả khi truy vấn lỗi.
+
+Tăng pool lên 10 có thể làm ca hai lần gọi qua. Gọi lần thứ 11 sẽ gặp lại lỗi. Nếu ứng dụng đã dùng Spring JDBC, JdbcTemplate giúp bạn giao phần quản lý tài nguyên cho thư viện.
+
+[en]
+Line 28 tells you **where acquisition failed**. Look back at the first call to find what held the connection. There is one caller and one connection. The method returned but active is still 1.
+
+Closing a ResultSet leaves the connection open. Put the connection first in the try resource list so Java closes resources in reverse order even on failure.
+
+A pool of ten could pass the two-call test. Call eleven would fail again. If the application already uses Spring JDBC, JdbcTemplate can manage these resources for you.
+
+=== 161-4
+[vi]
+Đặt đơn vị cạnh số. 15 lượt chia cho 20 lượt mỗi giây còn lại đơn vị giây. Đảo phân số thì đơn vị cũng đảo, bạn biết ngay mình đang tính sai.
+
+[code]
+
+Với 5 3, phép chia 5000 cho 3 cho 1666, dư 2. Nếu chia 5 cho 3 trước rồi nhân 1000 sẽ chỉ ra 1000.
+
+**Cẩn thận với p50**. Little cho trung bình, không nói khách ở giữa danh sách đợi bao lâu. Để biết p50 hay p95, hãy đo từng lượt hoặc dùng histogram.
+
+[en]
+Write the units next to the values. Dividing 15 requests by 20 requests per second leaves seconds. Inverting the ratio inverts the unit, exposing the mistake.
+
+[code]
+
+For 5 3, dividing 5000 by 3 gives 1666 with remainder 2. Dividing 5 by 3 first and multiplying by 1000 yields only 1000.
+
+**Watch out for p50.** Little’s law gives a mean. It cannot tell you how long the median customer waited. For p50 or p95, measure individual requests or use a histogram.

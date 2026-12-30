@@ -1,0 +1,51 @@
+=== 203-1
+[vi]
+Cả hai chỉ mục đều lấy 20 tài liệu. Dòng cuối chỉ đọc 48 khóa thay vì 160 và không có SORT. Khi gearId đã cố định, thứ tự createdAt ngay sau nó giúp đọc theo thời gian. Đây là số đo trong bài học, không phải cam kết cho mọi tập dữ liệu.
+
+Chọn theo ms không phân biệt hai kế hoạch. Đặt rating trước có thể hợp khi lọc rất hẹp nhưng mất thứ tự thời gian.
+
+[en]
+Both indexes fetch twenty documents. The last reads 48 keys instead of 160 and avoids SORT. Once gearId is fixed, createdAt provides time order. These lesson measurements do not guarantee the same result for every dataset.
+
+Time alone cannot separate the two plans. Putting rating first can suit narrow filters but lose time ordering.
+
+=== 203-2
+[vi]
+Chia 48 thành hai nhóm đủ 20 và một nhóm dư 8. Cần ba nhóm. Với 160 thì vừa đủ tám nhóm, nên cộng một sau mọi phép chia sẽ sai.
+
+[code]
+
+Chia nguyên trực tiếp cho 2. Hiển thị số thập phân chính xác hơn nhưng khó đọc nhanh.
+
+[en]
+Split 48 into two groups of twenty and a remainder of eight. That needs three groups. With 160 there are exactly eight groups, so adding one unconditionally fails.
+
+[code]
+
+Plain integer division gives two. Decimals preserve detail but are harder to scan.
+
+=== 203-3
+[vi]
+Đừng chép thứ tự viết điều kiện. gearId là E vì cố định, createdAt là S vì cần thứ tự, rating là R vì nhận nhiều mức điểm. Kiểm lại bằng explain là bước sau khi chọn giả thuyết.
+
+Đặt rating trước thời gian làm tách thứ tự theo điểm. Lọc khoảng trước hữu ích nếu rất chọn lọc nhưng cần đo lại.
+
+[en]
+Do not copy the written predicate order. gearId is equality, createdAt is sort and rating is a range covering several scores. Use explain to test the resulting hypothesis.
+
+Putting rating before time splits ordering by score. Range-first can help selective filters but needs measurement.
+
+=== 203-4
+[vi]
+Tách M:4 thành hai câu hỏi. Đúng máy và đủ sao nên cộng một. L:5 đủ sao nhưng sai máy nên loại. Ca A B:5 cho 0 dù có điểm tối đa.
+
+[code]
+
+Bỏ kiểm mã cho 2. Lọc tại kho giảm truyền dữ liệu nhưng cần tối ưu chỉ mục.
+
+[en]
+Treat M:4 as two questions. The device matches and the rating qualifies, so add one. L:5 has enough stars but belongs elsewhere. A B:5 gives zero despite the maximum score.
+
+[code]
+
+Ignoring the ID gives two. Filtering in storage reduces transfers but needs index tuning.

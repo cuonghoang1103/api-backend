@@ -1,0 +1,22 @@
+=== 165-1
+[vi]
+Bắt đầu từ dòng first=2. Câu SQL đã chạy được. Dòng báo lỗi tiếp theo nói total=1, active=1, idle=0. Trong test này chỉ có một người mượn, vậy hãy quay lại lần gọi đầu để tìm tài nguyên bị giữ.
+
+**Dòng 28** chỉ chỗ lần thứ hai thất bại. Nhìn lên trên, bạn thấy connection được khai báo trước try. Java chỉ tự đóng hai tài nguyên trong ngoặc, theo thứ tự result rồi query. Đưa connection vào đầu danh sách để nó được đóng cuối cùng.
+
+[code]
+
+Chạy lại twice. Hai lần đều trả 2 và số kết nối đang mượn về 0. Nếu chỉ viết close ở cuối hàm, một ngoại lệ từ executeQuery có thể làm chương trình bỏ qua dòng đóng. Nếu chỉ tăng pool, lần gọi thứ ba sẽ lại kẹt khi pool có hai chỗ.
+
+Trong ứng dụng dùng JdbcTemplate, thư viện có thể quản lý việc mượn và trả giúp bạn. Bài này dùng H2 để quan sát vòng đời kết nối, không dùng thời gian chờ đo được làm mục tiêu hiệu năng.
+
+[en]
+Start at first=2. The SQL worked. The next error says total=1, active=1, idle=0. There is only one borrower in this test, so revisit the first call to find the retained resource.
+
+**Line 28** marks the second failure. Look above it. The connection is declared before try. Java closes only the resources in parentheses, first result and then query. Put the connection first in the list so it closes last.
+
+[code]
+
+Run twice again. Both calls return 2 and active connections drop to zero. A close call at the end can be skipped if executeQuery throws. Increasing the pool to two merely moves the failure to call three.
+
+JdbcTemplate can handle acquisition and return for you. This lab uses H2 to observe resource lifetimes. The measured timeout is not a performance target.

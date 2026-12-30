@@ -1,0 +1,542 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-16-3-do-tai",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-16-3-do-tai"
+  },
+  "exercises": [
+    {
+      "title": "Missing arrivals",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 15,
+      "points": 30,
+      "concepts": [
+        "Load testing and profiling",
+        "Interview",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Phỏng vấn",
+        "interview"
+      ],
+      "problemHtml": "<p>During a load test the desk freezes for three seconds. The report still shows a low p99 and the team plans to release.</p><p>A closed model waits for completions. An open model schedules arrivals independently of response time. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Each simulated client waits for its last response.</li><li>Explain why the report may miss waiting time.</li></ul><pre>10 clients, one request at a time</pre>",
+      "problemHtmlVi": "<p>Trong lúc đo tải, quầy đứng hình ba giây. Báo cáo vẫn có p99 thấp và nhóm định duyệt bản phát hành.</p><p>Mô hình đóng đợi lượt trước xong mới gửi lượt sau, mô hình mở lập lịch đến độc lập với thời gian trả lời. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mỗi khách thử chỉ gửi lượt mới khi lượt trước xong.</li><li>Chọn lý do báo cáo có thể bỏ sót thời gian chờ.</li></ul><pre>10 clients, one request at a time</pre>",
+      "inputSpec": "During a load test the desk freezes for three seconds. The report still shows a low p99 and the team plans to release.|||Trong lúc đo tải, quầy đứng hình ba giây. Báo cáo vẫn có p99 thấp và nhóm định duyệt bản phát hành.",
+      "outputSpec": "Each simulated client waits for its last response. Explain why the report may miss waiting time.|||Mỗi khách thử chỉ gửi lượt mới khi lượt trước xong. Chọn lý do báo cáo có thể bỏ sót thời gian chờ.",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "20 arrivals/s for 3 seconds|||20 lượt/s trong 3 giây",
+          "output": "An open schedule plans sixty arrivals during the pause.|||Lịch mở dự kiến 60 lượt trong khoảng dừng.",
+          "explanation": "Unsent requests have no response-time samples.|||Lượt chưa gửi không có mẫu thời gian phản hồi."
+        }
+      ],
+      "hintsJson": [
+        "Do simulated clients keep sending during the freeze?|||Trong lúc treo, khách thử có tiếp tục gửi không?",
+        "Consider arrivals that would have occurred during the pause.|||Xem những lượt lẽ ra đến trong ba giây đó.",
+        "Compare scheduled and actual arrivals.|||So số lượt dự kiến với số thực sự được gửi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "10 clients, one request at a time\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "10 clients, one request at a time\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "The generator slows down|||Bộ phát tự chậm lại\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Watch the simulated clients. All ten are waiting, so none starts another request during the freeze. Real customers can still arrive.</p><p>This is <strong>coordinated omission</strong>. The measurement misses arrivals that would have occurred during the slowdown. p99 covers measured samples only. More clients may narrow the gap without changing how arrivals are generated.</p><p>For twenty arrivals per second, use an open schedule. Three seconds imply sixty planned arrivals. Check dropped iterations too, or another group will go missing.</p>",
+      "solutionExplanationHtmlVi": "<p>Hãy nhìn đồng hồ của khách thử. Mười khách đều đang đợi, vậy trong lúc máy đứng hình họ không gửi thêm lượt nào. Người thật ngoài quầy vẫn có thể tới.</p><p>Đó là <strong>coordinated omission</strong>, phép đo bỏ sót những lượt đáng lẽ xuất hiện khi hệ thống chậm. p99 chỉ tính trên những gì đã đo được. Tăng số khách thử có thể giảm chênh lệch nhưng chưa thay đổi cách sinh lượt.</p><p>Nếu mục tiêu là 20 lượt đến mỗi giây, dùng lịch mở. Ba giây có 60 lượt dự kiến. Kiểm thêm số lượt bộ phát không khởi động được, nếu không bạn lại bỏ sót một nhóm khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Each simulated client waits for its last response. Explain why the report may miss waiting time.|||Mỗi khách thử chỉ gửi lượt mới khi lượt trước xong. Chọn lý do báo cáo có thể bỏ sót thời gian chờ.",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The generator slows down|||Bộ phát tự chậm lại"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The server drained the queue|||Máy chủ đã xử lý hết hàng đợi"
+              },
+              {
+                "ma": "c",
+                "noiDung": "p99 always excludes every stalled request|||p99 luôn loại toàn bộ lượt treo"
+              },
+              {
+                "ma": "d",
+                "noiDung": "All requests returned HTTP errors|||Mọi lượt đều nhận lỗi HTTP"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Watch the simulated clients. All ten are waiting, so none starts another request during the freeze. Real customers can still arrive.</p><p>This is <strong>coordinated omission</strong>. The measurement misses arrivals that would have occurred during the slowdown. p99 covers measured samples only. More clients may narrow the gap without changing how arrivals are generated.</p><p>For twenty arrivals per second, use an open schedule. Three seconds imply sixty planned arrivals. Check dropped iterations too, or another group will go missing.</p>|||<p>Hãy nhìn đồng hồ của khách thử. Mười khách đều đang đợi, vậy trong lúc máy đứng hình họ không gửi thêm lượt nào. Người thật ngoài quầy vẫn có thể tới.</p><p>Đó là <strong>coordinated omission</strong>, phép đo bỏ sót những lượt đáng lẽ xuất hiện khi hệ thống chậm. p99 chỉ tính trên những gì đã đo được. Tăng số khách thử có thể giảm chênh lệch nhưng chưa thay đổi cách sinh lượt.</p><p>Nếu mục tiêu là 20 lượt đến mỗi giây, dùng lịch mở. Ba giây có 60 lượt dự kiến. Kiểm thêm số lượt bộ phát không khởi động được, nếu không bạn lại bỏ sót một nhóm khác.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "p99 alone misses unscheduled requests.|||Chỉ nhìn p99 bỏ sót lượt không được sinh ra."
+        },
+        {
+          "loi": "Assuming all work finished overlooks clients waiting before sending again.|||Kết luận máy đã xử lý hết việc bỏ qua khách thử đang đợi phản hồi trước khi gửi tiếp."
+        }
+      ]
+    },
+    {
+      "title": "Release threshold",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "Load testing and profiling",
+        "Debug",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Làm quen",
+        "Sửa lỗi"
+      ],
+      "problemHtml": "<p>QA needs the number of requests slower than target. A colleague includes requests exactly on time.</p><p>A latency threshold must specify whether equality counts. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read a threshold in ms followed by durations in ms separated by spaces.</li><li>Values are integers from 0 to 10000.</li><li>Count durations strictly above the threshold.</li></ul><h4>Try this input</h4><pre>100 99 100 101</pre><pre>1</pre><p>100 99 100 101 gives 1 because only 101 exceeds the limit.</p>",
+      "problemHtmlVi": "<p>Nhóm kiểm thử muốn biết bao nhiêu lượt chậm hơn mục tiêu. Đồng nghiệp đang đếm cả những lượt vừa đúng hạn.</p><p>Ngưỡng độ trễ phải quy định rõ có tính giá trị bằng ngưỡng hay không. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Đọc ngưỡng ms rồi các thời gian ms cách nhau bằng dấu cách.</li><li>Các số nguyên từ 0 đến 10000.</li><li>In số lượt vượt ngưỡng, bỏ qua lượt bằng ngưỡng.</li></ul><h4>Thử với dữ liệu này</h4><pre>100 99 100 101</pre><pre>1</pre><p>100 99 100 101 cho 1 vì chỉ 101 vượt ngưỡng.</p>",
+      "inputSpec": "Read a threshold in ms followed by durations in ms separated by spaces.|||Đọc ngưỡng ms rồi các thời gian ms cách nhau bằng dấu cách.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "100 99 100 101",
+          "output": "1\n",
+          "explanation": "100 99 100 101 gives 1 because only 101 exceeds the limit.|||100 99 100 101 cho 1 vì chỉ 101 vượt ngưỡng."
+        },
+        {
+          "input": "10 12 13 14",
+          "output": "3\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Does an on-time request count?|||Một lượt đúng hạn có bị tính không?",
+        "Separate the threshold from measurements.|||Tách ngưỡng khỏi dữ liệu đo.",
+        "Start at index 1 and use strict greater-than.|||Duyệt từ vị trí 1 và dùng dấu lớn hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        int limit = Integer.parseInt(p[0]);\n        int slow = 0;\n        for (int i = 1; i < p.length; i++) {\n            if (Integer.parseInt(p[i]) < limit) slow++;\n        }\n        return Integer.toString(slow);\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "100 99 100 101\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "1\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "10 12 13 14\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-163-2 — Release threshold\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-163-2\",\n \"title\": \"Release threshold\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"100 99 100 101\\n\",\n   \"expected\": \"1\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"10 12 13 14\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiMiAwIDJcbiIsImV4cGVjdGVkIjoiMFxuIn0=\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiNTAgNTEgNDAgNjBcbiIsImV4cGVjdGVkIjoiMlxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        int limit = Integer.parseInt(p[0]);\n        int slow = 0;\n        for (int i = 1; i < p.length; i++) {\n            if (Integer.parseInt(p[i]) > limit) slow++;\n        }\n        return Integer.toString(slow);\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "100 99 100 101\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "1\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "10 12 13 14\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-163-2 — Release threshold\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-163-2\",\n \"title\": \"Release threshold\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"100 99 100 101\\n\",\n   \"expected\": \"1\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"10 12 13 14\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiMiAwIDJcbiIsImV4cGVjdGVkIjoiMFxuIn0=\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiNTAgNTEgNDAgNjBcbiIsImV4cGVjdGVkIjoiMlxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Place three requests on a timeline. 99 is left of the mark, 100 sits on it and 101 is to the right. Count only the right side.</p><pre>var p = line.split(\" \");\nint limit = Integer.parseInt(p[0]);\nint slow = 0;\nfor (int i = 1; i &lt; p.length; i++) {\n    if (Integer.parseInt(p[i]) &gt; limit) slow++;\n}\nreturn Integer.toString(slow);</pre><p><strong>A small revealing case</strong> is 2 0 2. Both requests meet the target, giving zero. Using &gt;= counts the second and gives 1. Iterating over the first number can also count the threshold itself.</p><p>For a release review, include the total number of requests. One slow request in three merits more attention than one in a million.</p>",
+      "solutionExplanationHtmlVi": "<p>Thử đặt ba lượt lên trục thời gian. 99 nằm bên trái mốc, 100 đúng mốc, 101 bên phải. Chỉ bên phải được tính.</p><pre>var p = line.split(\" \");\nint limit = Integer.parseInt(p[0]);\nint slow = 0;\nfor (int i = 1; i &lt; p.length; i++) {\n    if (Integer.parseInt(p[i]) &gt; limit) slow++;\n}\nreturn Integer.toString(slow);</pre><p><strong>Ca nhỏ nhất để bắt lỗi</strong> là 2 0 2. Hai lượt đều đạt nên kết quả là 0. Viết &gt;= làm lượt thứ hai bị tính, cho 1. Nếu duyệt cả số đầu thì còn đếm nhầm chính ngưỡng.</p><p>Khi báo cáo cho nhóm phát hành, hãy ghi cả tổng số lượt. Một lượt chậm trong ba lượt đáng chú ý hơn một lượt chậm trong một triệu lượt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "100 99 100 101\n",
+            "mongDoi": "1\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "10 12 13 14\n",
+            "mongDoi": "3\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "2 0 2\n",
+            "mongDoi": "0\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "50 51 40 60\n",
+            "mongDoi": "2\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using >= gives 2 because it counts the request taking exactly 100 ms.|||Dùng >= cho 2 vì phép so sánh tính cả lượt vừa đúng 100 ms."
+        },
+        {
+          "loi": "Counting faster requests reverses the slow-request measure.|||Đếm lượt nhanh hơn ngưỡng đảo ngược ý nghĩa của báo cáo chậm."
+        }
+      ]
+    },
+    {
+      "title": "Fair benchmark runs",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 15,
+      "points": 30,
+      "concepts": [
+        "Load testing and profiling",
+        "Interview",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Phỏng vấn",
+        "interview"
+      ],
+      "problemHtml": "<p>Build A is measured immediately after startup, B after two trial runs. The team wants steady-state timings.</p><p>The JIT compiler optimizes frequently executed code as the application runs. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Pick a repeat test that matches the goal.</li></ul><pre>A: run 1 / B: run 3</pre>",
+      "problemHtmlVi": "<p>Bản A được đo ngay sau khởi động, bản B được đo sau hai lần thử. Nhóm muốn so thời gian xử lý khi máy đã ổn định.</p><p>JIT biên dịch các đoạn mã chạy thường xuyên khi chương trình đang hoạt động. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn phép đo lại phù hợp với mục tiêu.</li></ul><pre>A: run 1 / B: run 3</pre>",
+      "inputSpec": "Build A is measured immediately after startup, B after two trial runs. The team wants steady-state timings.|||Bản A được đo ngay sau khởi động, bản B được đo sau hai lần thử. Nhóm muốn so thời gian xử lý khi máy đã ổn định.",
+      "outputSpec": "Pick a repeat test that matches the goal.|||Chọn phép đo lại phù hợp với mục tiêu.",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "Startup goal|||Mục tiêu khởi động",
+          "output": "The first run fits a startup benchmark.|||Lần đầu phù hợp khi muốn đo chi phí khởi động.",
+          "explanation": "Cold measurements may include startup costs.|||Đo lúc máy lạnh có thể phản ánh chi phí khởi động."
+        }
+      ],
+      "hintsJson": [
+        "Did both builds receive equivalent preparation?|||Hai bản đã chạy cùng số lượt chuẩn bị chưa?",
+        "Match the workload and warm-up conditions.|||Giữ kịch bản và điều kiện làm nóng giống nhau.",
+        "Repeat measurements after stabilization.|||Đo nhiều lượt sau khi thông số ổn định."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "A: run 1 / B: run 3\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "A: run 1 / B: run 3\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "Warm both, then retest|||Làm nóng cả hai rồi đo lại\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>You are varying two factors at once: the code and the warm-up stage. A faster B does not identify which factor caused the difference.</p><p>Use the same data, load and preparation period. Observe stabilization and repeat the measurements. Choosing just the fastest run hides variability users experience.</p><p>If desks restart often, keep a separate first-run report. It captures startup costs while this comparison targets steady operation.</p>",
+      "solutionExplanationHtmlVi": "<p>Bạn đang so hai thứ cùng lúc. Một là bản mã, hai là mức độ làm nóng. B nhanh hơn vẫn chưa cho biết yếu tố nào tạo chênh lệch.</p><p>Cho hai bản chạy cùng dữ liệu, tải và thời gian chuẩn bị. Theo dõi đến khi kết quả ổn định rồi lặp phép đo. Chỉ chọn lượt nhanh nhất sẽ bỏ qua dao động mà người dùng gặp.</p><p>Nếu quầy khởi động liên tục, hãy lưu thêm báo cáo riêng về lượt đầu. Cách đó cho thấy giá phải trả khi mở máy, còn bài này cần hiệu năng sau khi máy đã chạy đều.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Pick a repeat test that matches the goal.|||Chọn phép đo lại phù hợp với mục tiêu.",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Use B’s fastest run only|||Chỉ lấy lần nhanh nhất của B"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Change A’s user count|||Đổi số người dùng của A"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Warm both, then retest|||Làm nóng cả hai rồi đo lại"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Restart A before every measurement|||Đo lại A ngay sau mỗi lần khởi động"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>You are varying two factors at once: the code and the warm-up stage. A faster B does not identify which factor caused the difference.</p><p>Use the same data, load and preparation period. Observe stabilization and repeat the measurements. Choosing just the fastest run hides variability users experience.</p><p>If desks restart often, keep a separate first-run report. It captures startup costs while this comparison targets steady operation.</p>|||<p>Bạn đang so hai thứ cùng lúc. Một là bản mã, hai là mức độ làm nóng. B nhanh hơn vẫn chưa cho biết yếu tố nào tạo chênh lệch.</p><p>Cho hai bản chạy cùng dữ liệu, tải và thời gian chuẩn bị. Theo dõi đến khi kết quả ổn định rồi lặp phép đo. Chỉ chọn lượt nhanh nhất sẽ bỏ qua dao động mà người dùng gặp.</p><p>Nếu quầy khởi động liên tục, hãy lưu thêm báo cáo riêng về lượt đầu. Cách đó cho thấy giá phải trả khi mở máy, còn bài này cần hiệu năng sau khi máy đã chạy đều.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Repeating only B preserves the bias.|||Chỉ đo lại B giữ nguyên sai lệch vì A vẫn được đo lúc máy chưa ổn định."
+        },
+        {
+          "loi": "Picking B’s fastest run hides variation across runs.|||Chọn lượt nhanh nhất của B che mất dao động giữa các lượt chạy."
+        }
+      ]
+    },
+    {
+      "title": "Which query deserves attention?",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 25,
+      "concepts": [
+        "Load testing and profiling",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>Operations exports query statistics by instance. A colleague ranks queries by their slowest execution.</p><p>Total query time includes fast operations repeated frequently. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · query.sql</h4><ul><li>Return fingerprint and total_ms as the sum of elapsed_ms across instances per query pattern.</li><li>Sort by descending total then ascending fingerprint.</li><li>Keep the top two rows.</li></ul><pre>CREATE TABLE stats(fingerprint text, instance text, elapsed_ms int); INSERT INTO stats VALUES ('list','A',120),('list','B',90),('detail','A',160),('count','B',60)</pre><h4>Sample result</h4><pre>fingerprint | total_ms\n------------+---------\nlist        | 210     \ndetail      | 160</pre><p>The list pattern uses 120 and 90 ms across instances, totaling 210 ms.</p>",
+      "problemHtmlVi": "<p>Nhóm trực xuất số liệu từng câu truy vấn theo từng máy. Đồng nghiệp chỉ sắp theo lần chạy chậm nhất.</p><p>Tổng thời gian của một nhóm truy vấn cộng cả những lượt nhanh nhưng lặp nhiều lần. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · query.sql</h4><ul><li>Viết SQL trả fingerprint và total_ms là tổng elapsed_ms của mọi máy cho từng mẫu truy vấn.</li><li>Sắp tổng giảm dần rồi fingerprint tăng dần.</li><li>Chỉ lấy hai dòng đầu.</li></ul><pre>CREATE TABLE stats(fingerprint text, instance text, elapsed_ms int); INSERT INTO stats VALUES ('list','A',120),('list','B',90),('detail','A',160),('count','B',60)</pre><h4>Kết quả trên dữ liệu mẫu</h4><pre>fingerprint | total_ms\n------------+---------\nlist        | 210     \ndetail      | 160</pre><p>Mẫu list tốn 120 và 90 ms ở hai máy nên tổng 210 ms.</p>",
+      "inputSpec": "Tables and rows in setup.sql.|||Bảng và dữ liệu trong setup.sql.",
+      "outputSpec": "Return fingerprint and total_ms as the sum of elapsed_ms across instances per query pattern. Sort by descending total then ascending fingerprint. Keep the top two rows.|||Viết SQL trả fingerprint và total_ms là tổng elapsed_ms của mọi máy cho từng mẫu truy vấn. Sắp tổng giảm dần rồi fingerprint tăng dần. Chỉ lấy hai dòng đầu.",
+      "constraints": "PostgreSQL. Leave setup.sql intact. Each run gets fresh data.|||PostgreSQL. Giữ nguyên setup.sql. Mỗi lần chạy có dữ liệu riêng.",
+      "examplesJson": [
+        {
+          "input": "CREATE TABLE stats(fingerprint text, instance text, elapsed_ms int); INSERT INTO stats VALUES ('list','A',120),('list','B',90),('detail','A',160),('count','B',60)",
+          "output": "fingerprint | total_ms\n------------+---------\nlist        | 210     \ndetail      | 160     ",
+          "explanation": "The list pattern uses 120 and 90 ms across instances, totaling 210 ms.|||Mẫu list tốn 120 và 90 ms ở hai máy nên tổng 210 ms."
+        }
+      ],
+      "hintsJson": [
+        "How many results should one pattern on two instances produce?|||Hai máy cùng chạy một mẫu thì tính mấy dòng?",
+        "Aggregate by pattern before ranking.|||Gộp theo mẫu trước khi xếp hạng.",
+        "Apply SUM then ORDER BY and finally LIMIT.|||SUM rồi ORDER BY, cuối cùng LIMIT."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT fingerprint,elapsed_ms AS total_ms FROM stats ORDER BY total_ms DESC,fingerprint LIMIT 2\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE stats(fingerprint text, instance text, elapsed_ms int); INSERT INTO stats VALUES ('list','A',120),('list','B',90),('detail','A',160),('count','B',60)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT fingerprint, SUM(elapsed_ms) AS total_ms\nFROM stats GROUP BY fingerprint\nORDER BY total_ms DESC, fingerprint LIMIT 2;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE stats(fingerprint text, instance text, elapsed_ms int); INSERT INTO stats VALUES ('list','A',120),('list','B',90),('detail','A',160),('count','B',60)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Looking at individual rows, detail leads with 160. But both list rows describe the same pattern. Sum them first and list leads at 210.</p><pre>SELECT fingerprint, SUM(elapsed_ms) AS total_ms\nFROM stats GROUP BY fingerprint\nORDER BY total_ms DESC, fingerprint LIMIT 2;</pre><p><strong>Add 150 ms for count on A.</strong> Count now ties list at 210. Alphabetical order puts count first. Limiting before aggregation would select detail and count, dropping both list rows.</p><p>In pg_stat_statements, total time highlights expensive workloads. To find individual customers facing long waits, also inspect the distribution of request durations.</p>",
+      "solutionExplanationHtmlVi": "<p>Đọc riêng từng dòng, bạn thấy detail đứng đầu với 160. Nhưng hai dòng list là cùng một mẫu. Cộng trước, list lên 210 và đứng đầu.</p><pre>SELECT fingerprint, SUM(elapsed_ms) AS total_ms\nFROM stats GROUP BY fingerprint\nORDER BY total_ms DESC, fingerprint LIMIT 2;</pre><p><strong>Thêm count ở máy A với 150 ms</strong>. Tổng count bằng 210, bằng list. Thứ tự chữ đưa count lên trước list. Nếu đặt LIMIT trước khi cộng, hai dòng đầu là detail và count, đánh mất cả hai phần của list.</p><p>Trong pg_stat_statements, tổng thời gian giúp tìm chỗ tiêu tốn nhiều công sức. Muốn biết khách nào gặp độ trễ cao, xem thêm phân bố thời gian từng lượt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE stats(fingerprint text, instance text, elapsed_ms int); INSERT INTO stats VALUES ('list','A',120),('list','B',90),('detail','A',160),('count','B',60)",
+        "tepChinh": "query.sql",
+        "viDuVao": "CREATE TABLE stats(fingerprint text, instance text, elapsed_ms int); INSERT INTO stats VALUES ('list','A',120),('list','B',90),('detail','A',160),('count','B',60)",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Sample rows|||Dữ liệu mẫu",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "fingerprint",
+                "total_ms"
+              ],
+              "hang": [
+                [
+                  "list",
+                  210
+                ],
+                [
+                  "detail",
+                  160
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO stats VALUES ('count','A',150)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "fingerprint",
+                "total_ms"
+              ],
+              "hang": [
+                [
+                  "count",
+                  210
+                ],
+                [
+                  "list",
+                  210
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO stats VALUES ('detail','B',90),('list','C',100)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "fingerprint",
+                "total_ms"
+              ],
+              "hang": [
+                [
+                  "list",
+                  310
+                ],
+                [
+                  "detail",
+                  250
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking the largest row misses repeated work.|||Chỉ lấy dòng lớn nhất bỏ qua lượt lặp."
+        },
+        {
+          "loi": "Using MAX gives list only 120 ms because it drops B’s 90 ms contribution.|||Lấy MAX cho list chỉ thấy 120 ms vì bỏ phần 90 ms ở máy B."
+        }
+      ]
+    }
+  ]
+}

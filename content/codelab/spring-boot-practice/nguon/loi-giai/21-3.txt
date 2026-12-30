@@ -1,0 +1,51 @@
+=== 213-1
+[vi]
+Prop problem nhận p. Bắt đầu từ problem, đi qua errors rồi chọn đúng tên ô. Giá trị MIN mới là thông báo của days. Invalid chỉ tóm tắt cả lượt gửi.
+
+Dùng detail cho cả hai ô làm mất thông báo riêng của từng ô. Duyệt các khóa giúp hỗ trợ form động nhưng cần kiểm tra trường hợp lệ.
+
+[en]
+The problem prop receives p. Start at problem and enter errors and select the field name. MIN belongs to days. Invalid summarizes the whole submission.
+
+Using detail for both fields loses field-specific feedback. Iterating keys supports dynamic forms but requires field validation.
+
+=== 213-2
+[vi]
+Dòng Access-Control-Request-Method cho biết phương thức dự định dùng. Máy chủ từ chối ngay ở OPTIONS. Hãy kiểm quyền cho origin và tiêu đề yêu cầu trên máy chủ.
+
+Đọc 403 như phản hồi POST khiến nhóm tìm lỗi trong controller chưa chạy. Proxy nội bộ tránh lần hỏi khác origin nhưng cần quy tắc chuyển tiếp rõ ràng.
+
+[en]
+Access-Control-Request-Method identifies the intended method. The server refused OPTIONS. Check server permissions for the origin and requested headers.
+
+Reading 403 as a POST response sends the team to a controller that never ran. An internal proxy avoids cross-origin checks but needs clear routing.
+
+=== 213-3
+[vi]
+Với application/json kèm charset, phần trước dấu phân cách vẫn là application/json. Kiểm tên kiểu trước khi chọn cách đọc thân. Máy chủ vẫn có thể khai sai nên mã thật cần xử lý lỗi phân tích.
+
+[code]
+
+Chỉ so application/json khiến lỗi có cấu trúc bị đọc như văn bản. Thư viện phân tích media type xử lý thêm dấu ngoặc và chữ hoa nhưng cần cấu hình quy tắc nhận.
+
+[en]
+With a charset parameter, the media type remains application/json. Check it before selecting a parser. A server can mislabel data, so production code must still handle parsing failures.
+
+[code]
+
+Matching only application/json treats structured errors as text. A media type parser handles quotes and case but still needs acceptance rules.
+
+=== 213-4
+[vi]
+Xem phản hồi thứ hai là ảnh chụp trạng thái hiện tại. Với label -, dấu - yêu cầu bỏ toàn bộ lỗi. React có thể thay đối tượng lỗi bằng kết quả mới thay vì ghép các khóa.
+
+[code]
+
+Giữ lỗi cũ làm label vẫn đỏ dù đã sửa. Cập nhật từng ô phù hợp với kiểm tra riêng lẻ nhưng cần phân biệt phản hồi toàn form.
+
+[en]
+Treat the second response as a snapshot. In label -, the dash clears all errors. React can replace the error object rather than merging keys.
+
+[code]
+
+Keeping stale errors leaves label red after correction. Field updates suit individual checks but require distinguishing full-form responses.

@@ -1,0 +1,216 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-19-6-lab-19",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-19-6-lab-19"
+  },
+  "exercises": [
+    {
+      "title": "Errors in the right field",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "Chapter 19 lab + interview questions",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>The form redirects with zero days. Staff cannot see which input needs correction.</p><p>BindingResult preserves errors for Thymeleaf to display next to each field. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-19-6-lab-19\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fix submit to return form on errors and redirect:/loans on success.</li><li>Run mvn test and inspect both error fields.</li></ul><h4>Predict before running</h4><p>What if the name is blank but days are valid?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest checks days, label and success.</li><li><code>src/main/java/lab/Desk.java</code> Desk receives errors directly after Loan.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/resources/templates/form.html</code> Renders field values and errors</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.days · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Errors in the right field · Initially days, label fail → After the fix, 3/3 pass with no skips.</p><h4>Starter</h4><pre>302\n302\n302</pre><h4>After the fix</h4><pre>200 &lt;form&gt;\n200 &lt;form&gt;\n302</pre><p>days=0 gives MIN next to days.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Errors in the right field</p>",
+      "problemHtmlVi": "<p>Trang mượn chuyển về danh sách khi số ngày bằng 0. Nhân viên không biết cần sửa ô nào.</p><p>BindingResult giữ lỗi để mẫu Thymeleaf hiển thị cạnh từng ô. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-19-6-lab-19\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa submit để trả form khi có lỗi và redirect:/loans khi hợp lệ.</li><li>Chạy mvn test, xem cả hai ô báo lỗi.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Tên trống nhưng số ngày đúng thì sao?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest kiểm ngày, tên và lượt hợp lệ.</li><li><code>src/main/java/lab/Desk.java</code> Desk nhận lỗi ngay sau Loan.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/resources/templates/form.html</code> Hiển thị giá trị và lỗi theo từng ô</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.days · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Lỗi đúng ô · Ban đầu trượt days, label → Sau khi sửa, 3/3 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>302\n302\n302</pre><h4>Sau khi sửa</h4><pre>200 &lt;form&gt;\n200 &lt;form&gt;\n302</pre><p>days=0 cho MIN cạnh ô days.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Lỗi đúng ô</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially days, label fail. After the fix, 3/3 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt days, label. Sau khi sửa, 3/3 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "200 <form>\n200 <form>\n302",
+          "explanation": "days=0 gives MIN next to days.|||days=0 cho MIN cạnh ô days."
+        }
+      ],
+      "hintsJson": [
+        "What if the name is blank but days are valid?|||Tên trống nhưng số ngày đúng thì sao?",
+        "DeskTest checks days, label and success.|||DeskTest kiểm ngày, tên và lượt hợp lệ.",
+        "Desk receives errors directly after Loan.|||Desk nhận lỗi ngay sau Loan."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-thymeleaf</artifactId></dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/resources/templates/form.html",
+          "language": "html",
+          "code": "<form th:object=\"${loan}\">\n  <input th:field=\"*{days}\"><span id=\"days-error\" th:errors=\"*{days}\"></span>\n  <input th:field=\"*{label}\"><span id=\"label-error\" th:errors=\"*{label}\"></span>\n</form>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@org.springframework.stereotype.Controller\nclass Desk {\n    record Loan(@jakarta.validation.constraints.Min(value=1,message=\"MIN\") int days,\n                @NotBlank(message=\"REQUIRED\") String label) {}\n\n    @PostMapping(\"/loans\")\n    String submit(@Valid @ModelAttribute(\"loan\") Loan loan,\n                  org.springframework.validation.BindingResult errors) {\n\n        return \"redirect:/loans\";\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    MockMvc render(Desk desk) {\n        var resolver = new org.thymeleaf.templateresolver.ClassLoaderTemplateResolver();\n        resolver.setPrefix(\"templates/\");\n        resolver.setSuffix(\".html\");\n        resolver.setTemplateMode(\"HTML\");\n        var engine = new org.thymeleaf.spring6.SpringTemplateEngine();\n        engine.setTemplateResolver(resolver);\n        var views = new org.thymeleaf.spring6.view.ThymeleafViewResolver();\n        views.setTemplateEngine(engine);\n        return MockMvcBuilders.standaloneSetup(desk).setViewResolvers(views).build();\n    }\n\n    @Test void days() throws Exception {\n        var result = render(new Desk()).perform(post(\"/loans\").param(\"days\",\"0\").param(\"label\",\"Mic\"));\n        log(result).andExpect(status().isOk()).andExpect(view().name(\"form\"))\n            .andExpect(model().attributeHasFieldErrors(\"loan\",\"days\"))\n            .andExpect(content().string(org.hamcrest.Matchers.containsString(\"id=\\\"days-error\\\">MIN\")));\n    }\n    @Test void label() throws Exception {\n        var result = render(new Desk()).perform(post(\"/loans\").param(\"days\",\"2\").param(\"label\",\"\"));\n        log(result).andExpect(status().isOk()).andExpect(view().name(\"form\"))\n            .andExpect(model().attributeHasFieldErrors(\"loan\",\"label\"))\n            .andExpect(content().string(org.hamcrest.Matchers.containsString(\"id=\\\"label-error\\\">REQUIRED\")));\n    }\n    @Test void valid() throws Exception {\n        log(render(new Desk()).perform(post(\"/loans\").param(\"days\",\"2\").param(\"label\",\"Mic\")))\n            .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl(\"/loans\"));\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-thymeleaf</artifactId></dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/resources/templates/form.html",
+          "language": "html",
+          "code": "<form th:object=\"${loan}\">\n  <input th:field=\"*{days}\"><span id=\"days-error\" th:errors=\"*{days}\"></span>\n  <input th:field=\"*{label}\"><span id=\"label-error\" th:errors=\"*{label}\"></span>\n</form>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@org.springframework.stereotype.Controller\nclass Desk {\n    record Loan(@jakarta.validation.constraints.Min(value=1,message=\"MIN\") int days,\n                @NotBlank(message=\"REQUIRED\") String label) {}\n\n    @PostMapping(\"/loans\")\n    String submit(@Valid @ModelAttribute(\"loan\") Loan loan,\n                  org.springframework.validation.BindingResult errors) {\n        if (errors.hasErrors()) return \"form\";\n        return \"redirect:/loans\";\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    MockMvc render(Desk desk) {\n        var resolver = new org.thymeleaf.templateresolver.ClassLoaderTemplateResolver();\n        resolver.setPrefix(\"templates/\");\n        resolver.setSuffix(\".html\");\n        resolver.setTemplateMode(\"HTML\");\n        var engine = new org.thymeleaf.spring6.SpringTemplateEngine();\n        engine.setTemplateResolver(resolver);\n        var views = new org.thymeleaf.spring6.view.ThymeleafViewResolver();\n        views.setTemplateEngine(engine);\n        return MockMvcBuilders.standaloneSetup(desk).setViewResolvers(views).build();\n    }\n\n    @Test void days() throws Exception {\n        var result = render(new Desk()).perform(post(\"/loans\").param(\"days\",\"0\").param(\"label\",\"Mic\"));\n        log(result).andExpect(status().isOk()).andExpect(view().name(\"form\"))\n            .andExpect(model().attributeHasFieldErrors(\"loan\",\"days\"))\n            .andExpect(content().string(org.hamcrest.Matchers.containsString(\"id=\\\"days-error\\\">MIN\")));\n    }\n    @Test void label() throws Exception {\n        var result = render(new Desk()).perform(post(\"/loans\").param(\"days\",\"2\").param(\"label\",\"\"));\n        log(result).andExpect(status().isOk()).andExpect(view().name(\"form\"))\n            .andExpect(model().attributeHasFieldErrors(\"loan\",\"label\"))\n            .andExpect(content().string(org.hamcrest.Matchers.containsString(\"id=\\\"label-error\\\">REQUIRED\")));\n    }\n    @Test void valid() throws Exception {\n        log(render(new Desk()).perform(post(\"/loans\").param(\"days\",\"2\").param(\"label\",\"Mic\")))\n            .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl(\"/loans\"));\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Read the two failed tests. Both must return form but each field has its own message. Check errors.hasErrors() before redirecting.</p><pre>200 &lt;form&gt;\n200 &lt;form&gt;\n302</pre><p>With days=2 and a blank label, the template shows REQUIRED at label-error. Checking days alone would redirect this submission. Keep the redirect for valid input to prevent resubmission.</p>",
+      "solutionExplanationHtmlVi": "<p>Đọc hai test đỏ. Cả hai cần trả mẫu form nhưng mỗi ô có thông báo riêng. Dùng errors.hasErrors() trước khi chuyển hướng.</p><pre>200 &lt;form&gt;\n200 &lt;form&gt;\n302</pre><p>Với days=2 và label rỗng, mẫu in REQUIRED ở label-error. Nếu chỉ kiểm days, ca này bị chuyển về danh sách. Khi cả hai ô hợp lệ, giữ redirect để tránh gửi lại POST.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Redirecting on failure loses POST errors.|||Chuyển hướng khi sai làm mất lỗi của lượt POST."
+        },
+        {
+          "loi": "Checking days alone accepts blank labels.|||Chỉ kiểm days để lọt tên trống."
+        }
+      ]
+    },
+    {
+      "title": "Labels with markup",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "Chapter 19 lab + interview questions",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>The desk combines a shared header with a user-entered label. Angle brackets are interpreted as HTML.</p><p>Fragments reuse markup while th:text escapes displayed text. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-19-6-lab-19\">Open lesson</a></p><h4>Your task · card.html</h4><ul><li>Fix card.html to retain the banner from parts.html and display the literal label.</li><li>Run mvn test and compare the rendered HTML.</li></ul><h4>Predict before running</h4><p>Should b appear literally or in bold?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest checks the header and escaped characters.</li><li><code>src/main/java/lab/Desk.java</code> Desk supplies label to the card template.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/resources/templates/card.html</code> Combines the header with the device label</li><li><code>src/main/resources/templates/parts.html</code> Defines the shared header</li></ol><p>Open the directory containing pom.xml. Run mvn test before and after editing card.html. Leave DeskTest.java intact.</p><p>DeskTest.escaped · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Labels with markup · Initially escaped fail → After the fix, 2/2 pass with no skips.</p><h4>Starter</h4><pre>200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;&lt;b&gt;Lens&lt;/b&gt;&lt;/strong&gt;&lt;/main&gt;\n200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;Mic&lt;/strong&gt;&lt;/main&gt;</pre><h4>After the fix</h4><pre>200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;&amp;lt;b&amp;gt;Lens&amp;lt;/b&amp;gt;&lt;/strong&gt;&lt;/main&gt;\n200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;Mic&lt;/strong&gt;&lt;/main&gt;</pre><p>Angle brackets around Lens appear as text.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Labels with markup</p>",
+      "problemHtmlVi": "<p>Quầy ghép đầu trang chung với tên thiết bị do người dùng nhập. Tên có dấu ngoặc nhọn đang bị hiểu là HTML.</p><p>Fragment dùng lại cấu trúc chung, còn th:text hiển thị văn bản có thoát ký tự. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-19-6-lab-19\">Xem bài học</a></p><h4>Việc của bạn · card.html</h4><ul><li>Sửa card.html để giữ banner từ parts.html và hiển thị nguyên văn tên.</li><li>Chạy mvn test, so hai đoạn HTML.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Tên có thẻ b nên hiện chữ hay in đậm?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest kiểm header và ký tự đã thoát.</li><li><code>src/main/java/lab/Desk.java</code> Desk đưa label vào Model cho card.html.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/resources/templates/card.html</code> Ghép phần đầu trang với tên thiết bị</li><li><code>src/main/resources/templates/parts.html</code> Chứa phần đầu trang dùng chung</li></ol><p>Mở thư mục chứa pom.xml. Chạy mvn test trước và sau khi sửa card.html. Giữ nguyên DeskTest.java.</p><p>DeskTest.escaped · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Thẻ có tên đặc biệt · Ban đầu trượt escaped → Sau khi sửa, 2/2 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;&lt;b&gt;Lens&lt;/b&gt;&lt;/strong&gt;&lt;/main&gt;\n200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;Mic&lt;/strong&gt;&lt;/main&gt;</pre><h4>Sau khi sửa</h4><pre>200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;&amp;lt;b&amp;gt;Lens&amp;lt;/b&amp;gt;&lt;/strong&gt;&lt;/main&gt;\n200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;Mic&lt;/strong&gt;&lt;/main&gt;</pre><p>Tên Lens có dấu ngoặc được hiển thị như văn bản.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Thẻ có tên đặc biệt</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially escaped fail. After the fix, 2/2 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt escaped. Sau khi sửa, 2/2 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "200 <main><header>Desk</header><strong>&lt;b&gt;Lens&lt;/b&gt;</strong></main>\n200 <main><header>Desk</header><strong>Mic</strong></main>",
+          "explanation": "Angle brackets around Lens appear as text.|||Tên Lens có dấu ngoặc được hiển thị như văn bản."
+        }
+      ],
+      "hintsJson": [
+        "Should b appear literally or in bold?|||Tên có thẻ b nên hiện chữ hay in đậm?",
+        "DeskTest checks the header and escaped characters.|||DeskTest kiểm header và ký tự đã thoát.",
+        "Desk supplies label to the card template.|||Desk đưa label vào Model cho card.html."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-thymeleaf</artifactId></dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/resources/templates/card.html",
+          "language": "html",
+          "code": "<main><div th:replace=\"~{parts :: banner}\"></div><strong th:utext=\"${label}\"></strong></main>\n"
+        },
+        {
+          "name": "src/main/resources/templates/parts.html",
+          "language": "html",
+          "code": "<header th:fragment=\"banner\">Desk</header>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@org.springframework.stereotype.Controller\nclass Desk {\n    @GetMapping(\"/card\")\n    String card(@RequestParam String label, org.springframework.ui.Model model) {\n        model.addAttribute(\"label\",label);\n        return \"card\";\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    MockMvc render(Desk desk) {\n        var resolver = new org.thymeleaf.templateresolver.ClassLoaderTemplateResolver();\n        resolver.setPrefix(\"templates/\");\n        resolver.setSuffix(\".html\");\n        resolver.setTemplateMode(\"HTML\");\n        var engine = new org.thymeleaf.spring6.SpringTemplateEngine();\n        engine.setTemplateResolver(resolver);\n        var views = new org.thymeleaf.spring6.view.ThymeleafViewResolver();\n        views.setTemplateEngine(engine);\n        return MockMvcBuilders.standaloneSetup(desk).setViewResolvers(views).build();\n    }\n\n    String card(String label) throws Exception {\n        var result = render(new Desk()).perform(get(\"/card\").param(\"label\",label));\n        return log(result).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();\n    }\n    @Test void title() throws Exception {\n        var html = card(\"Mic\");\n        assertTrue(html.contains(\"<header>Desk</header>\"));\n        assertTrue(html.contains(\"<strong>Mic</strong>\"));\n    }\n    @Test void escaped() throws Exception {\n        var html = card(\"<b>Lens</b>\");\n        assertTrue(html.contains(\"&lt;b&gt;Lens&lt;/b&gt;\"));\n        assertFalse(html.contains(\"<b>\"));\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-thymeleaf</artifactId></dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/resources/templates/card.html",
+          "language": "html",
+          "code": "<main><div th:replace=\"~{parts :: banner}\"></div><strong th:text=\"${label}\"></strong></main>\n"
+        },
+        {
+          "name": "src/main/resources/templates/parts.html",
+          "language": "html",
+          "code": "<header th:fragment=\"banner\">Desk</header>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@org.springframework.stereotype.Controller\nclass Desk {\n    @GetMapping(\"/card\")\n    String card(@RequestParam String label, org.springframework.ui.Model model) {\n        model.addAttribute(\"label\",label);\n        return \"card\";\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    MockMvc render(Desk desk) {\n        var resolver = new org.thymeleaf.templateresolver.ClassLoaderTemplateResolver();\n        resolver.setPrefix(\"templates/\");\n        resolver.setSuffix(\".html\");\n        resolver.setTemplateMode(\"HTML\");\n        var engine = new org.thymeleaf.spring6.SpringTemplateEngine();\n        engine.setTemplateResolver(resolver);\n        var views = new org.thymeleaf.spring6.view.ThymeleafViewResolver();\n        views.setTemplateEngine(engine);\n        return MockMvcBuilders.standaloneSetup(desk).setViewResolvers(views).build();\n    }\n\n    String card(String label) throws Exception {\n        var result = render(new Desk()).perform(get(\"/card\").param(\"label\",label));\n        return log(result).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();\n    }\n    @Test void title() throws Exception {\n        var html = card(\"Mic\");\n        assertTrue(html.contains(\"<header>Desk</header>\"));\n        assertTrue(html.contains(\"<strong>Mic</strong>\"));\n    }\n    @Test void escaped() throws Exception {\n        var html = card(\"<b>Lens</b>\");\n        assertTrue(html.contains(\"&lt;b&gt;Lens&lt;/b&gt;\"));\n        assertFalse(html.contains(\"<b>\"));\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Open card.html. Keep th:replace for the banner and switch th:utext to th:text so the label stays literal.</p><pre>200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;&amp;lt;b&amp;gt;Lens&amp;lt;/b&amp;gt;&lt;/strong&gt;&lt;/main&gt;\n200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;Mic&lt;/strong&gt;&lt;/main&gt;</pre><p>Mic looks identical in both versions. With &lt;b&gt;Lens&lt;/b&gt; the HTML must contain &amp;lt;b&amp;gt;Lens&amp;lt;/b&amp;gt;. Removing the banner fails title.</p>",
+      "solutionExplanationHtmlVi": "<p>Mở card.html. Giữ th:replace cho banner. Đổi th:utext thành th:text để tên có dấu ngoặc được in nguyên văn.</p><pre>200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;&amp;lt;b&amp;gt;Lens&amp;lt;/b&amp;gt;&lt;/strong&gt;&lt;/main&gt;\n200 &lt;main&gt;&lt;header&gt;Desk&lt;/header&gt;&lt;strong&gt;Mic&lt;/strong&gt;&lt;/main&gt;</pre><p>Mic hiển thị giống nhau ở cả hai bản, nhưng với &lt;b&gt;Lens&lt;/b&gt; bạn cần thấy &amp;lt;b&amp;gt;Lens&amp;lt;/b&amp;gt; trong HTML. Nếu bỏ banner, test title sẽ trượt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "th:utext inserts user markup into the document.|||th:utext đưa thẻ người dùng vào HTML."
+        },
+        {
+          "loi": "Removing the banner drops the shared header.|||Xóa banner làm mất đầu trang dùng chung."
+        }
+      ]
+    }
+  ]
+}

@@ -531,7 +531,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Staff type inventory codes by hand. A final digit catches some typing errors.</p><p>A custom validator checks an application-specific rule. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-3-custom-validator\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read four ASCII digits.</li><li>Return OK if the last digit equals the first three summed modulo ten.</li><li>Return FORMAT for malformed input and CHECK for mismatch.</li></ul><p>This models ConstraintValidator. Null handling and messages are application decisions.</p><h4>Try this input</h4><pre>7894</pre><pre>OK</pre><p>For 7894, seven plus eight plus nine gives 24. Remainder four matches the last digit, yielding OK.</p>",

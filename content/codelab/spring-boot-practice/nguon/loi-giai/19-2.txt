@@ -1,0 +1,51 @@
+=== 192-1
+[vi]
+Tách hai thứ người trực thấy. Trong mã HTML là A&lt;B, còn trên màn hình là A<B. th:text thực hiện bước chuyển này. Thử với tên Mic sẽ không thấy khác biệt nên cần ca có dấu đặc biệt.
+
+Nếu dùng th:utext, tên <b>Lens</b> làm chữ Lens in đậm và mất hai thẻ trên màn hình. Với th:text, người trực thấy nguyên tên. Chỉ dùng HTML định dạng sẵn khi nội dung đã được kiểm soát.
+
+[en]
+Separate the document from the display. HTML contains A&lt;B while the screen shows A<B. th:text handles that conversion. Mic alone would hide the distinction.
+
+With th:utext, a label such as <b>Lens</b> renders as bold text. With th:text, staff see the full label including the tags. Reserve formatted HTML for controlled content.
+
+=== 192-2
+[vi]
+Theo dõi X&<. Sau lần đầu có X&amp;<. Sau lần thứ hai có X&amp;&lt;. Dấu & trong chuỗi mới phải được giữ để trình duyệt hiểu ký tự cần hiển thị.
+
+[code]
+
+Đảo thứ tự với A<B sẽ sinh A&amp;lt;B. Trình duyệt hiện A&lt;B thay vì dấu nhỏ hơn. Với thẻ thật, ưu tiên th:text để Thymeleaf xử lý cả ký tự ngoài hai dấu này.
+
+[en]
+Trace X&<. The first pass gives X&amp;<. The second gives X&amp;&lt;. Keep the newly generated ampersand so the browser can decode the entity.
+
+[code]
+
+Reversing the order on A<B produces A&amp;lt;B. The browser displays A&lt;B instead of a less-than sign. For a real card, use th:text so Thymeleaf also handles other characters.
+
+=== 192-3
+[vi]
+Viết hai cột cho danh sách Mic, Lens. Mic có index 0, count 1. Lens có index 1, count 2. Điều kiện s.count == 1 chỉ đúng với Mic. Một danh sách chỉ có một phần tử sẽ khiến s.last cũng đúng nên cần thử hai dòng.
+
+Dùng index bằng 1 chọn dòng thứ hai. s.first dễ đọc nhưng chỉ áp dụng cho đầu danh sách.
+
+[en]
+Write two columns for Mic and Lens. Mic has index 0 and count 1. Lens has index 1 and count 2. Only Mic satisfies s.count == 1. A one-item list also makes s.last true, so test two rows.
+
+Index one selects the second row. s.first is readable but specific to the first row.
+
+=== 192-4
+[vi]
+Hai bộ đếm có vai trò khác nhau. i đi qua mọi ký tự. visible chỉ tăng ở A vì phép && bỏ qua vế phải khi gặp H. Với HHAAA, hai ký tự đầu không tăng visible, đến vị trí 4 mới gặp A thứ hai.
+
+[code]
+
+Trả luôn 2 bỏ qua dòng ẩn. Lọc trước cho số thứ tự mới nhưng cần giữ vị trí gốc nếu muốn đối chiếu.
+
+[en]
+The counters serve different purposes. i visits every character. visible advances only on A because && skips its right side on H. In HHAAA, the second A appears at position four.
+
+[code]
+
+Returning two ignores hidden rows. Prefiltering gives new positions but requires retaining original indices.

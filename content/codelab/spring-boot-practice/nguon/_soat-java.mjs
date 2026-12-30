@@ -16,7 +16,7 @@ for (const file of fs.readdirSync(base).filter(f=>f.includes('__sb-') && f.endsW
     const id = data.moduleSlug.split('-').slice(1,3).join('')+'-'+(i+1);
     const cases = ex.testsJson.kiem;
     const expected = independent[id];
-    if (/^sb-(10|12|13|14)-/.test(data.moduleSlug)) assert.ok(expected, id+' thiếu bảng đối chiếu độc lập');
+    if (/^sb-(10|12|13|14|15|16|17|19|20|21)-/.test(data.moduleSlug)) assert.ok(expected, id+' thiếu bảng đối chiếu độc lập');
     const fail = reason => problems.push(id+' '+reason);
     if (new Set(cases.map(c=>normalize(c.mongDoi))).size<2 && !/bất biến/i.test(JSON.stringify(ex.constraints))) fail('chỉ một kết quả');
     if (expected) {

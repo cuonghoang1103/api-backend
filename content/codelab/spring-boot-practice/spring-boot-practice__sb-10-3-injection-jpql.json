@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk labels a cable kit Kit A's. The search box now reports a syntax error.</p><p>Parameter binding sends data separately from SQL syntax. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-3-injection-jpql\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose how to pass the name to JdbcTemplate for this template.</li></ul><pre>SELECT id FROM gear WHERE label = ?</pre><h4>Comparison case</h4><pre>label=Mic\n1</pre><p>One label occupies one parameter slot.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Staff select deadline order. The order stays unchanged despite binding the column name.</p><p>Column names are SQL syntax while placeholders represent values. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-3-injection-jpql\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose how to support the keys due and title.</li></ul><pre>ORDER BY ?</pre><h4>Comparison case</h4><pre>title\nlabel</pre><p>The title key maps to label.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

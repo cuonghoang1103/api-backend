@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { additional } from './_loi.mjs';
 import { strict as assert } from 'node:assert';
 import { esc, pre } from '../../pro192-practice/nguon/_chung.mjs';
 import { hai, lap } from '../../java-core-practice/nguon/_chung.mjs';
@@ -82,10 +83,12 @@ export function teach(ex,s,key,i,slug,proof) {
     if(tag==='42-2')req[l].push(vi?'Tự thử trên giấy với tên USB MIC. Hãy đề xuất cách truyền tên nhiều từ mà vẫn giữ kín mã tủ.':'Trace USB MIC on paper. Propose a way to send multiword names without exposing the locker.');
     if(tag==='36-3')req[l].push(vi?'Giả sử tệp có đúng tên nhưng thiếu lab.Desk. Bạn kiểm gì trong JAR trước khi sửa điều kiện trên bean?':'Suppose the filename is correct but lab.Desk is missing. What would you inspect in the JAR before changing the bean condition?');
     if(tag==='64-5')req[l].push(vi?'Đọc ba kế hoạch bên dưới. Hãy giải thích vì sao chỉ mục có thể đúng mà PostgreSQL vẫn quét bảng.':'Compare the three plans below. Explain why PostgreSQL may scan the table even with the correct index.');
-    const file=java?' · Task.java → Task.solve':sql?' · query.sql':choice?' · '+(vi?'Chọn một đáp án':'Pick one answer'):' · Desk.java';
+    const file=java?' · Task.java → Task.solve':sql?' · query.sql':choice?' · '+(vi?'Chọn một đáp án':'Pick one answer'):tag==='196-2'?' · card.html':' · Desk.java';
     const task=h((vi?'Việc của bạn':'Your task')+file)+'<ul>'+req[l].map(t=>'<li>'+t+'</li>').join('')+'</ul>';
     let material='';
-    if (choice) {
+    if (choice && /^sb-(1[567]|2[01]|19)-/.test(slug)) {
+      material=pre(s.code);
+    } else if (choice) {
       const comparison=s.example ? hai(s.example[1]) : trace;
       const input=s.example && first.input.includes('~') ? hai(first.input)[l] : first.input;
       material=pre(s.code)+h(vi?'Trường hợp đối chiếu':'Comparison case')+pre(input+'\n'+first.output)+p(comparison[l]);
@@ -112,14 +115,17 @@ export function teach(ex,s,key,i,slug,proof) {
           'App.java':vi?'Điểm khởi động của Spring Boot trong gói lab':'Spring Boot entry point in the lab package',
           'application.properties':'127.0.0.1:8090 · desk.days=14',
           'DeskTest.java':guide[l],
-          'Desk.java':near[l]
+          'Desk.java':near[l],
+          'form.html':vi?'Hiển thị giá trị và lỗi theo từng ô':'Renders field values and errors',
+          'parts.html':vi?'Chứa phần đầu trang dùng chung':'Defines the shared header',
+          'card.html':vi?'Ghép phần đầu trang với tên thiết bị':'Combines the header with the device label'
         }[base];
         return '<li><code>'+f+'</code> '+esc(role??(vi?'Tệp SQL áp dụng theo thứ tự phiên bản':'SQL applied in version order'))+'</li>';
       });
       map.sort((a,b)=>Number(b.includes('DeskTest'))-Number(a.includes('DeskTest'))||Number(b.includes('Desk.java'))-Number(a.includes('Desk.java')));
       const verdict=ex.dauRa[l].split(vi?' So kết quả':' Compare the results')[0];
       const observed=old[l].slice(old[l].indexOf(vi?'<h4>Bản đầu':'<h4>Starter'));
-      const instructions=vi?'IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java':'IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact';
+      const instructions=tag==='196-2'?(vi?'Mở thư mục chứa pom.xml. Chạy mvn test trước và sau khi sửa card.html. Giữ nguyên DeskTest.java.':'Open the directory containing pom.xml. Run mvn test before and after editing card.html. Leave DeskTest.java intact.'):vi?'IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java':'IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact';
       const failed=verdict.split('.')[0];
       const firstTest=failed.match(/(?:trượt |Initially )(\w+)/)?.[1];
       const read=vi?'DeskTest.'+firstTest+' · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm':'DeskTest.'+firstTest+' · On the first red line look for the test name and expected versus actual, or Caused by if startup fails';
@@ -163,10 +169,17 @@ export function teach(ex,s,key,i,slug,proof) {
   ex.moTa=prompt;
   ex.yeuCau=[];
   ex.goiY=[question,guide,near];
-  ex.loiHayGap=[trap,lap(l=>question[l]+' '+guide[l])];
+  const second=s.secondMistake ?? additional[tag];
+  ex.loiHayGap=[trap,second ? hai(second) : lap(l=>question[l]+' '+guide[l])];
+  ex.the=[...new Set(ex.the)];
+  if(choice && second) {
+    const comparison=hai(s.example[1]);
+    const context=s.example[3]?.includes('~') ? hai(s.example[3]) : story;
+    ex.viDu=[{input:context,output:comparison,explanation:trace}];
+  }
   ex.giaiThich=explanation;
   if(choice)ex.tests.cauHoi[0].giaiThich=explanation.en+'|||'+explanation.vi;
-  if(first)first.explanation=s.example ? hai(s.example[1]) : trace;
+  if(first && !(choice && second))first.explanation=s.example ? hai(s.example[1]) : trace;
   if(java)ex.dauVao=lap(l=>pieces(request[l])[0]);
   return ex;
 }

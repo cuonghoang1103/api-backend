@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Two loans with equal deadlines swap positions between pages. The data is unchanged.</p><p>Stable ordering needs a tie-breaker for equal values. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-2-thiet-ke-api-fe\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose ascending deadline order with unique IDs.</li></ul><pre>due=4 ids=7,8</pre><h4>Comparison case</h4><pre>due=3,5\n3 trước~3 first</pre><p>Distinct deadlines settle the order.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Several forms receive errors. The UI must recognize them across languages.</p><p>Stable error codes let clients localize messages. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-2-thiet-ke-api-fe\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Select the field to drive the message for days.</li></ul><pre>field=days code=DAYS_RANGE detail=Invalid</pre><h4>Comparison case</h4><pre>code=REQUIRED\nThiếu dữ liệu~Missing data</pre><p>The UI selects the required-field translation.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The UI team needs loan 7. You receive an OpenAPI path definition.</p><p>OpenAPI describes how to invoke HTTP operations. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-1-openapi-spring\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Select the request for ID 7.</li></ul><pre>GET /loans/{id}</pre><h4>Comparison case</h4><pre>id=3\nGET /loans/3</pre><p>ID 3 fills the path placeholder.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The UI displays the return date. The contract specifies a date without a time.</p><p>OpenAPI format adds meaning to a string type. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-1-openapi-spring\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the value for February 3, 2030.</li></ul><pre>type: string, format: date</pre><h4>Comparison case</h4><pre>1/1/2030\n2030-01-01</pre><p>Month and day both use two digits.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

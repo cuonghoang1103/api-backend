@@ -8,7 +8,7 @@
   "status": "PUBLISHED",
   "capNhatMoTa": true,
   "level": "INTERMEDIATE",
-  "description": "Chương 3–14 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
+  "description": "Chương 3–17 và 19–21 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.",
   "modules": [
     {
       "slug": "sb-3-0-ban-do-request",
@@ -531,6 +531,186 @@
       "name": "14.8 Gửi email: xác nhận địa chỉ, đặt lại mật khẩu",
       "level": "INTERMEDIATE",
       "description": "Hộp thư thử · Báo cáo gửi thư · Thư đến quá sớm · Lượt thử còn lại · Thư báo lỗi vĩnh viễn"
+    },
+    {
+      "slug": "sb-15-1-actuator",
+      "name": "15.1 Spring Boot Actuator, an toàn",
+      "level": "INTERMEDIATE",
+      "description": "Ba đèn lúc nửa đêm · Quyết định cho một máy · Cổng quản trị · Danh sách công khai"
+    },
+    {
+      "slug": "sb-15-2-micrometer-prometheus",
+      "name": "15.2 Số đo với Micrometer và Prometheus",
+      "level": "INTERMEDIATE",
+      "description": "Quầy nào cần xem trước? · Giây sau lần khởi động · Nhãn theo từng phiếu · Tuyến nào hay lỗi"
+    },
+    {
+      "slug": "sb-15-3-logging-traceid",
+      "name": "15.3 Log có cấu trúc và tracing",
+      "level": "INTERMEDIATE",
+      "description": "Dòng thư bị lạc · Chọn dòng của một lượt · Phiếu hỗ trợ lúc 02:00 · Dữ liệu ngoài hợp đồng"
+    },
+    {
+      "slug": "sb-15-4-lab-15",
+      "name": "15.4 Lab chương 15 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Hai đèn lệch nhau"
+    },
+    {
+      "slug": "sb-16-1-hikari-pool",
+      "name": "16.1 Kích thước pool kết nối với HikariCP",
+      "level": "INTERMEDIATE",
+      "description": "Bảng trực lúc 00:15 · Trần phục vụ · Lần mượn thứ hai · Thời gian trong hệ thống"
+    },
+    {
+      "slug": "sb-16-2-virtual-threads-tomcat",
+      "name": "16.2 Virtual thread trong server Spring Boot",
+      "level": "INTERMEDIATE",
+      "description": "Khóa riêng vẫn chậm · Lượt chờ cùng lúc · Đổi cấu hình Tomcat · Chỗ trống cho việc nền"
+    },
+    {
+      "slug": "sb-16-3-do-tai",
+      "name": "16.3 Đo tải và profiling",
+      "level": "INTERMEDIATE",
+      "description": "Khoảng trống trong phép đo · Ngưỡng phát hành · Bản đo công bằng · Truy vấn đáng ưu tiên"
+    },
+    {
+      "slug": "sb-16-4-spring-vs-node",
+      "name": "16.4 Spring Boot vs Node.js dưới tải",
+      "level": "INTERMEDIATE",
+      "description": "Hai hệ thống khác việc · Một vòng xử lý · Nhiều tiến trình hơn · Ngân sách kết nối"
+    },
+    {
+      "slug": "sb-16-5-lab-16",
+      "name": "16.5 Lab chương 16 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Kết nối bị giữ lại"
+    },
+    {
+      "slug": "sb-17-1-dockerfile-spring",
+      "name": "17.1 Dockerfile cho ứng dụng Spring Boot",
+      "level": "INTERMEDIATE",
+      "description": "Ảnh cuối thiếu JAR · Lớp phải dựng lại · Thứ tự tải thư viện · Tệp gửi sang máy dựng"
+    },
+    {
+      "slug": "sb-17-2-application-properties-docker",
+      "name": "17.2 Cấu hình cho môi trường container",
+      "level": "INTERMEDIATE",
+      "description": "Địa chỉ trong container · Giá trị nào thắng · Tín hiệu dừng · Ngân sách tắt máy"
+    },
+    {
+      "slug": "sb-17-3-github-actions-spring",
+      "name": "17.3 CI với GitHub Actions",
+      "level": "INTERMEDIATE",
+      "description": "Báo cáo khi đỏ · Nhánh được kiểm · Quyền của lượt kiểm · Lượt chạy mới nhất"
+    },
+    {
+      "slug": "sb-17-4-checkpoint-9",
+      "name": "17.4 Checkpoint: cả hệ thống chạy bằng một lệnh",
+      "level": "INTERMEDIATE",
+      "description": "Kho đã bật chưa? · Số lần kiểm kho · Cổng mở cho quầy · Thứ tự khởi động"
+    },
+    {
+      "slug": "sb-17-5-lab-17",
+      "name": "17.5 Lab chương 17 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Một gói cho hai môi trường"
+    },
+    {
+      "slug": "sb-19-1-mvc-view",
+      "name": "19.1 Spring MVC trả view: @Controller, Model và view resolver",
+      "level": "INTERMEDIATE",
+      "description": "Tên trang hiện trên màn hình · Đường dẫn mẫu · Ô tên trống · Lượt chuyển trang"
+    },
+    {
+      "slug": "sb-19-2-thymeleaf-co-ban",
+      "name": "19.2 Thymeleaf cơ bản: biểu thức, vòng lặp, điều kiện và xuất an toàn",
+      "level": "INTERMEDIATE",
+      "description": "Tên có dấu nhỏ hơn · Tên trên thẻ · Dòng đầu tiên · Số thứ tự sau lọc"
+    },
+    {
+      "slug": "sb-19-3-form-validation",
+      "name": "19.3 Form: th:object, th:field, BindingResult và Post/Redirect/Get",
+      "level": "INTERMEDIATE",
+      "description": "Vị trí nhận lỗi · Ô báo lỗi đầu tiên · Lỗi sau chuyển hướng · Một lượt lưu"
+    },
+    {
+      "slug": "sb-19-4-layout-fragment",
+      "name": "19.4 Layout, fragment và tài nguyên tĩnh",
+      "level": "INTERMEDIATE",
+      "description": "Phần đầu dùng chung · Đường dẫn dưới thư mục con · Tham số của header · Tên tệp tài nguyên"
+    },
+    {
+      "slug": "sb-19-5-form-login",
+      "name": "19.5 Form đăng nhập, session và CSRF bên cạnh API JWT",
+      "level": "INTERMEDIATE",
+      "description": "Vòng lặp đăng nhập · Chọn chuỗi bảo mật · Form bị từ chối · Đăng xuất bằng form"
+    },
+    {
+      "slug": "sb-19-6-lab-19",
+      "name": "19.6 Lab chương 19 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Lỗi đúng ô · Thẻ có tên đặc biệt"
+    },
+    {
+      "slug": "sb-20-1-mongo-vi-sao",
+      "name": "20.1 Document và bảng: khi nào MongoDB hợp",
+      "level": "INTERMEDIATE",
+      "description": "Lịch sử trong thẻ máy · Số phụ kiện · Dữ liệu bắt buộc · Dạng thẻ cũ"
+    },
+    {
+      "slug": "sb-20-2-spring-data-mongo",
+      "name": "20.2 @Document, MongoRepository và MongoTemplate",
+      "level": "INTERMEDIATE",
+      "description": "Tên collection · Đánh giá đủ sao · Cập nhật lượt thích · Tổng thay đổi"
+    },
+    {
+      "slug": "sb-20-3-mongo-query-index",
+      "name": "20.3 Truy vấn, chỉ mục và aggregation",
+      "level": "INTERMEDIATE",
+      "description": "Ba kế hoạch đọc · Chi phí trên một dòng · Thứ tự các trường · Điểm cao theo máy"
+    },
+    {
+      "slug": "sb-20-4-mongo-ket-hop",
+      "name": "20.4 MongoDB bên cạnh PostgreSQL trong một app",
+      "level": "INTERMEDIATE",
+      "description": "Hai kho dữ liệu · Phiếu thiếu lịch sử · Khóa ghi lại · Mốc đồng bộ"
+    },
+    {
+      "slug": "sb-20-5-lab-20",
+      "name": "20.5 Lab chương 20 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Trang trước của lịch sử"
+    },
+    {
+      "slug": "sb-21-1-kien-truc-spa",
+      "name": "21.1 Kiến trúc SPA + API: dev proxy, CORS hay cùng origin",
+      "level": "INTERMEDIATE",
+      "description": "Đường đi của phiếu · Tiền tố ở hai nơi · Cổng thử bản dựng · Lọc theo tên thiết bị"
+    },
+    {
+      "slug": "sb-21-2-jwt-refresh-cookie",
+      "name": "21.2 Đăng nhập, access token trong bộ nhớ, refresh token trong cookie HttpOnly",
+      "level": "INTERMEDIATE",
+      "description": "Cookie lúc tải lại · Hai lần bấm cùng lúc · Lượt thử cuối · Mất phiên giữa hai thẻ"
+    },
+    {
+      "slug": "sb-21-3-cors-loi",
+      "name": "21.3 Lỗi và CORS trọn tuyến: ProblemDetail trong form React",
+      "level": "INTERMEDIATE",
+      "description": "Hai ô báo lỗi · Lỗi trước khi gửi · Phản hồi ngoài dự kiến · Xóa lỗi cũ"
+    },
+    {
+      "slug": "sb-21-4-deploy-spa-api",
+      "name": "21.4 Triển khai app React và API Spring cùng nhau",
+      "level": "INTERMEDIATE",
+      "description": "Đường dẫn sau khi tải lại · Địa chỉ bên trong bản dựng · Đường dẫn dành cho API · Bản HTML cũ"
+    },
+    {
+      "slug": "sb-21-5-lab-21",
+      "name": "21.5 Lab chương 21 + câu hỏi phỏng vấn",
+      "level": "INTERMEDIATE",
+      "description": "Một lần đổi phiên · Nguồn của màn hình quầy"
     }
   ]
 }

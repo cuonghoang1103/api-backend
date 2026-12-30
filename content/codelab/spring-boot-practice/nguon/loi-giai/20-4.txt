@@ -1,0 +1,51 @@
+=== 204-1
+[vi]
+Điểm quyết định là lúc SQL đã lưu thành công. BEFORE_COMMIT còn có thể gặp lỗi ở bước cuối. AFTER_COMMIT giúp tránh bản ghi giả, nhưng nếu máy dừng trước khi ghi MongoDB thì lịch sử vẫn có thể thiếu.
+
+Ghi trước commit có thể tạo lịch sử sai. Outbox chống mất sự kiện tốt hơn nhưng cần tiến trình chuyển tiếp.
+
+[en]
+The decisive moment is successful SQL commit. BEFORE_COMMIT can still precede a failure. AFTER_COMMIT avoids phantom history but a crash before writing MongoDB can still leave a gap.
+
+Writing before commit can create false history. An outbox improves durability but needs a relay.
+
+=== 204-2
+[vi]
+B có trong sổ phiếu nhưng thiếu ở lịch sử, A có cả hai, C thiếu. Duyệt sổ phiếu giữ được B trước C. Một lượt đối chiếu thật cần hai ảnh chụp cùng mốc để tránh báo nhầm dữ liệu đang chuyển.
+
+[code]
+
+Đảo hai danh sách tìm sai loại thiếu. Đối chiếu theo lô tiết kiệm bộ nhớ nhưng cần mốc ổn định.
+
+[en]
+B appears only in loans, A in both, C only in loans. Scanning the loan list preserves B before C. Real reconciliation needs a common cutoff to avoid flagging in-flight work.
+
+[code]
+
+Reversing the lists finds the wrong gap. Batch reconciliation saves memory but requires stable boundaries.
+
+=== 204-3
+[vi]
+Tưởng tượng L1 được cấp rồi trả. Hai sự kiện có cùng mã phiếu nhưng khác mã sự kiện. Dùng E7 và E8 để lưu cả hai, còn lần giao lại E7 sẽ gặp khóa đã tồn tại.
+
+Tạo mã mới mỗi lần khiến kho nhận trùng. Chỉ mục duy nhất tăng chi phí ghi nhưng bảo vệ cả khi nhiều máy cùng nhận.
+
+[en]
+Imagine L1 issued then returned. Both events share a loan ID but differ in event ID. Store E7 and E8 separately while a replay of E7 finds its existing key.
+
+A fresh ID for every delivery admits duplicates. A unique index adds write cost but protects concurrent consumers.
+
+=== 204-4
+[vi]
+Mốc 95 còn cách 100 năm giây. Ở ca 8 10, lịch sử đã vượt mốc đang so nên độ trễ bằng 0. Lấy trị tuyệt đối cho 2 và báo động nhầm.
+
+[code]
+
+Đảo phép trừ cho 0 sai. Đếm sự kiện thiếu đo khối lượng nhưng không cho biết thời gian.
+
+[en]
+Checkpoint 95 trails 100 by five seconds. In 8 10 history is ahead, so lag is zero. Absolute difference would report two and raise a false alert.
+
+[code]
+
+Reversing subtraction incorrectly gives zero. Counting missing events measures volume but not time.

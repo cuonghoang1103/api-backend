@@ -1,0 +1,51 @@
+=== 201-1
+[vi]
+Nhìn vào cách đọc. Trang đầu cần vài lượt gần đây, nhưng một mảng không giới hạn cứ tăng theo tuổi thiết bị. Tách từng lượt và giữ mã máy giúp truy vấn theo trang. Mảng phụ kiện nhỏ lại hợp để nhúng.
+
+Nhúng tất cả làm thẻ lớn dần tới giới hạn. Nhúng vài lượt mới nhất đọc nhanh nhưng cần đồng bộ.
+
+[en]
+Look at the read pattern. The first page needs recent loans, while an unbounded array grows with the device’s age. Separate records with a device reference support paging. A small cable list fits embedding.
+
+Embedding all loans grows the card toward the size limit. Embedding recent loans speeds reads but needs synchronization.
+
+=== 201-2
+[vi]
+Đếm số món, không đếm số loại. A,A,B là ba món nhưng chỉ hai loại. Dấu - phải được xử lý trước khi split vì split vẫn tạo một phần tử cho nó.
+
+[code]
+
+Dùng tập hợp làm mất một dây A. Mảng thật giữ kiểu dữ liệu nhưng cần bộ đọc tài liệu.
+
+[en]
+Count pieces, not categories. A,A,B contains three pieces but two types. Handle the dash before split because splitting it still yields one token.
+
+[code]
+
+A set loses one A cable. Real arrays preserve types but require a document reader.
+
+=== 201-3
+[vi]
+Một tác vụ nhập có thể bỏ qua form và controller. Vì thế ràng buộc phải ở nơi cả hai đường đều đi qua. Bộ kiểm schema có thể yêu cầu gearId nhưng không tự xác nhận máy tồn tại ở kho khác.
+
+Chỉ kiểm form bỏ lọt tác vụ nhập. Kiểm thêm ở API cho lỗi dễ đọc nhưng cần đồng bộ luật.
+
+[en]
+An importer can bypass both the form and controller. Enforce the requirement where both paths meet. A validator can require gearId but cannot establish existence in another store.
+
+Form-only validation misses imports. API validation improves messages but duplicates rules.
+
+=== 201-4
+[vi]
+Thử - Lens. Không có label nên phải lùi về name. Còn Mic Old có cả hai, vì vậy tên mới thắng. Trường hợp - - cần giá trị dự phòng rõ nghĩa.
+
+[code]
+
+Ưu tiên name cho Old sai. Chuyển dữ liệu một lần giảm nhánh đọc nhưng cần triển khai nâng cấp.
+
+[en]
+Try - Lens. The missing label triggers fallback to name. Mic Old has both, so the new name wins. For - - return an explicit fallback.
+
+[code]
+
+Prioritizing name incorrectly gives Old. A one-time migration simplifies reads but needs rollout planning.

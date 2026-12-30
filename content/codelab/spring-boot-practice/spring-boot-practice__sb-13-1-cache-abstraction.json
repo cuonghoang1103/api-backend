@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk reads device labels hundreds of times an hour. Labels change only during catalogue edits.</p><p>Cache-aside checks a cache before loading missing data from storage. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-1-cache-abstraction\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the step after a cache miss loads a label from storage.</li></ul><pre>get(M) → miss → load(M)</pre><h4>Comparison case</h4><pre>get(M) → hit\nMic</pre><p>The cache already holds Mic.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Only one device remains. Two borrowers see the same cached stock before booking.</p><p>Cached values can lag behind storage. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-1-cache-abstraction\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose where to decide whether to issue the device.</li></ul><pre>cached=1 stored=0</pre><h4>Comparison case</h4><pre>cached=1 stored=1\n1</pre><p>A successful issue consumes the last unit.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

@@ -1,0 +1,67 @@
+=== 163-1
+[vi]
+Hãy nhìn đồng hồ của khách thử. Mười khách đều đang đợi, vậy trong lúc máy đứng hình họ không gửi thêm lượt nào. Người thật ngoài quầy vẫn có thể tới.
+
+Đó là **coordinated omission**, phép đo bỏ sót những lượt đáng lẽ xuất hiện khi hệ thống chậm. p99 chỉ tính trên những gì đã đo được. Tăng số khách thử có thể giảm chênh lệch nhưng chưa thay đổi cách sinh lượt.
+
+Nếu mục tiêu là 20 lượt đến mỗi giây, dùng lịch mở. Ba giây có 60 lượt dự kiến. Kiểm thêm số lượt bộ phát không khởi động được, nếu không bạn lại bỏ sót một nhóm khác.
+
+[en]
+Watch the simulated clients. All ten are waiting, so none starts another request during the freeze. Real customers can still arrive.
+
+This is **coordinated omission**. The measurement misses arrivals that would have occurred during the slowdown. p99 covers measured samples only. More clients may narrow the gap without changing how arrivals are generated.
+
+For twenty arrivals per second, use an open schedule. Three seconds imply sixty planned arrivals. Check dropped iterations too, or another group will go missing.
+
+=== 163-2
+[vi]
+Thử đặt ba lượt lên trục thời gian. 99 nằm bên trái mốc, 100 đúng mốc, 101 bên phải. Chỉ bên phải được tính.
+
+[code]
+
+**Ca nhỏ nhất để bắt lỗi** là 2 0 2. Hai lượt đều đạt nên kết quả là 0. Viết >= làm lượt thứ hai bị tính, cho 1. Nếu duyệt cả số đầu thì còn đếm nhầm chính ngưỡng.
+
+Khi báo cáo cho nhóm phát hành, hãy ghi cả tổng số lượt. Một lượt chậm trong ba lượt đáng chú ý hơn một lượt chậm trong một triệu lượt.
+
+[en]
+Place three requests on a timeline. 99 is left of the mark, 100 sits on it and 101 is to the right. Count only the right side.
+
+[code]
+
+**A small revealing case** is 2 0 2. Both requests meet the target, giving zero. Using >= counts the second and gives 1. Iterating over the first number can also count the threshold itself.
+
+For a release review, include the total number of requests. One slow request in three merits more attention than one in a million.
+
+=== 163-3
+[vi]
+Bạn đang so hai thứ cùng lúc. Một là bản mã, hai là mức độ làm nóng. B nhanh hơn vẫn chưa cho biết yếu tố nào tạo chênh lệch.
+
+Cho hai bản chạy cùng dữ liệu, tải và thời gian chuẩn bị. Theo dõi đến khi kết quả ổn định rồi lặp phép đo. Chỉ chọn lượt nhanh nhất sẽ bỏ qua dao động mà người dùng gặp.
+
+Nếu quầy khởi động liên tục, hãy lưu thêm báo cáo riêng về lượt đầu. Cách đó cho thấy giá phải trả khi mở máy, còn bài này cần hiệu năng sau khi máy đã chạy đều.
+
+[en]
+You are varying two factors at once: the code and the warm-up stage. A faster B does not identify which factor caused the difference.
+
+Use the same data, load and preparation period. Observe stabilization and repeat the measurements. Choosing just the fastest run hides variability users experience.
+
+If desks restart often, keep a separate first-run report. It captures startup costs while this comparison targets steady operation.
+
+=== 163-4
+[vi]
+Đọc riêng từng dòng, bạn thấy detail đứng đầu với 160. Nhưng hai dòng list là cùng một mẫu. Cộng trước, list lên 210 và đứng đầu.
+
+[code]
+
+**Thêm count ở máy A với 150 ms**. Tổng count bằng 210, bằng list. Thứ tự chữ đưa count lên trước list. Nếu đặt LIMIT trước khi cộng, hai dòng đầu là detail và count, đánh mất cả hai phần của list.
+
+Trong pg_stat_statements, tổng thời gian giúp tìm chỗ tiêu tốn nhiều công sức. Muốn biết khách nào gặp độ trễ cao, xem thêm phân bố thời gian từng lượt.
+
+[en]
+Looking at individual rows, detail leads with 160. But both list rows describe the same pattern. Sum them first and list leads at 210.
+
+[code]
+
+**Add 150 ms for count on A.** Count now ties list at 210. Alphabetical order puts count first. Limiting before aggregation would select detail and count, dropping both list rows.
+
+In pg_stat_statements, total time highlights expensive workloads. To find individual customers facing long waits, also inspect the distribution of request durations.

@@ -1,0 +1,29 @@
+=== 215-1
+[vi]
+Trong test replay, theo dõi bảng phiên trước và sau mỗi lần gọi. Ban đầu R1 trỏ tới U1. Hãy lấy chủ phiên đồng thời xóa khóa cũ trong phương thức synchronized. Sau đó gắn thuộc tính vào cookie mới.
+
+[code]
+
+Lần đầu trả 200 và mã mới trỏ tới U1. Lần hai không còn R1 nên trả 401. Test rotates dùng mã mới để kiểm tra chủ phiên vẫn đúng. Bài dùng mã ngẫu nhiên trong bộ nhớ và thân phản hồi là U1 để tập trung vào vòng đời cookie. MockMvc kiểm tiêu đề, còn việc trình duyệt gửi cookie cần kiểm riêng.
+
+[en]
+In replay, trace the session map before and after each call. Initially R1 maps to U1. Retrieve the owner and remove the old key inside the synchronized method. Then attach the attributes to the replacement cookie.
+
+[code]
+
+The first request returns 200 and maps the replacement to U1. The second finds no R1 and returns 401. The rotates test checks the owner using the new value. This exercise uses random in-memory tokens and returns U1 to isolate cookie lifecycle. MockMvc checks headers. Browser delivery needs separate verification.
+
+=== 215-2
+[vi]
+Mở accepted và xem giá trị thực tế của Access-Control-Allow-Credentials. Dòng 200 Mic chứng tỏ controller đã chạy. Đối chiếu hai tiêu đề được kiểm rồi sửa quyền gửi cookie trên đúng tuyến.
+
+[code]
+
+Với https://desk.test, Spring trả lại đúng origin và giá trị true. Test preflight gửi OPTIONS với Access-Control-Request-Method là GET để kiểm quyền cho phương thức này. Với https://other.test, Spring dừng ở 403. CORS quản lý quyền đọc từ trình duyệt. Quyền xem phiếu của từng người vẫn cần được kiểm ở máy chủ.
+
+[en]
+Open accepted and inspect Access-Control-Allow-Credentials. The line 200 Mic confirms the controller ran. Compare both checked headers and enable credentials on the intended route.
+
+[code]
+
+For https://desk.test, Spring returns that exact origin and true. The preflight test sends OPTIONS with Access-Control-Request-Method set to GET to check permission for that method. Spring rejects https://other.test with 403. CORS governs browser access. The server still needs to authorize each borrower.

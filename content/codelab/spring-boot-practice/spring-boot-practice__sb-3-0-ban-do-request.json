@@ -494,7 +494,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A report says a device is missing even though the scanner sent a malformed ID. Support needs separate diagnoses.</p><p>A repository looks up records by validated ID. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-3-0-ban-do-request\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read route, id and found.</li><li>Flags are 0 or 1.</li><li>Return ROUTE for route 0, INPUT for an ID outside positive int range, STORE for found 0, otherwise OK.</li></ul><p>This models execution order. MVC also has filters, converters and advice. Positive IDs are an application rule.</p><h4>Try this input</h4><pre>1 x 0</pre><pre>INPUT</pre><p>In 1 x 0 the route matches. Java cannot parse x, so the result is INPUT before the last zero matters.</p>",

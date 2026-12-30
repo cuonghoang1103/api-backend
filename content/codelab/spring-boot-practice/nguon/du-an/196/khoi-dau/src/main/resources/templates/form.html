@@ -1,0 +1,4 @@
+<form th:object="${loan}">
+  <input th:field="*{days}"><span id="days-error" th:errors="*{days}"></span>
+  <input th:field="*{label}"><span id="label-error" th:errors="*{label}"></span>
+</form>

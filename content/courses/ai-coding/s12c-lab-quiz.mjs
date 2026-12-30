@@ -36,6 +36,8 @@ bash mau/tran.sh nho-2 haiku low
 bash mau/tran.sh vua-2 sonnet low
 cat mau/ket-qua.csv`;
 
+import G12_5 from './giang/aic-12-5.mjs';
+
 export default {
   lessons: [
     {
@@ -45,6 +47,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Lab cuối khoá, chừng 60 tới 90 phút, làm trên repo datlich: lấy năm việc từ lịch sử git của mình, viết phép kiểm, thử cái thước rồi mới cho agent vào thi. Bảng chấm 10 điểm.',
       content: `
+${G12_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lab</span>
 <h2>Lab: your own set of five tasks</h2>

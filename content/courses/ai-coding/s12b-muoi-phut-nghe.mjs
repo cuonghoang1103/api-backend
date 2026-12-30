@@ -8,6 +8,10 @@ import { labEmbed } from '../../_labs.mjs';
 import { bang, cheo, ds, hoi, kiem, lk, ma, ngoai, ra, so } from './_ch10.mjs';
 import { NULL_CHAM, NULL_DE } from './_mau12.mjs';
 
+import G12_3 from './giang/aic-12-3.mjs';
+
+import G12_4 from './giang/aic-12-4.mjs';
+
 export default {
   lessons: [
     {
@@ -17,6 +21,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: biến một lỗi bạn từng sửa thành một đề bài tự chấm được. Có ba lượt chạy thật của hai mô hình, và hai lần cái thước của mình bị cong.',
       content: `
+${G12_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Staying up to date</span>
 <h2>Ten minutes a month: is the new one better for me?</h2>
@@ -230,6 +235,7 @@ ${ds(['Một lỗi đã sửa là một đề bài có sẵn đáp án.', 'Thử
       isFreePreview: true,
       description: 'Số liệu đọc từ trang gốc ngày 30/12/2026, có link và ngày công bố. Nhiệm vụ 10 phút: bỏ một dòng tít vào đúng một trong ba hộp. Bài này nói thật về chuyện tuyển người mới khó hơn, rồi chỉ ra bạn đã có gì trong tay từ khoá này.',
       content: `
+${G12_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Staying up to date</span>
 <h2>AI and this job: what happened, what we see, what is a guess</h2>

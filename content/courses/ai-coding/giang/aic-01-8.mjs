@@ -52,7 +52,7 @@ export default walkAic('aic-01-8', "Your first session with an agent", "Buổi l
     "<p>Cuối cùng, bạn tự tay commit. Vì commit mang tên bạn, và người bị hỏi cũng là bạn. Môn học bắt khai báo thì ghi ngay lúc này, một câu thôi: dùng công cụ gì, làm phần nào, phần nào mình tự viết. Để tới cuối kỳ mới nhớ lại là khổ lắm.</p>"],
   [17, "When day one goes wrong",
     "<p>Many files changed: stop, undo, ask again with clearer limits. It says green but you see red: trust your screen. Two failed fixes: open a new session. Clicking yes without reading: the task is too big.</p>",
-    "<p>Lỡ không suôn sẻ thì sao? Nó sửa lung tung nhiều tệp: dừng lại, bỏ hết, giao lại rõ hơn. Nó bảo xanh mà bạn thấy đỏ: tin màn hình của bạn. Thử hai lần vẫn hỏng: mở phiên mới, kể lại những gì đã thử. Còn nếu bạn đang bấm đồng ý mà không đọc, thì việc này to quá rồi. Chia nhỏ ra.</p>"],
+    "<p>Lỡ không suôn sẻ thì sao? Nó sửa lung tung nhiều tệp: dừng lại, bỏ hết, giao lại rõ hơn. Nó bảo xanh mà bạn thấy đỏ: tin màn hình của bạn. Thử hai lần vẫn hỏng: mở phiên mới, kể lại những gì đã thử. Còn nếu bạn đang bấm đồng ý mà không đọc, thì việc này lớn quá rồi. Chia nhỏ ra.</p>"],
   [18, "Your turn",
     "<p>Do one full session and grade its summary line by line. Next task: times must be whole numbers from 0 to 1440, test first. Then explain the new line out loud, including the missing ketThuc case.</p>",
     "<p>Tới lượt bạn. Một, làm trọn buổi này, và giữ lại lời tóm tắt của nó để chấm từng dòng. Hai, giao tiếp việc nhỏ thứ hai: giờ phải là số nguyên, từ không tới một nghìn bốn trăm bốn mươi. Test viết trước nhé. Ba, giảng thành tiếng cái dòng vừa đổi, không nhìn màn hình, kể cả chuyện thiếu giờ kết thúc.</p>"],

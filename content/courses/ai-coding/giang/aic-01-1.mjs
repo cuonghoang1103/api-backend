@@ -37,7 +37,7 @@ export default walkAic('aic-01-1', "Writing a task an agent can finish", "Viết
     "<p>Vậy yêu cầu rõ để làm gì nếu vẫn lọt lỗi? Nó làm phần đọc lại ngắn đi. Nó không xoá phần đọc lại. Test chỉ kiểm cái đã có người nghĩ ra. Cái chưa ai nghĩ ra thì vẫn cần mắt bạn.</p>"],
   [12, "Big task? Cut it.",
     "<p>A task has the right size when you can read its diff in about ten minutes. Cut bigger work into steps, each with its own test and commit.</p>",
-    "<p>Việc to cỡ nào là vừa? Vừa là khi bản sửa đọc xong trong mười phút. Làm module đặt lịch thì quá to. Chia ra: thêm mã cho mỗi lịch, huỷ theo mã, xem theo phòng, chặn lịch trong quá khứ. Mỗi bước có test riêng, commit riêng. Bước ba hỏng thì bước một, hai vẫn còn đó.</p>"],
+    "<p>Việc lớn cỡ nào là vừa? Vừa là khi bản sửa đọc xong trong mười phút. Làm module đặt lịch thì quá to. Chia ra: thêm mã cho mỗi lịch, huỷ theo mã, xem theo phòng, chặn lịch trong quá khứ. Mỗi bước có test riêng, commit riêng. Bước ba hỏng thì bước một, hai vẫn còn đó.</p>"],
   [13, "Ask for the plan first",
     "<p>For larger work ask for a plan first: list the files and the reasons, change nothing. Fixing one line in a plan is much cheaper than fixing 300 lines of code. And tell it when to stop and ask.</p>",
     "<p>Lỡ việc hơi lớn mà chưa chia được? Xin kế hoạch trước: liệt kê tệp định sửa và lý do, chưa sửa gì. Sửa một dòng trong kế hoạch rẻ hơn nhiều so với sửa ba trăm dòng mã. Và câu này hay bị quên nhất: dừng lại hỏi mình nếu gặp chuyện này. Nhờ nó, agent biết là hỏi tốt hơn đoán.</p>"],

@@ -28,7 +28,7 @@ export default walkAic('aic-10-4', "CLAUDE.md: say it once", "CLAUDE.md: dặn m
     "<p>Nó có đọc luật. Nhưng nó chỉ áp cho đúng dòng đang viết. Mấy chỗ khác cũng so tên phòng thì nó không ngó tới. Hai lượt đều vậy. Người mới vào nhóm cũng hay thế mà.</p>"],
   [9, "Ask for every place",
     "<p>Do not make the rule louder. Ask for every place that compares room names, a list, and one shared function. It found four more places, and Huy now gets 409. Then add one line to the file so you do not have to ask again.</p>",
-    "<p>Đừng viết luật to hơn. Hãy bảo: tìm mọi chỗ so tên phòng, liệt kê ra, rồi sửa bằng một hàm chung. Nó tìm thêm được bốn chỗ. Huy giờ nhận bốn trăm lẻ chín, phòng có người rồi. Mình thêm luôn một dòng vào tệp, để lần sau khỏi nhắc.</p>"],
+    "<p>Đừng viết hoa cái luật lên. Hãy bảo: tìm mọi chỗ so tên phòng, liệt kê ra, rồi sửa bằng một hàm chung. Nó tìm thêm được bốn chỗ. Huy giờ nhận bốn trăm lẻ chín, phòng có người rồi. Mình thêm luôn một dòng vào tệp, để lần sau khỏi nhắc.</p>"],
   [10, "It changed an old test, and said so",
     "<p>In its answer it admits that it replaced an old test which demanded the opposite. That test came from the last lesson, when you said \"not today\". You agree now, but if you do not read the answer, a test disappears without you knowing.</p>",
     "<p>Trong câu trả lời, nó khai một chuyện: nó đã thay một bài test cũ, vì bài đó đòi điều ngược lại. Bài đó do chính mình cho viết ở bài trước, lúc mình bảo chưa phải hôm nay. Giờ thì hôm nay rồi, mình đồng ý. Nhưng nếu không đọc? Một bài test biến mất mà bạn không biết.</p>"],

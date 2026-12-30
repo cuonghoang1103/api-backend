@@ -74,6 +74,9 @@ COPILOT, các gói
  Copilot Pro | $10 USD per month
  …`;
 
+import G12_1 from './giang/aic-12-1.mjs';
+import G12_2 from './giang/aic-12-2.mjs';
+
 export default {
   lessons: [
     {
@@ -83,6 +86,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: chia sổ tay của bạn thành ba ngăn, rồi nhờ agent tìm những dòng đã hết hạn, có bằng chứng. Đo thật: 470 bản Claude Code từ tháng 4/2025; một sổ tay chép tháng 2 có ba trên sáu dòng không còn đúng.',
       content: `
+${G12_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Staying up to date</span>
 <h2>What lasts, what moves</h2>
@@ -298,6 +302,7 @@ ${ds(['294 bản trong một năm, mà ý thì không nhúc nhích.', 'Ba ngăn:
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026, mọi con số chép từ trang của hãng, có link. Đây là bài DUY NHẤT trong khoá ghi tên mô hình, giá và gói. Nhiệm vụ 10 phút: tự kiểm lại bảng này. Đo thật: hỏi giá từ trí nhớ, hai lần đều sai cả tên lẫn giá mà vẫn kèm link.',
       content: `
+${G12_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Staying up to date</span>
 <h2>The one page with names and prices</h2>

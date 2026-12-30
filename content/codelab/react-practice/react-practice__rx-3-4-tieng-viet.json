@@ -7,10 +7,10 @@
   },
   "exercises": [
     {
-      "title": "The single letter stamp",
+      "title": "Counting Vietnamese text after normalization",
       "language": "javascript",
       "difficulty": "EASY",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 5,
       "points": 10,
       "concepts": [
         "React",
@@ -26,15 +26,15 @@
         "props",
         "jsx"
       ],
-      "problemHtml": "<p><b>The single letter stamp</b> · Warm-up</p><h4>Situation</h4>\n<p>A label designer measures Vietnamese letters. A pasted letter with a separate accent uses two slots on the preview.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Count UTF-16 units after NFC normalization. Keep the original field text untouched.</li><li>Show the numeric count in output, including zero.</li></ol>\n<h4>Example action and result</h4>\n<p>Paste a followed by a combining acute accent. → <b>1</b></p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Count UTF-16 units after NFC normalization. Keep the original field text untouched.</li>\n  <li>Show the numeric count in output, including zero.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Con dấu một chữ</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người thiết kế nhãn đo chữ tiếng Việt. Một chữ dán vào có dấu tách riêng chiếm hai ô trên bản xem trước.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đếm đơn vị UTF-16 sau chuẩn hóa NFC. Giữ nguyên chữ trong ô.</li><li>Hiện số đếm trong output, kể cả không.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Dán a rồi dấu sắc tổ hợp. → <b>1</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đếm đơn vị UTF-16 sau chuẩn hóa NFC. Giữ nguyên chữ trong ô.</li>\n  <li>Hiện số đếm trong output, kể cả không.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Paste a followed by a combining acute accent.|||Dán a rồi dấu sắc tổ hợp.",
-      "outputSpec": "1",
+      "problemHtml": "<p><b>Counting Vietnamese text after normalization</b> · Warm-up</p><h4>Situation</h4>\n<p>A label designer measures Vietnamese letters. A pasted letter with a separate accent uses two slots on the preview.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Count UTF-16 units after NFC normalization. Keep the original field text untouched.</li><li>Show the numeric count in output, including zero.</li></ol>\n<h4>Example action and result</h4>\n<p>Paste a followed by a combining acute accent. The result is 1.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>",
+      "problemHtmlVi": "<p><b>Đếm chữ tiếng Việt sau chuẩn hóa</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người thiết kế nhãn đo chữ tiếng Việt. Một chữ dán vào có dấu tách riêng chiếm hai ô trên bản xem trước.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đếm đơn vị UTF-16 sau chuẩn hóa NFC. Giữ nguyên chữ trong ô.</li><li>Hiện số đếm trong output, kể cả không.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người thiết kế dán chữ a kèm dấu sắc tổ hợp. Bộ đếm hiện 1.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>",
+      "inputSpec": "Paste a followed by a combining acute accent.|||Người thiết kế dán chữ a kèm dấu sắc tổ hợp.",
+      "outputSpec": "The result is 1.|||Bộ đếm hiện 1.",
       "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
       "examplesJson": [
         {
-          "input": "Paste a followed by a combining acute accent.|||Dán a rồi dấu sắc tổ hợp.",
-          "output": "1",
+          "input": "Paste a followed by a combining acute accent.|||Người thiết kế dán chữ a kèm dấu sắc tổ hợp.",
+          "output": "The result is 1.|||Bộ đếm hiện 1.",
           "explanation": "NFC combines the base and acute accent into á in this example. The normalized copy has one unit, while raw still keeps two. The two strings still look identical on screen.|||NFC ghép chữ gốc và dấu sắc thành á trong ví dụ này. Bản chuẩn hóa có một đơn vị còn raw vẫn giữ hai."
         }
       ],
@@ -56,8 +56,8 @@
           "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function Stamp() {\n  const [raw,setRaw] = useState('');\n  const printed = raw.normalize('NFC');\n  return <main>\n    <input aria-label=\"Chữ\" value={raw} onChange={e => setRaw(e.target.value)} />\n    <output>{printed.length}</output>\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the representation of the pasted character. The base letter and combining mark can occupy two code units while appearing as one letter.</li><li>The preview counts JavaScript string units. It needs a consistent representation for equivalent spellings before it reads length.</li><li>NFC combines the base and acute accent into á in this example. The normalized copy has one unit, while raw still keeps two. The two strings still look identical on screen.</li><li>Leave the setter alone. Changing the live field during composition can disturb a Vietnamese input method before the user commits a word.</li><li>Check the result against the example. Paste a followed by a combining acute accent. The expected result is 1.</li></ol><pre><code>raw.normalize('NFC')</code></pre><p>Using NFD separates the marks again. The hidden pasted accent check expects one unit and catches the decomposed result.</p><p>Count visible graphemes when the design must handle complex emoji. The current rule explicitly counts units after normalization.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem cách biểu diễn chữ được dán. Chữ gốc và dấu tổ hợp có thể chiếm hai đơn vị mã dù trông như một chữ.</li><li>Bản xem trước đếm đơn vị chuỗi JavaScript. Nó cần cách biểu diễn thống nhất cho chữ tương đương trước khi đọc length.</li><li>NFC ghép chữ gốc và dấu sắc thành á trong ví dụ này. Bản chuẩn hóa có một đơn vị còn raw vẫn giữ hai.</li><li>Giữ hàm đặt. Đổi ô đang gõ khi soạn có thể làm bộ gõ tiếng Việt sai trước khi người dùng chốt chữ.</li><li>Đối chiếu kết quả với ví dụ. Dán a rồi dấu sắc tổ hợp. Kết quả cần thấy là 1.</li></ol><pre><code>raw.normalize('NFC')</code></pre><p>Dùng NFD lại tách dấu. Kiểm ẩn dán dấu đòi một đơn vị và phát hiện kết quả tách.</p><p>Đếm cụm ký tự nhìn thấy khi thiết kế cần xử lý emoji phức tạp. Luật hiện tại yêu cầu đếm đơn vị sau chuẩn hóa.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the representation of the pasted character. The base letter and combining mark can occupy two code units while appearing as one letter.</li><li>The preview counts JavaScript string units. It needs a consistent representation for equivalent spellings before it reads length.</li><li>NFC combines the base and acute accent into á in this example. The normalized copy has one unit, while raw still keeps two. The two strings still look identical on screen.</li><li>Leave the setter alone. Changing the live field during composition can disturb a Vietnamese input method before the user commits a word. A visible character can occupy several units in a string before the program normalizes it for counting.</li></ol><p>The change belongs at this point in the component.</p><pre><code>raw.normalize('NFC')</code></pre><p>Using NFD separates the marks again. The hidden pasted accent check expects one unit and catches the decomposed result.</p><p>Count visible graphemes when the design must handle complex emoji. The current rule explicitly counts units after normalization.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem cách biểu diễn chữ được dán. Chữ gốc và dấu tổ hợp có thể chiếm hai đơn vị mã dù trông như một chữ.</li><li>Bản xem trước đếm đơn vị chuỗi JavaScript. Nó cần cách biểu diễn thống nhất cho chữ tương đương trước khi đọc length.</li><li>NFC ghép chữ gốc và dấu sắc thành á trong ví dụ này. Bản chuẩn hóa có một đơn vị còn raw vẫn giữ hai.</li><li>Giữ hàm đặt. Đổi ô đang gõ khi soạn có thể làm bộ gõ tiếng Việt sai trước khi người dùng chốt chữ. Trước khi chuẩn hóa, chương trình có thể đếm nhiều đơn vị mã cho một chữ mà người đọc chỉ nhìn thấy một lần.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>raw.normalize('NFC')</code></pre><p>Dùng NFD lại tách dấu. Ca kiểm ẩn dán dấu mong đợi một đơn vị và phát hiện kết quả tách.</p><p>Đếm cụm ký tự nhìn thấy khi thiết kế cần xử lý emoji phức tạp. Luật hiện tại yêu cầu đếm đơn vị sau chuẩn hóa.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -131,22 +131,22 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Using NFD separates the marks again. The hidden pasted accent check expects one unit and catches the decomposed result.|||Dùng NFD lại tách dấu. Kiểm ẩn dán dấu đòi một đơn vị và phát hiện kết quả tách."
+          "loi": "Using NFD separates the marks again. The hidden pasted accent check expects one unit and catches the decomposed result.|||Dùng NFD lại tách dấu. Ca kiểm ẩn dán dấu mong đợi một đơn vị và phát hiện kết quả tách."
         },
         {
-          "loi": "Leave the setter alone. Changing the live field during composition can disturb a Vietnamese input method before the user commits a word.|||Giữ hàm đặt. Đổi ô đang gõ khi soạn có thể làm bộ gõ tiếng Việt sai trước khi người dùng chốt chữ."
+          "loi": "Leave the setter alone. Changing the live field during composition can disturb a Vietnamese input method before the user commits a word. A visible character can occupy several units in a string before the program normalizes it for counting.|||Giữ hàm đặt. Đổi ô đang gõ khi soạn có thể làm bộ gõ tiếng Việt sai trước khi người dùng chốt chữ. Trước khi chuẩn hóa, chương trình có thể đếm nhiều đơn vị mã cho một chữ mà người đọc chỉ nhìn thấy một lần."
         }
       ]
     },
     {
-      "title": "The reserved Enter",
-      "language": "javascript",
+      "title": "Enter events during composition",
+      "language": "text",
       "difficulty": "EASY",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 5,
       "points": 10,
       "concepts": [
         "React",
-        "Code review",
+        "Code reading",
         "review"
       ],
       "prerequisites": [
@@ -158,15 +158,15 @@
         "review",
         "reading"
       ],
-      "problemHtml": "<p><b>The reserved Enter</b> · Code review</p><h4>Situation</h4>\n<p>A teammate reviews keyboard logs from a Vietnamese input method. The same key appears three times as a word is committed.</p>\n<h4>Existing code</h4>\n<p><code>src/answer.js</code> Your selection.</p>\n<p><code>src/App.jsx</code> Preview of the selected option.</p>\n<pre><code>\nfunction handle(e) {\n  if (e.key !== 'Enter') return;\n  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;\n  save();\n}\n// Enter events in order\n// isComposing true, keyCode 13\n// isComposing false, keyCode 229\n// isComposing false, keyCode 13</code></pre><p>Which events call save?</p><ul><li><b>a</b> None because the first event blocks future calls</li><li><b>b</b> All three because every key is Enter</li><li><b>c</b> The second and third because the flag is false</li><li><b>d</b> Only the third</li></ul>\n<h4>What to do</h4>\n<ol><li>Which events call save?</li><li>Enter one lowercase letter from a to d in answer.js.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the first event alone. → <b>No save</b></p>\n<h4>Notes</h4>\n<p>Read the snippet in the prompt. Keep the preview intact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Which events call save?</li>\n  <li>Enter one lowercase letter from a to d in answer.js.</li>\n  <li>Submit the selected letter in the editor.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Phím Enter dành riêng</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp đọc nhật ký phím từ bộ gõ tiếng Việt. Một phím xuất hiện ba lần khi chốt chữ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/answer.js</code> Lựa chọn của bạn.</p>\n<p><code>src/App.jsx</code> Xem trước phương án đã chọn.</p>\n<pre><code>\nfunction handle(e) {\n  if (e.key !== 'Enter') return;\n  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;\n  save();\n}\n// Enter events in order\n// isComposing true, keyCode 13\n// isComposing false, keyCode 229\n// isComposing false, keyCode 13</code></pre><p>Sự kiện nào gọi save?</p><ul><li><b>a</b> Không lần nào vì sự kiện đầu chặn các lần sau</li><li><b>b</b> Cả ba vì mọi phím đều là Enter</li><li><b>c</b> Lần hai và ba vì cờ sai</li><li><b>d</b> Chỉ lần ba</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Sự kiện nào gọi save?</li><li>Điền một chữ thường từ a đến d trong answer.js.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc riêng sự kiện đầu. → <b>Không lưu</b></p>\n<h4>Lưu ý</h4>\n<p>Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Sự kiện nào gọi save?</li>\n  <li>Điền một chữ thường từ a đến d trong answer.js.</li>\n  <li>Nộp chữ cái đã chọn trong trình soạn thảo.</li>\n</ul>",
-      "inputSpec": "Read the first event alone.|||Đọc riêng sự kiện đầu.",
-      "outputSpec": "No save|||Không lưu",
-      "constraints": "Read the snippet in the prompt. Keep the preview intact.|||Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.",
+      "problemHtml": "<p><b>Enter events during composition</b> · Code reading</p><h4>Situation</h4>\n<p>A teammate reviews keyboard logs from a Vietnamese input method. The same key appears three times as a word is committed.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the first event alone. The result is No save.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Các lần nhấn Enter khi đang soạn chữ</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp đọc nhật ký phím từ bộ gõ tiếng Việt. Một phím xuất hiện ba lần khi chốt chữ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi người dùng nhấn Enter để chốt chữ ở sự kiện đầu tiên, chương trình chưa lưu. Kết quả hiển thị là Không lưu.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Read the first event alone.|||Khi người dùng nhấn Enter để chốt chữ ở sự kiện đầu tiên, chương trình chưa lưu.",
+      "outputSpec": "The result is No save.|||Kết quả hiển thị là Không lưu.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
       "examplesJson": [
         {
-          "input": "Read the first event alone.|||Đọc riêng sự kiện đầu.",
-          "output": "No save|||Không lưu",
+          "input": "Read the first event alone.|||Khi người dùng nhấn Enter để chốt chữ ở sự kiện đầu tiên, chương trình chưa lưu.",
+          "output": "The result is No save.|||Kết quả hiển thị là Không lưu.",
           "explanation": "The second row clears the flag but supplies the fallback code 229. The logical OR still makes the guard true.|||Dòng hai tắt cờ nhưng đưa mã dự phòng 229. Phép hoặc vẫn khiến điều kiện đúng."
         }
       ],
@@ -176,79 +176,84 @@
       ],
       "starterCodeJson": [
         {
-          "name": "src/answer.js",
-          "language": "javascript",
-          "code": "export const answer = '';\n"
-        },
-        {
-          "name": "src/App.jsx",
-          "language": "jsx",
-          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Không lần nào vì sự kiện đầu chặn các lần sau\",\n  \"b\": \"Cả ba vì mọi phím đều là Enter\",\n  \"c\": \"Lần hai và ba vì cờ sai\",\n  \"d\": \"Chỉ lần ba\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
         }
       ],
       "solutionCodeJson": [
         {
-          "name": "src/answer.js",
-          "language": "javascript",
-          "code": "export const answer = 'd';\n"
-        },
-        {
-          "name": "src/App.jsx",
-          "language": "jsx",
-          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Không lần nào vì sự kiện đầu chặn các lần sau\",\n  \"b\": \"Cả ba vì mọi phím đều là Enter\",\n  \"c\": \"Lần hai và ba vì cờ sai\",\n  \"d\": \"Chỉ lần ba\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 3 / 3\nq2 a 2, 1, 2 / 2, 1, 2\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Treat the three rows as separate calls. Each starts with the same key check, and all three pass because the key is Enter.</li><li>The first row reports active composition. Returning immediately leaves Enter available for the input method to finish the current word.</li><li>The second row clears the flag but supplies the fallback code 229. The logical OR still makes the guard true.</li><li>The last row has neither signal. Execution reaches save once, using the word that has already been committed by the input method. The earlier returns affect only their own events.</li><li>Check the result against the example. Read the first event alone. The expected result is No save.</li></ol><pre><code>\nfunction handle(e) {\n  if (e.key !== 'Enter') return;\n  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;\n  save();\n}\n// Enter events in order\n// isComposing true, keyCode 13\n// isComposing false, keyCode 229\n// isComposing false, keyCode 13</code></pre><p>Choosing the last two rows ignores the fallback code. The hidden answer check compares exactly which events would send data.</p><p>Use a dedicated save button when a keyboard shortcut is unnecessary. The guard is useful when Enter also has a composition role.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem ba dòng là ba lần gọi riêng. Mỗi lần bắt đầu bằng kiểm phím và cả ba đều qua vì phím là Enter.</li><li>Dòng đầu báo đang soạn. Trả về ngay để bộ gõ dùng Enter chốt chữ hiện tại.</li><li>Dòng hai tắt cờ nhưng đưa mã dự phòng 229. Phép hoặc vẫn khiến điều kiện đúng.</li><li>Dòng cuối không có tín hiệu nào. Mã tới save một lần, dùng chữ mà bộ gõ đã chốt. Hai lần trả về trước chỉ ảnh hưởng sự kiện tương ứng.</li><li>Đối chiếu kết quả với ví dụ. Đọc riêng sự kiện đầu. Kết quả cần thấy là Không lưu.</li></ol><pre><code>\nfunction handle(e) {\n  if (e.key !== 'Enter') return;\n  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;\n  save();\n}\n// Enter events in order\n// isComposing true, keyCode 13\n// isComposing false, keyCode 229\n// isComposing false, keyCode 13</code></pre><p>Chọn hai dòng cuối bỏ qua mã dự phòng. Kiểm ẩn đối chiếu chính xác sự kiện nào sẽ gửi dữ liệu.</p><p>Dùng nút lưu riêng khi không cần phím tắt. Điều kiện hữu ích khi Enter còn có vai trò soạn chữ.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Treat the three rows as separate calls. Each starts with the same key check, and all three pass because the key is Enter.</li><li>The first row reports active composition. Returning immediately leaves Enter available for the input method to finish the current word.</li><li>The second row clears the flag but supplies the fallback code 229. The logical OR still makes the guard true.</li><li>The last row has neither signal. Execution reaches save once, using the word that has already been committed by the input method. The earlier returns affect only their own events.</li></ol><p>The order of these statements determines the answer.</p><pre><code>\nfunction handle(e) {\n  if (e.key !== 'Enter') return;\n  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;\n  save();\n}\n// Enter events in order\n// isComposing true, keyCode 13\n// isComposing false, keyCode 229\n// isComposing false, keyCode 13</code></pre><p>Choosing the last two rows ignores the fallback code. </p><p>Use a dedicated save button when a keyboard shortcut is unnecessary. The guard is useful when Enter also has a composition role.</p><p>The first result is 3.</p><p>Normalization creates a new string. The original still contains a base letter and a combining accent after the call. 2, 1, 2</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem ba dòng là ba lần gọi riêng. Mỗi lần bắt đầu bằng kiểm phím và cả ba đều qua vì phím là Enter.</li><li>Dòng đầu báo đang soạn. Trả về ngay để bộ gõ dùng Enter chốt chữ hiện tại.</li><li>Dòng hai tắt cờ nhưng đưa mã dự phòng 229. Phép hoặc vẫn khiến điều kiện đúng.</li><li>Dòng cuối không có tín hiệu nào. Mã tới save một lần, dùng chữ mà bộ gõ đã chốt. Hai lần trả về trước chỉ ảnh hưởng sự kiện tương ứng.</li></ol><p>Thứ tự thực hiện các câu lệnh sau quyết định kết quả.</p><pre><code>\nfunction handle(e) {\n  if (e.key !== 'Enter') return;\n  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;\n  save();\n}\n// Enter events in order\n// isComposing true, keyCode 13\n// isComposing false, keyCode 229\n// isComposing false, keyCode 13</code></pre><p>Chọn hai dòng cuối bỏ qua mã dự phòng. </p><p>Dùng nút lưu riêng khi không cần phím tắt. Điều kiện hữu ích khi Enter còn có vai trò soạn chữ.</p><p>Kết quả của câu đầu là 3.</p><p>Hàm chuẩn hóa tạo chuỗi mới. Khi đọc lại chuỗi gốc, chương trình vẫn thấy chữ cái cơ sở và dấu sắc tổ hợp ở hai vị trí khác nhau. 2, 1, 2</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
-        "loai": "react",
-        "renderTu": "src/App.jsx",
-        "kiem": [
+        "loai": "choice",
+        "cauHoi": [
           {
-            "kiem": "text",
-            "selector": "p",
-            "giaTri": "Chọn d",
-            "truoc": [],
-            "moTa": {
-              "en": "Text p Chọn d",
-              "vi": "Chữ p Chọn d"
-            }
-          },
-          {
-            "kiem": "text",
-            "selector": "button",
-            "giaTri": "Xem lựa chọn",
-            "truoc": [],
-            "moTa": {
-              "en": "Text button Xem lựa chọn",
-              "vi": "Chữ button Xem lựa chọn"
-            }
-          },
-          {
-            "kiem": "text",
-            "selector": "output",
-            "giaTri": "Chỉ lần ba",
-            "truoc": [
+            "ma": "q1",
+            "de": "<pre><code>\nfunction handle(e) {\n  if (e.key !== 'Enter') return;\n  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;\n  save();\n}\n// Enter events in order\n// isComposing true, keyCode 13\n// isComposing false, keyCode 229\n// isComposing false, keyCode 13</code></pre><p>Which events call save? / Sự kiện nào gọi save?</p>",
+            "luaChon": [
               {
-                "hanhDong": "click",
-                "selector": "button"
+                "ma": "a",
+                "noiDung": "The second and third because the flag is false / Lần hai và ba vì cờ sai"
+              },
+              {
+                "ma": "b",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "All three because every key is Enter / Cả ba vì mọi phím đều là Enter"
+              },
+              {
+                "ma": "d",
+                "noiDung": "None because the first event blocks future calls / Không lần nào vì sự kiện đầu chặn các lần sau"
               }
             ],
-            "an": true,
-            "moTa": {
-              "en": "Click button → Text output Chỉ lần ba",
-              "vi": "Bấm button → Chữ output Chỉ lần ba"
-            }
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The second row clears the flag but supplies the fallback code 229. The logical OR still makes the guard true. / Dòng hai tắt cờ nhưng đưa mã dự phòng 229. Phép hoặc vẫn khiến điều kiện đúng.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const raw = 'a\\u0301';\n[raw.length, raw.normalize('NFC').length, raw.length].join(', ')</code></pre><p>Which lengths are read in order? / Ba lần đọc độ dài cho kết quả gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "2, 1, 2 / 2, 1, 2"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1, 1, 1 / 1, 1, 1"
+              },
+              {
+                "ma": "c",
+                "noiDung": "2, 1, 1 / 2, 1, 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2, 2, 2 / 2, 2, 2"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Normalization creates a new string. The original still contains a base letter and a combining accent after the call. / Hàm chuẩn hóa tạo chuỗi mới. Khi đọc lại chuỗi gốc, chương trình vẫn thấy chữ cái cơ sở và dấu sắc tổ hợp ở hai vị trí khác nhau.</p>"
           }
         ]
       },
-      "gradeKind": "react",
+      "gradeKind": "choice",
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Choosing the last two rows ignores the fallback code. The hidden answer check compares exactly which events would send data.|||Chọn hai dòng cuối bỏ qua mã dự phòng. Kiểm ẩn đối chiếu chính xác sự kiện nào sẽ gửi dữ liệu."
+          "loi": "Choosing the last two rows ignores the fallback code. The hidden answer check compares exactly which events would send data.|||Chọn hai dòng cuối bỏ qua mã dự phòng. Ca kiểm ẩn đối chiếu chính xác sự kiện nào sẽ gửi dữ liệu."
         },
         {
           "loi": "The last row has neither signal. Execution reaches save once, using the word that has already been committed by the input method. The earlier returns affect only their own events.|||Dòng cuối không có tín hiệu nào. Mã tới save một lần, dùng chữ mà bộ gõ đã chốt. Hai lần trả về trước chỉ ảnh hưởng sự kiện tương ứng."
@@ -256,10 +261,10 @@
       ]
     },
     {
-      "title": "The bilingual kiosk",
+      "title": "Station names in multiple writing systems",
       "language": "javascript",
       "difficulty": "MEDIUM",
-      "estimatedMinutes": 15,
+      "estimatedMinutes": 14,
       "points": 20,
       "concepts": [
         "React",
@@ -275,15 +280,15 @@
         "accessibility",
         "jsx"
       ],
-      "problemHtml": "<p><b>The bilingual kiosk</b> · Screen design</p><h4>Situation</h4>\n<p>A kiosk accepts a station name for a visitor badge. An ASCII-only rule rejects Vietnamese and other alphabets.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the labelled field and show Chưa nhận initially. Accept letters, combining marks, spaces, periods, apostrophes and hyphens.</li><li>Trim and normalize before checking a length of 1 to 40 units. Disable Nhận on invalid text and announce the accepted text in status.</li></ol>\n<h4>Example action and result</h4>\n<p>Type Đồi Gió and press Nhận. → <b>Đồi Gió</b></p>\n<h4>Notes</h4>\n<p>Do not change the live input. The kiosk accepts a limited set of punctuation for this label.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep the labelled field and show Chưa nhận initially. Accept letters, combining marks, spaces, periods, apostrophes and hyphens.</li>\n  <li>Trim and normalize before checking a length of 1 to 40 units. Disable Nhận on invalid text and announce the accepted text in status.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Quầy nhập song ngữ</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Quầy tự phục vụ nhận tên trạm để in thẻ khách. Quy tắc chỉ nhận ASCII bác tiếng Việt và các bảng chữ khác.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ ô có nhãn và hiện Chưa nhận ban đầu. Nhận chữ cái, dấu tổ hợp, dấu cách, chấm, nháy đơn và gạch nối.</li><li>Cắt và chuẩn hóa trước khi kiểm độ dài từ 1 tới 40 đơn vị. Khóa Nhận khi sai và báo chữ đã nhận trong status.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Gõ Đồi Gió và bấm Nhận. → <b>Đồi Gió</b></p>\n<h4>Lưu ý</h4>\n<p>Không đổi ô đang gõ. Quầy cho phép một số dấu câu giới hạn trên nhãn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ ô có nhãn và hiện Chưa nhận ban đầu. Nhận chữ cái, dấu tổ hợp, dấu cách, chấm, nháy đơn và gạch nối.</li>\n  <li>Cắt và chuẩn hóa trước khi kiểm độ dài từ 1 tới 40 đơn vị. Khóa Nhận khi sai và báo chữ đã nhận trong status.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Type Đồi Gió and press Nhận.|||Gõ Đồi Gió và bấm Nhận.",
-      "outputSpec": "Đồi Gió",
+      "problemHtml": "<p><b>Station names in multiple writing systems</b> · Screen design</p><h4>Situation</h4>\n<p>A kiosk accepts a station name for a visitor badge. An ASCII-only rule rejects Vietnamese and other alphabets.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the labelled field and show Chưa nhận initially. Accept letters, combining marks, spaces, periods, apostrophes and hyphens.</li><li>Trim and normalize before checking a length of 1 to 40 units. Disable Nhận on invalid text and announce the accepted text in status.</li></ol>\n<h4>Example action and result</h4>\n<p>Type Đồi Gió and press Nhận. The result is Đồi Gió.</p>\n<h4>Notes</h4>\n<p>Do not change the live input. The kiosk accepts a limited set of punctuation for this label.</p>",
+      "problemHtmlVi": "<p><b>Tên trạm dùng nhiều hệ chữ</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Quầy tự phục vụ nhận tên trạm để in thẻ khách. Quy tắc chỉ nhận ASCII từ chối tiếng Việt và các bảng chữ khác.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ ô có nhãn và hiện Chưa nhận ban đầu. Nhận chữ cái, dấu tổ hợp, dấu cách, chấm, nháy đơn và gạch nối.</li><li>Cắt và chuẩn hóa trước khi kiểm độ dài từ 1 tới 40 đơn vị. Khóa Nhận khi sai và báo chữ đã nhận trong status.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách gõ “Đồi Gió” rồi bấm “Nhận”. Quầy hiển thị đúng tên “Đồi Gió”.</p>\n<h4>Lưu ý</h4>\n<p>Không đổi ô đang gõ. Quầy cho phép một số dấu câu giới hạn trên nhãn.</p>",
+      "inputSpec": "Type Đồi Gió and press Nhận.|||Khách gõ “Đồi Gió” rồi bấm “Nhận”.",
+      "outputSpec": "The result is Đồi Gió.|||Quầy hiển thị đúng tên “Đồi Gió”.",
       "constraints": "Do not change the live input. The kiosk accepts a limited set of punctuation for this label.|||Không đổi ô đang gõ. Quầy cho phép một số dấu câu giới hạn trên nhãn.",
       "examplesJson": [
         {
-          "input": "Type Đồi Gió and press Nhận.|||Gõ Đồi Gió và bấm Nhận.",
-          "output": "Đồi Gió",
+          "input": "Type Đồi Gió and press Nhận.|||Khách gõ “Đồi Gió” rồi bấm “Nhận”.",
+          "output": "The result is Đồi Gió.|||Quầy hiển thị đúng tên “Đồi Gió”.",
           "explanation": "Read the Unicode pattern with its u flag. The letter and mark categories include accented text and letters from different alphabets.|||Đọc mẫu Unicode có cờ u. Nhóm chữ cái và dấu bao gồm chữ có dấu và chữ từ nhiều bảng chữ."
         }
       ],
@@ -305,8 +310,8 @@
           "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function App() {\n  const [name,setName] = useState('');\n  const [saved,setSaved] = useState('');\n  const clean = name.trim().normalize('NFC');\n  const valid = /^[\\p{L}\\p{M} .'-]+$/u.test(clean) && clean.length <= 40;\n  return <main>\n    <label>Tên trạm<input value={name} onChange={e => setName(e.target.value)} /></label>\n    <button disabled={!valid} onClick={() => setSaved(clean)}>Nhận</button>\n    <p role=\"status\">{saved || 'Chưa nhận'}</p>\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the input and the preview separately. The field should reflect the user’s edit, while the accepted result follows a consistent spelling.</li><li>Use the supplied clean string for validation. Trimming removes outer whitespace and NFC combines equivalent sequences before the length check.</li><li>Read the Unicode pattern with its u flag. The letter and mark categories include accented text and letters from different alphabets.</li><li>The anchors constrain the whole label. The plus requires a character, and the length condition stops labels longer than the badge allows.</li><li>Check the result against the example. Type Đồi Gió and press Nhận. The expected result is Đồi Gió.</li></ol><pre><code>/^[\\p{L}\\p{M} .'-]+$/u.test(clean) &amp;&amp; clean.length &lt;= 40</code></pre><p>An ASCII pattern rejects Đồi Gió. The hidden accented name check expects the button to become available and save the full label.</p><p>Use a server supplied set of station identifiers when only registered stations are allowed. This kiosk accepts free text under a display rule.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem ô nhập và bản xem trước riêng. Ô phản ánh lần sửa của người dùng, còn kết quả đã nhận theo chính tả thống nhất.</li><li>Dùng chuỗi clean đã cho để kiểm. Cắt bỏ khoảng trắng ngoài và NFC ghép chuỗi tương đương trước khi kiểm độ dài.</li><li>Đọc mẫu Unicode có cờ u. Nhóm chữ cái và dấu bao gồm chữ có dấu và chữ từ nhiều bảng chữ.</li><li>Hai neo giới hạn toàn bộ nhãn. Dấu cộng đòi một ký tự và điều kiện độ dài chặn nhãn dài hơn mức thẻ cho phép.</li><li>Đối chiếu kết quả với ví dụ. Gõ Đồi Gió và bấm Nhận. Kết quả cần thấy là Đồi Gió.</li></ol><pre><code>/^[\\p{L}\\p{M} .'-]+$/u.test(clean) &amp;&amp; clean.length &lt;= 40</code></pre><p>Mẫu ASCII bác Đồi Gió. Kiểm ẩn tên có dấu đòi nút hoạt động và lưu đủ nhãn.</p><p>Dùng tập định danh trạm từ máy chủ khi chỉ nhận trạm đăng ký. Quầy này nhận chữ tự do theo quy tắc hiển thị.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the input and the preview separately. The field should reflect the user’s edit, while the accepted result follows a consistent spelling.</li><li>Use the supplied clean string for validation. Trimming removes outer whitespace and NFC combines equivalent sequences before the length check.</li><li>Read the Unicode pattern with its u flag. The letter and mark categories include accented text and letters from different alphabets.</li><li>The anchors constrain the whole label. The plus requires a character, and the length condition stops labels longer than the badge allows. A visitor can enter a long accented name without the input changing the text under the cursor.</li></ol><p>The change belongs at this point in the component.</p><pre><code>/^[\\p{L}\\p{M} .'-]+$/u.test(clean) &amp;&amp; clean.length &lt;= 40</code></pre><p>An ASCII pattern rejects Đồi Gió. The hidden accented name check expects the button to become available and save the full label.</p><p>Use a server supplied set of station identifiers when only registered stations are allowed. This kiosk accepts free text under a display rule.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem ô nhập và bản xem trước riêng. Ô phản ánh lần sửa của người dùng, còn kết quả đã nhận theo chính tả thống nhất.</li><li>Dùng chuỗi clean đã cho để kiểm. Cắt bỏ khoảng trắng ngoài và NFC ghép chuỗi tương đương trước khi kiểm độ dài.</li><li>Đọc mẫu Unicode có cờ u. Nhóm chữ cái và dấu bao gồm chữ có dấu và chữ từ nhiều bảng chữ.</li><li>Hai neo giới hạn toàn bộ nhãn. Dấu cộng mong đợi một ký tự và điều kiện độ dài chặn nhãn dài hơn mức thẻ cho phép. Khách có thể gõ tên trạm dài có dấu mà ô nhập vẫn giữ chữ họ đang sửa ngay tại vị trí con trỏ.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>/^[\\p{L}\\p{M} .'-]+$/u.test(clean) &amp;&amp; clean.length &lt;= 40</code></pre><p>Mẫu ASCII từ chối Đồi Gió. Ca kiểm ẩn tên có dấu mong đợi nút hoạt động và lưu đủ nhãn.</p><p>Dùng tập định danh trạm từ máy chủ khi chỉ nhận trạm đăng ký. Quầy này nhận chữ tự do theo quy tắc hiển thị.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -384,18 +389,18 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "An ASCII pattern rejects Đồi Gió. The hidden accented name check expects the button to become available and save the full label.|||Mẫu ASCII bác Đồi Gió. Kiểm ẩn tên có dấu đòi nút hoạt động và lưu đủ nhãn."
+          "loi": "An ASCII pattern rejects Đồi Gió. The hidden accented name check expects the button to become available and save the full label.|||Mẫu ASCII từ chối Đồi Gió. Ca kiểm ẩn tên có dấu mong đợi nút hoạt động và lưu đủ nhãn."
         },
         {
-          "loi": "The anchors constrain the whole label. The plus requires a character, and the length condition stops labels longer than the badge allows.|||Hai neo giới hạn toàn bộ nhãn. Dấu cộng đòi một ký tự và điều kiện độ dài chặn nhãn dài hơn mức thẻ cho phép."
+          "loi": "The anchors constrain the whole label. The plus requires a character, and the length condition stops labels longer than the badge allows. A visitor can enter a long accented name without the input changing the text under the cursor.|||Hai neo giới hạn toàn bộ nhãn. Dấu cộng mong đợi một ký tự và điều kiện độ dài chặn nhãn dài hơn mức thẻ cho phép. Khách có thể gõ tên trạm dài có dấu mà ô nhập vẫn giữ chữ họ đang sửa ngay tại vị trí con trỏ."
         }
       ]
     },
     {
-      "title": "The duplicate signature",
+      "title": "Equivalent Vietnamese spellings fail a lookup",
       "language": "javascript",
       "difficulty": "MEDIUM",
-      "estimatedMinutes": 22,
+      "estimatedMinutes": 11,
       "points": 20,
       "concepts": [
         "React",
@@ -411,15 +416,15 @@
         "state",
         "jsx"
       ],
-      "problemHtml": "<p><b>The duplicate signature</b> · Investigation</p><h4>Situation</h4>\n<p>A dispatcher pastes the same stop from a different keyboard. The system reports that the stop has not signed the log yet.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Compare against the saved NFC name after trimming and normalizing. Match case exactly.</li><li>Keep the original input while reporting Đã ký or Chưa ký.</li></ol>\n<h4>Example action and result</h4>\n<p>Paste Bến Đỏ with surrounding spaces. → <b>Đã ký</b></p>\n<h4>Notes</h4>\n<p>Keep one state value for the input. The supplied list contains names already normalized to NFC.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Compare against the saved NFC name after trimming and normalizing. Match case exactly.</li>\n  <li>Keep the original input while reporting Đã ký or Chưa ký.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Chữ ký trùng</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Điều phối viên dán cùng tên bến từ bàn phím khác. Hệ thống báo bến chưa ký sổ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>So với tên NFC đã lưu sau khi cắt và chuẩn hóa. Khớp chính xác hoa thường.</li><li>Giữ đầu vào gốc khi báo Đã ký hoặc Chưa ký.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Dán Bến Đỏ có dấu cách ngoài. → <b>Đã ký</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ một state cho ô nhập. Danh sách sẵn có chứa tên đã chuẩn hóa NFC.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>So với tên NFC đã lưu sau khi cắt và chuẩn hóa. Khớp chính xác hoa thường.</li>\n  <li>Giữ đầu vào gốc khi báo Đã ký hoặc Chưa ký.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Paste Bến Đỏ with surrounding spaces.|||Dán Bến Đỏ có dấu cách ngoài.",
-      "outputSpec": "Đã ký",
+      "problemHtml": "<p><b>Equivalent Vietnamese spellings fail a lookup</b> · Investigation</p><h4>Situation</h4>\n<p>A dispatcher pastes the same stop from a different keyboard. The system reports that the stop has not signed the log yet.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Compare against the saved NFC name after trimming and normalizing. Match case exactly.</li><li>Keep the original input while reporting Đã ký or Chưa ký.</li></ol>\n<h4>Example action and result</h4>\n<p>Paste Bến Đỏ with surrounding spaces. The result is Đã ký.</p>\n<h4>Notes</h4>\n<p>Keep one state value for the input. The supplied list contains names already normalized to NFC.</p>",
+      "problemHtmlVi": "<p><b>Cùng chữ tiếng Việt nhưng tra cứu không khớp</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Điều phối viên dán cùng tên bến từ bàn phím khác. Hệ thống báo bến chưa ký sổ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>So với tên NFC đã lưu sau khi cắt và chuẩn hóa. Khớp chính xác hoa thường.</li><li>Giữ đầu vào gốc khi báo Đã ký hoặc Chưa ký.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên dán “Bến Đỏ” với khoảng trắng ở hai đầu. Màn hình báo “Đã ký”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ một state cho ô nhập. Danh sách sẵn có chứa tên đã chuẩn hóa NFC.</p>",
+      "inputSpec": "Paste Bến Đỏ with surrounding spaces.|||Nhân viên dán “Bến Đỏ” với khoảng trắng ở hai đầu.",
+      "outputSpec": "The result is Đã ký.|||Màn hình báo “Đã ký”.",
       "constraints": "Keep one state value for the input. The supplied list contains names already normalized to NFC.|||Giữ một state cho ô nhập. Danh sách sẵn có chứa tên đã chuẩn hóa NFC.",
       "examplesJson": [
         {
-          "input": "Paste Bến Đỏ with surrounding spaces.|||Dán Bến Đỏ có dấu cách ngoài.",
-          "output": "Đã ký",
+          "input": "Paste Bến Đỏ with surrounding spaces.|||Nhân viên dán “Bến Đỏ” với khoảng trắng ở hai đầu.",
+          "output": "The result is Đã ký.|||Màn hình báo “Đã ký”.",
           "explanation": "The old lookup uses name directly. Array includes compares strings exactly, so visually identical text can fail when its units differ.|||Tra cứu cũ dùng trực tiếp name. Includes của mảng so chuỗi chính xác nên chữ giống mắt nhìn có thể trượt khi đơn vị mã khác."
         }
       ],
@@ -441,8 +446,8 @@
           "code": "import React from 'react';\nimport {useState} from 'react';\nconst signed = ['Bến Đỏ'];\nexport default function App() {\n  const [name,setName] = useState('');\n  const normalized = name.trim().normalize('NFC');\n  const duplicate = signed.includes(normalized);\n  return <main>\n    <input aria-label=\"Điểm ký\" value={name} onChange={e => setName(e.target.value)} />\n    <p>{duplicate ? 'Đã ký' : 'Chưa ký'}</p>\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the signed list and the typed name. The saved entry uses composed letters, while the pasted input may contain separate marks.</li><li>Find the existing normalized variable. It removes surrounding spaces and converts the spelling before the lookup takes place.</li><li>The old lookup uses name directly. Array includes compares strings exactly, so visually identical text can fail when its units differ.</li><li>Use the prepared string only for the comparison. The original remains visible in the input, which avoids modifying text during composition. An equivalent spelling therefore matches without disturbing the current edit.</li><li>Check the result against the example. Paste Bến Đỏ with surrounding spaces. The expected result is Đã ký.</li></ol><pre><code>signed.includes(normalized)</code></pre><p>Trimming alone passes the space example. The hidden decomposed spelling still fails because its combining marks have not been normalized.</p><p>Normalize stored names as well if the service accepts mixed representations. Here its contract already guarantees NFC storage.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem danh sách đã ký và tên nhập. Mục lưu dùng chữ dựng sẵn, còn đầu vào dán có thể chứa dấu riêng.</li><li>Tìm biến normalized sẵn có. Nó bỏ dấu cách xung quanh và chuyển cách biểu diễn trước khi tra.</li><li>Tra cứu cũ dùng trực tiếp name. Includes của mảng so chuỗi chính xác nên chữ giống mắt nhìn có thể trượt khi đơn vị mã khác.</li><li>Chỉ dùng chuỗi đã chuẩn bị để so. Bản gốc vẫn hiện trong ô, tránh sửa chữ khi đang soạn.</li><li>Đối chiếu kết quả với ví dụ. Dán Bến Đỏ có dấu cách ngoài. Kết quả cần thấy là Đã ký.</li></ol><pre><code>signed.includes(normalized)</code></pre><p>Chỉ bỏ khoảng trắng qua ví dụ dấu cách. Cách viết tổ hợp ẩn vẫn trượt vì dấu ghép chưa được chuẩn hóa.</p><p>Chuẩn hóa cả tên đã lưu nếu dịch vụ nhận nhiều dạng. Ở đây hợp đồng đã đảm bảo lưu NFC.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Inspect the signed list and the typed name. The saved entry uses composed letters, while the pasted input may contain separate marks.</li><li>Find the existing normalized variable. It removes surrounding spaces and converts the spelling before the lookup takes place.</li><li>The old lookup uses name directly. Array includes compares strings exactly, so visually identical text can fail when its units differ.</li><li>Use the prepared string only for the comparison. The original remains visible in the input, which avoids modifying text during composition. An equivalent spelling therefore matches without disturbing the current edit. The lookup should match equivalent Unicode representations without changing the case or spelling of the original text.</li></ol><p>The change belongs at this point in the component.</p><pre><code>signed.includes(normalized)</code></pre><p>Trimming alone passes the space example. The hidden decomposed spelling still fails because its combining marks have not been normalized.</p><p>Normalize stored names as well if the service accepts mixed representations. Here its contract already guarantees NFC storage.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xem danh sách đã ký và tên nhập. Mục lưu dùng chữ dựng sẵn, còn đầu vào dán có thể chứa dấu riêng.</li><li>Tìm biến normalized sẵn có. Nó bỏ dấu cách xung quanh và chuyển cách biểu diễn trước khi tra.</li><li>Tra cứu cũ dùng trực tiếp name. Includes của mảng so chuỗi chính xác nên chữ giống mắt nhìn có thể trượt khi đơn vị mã khác.</li><li>Chỉ dùng chuỗi đã chuẩn bị để so. Bản gốc vẫn hiện trong ô, tránh sửa chữ khi đang soạn. Khi hai cách biểu diễn Unicode tương đương, kết quả tra cứu phải giống nhau. Chữ hoa và chữ thường vẫn được phân biệt.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>signed.includes(normalized)</code></pre><p>Chỉ bỏ khoảng trắng qua ví dụ dấu cách. Cách viết tổ hợp ẩn vẫn trượt vì dấu ghép chưa được chuẩn hóa.</p><p>Chuẩn hóa cả tên đã lưu nếu dịch vụ nhận nhiều dạng. Ở đây hợp đồng đã đảm bảo lưu NFC.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -525,15 +530,15 @@
           "loi": "Trimming alone passes the space example. The hidden decomposed spelling still fails because its combining marks have not been normalized.|||Chỉ bỏ khoảng trắng qua ví dụ dấu cách. Cách viết tổ hợp ẩn vẫn trượt vì dấu ghép chưa được chuẩn hóa."
         },
         {
-          "loi": "Use the prepared string only for the comparison. The original remains visible in the input, which avoids modifying text during composition. An equivalent spelling therefore matches without disturbing the current edit.|||Chỉ dùng chuỗi đã chuẩn bị để so. Bản gốc vẫn hiện trong ô, tránh sửa chữ khi đang soạn."
+          "loi": "Use the prepared string only for the comparison. The original remains visible in the input, which avoids modifying text during composition. An equivalent spelling therefore matches without disturbing the current edit. The lookup should match equivalent Unicode representations without changing the case or spelling of the original text.|||Chỉ dùng chuỗi đã chuẩn bị để so. Bản gốc vẫn hiện trong ô, tránh sửa chữ khi đang soạn. Khi hai cách biểu diễn Unicode tương đương, kết quả tra cứu phải giống nhau. Chữ hoa và chữ thường vẫn được phân biệt."
         }
       ]
     },
     {
-      "title": "The unfinished word",
+      "title": "Saving a label while the IME is composing",
       "language": "javascript",
       "difficulty": "HARD",
-      "estimatedMinutes": 30,
+      "estimatedMinutes": 18,
       "points": 30,
       "concepts": [
         "React",
@@ -549,15 +554,15 @@
         "interview",
         "jsx"
       ],
-      "problemHtml": "<p><b>The unfinished word</b> · Interview</p><h4>Situation</h4>\n<p>An interviewer asks for Enter to save a label. A Vietnamese user presses Enter to commit an unfinished word and the label is saved too early.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First save the trimmed NFC text on plain Enter and ignore other keys.</li><li>Then ignore Enter while isComposing is true or keyCode is 229. Keep the original text in the field.</li></ol>\n<h4>Example action and result</h4>\n<p>Type Gió and press the Đang soạn simulation. → <b>Chưa lưu</b></p>\n<h4>Notes</h4>\n<p>The two buttons supply test events, not a real input method. Keep both and the native keyboard path.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>First save the trimmed NFC text on plain Enter and ignore other keys.</li>\n  <li>Then ignore Enter while isComposing is true or keyCode is 229. Keep the original text in the field.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Chữ chưa chốt</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Người phỏng vấn yêu cầu Enter để lưu nhãn. Người dùng Việt nhấn Enter chốt chữ chưa xong và nhãn bị lưu quá sớm.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước một lưu chữ đã cắt và chuẩn hóa NFC khi nhấn Enter thường, bỏ qua phím khác.</li><li>Bước hai bỏ qua Enter khi isComposing đúng hoặc keyCode là 229. Giữ chữ gốc trong ô.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Gõ Gió và bấm mô phỏng Đang soạn. → <b>Chưa lưu</b></p>\n<h4>Lưu ý</h4>\n<p>Hai nút cấp sự kiện thử, không phải bộ gõ thật. Giữ cả hai và đường phím gốc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bước một lưu chữ đã cắt và chuẩn hóa NFC khi nhấn Enter thường, bỏ qua phím khác.</li>\n  <li>Bước hai bỏ qua Enter khi isComposing đúng hoặc keyCode là 229. Giữ chữ gốc trong ô.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Type Gió and press the Đang soạn simulation.|||Gõ Gió và bấm mô phỏng Đang soạn.",
-      "outputSpec": "Chưa lưu",
+      "problemHtml": "<p><b>Saving a label while the IME is composing</b> · Interview</p><h4>Situation</h4>\n<p>An interviewer asks for Enter to save a label. A Vietnamese user presses Enter to commit an unfinished word and the label is saved too early.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First save the trimmed NFC text on plain Enter and ignore other keys.</li><li>Then ignore Enter while isComposing is true or keyCode is 229. Keep the original text in the field.</li></ol>\n<h4>Example action and result</h4>\n<p>Type Gió and press the Đang soạn simulation. The result is Chưa lưu.</p>\n<h4>Notes</h4>\n<p>The two buttons supply test events, not a real input method. Keep both and the native keyboard path.</p>",
+      "problemHtmlVi": "<p><b>Lưu nhãn khi bộ gõ đang soạn chữ</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Người phỏng vấn yêu cầu Enter để lưu nhãn. Người dùng Việt nhấn Enter chốt chữ chưa xong và nhãn bị lưu quá sớm.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước một lưu chữ đã cắt và chuẩn hóa NFC khi nhấn Enter thường, bỏ qua phím khác.</li><li>Bước hai bỏ qua Enter khi isComposing đúng hoặc keyCode là 229. Giữ chữ gốc trong ô.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người thử gõ “Gió” rồi bấm nút mô phỏng “Đang soạn”. Kết quả vẫn ghi “Chưa lưu”.</p>\n<h4>Lưu ý</h4>\n<p>Hai nút cấp sự kiện thử, không phải bộ gõ thật. Giữ cả hai và đường phím gốc.</p>",
+      "inputSpec": "Type Gió and press the Đang soạn simulation.|||Người thử gõ “Gió” rồi bấm nút mô phỏng “Đang soạn”.",
+      "outputSpec": "The result is Chưa lưu.|||Kết quả vẫn ghi “Chưa lưu”.",
       "constraints": "The two buttons supply test events, not a real input method. Keep both and the native keyboard path.|||Hai nút cấp sự kiện thử, không phải bộ gõ thật. Giữ cả hai và đường phím gốc.",
       "examplesJson": [
         {
-          "input": "Type Gió and press the Đang soạn simulation.|||Gõ Gió và bấm mô phỏng Đang soạn.",
-          "output": "Chưa lưu",
+          "input": "Type Gió and press the Đang soạn simulation.|||Người thử gõ “Gió” rồi bấm nút mô phỏng “Đang soạn”.",
+          "output": "The result is Chưa lưu.|||Kết quả vẫn ghi “Chưa lưu”.",
           "explanation": "Exclude active composition and the fallback key code independently. Either signal is enough to reserve this Enter for the input method.|||Loại trạng thái đang soạn và mã dự phòng độc lập. Chỉ cần một tín hiệu là dành Enter này cho bộ gõ."
         }
       ],
@@ -579,8 +584,8 @@
           "code": "import React from 'react';\nimport {useState} from 'react';\n\nfunction canSave(event) {\n  return event.key === 'Enter' && !event.isComposing && event.keyCode !== 229;\n}\nexport default function App() {\n  const [raw,setRaw] = useState('');\n  const [saved,setSaved] = useState('');\n  function handle(event) {\n    if (canSave(event)) setSaved(raw.trim().normalize('NFC'));\n  }\n  return <main>\n    <input aria-label=\"Tên\" value={raw} onChange={e => setRaw(e.target.value)}\n      onKeyDown={e => handle(e.nativeEvent)} />\n    <button onClick={() => handle({key:'Enter',isComposing:true,keyCode:13})}>Đang soạn</button>\n    <button onClick={() => handle({key:'Enter',isComposing:false,keyCode:229})}>Mã 229</button>\n    <output>{saved || 'Chưa lưu'}</output>\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the two event sources. Keyboard input forwards the native event, while the buttons provide deterministic examples of composition signals.</li><li>Start with the Enter condition. Other keys belong to ordinary editing and should never commit the current draft.</li><li>Exclude active composition and the fallback key code independently. Either signal is enough to reserve this Enter for the input method.</li><li>Only after the guard passes should the handler clean and save the text. That keeps the draft unchanged while the stored version is normalized.</li><li>Check the result against the example. Type Gió and press the Đang soạn simulation. The expected result is Chưa lưu.</li></ol><pre><code>event.key === 'Enter' &amp;&amp; !event.isComposing &amp;&amp; event.keyCode !== 229</code></pre><p>Checking only isComposing misses the fallback case. The hidden Mã 229 simulation expects Chưa lưu and detects the premature save.</p><p>Use a separate save button for interfaces where Enter edits multiline text. Here the shortcut is part of the stated contract.</p><h4>Sample answer</h4><p>I would first implement the plain Enter shortcut and check that ordinary typing leaves the saved value alone. With Vietnamese input there is another meaning for Enter. It can finish a word that the input method is still composing. I would read the native keyboard event and skip saving when either composition signal is present. I would also keep the original draft untouched and normalize only when saving. The two simulated buttons let me test the guard without relying on a particular keyboard. I would then try the real input method on a device because a simulation cannot confirm the timing of the actual composition events.</p><ol><li>Why use nativeEvent? It carries the browser flags.</li><li>Why keep the raw text? Composition needs it.</li><li>How to verify timing? Try the actual input method.</li></ol>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đọc hai nguồn sự kiện. Bàn phím chuyển sự kiện gốc, còn nút cung cấp ví dụ xác định về tín hiệu soạn.</li><li>Bắt đầu với điều kiện Enter. Phím khác thuộc thao tác sửa bình thường và không được chốt bản nháp.</li><li>Loại trạng thái đang soạn và mã dự phòng độc lập. Chỉ cần một tín hiệu là dành Enter này cho bộ gõ.</li><li>Chỉ sau khi qua điều kiện mới làm sạch và lưu chữ. Như vậy nháp giữ nguyên còn bản lưu được chuẩn hóa.</li><li>Đối chiếu kết quả với ví dụ. Gõ Gió và bấm mô phỏng Đang soạn. Kết quả cần thấy là Chưa lưu.</li></ol><pre><code>event.key === 'Enter' &amp;&amp; !event.isComposing &amp;&amp; event.keyCode !== 229</code></pre><p>Chỉ kiểm isComposing bỏ sót ca dự phòng. Mô phỏng Mã 229 ẩn đòi Chưa lưu và phát hiện lưu sớm.</p><p>Dùng nút lưu riêng khi Enter sửa chữ nhiều dòng. Ở đây phím tắt thuộc hợp đồng được nêu.</p><h4>Trả lời mẫu</h4><p>Em sẽ làm phím tắt Enter thường trước và kiểm gõ chữ bình thường không tác động giá trị đã lưu. Với tiếng Việt, Enter còn có nghĩa khác. Nó có thể chốt chữ mà bộ gõ đang soạn. Em đọc sự kiện bàn phím gốc và bỏ qua lưu khi có một trong hai tín hiệu soạn. Em cũng giữ nguyên bản nháp và chỉ chuẩn hóa lúc lưu. Hai nút mô phỏng cho phép thử điều kiện mà không phụ thuộc bàn phím cụ thể. Sau đó em sẽ thử bộ gõ thật trên thiết bị vì mô phỏng không xác nhận được thời điểm sự kiện soạn thực tế.</p><ol><li>Vì sao dùng nativeEvent? Nó chứa cờ trình duyệt.</li><li>Vì sao giữ chữ thô? Bộ gõ cần nó.</li><li>Xác minh thời điểm thế nào? Thử bộ gõ thật.</li></ol>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the two event sources. Keyboard input forwards the native event, while the buttons provide deterministic examples of composition signals.</li><li>Start with the Enter condition. Other keys belong to ordinary editing and should never commit the current draft.</li><li>Exclude active composition and the fallback key code independently. Either signal is enough to reserve this Enter for the input method.</li><li>Only after the guard passes should the handler clean and save the text. That keeps the draft unchanged while the stored version is normalized. The simulation only tests the guard and does not reproduce a real keyboard session.</li></ol><p>The change belongs at this point in the component.</p><pre><code>event.key === 'Enter' &amp;&amp; !event.isComposing &amp;&amp; event.keyCode !== 229</code></pre><p>Checking only isComposing misses the fallback case. The hidden Mã 229 simulation expects Chưa lưu and detects the premature save.</p><p>Use a separate save button for interfaces where Enter edits multiline text. Here the shortcut is part of the stated contract.</p><h4>Sample answer</h4><p>I would first implement the plain Enter shortcut and check that ordinary typing leaves the saved value alone. With Vietnamese input there is another meaning for Enter. It can finish a word that the input method is still composing. I would read the native keyboard event and skip saving when either composition signal is present. I would also keep the original draft untouched and normalize only when saving. The two simulated buttons let me test the guard without relying on a particular keyboard. I would then try the real input method on a device because a simulation cannot confirm the timing of the actual composition events.</p><ol><li>Why use nativeEvent? It carries the browser flags.</li><li>Why keep the raw text? Composition needs it.</li><li>How to verify timing? Try the actual input method.</li></ol>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đọc hai nguồn sự kiện. Bàn phím chuyển sự kiện gốc, còn nút cung cấp ví dụ xác định về tín hiệu soạn.</li><li>Bắt đầu với điều kiện Enter. Phím khác thuộc thao tác sửa bình thường và không được chốt bản nháp.</li><li>Loại trạng thái đang soạn và mã dự phòng độc lập. Chỉ cần một tín hiệu là dành Enter này cho bộ gõ.</li><li>Chỉ sau khi qua điều kiện mới làm sạch và lưu chữ. Như vậy nháp giữ nguyên còn bản lưu được chuẩn hóa. Nút mô phỏng chỉ kiểm điều kiện chặn. Người thử vẫn cần gõ bằng bàn phím thật.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>event.key === 'Enter' &amp;&amp; !event.isComposing &amp;&amp; event.keyCode !== 229</code></pre><p>Chỉ kiểm isComposing bỏ sót ca dự phòng. Mô phỏng Mã 229 ẩn mong đợi Chưa lưu và phát hiện lưu sớm.</p><p>Dùng nút lưu riêng khi Enter sửa chữ nhiều dòng. Ở đây phím tắt thuộc hợp đồng được nêu.</p><h4>Trả lời mẫu</h4><p>Em sẽ làm phím tắt Enter thường trước và kiểm gõ chữ bình thường không tác động giá trị đã lưu. Với tiếng Việt, Enter còn có nghĩa khác. Nó có thể chốt chữ mà bộ gõ đang soạn. Em đọc sự kiện bàn phím gốc và bỏ qua lưu khi có một trong hai tín hiệu soạn. Em cũng giữ nguyên bản nháp và chỉ chuẩn hóa lúc lưu. Hai nút mô phỏng cho phép thử điều kiện mà không phụ thuộc bàn phím cụ thể. Sau đó em sẽ thử bộ gõ thật trên thiết bị vì mô phỏng không xác nhận được thời điểm sự kiện soạn thực tế.</p><ol><li>Vì sao dùng nativeEvent? Nó chứa cờ trình duyệt.</li><li>Vì sao giữ chữ thô? Bộ gõ cần nó.</li><li>Xác minh thời điểm thế nào? Thử bộ gõ thật.</li></ol>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -678,10 +683,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Checking only isComposing misses the fallback case. The hidden Mã 229 simulation expects Chưa lưu and detects the premature save.|||Chỉ kiểm isComposing bỏ sót ca dự phòng. Mô phỏng Mã 229 ẩn đòi Chưa lưu và phát hiện lưu sớm."
+          "loi": "Checking only isComposing misses the fallback case. The hidden Mã 229 simulation expects Chưa lưu and detects the premature save.|||Chỉ kiểm isComposing bỏ sót ca dự phòng. Mô phỏng Mã 229 ẩn mong đợi Chưa lưu và phát hiện lưu sớm."
         },
         {
-          "loi": "Only after the guard passes should the handler clean and save the text. That keeps the draft unchanged while the stored version is normalized.|||Chỉ sau khi qua điều kiện mới làm sạch và lưu chữ. Như vậy nháp giữ nguyên còn bản lưu được chuẩn hóa."
+          "loi": "Only after the guard passes should the handler clean and save the text. That keeps the draft unchanged while the stored version is normalized. The simulation only tests the guard and does not reproduce a real keyboard session.|||Chỉ sau khi qua điều kiện mới làm sạch và lưu chữ. Như vậy nháp giữ nguyên còn bản lưu được chuẩn hóa. Nút mô phỏng chỉ kiểm điều kiện chặn. Người thử vẫn cần gõ bằng bàn phím thật."
         }
       ]
     }

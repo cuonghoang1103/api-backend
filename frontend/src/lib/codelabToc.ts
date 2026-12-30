@@ -52,6 +52,9 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 1() { return dich('Component và props', 'Components and props'); },
     get 2() { return dich('State và sự kiện', 'State and events'); },
     get 3() { return dich('Form', 'Forms'); },
+    get 4() { return dich('Effect', 'Effects'); },
+    get 5() { return dich('Chia sẻ state', 'Sharing state'); },
+    get 6() { return dich('Lấy dữ liệu', 'Data fetching'); },
   },
   'web-foundations-practice': {
     get 0() { return dich('Giới thiệu, nền tảng & cài đặt', 'Introduction, foundations & setup'); },

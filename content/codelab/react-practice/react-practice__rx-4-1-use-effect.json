@@ -1,0 +1,668 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-4-1-use-effect",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-4-1-use-effect"
+  },
+  "exercises": [
+    {
+      "title": "Updating the tab title for a desk",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Updating the tab title for a desk</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk switches between two desks. The browser tab still names the first desk, so the clerk returns to the wrong page.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the first button and tab title in sync. Use Đọc tab to inspect the current browser title.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk clicks Quầy A. The tab now reads Quầy B.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Đổi tiêu đề tab theo quầy đang chọn</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên chuyển qua lại giữa hai quầy. Tiêu đề tab vẫn ghi tên quầy đầu khiến nhân viên mở nhầm trang.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi mở trang và mỗi lần đổi quầy, tiêu đề tab phải khớp với tên trên nút đầu. Bạn bấm “Đọc tab” để xem tiêu đề hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Quầy A”. Tiêu đề tab đổi thành “Quầy B”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The clerk clicks Quầy A.|||Nhân viên bấm “Quầy A”.",
+      "outputSpec": "The tab now reads Quầy B.|||Tiêu đề tab đổi thành “Quầy B”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The clerk clicks Quầy A.|||Nhân viên bấm “Quầy A”.",
+          "output": "The tab now reads Quầy B.|||Tiêu đề tab đổi thành “Quầy B”.",
+          "explanation": "On the initial render the effect sets Quầy A. Clicking the button changes desk to B and commits the new text before the next effect runs.|||Khi trang mở, effect đặt tiêu đề “Quầy A”. Người dùng bấm nút, desk chuyển sang B. React cập nhật chữ trên nút rồi mới chạy effect tiếp theo."
+        }
+      ],
+      "hintsJson": [
+        "Find the two places that display the desk. React updates the button through JSX, but the browser title lives outside the component.|||Bạn tìm hai nơi hiện tên quầy. React cập nhật chữ trên nút bằng JSX, còn tiêu đề tab nằm bên ngoài cây component.",
+        "Read the effect body and identify its changing input. It reads desk and combines it with a fixed label after the component commits.|||Hàm trong useEffect đọc desk rồi ghép với một nhãn cố định sau khi React cập nhật giao diện. Chỉ tên quầy có thể thay đổi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [desk,setDesk] = React.useState('A');\n  React.useEffect(() => { document.title = 'Quầy '+desk; }, []);\n  const [title,read] = React.useState('');\n  return <main>\n    <button onClick={() => setDesk(desk==='A'?'B':'A')}>Quầy {desk}</button>\n    <button onClick={()=>read(document.title)}>Đọc tab</button><output>{title}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [desk,setDesk] = React.useState('A');\n  React.useEffect(() => { document.title = 'Quầy '+desk; }, [desk]);\n  const [title,read] = React.useState('');\n  return <main>\n    <button onClick={() => setDesk(desk==='A'?'B':'A')}>Quầy {desk}</button>\n    <button onClick={()=>read(document.title)}>Đọc tab</button><output>{title}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the two places that display the desk. React updates the button through JSX, but the browser title lives outside the component.</li><li>Read the effect body and identify its changing input. It reads desk and combines it with a fixed label after the component commits.</li><li>On the initial render the effect sets Quầy A. Clicking the button changes desk to B and commits the new text before the next effect runs.</li><li>The next click returns to A. The dependency list tells React to repeat the work whenever the selected desk changes, including a return to the original value.</li></ol><p>The change belongs at this point in the component.</p><pre><code>[desk]</code></pre><p>Depending on the setter fails the hidden tab check after one click. React keeps the setter stable across renders.</p><p>Use a reusable title hook if several pages share this convention. A single effect is enough for one desk switcher with two fixed choices.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn tìm hai nơi hiện tên quầy. React cập nhật chữ trên nút bằng JSX, còn tiêu đề tab nằm bên ngoài cây component.</li><li>Hàm trong useEffect đọc desk rồi ghép với một nhãn cố định sau khi React cập nhật giao diện. Chỉ tên quầy có thể thay đổi.</li><li>Khi trang mở, effect đặt tiêu đề “Quầy A”. Người dùng bấm nút, desk chuyển sang B. React cập nhật chữ trên nút rồi mới chạy effect tiếp theo.</li><li>Khi nhân viên bấm lần nữa, desk trở về A. Danh sách phụ thuộc cho React biết cần chạy lại khi giá trị khác lần trước, kể cả khi quay về giá trị ban đầu.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>[desk]</code></pre><p>Nếu theo dõi hàm đặt state, ca ẩn kiểm tiêu đề sau một lần bấm sẽ trượt vì React giữ nguyên hàm đó.</p><p>Nếu nhiều trang dùng cùng quy ước đặt tên, bạn có thể tách hook để dùng lại. Trang này chỉ cần một effect.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "button:first-child",
+            "giaTri": "Quầy A",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button:first-child Quầy A",
+              "vi": "Chữ button:first-child Quầy A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Quầy A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text output Quầy A",
+              "vi": "Bấm button #2 → Chữ output Quầy A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Quầy B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Text output Quầy B",
+              "vi": "Bấm button → Bấm button #2 → Chữ output Quầy B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Depending on the setter fails the hidden tab check after one click. React keeps the setter stable across renders.|||Nếu theo dõi hàm đặt state, ca ẩn kiểm tiêu đề sau một lần bấm sẽ trượt vì React giữ nguyên hàm đó."
+        },
+        {
+          "loi": "The next click returns to A. The dependency list tells React to repeat the work whenever the selected desk changes, including a return to the original value.|||Khi nhân viên bấm lần nữa, desk trở về A. Danh sách phụ thuộc cho React biết cần chạy lại khi giá trị khác lần trước, kể cả khi quay về giá trị ban đầu."
+        }
+      ]
+    },
+    {
+      "title": "Effect dependencies and cleanup order",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Effect dependencies and cleanup order</b> · Code reading</p><h4>Situation</h4>\n<p>A reviewer reads a trace of a subscription. The team needs to know when a changed channel replaces the old listener.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer compares two consecutive channel ids. The trace distinguishes setup from cleanup.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Thứ tự chạy effect và hàm dọn dẹp</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người duyệt xem nhật ký đăng ký nhận tin. Nhóm cần biết lúc nào chương trình thay bộ nghe cũ khi đổi kênh.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt so hai mã kênh liên tiếp. Nhật ký ghi riêng lúc đăng ký và lúc dọn dẹp.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The reviewer compares two consecutive channel ids.|||Người duyệt so hai mã kênh liên tiếp.",
+      "outputSpec": "The trace distinguishes setup from cleanup.|||Nhật ký ghi riêng lúc đăng ký và lúc dọn dẹp.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The reviewer compares two consecutive channel ids.|||Người duyệt so hai mã kênh liên tiếp.",
+          "output": "The trace distinguishes setup from cleanup.|||Nhật ký ghi riêng lúc đăng ký và lúc dọn dẹp.",
+          "explanation": "When B arrives the previous channel is still A. The old subscription must close before a listener can start on the new channel.|||Khi B xuất hiện, kênh trước vẫn là A. Chương trình phải đóng đăng ký cũ trước khi mở bộ nghe cho kênh mới."
+        }
+      ],
+      "hintsJson": [
+        "Read the trace as a model of an effect with one dependency. Each iteration represents one committed screen with a selected channel.|||Hãy đọc nhật ký như mô hình của một effect có một giá trị phụ thuộc. Mỗi lượt lặp ứng với giao diện đã cập nhật cho một kênh.",
+        "The first channel has no predecessor, so the first operation opens A. The repeated id matches the previous value and skips the rest of that iteration.|||Kênh đầu tiên chưa có bộ nghe cũ, nên chương trình mở A. Lần tiếp theo vẫn là A, điều kiện trùng khớp khiến vòng lặp bỏ qua phần còn lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c on A, off A, on B / on A, off A, on B\nq2 d false, true / false, true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the trace as a model of an effect with one dependency. Each iteration represents one committed screen with a selected channel.</li><li>The first channel has no predecessor, so the first operation opens A. The repeated id matches the previous value and skips the rest of that iteration.</li><li>When B arrives the previous channel is still A. The old subscription must close before a listener can start on the new channel.</li><li>Compare the two ways to represent the same room. A fresh object can force another setup even when its numeric field remains unchanged.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const log = [];\nlet previous;\nfor (const id of ['A','A','B']) {\n  if (id === previous) continue;\n  if (previous) log.push('off '+previous);\n  log.push('on '+id);\n  previous = id;\n}\nlog.join(', ')</code></pre><p>Counting the second A as another setup would duplicate a listener. The first question checks the full sequence including the missing operation.</p><p>For an effect without a dependency array, expect setup after every commit. That rule would change the trace when A repeats.</p><p><b>1. on A, off A, on B</b> The repeated A skips setup. On a change, cleanup runs before the new setup.</p><p><b>2. false, true</b> Two independently created objects have different identities. The numeric room values are equal.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Hãy đọc nhật ký như mô hình của một effect có một giá trị phụ thuộc. Mỗi lượt lặp ứng với giao diện đã cập nhật cho một kênh.</li><li>Kênh đầu tiên chưa có bộ nghe cũ, nên chương trình mở A. Lần tiếp theo vẫn là A, điều kiện trùng khớp khiến vòng lặp bỏ qua phần còn lại.</li><li>Khi B xuất hiện, kênh trước vẫn là A. Chương trình phải đóng đăng ký cũ trước khi mở bộ nghe cho kênh mới.</li><li>Bạn so hai cách biểu diễn cùng một phòng. Nếu phụ thuộc vào object mới tạo, effect có thể chạy lại dù số phòng vẫn như cũ.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const log = [];\nlet previous;\nfor (const id of ['A','A','B']) {\n  if (id === previous) continue;\n  if (previous) log.push('off '+previous);\n  log.push('on '+id);\n  previous = id;\n}\nlog.join(', ')</code></pre><p>Nếu tính lần A thứ hai là đăng ký mới, bạn sẽ đếm thừa một bộ nghe. Câu đầu yêu cầu ghi đủ thứ tự các thao tác thực sự diễn ra.</p><p>Nếu effect thiếu mảng phụ thuộc, React chạy hàm thiết lập sau mỗi lần cập nhật giao diện. Khi đó nhật ký sẽ khác ở lần A thứ hai.</p><p><b>1. on A, off A, on B</b> Lần thứ hai nhận A, chương trình bỏ qua việc đăng ký. Khi chuyển sang B, chương trình dọn bộ nghe cũ trước khi đăng ký bộ nghe mới.</p><p><b>2. false, true</b> Hai object được tạo riêng nên có hai tham chiếu khác nhau. Giá trị số của trường room ở cả hai bên đều bằng 2.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const log = [];\nlet previous;\nfor (const id of ['A','A','B']) {\n  if (id === previous) continue;\n  if (previous) log.push('off '+previous);\n  log.push('on '+id);\n  previous = id;\n}\nlog.join(', ')</code></pre><p>Which operations run? / Chương trình thực hiện những thao tác nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "on A, on A, on B / on A, on A, on B"
+              },
+              {
+                "ma": "b",
+                "noiDung": "off A, on B / off A, on B"
+              },
+              {
+                "ma": "c",
+                "noiDung": "on A, off A, on B / on A, off A, on B"
+              },
+              {
+                "ma": "d",
+                "noiDung": "on A, on B, off A / on A, on B, off A"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The repeated A skips setup. On a change, cleanup runs before the new setup. / Lần thứ hai nhận A, chương trình bỏ qua việc đăng ký. Khi chuyển sang B, chương trình dọn bộ nghe cũ trước khi đăng ký bộ nghe mới.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const a = {room: 2};\nconst b = {room: 2};\n[Object.is(a,b), Object.is(a.room,b.room)].join(', ')</code></pre><p>Which comparisons pass? / Phép so sánh nào cho kết quả đúng?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true, false / true, false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false, false / false, false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true, true / true, true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false, true / false, true"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Two independently created objects have different identities. The numeric room values are equal. / Hai object được tạo riêng nên có hai tham chiếu khác nhau. Giá trị số của trường room ở cả hai bên đều bằng 2.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting the second A as another setup would duplicate a listener. The first question checks the full sequence including the missing operation.|||Nếu tính lần A thứ hai là đăng ký mới, bạn sẽ đếm thừa một bộ nghe. Câu đầu yêu cầu ghi đủ thứ tự các thao tác thực sự diễn ra."
+        },
+        {
+          "loi": "Compare the two ways to represent the same room. A fresh object can force another setup even when its numeric field remains unchanged.|||Bạn so hai cách biểu diễn cùng một phòng. Nếu phụ thuộc vào object mới tạo, effect có thể chạy lại dù số phòng vẫn như cũ."
+        }
+      ]
+    },
+    {
+      "title": "A room listener receives stale messages",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 13,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A room listener receives stale messages</b> · Investigation</p><h4>Situation</h4>\n<p>A dispatcher tests a room switch. After moving to B, one ping records both rooms and staff respond twice.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Each ping must append exactly the current room to the log.</li><li>Keep earlier entries when switching rooms or returning to A.</li></ol>\n<h4>Example action and result</h4>\n<p>The dispatcher switches rooms and sends a ping. Only B appears.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Bộ nghe phòng cũ vẫn nhận tin</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Điều phối viên thử đổi phòng. Sau khi chuyển sang B, một tín hiệu lại ghi cả hai phòng khiến nhân viên phản hồi hai lần.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mỗi lần bấm “Báo”, nhật ký chỉ được thêm tên phòng hiện tại.</li><li>Khi đổi phòng hoặc quay về A, người dùng vẫn phải thấy các mục đã ghi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Điều phối viên bấm “Đổi phòng” rồi bấm “Báo”. Nhật ký chỉ ghi B.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The dispatcher switches rooms and sends a ping.|||Điều phối viên bấm “Đổi phòng” rồi bấm “Báo”.",
+      "outputSpec": "Only B appears.|||Nhật ký chỉ ghi B.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The dispatcher switches rooms and sends a ping.|||Điều phối viên bấm “Đổi phòng” rồi bấm “Báo”.",
+          "output": "Only B appears.|||Nhật ký chỉ ghi B.",
+          "explanation": "When the room changes, React can call the old cleanup. Pass the same function object to removeEventListener so the old listener stops receiving pings.|||Khi đổi phòng, React gọi hàm dọn dẹp cũ. Bạn phải truyền đúng hàm record đã đăng ký vào removeEventListener để bộ nghe trước ngừng nhận tín hiệu."
+        }
+      ],
+      "hintsJson": [
+        "Locate the event source. The EventTarget object survives every render because the component stores it in state once.|||Bạn tìm nguồn sự kiện trước. Component tạo đối tượng EventTarget một lần rồi giữ trong state, nên mỗi lần render đều dùng chung đối tượng này.",
+        "Each effect creates a different record function. Its closure remembers the room from the render that registered it.|||Mỗi lần chạy, effect tạo hàm record mới. Hàm này giữ giá trị room của lần render đã đăng ký nó, kể cả sau khi phòng hiện tại đổi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [room,setRoom] = React.useState('A');\n  const [log,setLog] = React.useState([]);\n  const [bus] = React.useState(() => new EventTarget());\n  React.useEffect(() => {\n    const record = () => setLog(old => [...old,room]);\n    bus.addEventListener('ping',record);\n\n  }, [room,bus]);\n  return <main>\n    <button onClick={() => setRoom(room==='A'?'B':'A')}>Đổi phòng</button>\n    <button onClick={() => bus.dispatchEvent(new Event('ping'))}>Báo</button>\n    <output>{log.join(', ') || 'Chưa có tin'}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [room,setRoom] = React.useState('A');\n  const [log,setLog] = React.useState([]);\n  const [bus] = React.useState(() => new EventTarget());\n  React.useEffect(() => {\n    const record = () => setLog(old => [...old,room]);\n    bus.addEventListener('ping',record);\n    return () => bus.removeEventListener('ping',record);\n  }, [room,bus]);\n  return <main>\n    <button onClick={() => setRoom(room==='A'?'B':'A')}>Đổi phòng</button>\n    <button onClick={() => bus.dispatchEvent(new Event('ping'))}>Báo</button>\n    <output>{log.join(', ') || 'Chưa có tin'}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Locate the event source. The EventTarget object survives every render because the component stores it in state once.</li><li>Each effect creates a different record function. Its closure remembers the room from the render that registered it.</li><li>When the room changes, React can call the old cleanup. Pass the same function object to removeEventListener so the old listener stops receiving pings.</li><li>The functional state update appends the current room name to the previous log in chronological order. That keeps history across separate events without making the log a dependency of the effect.</li></ol><p>The change belongs at this point in the component.</p><pre><code>return () =&gt; bus.removeEventListener('ping',record);</code></pre><p>Wrapping record in a fresh arrow during cleanup leaves the original registered. The hidden round trip then records extra messages from A and B.</p><p>Use one stable listener that reads the latest room through a ref if registration is costly. Here each switch can replace an inexpensive listener.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn tìm nguồn sự kiện trước. Component tạo đối tượng EventTarget một lần rồi giữ trong state, nên mỗi lần render đều dùng chung đối tượng này.</li><li>Mỗi lần chạy, effect tạo hàm record mới. Hàm này giữ giá trị room của lần render đã đăng ký nó, kể cả sau khi phòng hiện tại đổi.</li><li>Khi đổi phòng, React gọi hàm dọn dẹp cũ. Bạn phải truyền đúng hàm record đã đăng ký vào removeEventListener để bộ nghe trước ngừng nhận tín hiệu.</li><li>Hàm cập nhật state thêm tên phòng vào nhật ký trước đó. Nhờ vậy, các lần báo liên tiếp giữ được lịch sử mà effect không phải phụ thuộc vào log.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>return () =&gt; bus.removeEventListener('ping',record);</code></pre><p>Nếu tạo hàm mũi tên mới khi dọn dẹp, bộ nghe gốc vẫn còn. Ca ẩn đổi sang B rồi quay về A sẽ ghi thừa tin từ cả hai phòng.</p><p>Nếu đăng ký lại tốn kém, bạn có thể dùng một bộ nghe cố định và đọc phòng hiện tại qua ref. Ở đây việc thay bộ nghe rất nhẹ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text output A",
+              "vi": "Bấm button #2 → Chữ output A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text output B",
+              "vi": "Bấm button → Bấm button #2 → Chữ output B"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "A, B, A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button → Click button #2 → Click button → Click button #2 → Text output A, B, A",
+              "vi": "Bấm button #2 → Bấm button → Bấm button #2 → Bấm button → Bấm button #2 → Chữ output A, B, A"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Wrapping record in a fresh arrow during cleanup leaves the original registered. The hidden round trip then records extra messages from A and B.|||Nếu tạo hàm mũi tên mới khi dọn dẹp, bộ nghe gốc vẫn còn. Ca ẩn đổi sang B rồi quay về A sẽ ghi thừa tin từ cả hai phòng."
+        },
+        {
+          "loi": "The functional state update appends the current room name to the previous log in chronological order. That keeps history across separate events without making the log a dependency of the effect.|||Hàm cập nhật state thêm tên phòng vào nhật ký trước đó. Nhờ vậy, các lần báo liên tiếp giữ được lịch sử mà effect không phải phụ thuộc vào log."
+        }
+      ]
+    },
+    {
+      "title": "Separating a display timer from the room label",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 19,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Separating a display timer from the room label</b> · Refactoring</p><h4>Situation</h4>\n<p>A technician pauses a display counter during maintenance. Test pulses still advance it, which makes the recorded interval unreliable.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the Counter component. It starts active and counts one per pulse.</li><li>Pause and resume without resetting the count.</li></ol>\n<h4>Example action and result</h4>\n<p>The technician pauses and sends one pulse. The display stays at 0.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Tách bộ đếm hiển thị khỏi tên phòng</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên tạm dừng bộ đếm để bảo trì. Mỗi lần phát tín hiệu thử, bộ đếm vẫn tăng khiến kết quả đo sai.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ component Counter. Khi mở trang, mỗi lần bấm “Nhịp” phải tăng số đếm một đơn vị.</li><li>Khi người dùng đổi chế độ, bộ đếm phải dừng hoặc chạy tiếp từ số cũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên bấm “Đổi chế độ” rồi bấm “Nhịp”. Màn hình vẫn hiện 0.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The technician pauses and sends one pulse.|||Kỹ thuật viên bấm “Đổi chế độ” rồi bấm “Nhịp”.",
+      "outputSpec": "The display stays at 0.|||Màn hình vẫn hiện 0.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The technician pauses and sends one pulse.|||Kỹ thuật viên bấm “Đổi chế độ” rồi bấm “Nhịp”.",
+          "output": "The display stays at 0.|||Màn hình vẫn hiện 0.",
+          "explanation": "In the paused branch there is no work to register. Returning before the listener is added leaves the existing count available for display.|||Ở chế độ tạm dừng, chương trình không cần đăng ký bộ nghe nào. Nếu thoát sớm, Counter vẫn có thể hiển thị số đã đếm trước đó."
+        }
+      ],
+      "hintsJson": [
+        "Find the value that belongs to each component. App controls the mode while Counter owns the count, so a pause need not destroy the counter.|||App quản lý chế độ hoạt động, còn Counter giữ số đếm. Khi tạm dừng, bạn vẫn cần giữ Counter trên trang để React giữ lại giá trị cũ.",
+        "Follow the mode change into the effect. React first removes the active listener, then calls the setup again with the new boolean.|||Khi chế độ thay đổi, React chạy hàm dọn dẹp để gỡ bộ nghe đang hoạt động. Sau đó React gọi lại hàm thiết lập với giá trị boolean mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Counter({active}) {\n  const [ticks,setTicks] = React.useState(0);\n  React.useEffect(() => {\n\n    function tick() { setTicks(n => n+1); }\n    window.addEventListener('pulse',tick);\n    return () => window.removeEventListener('pulse',tick);\n  }, [active]);\n  return <output>{ticks}</output>;\n}\nexport default function App() {\n  const [active,setActive] = React.useState(true);\n  return <main>\n    <button onClick={()=>setActive(!active)}>Đổi chế độ</button>\n    <button onClick={()=>window.dispatchEvent(new Event('pulse'))}>Nhịp</button>\n    <Counter active={active} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Counter({active}) {\n  const [ticks,setTicks] = React.useState(0);\n  React.useEffect(() => {\n    if (!active) return;\n    function tick() { setTicks(n => n+1); }\n    window.addEventListener('pulse',tick);\n    return () => window.removeEventListener('pulse',tick);\n  }, [active]);\n  return <output>{ticks}</output>;\n}\nexport default function App() {\n  const [active,setActive] = React.useState(true);\n  return <main>\n    <button onClick={()=>setActive(!active)}>Đổi chế độ</button>\n    <button onClick={()=>window.dispatchEvent(new Event('pulse'))}>Nhịp</button>\n    <Counter active={active} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the value that belongs to each component. App controls the mode while Counter owns the count, so a pause need not destroy the counter.</li><li>Follow the mode change into the effect. React first removes the active listener, then calls the setup again with the new boolean.</li><li>In the paused branch there is no work to register. Returning before the listener is added leaves the existing count available for display.</li><li>When the mode changes back, the effect installs a new listener. Each pulse now advances the number from its latest value.</li></ol><p>The change belongs at this point in the component.</p><pre><code>if (!active) return;</code></pre><p>Inverting the condition counts only during a pause. The hidden resume check catches this by sending pulses on both sides of the switch.</p><p>Mount a fresh counter for each session if restarting should reset the count. The maintenance requirement preserves the same session across all pauses and subsequent restarts.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>App quản lý chế độ hoạt động, còn Counter giữ số đếm. Khi tạm dừng, bạn vẫn cần giữ Counter trên trang để React giữ lại giá trị cũ.</li><li>Khi chế độ thay đổi, React chạy hàm dọn dẹp để gỡ bộ nghe đang hoạt động. Sau đó React gọi lại hàm thiết lập với giá trị boolean mới.</li><li>Ở chế độ tạm dừng, chương trình không cần đăng ký bộ nghe nào. Nếu thoát sớm, Counter vẫn có thể hiển thị số đã đếm trước đó.</li><li>Khi kỹ thuật viên bật lại, effect đăng ký bộ nghe mới. Mỗi tín hiệu tiếp theo cộng một vào số hiện tại, kể cả khi trước đó đã có nhiều tín hiệu.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>if (!active) return;</code></pre><p>Nếu đảo điều kiện, bộ đếm chỉ tăng trong lúc tạm dừng. Ca ẩn gửi tín hiệu trước và sau khi đổi chế độ để phát hiện sai lệch đó.</p><p>Nếu mỗi phiên cần bắt đầu từ 0, bạn có thể gắn Counter mới. Ca bảo trì này vẫn thuộc cùng một phiên đo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text output 1",
+              "vi": "Bấm button #2 → Chữ output 1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "0",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text output 0",
+              "vi": "Bấm button → Bấm button #2 → Chữ output 0"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button → Click button #2 → Click button → Click button #2 → Text output 2",
+              "vi": "Bấm button #2 → Bấm button → Bấm button #2 → Bấm button → Bấm button #2 → Chữ output 2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Inverting the condition counts only during a pause. The hidden resume check catches this by sending pulses on both sides of the switch.|||Nếu đảo điều kiện, bộ đếm chỉ tăng trong lúc tạm dừng. Ca ẩn gửi tín hiệu trước và sau khi đổi chế độ để phát hiện sai lệch đó."
+        },
+        {
+          "loi": "When the mode changes back, the effect installs a new listener. Each pulse now advances the number from its latest value.|||Khi kỹ thuật viên bật lại, effect đăng ký bộ nghe mới. Mỗi tín hiệu tiếp theo cộng một vào số hiện tại, kể cả khi trước đó đã có nhiều tín hiệu."
+        }
+      ]
+    },
+    {
+      "title": "Showing connection status after switching channels",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 24,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Showing connection status after switching channels</b> · Screen design</p><h4>Situation</h4>\n<p>A dispatcher changes channels while the previous connection is still active. The old success message makes the new channel look ready.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Start with Đang chờ. Kết nối shows Đã nối and Ngắt announces Mất kết nối as an alert.</li><li>When the channel changes, return to the waiting message. Keep the full channel name visible.</li></ol>\n<h4>Example action and result</h4>\n<p>The dispatcher connects and changes channels. The west channel shows Đang chờ.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Hiện trạng thái kết nối khi đổi kênh</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Điều phối viên đổi kênh khi kết nối cũ còn hoạt động. Thông báo thành công của kênh cũ khiến họ tưởng kênh mới đã sẵn sàng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Ban đầu màn hình hiện “Đang chờ”. Nút “Kết nối” báo “Đã nối”, còn nút “Ngắt” báo “Mất kết nối” trong vùng alert.</li><li>Khi đổi kênh, màn hình phải trở lại trạng thái chờ và giữ nguyên tên đầy đủ của kênh mới.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Điều phối viên bấm “Kết nối” rồi “Đổi kênh”. Kênh “Bến phía tây” hiện “Đang chờ”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The dispatcher connects and changes channels.|||Điều phối viên bấm “Kết nối” rồi “Đổi kênh”.",
+      "outputSpec": "The west channel shows Đang chờ.|||Kênh “Bến phía tây” hiện “Đang chờ”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The dispatcher connects and changes channels.|||Điều phối viên bấm “Kết nối” rồi “Đổi kênh”.",
+          "output": "The west channel shows Đang chờ.|||Kênh “Bến phía tây” hiện “Đang chờ”.",
+          "explanation": "The waiting text belongs in the effect that reacts to a changed channel. Both the initial screen and a new selection should begin with that message.|||Thông báo chờ thuộc về effect theo dõi việc đổi kênh. Lúc mở trang và lúc người dùng chọn kênh mới, chương trình đều phải báo đang chờ."
+        }
+      ],
+      "hintsJson": [
+        "Separate channel identity from the connection report. Changing the channel should invalidate the previous report regardless of whether it announced success or failure.|||Bạn tách tên kênh khỏi thông báo kết nối. Mỗi lần đổi kênh, thông báo cũ hết giá trị dù trước đó kết nối thành công hay thất bại.",
+        "Read the dependency array. It watches channel, so a connection update on the same channel does not immediately reset the user’s action.|||Mảng phụ thuộc theo dõi channel. Khi người dùng bấm nút kết nối ở cùng một kênh, effect không chạy lại ngay để xóa kết quả vừa nhận."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [channel,setChannel] = React.useState('Bến phía đông');\n  const [status,setStatus] = React.useState('Đang chờ');\n  React.useEffect(() => {\n\n  },[channel]);\n  return <main>\n    <h2>{channel}</h2>\n    <button onClick={()=>setChannel('Bến phía tây')}>Đổi kênh</button>\n    <button onClick={()=>setStatus('Đã nối')}>Kết nối</button>\n    <button onClick={()=>setStatus('Mất kết nối')}>Ngắt</button>\n    <p role={status==='Mất kết nối'?'alert':'status'}>{status}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [channel,setChannel] = React.useState('Bến phía đông');\n  const [status,setStatus] = React.useState('Đang chờ');\n  React.useEffect(() => {\n    setStatus('Đang chờ');\n  },[channel]);\n  return <main>\n    <h2>{channel}</h2>\n    <button onClick={()=>setChannel('Bến phía tây')}>Đổi kênh</button>\n    <button onClick={()=>setStatus('Đã nối')}>Kết nối</button>\n    <button onClick={()=>setStatus('Mất kết nối')}>Ngắt</button>\n    <p role={status==='Mất kết nối'?'alert':'status'}>{status}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Separate channel identity from the connection report. Changing the channel should invalidate the previous report regardless of whether it announced success or failure.</li><li>Read the dependency array. It watches channel, so a connection update on the same channel does not immediately reset the user’s action.</li><li>The waiting text belongs in the effect that reacts to a changed channel. Both the initial screen and a new selection should begin with that message.</li><li>The paragraph changes its role with the message. The alert belongs only to a dropped connection, while waiting and success use ordinary status announcements.</li></ol><p>The change belongs at this point in the component.</p><pre><code>setStatus('Đang chờ');</code></pre><p>Setting success on every channel change fails the hidden switch after a disconnect. The new channel has yet to receive a reply.</p><p>Reset at the click site when the only way to change channels is that button. The next lesson explores how to avoid a stale intermediate render.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn tách tên kênh khỏi thông báo kết nối. Mỗi lần đổi kênh, thông báo cũ hết giá trị dù trước đó kết nối thành công hay thất bại.</li><li>Mảng phụ thuộc theo dõi channel. Khi người dùng bấm nút kết nối ở cùng một kênh, effect không chạy lại ngay để xóa kết quả vừa nhận.</li><li>Thông báo chờ thuộc về effect theo dõi việc đổi kênh. Lúc mở trang và lúc người dùng chọn kênh mới, chương trình đều phải báo đang chờ.</li><li>Đoạn văn đổi vai trò theo nội dung. Chỉ báo mất kết nối mới dùng alert. Trạng thái chờ và thành công dùng status để trình đọc màn hình thông báo nhẹ nhàng hơn.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>setStatus('Đang chờ');</code></pre><p>Nếu luôn báo thành công sau khi đổi kênh, ca ẩn đổi kênh sau khi ngắt sẽ trượt vì kênh mới chưa nhận phản hồi.</p><p>Nếu chỉ nút này đổi được kênh, bạn có thể đặt lại trạng thái ngay trong hàm bấm. Bài sau sẽ xét cách tránh một lần render trung gian.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang chờ",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Đang chờ",
+              "vi": "Chữ [role=\"status\"] Đang chờ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Mất kết nối",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Click button #3 → Text [role=\"alert\"] Mất kết nối",
+              "vi": "Bấm button #3 → Chữ [role=\"alert\"] Mất kết nối"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang chờ",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Click button → Text [role=\"status\"] Đang chờ",
+              "vi": "Bấm button #3 → Bấm button → Chữ [role=\"status\"] Đang chờ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text h2 Bến phía tây",
+              "vi": "Bấm button → Chữ h2 Bến phía tây"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Setting success on every channel change fails the hidden switch after a disconnect. The new channel has yet to receive a reply.|||Nếu luôn báo thành công sau khi đổi kênh, ca ẩn đổi kênh sau khi ngắt sẽ trượt vì kênh mới chưa nhận phản hồi."
+        },
+        {
+          "loi": "The paragraph changes its role with the message. The alert belongs only to a dropped connection, while waiting and success use ordinary status announcements.|||Đoạn văn đổi vai trò theo nội dung. Chỉ báo mất kết nối mới dùng alert. Trạng thái chờ và thành công dùng status để trình đọc màn hình thông báo nhẹ nhàng hơn."
+        }
+      ]
+    }
+  ]
+}

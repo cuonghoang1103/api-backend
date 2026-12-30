@@ -1,0 +1,664 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-6-2-tanstack",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-6-2-tanstack"
+  },
+  "exercises": [
+    {
+      "title": "Building a query key for a station",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Building a query key for a station</b> · Warm-up</p><h4>Situation</h4>\n<p>A station preview uses one address for every station. Switching to B still shows the first cache entry.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Build a two-part query key from stands and the current station id. Show both parts separated by a slash.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk selects station B. The output reads stands/B.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Tạo khóa truy vấn theo bến</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Bản xem trước dùng chung địa chỉ cho mọi bến. Khi chuyển sang B, màn hình vẫn hiện mục cũ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn tạo khóa gồm stands và mã bến hiện tại. Output hiện hai phần cách nhau bằng dấu gạch chéo.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Bến B”. Output hiện “stands/B”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The clerk selects station B.|||Nhân viên bấm “Bến B”.",
+      "outputSpec": "The output reads stands/B.|||Output hiện “stands/B”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The clerk selects station B.|||Nhân viên bấm “Bến B”.",
+          "output": "The output reads stands/B.|||Output hiện “stands/B”.",
+          "explanation": "When the state changes to B, the helper runs again. Joining the array with a slash simply gives the user a readable preview of its structure.|||Khi state đổi thành B, hàm chạy lại. Nối mảng bằng dấu gạch chéo giúp người dùng nhìn rõ cấu trúc khóa."
+        }
+      ],
+      "hintsJson": [
+        "A station preview uses one address for every station. Switching to B still shows the first cache entry. Read the helper contract before looking at the button. The function receives the selected identifier and should return the full array of key parts.|||Bản xem trước dùng chung địa chỉ cho mọi bến. Khi chuyển sang B, màn hình vẫn hiện mục cũ. Bạn đọc hợp đồng hàm trước khi xem nút. Hàm nhận mã đang chọn và phải trả đủ các phần của khóa trong một mảng.",
+        "The first part identifies the resource, while the second part distinguishes the specific station. Both values are available before rendering the output.|||Phần đầu xác định loại tài nguyên, phần sau phân biệt từng bến. Chương trình đã có cả hai giá trị trước khi hiện output."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst keyFor = id => ['stands'];\nexport default function App(){\n  const [id,set]=React.useState('A');\n  return <main>\n    <button onClick={()=>set('B')}>Bến B</button>\n    <output>{keyFor(id).join('/')}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst keyFor = id => ['stands',id];\nexport default function App(){\n  const [id,set]=React.useState('A');\n  return <main>\n    <button onClick={()=>set('B')}>Bến B</button>\n    <output>{keyFor(id).join('/')}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A station preview uses one address for every station. Switching to B still shows the first cache entry. Read the helper contract before looking at the button. The function receives the selected identifier and should return the full array of key parts.</li><li>The first part identifies the resource, while the second part distinguishes the specific station. Both values are available before rendering the output.</li><li>When the state changes to B, the helper runs again. Joining the array with a slash simply gives the user a readable preview of its structure.</li><li>The clerk selects station B. The output reads stands/B. The key should keep the same prefix on every screen so that related station requests can be grouped under a common category.</li></ol><p>The transition depends on this part of the code.</p><pre><code>['stands',id]</code></pre><p>Hardcoding A passes the original view but fails the hidden switch to B. Both stations would then use the same key.</p><p>Add a page number after the identifier when a station has several independent pages of results. Here each station has only one record.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bản xem trước dùng chung địa chỉ cho mọi bến. Khi chuyển sang B, màn hình vẫn hiện mục cũ. Bạn đọc hợp đồng hàm trước khi xem nút. Hàm nhận mã đang chọn và phải trả đủ các phần của khóa trong một mảng.</li><li>Phần đầu xác định loại tài nguyên, phần sau phân biệt từng bến. Chương trình đã có cả hai giá trị trước khi hiện output.</li><li>Khi state đổi thành B, hàm chạy lại. Nối mảng bằng dấu gạch chéo giúp người dùng nhìn rõ cấu trúc khóa.</li><li>Nhân viên bấm “Bến B”. Output hiện “stands/B”. Khóa cần giữ cùng tiền tố để chương trình có thể gom các truy vấn bến liên quan vào một nhóm.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>['stands',id]</code></pre><p>Nếu ghi cố định A, ca đầu vẫn qua. Ca ẩn chuyển sang B phát hiện hai bến dùng chung khóa.</p><p>Nếu mỗi bến có nhiều trang kết quả, bạn có thể thêm số trang sau mã. Ở đây mỗi bến chỉ có một bản ghi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "stands/A",
+            "truoc": [],
+            "moTa": {
+              "en": "Text output stands/A",
+              "vi": "Chữ output stands/A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Bến B",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Bến B",
+              "vi": "Chữ button Bến B"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "stands/B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text output stands/B",
+              "vi": "Bấm button → Chữ output stands/B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Hardcoding A passes the original view but fails the hidden switch to B. Both stations would then use the same key.|||Nếu ghi cố định A, ca đầu vẫn qua. Ca ẩn chuyển sang B phát hiện hai bến dùng chung khóa."
+        },
+        {
+          "loi": "The clerk selects station B. The output reads stands/B. The key should keep the same prefix on every screen so that related station requests can be grouped under a common category.|||Nhân viên bấm “Bến B”. Output hiện “stands/B”. Khóa cần giữ cùng tiền tố để chương trình có thể gom các truy vấn bến liên quan vào một nhóm."
+        }
+      ]
+    },
+    {
+      "title": "Query identity and freshness",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Query identity and freshness</b> · Code reading</p><h4>Situation</h4>\n<p>A transit page stores data by zone and page. The local cache illustrates query keys without loading TanStack Query into the web grader.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. Two keys built with the same numeric id serialize identically.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Định danh truy vấn và độ mới</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Trang giao thông lưu dữ liệu theo khu và trang. Bộ nhớ đệm cục bộ minh họa khóa truy vấn vì máy chấm web không nạp TanStack Query.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Hai khóa cùng dùng mã dạng số cho cùng chuỗi sau khi mã hóa.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "Two keys built with the same numeric id serialize identically.|||Hai khóa cùng dùng mã dạng số cho cùng chuỗi sau khi mã hóa.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "Two keys built with the same numeric id serialize identically.|||Hai khóa cùng dùng mã dạng số cho cùng chuỗi sau khi mã hóa.",
+          "explanation": "The string and the number serialize differently. The two keys identify distinct records in this example.|||Chuỗi và số cho kết quả mã hóa khác nhau. Hai khóa xác định hai bản ghi riêng trong ví dụ này."
+        }
+      ],
+      "hintsJson": [
+        "The reviewer compares two queries and checks whether a cached response is still fresh. Both examples use fixed inputs.|||Người duyệt so hai truy vấn rồi kiểm độ mới của phản hồi đã lưu. Cả hai dùng dữ liệu cố định.",
+        "A query key identifies a particular answer. Freshness tells the client whether it should consider requesting newer data for that same key. Those are separate decisions.|||Khóa truy vấn xác định một kết quả cụ thể. Độ mới cho biết ứng dụng có nên cân nhắc tải dữ liệu mới cho cùng khóa hay không. Đây là hai quyết định riêng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a false / false\nq2 a true / true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>The reviewer compares two queries and checks whether a cached response is still fresh. Both examples use fixed inputs.</li><li>A query key identifies a particular answer. Freshness tells the client whether it should consider requesting newer data for that same key. Those are separate decisions.</li><li>The string and the number serialize differently. The two keys identify distinct records in this example.</li><li>The age is 35 units. That is below the limit of 40, so the response is still fresh.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const key=(id)=&gt;JSON.stringify(['stands',id]);\nString(key('1')===key(1))</code></pre><p>Even a freshly cached response for the string identifier cannot answer a request for the numeric identifier. Checking the timestamp before the key would make the wrong record appear valid.</p><p>Use a consistent id type at the API boundary. A stable key is easier to invalidate and makes it possible to reuse a cached response correctly.</p><p><b>1. false</b> </p><p><b>2. true</b> </p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người duyệt so hai truy vấn rồi kiểm độ mới của phản hồi đã lưu. Cả hai dùng dữ liệu cố định.</li><li>Khóa truy vấn xác định một kết quả cụ thể. Độ mới cho biết ứng dụng có nên cân nhắc tải dữ liệu mới cho cùng khóa hay không. Đây là hai quyết định riêng.</li><li>Chuỗi và số cho kết quả mã hóa khác nhau. Hai khóa xác định hai bản ghi riêng trong ví dụ này.</li><li>Dữ liệu đã lưu 35 đơn vị thời gian. Giá trị này thấp hơn ngưỡng 40 nên phản hồi vẫn còn mới.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const key=(id)=&gt;JSON.stringify(['stands',id]);\nString(key('1')===key(1))</code></pre><p>Dữ liệu mới của mã dạng chuỗi vẫn không trả lời được yêu cầu dùng mã dạng số. Nếu kiểm thời điểm trước khóa, bạn có thể coi nhầm bản ghi khác là hợp lệ.</p><p>Bạn thống nhất kiểu mã ở ranh giới API. Khóa ổn định giúp làm mới đúng mục và dùng lại phản hồi đã lưu.</p><p><b>1. false</b> </p><p><b>2. true</b> </p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const key=(id)=&gt;JSON.stringify(['stands',id]);\nString(key('1')===key(1))</code></pre><p>Do the keys match? / Hai khóa có khớp không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "null / null"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true / true"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The string and the number serialize differently. The two keys identify distinct records in this example. / Chuỗi và số cho kết quả mã hóa khác nhau. Hai khóa xác định hai bản ghi riêng trong ví dụ này.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const saved=10, now=45, staleTime=40;\nString(now-saved&lt;staleTime)</code></pre><p>Is the stored response still fresh? / Phản hồi đã lưu còn mới không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "40 / 40"
+              },
+              {
+                "ma": "d",
+                "noiDung": "35 / 35"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The age is 35 units. That is below the limit of 40, so the response is still fresh. / Dữ liệu đã lưu 35 đơn vị thời gian. Giá trị này thấp hơn ngưỡng 40 nên phản hồi vẫn còn mới.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Even a freshly cached response for the string identifier cannot answer a request for the numeric identifier. Checking the timestamp before the key would make the wrong record appear valid.|||Dữ liệu mới của mã dạng chuỗi vẫn không trả lời được yêu cầu dùng mã dạng số. Nếu kiểm thời điểm trước khóa, bạn có thể coi nhầm bản ghi khác là hợp lệ."
+        },
+        {
+          "loi": "The age is 35 units. That is below the limit of 40, so the response is still fresh.|||Dữ liệu đã lưu 35 đơn vị thời gian. Giá trị này thấp hơn ngưỡng 40 nên phản hồi vẫn còn mới."
+        }
+      ]
+    },
+    {
+      "title": "Page two displays data from page one",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Page two displays data from page one</b> · Investigation</p><h4>Situation</h4>\n<p>A traveler loads the first page and selects the second. The previous results remain visible even before the second request finishes.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Cache each zone and page pair independently. Nhận stores the current sample result and unseen combinations show Chưa có.</li></ol>\n<h4>Example action and result</h4>\n<p>The traveler loads A1 and changes page. The second page reads Chưa có.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Trang hai hiện dữ liệu trang đầu</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Khách tải trang đầu rồi chọn trang hai. Kết quả cũ vẫn hiện dù chưa nhận dữ liệu trang hai.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn lưu riêng từng cặp khu và trang. Nút “Nhận” lưu kết quả mẫu hiện tại. Cặp chưa nhận phải hiện “Chưa có”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách bấm “Nhận” ở A1 rồi bấm “Đổi trang”. Trang hai hiện “Chưa có”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The traveler loads A1 and changes page.|||Khách bấm “Nhận” ở A1 rồi bấm “Đổi trang”.",
+      "outputSpec": "The second page reads Chưa có.|||Trang hai hiện “Chưa có”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The traveler loads A1 and changes page.|||Khách bấm “Nhận” ở A1 rồi bấm “Đổi trang”.",
+          "output": "The second page reads Chưa có.|||Trang hai hiện “Chưa có”.",
+          "explanation": "Test the independent dimensions separately. Changing the page must be enough to miss the cache, and changing only the zone must also change the lookup.|||Bạn thử từng chiều riêng. Đổi số trang phải làm thay đổi mục tra cứu. Chỉ đổi khu vực cũng phải cho kết quả khác."
+        }
+      ],
+      "hintsJson": [
+        "A traveler loads the first page and selects the second. The previous results remain visible even before the second request finishes. Follow the key through both the lookup and the write. A single missing input changes the identity of the data in both operations.|||Khách tải trang đầu rồi chọn trang hai. Kết quả cũ vẫn hiện dù chưa nhận dữ liệu trang hai. Bạn theo dõi khóa ở cả nơi đọc lẫn nơi ghi. Chỉ cần thiếu một đầu vào, cả hai thao tác đều có thể chọn nhầm dữ liệu.",
+        "Include both changing inputs in the key. The cache update copies the earlier records and writes just the selected combination into its own entry.|||Bạn đưa cả hai đầu vào có thể đổi vào khóa. Khi ghi, chương trình chép bản ghi trước và chỉ cập nhật mục của cặp hiện tại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction keyFor(zone,page){\n  return JSON.stringify(['stands',zone]);\n}\nexport default function App(){\n  const [zone,setZone]=React.useState('A');\n  const [page,setPage]=React.useState(1);\n  const [cache,setCache]=React.useState({});\n  const key=keyFor(zone,page);\n  function load(){\n    setCache(old=>({...old,[key]:zone+' '+page}));\n  }\n  return <main>\n    <button onClick={()=>setZone(zone==='A'?'B':'A')}>Đổi khu</button>\n    <button onClick={()=>setPage(page===1?2:1)}>Đổi trang</button>\n    <button onClick={load}>Nhận</button>\n    <p>{cache[key] || 'Chưa có'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction keyFor(zone,page){\n  return JSON.stringify(['stands',zone,page]);\n}\nexport default function App(){\n  const [zone,setZone]=React.useState('A');\n  const [page,setPage]=React.useState(1);\n  const [cache,setCache]=React.useState({});\n  const key=keyFor(zone,page);\n  function load(){\n    setCache(old=>({...old,[key]:zone+' '+page}));\n  }\n  return <main>\n    <button onClick={()=>setZone(zone==='A'?'B':'A')}>Đổi khu</button>\n    <button onClick={()=>setPage(page===1?2:1)}>Đổi trang</button>\n    <button onClick={load}>Nhận</button>\n    <p>{cache[key] || 'Chưa có'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A traveler loads the first page and selects the second. The previous results remain visible even before the second request finishes. Follow the key through both the lookup and the write. A single missing input changes the identity of the data in both operations.</li><li>Include both changing inputs in the key. The cache update copies the earlier records and writes just the selected combination into its own entry.</li><li>Test the independent dimensions separately. Changing the page must be enough to miss the cache, and changing only the zone must also change the lookup.</li><li>The traveler loads A1 and changes page. The second page reads Chưa có. The original page must remain available when the traveler returns to it. An unseen combination should not look like a previously loaded one.</li></ol><p>The transition depends on this part of the code.</p><pre><code>JSON.stringify(['stands',zone,page])</code></pre><p>Leaving out the zone passes a page switch. The hidden zone switch catches that shortcut by looking for an unseen station on the same page.</p><p>Use the array directly as a TanStack Query key. The local object needs a serialized property name, so this model uses JSON.stringify.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Khách tải trang đầu rồi chọn trang hai. Kết quả cũ vẫn hiện dù chưa nhận dữ liệu trang hai. Bạn theo dõi khóa ở cả nơi đọc lẫn nơi ghi. Chỉ cần thiếu một đầu vào, cả hai thao tác đều có thể chọn nhầm dữ liệu.</li><li>Bạn đưa cả hai đầu vào có thể đổi vào khóa. Khi ghi, chương trình chép bản ghi trước và chỉ cập nhật mục của cặp hiện tại.</li><li>Bạn thử từng chiều riêng. Đổi số trang phải làm thay đổi mục tra cứu. Chỉ đổi khu vực cũng phải cho kết quả khác.</li><li>Khách bấm “Nhận” ở A1 rồi bấm “Đổi trang”. Trang hai hiện “Chưa có”. Trang đầu phải còn dữ liệu khi khách quay lại. Một cặp chưa tải không được hiện kết quả của cặp đã tải.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>JSON.stringify(['stands',zone,page])</code></pre><p>Nếu bỏ khu vực, ca đổi trang vẫn qua. Ca ẩn đổi khu ở cùng số trang sẽ phát hiện kết quả cũ xuất hiện sai chỗ.</p><p>Trong TanStack Query, bạn dùng trực tiếp mảng làm khóa. Object cục bộ cần tên thuộc tính dạng chuỗi nên bài này dùng JSON.stringify.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Click button #3 → Text p A 1",
+              "vi": "Bấm button #3 → Chữ p A 1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chưa có",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #3 → Click button #2 → Text p Chưa có",
+              "vi": "Bấm button #3 → Bấm button #2 → Chữ p Chưa có"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chưa có",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Click button → Text p Chưa có",
+              "vi": "Bấm button #3 → Bấm button → Chữ p Chưa có"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Click button #2 → Click button #3 → Click button #2 → Text p A 1",
+              "vi": "Bấm button #3 → Bấm button #2 → Bấm button #3 → Bấm button #2 → Chữ p A 1"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leaving out the zone passes a page switch. The hidden zone switch catches that shortcut by looking for an unseen station on the same page.|||Nếu bỏ khu vực, ca đổi trang vẫn qua. Ca ẩn đổi khu ở cùng số trang sẽ phát hiện kết quả cũ xuất hiện sai chỗ."
+        },
+        {
+          "loi": "The traveler loads A1 and changes page. The second page reads Chưa có. The original page must remain available when the traveler returns to it. An unseen combination should not look like a previously loaded one.|||Khách bấm “Nhận” ở A1 rồi bấm “Đổi trang”. Trang hai hiện “Chưa có”. Trang đầu phải còn dữ liệu khi khách quay lại. Một cặp chưa tải không được hiện kết quả của cặp đã tải."
+        }
+      ]
+    },
+    {
+      "title": "Checking freshness at the exact expiry boundary",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Checking freshness at the exact expiry boundary</b> · Refactoring</p><h4>Situation</h4>\n<p>A reviewer advances a simulated clock. The result stays fresh at the exact expiry time, so the page skips a necessary refresh.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Data is fresh for ages below 10. Advancing by five changes the age and refreshing resets it to zero.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer advances twice. The display reports Cũ at age 10.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Kiểm độ mới ngay tại ngưỡng hết hạn</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Người duyệt tăng đồng hồ mô phỏng. Ngay tại ngưỡng hết hạn, ứng dụng vẫn báo dữ liệu mới nên bỏ qua lần làm mới cần thiết.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dữ liệu còn mới khi tuổi nhỏ hơn 10. Nút “Qua 5” tăng tuổi thêm 5, còn “Làm mới” đưa tuổi về 0.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt bấm “Qua 5” hai lần. Màn hình báo “Cũ” khi tuổi bằng 10.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The reviewer advances twice.|||Người duyệt bấm “Qua 5” hai lần.",
+      "outputSpec": "The display reports Cũ at age 10.|||Màn hình báo “Cũ” khi tuổi bằng 10.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The reviewer advances twice.|||Người duyệt bấm “Qua 5” hai lần.",
+          "output": "The display reports Cũ at age 10.|||Màn hình báo “Cũ” khi tuổi bằng 10.",
+          "explanation": "Refreshing copies the current clock into saved. The next evaluation starts at zero without resetting the clock or changing the configured freshness limit.|||Khi làm mới, chương trình chép thời điểm hiện tại vào saved. Tuổi trở về 0 mà không đặt lại đồng hồ hay sửa giới hạn."
+        }
+      ],
+      "hintsJson": [
+        "A reviewer advances a simulated clock. The result stays fresh at the exact expiry time, so the page skips a necessary refresh. Distinguish time of storage from elapsed age. The first record was saved at time ten, so the numeric clock itself is not the age.|||Người duyệt tăng đồng hồ mô phỏng. Ngay tại ngưỡng hết hạn, ứng dụng vẫn báo dữ liệu mới nên bỏ qua lần làm mới cần thiết. Bạn phân biệt lúc lưu với khoảng thời gian đã trôi qua. Bản ghi được lưu lúc đồng hồ chỉ 10 nên số trên đồng hồ không phải tuổi dữ liệu.",
+        "Subtract the save time from the current time. The first advance produces five elapsed units, and the second reaches the limit of ten.|||Bạn lấy thời điểm hiện tại trừ thời điểm lưu. Cú bấm đầu cho tuổi 5. Cú bấm thứ hai đưa tuổi đến ngưỡng 10."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction fresh(saved,now,limit){\n  return now < limit;\n}\nexport default function App(){\n  const [now,setNow]=React.useState(10);\n  const [saved,save]=React.useState(10);\n  return <main>\n    <button onClick={()=>setNow(now+5)}>Qua 5</button>\n    <button onClick={()=>save(now)}>Làm mới</button>\n    <p>{fresh(saved,now,10)?'Mới':'Cũ'}</p>\n    <output>{now-saved}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction fresh(saved,now,limit){\n  return now-saved < limit;\n}\nexport default function App(){\n  const [now,setNow]=React.useState(10);\n  const [saved,save]=React.useState(10);\n  return <main>\n    <button onClick={()=>setNow(now+5)}>Qua 5</button>\n    <button onClick={()=>save(now)}>Làm mới</button>\n    <p>{fresh(saved,now,10)?'Mới':'Cũ'}</p>\n    <output>{now-saved}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A reviewer advances a simulated clock. The result stays fresh at the exact expiry time, so the page skips a necessary refresh. Distinguish time of storage from elapsed age. The first record was saved at time ten, so the numeric clock itself is not the age.</li><li>Subtract the save time from the current time. The first advance produces five elapsed units, and the second reaches the limit of ten.</li><li>Refreshing copies the current clock into saved. The next evaluation starts at zero without resetting the clock or changing the configured freshness limit.</li><li>The reviewer advances twice. The display reports Cũ at age 10. The rule treats the boundary itself as stale. That detail determines the comparison that should be used after subtracting the two timestamps.</li></ol><p>The transition depends on this part of the code.</p><pre><code>now-saved &lt; limit</code></pre><p>A less-than-or-equal comparison passes the first advance but fails at ten. The hidden boundary check expects the older status at that exact point.</p><p>In TanStack Query configure staleTime for the desired freshness interval. A separate garbage collection policy controls removal of inactive cached entries.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người duyệt tăng đồng hồ mô phỏng. Ngay tại ngưỡng hết hạn, ứng dụng vẫn báo dữ liệu mới nên bỏ qua lần làm mới cần thiết. Bạn phân biệt lúc lưu với khoảng thời gian đã trôi qua. Bản ghi được lưu lúc đồng hồ chỉ 10 nên số trên đồng hồ không phải tuổi dữ liệu.</li><li>Bạn lấy thời điểm hiện tại trừ thời điểm lưu. Cú bấm đầu cho tuổi 5. Cú bấm thứ hai đưa tuổi đến ngưỡng 10.</li><li>Khi làm mới, chương trình chép thời điểm hiện tại vào saved. Tuổi trở về 0 mà không đặt lại đồng hồ hay sửa giới hạn.</li><li>Người duyệt bấm “Qua 5” hai lần. Màn hình báo “Cũ” khi tuổi bằng 10. Quy tắc coi dữ liệu là cũ ngay tại ngưỡng. Chi tiết đó quyết định phép so sau khi trừ hai mốc thời gian.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>now-saved &lt; limit</code></pre><p>Nếu dùng nhỏ hơn hoặc bằng, ca đầu vẫn qua. Ca ẩn kiểm ngay tại 10 mong đợi trạng thái “Cũ”.</p><p>Trong TanStack Query, bạn đặt staleTime theo khoảng dữ liệu còn mới. Quy tắc dọn bộ nhớ riêng quyết định khi nào bỏ mục không hoạt động.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mới",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Mới",
+              "vi": "Bấm button → Chữ p Mới"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "0",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text output 0",
+              "vi": "Bấm button → Bấm button #2 → Chữ output 0"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Cũ",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p Cũ",
+              "vi": "Bấm button → Bấm button → Chữ p Cũ"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A less-than-or-equal comparison passes the first advance but fails at ten. The hidden boundary check expects the older status at that exact point.|||Nếu dùng nhỏ hơn hoặc bằng, ca đầu vẫn qua. Ca ẩn kiểm ngay tại 10 mong đợi trạng thái “Cũ”."
+        },
+        {
+          "loi": "The reviewer advances twice. The display reports Cũ at age 10. The rule treats the boundary itself as stale. That detail determines the comparison that should be used after subtracting the two timestamps.|||Người duyệt bấm “Qua 5” hai lần. Màn hình báo “Cũ” khi tuổi bằng 10. Quy tắc coi dữ liệu là cũ ngay tại ngưỡng. Chi tiết đó quyết định phép so sau khi trừ hai mốc thời gian."
+        }
+      ]
+    },
+    {
+      "title": "Keeping cached data visible during refresh",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 24,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Keeping cached data visible during refresh</b> · Screen design</p><h4>Situation</h4>\n<p>A station board already has a name when a refresh begins. Staff mistake a background update for the first load.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Đang tải before the first result. During refresh retain the name and announce Đang cập nhật. When idle show Nghỉ.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk receives data and requests a refresh. The heading stays Bến A and the status says Đang cập nhật.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Giữ dữ liệu đã lưu khi làm mới</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Bảng bến đã có tên khi bắt đầu làm mới. Nhân viên tưởng ứng dụng đang tải lần đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trước khi nhận dữ liệu, ứng dụng báo “Đang tải”. Khi làm mới, giữ tên bến và báo “Đang cập nhật”. Khi nghỉ, hiện “Nghỉ”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Nhận” rồi “Làm mới”. Tiêu đề vẫn là “Bến A” và trạng thái ghi “Đang cập nhật”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The clerk receives data and requests a refresh.|||Nhân viên bấm “Nhận” rồi “Làm mới”.",
+      "outputSpec": "The heading stays Bến A and the status says Đang cập nhật.|||Tiêu đề vẫn là “Bến A” và trạng thái ghi “Đang cập nhật”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The clerk receives data and requests a refresh.|||Nhân viên bấm “Nhận” rồi “Làm mới”.",
+          "output": "The heading stays Bến A and the status says Đang cập nhật.|||Tiêu đề vẫn là “Bến A” và trạng thái ghi “Đang cập nhật”.",
+          "explanation": "The heading does not depend on pending. Keeping it visible allows the dispatcher to read the cached station while waiting for a fresh response.|||Tiêu đề không phụ thuộc pending. Nhân viên vẫn đọc được tên bến đã lưu trong lúc đợi phản hồi mới."
+        }
+      ],
+      "hintsJson": [
+        "A station board already has a name when a refresh begins. Staff mistake a background update for the first load. Identify two independent facts. The name tells the reader whether data exists, while pending states whether a request is currently in progress.|||Bảng bến đã có tên khi bắt đầu làm mới. Nhân viên tưởng ứng dụng đang tải lần đầu. Bạn xác định hai thông tin độc lập. Tên bến cho biết đã có dữ liệu chưa, còn pending cho biết yêu cầu đang chạy hay không.",
+        "Choose the idle text first when pending is false. When it is true, inspect the current data to select the correct progress announcement.|||Khi pending sai, bạn chọn thông báo nghỉ. Khi pending đúng, bạn xem dữ liệu hiện tại để chọn thông báo tiến độ phù hợp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [data,setData]=React.useState('');\n  const [pending,setPending]=React.useState(true);\n  return <main>\n    <button onClick={()=>{setData('Bến A');setPending(false)}}>Nhận</button>\n    <button onClick={()=>setPending(true)}>Làm mới</button>\n    <button onClick={()=>setPending(false)}>Dừng</button>\n    <h2>{data || 'Chưa có'}</h2>\n    <p role=\"status\">{pending?'Đang tải':'Nghỉ'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [data,setData]=React.useState('');\n  const [pending,setPending]=React.useState(true);\n  return <main>\n    <button onClick={()=>{setData('Bến A');setPending(false)}}>Nhận</button>\n    <button onClick={()=>setPending(true)}>Làm mới</button>\n    <button onClick={()=>setPending(false)}>Dừng</button>\n    <h2>{data || 'Chưa có'}</h2>\n    <p role=\"status\">{pending?(data?'Đang cập nhật':'Đang tải'):'Nghỉ'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A station board already has a name when a refresh begins. Staff mistake a background update for the first load. Identify two independent facts. The name tells the reader whether data exists, while pending states whether a request is currently in progress.</li><li>Choose the idle text first when pending is false. When it is true, inspect the current data to select the correct progress announcement.</li><li>The heading does not depend on pending. Keeping it visible allows the dispatcher to read the cached station while waiting for a fresh response.</li><li>The clerk receives data and requests a refresh. The heading stays Bến A and the status says Đang cập nhật. The first load and a refresh both involve activity. The visible name distinguishes a background request from a wait for the initial result.</li></ol><p>The transition depends on this part of the code.</p><pre><code>pending?(data?'Đang cập nhật':'Đang tải'):'Nghỉ'</code></pre><p>Using the presence of data alone reports Nghỉ during an update. The hidden background refresh check expects an active status beside the cached name.</p><p>Use status and fetchStatus from TanStack Query for the real service. These local controls isolate the same two dimensions without network scheduling.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bảng bến đã có tên khi bắt đầu làm mới. Nhân viên tưởng ứng dụng đang tải lần đầu. Bạn xác định hai thông tin độc lập. Tên bến cho biết đã có dữ liệu chưa, còn pending cho biết yêu cầu đang chạy hay không.</li><li>Khi pending sai, bạn chọn thông báo nghỉ. Khi pending đúng, bạn xem dữ liệu hiện tại để chọn thông báo tiến độ phù hợp.</li><li>Tiêu đề không phụ thuộc pending. Nhân viên vẫn đọc được tên bến đã lưu trong lúc đợi phản hồi mới.</li><li>Nhân viên bấm “Nhận” rồi “Làm mới”. Tiêu đề vẫn là “Bến A” và trạng thái ghi “Đang cập nhật”. Cả tải lần đầu và làm mới đều có yêu cầu đang chạy. Tên bến giúp phân biệt lượt cập nhật nền với lúc chờ kết quả đầu tiên.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>pending?(data?'Đang cập nhật':'Đang tải'):'Nghỉ'</code></pre><p>Nếu chỉ xét có dữ liệu, chương trình báo “Nghỉ” khi đang cập nhật. Ca ẩn mong đợi thông báo đang hoạt động cạnh tên bến đã lưu.</p><p>Với dịch vụ thật, bạn dùng status và fetchStatus của TanStack Query. Các nút cục bộ giúp tách hai thông tin mà không cần chờ mạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đang tải",
+              "vi": "Chữ p Đang tải"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Nghỉ",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Nghỉ",
+              "vi": "Bấm button → Chữ p Nghỉ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang cập nhật",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Text p Đang cập nhật",
+              "vi": "Bấm button → Bấm button #2 → Chữ p Đang cập nhật"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bến A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Text h2 Bến A",
+              "vi": "Bấm button → Bấm button #2 → Chữ h2 Bến A"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using the presence of data alone reports Nghỉ during an update. The hidden background refresh check expects an active status beside the cached name.|||Nếu chỉ xét có dữ liệu, chương trình báo “Nghỉ” khi đang cập nhật. Ca ẩn mong đợi thông báo đang hoạt động cạnh tên bến đã lưu."
+        },
+        {
+          "loi": "The clerk receives data and requests a refresh. The heading stays Bến A and the status says Đang cập nhật. The first load and a refresh both involve activity. The visible name distinguishes a background request from a wait for the initial result.|||Nhân viên bấm “Nhận” rồi “Làm mới”. Tiêu đề vẫn là “Bến A” và trạng thái ghi “Đang cập nhật”. Cả tải lần đầu và làm mới đều có yêu cầu đang chạy. Tên bến giúp phân biệt lượt cập nhật nền với lúc chờ kết quả đầu tiên."
+        }
+      ]
+    }
+  ]
+}

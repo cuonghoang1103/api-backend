@@ -1,0 +1,671 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-5-2-reducer",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-5-2-reducer"
+  },
+  "exercises": [
+    {
+      "title": "Dispatching a named action",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Dispatching a named action</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk clicks the acceptance button on a parcel list. The number stays unchanged after the click.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Send the action expected by the reducer on each click. Start at Nhận 0.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk clicks once. The label changes to Nhận 1.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Gửi hành động có tên</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên bấm nút nhận kiện trên danh sách. Sau cú bấm, số đếm vẫn đứng yên.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mỗi lần bấm, nút phải gửi hành động mà reducer nhận biết. Ban đầu nút ghi “Nhận 0”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm nút một lần. Nhãn nút đổi thành “Nhận 1”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The clerk clicks once.|||Nhân viên bấm nút một lần.",
+      "outputSpec": "The label changes to Nhận 1.|||Nhãn nút đổi thành “Nhận 1”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The clerk clicks once.|||Nhân viên bấm nút một lần.",
+          "output": "The label changes to Nhận 1.|||Nhãn nút đổi thành “Nhận 1”.",
+          "explanation": "The matching branch runs only for the exact string accept. Any unknown action leaves the current value unchanged.|||Nhánh tăng chỉ chạy khi tên hành động đúng là accept. Mọi tên lạ đều giữ nguyên số hiện tại."
+        }
+      ],
+      "hintsJson": [
+        "A clerk clicks the acceptance button on a parcel list. The number stays unchanged after the click. The button calls send with a small object. Read its type alongside the comparison in reducer.|||Nhân viên bấm nút nhận kiện trên danh sách. Sau cú bấm, số đếm vẫn đứng yên. Bạn đọc trường type trong object mà nút gửi cho hàm send rồi đối chiếu với điều kiện trong reducer.",
+        "React passes the previous count and the action object to reducer. The function returns the next count without changing the old number.|||React đưa số đếm trước và object hành động vào reducer. Hàm trả số tiếp theo mà không sửa số cũ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(n,action) {\n  return action.type==='accept' ? n+1 : n;\n}\nexport default function App(){\n  const [n,send]=React.useReducer(reducer,0);\n  return <button onClick={()=>send({type:'save'})}>Nhận {n}</button>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(n,action) {\n  return action.type==='accept' ? n+1 : n;\n}\nexport default function App(){\n  const [n,send]=React.useReducer(reducer,0);\n  return <button onClick={()=>send({type:'accept'})}>Nhận {n}</button>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A clerk clicks the acceptance button on a parcel list. The number stays unchanged after the click. The button calls send with a small object. Read its type alongside the comparison in reducer.</li><li>React passes the previous count and the action object to reducer. The function returns the next count without changing the old number.</li><li>The matching branch runs only for the exact string accept. Any unknown action leaves the current value unchanged.</li><li>The clerk clicks once. The label changes to Nhận 1. Each accepted action contributes exactly one parcel, including consecutive clicks on the same control.</li></ol><p>The transition depends on this part of the code.</p><pre><code>type:'accept'</code></pre><p>The spelling accepted looks plausible but misses the branch. The hidden second click still displays zero instead of two.</p><p>A state setter works for one simple counter. A reducer becomes useful when several actions need to update the count under shared rules.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Nhân viên bấm nút nhận kiện trên danh sách. Sau cú bấm, số đếm vẫn đứng yên. Bạn đọc trường type trong object mà nút gửi cho hàm send rồi đối chiếu với điều kiện trong reducer.</li><li>React đưa số đếm trước và object hành động vào reducer. Hàm trả số tiếp theo mà không sửa số cũ.</li><li>Nhánh tăng chỉ chạy khi tên hành động đúng là accept. Mọi tên lạ đều giữ nguyên số hiện tại.</li><li>Nhân viên bấm nút một lần. Nhãn nút đổi thành “Nhận 1”. Mỗi hành động hợp lệ thêm đúng một kiện, kể cả khi nhân viên bấm cùng nút liên tiếp.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>type:'accept'</code></pre><p>Tên accepted trông hợp lý nhưng không khớp điều kiện. Ca ẩn bấm lần hai vẫn thấy 0 thay vì 2.</p><p>Với một bộ đếm, bạn có thể dùng hàm đặt state. Reducer hữu ích khi nhiều hành động cần cập nhật số đếm theo quy tắc chung.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhận 0",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Nhận 0",
+              "vi": "Chữ button Nhận 0"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhận 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text button Nhận 1",
+              "vi": "Bấm button → Chữ button Nhận 1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhận 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text button Nhận 2",
+              "vi": "Bấm button → Bấm button → Chữ button Nhận 2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The spelling accepted looks plausible but misses the branch. The hidden second click still displays zero instead of two.|||Tên accepted trông hợp lý nhưng không khớp điều kiện. Ca ẩn bấm lần hai vẫn thấy 0 thay vì 2."
+        },
+        {
+          "loi": "The clerk clicks once. The label changes to Nhận 1. Each accepted action contributes exactly one parcel, including consecutive clicks on the same control.|||Nhân viên bấm nút một lần. Nhãn nút đổi thành “Nhận 1”. Mỗi hành động hợp lệ thêm đúng một kiện, kể cả khi nhân viên bấm cùng nút liên tiếp."
+        }
+      ]
+    },
+    {
+      "title": "Reducer actions and object identity",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Reducer actions and object identity</b> · Code reading</p><h4>Situation</h4>\n<p>The intake form has three steps. A coordinator needs a reliable way to restart or undo a step.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. Starting at three, one add gives four.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Hành động của reducer và tham chiếu object</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Form tiếp nhận có ba bước. Điều phối viên cần quay lại hoặc bắt đầu lại đúng lúc.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Nếu số ban đầu là 3, một lần thêm cho kết quả 4.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "Starting at three, one add gives four.|||Nếu số ban đầu là 3, một lần thêm cho kết quả 4.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "Starting at three, one add gives four.|||Nếu số ban đầu là 3, một lần thêm cho kết quả 4.",
+          "explanation": "Two actions increase the count, while skip returns the previous state.|||Hai hành động tăng số đếm. Hành động skip trả về state trước đó."
+        }
+      ],
+      "hintsJson": [
+        "A teammate tests a reducer with an unexpected action. A second test compares the state before and after a change.|||Đồng nghiệp thử reducer với một hành động lạ. Phép thử sau so sánh state trước và sau một lần đổi.",
+        "A reducer is a function that converts a previous state and an action into a next state. It can be tested independently from the component that dispatches each action.|||Reducer là hàm nhận state trước và hành động để tính state tiếp theo. Bạn có thể kiểm hàm này riêng với component phát hành động."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 5 / 5\nq2 b 2, 3, false / 2, 3, false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A teammate tests a reducer with an unexpected action. A second test compares the state before and after a change.</li><li>A reducer is a function that converts a previous state and an action into a next state. It can be tested independently from the component that dispatches each action.</li><li>Two actions increase the count, while skip returns the previous state.</li><li>The spread creates a new object. Replacing its field leaves the earlier object intact.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const reduce=(n,t)=&gt;t==='add'?n+1:n;\nString(['add','skip','add'].reduce(reduce,3))</code></pre><p>Check the skip action between the two additions. It leaves the intermediate result at four, so the next increment starts there. Mutating the first record would instead change both numbers and make the identity comparison true.</p><p>Returning the old object is useful for a rejected action. A real change should produce a fresh object rather than modifying the previous one.</p><p><b>1. 5</b> </p><p><b>2. 2, 3, false</b> </p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đồng nghiệp thử reducer với một hành động lạ. Phép thử sau so sánh state trước và sau một lần đổi.</li><li>Reducer là hàm nhận state trước và hành động để tính state tiếp theo. Bạn có thể kiểm hàm này riêng với component phát hành động.</li><li>Hai hành động tăng số đếm. Hành động skip trả về state trước đó.</li><li>Dấu trải tạo object mới. Khi thay trường n trong bản mới, object cũ vẫn giữ giá trị ban đầu.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const reduce=(n,t)=&gt;t==='add'?n+1:n;\nString(['add','skip','add'].reduce(reduce,3))</code></pre><p>Bạn kiểm hành động skip nằm giữa hai lần cộng. Nó giữ số 4 để lần cộng sau bắt đầu từ đó. Nếu sửa trực tiếp bản ghi đầu, cả hai số sẽ đổi và phép so tham chiếu sẽ cho true.</p><p>Với hành động bị từ chối, bạn có thể trả object cũ. Khi dữ liệu đổi, hãy tạo object mới để giữ bản trước nguyên vẹn.</p><p><b>1. 5</b> </p><p><b>2. 2, 3, false</b> </p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const reduce=(n,t)=&gt;t==='add'?n+1:n;\nString(['add','skip','add'].reduce(reduce,3))</code></pre><p>What is the final count? / Số đếm cuối cùng là bao nhiêu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "4 / 4"
+              },
+              {
+                "ma": "b",
+                "noiDung": "5 / 5"
+              },
+              {
+                "ma": "c",
+                "noiDung": "6 / 6"
+              },
+              {
+                "ma": "d",
+                "noiDung": "3 / 3"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Two actions increase the count, while skip returns the previous state. / Hai hành động tăng số đếm. Hành động skip trả về state trước đó.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const old={n:2};\nconst next={...old,n:3};\n[old.n,next.n,Object.is(old,next)].join(', ')</code></pre><p>Which values and identity result are visible? / Hai giá trị và kết quả so tham chiếu là gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "3, 3, true / 3, 3, true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2, 3, false / 2, 3, false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "2, 3, true / 2, 3, true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2, 2, false / 2, 2, false"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The spread creates a new object. Replacing its field leaves the earlier object intact. / Dấu trải tạo object mới. Khi thay trường n trong bản mới, object cũ vẫn giữ giá trị ban đầu.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Check the skip action between the two additions. It leaves the intermediate result at four, so the next increment starts there. Mutating the first record would instead change both numbers and make the identity comparison true.|||Bạn kiểm hành động skip nằm giữa hai lần cộng. Nó giữ số 4 để lần cộng sau bắt đầu từ đó. Nếu sửa trực tiếp bản ghi đầu, cả hai số sẽ đổi và phép so tham chiếu sẽ cho true."
+        },
+        {
+          "loi": "The spread creates a new object. Replacing its field leaves the earlier object intact.|||Dấu trải tạo object mới. Khi thay trường n trong bản mới, object cũ vẫn giữ giá trị ban đầu."
+        }
+      ]
+    },
+    {
+      "title": "A form advances beyond its last step",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A form advances beyond its last step</b> · Investigation</p><h4>Situation</h4>\n<p>An intake worker clicks Next several times and lands on a missing page. The form has exactly three steps.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Stop at step three. Keep Back and Restart working at both limits.</li></ol>\n<h4>Example action and result</h4>\n<p>The worker presses Next three times. The form stays on Bước 3.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Form chuyển quá bước cuối</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Nhân viên bấm “Tiếp” nhiều lần rồi gặp trang không tồn tại. Form chỉ có ba bước.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn giới hạn bước cuối ở 3. Hai nút “Lùi” và “Làm lại” vẫn phải hoạt động ở cả hai đầu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Tiếp” ba lần. Form dừng ở “Bước 3”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The worker presses Next three times.|||Nhân viên bấm “Tiếp” ba lần.",
+      "outputSpec": "The form stays on Bước 3.|||Form dừng ở “Bước 3”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The worker presses Next three times.|||Nhân viên bấm “Tiếp” ba lần.",
+          "output": "The form stays on Bước 3.|||Form dừng ở “Bước 3”.",
+          "explanation": "Once the step reaches three, the next action preserves that number. Back can still move the user to the preceding screen.|||Khi tới bước 3, hành động next giữ nguyên số đó. Nút “Lùi” vẫn đưa người dùng về màn hình trước."
+        }
+      ],
+      "hintsJson": [
+        "An intake worker clicks Next several times and lands on a missing page. The form has exactly three steps. Read the reducer and identify the only action that increases the step. The handler sends next without knowing the upper limit.|||Nhân viên bấm “Tiếp” nhiều lần rồi gặp trang không tồn tại. Form chỉ có ba bước. Bạn tìm hành động duy nhất làm tăng số bước. Nút gửi next mà không cần biết giới hạn trên.",
+        "Apply the limit in the reducer so every caller follows the same rule. There is no need to add a second step variable to the form.|||Bạn đặt giới hạn trong reducer để mọi nơi gọi đều theo cùng quy tắc. Form không cần thêm biến bước thứ hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state, action) {\n  switch(action.type) {\n    case 'next': return state+1;\n    case 'back': return Math.max(1,state-1);\n    case 'reset': return 1;\n    default: return state;\n  }\n}\nexport default function App(){\n  const [step,dispatch]=React.useReducer(reducer,1);\n  return <main>\n    <h2>Bước {step}</h2>\n    <button onClick={()=>dispatch({type:'next'})}>Tiếp</button>\n    <button onClick={()=>dispatch({type:'back'})}>Lùi</button>\n    <button onClick={()=>dispatch({type:'reset'})}>Làm lại</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state, action) {\n  switch(action.type) {\n    case 'next': return Math.min(3,state+1);\n    case 'back': return Math.max(1,state-1);\n    case 'reset': return 1;\n    default: return state;\n  }\n}\nexport default function App(){\n  const [step,dispatch]=React.useReducer(reducer,1);\n  return <main>\n    <h2>Bước {step}</h2>\n    <button onClick={()=>dispatch({type:'next'})}>Tiếp</button>\n    <button onClick={()=>dispatch({type:'back'})}>Lùi</button>\n    <button onClick={()=>dispatch({type:'reset'})}>Làm lại</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>An intake worker clicks Next several times and lands on a missing page. The form has exactly three steps. Read the reducer and identify the only action that increases the step. The handler sends next without knowing the upper limit.</li><li>Apply the limit in the reducer so every caller follows the same rule. There is no need to add a second step variable to the form.</li><li>Once the step reaches three, the next action preserves that number. Back can still move the user to the preceding screen.</li><li>The worker presses Next three times. The form stays on Bước 3. The third press proposes four, which the reducer should reject before React renders another heading.</li></ol><p>The transition depends on this part of the code.</p><pre><code>Math.min(3,state+1)</code></pre><p>Stopping at two prevents completion. The hidden sequence checks a return to step two after reaching the third screen.</p><p>Disable the Next button too when a design calls for visible feedback. Keep the reducer guard to protect other callers.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Nhân viên bấm “Tiếp” nhiều lần rồi gặp trang không tồn tại. Form chỉ có ba bước. Bạn tìm hành động duy nhất làm tăng số bước. Nút gửi next mà không cần biết giới hạn trên.</li><li>Bạn đặt giới hạn trong reducer để mọi nơi gọi đều theo cùng quy tắc. Form không cần thêm biến bước thứ hai.</li><li>Khi tới bước 3, hành động next giữ nguyên số đó. Nút “Lùi” vẫn đưa người dùng về màn hình trước.</li><li>Nhân viên bấm “Tiếp” ba lần. Form dừng ở “Bước 3”. Lần bấm thứ ba đề xuất bước 4. Reducer cần chặn giá trị này trước khi React hiện tiêu đề mới.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>Math.min(3,state+1)</code></pre><p>Nếu dừng ở 2, nhân viên không thể hoàn thành form. Ca ẩn kiểm việc quay về bước 2 sau khi tới màn hình thứ ba.</p><p>Nếu giao diện cần báo rõ đã tới cuối, bạn có thể khóa nút “Tiếp” và vẫn giữ điều kiện chặn trong reducer.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bước 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text h2 Bước 2",
+              "vi": "Bấm button → Chữ h2 Bước 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bước 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text h2 Bước 1",
+              "vi": "Bấm button #2 → Chữ h2 Bước 1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bước 3",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button → Text h2 Bước 3",
+              "vi": "Bấm button → Bấm button → Bấm button → Chữ h2 Bước 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bước 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button #2 → Text h2 Bước 2",
+              "vi": "Bấm button → Bấm button → Bấm button #2 → Chữ h2 Bước 2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Stopping at two prevents completion. The hidden sequence checks a return to step two after reaching the third screen.|||Nếu dừng ở 2, nhân viên không thể hoàn thành form. Ca ẩn kiểm việc quay về bước 2 sau khi tới màn hình thứ ba."
+        },
+        {
+          "loi": "The worker presses Next three times. The form stays on Bước 3. The third press proposes four, which the reducer should reject before React renders another heading.|||Nhân viên bấm “Tiếp” ba lần. Form dừng ở “Bước 3”. Lần bấm thứ ba đề xuất bước 4. Reducer cần chặn giá trị này trước khi React hiện tiêu đề mới."
+        }
+      ]
+    },
+    {
+      "title": "Restarting an intake without losing its reference",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 17,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Restarting an intake without losing its reference</b> · Refactoring</p><h4>Situation</h4>\n<p>An intake worker restarts the steps of a case. The old default code replaces the identifier that the worker just entered.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Restart at step one without changing the entered code. Keep the edit and advance actions.</li></ol>\n<h4>Example action and result</h4>\n<p>The worker types E9, advances and restarts. The display reads E9 · 1.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Làm lại phiếu mà vẫn giữ mã hồ sơ</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Nhân viên bắt đầu lại các bước tiếp nhận. Mã mặc định cũ ghi đè mã hồ sơ vừa nhập.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Nút “Làm lại” phải đưa form về bước 1 nhưng giữ mã đã nhập. Người dùng vẫn sửa được mã và chuyển bước.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ E9, bấm “Tiếp” rồi bấm “Làm lại”. Dòng kết quả ghi “E9 · 1”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The worker types E9, advances and restarts.|||Nhân viên gõ E9, bấm “Tiếp” rồi bấm “Làm lại”.",
+      "outputSpec": "The display reads E9 · 1.|||Dòng kết quả ghi “E9 · 1”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The worker types E9, advances and restarts.|||Nhân viên gõ E9, bấm “Tiếp” rồi bấm “Làm lại”.",
+          "output": "The display reads E9 · 1.|||Dòng kết quả ghi “E9 · 1”.",
+          "explanation": "The input and paragraph both read the returned record. A change to the reset branch affects both views on the next render.|||Ô nhập và đoạn văn cùng đọc bản ghi mà reducer trả về. Sửa nhánh reset sẽ tác động tới cả hai nơi trong lần render tiếp theo."
+        }
+      ],
+      "hintsJson": [
+        "An intake worker restarts the steps of a case. The old default code replaces the identifier that the worker just entered. Separate the persistent case identifier from the step number. Only the step belongs to the part of the workflow that restarts.|||Nhân viên bắt đầu lại các bước tiếp nhận. Mã mặc định cũ ghi đè mã hồ sơ vừa nhập. Bạn phân biệt mã hồ sơ với số bước. Chỉ số bước thuộc phần quy trình mà nhân viên muốn bắt đầu lại.",
+        "The reset branch should preserve the fields on the previous record. Copying them before assigning the new step keeps the current code available.|||Bạn chép các trường từ bản ghi trước rồi mới đặt số bước. Nhờ đó, mã nhân viên nhập vẫn còn trong object mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state,action){\n  if(action.type==='next') return {...state,step:state.step+1};\n  if(action.type==='reset') return {id:'K1',step:1};\n  if(action.type==='edit') return {...state,id:action.id};\n  return state;\n}\nexport default function App(){\n  const [s,send]=React.useReducer(reducer,{id:'K1',step:1});\n  return <main>\n    <input aria-label=\"Mã\" value={s.id} onChange={e=>send({type:'edit',id:e.target.value})} />\n    <p>{s.id} · {s.step}</p>\n    <button onClick={()=>send({type:'next'})}>Tiếp</button>\n    <button onClick={()=>send({type:'reset'})}>Làm lại</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(state,action){\n  if(action.type==='next') return {...state,step:state.step+1};\n  if(action.type==='reset') return {...state,step:1};\n  if(action.type==='edit') return {...state,id:action.id};\n  return state;\n}\nexport default function App(){\n  const [s,send]=React.useReducer(reducer,{id:'K1',step:1});\n  return <main>\n    <input aria-label=\"Mã\" value={s.id} onChange={e=>send({type:'edit',id:e.target.value})} />\n    <p>{s.id} · {s.step}</p>\n    <button onClick={()=>send({type:'next'})}>Tiếp</button>\n    <button onClick={()=>send({type:'reset'})}>Làm lại</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>An intake worker restarts the steps of a case. The old default code replaces the identifier that the worker just entered. Separate the persistent case identifier from the step number. Only the step belongs to the part of the workflow that restarts.</li><li>The reset branch should preserve the fields on the previous record. Copying them before assigning the new step keeps the current code available.</li><li>The input and paragraph both read the returned record. A change to the reset branch affects both views on the next render.</li><li>The worker types E9, advances and restarts. The display reads E9 · 1. The current identifier may differ from the initial K1, even after the user reaches a later step.</li></ol><p>The transition depends on this part of the code.</p><pre><code>return {...state,step:1};</code></pre><p>Returning step alone drops the id. The hidden check reads the actual input after a reset to catch that missing property.</p><p>Use an initial state object when restarting an entirely new case. This action restarts the same case with the same identifier.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Nhân viên bắt đầu lại các bước tiếp nhận. Mã mặc định cũ ghi đè mã hồ sơ vừa nhập. Bạn phân biệt mã hồ sơ với số bước. Chỉ số bước thuộc phần quy trình mà nhân viên muốn bắt đầu lại.</li><li>Bạn chép các trường từ bản ghi trước rồi mới đặt số bước. Nhờ đó, mã nhân viên nhập vẫn còn trong object mới.</li><li>Ô nhập và đoạn văn cùng đọc bản ghi mà reducer trả về. Sửa nhánh reset sẽ tác động tới cả hai nơi trong lần render tiếp theo.</li><li>Nhân viên gõ E9, bấm “Tiếp” rồi bấm “Làm lại”. Dòng kết quả ghi “E9 · 1”. Mã hiện tại có thể khác K1, kể cả khi nhân viên đã chuyển sang bước tiếp theo.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>return {...state,step:1};</code></pre><p>Nếu chỉ trả step thì id bị mất. Ca ẩn đọc giá trị ô nhập sau khi đặt lại để phát hiện trường thiếu.</p><p>Nếu nhân viên tạo hồ sơ khác, bạn có thể dùng lại object ban đầu. Lần này họ vẫn xử lý hồ sơ cũ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "K1 · 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p K1 · 2",
+              "vi": "Bấm button → Chữ p K1 · 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "E9 · 1",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "E9"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Type E9 input → Click button → Click button #2 → Text p E9 · 1",
+              "vi": "Gõ E9 input → Bấm button → Bấm button #2 → Chữ p E9 · 1"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "B5",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B5"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type B5 input → Click button #2 → Property input value B5",
+              "vi": "Gõ B5 input → Bấm button #2 → Thuộc tính input value B5"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Returning step alone drops the id. The hidden check reads the actual input after a reset to catch that missing property.|||Nếu chỉ trả step thì id bị mất. Ca ẩn đọc giá trị ô nhập sau khi đặt lại để phát hiện trường thiếu."
+        },
+        {
+          "loi": "The worker types E9, advances and restarts. The display reads E9 · 1. The current identifier may differ from the initial K1, even after the user reaches a later step.|||Nhân viên gõ E9, bấm “Tiếp” rồi bấm “Làm lại”. Dòng kết quả ghi “E9 · 1”. Mã hiện tại có thể khác K1, kể cả khi nhân viên đã chuyển sang bước tiếp theo."
+        }
+      ]
+    },
+    {
+      "title": "Preventing approval before a review",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 23,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Preventing approval before a review</b> · Screen design</p><h4>Situation</h4>\n<p>A warehouse lead receives an approval for an unchecked batch. A reopened batch must go through review again.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Only approve a checked batch. Reopening returns it to Mới and clears the prior approval.</li><li>Keep the three actions and announce the current stage.</li></ol>\n<h4>Example action and result</h4>\n<p>The lead checks and approves a batch. The status reads Đã duyệt.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Chặn duyệt trước khi kiểm tra</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Trưởng kho nhận phiếu duyệt cho lô chưa kiểm. Khi mở lại lô, nhân viên phải kiểm tra lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ cho duyệt lô đã kiểm. Khi mở lại, trạng thái phải trở về “Mới” và bỏ kết quả duyệt trước.</li><li>Giữ ba nút thao tác và thông báo trạng thái hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Trưởng kho bấm “Kiểm” rồi “Duyệt”. Màn hình hiện “Đã duyệt”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The lead checks and approves a batch.|||Trưởng kho bấm “Kiểm” rồi “Duyệt”.",
+      "outputSpec": "The status reads Đã duyệt.|||Màn hình hiện “Đã duyệt”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The lead checks and approves a batch.|||Trưởng kho bấm “Kiểm” rồi “Duyệt”.",
+          "output": "The status reads Đã duyệt.|||Màn hình hiện “Đã duyệt”.",
+          "explanation": "Return the previous stage for invalid transitions. The existing status region then keeps telling the operator which action is still needed.|||Nếu hành động chưa hợp lệ, bạn trả trạng thái trước đó. Vùng thông báo tiếp tục cho nhân viên biết họ đang ở bước nào."
+        }
+      ],
+      "hintsJson": [
+        "A warehouse lead receives an approval for an unchecked batch. A reopened batch must go through review again. List the permitted transitions before choosing a condition. A new batch must pass through the checked stage before it can be approved.|||Trưởng kho nhận phiếu duyệt cho lô chưa kiểm. Khi mở lại lô, nhân viên phải kiểm tra lại. Bạn liệt kê các bước được phép. Một lô mới phải qua bước kiểm tra trước khi được duyệt.",
+        "Read the current stage when the reducer receives approve. The action alone does not tell the reducer whether the earlier inspection took place.|||Khi reducer nhận approve, bạn đọc cả trạng thái hiện tại. Chỉ tên hành động không cho biết lô đã được kiểm hay chưa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(stage,action){\n  if(action.type==='check') return 'Đã kiểm';\n  if(action.type==='approve') return 'Đã duyệt';\n  if(action.type==='reopen') return 'Mới';\n  return stage;\n}\nexport default function App(){\n  const [stage,send]=React.useReducer(reducer,'Mới');\n  return <main>\n    <button onClick={()=>send({type:'check'})}>Kiểm</button>\n    <button onClick={()=>send({type:'approve'})}>Duyệt</button>\n    <button onClick={()=>send({type:'reopen'})}>Mở lại</button>\n    <p role=\"status\">{stage}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction reducer(stage,action){\n  if(action.type==='check') return 'Đã kiểm';\n  if(action.type==='approve' && stage==='Đã kiểm') return 'Đã duyệt';\n  if(action.type==='reopen') return 'Mới';\n  return stage;\n}\nexport default function App(){\n  const [stage,send]=React.useReducer(reducer,'Mới');\n  return <main>\n    <button onClick={()=>send({type:'check'})}>Kiểm</button>\n    <button onClick={()=>send({type:'approve'})}>Duyệt</button>\n    <button onClick={()=>send({type:'reopen'})}>Mở lại</button>\n    <p role=\"status\">{stage}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A warehouse lead receives an approval for an unchecked batch. A reopened batch must go through review again. List the permitted transitions before choosing a condition. A new batch must pass through the checked stage before it can be approved.</li><li>Read the current stage when the reducer receives approve. The action alone does not tell the reducer whether the earlier inspection took place.</li><li>Return the previous stage for invalid transitions. The existing status region then keeps telling the operator which action is still needed.</li><li>The lead checks and approves a batch. The status reads Đã duyệt. A fresh batch and a reopened batch share the same starting state, so the same guard should protect both cases.</li></ol><p>The transition depends on this part of the code.</p><pre><code>action.type==='approve' &amp;&amp; stage==='Đã kiểm'</code></pre><p>Checking only that the batch is unapproved accepts Mới. The hidden reopen and approve sequence exposes this invalid transition.</p><p>Disable approval in the interface for clearer feedback. The reducer must still guard the transition when an action arrives from another source.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Trưởng kho nhận phiếu duyệt cho lô chưa kiểm. Khi mở lại lô, nhân viên phải kiểm tra lại. Bạn liệt kê các bước được phép. Một lô mới phải qua bước kiểm tra trước khi được duyệt.</li><li>Khi reducer nhận approve, bạn đọc cả trạng thái hiện tại. Chỉ tên hành động không cho biết lô đã được kiểm hay chưa.</li><li>Nếu hành động chưa hợp lệ, bạn trả trạng thái trước đó. Vùng thông báo tiếp tục cho nhân viên biết họ đang ở bước nào.</li><li>Trưởng kho bấm “Kiểm” rồi “Duyệt”. Màn hình hiện “Đã duyệt”. Lô mới và lô vừa mở lại cùng có trạng thái ban đầu. Một điều kiện chặn có thể bảo vệ cả hai trường hợp.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>action.type==='approve' &amp;&amp; stage==='Đã kiểm'</code></pre><p>Nếu chỉ kiểm lô chưa duyệt, chương trình sẽ nhận cả “Mới”. Ca ẩn mở lại rồi duyệt ngay sẽ phát hiện lỗi.</p><p>Bạn có thể khóa nút duyệt để người dùng hiểu rõ hơn. Reducer vẫn cần chặn hành động từ nguồn khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mới",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text p Mới",
+              "vi": "Bấm button #2 → Chữ p Mới"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã duyệt",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text p Đã duyệt",
+              "vi": "Bấm button → Bấm button #2 → Chữ p Đã duyệt"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mới",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Click button #3 → Click button #2 → Text p Mới",
+              "vi": "Bấm button → Bấm button #2 → Bấm button #3 → Bấm button #2 → Chữ p Mới"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only that the batch is unapproved accepts Mới. The hidden reopen and approve sequence exposes this invalid transition.|||Nếu chỉ kiểm lô chưa duyệt, chương trình sẽ nhận cả “Mới”. Ca ẩn mở lại rồi duyệt ngay sẽ phát hiện lỗi."
+        },
+        {
+          "loi": "The lead checks and approves a batch. The status reads Đã duyệt. A fresh batch and a reopened batch share the same starting state, so the same guard should protect both cases.|||Trưởng kho bấm “Kiểm” rồi “Duyệt”. Màn hình hiện “Đã duyệt”. Lô mới và lô vừa mở lại cùng có trạng thái ban đầu. Một điều kiện chặn có thể bảo vệ cả hai trường hợp."
+        }
+      ]
+    }
+  ]
+}

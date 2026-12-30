@@ -1,14 +1,15 @@
+import {organize} from './_tach.mjs';
 import { doiDau } from '../../web-foundations-practice/nguon/_luoc-do.mjs';
-import { xaoCauHoi } from '../../_chung/tracNghiem.mjs';
+import { xaoCauHoi, loiGiaiTracNghiem } from '../../_chung/tracNghiem.mjs';
 
-const html = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const pair = s => {
+export const html = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+export const pair = s => {
   const parts = s.split('~');
   if (parts.length !== 2 || parts.some(p => !p.trim())) throw Error('Thiếu bản dịch '+s);
   return {en: parts[0], vi: parts[1]};
 };
-const both = fn => ({en:fn('en'), vi:fn('vi')});
-const p = (s,l) => html(pair(s)[l]);
+export const both = fn => ({en:fn('en'), vi:fn('vi')});
+export const p = (s,l) => html(pair(s)[l]);
 const app = 'src/App.jsx';
 const entry = "import React from 'react';\n";
 const click = (selector,thu) => ({hanhDong:'click',selector,thu});
@@ -38,7 +39,7 @@ const titles = {
 };
 function describe(k) {
   const how = {
-    click:'Click~Bấm',nhap:'Type~Gõ',phim:'Press~Nhấn',doi:'Select~Chọn',gui:'Submit~Gửi'
+    cho:'Wait for mock response~Chờ phản hồi giả','tai-lai':'Reload~Tải lại',click:'Click~Bấm',nhap:'Type~Gõ',phim:'Press~Nhấn',doi:'Select~Chọn',gui:'Submit~Gửi'
   };
   const actions = l => k.truoc.map(a => [pair(how[a.hanhDong])[l],a.giaTri??a.phim,a.selector,
     a.thu == null ? '' : '#'+(a.thu+1)].filter(Boolean).join(' '));
@@ -47,7 +48,7 @@ function describe(k) {
   return both(l => [...actions(l),pair(names[k.kiem])[l]+' '+result].join(' → '));
 }
 
-function build(kind,title,files,context,requirements,example,limit,steps,checks,extra={}) {
+export function build(kind,title,files,context,requirements,example,limit,steps,checks,extra={}) {
   const [input,output] = example;
   const [first,next,trace,decision,trap,alternative] = steps;
   const {start,solution,wrong,excerpt,roles} = files;
@@ -60,31 +61,29 @@ function build(kind,title,files,context,requirements,example,limit,steps,checks,
     heading(l,'What to do','Việc cần làm'),
     '<ol>'+requirements.map(s=>'<li>'+p(s,l)+'</li>').join('')+'</ol>',
     heading(l,'Example action and result','Ví dụ thao tác và kết quả thấy'),
-    '<p>'+p(input,l)+' → <b>'+p(output,l)+'</b></p>',
+    '<p>'+p(input,l)+' '+p(output,l)+'</p>',
     heading(l,'Notes','Lưu ý'),'<p>'+p(limit,l)+'</p>'
   ].join('\n'));
   const giaiThich = both(l => {
     const items = [first,next,trace,decision].map(s=>p(s,l));
-    const exampleStep = l==='en'
-      ? 'Check the result against the example. '+p(input,l)+' The expected result is '+p(output,l)+'.'
-      : 'Đối chiếu kết quả với ví dụ. '+p(input,l)+' Kết quả cần thấy là '+p(output,l)+'.';
-    return heading(l,'How to think','Cách nghĩ')+'<ol>'+[...items,exampleStep].map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
-      '<pre><code>'+html(excerpt)+'</code></pre>'+
+    const lead = extra.lead ?? (extra.quiz ? 'The order of these statements determines the answer.~Thứ tự thực hiện các câu lệnh sau quyết định kết quả.' : 'The change belongs at this point in the component.~Đây là chỗ trong component cần thay đổi.');
+    return heading(l,'How to think','Cách nghĩ')+'<ol>'+items.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
+      '<p>'+p(lead,l)+'</p><pre><code>'+html(excerpt)+'</code></pre>'+
       '<p>'+p(trap,l)+'</p><p>'+p(alternative,l)+'</p>'+(extra.note?.[l]??'');
   });
   const name = pair(title);
   const intro = extra.intro;
-  const kindName = intro ? 'Warm-up~Làm quen' : titles[kind];
+  const kindName = extra.manual ? 'Local lab~Thực hành trên máy' : extra.quiz ? "Code reading~Đọc mã" : intro ? 'Warm-up~Làm quen' : titles[kind];
   const all = checks.map(k=>({...k,moTa:describe(k)}));
-  if (!all.some(k=>k.an)) throw Error('Thiếu kiểm ẩn '+title);
+  if (!extra.quiz && !extra.manual && !all.some(k=>k.an)) throw Error('Thiếu kiểm ẩn '+title);
   return {
     tieuDe:name, khaiNiem:['React',pair(kindName).en,concepts[kind]], tienQuyet:['JavaScript','JSX'],
     the:['react',concepts[kind],extra.quiz?'reading':'jsx'],
-    moTa:both(l=>'<p><b>'+html(name[l])+'</b> · '+p(kindName,l)+'</p>'+moTa[l]),yeuCau:[...requirements.map(pair),pair(extra.quiz?'Submit the selected letter in the editor.~Nộp chữ cái đã chọn trong trình soạn thảo.':'Run the sample checks, then submit for the hidden cases.~Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.')],
+    moTa:both(l=>'<p><b>'+html(name[l])+'</b> · '+p(kindName,l)+'</p>'+moTa[l]),yeuCau:[],
     dauVao:pair(input),dauRa:pair(output),rangBuoc:[pair(limit)],
     viDu:[{input:pair(input),output:pair(output),explanation:pair(extra.reason??trace)}],
     goiY:[pair(first),pair(next)],loiHayGap:[pair(trap),pair(extra.mistake??decision)],
-    khoiDau:start,loiGiai:solution,giaiThich,tests:{loai:'react',renderTu:app,kiem:all},
+    khoiDau:start,loiGiai:solution,giaiThich,tests:extra.manual ? {loai:'manual'} : {loai:'react',renderTu:app,kiem:all,...extra.tests},
     dangBai:kind==='project'?'project':'practice',
     _review:{kind,wrong,quiz:!!extra.quiz,vi:name.vi}
   };
@@ -126,24 +125,40 @@ function choices(question,options) {
   return {answer,wrongAnswer,prompt,options:q.luaChon};
 }
 
-// choice không hỗ trợ ca ẩn. Người học điền một chữ trong answer.js, App chỉ hiển thị lựa chọn.
-export function read(title,code,context,question,options,example,steps,extra={}) {
-  const q = choices(question,options);
-  const prompt = both(l=>'<pre><code>'+html(code)+'</code></pre>'+q.prompt[l]);
-  const choice = letter => ({
-    'src/answer.js':"export const answer = '"+letter+"';",
-    [app]:entry+"import { answer } from './answer';\n\nconst choices = "+JSON.stringify(Object.fromEntries(q.options.map(o=>[o.ma,pair(o.noiDung).vi])),null,2)+
-      "\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}"
-  });
-  const files = {start:choice(''),solution:choice(q.answer),wrong:choice(q.wrongAnswer),excerpt:code,
-    roles:{'src/answer.js':'Your selection.~Lựa chọn của bạn.',[app]:'Preview of the selected option.~Xem trước phương án đã chọn.'}};
-  return build('g',title,files,context,[question,'Enter one lowercase letter from a to d in answer.js.~Điền một chữ thường từ a đến d trong answer.js.'],example,
-    'Read the snippet in the prompt. Keep the preview intact.~Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.',steps,
-    [text('p','Chọn '+q.answer),text('button','Xem lựa chọn'),hidden(text('output',pair(options[0]).vi,click('button')))],{...extra,quiz:true,prompt});
+export function question(code,question,options,explanation,ma) {
+  return {ma,de:'<pre><code>'+html(code)+'</code></pre><p>'+html(question).replace('~',' / ')+'</p>',
+    luaChon:options.map((s,i)=>({ma:'abcd'[i],noiDung:html(s).replace('~',' / ')})),
+    dapAn:['a'],giaiThich:'<p>'+html(explanation).replace('~',' / ')+'</p>'};
 }
-export function moduleOf(slug,de) {
-  const project = slug.startsWith('rx-moc');
+export function read(title,code,context,questionText,options,example,steps,extra={}) {
+  const files = {start:{'answers.md':'# Questions\n1. ____\n2. ____'},solution:{},wrong:{},excerpt:code,
+    roles:{'answers.md':'Use the answer panel for both questions.~Chọn đáp án cho cả hai câu trong bảng trả lời.'}};
+  const ex = build('g',title,files,context,['Read each snippet and select one answer for each question.~Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.'],example,
+    'The two snippets run independently.~Hai đoạn mã chạy độc lập.',steps,[],{...extra,quiz:true});
+  ex._review.first = question(code,questionText,options,steps[2],'q1');
+  return ex;
+}
+export function addQuestions(ex,questions) {
+  const ds = xaoCauHoi(questions);
+  ex.tests = {loai:'choice',cauHoi:ds};
+  ex.ngonNgu = 'text';
+  ex.loiGiai = {'answers.md':ds.map(q=>q.ma+' '+q.dapAn[0]+' '+q.luaChon.find(o=>o.ma===q.dapAn[0]).noiDung).join('\n')};
+  ex._review.wrong = Object.fromEntries(ds.map(q=>[q.ma,[q.luaChon.find(o=>o.ma!==q.dapAn[0]).ma]]));
+  ex.giaiThich = both(l=>ex.giaiThich[l]+loiGiaiTracNghiem(ds,''));
+  return ex;
+}
+export function moduleOf(slug,minutes,levels,de) {
+  const times = minutes.split(' ').map(Number);
+  if (times.length!==de.length || levels.length!==de.length) throw Error(slug);
+  for (const ex of de) {
+    organize(ex,slug);
+    if (slug==='rx-3-2-react-hook-form' && ex.tests.loai==='react') {
+      const note = pair('The web editor uses a local JavaScript function here. For React Hook Form and Zod, use the VS Code lab in this lesson.~Bài trên web dùng hàm JavaScript tự viết. Bài thực hành trong VS Code ở cuối mục này dùng React Hook Form và Zod.');
+      for (const l of ['en','vi']) ex.moTa[l] += '<p>'+note[l]+'</p>';
+    }
+  }
+  const rank = {E:'EASY',M:'MEDIUM',H:'HARD'};
   return doiDau({slug,khoa:'react',baiHoc:slug,de:de.map((x,i)=>({
-    ...x,phut:project?45:[6,8,15,22,30][i],doKho:project||i===4?'HARD':i<2?'EASY':'MEDIUM'
+    ...x,phut:times[i],doKho:rank[levels[i]]
   }))});
 }

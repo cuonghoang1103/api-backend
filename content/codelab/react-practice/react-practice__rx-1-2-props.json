@@ -7,7 +7,7 @@
   },
   "exercises": [
     {
-      "title": "The spare locker",
+      "title": "Optional floor numbers on locker labels",
       "language": "javascript",
       "difficulty": "EASY",
       "estimatedMinutes": 6,
@@ -26,15 +26,15 @@
         "props",
         "jsx"
       ],
-      "problemHtml": "<p><b>The spare locker</b> · Warm-up</p><h4>Situation</h4>\n<p>A visitor receives an unsigned floor number on a locker slip. The ground floor has a valid number of zero.</p>\n<h4>Existing code</h4>\n<p><code>src/Locker.tsx</code> The typed component. A question mark marks an optional property.</p>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Locker takes a code string and an optional numeric floor. Missing floor means 1.</li><li>Print Tủ followed by the code, tầng and the floor in a paragraph.</li></ol>\n<h4>Example action and result</h4>\n<p>Read K7 with no floor. → <b>Tủ K7 tầng 1</b></p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Locker takes a code string and an optional numeric floor. Missing floor means 1.</li>\n  <li>Print Tủ followed by the code, tầng and the floor in a paragraph.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Tủ dự phòng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách nhận phiếu tủ thiếu số tầng. Tầng trệt có số hợp lệ là không.</p>\n<h4>Mã đang có</h4>\n<p><code>src/Locker.tsx</code> Component có kiểu. Dấu hỏi đánh dấu thuộc tính tùy chọn.</p>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Locker nhận code dạng chuỗi và floor dạng số tùy chọn. Thiếu floor thì dùng 1.</li><li>In Tủ, mã, chữ tầng và số tầng trong đoạn văn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc K7 khi thiếu tầng. → <b>Tủ K7 tầng 1</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Locker nhận code dạng chuỗi và floor dạng số tùy chọn. Thiếu floor thì dùng 1.</li>\n  <li>In Tủ, mã, chữ tầng và số tầng trong đoạn văn.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Read K7 with no floor.|||Đọc K7 khi thiếu tầng.",
-      "outputSpec": "Tủ K7 tầng 1",
+      "problemHtml": "<p><b>Optional floor numbers on locker labels</b> · Warm-up</p><h4>Situation</h4>\n<p>A visitor receives an unsigned floor number on a locker slip. The ground floor has a valid number of zero.</p>\n<h4>Existing code</h4>\n<p><code>src/Locker.tsx</code> The typed component. A question mark marks an optional property.</p>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Locker takes a code string and an optional numeric floor. Missing floor means 1.</li><li>Print Tủ followed by the code, tầng and the floor in a paragraph.</li></ol>\n<h4>Example action and result</h4>\n<p>Read K7 with no floor. The result is Tủ K7 tầng 1.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>",
+      "problemHtmlVi": "<p><b>Số tầng tùy chọn trên nhãn tủ</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách nhận phiếu tủ thiếu số tầng. Tầng trệt có số hợp lệ là không.</p>\n<h4>Mã đang có</h4>\n<p><code>src/Locker.tsx</code> Component có kiểu. Dấu hỏi đánh dấu thuộc tính tùy chọn.</p>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Locker nhận code dạng chuỗi và floor dạng số tùy chọn. Thiếu floor thì dùng 1.</li><li>In Tủ, mã, chữ tầng và số tầng trong đoạn văn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi khách đọc phiếu K7, họ thấy “Tủ K7 tầng 1” vì phiếu không ghi tầng. Kết quả hiển thị là Tủ K7 tầng 1.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>",
+      "inputSpec": "Read K7 with no floor.|||Khi khách đọc phiếu K7, họ thấy “Tủ K7 tầng 1” vì phiếu không ghi tầng.",
+      "outputSpec": "The result is Tủ K7 tầng 1.|||Kết quả hiển thị là Tủ K7 tầng 1.",
       "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
       "examplesJson": [
         {
-          "input": "Read K7 with no floor.|||Đọc K7 khi thiếu tầng.",
-          "output": "Tủ K7 tầng 1",
+          "input": "Read K7 with no floor.|||Khi khách đọc phiếu K7, họ thấy “Tủ K7 tầng 1” vì phiếu không ghi tầng.",
+          "output": "The result is Tủ K7 tầng 1.|||Kết quả hiển thị là Tủ K7 tầng 1.",
           "explanation": "JavaScript uses the default when the property is absent or undefined. A numeric zero reaches the paragraph unchanged.|||JavaScript dùng giá trị mặc định khi thuộc tính vắng mặt hoặc là undefined. Số không đi tới đoạn văn nguyên vẹn."
         }
       ],
@@ -66,8 +66,8 @@
           "code": "import React from 'react';\nimport { Locker } from './Locker';\n\nexport default function App() {\n  return <main>\n    <Locker code=\"K7\" />\n    <Locker code=\"T9\" floor={0} />\n    <Locker code=\"B5\" floor={3} />\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the three calls and mark the argument that differs. Only K7 omits floor, while T9 deliberately sends a number.</li><li>Props are the values sent by a parent. Destructuring lets Locker name each property directly in its parameter list.</li><li>JavaScript uses the default when the property is absent or undefined. A numeric zero reaches the paragraph unchanged.</li><li>Check the line for B5 as well. The explicit upper floor must override the fallback even if the warehouse changes its default later. A numeric prop belongs inside JSX braces.</li><li>Check the result against the example. Read K7 with no floor. The expected result is Tủ K7 tầng 1.</li></ol><pre><code>export function Locker({ code, floor = 1 }: LockerProps) {\n  return &lt;p&gt;Tủ {code} tầng {floor}&lt;/p&gt;;\n}</code></pre><p>Using floor || 1 treats zero as false. The hidden ground floor check then reads Tủ T9 tầng 1 instead of the correct number.</p><p>Use floor ?? 1 if the service also returns null for unknown floors. The current contract only allows missing values and numbers.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm ba lời gọi và đánh dấu đối số khác nhau. Chỉ K7 thiếu floor, còn T9 cố ý truyền một số.</li><li>Props là dữ liệu cha truyền xuống. Tách thuộc tính cho phép Locker đặt tên từng giá trị ngay trong danh sách tham số.</li><li>JavaScript dùng giá trị mặc định khi thuộc tính vắng mặt hoặc là undefined. Số không đi tới đoạn văn nguyên vẹn.</li><li>Kiểm thêm dòng B5. Tầng trên đã chỉ định phải thắng giá trị mặc định dù kho đổi quy ước sau này.</li><li>Đối chiếu kết quả với ví dụ. Đọc K7 khi thiếu tầng. Kết quả cần thấy là Tủ K7 tầng 1.</li></ol><pre><code>export function Locker({ code, floor = 1 }: LockerProps) {\n  return &lt;p&gt;Tủ {code} tầng {floor}&lt;/p&gt;;\n}</code></pre><p>Dùng floor || 1 coi số không là sai. Kiểm ẩn tầng trệt sẽ đọc Tủ T9 tầng 1 và phát hiện số sai.</p><p>Dùng floor ?? 1 nếu dịch vụ còn trả null cho tầng chưa biết. Hợp đồng hiện tại chỉ cho phép thiếu hoặc nhận số.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the three calls and mark the argument that differs. Only K7 omits floor, while T9 deliberately sends a number.</li><li>Props are the values sent by a parent. Destructuring lets Locker name each property directly in its parameter list.</li><li>JavaScript uses the default when the property is absent or undefined. A numeric zero reaches the paragraph unchanged.</li><li>Check the line for B5 as well. The explicit upper floor must override the fallback even if the warehouse changes its default later. A numeric prop belongs inside JSX braces. The floor number belongs to the locker, so different calls can pass different values on the same page.</li></ol><p>The change belongs at this point in the component.</p><pre><code>export function Locker({ code, floor = 1 }: LockerProps) {\n  return &lt;p&gt;Tủ {code} tầng {floor}&lt;/p&gt;;\n}</code></pre><p>Using floor || 1 treats zero as false. The hidden ground floor check then reads Tủ T9 tầng 1 instead of the correct number.</p><p>Use floor ?? 1 if the service also returns null for unknown floors. The current contract only allows missing values and numbers.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm ba lời gọi và đánh dấu đối số khác nhau. Chỉ K7 thiếu floor, còn T9 cố ý truyền một số.</li><li>Props là dữ liệu cha truyền xuống. Tách thuộc tính cho phép Locker đặt tên từng giá trị ngay trong danh sách tham số.</li><li>JavaScript dùng giá trị mặc định khi thuộc tính vắng mặt hoặc là undefined. Số không đi tới đoạn văn nguyên vẹn.</li><li>Kiểm thêm dòng B5. Tầng trên đã chỉ định phải thắng giá trị mặc định dù kho đổi quy ước sau này. Mỗi tủ có thể nằm ở một tầng riêng. Vì vậy, cùng một trang có thể gọi Locker với nhiều số tầng khác nhau.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>export function Locker({ code, floor = 1 }: LockerProps) {\n  return &lt;p&gt;Tủ {code} tầng {floor}&lt;/p&gt;;\n}</code></pre><p>Dùng floor || 1 coi số không là sai. Ca kiểm ẩn tầng trệt sẽ đọc Tủ T9 tầng 1 và phát hiện số sai.</p><p>Dùng floor ?? 1 nếu dịch vụ còn trả null cho tầng chưa biết. Hợp đồng hiện tại chỉ cho phép thiếu hoặc nhận số.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -111,22 +111,22 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Using floor || 1 treats zero as false. The hidden ground floor check then reads Tủ T9 tầng 1 instead of the correct number.|||Dùng floor || 1 coi số không là sai. Kiểm ẩn tầng trệt sẽ đọc Tủ T9 tầng 1 và phát hiện số sai."
+          "loi": "Using floor || 1 treats zero as false. The hidden ground floor check then reads Tủ T9 tầng 1 instead of the correct number.|||Dùng floor || 1 coi số không là sai. Ca kiểm ẩn tầng trệt sẽ đọc Tủ T9 tầng 1 và phát hiện số sai."
         },
         {
-          "loi": "Check the line for B5 as well. The explicit upper floor must override the fallback even if the warehouse changes its default later. A numeric prop belongs inside JSX braces.|||Kiểm thêm dòng B5. Tầng trên đã chỉ định phải thắng giá trị mặc định dù kho đổi quy ước sau này."
+          "loi": "Check the line for B5 as well. The explicit upper floor must override the fallback even if the warehouse changes its default later. A numeric prop belongs inside JSX braces. The floor number belongs to the locker, so different calls can pass different values on the same page.|||Kiểm thêm dòng B5. Tầng trên đã chỉ định phải thắng giá trị mặc định dù kho đổi quy ước sau này. Mỗi tủ có thể nằm ở một tầng riêng. Vì vậy, cùng một trang có thể gọi Locker với nhiều số tầng khác nhau."
         }
       ]
     },
     {
-      "title": "The copied route",
-      "language": "javascript",
+      "title": "Sorting stops in a child component",
+      "language": "text",
       "difficulty": "EASY",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 4,
       "points": 10,
       "concepts": [
         "React",
-        "Code review",
+        "Code reading",
         "review"
       ],
       "prerequisites": [
@@ -138,15 +138,15 @@
         "review",
         "reading"
       ],
-      "problemHtml": "<p><b>The copied route</b> · Code review</p><h4>Situation</h4>\n<p>A dispatcher needs the original route for a second report. A teammate sorts stops for the first report.</p>\n<h4>Existing code</h4>\n<p><code>src/answer.js</code> Your selection.</p>\n<p><code>src/App.jsx</code> Preview of the selected option.</p>\n<pre><code>\nconst route = ['B', 'A'];\nfunction Plan({ stops }) {\n  const ordered = [...stops].sort();\n  return &lt;p&gt;{ordered.join('/')}&lt;/p&gt;;\n}\nconst view = Plan({ stops: route });\nconst original = route.join('/');</code></pre><p>Which pair appears in view and original?</p><ul><li><b>a</b> A/B and A/B because sort changes both arrays</li><li><b>b</b> B/A and A/B because spread reverses stops</li><li><b>c</b> B/A and B/A because props block sorting</li><li><b>d</b> A/B and B/A</li></ul>\n<h4>What to do</h4>\n<ol><li>Which pair appears in view and original?</li><li>Enter one lowercase letter from a to d in answer.js.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the input before Plan runs. → <b>B/A</b></p>\n<h4>Notes</h4>\n<p>Read the snippet in the prompt. Keep the preview intact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Which pair appears in view and original?</li>\n  <li>Enter one lowercase letter from a to d in answer.js.</li>\n  <li>Submit the selected letter in the editor.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Bản sao tuyến đường</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Điều phối viên cần tuyến gốc cho báo cáo thứ hai. Đồng nghiệp sắp xếp các điểm dừng cho báo cáo đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/answer.js</code> Lựa chọn của bạn.</p>\n<p><code>src/App.jsx</code> Xem trước phương án đã chọn.</p>\n<pre><code>\nconst route = ['B', 'A'];\nfunction Plan({ stops }) {\n  const ordered = [...stops].sort();\n  return &lt;p&gt;{ordered.join('/')}&lt;/p&gt;;\n}\nconst view = Plan({ stops: route });\nconst original = route.join('/');</code></pre><p>Cặp nào xuất hiện trong view và original?</p><ul><li><b>a</b> A/B và A/B vì sort sửa cả hai mảng</li><li><b>b</b> B/A và A/B vì spread đảo điểm dừng</li><li><b>c</b> B/A và B/A vì props chặn sắp xếp</li><li><b>d</b> A/B và B/A</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Cặp nào xuất hiện trong view và original?</li><li>Điền một chữ thường từ a đến d trong answer.js.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc đầu vào trước khi Plan chạy. → <b>B/A</b></p>\n<h4>Lưu ý</h4>\n<p>Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Cặp nào xuất hiện trong view và original?</li>\n  <li>Điền một chữ thường từ a đến d trong answer.js.</li>\n  <li>Nộp chữ cái đã chọn trong trình soạn thảo.</li>\n</ul>",
-      "inputSpec": "Read the input before Plan runs.|||Đọc đầu vào trước khi Plan chạy.",
-      "outputSpec": "B/A",
-      "constraints": "Read the snippet in the prompt. Keep the preview intact.|||Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.",
+      "problemHtml": "<p><b>Sorting stops in a child component</b> · Code reading</p><h4>Situation</h4>\n<p>A dispatcher needs the original route for a second report. A teammate sorts stops for the first report.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the input before Plan runs. The result is B/A.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Sắp xếp điểm dừng trong component con</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Điều phối viên cần tuyến gốc cho báo cáo thứ hai. Đồng nghiệp sắp xếp các điểm dừng cho báo cáo đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Trước khi gọi Plan, nhân viên thấy tuyến gốc có thứ tự B/A. Kết quả hiển thị là B/A.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Read the input before Plan runs.|||Trước khi gọi Plan, nhân viên thấy tuyến gốc có thứ tự B/A.",
+      "outputSpec": "The result is B/A.|||Kết quả hiển thị là B/A.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
       "examplesJson": [
         {
-          "input": "Read the input before Plan runs.|||Đọc đầu vào trước khi Plan chạy.",
-          "output": "B/A",
+          "input": "Read the input before Plan runs.|||Trước khi gọi Plan, nhân viên thấy tuyến gốc có thứ tự B/A.",
+          "output": "The result is B/A.|||Kết quả hiển thị là B/A.",
           "explanation": "The sort method rearranges its receiver in place. Here that receiver is the new array, so ordered starts with A and ends with B.|||Hàm sort đổi thứ tự ngay trên mảng nhận lời gọi. Mảng nhận là bản mới nên ordered bắt đầu bằng A và kết thúc bằng B."
         }
       ],
@@ -156,79 +156,84 @@
       ],
       "starterCodeJson": [
         {
-          "name": "src/answer.js",
-          "language": "javascript",
-          "code": "export const answer = '';\n"
-        },
-        {
-          "name": "src/App.jsx",
-          "language": "jsx",
-          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"A/B và A/B vì sort sửa cả hai mảng\",\n  \"b\": \"B/A và A/B vì spread đảo điểm dừng\",\n  \"c\": \"B/A và B/A vì props chặn sắp xếp\",\n  \"d\": \"A/B và B/A\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
         }
       ],
       "solutionCodeJson": [
         {
-          "name": "src/answer.js",
-          "language": "javascript",
-          "code": "export const answer = 'd';\n"
-        },
-        {
-          "name": "src/App.jsx",
-          "language": "jsx",
-          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"A/B và A/B vì sort sửa cả hai mảng\",\n  \"b\": \"B/A và A/B vì spread đảo điểm dừng\",\n  \"c\": \"B/A và B/A vì props chặn sắp xếp\",\n  \"d\": \"A/B và B/A\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d A/B and B/A / A/B và B/A\nq2 a 2, 0, null / 2, 0, null\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start by naming the two references. At the call boundary stops refers to the array that route already holds.</li><li>Inspect the brackets around the spread. They allocate a fresh array and put the two strings into it in their original order.</li><li>The sort method rearranges its receiver in place. Here that receiver is the new array, so ordered starts with A and ends with B.</li><li>Joining with a slash produces a string. The paragraph takes its text from ordered while the second report reads route after the call.</li><li>Check the result against the example. Read the input before Plan runs. The expected result is B/A.</li></ol><pre><code>\nconst route = ['B', 'A'];\nfunction Plan({ stops }) {\n  const ordered = [...stops].sort();\n  return &lt;p&gt;{ordered.join('/')}&lt;/p&gt;;\n}\nconst view = Plan({ stops: route });\nconst original = route.join('/');</code></pre><p>Choosing A/B twice ignores the copy. The hidden review compares both outputs together, so getting the sorted half right is insufficient.</p><p>Use a dedicated sorted copy from the caller when several views share the same ordering. This view needs its own local ordering.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đặt tên cho hai tham chiếu trước. Tại chỗ gọi, stops trỏ vào mảng mà route đang giữ.</li><li>Xem ngoặc vuông quanh dấu trải. Chúng tạo mảng mới rồi đưa hai chuỗi vào theo thứ tự ban đầu.</li><li>Hàm sort đổi thứ tự ngay trên mảng nhận lời gọi. Mảng nhận là bản mới nên ordered bắt đầu bằng A và kết thúc bằng B.</li><li>Nối bằng dấu gạch chéo cho ra chuỗi. Đoạn văn lấy chữ từ ordered còn báo cáo sau đọc route sau khi gọi hàm.</li><li>Đối chiếu kết quả với ví dụ. Đọc đầu vào trước khi Plan chạy. Kết quả cần thấy là B/A.</li></ol><pre><code>\nconst route = ['B', 'A'];\nfunction Plan({ stops }) {\n  const ordered = [...stops].sort();\n  return &lt;p&gt;{ordered.join('/')}&lt;/p&gt;;\n}\nconst view = Plan({ stops: route });\nconst original = route.join('/');</code></pre><p>Chọn A/B hai lần bỏ qua bản sao. Kiểm ẩn đối chiếu cả hai đầu ra nên chỉ đoán đúng phần đã sắp xếp vẫn trượt.</p><p>Nếu nhiều màn hình dùng cùng thứ tự, hãy truyền bản đã sắp xếp từ cha. Màn hình này cần thứ tự riêng.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start by naming the two references. At the call boundary stops refers to the array that route already holds.</li><li>Inspect the brackets around the spread. They allocate a fresh array and put the two strings into it in their original order.</li><li>The sort method rearranges its receiver in place. Here that receiver is the new array, so ordered starts with A and ends with B.</li><li>Joining with a slash produces a string. The paragraph takes its text from ordered while the second report reads route after the call.</li></ol><p>The order of these statements determines the answer.</p><pre><code>\nconst route = ['B', 'A'];\nfunction Plan({ stops }) {\n  const ordered = [...stops].sort();\n  return &lt;p&gt;{ordered.join('/')}&lt;/p&gt;;\n}\nconst view = Plan({ stops: route });\nconst original = route.join('/');</code></pre><p>Choosing A/B twice ignores the copy. </p><p>Use a dedicated sorted copy from the caller when several views share the same ordering. This view needs its own local ordering.</p><p>The first result is A/B and B/A.</p><p>A missing property invokes the default. A supplied zero or null survives destructuring, even when the value is falsy. 2, 0, null</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đặt tên cho hai tham chiếu trước. Tại chỗ gọi, stops trỏ vào mảng mà route đang giữ.</li><li>Xem ngoặc vuông quanh dấu trải. Chúng tạo mảng mới rồi đưa hai chuỗi vào theo thứ tự ban đầu.</li><li>Hàm sort đổi thứ tự ngay trên mảng nhận lời gọi. Mảng nhận là bản mới nên ordered bắt đầu bằng A và kết thúc bằng B.</li><li>Nối bằng dấu gạch chéo cho ra chuỗi. Đoạn văn lấy chữ từ ordered còn báo cáo sau đọc route sau khi gọi hàm.</li></ol><p>Thứ tự thực hiện các câu lệnh sau quyết định kết quả.</p><pre><code>\nconst route = ['B', 'A'];\nfunction Plan({ stops }) {\n  const ordered = [...stops].sort();\n  return &lt;p&gt;{ordered.join('/')}&lt;/p&gt;;\n}\nconst view = Plan({ stops: route });\nconst original = route.join('/');</code></pre><p>Chọn A/B hai lần bỏ qua bản sao. </p><p>Nếu nhiều màn hình dùng cùng thứ tự, hãy truyền bản đã sắp xếp từ cha. Màn hình này cần thứ tự riêng.</p><p>Kết quả của câu đầu là A/B và B/A.</p><p>Giá trị mặc định chỉ áp dụng khi thiếu thuộc tính hoặc nhận undefined. Người gọi truyền số 0 hay null thì hàm vẫn giữ nguyên giá trị đó. 2, 0, null</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
-        "loai": "react",
-        "renderTu": "src/App.jsx",
-        "kiem": [
+        "loai": "choice",
+        "cauHoi": [
           {
-            "kiem": "text",
-            "selector": "p",
-            "giaTri": "Chọn d",
-            "truoc": [],
-            "moTa": {
-              "en": "Text p Chọn d",
-              "vi": "Chữ p Chọn d"
-            }
-          },
-          {
-            "kiem": "text",
-            "selector": "button",
-            "giaTri": "Xem lựa chọn",
-            "truoc": [],
-            "moTa": {
-              "en": "Text button Xem lựa chọn",
-              "vi": "Chữ button Xem lựa chọn"
-            }
-          },
-          {
-            "kiem": "text",
-            "selector": "output",
-            "giaTri": "A/B và B/A",
-            "truoc": [
+            "ma": "q1",
+            "de": "<pre><code>\nconst route = ['B', 'A'];\nfunction Plan({ stops }) {\n  const ordered = [...stops].sort();\n  return &lt;p&gt;{ordered.join('/')}&lt;/p&gt;;\n}\nconst view = Plan({ stops: route });\nconst original = route.join('/');</code></pre><p>Which pair appears in view and original? / Cặp nào xuất hiện trong view và original?</p>",
+            "luaChon": [
               {
-                "hanhDong": "click",
-                "selector": "button"
+                "ma": "a",
+                "noiDung": "B/A and B/A because props block sorting / B/A và B/A vì props chặn sắp xếp"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A/B and A/B because sort changes both arrays / A/B và A/B vì sort sửa cả hai mảng"
+              },
+              {
+                "ma": "c",
+                "noiDung": "B/A and A/B because spread reverses stops / B/A và A/B vì spread đảo điểm dừng"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A/B and B/A / A/B và B/A"
               }
             ],
-            "an": true,
-            "moTa": {
-              "en": "Click button → Text output A/B và B/A",
-              "vi": "Bấm button → Chữ output A/B và B/A"
-            }
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The sort method rearranges its receiver in place. Here that receiver is the new array, so ordered starts with A and ends with B. / Hàm sort đổi thứ tự ngay trên mảng nhận lời gọi. Mảng nhận là bản mới nên ordered bắt đầu bằng A và kết thúc bằng B.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>function floor({ level = 2 }) { return level; }\n[floor({}), floor({level: 0}), floor({level: null})].map(String).join(', ')</code></pre><p>Which values reach the label? / Nhãn nhận ba giá trị nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "2, 0, null / 2, 0, null"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2, 0, 2 / 2, 0, 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "2, 2, 2 / 2, 2, 2"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined, 0, null / undefined, 0, null"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A missing property invokes the default. A supplied zero or null survives destructuring, even when the value is falsy. / Giá trị mặc định chỉ áp dụng khi thiếu thuộc tính hoặc nhận undefined. Người gọi truyền số 0 hay null thì hàm vẫn giữ nguyên giá trị đó.</p>"
           }
         ]
       },
-      "gradeKind": "react",
+      "gradeKind": "choice",
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Choosing A/B twice ignores the copy. The hidden review compares both outputs together, so getting the sorted half right is insufficient.|||Chọn A/B hai lần bỏ qua bản sao. Kiểm ẩn đối chiếu cả hai đầu ra nên chỉ đoán đúng phần đã sắp xếp vẫn trượt."
+          "loi": "Choosing A/B twice ignores the copy. The hidden review compares both outputs together, so getting the sorted half right is insufficient.|||Chọn A/B hai lần bỏ qua bản sao. Ca kiểm ẩn đối chiếu cả hai đầu ra nên chỉ đoán đúng phần đã sắp xếp vẫn trượt."
         },
         {
           "loi": "Joining with a slash produces a string. The paragraph takes its text from ordered while the second report reads route after the call.|||Nối bằng dấu gạch chéo cho ra chuỗi. Đoạn văn lấy chữ từ ordered còn báo cáo sau đọc route sau khi gọi hàm."
@@ -236,10 +241,10 @@
       ]
     },
     {
-      "title": "Evidence in the margin",
+      "title": "Inspection cards with optional children",
       "language": "javascript",
       "difficulty": "MEDIUM",
-      "estimatedMinutes": 15,
+      "estimatedMinutes": 9,
       "points": 20,
       "concepts": [
         "React",
@@ -255,15 +260,15 @@
         "props",
         "jsx"
       ],
-      "problemHtml": "<p><b>Evidence in the margin</b> · Component contract</p><h4>Situation</h4>\n<p>An inspector records different kinds of evidence. The link to the heat log disappears when the report uses a common frame.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Evidence receives a title string and optional JSX content between its tags.</li><li>Show the title as h2 and insert the content directly below it in article. Leave an empty frame with just the heading.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the heat record. → <b>Nhiệt, Nhật ký</b></p>\n<h4>Notes</h4>\n<p>Preserve the original element type and link target. Do not add a wrapper around the content.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Evidence receives a title string and optional JSX content between its tags.</li>\n  <li>Show the title as h2 and insert the content directly below it in article. Leave an empty frame with just the heading.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Chứng cứ bên lề</b> · Hợp đồng component</p><h4>Tình huống</h4>\n<p>Kiểm định viên ghi nhiều loại chứng cứ. Liên kết tới nhật ký nhiệt biến mất khi báo cáo dùng khung chung.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Evidence nhận title dạng chuỗi và nội dung JSX tùy chọn giữa hai thẻ.</li><li>Hiện title trong h2 và đặt nội dung ngay dưới nó trong article. Khung trống chỉ có tiêu đề.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc mục nhiệt. → <b>Nhiệt, Nhật ký</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ loại phần tử và đích liên kết gốc. Không bọc thêm quanh nội dung.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Evidence nhận title dạng chuỗi và nội dung JSX tùy chọn giữa hai thẻ.</li>\n  <li>Hiện title trong h2 và đặt nội dung ngay dưới nó trong article. Khung trống chỉ có tiêu đề.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Read the heat record.|||Đọc mục nhiệt.",
-      "outputSpec": "Nhiệt, Nhật ký",
+      "problemHtml": "<p><b>Inspection cards with optional children</b> · Component contract</p><h4>Situation</h4>\n<p>An inspector records different kinds of evidence. The link to the heat log disappears when the report uses a common frame.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Evidence receives a title string and optional JSX content between its tags.</li><li>Show the title as h2 and insert the content directly below it in article. Leave an empty frame with just the heading.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the heat record. The result is Nhiệt, Nhật ký.</p>\n<h4>Notes</h4>\n<p>Preserve the original element type and link target. Do not add a wrapper around the content.</p>",
+      "problemHtmlVi": "<p><b>Phiếu kiểm tra có nội dung con tùy chọn</b> · Hợp đồng component</p><h4>Tình huống</h4>\n<p>Kiểm định viên ghi nhiều loại chứng cứ. Liên kết tới nhật ký nhiệt biến mất khi báo cáo dùng khung chung.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Evidence nhận title dạng chuỗi và nội dung JSX tùy chọn giữa hai thẻ.</li><li>Hiện title trong h2 và đặt nội dung ngay dưới nó trong article. Khung trống chỉ có tiêu đề.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi kiểm tra mục “Nhiệt”, nhân viên thấy liên kết “Nhật ký” ngay dưới tiêu đề. Kết quả hiển thị là Nhiệt, Nhật ký.</p>\n<h4>Lưu ý</h4>\n<p>Giữ loại phần tử và đích liên kết gốc. Không bọc thêm quanh nội dung.</p>",
+      "inputSpec": "Read the heat record.|||Khi kiểm tra mục “Nhiệt”, nhân viên thấy liên kết “Nhật ký” ngay dưới tiêu đề.",
+      "outputSpec": "The result is Nhiệt, Nhật ký.|||Kết quả hiển thị là Nhiệt, Nhật ký.",
       "constraints": "Preserve the original element type and link target. Do not add a wrapper around the content.|||Giữ loại phần tử và đích liên kết gốc. Không bọc thêm quanh nội dung.",
       "examplesJson": [
         {
-          "input": "Read the heat record.|||Đọc mục nhiệt.",
-          "output": "Nhiệt, Nhật ký",
+          "input": "Read the heat record.|||Khi kiểm tra mục “Nhiệt”, nhân viên thấy liên kết “Nhật ký” ngay dưới tiêu đề.",
+          "output": "The result is Nhiệt, Nhật ký.|||Kết quả hiển thị là Nhiệt, Nhật ký.",
           "explanation": "Place the value after the heading inside each article. JSX preserves the link and its destination when it inserts that element.|||Đặt giá trị sau tiêu đề trong từng article. JSX giữ liên kết và đích của nó khi chèn phần tử."
         }
       ],
@@ -285,8 +290,8 @@
           "code": "import React from 'react';\nfunction Evidence({ title, children }) {\n  return <article>\n    <h2>{title}</h2>\n    {children}\n  </article>;\n}\n\nexport default function App() {\n  return <main>\n    <Evidence title=\"Độ ẩm\"><p>Đã đo</p></Evidence>\n    <Evidence title=\"Nhiệt\"><a href=\"#log\">Nhật ký</a></Evidence>\n    <Evidence title=\"Ánh sáng\" />\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Compare the three Evidence calls. The title always arrives as a string, while the body can be a paragraph, a link or empty.</li><li>React passes nested content through children. The parent already chose the correct element for each inspection record. Neither caller needs to send an HTML string.</li><li>Place the value after the heading inside each article. JSX preserves the link and its destination when it inserts that element.</li><li>With no nested element the value is undefined. React leaves just the heading, so readers see no blank text or extra paragraph.</li><li>Check the result against the example. Read the heat record. The expected result is Nhiệt, Nhật ký.</li></ol><pre><code>{children}</code></pre><p>Wrapping everything in p creates a nested paragraph for humidity. The direct child check also misses the heat link behind that wrapper.</p><p>Pass a plain description prop when each record always has one paragraph. Children allow this caller to supply a navigable link too.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>So ba lời gọi Evidence. Tiêu đề luôn là chuỗi, còn phần thân có thể là đoạn văn, liên kết hoặc trống.</li><li>React chuyển nội dung lồng qua children. Cha đã chọn phần tử đúng cho mỗi mục kiểm tra.</li><li>Đặt giá trị sau tiêu đề trong từng article. JSX giữ liên kết và đích của nó khi chèn phần tử.</li><li>Khi thiếu phần tử lồng, giá trị là undefined. React chỉ giữ tiêu đề nên người đọc không thấy chữ thừa hoặc đoạn trống.</li><li>Đối chiếu kết quả với ví dụ. Đọc mục nhiệt. Kết quả cần thấy là Nhiệt, Nhật ký.</li></ol><pre><code>{children}</code></pre><p>Bọc mọi thứ trong p tạo đoạn văn lồng ở mục độ ẩm. Kiểm con trực tiếp cũng bỏ lỡ liên kết nhiệt nằm sau lớp bọc.</p><p>Truyền prop mô tả dạng chuỗi khi mỗi mục luôn có một đoạn văn. Children cho phép bên gọi cung cấp cả liên kết điều hướng.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Compare the three Evidence calls. The title always arrives as a string, while the body can be a paragraph, a link or empty.</li><li>React passes nested content through children. The parent already chose the correct element for each inspection record. Neither caller needs to send an HTML string.</li><li>Place the value after the heading inside each article. JSX preserves the link and its destination when it inserts that element.</li><li>With no nested element the value is undefined. React leaves just the heading, so readers see no blank text or extra paragraph. The empty frame should still identify the inspection even if the inspector has no evidence yet.</li></ol><p>The change belongs at this point in the component.</p><pre><code>{children}</code></pre><p>Wrapping everything in p creates a nested paragraph for humidity. The direct child check also misses the heat link behind that wrapper.</p><p>Pass a plain description prop when each record always has one paragraph. Children allow this caller to supply a navigable link too.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>So ba lời gọi Evidence. Tiêu đề luôn là chuỗi, còn phần thân có thể là đoạn văn, liên kết hoặc trống.</li><li>React chuyển nội dung lồng qua children. Cha đã chọn phần tử đúng cho mỗi mục kiểm tra.</li><li>Đặt giá trị sau tiêu đề trong từng article. JSX giữ liên kết và đích của nó khi chèn phần tử.</li><li>Khi thiếu phần tử lồng, giá trị là undefined. React chỉ giữ tiêu đề nên người đọc không thấy chữ thừa hoặc đoạn trống. Dù kiểm định viên chưa có chứng cứ, người đọc vẫn cần biết phiếu đang nói về mục kiểm tra nào.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>{children}</code></pre><p>Bọc mọi thứ trong p tạo đoạn văn lồng ở mục độ ẩm. Ca kiểm phần tử con trực tiếp cũng bỏ lỡ liên kết nhiệt nằm sau lớp bọc.</p><p>Truyền prop mô tả dạng chuỗi khi mỗi mục luôn có một đoạn văn. Children cho phép bên gọi cung cấp cả liên kết điều hướng.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -345,19 +350,19 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Wrapping everything in p creates a nested paragraph for humidity. The direct child check also misses the heat link behind that wrapper.|||Bọc mọi thứ trong p tạo đoạn văn lồng ở mục độ ẩm. Kiểm con trực tiếp cũng bỏ lỡ liên kết nhiệt nằm sau lớp bọc."
+          "loi": "Wrapping everything in p creates a nested paragraph for humidity. The direct child check also misses the heat link behind that wrapper.|||Bọc mọi thứ trong p tạo đoạn văn lồng ở mục độ ẩm. Ca kiểm phần tử con trực tiếp cũng bỏ lỡ liên kết nhiệt nằm sau lớp bọc."
         },
         {
-          "loi": "With no nested element the value is undefined. React leaves just the heading, so readers see no blank text or extra paragraph.|||Khi thiếu phần tử lồng, giá trị là undefined. React chỉ giữ tiêu đề nên người đọc không thấy chữ thừa hoặc đoạn trống."
+          "loi": "With no nested element the value is undefined. React leaves just the heading, so readers see no blank text or extra paragraph. The empty frame should still identify the inspection even if the inspector has no evidence yet.|||Khi thiếu phần tử lồng, giá trị là undefined. React chỉ giữ tiêu đề nên người đọc không thấy chữ thừa hoặc đoạn trống. Dù kiểm định viên chưa có chứng cứ, người đọc vẫn cần biết phiếu đang nói về mục kiểm tra nào."
         }
       ]
     },
     {
-      "title": "A receipt with two readers",
+      "title": "Formatting two amounts on a receipt",
       "language": "javascript",
-      "difficulty": "MEDIUM",
-      "estimatedMinutes": 22,
-      "points": 20,
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
       "concepts": [
         "React",
         "Refactoring",
@@ -372,20 +377,20 @@
         "composition",
         "jsx"
       ],
-      "problemHtml": "<p><b>A receipt with two readers</b> · Refactoring</p><h4>Situation</h4>\n<p>A cashier changed the currency format for deposits. The balance line still uses a separate copy of the formatting rule.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep both paragraphs and their current values. Use Amount for both numbers.</li><li>Pass whole cents. Show exactly two decimal digits and EUR inside strong.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the balance of 1200 cents. → <b>Còn lại 12.00 EUR</b></p>\n<h4>Notes</h4>\n<p>Keep the existing Amount contract. The two amounts come from different variables.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep both paragraphs and their current values. Use Amount for both numbers.</li>\n  <li>Pass whole cents. Show exactly two decimal digits and EUR inside strong.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Phiếu cho hai người đọc</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Thu ngân đổi cách in tiền cọc. Dòng số dư vẫn dùng bản riêng của quy tắc định dạng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ hai đoạn văn và giá trị hiện tại. Dùng Amount cho cả hai số.</li><li>Truyền số xu nguyên. Hiện đúng hai chữ số thập phân và EUR trong strong.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc số dư 1200 xu. → <b>Còn lại 12.00 EUR</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ hợp đồng Amount sẵn có. Hai khoản tiền đến từ hai biến khác nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ hai đoạn văn và giá trị hiện tại. Dùng Amount cho cả hai số.</li>\n  <li>Truyền số xu nguyên. Hiện đúng hai chữ số thập phân và EUR trong strong.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Read the balance of 1200 cents.|||Đọc số dư 1200 xu.",
-      "outputSpec": "Còn lại 12.00 EUR",
+      "problemHtml": "<p><b>Formatting two amounts on a receipt</b> · Refactoring</p><h4>Situation</h4>\n<p>A cashier changed the currency format for deposits. The balance line still uses a separate copy of the formatting rule.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep both paragraphs and their current values. Use Amount for both numbers.</li><li>Pass whole cents. Show exactly two decimal digits and EUR inside strong.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the balance of 1200 cents. The result is Còn lại 12.00 EUR.</p>\n<h4>Notes</h4>\n<p>Keep the existing Amount contract. The two amounts come from different variables.</p>",
+      "problemHtmlVi": "<p><b>Định dạng hai khoản tiền trên biên lai</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Thu ngân đổi cách in tiền cọc. Dòng số dư vẫn dùng bản riêng của quy tắc định dạng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ hai đoạn văn và giá trị hiện tại. Dùng Amount cho cả hai số.</li><li>Truyền số xu nguyên. Hiện đúng hai chữ số thập phân và EUR trong strong.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Thu ngân nhập số dư 1200 xu. Biên lai hiện “Còn lại 12.00 EUR”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ hợp đồng Amount sẵn có. Hai khoản tiền đến từ hai biến khác nhau.</p>",
+      "inputSpec": "Read the balance of 1200 cents.|||Thu ngân nhập số dư 1200 xu.",
+      "outputSpec": "The result is Còn lại 12.00 EUR.|||Biên lai hiện “Còn lại 12.00 EUR”.",
       "constraints": "Keep the existing Amount contract. The two amounts come from different variables.|||Giữ hợp đồng Amount sẵn có. Hai khoản tiền đến từ hai biến khác nhau.",
       "examplesJson": [
         {
-          "input": "Read the balance of 1200 cents.|||Đọc số dư 1200 xu.",
-          "output": "Còn lại 12.00 EUR",
+          "input": "Read the balance of 1200 cents.|||Thu ngân nhập số dư 1200 xu.",
+          "output": "The result is Còn lại 12.00 EUR.|||Biên lai hiện “Còn lại 12.00 EUR”.",
           "explanation": "Give Amount the raw balance. Converting in the caller as well would divide the amount twice and misstate what the customer owes.|||Đưa số dư gốc cho Amount. Đổi đơn vị cả ở bên gọi sẽ chia hai lần và làm sai khoản khách phải trả."
         }
       ],
       "hintsJson": [
-        "Trace the numbers from their declarations. The deposit represents seventy-five cents and the balance represents twelve euros in the same unit.|||Lần hai số từ khai báo. Tiền cọc là bảy mươi lăm xu, số dư là mười hai euro tính theo cùng đơn vị.",
+        "Trace the numbers from their declarations. The deposit represents seventy-five cents and the balance represents twelve euros in the same unit.|||Theo dõi hai số từ khai báo. Tiền cọc là bảy mươi lăm xu, số dư là mười hai euro tính theo cùng đơn vị.",
         "Read the existing formatter. Dividing by one hundred converts cents to euros, then toFixed supplies trailing zeros for whole amounts.|||Đọc hàm định dạng sẵn có. Chia cho một trăm đổi xu sang euro, rồi toFixed thêm số không cuối cho khoản tiền nguyên."
       ],
       "starterCodeJson": [
@@ -402,8 +407,8 @@
           "code": "import React from 'react';\nfunction Amount({ cents }) {\n  return <strong>{(cents / 100).toFixed(2)} EUR</strong>;\n}\n\nexport default function App() {\n  const deposit = 75;\n  const balance = 1200;\n  return <main>\n    <p>Cọc <Amount cents={deposit} /></p>\n    <p>Còn lại <Amount cents={balance} /></p>\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Trace the numbers from their declarations. The deposit represents seventy-five cents and the balance represents twelve euros in the same unit.</li><li>Read the existing formatter. Dividing by one hundred converts cents to euros, then toFixed supplies trailing zeros for whole amounts.</li><li>Give Amount the raw balance. Converting in the caller as well would divide the amount twice and misstate what the customer owes.</li><li>Compare the two paragraphs in order. Each reader should see the right label next to a value formatted by the same component.</li><li>Check the result against the example. Read the balance of 1200 cents. The expected result is Còn lại 12.00 EUR.</li></ol><pre><code>&lt;Amount cents={balance} /&gt;</code></pre><p>Copying the deposit call verbatim displays 0.75 twice. The hidden ordered check catches the repeated value and the source check rejects inline formatting.</p><p>Use a plain formatting function for an export to a text file. Amount is useful here because both views also need strong emphasis.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Lần hai số từ khai báo. Tiền cọc là bảy mươi lăm xu, số dư là mười hai euro tính theo cùng đơn vị.</li><li>Đọc hàm định dạng sẵn có. Chia cho một trăm đổi xu sang euro, rồi toFixed thêm số không cuối cho khoản tiền nguyên.</li><li>Đưa số dư gốc cho Amount. Đổi đơn vị cả ở bên gọi sẽ chia hai lần và làm sai khoản khách phải trả.</li><li>So hai đoạn văn theo thứ tự. Mỗi người đọc cần thấy nhãn đúng cạnh giá trị được cùng một component định dạng.</li><li>Đối chiếu kết quả với ví dụ. Đọc số dư 1200 xu. Kết quả cần thấy là Còn lại 12.00 EUR.</li></ol><pre><code>&lt;Amount cents={balance} /&gt;</code></pre><p>Chép nguyên lời gọi tiền cọc sẽ hiện 0.75 hai lần. Kiểm ẩn thứ tự bắt giá trị lặp và kiểm mã bắt cách định dạng trực tiếp.</p><p>Dùng hàm định dạng thuần khi xuất tệp văn bản. Amount hợp ở đây vì cả hai vị trí còn cần chữ nhấn mạnh.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Trace the numbers from their declarations. The deposit represents seventy-five cents and the balance represents twelve euros in the same unit.</li><li>Read the existing formatter. Dividing by one hundred converts cents to euros, then toFixed supplies trailing zeros for whole amounts.</li><li>Give Amount the raw balance. Converting in the caller as well would divide the amount twice and misstate what the customer owes.</li><li>Compare the two paragraphs in order. Each reader should see the right label next to a value formatted by the same component. The receipt uses one currency throughout, so both readers can compare the numbers directly.</li></ol><p>The change belongs at this point in the component.</p><pre><code>&lt;Amount cents={balance} /&gt;</code></pre><p>Copying the deposit call verbatim displays 0.75 twice. The hidden ordered check catches the repeated value and the source check rejects inline formatting.</p><p>Use a plain formatting function for an export to a text file. Amount is useful here because both views also need strong emphasis.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Theo dõi hai số từ khai báo. Tiền cọc là bảy mươi lăm xu, số dư là mười hai euro tính theo cùng đơn vị.</li><li>Đọc hàm định dạng sẵn có. Chia cho một trăm đổi xu sang euro, rồi toFixed thêm số không cuối cho khoản tiền nguyên.</li><li>Đưa số dư gốc cho Amount. Đổi đơn vị cả ở bên gọi sẽ chia hai lần và làm sai khoản khách phải trả.</li><li>So hai đoạn văn theo thứ tự. Mỗi người đọc cần thấy nhãn đúng cạnh giá trị được cùng một component định dạng. Hai khoản trên biên lai cùng đơn vị tiền tệ nên người đọc có thể so sánh trực tiếp.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>&lt;Amount cents={balance} /&gt;</code></pre><p>Chép nguyên lời gọi tiền cọc sẽ hiện 0.75 hai lần. Ca kiểm ẩn thứ tự bắt giá trị lặp và kiểm mã bắt cách định dạng trực tiếp.</p><p>Dùng hàm định dạng thuần khi xuất tệp văn bản. Amount hợp ở đây vì cả hai vị trí còn cần chữ nhấn mạnh.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -451,19 +456,19 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Copying the deposit call verbatim displays 0.75 twice. The hidden ordered check catches the repeated value and the source check rejects inline formatting.|||Chép nguyên lời gọi tiền cọc sẽ hiện 0.75 hai lần. Kiểm ẩn thứ tự bắt giá trị lặp và kiểm mã bắt cách định dạng trực tiếp."
+          "loi": "Copying the deposit call verbatim displays 0.75 twice. The hidden ordered check catches the repeated value and the source check rejects inline formatting.|||Chép nguyên lời gọi tiền cọc sẽ hiện 0.75 hai lần. Ca kiểm ẩn thứ tự bắt giá trị lặp và kiểm mã bắt cách định dạng trực tiếp."
         },
         {
-          "loi": "Compare the two paragraphs in order. Each reader should see the right label next to a value formatted by the same component.|||So hai đoạn văn theo thứ tự. Mỗi người đọc cần thấy nhãn đúng cạnh giá trị được cùng một component định dạng."
+          "loi": "Compare the two paragraphs in order. Each reader should see the right label next to a value formatted by the same component. The receipt uses one currency throughout, so both readers can compare the numbers directly.|||So hai đoạn văn theo thứ tự. Mỗi người đọc cần thấy nhãn đúng cạnh giá trị được cùng một component định dạng. Hai khoản trên biên lai cùng đơn vị tiền tệ nên người đọc có thể so sánh trực tiếp."
         }
       ]
     },
     {
-      "title": "The missing altitude",
+      "title": "Missing and zero altitude readings",
       "language": "javascript",
-      "difficulty": "HARD",
-      "estimatedMinutes": 30,
-      "points": 30,
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
       "concepts": [
         "React",
         "Interview",
@@ -478,15 +483,15 @@
         "interview",
         "jsx"
       ],
-      "problemHtml": "<p><b>The missing altitude</b> · Interview</p><h4>Situation</h4>\n<p>An interviewer gives you a sensor panel. A missing reading must be distinguishable from a station at sea level.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First render numeric meters with a space and m, including zero.</li><li>Now accept null or an absent prop. In either case show Chưa đo in the same paragraph.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the sea level station. → <b>0 m</b></p>\n<h4>Notes</h4>\n<p>The service sends numbers or missing values. Keep all four calls.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>First render numeric meters with a space and m, including zero.</li>\n  <li>Now accept null or an absent prop. In either case show Chưa đo in the same paragraph.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Độ cao bỏ ngỏ</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Người phỏng vấn đưa bảng cảm biến. Cần phân biệt số đo bị thiếu với trạm ngang mực nước biển.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước một hiện số meters, dấu cách và m, kể cả số không.</li><li>Bước hai nhận null hoặc thiếu prop. Cả hai trường hợp hiện Chưa đo trong cùng đoạn văn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc trạm ngang mực nước biển. → <b>0 m</b></p>\n<h4>Lưu ý</h4>\n<p>Dịch vụ gửi số hoặc giá trị thiếu. Giữ cả bốn lời gọi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bước một hiện số meters, dấu cách và m, kể cả số không.</li>\n  <li>Bước hai nhận null hoặc thiếu prop. Cả hai trường hợp hiện Chưa đo trong cùng đoạn văn.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Read the sea level station.|||Đọc trạm ngang mực nước biển.",
-      "outputSpec": "0 m",
+      "problemHtml": "<p><b>Missing and zero altitude readings</b> · Interview</p><h4>Situation</h4>\n<p>An interviewer gives you a sensor panel. A missing reading must be distinguishable from a station at sea level.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First render numeric meters with a space and m, including zero.</li><li>Now accept null or an absent prop. In either case show Chưa đo in the same paragraph.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the sea level station. The result is 0 m.</p>\n<h4>Notes</h4>\n<p>The service sends numbers or missing values. Keep all four calls.</p>",
+      "problemHtmlVi": "<p><b>Số đo độ cao bị thiếu và bằng không</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Người phỏng vấn đưa bảng cảm biến. Cần phân biệt số đo bị thiếu với trạm ngang mực nước biển.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước một hiện số meters, dấu cách và m, kể cả số không.</li><li>Bước hai nhận null hoặc thiếu prop. Cả hai trường hợp hiện Chưa đo trong cùng đoạn văn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi xem trạm ngang mực nước biển, kỹ thuật viên thấy “0 m”. Kết quả hiển thị là 0 m.</p>\n<h4>Lưu ý</h4>\n<p>Dịch vụ gửi số hoặc giá trị thiếu. Giữ cả bốn lời gọi.</p>",
+      "inputSpec": "Read the sea level station.|||Khi xem trạm ngang mực nước biển, kỹ thuật viên thấy “0 m”.",
+      "outputSpec": "The result is 0 m.|||Kết quả hiển thị là 0 m.",
       "constraints": "The service sends numbers or missing values. Keep all four calls.|||Dịch vụ gửi số hoặc giá trị thiếu. Giữ cả bốn lời gọi.",
       "examplesJson": [
         {
-          "input": "Read the sea level station.|||Đọc trạm ngang mực nước biển.",
-          "output": "0 m",
+          "input": "Read the sea level station.|||Khi xem trạm ngang mực nước biển, kỹ thuật viên thấy “0 m”.",
+          "output": "The result is 0 m.|||Kết quả hiển thị là 0 m.",
           "explanation": "An omitted prop becomes undefined. The explicit null arrives unchanged. The comparison with null covers both missing cases under this contract.|||Prop bị bỏ qua trở thành undefined. Null truyền rõ thì giữ nguyên. Phép so với null bao quát cả hai trường hợp thiếu trong hợp đồng này."
         }
       ],
@@ -508,8 +513,8 @@
           "code": "import React from 'react';\nfunction Altitude({ meters }) {\n  return <p>{meters == null ? 'Chưa đo' : meters + ' m'}</p>;\n}\nexport default function App() {\n  return <main>\n    <Altitude meters={15} />\n    <Altitude meters={0} />\n    <Altitude meters={null} />\n    <Altitude />\n  </main>;\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Separate the two questions. First decide whether the service sent a reading. Only then choose how to format the numeric value.</li><li>Zero belongs to the measured branch. It says the station is level with the sea, so it carries useful information.</li><li>An omitted prop becomes undefined. The explicit null arrives unchanged. The comparison with null covers both missing cases under this contract.</li><li>Keep the paragraph in both branches. A reader following a list of stations can then still count every station without a reading.</li><li>Check the result against the example. Read the sea level station. The expected result is 0 m.</li></ol><pre><code>meters == null ? 'Chưa đo' : meters + ' m'</code></pre><p>Testing truthiness hides a valid zero. The hidden check for the second paragraph catches this even when both missing readings look correct.</p><p>Use two strict comparisons when a team bans loose equality. They make the permitted missing values explicit for the next reader.</p><h4>Sample answer</h4><p>I would first ask what zero means. At sea level the sensor has a perfectly valid reading, so I want the number and its unit to stay visible. In the first version I can simply put the value into a paragraph. I would handle an absent property and an explicit null together. I would keep the same paragraph for the missing message so the layout stays stable. My test would put a positive number, a zero and both missing cases beside each other. That comparison catches a common shortcut where the zero vanishes. I would also confirm with the backend team how they represent a failed sensor before adding a separate error message.</p><ol><li>What about negative readings? Preserve the sign.</li><li>Why keep the unit? Readers need the scale.</li><li>When would you add a status prop? When a failed sensor needs its own message.</li></ol>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tách hai câu hỏi. Trước hết xác định dịch vụ đã gửi số đo chưa. Sau đó mới chọn cách in giá trị số.</li><li>Số không thuộc nhánh đã đo. Nó cho biết trạm ngang mực nước biển nên vẫn mang thông tin.</li><li>Prop bị bỏ qua trở thành undefined. Null truyền rõ thì giữ nguyên. Phép so với null bao quát cả hai trường hợp thiếu trong hợp đồng này.</li><li>Giữ đoạn văn ở cả hai nhánh. Người đọc danh sách trạm vẫn đếm được mọi trạm chưa có số đo.</li><li>Đối chiếu kết quả với ví dụ. Đọc trạm ngang mực nước biển. Kết quả cần thấy là 0 m.</li></ol><pre><code>meters == null ? 'Chưa đo' : meters + ' m'</code></pre><p>Kiểm đúng sai theo giá trị làm mất số không hợp lệ. Kiểm ẩn đoạn thứ hai bắt lỗi dù hai số đo thiếu đều hiện đúng.</p><p>Dùng hai phép so sánh nghiêm ngặt nếu nhóm cấm so sánh lỏng. Chúng nêu rõ các giá trị thiếu được phép cho người đọc sau.</p><h4>Trả lời mẫu</h4><p>Em sẽ hỏi trước số không có ý nghĩa gì. Ở mực nước biển, cảm biến vẫn cho một số đo hợp lệ nên em muốn giữ cả số và đơn vị trên màn hình. Bước đầu em chỉ cần đặt giá trị vào đoạn văn. Yêu cầu sau thêm hai cách báo chưa có số đo. Em xử lý chung trường hợp thiếu thuộc tính và trường hợp nhận null rõ ràng. Em sẽ thử đặt số dương, số không và hai trường hợp thiếu cạnh nhau. </p><ol><li>Số âm thì sao? Giữ dấu âm.</li><li>Vì sao giữ đơn vị? Người đọc cần biết thang đo.</li><li>Khi nào thêm prop trạng thái? Khi cảm biến hỏng cần thông báo riêng.</li></ol>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Separate the two questions. First decide whether the service sent a reading. Only then choose how to format the numeric value.</li><li>Zero belongs to the measured branch. It says the station is level with the sea, so it carries useful information.</li><li>An omitted prop becomes undefined. The explicit null arrives unchanged. The comparison with null covers both missing cases under this contract.</li><li>Keep the paragraph in both branches. A reader following a list of stations can then still count every station without a reading. The sensor contract also allows negative readings below sea level.</li></ol><p>The change belongs at this point in the component.</p><pre><code>meters == null ? 'Chưa đo' : meters + ' m'</code></pre><p>Testing truthiness hides a valid zero. The hidden check for the second paragraph catches this even when both missing readings look correct.</p><p>Use two strict comparisons when a team bans loose equality. They make the permitted missing values explicit for the next reader.</p><h4>Sample answer</h4><p>I would first ask what zero means. At sea level the sensor has a perfectly valid reading, so I want the number and its unit to stay visible. In the first version I can simply put the value into a paragraph. I would handle an absent property and an explicit null together. I would keep the same paragraph for the missing message so the layout stays stable. My test would put a positive number, a zero and both missing cases beside each other. That comparison catches a common shortcut where the zero vanishes. I would also confirm with the backend team how they represent a failed sensor before adding a separate error message.</p><ol><li>What about negative readings? Preserve the sign.</li><li>Why keep the unit? Readers need the scale.</li><li>When would you add a status prop? When a failed sensor needs its own message.</li></ol>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tách hai câu hỏi. Trước hết xác định dịch vụ đã gửi số đo chưa. Sau đó mới chọn cách in giá trị số.</li><li>Số không thuộc nhánh đã đo. Nó cho biết trạm ngang mực nước biển nên vẫn mang thông tin.</li><li>Prop bị bỏ qua trở thành undefined. Null truyền rõ thì giữ nguyên. Phép so với null bao quát cả hai trường hợp thiếu trong hợp đồng này.</li><li>Giữ đoạn văn ở cả hai nhánh. Người đọc danh sách trạm vẫn đếm được mọi trạm chưa có số đo. Hợp đồng cảm biến cũng cho phép số âm khi trạm nằm dưới mực nước biển.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>meters == null ? 'Chưa đo' : meters + ' m'</code></pre><p>Kiểm đúng sai theo giá trị làm mất số không hợp lệ. Ca kiểm ẩn đoạn thứ hai bắt lỗi dù hai số đo thiếu đều hiện đúng.</p><p>Dùng hai phép so sánh nghiêm ngặt nếu nhóm cấm so sánh lỏng. Chúng nêu rõ các giá trị thiếu được phép cho người đọc sau.</p><h4>Trả lời mẫu</h4><p>Em sẽ hỏi trước số không có ý nghĩa gì. Ở mực nước biển, cảm biến vẫn cho một số đo hợp lệ nên em muốn giữ cả số và đơn vị trên màn hình. Bước đầu em chỉ cần đặt giá trị vào đoạn văn. Yêu cầu sau thêm hai cách báo chưa có số đo. Em xử lý chung trường hợp thiếu thuộc tính và trường hợp nhận null rõ ràng. Em sẽ thử đặt số dương, số không và hai trường hợp thiếu cạnh nhau. </p><ol><li>Số âm thì sao? Giữ dấu âm.</li><li>Vì sao giữ đơn vị? Người đọc cần biết thang đo.</li><li>Khi nào thêm prop trạng thái? Khi cảm biến hỏng cần thông báo riêng.</li></ol>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -558,10 +563,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Testing truthiness hides a valid zero. The hidden check for the second paragraph catches this even when both missing readings look correct.|||Kiểm đúng sai theo giá trị làm mất số không hợp lệ. Kiểm ẩn đoạn thứ hai bắt lỗi dù hai số đo thiếu đều hiện đúng."
+          "loi": "Testing truthiness hides a valid zero. The hidden check for the second paragraph catches this even when both missing readings look correct.|||Kiểm đúng sai theo giá trị làm mất số không hợp lệ. Ca kiểm ẩn đoạn thứ hai bắt lỗi dù hai số đo thiếu đều hiện đúng."
         },
         {
-          "loi": "Keep the paragraph in both branches. A reader following a list of stations can then still count every station without a reading.|||Giữ đoạn văn ở cả hai nhánh. Người đọc danh sách trạm vẫn đếm được mọi trạm chưa có số đo."
+          "loi": "Keep the paragraph in both branches. A reader following a list of stations can then still count every station without a reading. The sensor contract also allows negative readings below sea level.|||Giữ đoạn văn ở cả hai nhánh. Người đọc danh sách trạm vẫn đếm được mọi trạm chưa có số đo. Hợp đồng cảm biến cũng cho phép số âm khi trạm nằm dưới mực nước biển."
         }
       ]
     }

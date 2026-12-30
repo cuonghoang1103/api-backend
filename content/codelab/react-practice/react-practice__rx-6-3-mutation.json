@@ -1,0 +1,686 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-6-3-mutation",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-6-3-mutation"
+  },
+  "exercises": [
+    {
+      "title": "Previewing a reserved unit",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Previewing a reserved unit</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk reserves a part. The stock label does not reflect the immediate change while the clerk is waiting for confirmation.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Remove one available unit on each click. Keep the control disabled at zero.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk reserves the first unit. The label reads Còn 1.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Xem trước số lượng sau khi giữ hàng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên giữ một linh kiện. Nhãn tồn kho không đổi trong lúc chờ xác nhận.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mỗi lần bấm, số lượng còn phải giảm một. Khi hết hàng, nút phải bị khóa.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Giữ” lần đầu. Nhãn ghi “Còn 1”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The clerk reserves the first unit.|||Nhân viên bấm “Giữ” lần đầu.",
+      "outputSpec": "The label reads Còn 1.|||Nhãn ghi “Còn 1”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The clerk reserves the first unit.|||Nhân viên bấm “Giữ” lần đầu.",
+          "output": "The label reads Còn 1.|||Nhãn ghi “Còn 1”.",
+          "explanation": "At zero the disabled attribute prevents a further click. The visible quantity can therefore stay at zero instead of becoming a negative count.|||Khi hết hàng, thuộc tính disabled chặn lần bấm tiếp. Số hiển thị vẫn ở 0 thay vì giảm thành số âm."
+        }
+      ],
+      "hintsJson": [
+        "A clerk reserves a part. The stock label does not reflect the immediate change while the clerk is waiting for confirmation. Read the starting inventory and identify the single action that changes it. The preview begins with two units waiting for a reservation.|||Nhân viên giữ một linh kiện. Nhãn tồn kho không đổi trong lúc chờ xác nhận. Bạn đọc tồn kho ban đầu và tìm thao tác duy nhất làm thay đổi nó. Bản xem trước bắt đầu với hai linh kiện có thể giữ.",
+        "Use the current quantity in the click handler and request a reduction by one. React renders the resulting number in the existing paragraph.|||Bạn dùng số lượng hiện tại trong hàm xử lý rồi yêu cầu giảm một. React đưa số mới vào đoạn văn có sẵn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [units,set]=React.useState(2);\n  return <main>\n    <button disabled={!units} onClick={()=>set(units)}>Giữ</button>\n    <p>Còn {units}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [units,set]=React.useState(2);\n  return <main>\n    <button disabled={!units} onClick={()=>set(units-1)}>Giữ</button>\n    <p>Còn {units}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A clerk reserves a part. The stock label does not reflect the immediate change while the clerk is waiting for confirmation. Read the starting inventory and identify the single action that changes it. The preview begins with two units waiting for a reservation.</li><li>Use the current quantity in the click handler and request a reduction by one. React renders the resulting number in the existing paragraph.</li><li>At zero the disabled attribute prevents a further click. The visible quantity can therefore stay at zero instead of becoming a negative count.</li><li>The clerk reserves the first unit. The label reads Còn 1. Each click represents exactly one item. The same rule applies to the last available item when the quantity is already one.</li></ol><p>The transition depends on this part of the code.</p><pre><code>set(units-1)</code></pre><p>Setting zero directly removes both units on the first click. The hidden check verifies that one part is still available after the first action.</p><p>Use an updater when a batch can reserve several units in one handler. This warm-up has one action per click and no server response.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Nhân viên giữ một linh kiện. Nhãn tồn kho không đổi trong lúc chờ xác nhận. Bạn đọc tồn kho ban đầu và tìm thao tác duy nhất làm thay đổi nó. Bản xem trước bắt đầu với hai linh kiện có thể giữ.</li><li>Bạn dùng số lượng hiện tại trong hàm xử lý rồi yêu cầu giảm một. React đưa số mới vào đoạn văn có sẵn.</li><li>Khi hết hàng, thuộc tính disabled chặn lần bấm tiếp. Số hiển thị vẫn ở 0 thay vì giảm thành số âm.</li><li>Nhân viên bấm “Giữ” lần đầu. Nhãn ghi “Còn 1”. Mỗi cú bấm tương ứng một món hàng. Khi chỉ còn một món, chương trình vẫn dùng cùng quy tắc.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>set(units-1)</code></pre><p>Nếu đặt thẳng về 0, lần đầu sẽ lấy cả hai món. Ca ẩn xác nhận còn một linh kiện sau thao tác đầu.</p><p>Nếu một hàm có thể giữ nhiều món cùng lúc, bạn dùng hàm cập nhật. Bài làm quen này chỉ có một thao tác mỗi lần bấm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Còn 2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Còn 2",
+              "vi": "Chữ p Còn 2"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "button",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button → Property button disabled true",
+              "vi": "Bấm button → Bấm button → Thuộc tính button disabled true"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Còn 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Còn 1",
+              "vi": "Bấm button → Chữ p Còn 1"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Setting zero directly removes both units on the first click. The hidden check verifies that one part is still available after the first action.|||Nếu đặt thẳng về 0, lần đầu sẽ lấy cả hai món. Ca ẩn xác nhận còn một linh kiện sau thao tác đầu."
+        },
+        {
+          "loi": "The clerk reserves the first unit. The label reads Còn 1. Each click represents exactly one item. The same rule applies to the last available item when the quantity is already one.|||Nhân viên bấm “Giữ” lần đầu. Nhãn ghi “Còn 1”. Mỗi cú bấm tương ứng một món hàng. Khi chỉ còn một món, chương trình vẫn dùng cùng quy tắc."
+        }
+      ]
+    },
+    {
+      "title": "Optimistic changes and rollback",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Optimistic changes and rollback</b> · Code reading</p><h4>Situation</h4>\n<p>A repair desk reserves spare parts. The local controls simulate a write and a response, without importing TanStack Query.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. A successful reservation keeps the reduced quantity.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Cập nhật lạc quan và hoàn tác</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Quầy sửa chữa giữ linh kiện. Các nút mô phỏng thao tác ghi và phản hồi cục bộ, vì máy chấm không có TanStack Query.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Nếu máy chủ chấp nhận lượt giữ, số lượng đã giảm được giữ nguyên.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "A successful reservation keeps the reduced quantity.|||Nếu máy chủ chấp nhận lượt giữ, số lượng đã giảm được giữ nguyên.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "A successful reservation keeps the reduced quantity.|||Nếu máy chủ chấp nhận lượt giữ, số lượng đã giảm được giữ nguyên.",
+          "explanation": "The optimistic update shows four immediately. Rolling back restores the snapshot of five.|||Cập nhật lạc quan hiện ngay 4. Khi hoàn tác, chương trình khôi phục giá trị 5 đã giữ trước đó."
+        }
+      ],
+      "hintsJson": [
+        "A reviewer checks how a failed write changes inventory. The second test inspects which cached entries a prefix matches.|||Người duyệt kiểm tác động của lần ghi thất bại lên tồn kho. Phép thử sau xem tiền tố khớp những mục nào.",
+        "A mutation writes data to a service. An optimistic update shows the expected result before confirmation and needs a way to undo the change after rejection.|||Mutation là thao tác ghi dữ liệu tới dịch vụ. Cập nhật lạc quan hiện kết quả dự kiến trước xác nhận và cần cách hoàn tác khi máy chủ từ chối."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d 4, 5 / 4, 5\nq2 d 2 / 2\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A reviewer checks how a failed write changes inventory. The second test inspects which cached entries a prefix matches.</li><li>A mutation writes data to a service. An optimistic update shows the expected result before confirmation and needs a way to undo the change after rejection.</li><li>The optimistic update shows four immediately. Rolling back restores the snapshot of five.</li><li>Both stock keys match the prefix. The order key has a different first element.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const before=5;\nlet shown=before-1;\nconst log=[shown];\nshown=before;\nlog.push(shown);\nlog.join(', ')</code></pre><p>The rollback concerns the single changed count. Invalidation can affect a wider group because a stock change may influence reports in several locations, while order entries need their own rule. An order key can share an identifier without sharing the resource category.</p><p>Wait for a successful response before updating when the cost of an incorrect preview is high. A quick inventory preview can instead use a saved snapshot.</p><p><b>1. 4, 5</b> </p><p><b>2. 2</b> </p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người duyệt kiểm tác động của lần ghi thất bại lên tồn kho. Phép thử sau xem tiền tố khớp những mục nào.</li><li>Mutation là thao tác ghi dữ liệu tới dịch vụ. Cập nhật lạc quan hiện kết quả dự kiến trước xác nhận và cần cách hoàn tác khi máy chủ từ chối.</li><li>Cập nhật lạc quan hiện ngay 4. Khi hoàn tác, chương trình khôi phục giá trị 5 đã giữ trước đó.</li><li>Cả hai khóa stock đều khớp tiền tố. Khóa order có phần tử đầu khác.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const before=5;\nlet shown=before-1;\nconst log=[shown];\nshown=before;\nlog.push(shown);\nlog.join(', ')</code></pre><p>Việc hoàn tác chỉ liên quan số đếm vừa sửa. Một thay đổi tồn kho có thể làm nhiều báo cáo cần tải lại, còn mục đơn hàng cần quy tắc riêng.</p><p>Nếu việc hiển thị sai có hậu quả lớn, bạn có thể đợi phản hồi thành công rồi mới cập nhật. Bản xem trước tồn kho có thể dùng bản lưu trước thao tác.</p><p><b>1. 4, 5</b> </p><p><b>2. 2</b> </p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const before=5;\nlet shown=before-1;\nconst log=[shown];\nshown=before;\nlog.push(shown);\nlog.join(', ')</code></pre><p>Which counts appear before and after failure? / Trước và sau lỗi, số đếm lần lượt là bao nhiêu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "5, 5 / 5, 5"
+              },
+              {
+                "ma": "b",
+                "noiDung": "4, 4 / 4, 4"
+              },
+              {
+                "ma": "c",
+                "noiDung": "5, 4 / 5, 4"
+              },
+              {
+                "ma": "d",
+                "noiDung": "4, 5 / 4, 5"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The optimistic update shows four immediately. Rolling back restores the snapshot of five. / Cập nhật lạc quan hiện ngay 4. Khi hoàn tác, chương trình khôi phục giá trị 5 đã giữ trước đó.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const keys=[['stock','A'],['stock','B'],['order','A']];\nkeys.filter(k=&gt;k[0]==='stock').length</code></pre><p>How many entries match the stock prefix? / Có bao nhiêu mục khớp tiền tố stock?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "b",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2 / 2"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Both stock keys match the prefix. The order key has a different first element. / Cả hai khóa stock đều khớp tiền tố. Khóa order có phần tử đầu khác.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The rollback concerns the single changed count. Invalidation can affect a wider group because a stock change may influence reports in several locations, while order entries need their own rule. An order key can share an identifier without sharing the resource category.|||Việc hoàn tác chỉ liên quan số đếm vừa sửa. Một thay đổi tồn kho có thể làm nhiều báo cáo cần tải lại, còn mục đơn hàng cần quy tắc riêng."
+        },
+        {
+          "loi": "Both stock keys match the prefix. The order key has a different first element.|||Cả hai khóa stock đều khớp tiền tố. Khóa order có phần tử đầu khác."
+        }
+      ]
+    },
+    {
+      "title": "Restoring stock after a rejected reservation",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Restoring stock after a rejected reservation</b> · Investigation</p><h4>Situation</h4>\n<p>A technician confirms one reservation and then receives a rejection for another. The remaining count returns to the original stock instead of the last accepted count.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Restore the quantity before the rejected attempt. Keep previous confirmations and enable another attempt.</li><li>Keep the waiting text and error alert.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk confirms one unit and the next attempt fails. Two units remain available.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Khôi phục tồn kho khi lượt giữ bị từ chối</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên xác nhận lượt giữ đầu rồi bị từ chối ở lượt sau. Số lượng trở về tồn đầu ngày thay vì số đã xác nhận gần nhất.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi bị từ chối, bạn khôi phục số lượng trước lần thử đó. Giữ các lượt đã xác nhận và cho phép thử lại.</li><li>Giữ thông báo đang gửi và cảnh báo lỗi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên giữ một món rồi bấm “Nhận”. Lần giữ tiếp theo bị từ chối. Màn hình ghi “Còn 2”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The clerk confirms one unit and the next attempt fails.|||Nhân viên giữ một món rồi bấm “Nhận”. Lần giữ tiếp theo bị từ chối.",
+      "outputSpec": "Two units remain available.|||Màn hình ghi “Còn 2”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The clerk confirms one unit and the next attempt fails.|||Nhân viên giữ một món rồi bấm “Nhận”. Lần giữ tiếp theo bị từ chối.",
+          "output": "Two units remain available.|||Màn hình ghi “Còn 2”.",
+          "explanation": "After restoring the count, release the marker and show the error. Another click can now start with the restored number and clear the previous alert.|||Sau khi phục hồi số đếm, bạn bỏ dấu chờ và hiện lỗi. Khi bấm lại, chương trình dùng số đã phục hồi và xóa cảnh báo cũ."
+        }
+      ],
+      "hintsJson": [
+        "A technician confirms one reservation and then receives a rejection for another. The remaining count returns to the original stock instead of the last accepted count. Trace the first successful reservation. It changes the stock to two and releases the pending marker, so the next reservation begins with that smaller count.|||Kỹ thuật viên xác nhận lượt giữ đầu rồi bị từ chối ở lượt sau. Số lượng trở về tồn đầu ngày thay vì số đã xác nhận gần nhất. Bạn theo dõi lượt giữ đầu thành công. Tồn kho giảm còn 2 và chương trình xóa dấu chờ. Lượt kế tiếp bắt đầu từ số lượng nhỏ hơn này.",
+        "Read the previous value written by reserve. This snapshot records the actual stock immediately before each attempt, rather than the original starting stock.|||Bạn đọc giá trị previous mà reserve ghi lại. Đây là số lượng thật ngay trước từng lượt, khác với số tồn lúc mở trang."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [units,setUnits]=React.useState(3);\n  const [previous,setPrevious]=React.useState(null);\n  const [error,setError]=React.useState(false);\n  function reserve(){\n    setPrevious(units);\n    setUnits(units-1);\n    setError(false);\n  }\n  function reject(){\n    setUnits(3);\n    setPrevious(null);\n    setError(true);\n  }\n  return <main>\n    <p>Còn {units}</p>\n    <button disabled={previous!==null || !units} onClick={reserve}>Giữ</button>\n    <button disabled={previous===null} onClick={reject}>Từ chối</button>\n    <button disabled={previous===null} onClick={()=>setPrevious(null)}>Nhận</button>\n    {error && <p role=\"alert\">Thử lại</p>}\n    {previous!==null && <output>Đang gửi</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [units,setUnits]=React.useState(3);\n  const [previous,setPrevious]=React.useState(null);\n  const [error,setError]=React.useState(false);\n  function reserve(){\n    setPrevious(units);\n    setUnits(units-1);\n    setError(false);\n  }\n  function reject(){\n    setUnits(previous);\n    setPrevious(null);\n    setError(true);\n  }\n  return <main>\n    <p>Còn {units}</p>\n    <button disabled={previous!==null || !units} onClick={reserve}>Giữ</button>\n    <button disabled={previous===null} onClick={reject}>Từ chối</button>\n    <button disabled={previous===null} onClick={()=>setPrevious(null)}>Nhận</button>\n    {error && <p role=\"alert\">Thử lại</p>}\n    {previous!==null && <output>Đang gửi</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A technician confirms one reservation and then receives a rejection for another. The remaining count returns to the original stock instead of the last accepted count. Trace the first successful reservation. It changes the stock to two and releases the pending marker, so the next reservation begins with that smaller count.</li><li>Read the previous value written by reserve. This snapshot records the actual stock immediately before each attempt, rather than the original starting stock.</li><li>After restoring the count, release the marker and show the error. Another click can now start with the restored number and clear the previous alert.</li><li>The clerk confirms one unit and the next attempt fails. Two units remain available. The second attempt temporarily shows one. Rejection should undo that single change while keeping the earlier confirmed reservation in the inventory.</li></ol><p>The transition depends on this part of the code.</p><pre><code>setUnits(previous);</code></pre><p>Writing the current units leaves the optimistic decrease in place. The hidden two-attempt sequence catches the missing restoration.</p><p>Use a scoped inverse operation when several updates overlap. This interface allows only one pending reservation, so a snapshot is sufficient.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Kỹ thuật viên xác nhận lượt giữ đầu rồi bị từ chối ở lượt sau. Số lượng trở về tồn đầu ngày thay vì số đã xác nhận gần nhất. Bạn theo dõi lượt giữ đầu thành công. Tồn kho giảm còn 2 và chương trình xóa dấu chờ. Lượt kế tiếp bắt đầu từ số lượng nhỏ hơn này.</li><li>Bạn đọc giá trị previous mà reserve ghi lại. Đây là số lượng thật ngay trước từng lượt, khác với số tồn lúc mở trang.</li><li>Sau khi phục hồi số đếm, bạn bỏ dấu chờ và hiện lỗi. Khi bấm lại, chương trình dùng số đã phục hồi và xóa cảnh báo cũ.</li><li>Nhân viên giữ một món rồi bấm “Nhận”. Lần giữ tiếp theo bị từ chối. Màn hình ghi “Còn 2”. Lần thử thứ hai tạm hiện 1. Khi bị từ chối, chương trình chỉ cần đảo lần thay đổi này và giữ lượt đã xác nhận trước.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>setUnits(previous);</code></pre><p>Nếu ghi lại units hiện tại, số đã giảm vẫn giữ nguyên. Ca ẩn thử hai lần sẽ phát hiện chương trình chưa khôi phục tồn kho.</p><p>Nếu nhiều lần ghi có thể chồng nhau, bạn dùng phép đảo cho từng lần. Giao diện này chỉ cho một lượt chờ nên bản lưu trước là đủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Đang gửi",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text output Đang gửi",
+              "vi": "Bấm button → Chữ output Đang gửi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Thử lại",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text [role=\"alert\"] Thử lại",
+              "vi": "Bấm button → Bấm button #2 → Chữ [role=\"alert\"] Thử lại"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p:first-child",
+            "giaTri": "Còn 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #3 → Click button → Click button #2 → Text p:first-child Còn 2",
+              "vi": "Bấm button → Bấm button #3 → Bấm button → Bấm button #2 → Chữ p:first-child Còn 2"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "[role=\"alert\"]",
+            "giaTri": 0,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Click button → Count [role=\"alert\"] 0",
+              "vi": "Bấm button → Bấm button #2 → Bấm button → Số lượng [role=\"alert\"] 0"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing the current units leaves the optimistic decrease in place. The hidden two-attempt sequence catches the missing restoration.|||Nếu ghi lại units hiện tại, số đã giảm vẫn giữ nguyên. Ca ẩn thử hai lần sẽ phát hiện chương trình chưa khôi phục tồn kho."
+        },
+        {
+          "loi": "The clerk confirms one unit and the next attempt fails. Two units remain available. The second attempt temporarily shows one. Rejection should undo that single change while keeping the earlier confirmed reservation in the inventory.|||Nhân viên giữ một món rồi bấm “Nhận”. Lần giữ tiếp theo bị từ chối. Màn hình ghi “Còn 2”. Lần thử thứ hai tạm hiện 1. Khi bị từ chối, chương trình chỉ cần đảo lần thay đổi này và giữ lượt đã xác nhận trước."
+        }
+      ]
+    },
+    {
+      "title": "Invalidating related stock entries",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Invalidating related stock entries</b> · Refactoring</p><h4>Situation</h4>\n<p>A warehouse mutation makes stock reports stale. Refreshing orders at the same time wastes requests and distracts staff.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Return only keys with stock as the first segment. Preserve the input order and include newly added stock entries.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk adds C and requests a refresh. The list includes stock/A, stock/B and stock/C.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Đánh dấu các mục tồn kho cần làm mới</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Một lần ghi làm báo cáo tồn kho hết hạn. Việc tải lại cả đơn hàng gây thêm yêu cầu không cần thiết.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chỉ trả các khóa có phần đầu là stock. Giữ thứ tự đầu vào và tính cả mục tồn kho mới thêm.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Thêm C” rồi “Làm mới”. Danh sách hiện stock/A, stock/B và stock/C.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The clerk adds C and requests a refresh.|||Nhân viên bấm “Thêm C” rồi “Làm mới”.",
+      "outputSpec": "The list includes stock/A, stock/B and stock/C.|||Danh sách hiện stock/A, stock/B và stock/C.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The clerk adds C and requests a refresh.|||Nhân viên bấm “Thêm C” rồi “Làm mới”.",
+          "output": "The list includes stock/A, stock/B and stock/C.|||Danh sách hiện stock/A, stock/B và stock/C.",
+          "explanation": "Adding C changes the source array. The refresh handler reads that new array when the user clicks, so no extra branch is needed for the new identifier.|||Khi thêm C, mảng nguồn đổi. Hàm làm mới đọc mảng mới lúc người dùng bấm nên không cần thêm nhánh riêng cho mã mới."
+        }
+      ],
+      "hintsJson": [
+        "A warehouse mutation makes stock reports stale. Refreshing orders at the same time wastes requests and distracts staff. Inspect the key structure. Each entry has a resource category followed by an identifier, and A appears in two different categories.|||Một lần ghi làm báo cáo tồn kho hết hạn. Việc tải lại cả đơn hàng gây thêm yêu cầu không cần thiết. Bạn xem cấu trúc khóa. Mỗi mục có loại tài nguyên rồi đến mã. Mã A xuất hiện trong hai loại khác nhau.",
+        "Filter the supplied keys by the category segment. The original list remains available, and the new array retains the order of matching entries.|||Bạn lọc khóa theo phần loại tài nguyên. Danh sách gốc vẫn còn và mảng mới giữ thứ tự các mục khớp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction invalidate(keys){\n  return keys;\n}\nexport default function App(){\n  const [keys,setKeys]=React.useState([['stock','A'],['order','A'],['stock','B']]);\n  const [stale,setStale]=React.useState([]);\n  return <main>\n    <button onClick={()=>setKeys([...keys,['stock','C']])}>Thêm C</button>\n    <button onClick={()=>setStale(invalidate(keys))}>Làm mới</button>\n    <ul>{stale.map(k=><li key={k.join('/')}>{k.join('/')}</li>)}</ul>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction invalidate(keys){\n  return keys.filter(k=>k[0]==='stock');\n}\nexport default function App(){\n  const [keys,setKeys]=React.useState([['stock','A'],['order','A'],['stock','B']]);\n  const [stale,setStale]=React.useState([]);\n  return <main>\n    <button onClick={()=>setKeys([...keys,['stock','C']])}>Thêm C</button>\n    <button onClick={()=>setStale(invalidate(keys))}>Làm mới</button>\n    <ul>{stale.map(k=><li key={k.join('/')}>{k.join('/')}</li>)}</ul>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A warehouse mutation makes stock reports stale. Refreshing orders at the same time wastes requests and distracts staff. Inspect the key structure. Each entry has a resource category followed by an identifier, and A appears in two different categories.</li><li>Filter the supplied keys by the category segment. The original list remains available, and the new array retains the order of matching entries.</li><li>Adding C changes the source array. The refresh handler reads that new array when the user clicks, so no extra branch is needed for the new identifier.</li><li>The clerk adds C and requests a refresh. The list includes stock/A, stock/B and stock/C. The refresh operation should select every current stock entry, including records that were added after the first render of the page.</li></ol><p>The transition depends on this part of the code.</p><pre><code>keys.filter(k=&gt;k[0]==='stock')</code></pre><p>Filtering by the second segment includes order A and misses stock B. The hidden addition check also expects stock C at the end.</p><p>Use a narrower full key for a mutation affecting just one warehouse. In this case a shared stock rule affects multiple entries.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Một lần ghi làm báo cáo tồn kho hết hạn. Việc tải lại cả đơn hàng gây thêm yêu cầu không cần thiết. Bạn xem cấu trúc khóa. Mỗi mục có loại tài nguyên rồi đến mã. Mã A xuất hiện trong hai loại khác nhau.</li><li>Bạn lọc khóa theo phần loại tài nguyên. Danh sách gốc vẫn còn và mảng mới giữ thứ tự các mục khớp.</li><li>Khi thêm C, mảng nguồn đổi. Hàm làm mới đọc mảng mới lúc người dùng bấm nên không cần thêm nhánh riêng cho mã mới.</li><li>Nhân viên bấm “Thêm C” rồi “Làm mới”. Danh sách hiện stock/A, stock/B và stock/C. Thao tác làm mới phải chọn mọi mục tồn kho hiện có, kể cả mục được thêm sau khi trang render lần đầu.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>keys.filter(k=&gt;k[0]==='stock')</code></pre><p>Nếu lọc theo phần thứ hai, chương trình chọn cả order A và bỏ stock B. Ca ẩn thêm mục còn mong đợi stock C ở cuối.</p><p>Nếu thao tác chỉ ảnh hưởng một kho, bạn có thể dùng khóa đầy đủ. Quy tắc trong bài ảnh hưởng nhiều mục tồn kho.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "so-luong",
+            "selector": "li",
+            "giaTri": 0,
+            "truoc": [],
+            "moTa": {
+              "en": "Count li 0",
+              "vi": "Số lượng li 0"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "stock/A",
+              "stock/B"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Order li stock/A / stock/B",
+              "vi": "Bấm button #2 → Thứ tự li stock/A / stock/B"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "stock/A",
+              "stock/B",
+              "stock/C"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Order li stock/A / stock/B / stock/C",
+              "vi": "Bấm button → Bấm button #2 → Thứ tự li stock/A / stock/B / stock/C"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filtering by the second segment includes order A and misses stock B. The hidden addition check also expects stock C at the end.|||Nếu lọc theo phần thứ hai, chương trình chọn cả order A và bỏ stock B. Ca ẩn thêm mục còn mong đợi stock C ở cuối."
+        },
+        {
+          "loi": "The clerk adds C and requests a refresh. The list includes stock/A, stock/B and stock/C. The refresh operation should select every current stock entry, including records that were added after the first render of the page.|||Nhân viên bấm “Thêm C” rồi “Làm mới”. Danh sách hiện stock/A, stock/B và stock/C. Thao tác làm mới phải chọn mọi mục tồn kho hiện có, kể cả mục được thêm sau khi trang render lần đầu."
+        }
+      ]
+    },
+    {
+      "title": "Preventing duplicate writes during a pending update",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 24,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Interview",
+        "interview"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "interview",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Preventing duplicate writes during a pending update</b> · Interview</p><h4>Situation</h4>\n<p>A technician reserves a spare part twice while waiting. The second click overwrites the snapshot needed if the first request fails.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First block a second click during a pending write. Then add a stock limit and allow a new attempt after rejection.</li></ol>\n<h4>Example action and result</h4>\n<p>The technician clicks Giữ twice before a response. The count drops only once to Còn 2.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Chặn thao tác ghi trùng khi đang chờ</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên bấm giữ hai lần trong lúc chờ. Cú bấm thứ hai ghi đè bản lưu cần dùng nếu lượt đầu thất bại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước đầu, bạn chặn lần bấm thứ hai khi đang chờ ghi. Bước sau, bạn khóa nút khi hết hàng và cho phép thử lại sau khi bị từ chối.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên bấm “Giữ” hai lần trước khi có phản hồi. Tồn kho chỉ giảm một lần và ghi “Còn 2”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The technician clicks Giữ twice before a response.|||Kỹ thuật viên bấm “Giữ” hai lần trước khi có phản hồi.",
+      "outputSpec": "The count drops only once to Còn 2.|||Tồn kho chỉ giảm một lần và ghi “Còn 2”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The technician clicks Giữ twice before a response.|||Kỹ thuật viên bấm “Giữ” hai lần trước khi có phản hồi.",
+          "output": "The count drops only once to Còn 2.|||Tồn kho chỉ giảm một lần và ghi “Còn 2”.",
+          "explanation": "Rejection releases the lock. Success can leave zero stock.|||Khi bị từ chối, nút mở lại. Nếu giữ món cuối thành công, nút vẫn khóa."
+        }
+      ],
+      "hintsJson": [
+        "A technician reserves a spare part twice while waiting. The second click overwrites the snapshot needed if the first request fails. The previous count is null when idle.|||Kỹ thuật viên bấm giữ hai lần trong lúc chờ. Cú bấm thứ hai ghi đè bản lưu cần dùng nếu lượt đầu thất bại. Biến previous là null khi nghỉ.",
+        "Combine the conditions on the button.|||Bạn ghép hai điều kiện ở nút."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [units,setUnits]=React.useState(3);\n  const [previous,setPrevious]=React.useState(null);\n  const [error,setError]=React.useState(false);\n  function reserve(){\n    setPrevious(units);\n    setUnits(units-1);\n    setError(false);\n  }\n  function reject(){\n    setUnits(previous);\n    setPrevious(null);\n    setError(true);\n  }\n  return <main>\n    <p>Còn {units}</p>\n    <button disabled={!units} onClick={reserve}>Giữ</button>\n    <button disabled={previous===null} onClick={reject}>Từ chối</button>\n    <button disabled={previous===null} onClick={()=>setPrevious(null)}>Nhận</button>\n    {error && <p role=\"alert\">Thử lại</p>}\n    {previous!==null && <output>Đang gửi</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [units,setUnits]=React.useState(3);\n  const [previous,setPrevious]=React.useState(null);\n  const [error,setError]=React.useState(false);\n  function reserve(){\n    setPrevious(units);\n    setUnits(units-1);\n    setError(false);\n  }\n  function reject(){\n    setUnits(previous);\n    setPrevious(null);\n    setError(true);\n  }\n  return <main>\n    <p>Còn {units}</p>\n    <button disabled={previous!==null || !units} onClick={reserve}>Giữ</button>\n    <button disabled={previous===null} onClick={reject}>Từ chối</button>\n    <button disabled={previous===null} onClick={()=>setPrevious(null)}>Nhận</button>\n    {error && <p role=\"alert\">Thử lại</p>}\n    {previous!==null && <output>Đang gửi</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A technician reserves a spare part twice while waiting. The second click overwrites the snapshot needed if the first request fails. The previous count is null when idle.</li><li>Combine the conditions on the button.</li><li>Rejection releases the lock. Success can leave zero stock.</li><li>The technician clicks Giữ twice before a response. The count drops only once to Còn 2. Check both restrictions independently.</li></ol><p>The transition depends on this part of the code.</p><pre><code>disabled={previous!==null || !units}</code></pre><p>Checking only pending fails the hidden zero stock test.</p><p>Use a ref for duplicate calls within one handler.</p><h4>Sample answer</h4><p>I would first identify what the interface uses to mark a pending write. In this example the previous quantity doubles as that marker. A number means that the client is waiting for a reply. I would disable the reservation button during that interval so a second click cannot replace the snapshot. When the interviewer adds the stock limit, I would check the quantity separately. A successful reservation can leave zero units even after the request finishes. A rejection restores the previous count and lets the clerk try again. I would test both outcomes, then try two clicks before the response and verify that the quantity decreases only once.</p><ol><li>Why keep the earlier count? It supports rollback.</li><li>What if the same handler runs twice? Use a ref guard.</li><li>What if two clients reserve the last unit? The service must enforce the limit.</li></ol>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Kỹ thuật viên bấm giữ hai lần trong lúc chờ. Cú bấm thứ hai ghi đè bản lưu cần dùng nếu lượt đầu thất bại. Biến previous là null khi nghỉ.</li><li>Bạn ghép hai điều kiện ở nút.</li><li>Khi bị từ chối, nút mở lại. Nếu giữ món cuối thành công, nút vẫn khóa.</li><li>Kỹ thuật viên bấm “Giữ” hai lần trước khi có phản hồi. Tồn kho chỉ giảm một lần và ghi “Còn 2”. Bạn kiểm riêng hai giới hạn.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>disabled={previous!==null || !units}</code></pre><p>Nếu chỉ xét trạng thái chờ, ca ẩn kiểm tồn kho bằng 0 sẽ trượt.</p><p>Bạn có thể dùng ref để chặn hai lần gọi trong cùng hàm.</p><h4>Trả lời mẫu</h4><p>Em sẽ tìm dấu hiệu cho biết yêu cầu đang chờ. Trong ví dụ này, số lượng trước khi giữ hàng cũng đóng vai trò đó. Nếu biến chứa một số, ứng dụng vẫn đang chờ phản hồi. Em sẽ khóa nút giữ để lần bấm tiếp theo không ghi đè bản lưu. Khi người phỏng vấn thêm giới hạn tồn kho, em kiểm tra số lượng riêng. Nếu giữ món cuối thành công thì kho hết hàng dù yêu cầu đã kết thúc. Khi bị từ chối, ứng dụng khôi phục số trước đó và cho phép thử lại. Em sẽ thử cả hai kết quả rồi bấm hai lần trước phản hồi để kiểm số lượng chỉ giảm một lần.</p><ol><li>Vì sao giữ số cũ? Để hoàn tác.</li><li>Nếu hàm chạy hai lần? Dùng ref để chặn ngay.</li><li>Nếu hai máy cùng giữ món cuối? Máy chủ phải kiểm giới hạn.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p:first-child",
+            "giaTri": "Còn 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button → Text p:first-child Còn 2",
+              "vi": "Bấm button → Bấm button → Chữ p:first-child Còn 2"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "button:nth-child(2)",
+            "thuocTinh": "disabled",
+            "giaTri": false,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Property button:nth-child(2) disabled false",
+              "vi": "Bấm button → Bấm button #2 → Thuộc tính button:nth-child(2) disabled false"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "button:nth-child(2)",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #3 → Click button → Click button #3 → Click button → Click button #3 → Property button:nth-child(2) disabled true",
+              "vi": "Bấm button → Bấm button #3 → Bấm button → Bấm button #3 → Bấm button → Bấm button #3 → Thuộc tính button:nth-child(2) disabled true"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only pending fails the hidden zero stock test.|||Nếu chỉ xét trạng thái chờ, ca ẩn kiểm tồn kho bằng 0 sẽ trượt."
+        },
+        {
+          "loi": "The technician clicks Giữ twice before a response. The count drops only once to Còn 2. Check both restrictions independently.|||Kỹ thuật viên bấm “Giữ” hai lần trước khi có phản hồi. Tồn kho chỉ giảm một lần và ghi “Còn 2”. Bạn kiểm riêng hai giới hạn."
+        }
+      ]
+    }
+  ]
+}

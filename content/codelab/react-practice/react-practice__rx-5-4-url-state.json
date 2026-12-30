@@ -1,0 +1,662 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-5-4-url-state",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-5-4-url-state"
+  },
+  "exercises": [
+    {
+      "title": "Reading a district from a shared link",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Reading a district from a shared link</b> · Warm-up</p><h4>Situation</h4>\n<p>A traveler opens a link with a district and a sort order. The heading shows the sort value instead of the district.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Read the zone parameter from the supplied query and show it after Khu.</li></ol>\n<h4>Example action and result</h4>\n<p>The traveler opens the sample link. The line reads Khu B.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Đọc khu vực từ liên kết chia sẻ</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách mở liên kết chứa khu vực và thứ tự sắp xếp. Tiêu đề hiện thứ tự thay vì tên khu vực.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn đọc tham số zone từ chuỗi truy vấn có sẵn rồi hiện sau chữ “Khu”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách mở liên kết mẫu. Dòng chữ ghi “Khu B”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The traveler opens the sample link.|||Khách mở liên kết mẫu.",
+      "outputSpec": "The line reads Khu B.|||Dòng chữ ghi “Khu B”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The traveler opens the sample link.|||Khách mở liên kết mẫu.",
+          "output": "The line reads Khu B.|||Dòng chữ ghi “Khu B”.",
+          "explanation": "The paragraph supplies the prefix. Keeping the prefix out of the parameter value also lets another component use the raw district code for filtering.|||Đoạn văn thêm tiền tố. Khi giữ mã gốc, component khác cũng có thể dùng mã đó để lọc dữ liệu."
+        }
+      ],
+      "hintsJson": [
+        "A traveler opens a link with a district and a sort order. The heading shows the sort value instead of the district. Inspect both parameter names in the query. The key before the equals sign determines which value the URLSearchParams instance will return.|||Khách mở liên kết chứa khu vực và thứ tự sắp xếp. Tiêu đề hiện thứ tự thay vì tên khu vực. Bạn xem tên hai tham số. Tên đứng trước dấu bằng xác định giá trị mà URLSearchParams trả về.",
+        "Read the parameter with get. It returns the string B for this key and ignores the second pair when looking up the district.|||Bạn dùng get để đọc tham số. Với khóa này, hàm trả chuỗi B và bỏ qua cặp thứ hai khi tìm khu vực."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const query=new URLSearchParams('?zone=B&sort=asc');\n  const zone=query.get('sort');\n  return <p>Khu {zone}</p>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const query=new URLSearchParams('?zone=B&sort=asc');\n  const zone=query.get('zone');\n  return <p>Khu {zone}</p>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A traveler opens a link with a district and a sort order. The heading shows the sort value instead of the district. Inspect both parameter names in the query. The key before the equals sign determines which value the URLSearchParams instance will return.</li><li>Read the parameter with get. It returns the string B for this key and ignores the second pair when looking up the district.</li><li>The paragraph supplies the prefix. Keeping the prefix out of the parameter value also lets another component use the raw district code for filtering.</li><li>The traveler opens the sample link. The line reads Khu B. The label should read the district even when the sort direction changes to a different value on another shared link.</li></ol><p>The transition depends on this part of the code.</p><pre><code>query.get('zone')</code></pre><p>Reading area returns null because that key is absent. The hidden check expects the district name after the prefix and catches the blank result.</p><p>Use getAll for a multi-select filter. The current page accepts exactly one district and can use the first value from the link.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Khách mở liên kết chứa khu vực và thứ tự sắp xếp. Tiêu đề hiện thứ tự thay vì tên khu vực. Bạn xem tên hai tham số. Tên đứng trước dấu bằng xác định giá trị mà URLSearchParams trả về.</li><li>Bạn dùng get để đọc tham số. Với khóa này, hàm trả chuỗi B và bỏ qua cặp thứ hai khi tìm khu vực.</li><li>Đoạn văn thêm tiền tố. Khi giữ mã gốc, component khác cũng có thể dùng mã đó để lọc dữ liệu.</li><li>Khách mở liên kết mẫu. Dòng chữ ghi “Khu B”. Nhãn phải hiện khu vực kể cả khi khách nhận liên kết khác có hướng sắp xếp mới.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>query.get('zone')</code></pre><p>Đọc area trả null vì khóa đó vắng mặt. Ca ẩn mong đợi tên khu sau tiền tố và phát hiện kết quả trống.</p><p>Với bộ lọc chọn nhiều khu, bạn dùng getAll. Trang hiện tại chỉ nhận một khu và có thể lấy giá trị đầu tiên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "so-luong",
+            "selector": "p",
+            "giaTri": 1,
+            "truoc": [],
+            "moTa": {
+              "en": "Count p 1",
+              "vi": "Số lượng p 1"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "URLSearchParams",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Khu B",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Text p Khu B",
+              "vi": "Chữ p Khu B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading area returns null because that key is absent. The hidden check expects the district name after the prefix and catches the blank result.|||Đọc area trả null vì khóa đó vắng mặt. Ca ẩn mong đợi tên khu sau tiền tố và phát hiện kết quả trống."
+        },
+        {
+          "loi": "The traveler opens the sample link. The line reads Khu B. The label should read the district even when the sort direction changes to a different value on another shared link.|||Khách mở liên kết mẫu. Dòng chữ ghi “Khu B”. Nhãn phải hiện khu vực kể cả khi khách nhận liên kết khác có hướng sắp xếp mới."
+        }
+      ]
+    },
+    {
+      "title": "Reading missing and repeated URL parameters",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Reading missing and repeated URL parameters</b> · Code reading</p><h4>Situation</h4>\n<p>A traveler shares a filtered link. The recipient needs the same controls and results on opening it.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. For zone=C, get returns C.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Đọc tham số URL bị thiếu và lặp lại</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Khách chia sẻ liên kết đã lọc. Người nhận cần thấy cùng lựa chọn và kết quả khi mở liên kết.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Với chuỗi zone=C, hàm get trả C.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "For zone=C, get returns C.|||Với chuỗi zone=C, hàm get trả C.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "For zone=C, get returns C.|||Với chuỗi zone=C, hàm get trả C.",
+          "explanation": "The first matching value wins. Reading every occurrence requires getAll.|||Hàm get lấy giá trị khớp đầu tiên. Muốn đọc tất cả lần xuất hiện, bạn dùng getAll."
+        }
+      ],
+      "hintsJson": [
+        "A reviewer checks an incoming link. The query contains a repeated key and a missing key.|||Người duyệt kiểm liên kết nhận được. Chuỗi truy vấn có một khóa lặp và một khóa bị thiếu.",
+        "URLSearchParams provides an ordered collection of names and values. A shared link may contain duplicates or missing parameters even if the application normally writes one value per key.|||URLSearchParams giữ danh sách tên và giá trị theo thứ tự. Liên kết chia sẻ có thể chứa khóa trùng hoặc thiếu dù ứng dụng thường chỉ ghi một giá trị cho mỗi khóa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c A / A\nq2 d [\"\",null] / [\"\",null]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A reviewer checks an incoming link. The query contains a repeated key and a missing key.</li><li>URLSearchParams provides an ordered collection of names and values. A shared link may contain duplicates or missing parameters even if the application normally writes one value per key.</li><li>The first matching value wins. Reading every occurrence requires getAll.</li><li>A present key with no text has the empty string. A missing key produces null.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const p=new URLSearchParams('zone=A&amp;zone=B');\np.get('zone')</code></pre><p>The first test returns a single value rather than a collection. In the second test, JSON.stringify makes the difference visible by quoting the empty string and writing null as a separate literal. Treating both values as missing would lose a choice the sender explicitly made.</p><p>Validate every parameter against the permitted values before using it in a filter. A missing or unknown zone can fall back to the full list.</p><p><b>1. A</b> </p><p><b>2. [\"\",null]</b> </p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người duyệt kiểm liên kết nhận được. Chuỗi truy vấn có một khóa lặp và một khóa bị thiếu.</li><li>URLSearchParams giữ danh sách tên và giá trị theo thứ tự. Liên kết chia sẻ có thể chứa khóa trùng hoặc thiếu dù ứng dụng thường chỉ ghi một giá trị cho mỗi khóa.</li><li>Hàm get lấy giá trị khớp đầu tiên. Muốn đọc tất cả lần xuất hiện, bạn dùng getAll.</li><li>Khóa có mặt nhưng thiếu chữ chứa chuỗi rỗng. Khóa vắng mặt trả về null.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const p=new URLSearchParams('zone=A&amp;zone=B');\np.get('zone')</code></pre><p>Phép thử đầu trả một giá trị. Ở phép thử sau, JSON.stringify đặt chuỗi rỗng trong ngoặc kép và ghi null riêng. Nếu coi cả hai đều thiếu, bạn sẽ bỏ mất lựa chọn mà người gửi đã ghi rõ.</p><p>Trước khi lọc, bạn kiểm mỗi tham số theo tập giá trị được phép. Nếu thiếu vùng hoặc vùng không hợp lệ, bạn có thể hiện toàn bộ danh sách.</p><p><b>1. A</b> </p><p><b>2. [\"\",null]</b> </p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const p=new URLSearchParams('zone=A&amp;zone=B');\np.get('zone')</code></pre><p>What does get return? / Hàm get trả về giá trị nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "null / null"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A,B / A,B"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A / A"
+              },
+              {
+                "ma": "d",
+                "noiDung": "B / B"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The first matching value wins. Reading every occurrence requires getAll. / Hàm get lấy giá trị khớp đầu tiên. Muốn đọc tất cả lần xuất hiện, bạn dùng getAll.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const p=new URLSearchParams('q=');\nJSON.stringify([p.get('q'),p.get('page')])</code></pre><p>Which values are present? / Hai khóa có giá trị gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "[null,\"\"] / [null,\"\"]"
+              },
+              {
+                "ma": "b",
+                "noiDung": "[null,null] / [null,null]"
+              },
+              {
+                "ma": "c",
+                "noiDung": "[\"\",\"\"] / [\"\",\"\"]"
+              },
+              {
+                "ma": "d",
+                "noiDung": "[\"\",null] / [\"\",null]"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>A present key with no text has the empty string. A missing key produces null. / Khóa có mặt nhưng thiếu chữ chứa chuỗi rỗng. Khóa vắng mặt trả về null.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The first test returns a single value rather than a collection. In the second test, JSON.stringify makes the difference visible by quoting the empty string and writing null as a separate literal. Treating both values as missing would lose a choice the sender explicitly made.|||Phép thử đầu trả một giá trị. Ở phép thử sau, JSON.stringify đặt chuỗi rỗng trong ngoặc kép và ghi null riêng. Nếu coi cả hai đều thiếu, bạn sẽ bỏ mất lựa chọn mà người gửi đã ghi rõ."
+        },
+        {
+          "loi": "A present key with no text has the empty string. A missing key produces null.|||Khóa có mặt nhưng thiếu chữ chứa chuỗi rỗng. Khóa vắng mặt trả về null."
+        }
+      ]
+    },
+    {
+      "title": "An invalid district hides every result",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 13,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>An invalid district hides every result</b> · Investigation</p><h4>Situation</h4>\n<p>A traveler pastes an old link containing district C. The list disappears even though the current map contains two districts.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Accept only A and B. Missing or unknown values must show Tất cả and both districts.</li><li>Keep the pasted link editable and unchanged.</li></ol>\n<h4>Example action and result</h4>\n<p>The traveler pastes ?zone=C. The heading reads Tất cả and both districts appear.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Khu vực không hợp lệ làm mất mọi kết quả</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Khách dán liên kết cũ chứa khu C. Danh sách biến mất dù bản đồ hiện có hai khu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ nhận A và B. Nếu thiếu giá trị hoặc mã lạ, màn hình phải ghi “Tất cả” và hiện cả hai khu.</li><li>Ô nhập phải giữ nguyên liên kết đã dán và cho phép sửa.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách dán “?zone=C”. Tiêu đề ghi “Tất cả” và danh sách hiện A, B.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The traveler pastes ?zone=C.|||Khách dán “?zone=C”.",
+      "outputSpec": "The heading reads Tất cả and both districts appear.|||Tiêu đề ghi “Tất cả” và danh sách hiện A, B.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The traveler pastes ?zone=C.|||Khách dán “?zone=C”.",
+          "output": "The heading reads Tất cả and both districts appear.|||Tiêu đề ghi “Tất cả” và danh sách hiện A, B.",
+          "explanation": "The resulting district drives both the heading and the list. Keeping the input unchanged lets the user inspect and repair the old link.|||Khu vực đã xử lý điều khiển cả tiêu đề và danh sách. Khi ô giữ nguyên liên kết, người dùng có thể xem lại rồi sửa địa chỉ cũ."
+        }
+      ],
+      "hintsJson": [
+        "A traveler pastes an old link containing district C. The list disappears even though the current map contains two districts. Start with the input string supplied by the visitor. It can contain keys and values outside the choices offered by the current interface.|||Khách dán liên kết cũ chứa khu C. Danh sách biến mất dù bản đồ hiện có hai khu. Bạn bắt đầu từ chuỗi khách nhập. Liên kết có thể chứa tên và giá trị ngoài những lựa chọn hiện có trên giao diện.",
+        "Read the parameter, then compare it with the two supported codes. A valid code passes through and every other value selects the fallback.|||Bạn đọc tham số rồi so với hai mã được hỗ trợ. Mã hợp lệ được giữ nguyên, còn mọi giá trị khác chuyển sang lựa chọn mặc định."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction parse(raw){\n  const zone=new URLSearchParams(raw).get('zone');\n  return zone;\n}\nexport default function App(){\n  const [url,set]=React.useState('?zone=A');\n  const zone=parse(url);\n  return <main>\n    <input aria-label=\"Liên kết\" value={url} onChange={e=>set(e.target.value)} />\n    <h2>{zone}</h2>\n    <ul>{['A','B'].filter(x=>zone==='Tất cả'||zone===x).map(x=><li key={x}>{x}</li>)}</ul>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction parse(raw){\n  const zone=new URLSearchParams(raw).get('zone');\n  return ['A','B'].includes(zone)?zone:'Tất cả';\n}\nexport default function App(){\n  const [url,set]=React.useState('?zone=A');\n  const zone=parse(url);\n  return <main>\n    <input aria-label=\"Liên kết\" value={url} onChange={e=>set(e.target.value)} />\n    <h2>{zone}</h2>\n    <ul>{['A','B'].filter(x=>zone==='Tất cả'||zone===x).map(x=><li key={x}>{x}</li>)}</ul>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A traveler pastes an old link containing district C. The list disappears even though the current map contains two districts. Start with the input string supplied by the visitor. It can contain keys and values outside the choices offered by the current interface.</li><li>Read the parameter, then compare it with the two supported codes. A valid code passes through and every other value selects the fallback.</li><li>The resulting district drives both the heading and the list. Keeping the input unchanged lets the user inspect and repair the old link.</li><li>The traveler pastes ?zone=C. The heading reads Tất cả and both districts appear. The list already handles the all-district case. That branch needs one consistent value for missing, empty and unrecognized filters.</li></ol><p>The transition depends on this part of the code.</p><pre><code>['A','B'].includes(zone)?zone:'Tất cả'</code></pre><p>Calling the fallback only for empty values allows C. The hidden outdated-link check expects both districts and catches the empty list.</p><p>Show a dedicated invalid-filter message if the product requires a warning. This map explicitly falls back to all available districts.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Khách dán liên kết cũ chứa khu C. Danh sách biến mất dù bản đồ hiện có hai khu. Bạn bắt đầu từ chuỗi khách nhập. Liên kết có thể chứa tên và giá trị ngoài những lựa chọn hiện có trên giao diện.</li><li>Bạn đọc tham số rồi so với hai mã được hỗ trợ. Mã hợp lệ được giữ nguyên, còn mọi giá trị khác chuyển sang lựa chọn mặc định.</li><li>Khu vực đã xử lý điều khiển cả tiêu đề và danh sách. Khi ô giữ nguyên liên kết, người dùng có thể xem lại rồi sửa địa chỉ cũ.</li><li>Khách dán “?zone=C”. Tiêu đề ghi “Tất cả” và danh sách hiện A, B. Danh sách đã có nhánh hiện mọi khu. Nhánh này cần một giá trị thống nhất khi thiếu khóa, chuỗi trống hoặc mã không được nhận.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>['A','B'].includes(zone)?zone:'Tất cả'</code></pre><p>Nếu chỉ dùng mặc định khi giá trị rỗng, C vẫn được nhận. Ca ẩn dùng liên kết cũ mong đợi cả hai khu và phát hiện danh sách trống.</p><p>Nếu sản phẩm cần cảnh báo, bạn có thể hiện thông báo bộ lọc sai. Bản đồ này chọn hiện toàn bộ khu vực.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "A"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order li A",
+              "vi": "Thứ tự li A"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "B"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "?zone=B"
+              }
+            ],
+            "moTa": {
+              "en": "Type ?zone=B input → Order li B",
+              "vi": "Gõ ?zone=B input → Thứ tự li B"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "A",
+              "B"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "?zone=C"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type ?zone=C input → Order li A / B",
+              "vi": "Gõ ?zone=C input → Thứ tự li A / B"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Tất cả",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "?sort=up"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type ?sort=up input → Text h2 Tất cả",
+              "vi": "Gõ ?sort=up input → Chữ h2 Tất cả"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling the fallback only for empty values allows C. The hidden outdated-link check expects both districts and catches the empty list.|||Nếu chỉ dùng mặc định khi giá trị rỗng, C vẫn được nhận. Ca ẩn dùng liên kết cũ mong đợi cả hai khu và phát hiện danh sách trống."
+        },
+        {
+          "loi": "The traveler pastes ?zone=C. The heading reads Tất cả and both districts appear. The list already handles the all-district case. That branch needs one consistent value for missing, empty and unrecognized filters.|||Khách dán “?zone=C”. Tiêu đề ghi “Tất cả” và danh sách hiện A, B. Danh sách đã có nhánh hiện mọi khu. Nhánh này cần một giá trị thống nhất khi thiếu khóa, chuỗi trống hoặc mã không được nhận."
+        }
+      ]
+    },
+    {
+      "title": "Preserving unrelated query parameters",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Preserving unrelated query parameters</b> · Ticket</p><h4>Situation</h4>\n<p>A travel planner changes districts while keeping a page number. The shared link accumulates duplicate district parameters.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Workspace.jsx</code> UI or data for Workspace.</p>\n<p><code>src/components/Frame.jsx</code> UI or data for Frame.</p>\n<p><code>src/components/Instructions.jsx</code> UI or data for Instructions.</p>\n<p><code>src/lib/notice.js</code> Shift instructions.</p>\n<p><b>Should switching districts reset page?</b><br>Keep the current page and all other parameters.</p>\n<h4>What to do</h4>\n<ol><li>Update the existing zone in place within a fresh URLSearchParams instance. Keep page and preserve the parameter order.</li></ol>\n<h4>Example action and result</h4>\n<p>The traveler chooses B and then A. The final query is zone=A&amp;page=2.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Giữ tham số khác khi đổi bộ lọc</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Người lập tuyến đổi khu nhưng muốn giữ số trang. Liên kết chia sẻ lại chứa nhiều tham số khu vực trùng nhau.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Workspace.jsx</code> Phần giao diện hoặc dữ liệu của Workspace.</p>\n<p><code>src/components/Frame.jsx</code> Phần giao diện hoặc dữ liệu của Frame.</p>\n<p><code>src/components/Instructions.jsx</code> Phần giao diện hoặc dữ liệu của Instructions.</p>\n<p><code>src/lib/notice.js</code> Nội dung hướng dẫn của ca trực.</p>\n<p><b>Khi đổi khu, số trang có trở về 1 không?</b><br>Giữ số trang hiện tại và mọi tham số khác.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Bạn tạo URLSearchParams mới rồi cập nhật zone tại vị trí hiện có. Giữ nguyên page và thứ tự tham số.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách chọn B rồi chọn lại A. Chuỗi cuối cùng là “zone=A&amp;page=2”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The traveler chooses B and then A.|||Khách chọn B rồi chọn lại A.",
+      "outputSpec": "The final query is zone=A&page=2.|||Chuỗi cuối cùng là “zone=A&page=2”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The traveler chooses B and then A.|||Khách chọn B rồi chọn lại A.",
+          "output": "The final query is zone=A&page=2.|||Chuỗi cuối cùng là “zone=A&page=2”.",
+          "explanation": "Serialize the result once. Another click starts with one zone and one page, so the query never grows with repeated choices.|||Bạn chuyển kết quả thành chuỗi một lần. Cú bấm kế tiếp bắt đầu với một zone và một page nên chuỗi không dài thêm khi khách đổi qua lại."
+        }
+      ],
+      "hintsJson": [
+        "A travel planner changes districts while keeping a page number. The shared link accumulates duplicate district parameters. Trace the string from the output to the next click handler. Each click reads the result of the previous operation as its starting query.|||Người lập tuyến đổi khu nhưng muốn giữ số trang. Liên kết chia sẻ lại chứa nhiều tham số khu vực trùng nhau. Bạn theo dõi chuỗi từ màn hình vào hàm xử lý lần bấm tiếp theo. Mỗi lần bấm dùng kết quả trước đó làm truy vấn đầu vào.",
+        "Construct a fresh collection from the original string. Replacing the named value keeps unrelated keys and removes repeated instances of that key.|||Bạn tạo tập tham số mới từ chuỗi ban đầu. Thao tác thay giá trị theo tên giữ khóa khác và loại các lần lặp của chính khóa đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction changeZone(raw,zone){\n  const next = new URLSearchParams(raw);\n  next.append('zone',zone);\n  return next.toString();\n}\nexport function Workspace(){\n  const [raw,set]=React.useState('zone=A&page=2');\n  return <main>\n    <h2>Chi tiết</h2>\n    <button onClick={()=>set(changeZone(raw,'B'))}>Khu B</button>\n    <button onClick={()=>set(changeZone(raw,'A'))}>Khu A</button>\n    <output>{raw}</output>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Điều phối',\n  summary: 'Bản đồ',\n  area: 'Liên kết',\n  help: 'Kiểm tra trang hiện tại',\n  footer: 'Bản chia sẻ'\n};\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction changeZone(raw,zone){\n  const next = new URLSearchParams(raw);\n  next.set('zone',zone);\n  return next.toString();\n}\nexport function Workspace(){\n  const [raw,set]=React.useState('zone=A&page=2');\n  return <main>\n    <h2>Chi tiết</h2>\n    <button onClick={()=>set(changeZone(raw,'B'))}>Khu B</button>\n    <button onClick={()=>set(changeZone(raw,'A'))}>Khu A</button>\n    <output>{raw}</output>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Điều phối',\n  summary: 'Bản đồ',\n  area: 'Liên kết',\n  help: 'Kiểm tra trang hiện tại',\n  footer: 'Bản chia sẻ'\n};\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A travel planner changes districts while keeping a page number. The shared link accumulates duplicate district parameters. Trace the string from the output to the next click handler. Each click reads the result of the previous operation as its starting query.</li><li>Construct a fresh collection from the original string. Replacing the named value keeps unrelated keys and removes repeated instances of that key.</li><li>Serialize the result once. Another click starts with one zone and one page, so the query never grows with repeated choices.</li><li>The traveler chooses B and then A. The final query is zone=A&amp;amp;page=2. The page number belongs to a separate control and should survive district changes in this particular application.</li></ol><p>The transition depends on this part of the code.</p><pre><code>next.set('zone',zone);</code></pre><p>Deleting page loses the existing pagination. The hidden return to A checks the complete query including the unchanged page value.</p><p>Reset page when changing districts if the product wants to start from the first result. This ticket explicitly requests the existing page.</p><h4>Change summary</h4><p>Updated the district in the query string.<br>Preserved unrelated parameters.<br>Kept the existing order of keys.<br>Checked consecutive changes in both directions.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người lập tuyến đổi khu nhưng muốn giữ số trang. Liên kết chia sẻ lại chứa nhiều tham số khu vực trùng nhau. Bạn theo dõi chuỗi từ màn hình vào hàm xử lý lần bấm tiếp theo. Mỗi lần bấm dùng kết quả trước đó làm truy vấn đầu vào.</li><li>Bạn tạo tập tham số mới từ chuỗi ban đầu. Thao tác thay giá trị theo tên giữ khóa khác và loại các lần lặp của chính khóa đó.</li><li>Bạn chuyển kết quả thành chuỗi một lần. Cú bấm kế tiếp bắt đầu với một zone và một page nên chuỗi không dài thêm khi khách đổi qua lại.</li><li>Khách chọn B rồi chọn lại A. Chuỗi cuối cùng là “zone=A&amp;amp;page=2”. Số trang thuộc một nút điều khiển khác. Ứng dụng này yêu cầu giữ số trang dù khách đổi khu.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>next.set('zone',zone);</code></pre><p>Nếu xóa page, chương trình mất số trang. Ca ẩn quay về A kiểm toàn bộ chuỗi, gồm cả số trang cần giữ.</p><p>Nếu sản phẩm muốn trở về kết quả đầu tiên khi đổi khu, bạn có thể đặt lại page. Phiếu việc này yêu cầu giữ trang hiện tại.</p><h4>Mô tả thay đổi</h4><p>Cập nhật khu vực trong chuỗi truy vấn.<br>Giữ nguyên các tham số khác.<br>Giữ thứ tự khóa ban đầu.<br>Thử đổi khu liên tiếp theo cả hai chiều.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "zone=A&page=2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text output zone=A&page=2",
+              "vi": "Chữ output zone=A&page=2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "zone=B&page=2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text output zone=B&page=2",
+              "vi": "Bấm button → Chữ output zone=B&page=2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "zone=A&page=2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Text output zone=A&page=2",
+              "vi": "Bấm button → Bấm button #2 → Chữ output zone=A&page=2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Deleting page loses the existing pagination. The hidden return to A checks the complete query including the unchanged page value.|||Nếu xóa page, chương trình mất số trang. Ca ẩn quay về A kiểm toàn bộ chuỗi, gồm cả số trang cần giữ."
+        },
+        {
+          "loi": "The traveler chooses B and then A. The final query is zone=A&amp;page=2. The page number belongs to a separate control and should survive district changes in this particular application.|||Khách chọn B rồi chọn lại A. Chuỗi cuối cùng là “zone=A&amp;page=2”. Số trang thuộc một nút điều khiển khác. Ứng dụng này yêu cầu giữ số trang dù khách đổi khu."
+        }
+      ]
+    },
+    {
+      "title": "Restoring a filter with browser Back",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Restoring a filter with browser Back</b> · Screen design</p><h4>Situation</h4>\n<p>A tester uses a local history simulator. The address goes back but the selected district stays on the last page.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the selected district synchronized with the most recent history entry. Back removes one entry and cannot move before the initial page.</li></ol>\n<h4>Example action and result</h4>\n<p>The tester selects B, then C, then goes back. The page reads Khu B and ?zone=B.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Khôi phục bộ lọc khi quay lại</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Người thử dùng bộ mô phỏng lịch sử cục bộ. Địa chỉ lùi lại nhưng khu đang chọn vẫn thuộc trang vừa rời.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khu đang chọn phải khớp mục lịch sử cuối. Nút “Quay lại” bỏ một mục và không được lùi qua trang đầu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người thử chọn B, chọn C rồi bấm “Quay lại”. Trang hiện “Khu B” và “?zone=B”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The tester selects B, then C, then goes back.|||Người thử chọn B, chọn C rồi bấm “Quay lại”.",
+      "outputSpec": "The page reads Khu B and ?zone=B.|||Trang hiện “Khu B” và “?zone=B”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The tester selects B, then C, then goes back.|||Người thử chọn B, chọn C rồi bấm “Quay lại”.",
+          "output": "The page reads Khu B and ?zone=B.|||Trang hiện “Khu B” và “?zone=B”.",
+          "explanation": "Pass that address through the parser used by the page. Both the visible district and the address can now reflect the same navigation operation.|||Bạn đưa địa chỉ mới qua hàm đọc tham số. Nhờ vậy khu vực hiển thị và địa chỉ cùng phản ánh một lần điều hướng."
+        }
+      ],
+      "hintsJson": [
+        "A tester uses a local history simulator. The address goes back but the selected district stays on the last page. Identify the two values that the interface displays. The output reads the last history entry and the paragraph reads a separate district state.|||Người thử dùng bộ mô phỏng lịch sử cục bộ. Địa chỉ lùi lại nhưng khu đang chọn vẫn thuộc trang vừa rời. Bạn xác định hai giá trị hiển thị. Output đọc mục lịch sử cuối còn đoạn văn đọc state riêng của khu vực.",
+        "The back handler already removes the final entry. Read its new last URL immediately rather than reading the old state from the current render.|||Hàm back đã bỏ mục cuối. Bạn đọc địa chỉ cuối mới ngay từ mảng vừa tính thay vì đọc state cũ của lần render hiện tại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction read(raw){\n  return new URLSearchParams(raw).get('zone') ?? 'A';\n}\nexport default function App(){\n  const [history,setHistory]=React.useState(['?zone=A']);\n  const [zone,setZone]=React.useState('A');\n  function choose(next){\n    setHistory(old=>[...old,'?zone='+next]);\n    setZone(next);\n  }\n  function back(){\n    if(history.length===1)return;\n    const previous=history.slice(0,-1);\n    setHistory(previous);\n\n  }\n  return <main>\n    <button onClick={()=>choose('B')}>Khu B</button>\n    <button onClick={()=>choose('C')}>Khu C</button>\n    <button onClick={back}>Quay lại</button>\n    <p role=\"status\">Khu {zone}</p>\n    <output>{history.at(-1)}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction read(raw){\n  return new URLSearchParams(raw).get('zone') ?? 'A';\n}\nexport default function App(){\n  const [history,setHistory]=React.useState(['?zone=A']);\n  const [zone,setZone]=React.useState('A');\n  function choose(next){\n    setHistory(old=>[...old,'?zone='+next]);\n    setZone(next);\n  }\n  function back(){\n    if(history.length===1)return;\n    const previous=history.slice(0,-1);\n    setHistory(previous);\n    setZone(read(previous.at(-1)));\n  }\n  return <main>\n    <button onClick={()=>choose('B')}>Khu B</button>\n    <button onClick={()=>choose('C')}>Khu C</button>\n    <button onClick={back}>Quay lại</button>\n    <p role=\"status\">Khu {zone}</p>\n    <output>{history.at(-1)}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A tester uses a local history simulator. The address goes back but the selected district stays on the last page. Identify the two values that the interface displays. The output reads the last history entry and the paragraph reads a separate district state.</li><li>The back handler already removes the final entry. Read its new last URL immediately rather than reading the old state from the current render.</li><li>Pass that address through the parser used by the page. Both the visible district and the address can now reflect the same navigation operation.</li><li>The tester selects B, then C, then goes back. The page reads Khu B and ?zone=B. The previous list contains the entry the user should see after navigation, even when the last page was not the initial page.</li></ol><p>The transition depends on this part of the code.</p><pre><code>setZone(read(previous.at(-1)));</code></pre><p>Always returning to A works after one switch. The hidden two-page sequence expects B after one Back and exposes the fixed value.</p><p>In a real browser listen for popstate and read the new location. Here a local array makes the navigation sequence reproducible inside the sandbox.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người thử dùng bộ mô phỏng lịch sử cục bộ. Địa chỉ lùi lại nhưng khu đang chọn vẫn thuộc trang vừa rời. Bạn xác định hai giá trị hiển thị. Output đọc mục lịch sử cuối còn đoạn văn đọc state riêng của khu vực.</li><li>Hàm back đã bỏ mục cuối. Bạn đọc địa chỉ cuối mới ngay từ mảng vừa tính thay vì đọc state cũ của lần render hiện tại.</li><li>Bạn đưa địa chỉ mới qua hàm đọc tham số. Nhờ vậy khu vực hiển thị và địa chỉ cùng phản ánh một lần điều hướng.</li><li>Người thử chọn B, chọn C rồi bấm “Quay lại”. Trang hiện “Khu B” và “?zone=B”. Danh sách sau khi bỏ mục cuối chứa trang người dùng cần thấy sau khi quay lại. Trang đó có thể khác trang ban đầu.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>setZone(read(previous.at(-1)));</code></pre><p>Nếu luôn quay về A, ca đổi một lần sẽ qua. Ca ẩn đi qua hai trang mong đợi B sau một lần quay lại và phát hiện giá trị cố định.</p><p>Trên trình duyệt thật, bạn nghe popstate và đọc địa chỉ mới. Bài này dùng mảng cục bộ để tái hiện điều hướng trong khung chấm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "?zone=B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text output ?zone=B",
+              "vi": "Bấm button → Chữ output ?zone=B"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Khu A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #3 → Text p Khu A",
+              "vi": "Bấm button → Bấm button #3 → Chữ p Khu A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Khu B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Click button #3 → Text p Khu B",
+              "vi": "Bấm button → Bấm button #2 → Bấm button #3 → Chữ p Khu B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always returning to A works after one switch. The hidden two-page sequence expects B after one Back and exposes the fixed value.|||Nếu luôn quay về A, ca đổi một lần sẽ qua. Ca ẩn đi qua hai trang mong đợi B sau một lần quay lại và phát hiện giá trị cố định."
+        },
+        {
+          "loi": "The tester selects B, then C, then goes back. The page reads Khu B and ?zone=B. The previous list contains the entry the user should see after navigation, even when the last page was not the initial page.|||Người thử chọn B, chọn C rồi bấm “Quay lại”. Trang hiện “Khu B” và “?zone=B”. Danh sách sau khi bỏ mục cuối chứa trang người dùng cần thấy sau khi quay lại. Trang đó có thể khác trang ban đầu."
+        }
+      ]
+    }
+  ]
+}

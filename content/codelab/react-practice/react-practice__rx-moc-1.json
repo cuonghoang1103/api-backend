@@ -7,10 +7,10 @@
   },
   "exercises": [
     {
-      "title": "The repair counter board",
+      "title": "Repair board with grouped tickets",
       "language": "javascript",
       "difficulty": "HARD",
-      "estimatedMinutes": 45,
+      "estimatedMinutes": 35,
       "points": 30,
       "concepts": [
         "React",
@@ -26,44 +26,97 @@
         "project",
         "jsx"
       ],
-      "problemHtml": "<p><b>The repair counter board</b> · Mini project</p><h4>Situation</h4>\n<p>A repair desk needs a board for three shifts. Two fans arrive in the morning and the technician must distinguish the urgent one. An empty afternoon still needs a heading for the handover.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Build App → Shift → Job. Give each shift a named section and an h2 with its name and count in parentheses.</li><li>Show Chưa có phiếu instead of a list for an empty shift. Otherwise render an ordered list in input order.</li><li>Use an h3 with id, spaced dot and device, then a paragraph with minutes and phút. Only urgent jobs get strong Gấp.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the morning board. → <b>Sáng (2), A1 · Quạt, A3 · Quạt</b></p>\n<h4>Notes</h4>\n<p>Keep shift names and job ids as stable keys. Treat the data as read-only. The board is a static preview.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Build App → Shift → Job. Give each shift a named section and an h2 with its name and count in parentheses.</li>\n  <li>Show Chưa có phiếu instead of a list for an empty shift. Otherwise render an ordered list in input order.</li>\n  <li>Use an h3 with id, spaced dot and device, then a paragraph with minutes and phút. Only urgent jobs get strong Gấp.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
-      "problemHtmlVi": "<p><b>Bảng quầy sửa chữa</b> · Dự án nhỏ</p><h4>Tình huống</h4>\n<p>Quầy sửa chữa cần bảng cho ba ca. Buổi sáng nhận hai quạt và kỹ thuật viên phải phân biệt chiếc cần sửa gấp. Buổi chiều trống vẫn cần tiêu đề để bàn giao.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dựng App → Shift → Job. Mỗi ca có section tên ca và h2 gồm tên cùng số lượng trong ngoặc.</li><li>Ca trống hiện Chưa có phiếu thay danh sách. Ca có phiếu hiện danh sách đánh số theo thứ tự đầu vào.</li><li>Dùng h3 gồm id, dấu chấm giữa có cách và device, rồi đoạn văn gồm minutes và phút. Chỉ phiếu gấp có strong Gấp.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc bảng sáng. → <b>Sáng (2), A1 · Quạt, A3 · Quạt</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ tên ca và id phiếu làm khóa ổn định. Chỉ đọc dữ liệu. Bảng là bản xem trước tĩnh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dựng App → Shift → Job. Mỗi ca có section tên ca và h2 gồm tên cùng số lượng trong ngoặc.</li>\n  <li>Ca trống hiện Chưa có phiếu thay danh sách. Ca có phiếu hiện danh sách đánh số theo thứ tự đầu vào.</li>\n  <li>Dùng h3 gồm id, dấu chấm giữa có cách và device, rồi đoạn văn gồm minutes và phút. Chỉ phiếu gấp có strong Gấp.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
-      "inputSpec": "Read the morning board.|||Đọc bảng sáng.",
-      "outputSpec": "Sáng (2), A1 · Quạt, A3 · Quạt",
+      "problemHtml": "<p><b>Repair board with grouped tickets</b> · Mini project</p><h4>Situation</h4>\n<p>A repair desk needs a board for three shifts. Two fans arrive in the morning and the technician must distinguish the urgent one. An empty afternoon still needs a heading for the handover.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Shifts.jsx</code> UI or data for Shifts.</p>\n<p><code>src/components/Shift.jsx</code> UI or data for Shift.</p>\n<p><code>src/components/Job.jsx</code> UI or data for Job.</p>\n<p><code>src/components/Summary.jsx</code> UI or data for Summary.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Build App → Shift → Job. Give each shift a named section and an h2 with its name and count in parentheses.</li><li><b>Stage 2</b> · Show Chưa có phiếu instead of a list for an empty shift. Otherwise render an ordered list in input order.</li><li><b>Stage 3</b> · Calculate the overall and urgent ticket counts in Summary. Show Tổng phiếu 3 and Cần gấp 1.</li><li><b>Stage 4</b> · Use an h3 with id, spaced dot and device, then a paragraph with minutes and phút. Only urgent jobs get strong Gấp.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the morning board. The result is Sáng (2), A1 · Quạt, A3 · Quạt.</p>\n<h4>Notes</h4>\n<p>Keep shift names and job ids as stable keys. Treat the data as read-only. The board is a static preview.</p>",
+      "problemHtmlVi": "<p><b>Bảng phiếu sửa chữa theo ca</b> · Dự án nhỏ</p><h4>Tình huống</h4>\n<p>Quầy sửa chữa cần bảng cho ba ca. Buổi sáng nhận hai quạt và kỹ thuật viên phải phân biệt chiếc cần sửa gấp. Buổi chiều trống vẫn cần tiêu đề để bàn giao.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Shifts.jsx</code> Phần giao diện hoặc dữ liệu của Shifts.</p>\n<p><code>src/components/Shift.jsx</code> Phần giao diện hoặc dữ liệu của Shift.</p>\n<p><code>src/components/Job.jsx</code> Phần giao diện hoặc dữ liệu của Job.</p>\n<p><code>src/components/Summary.jsx</code> Phần giao diện hoặc dữ liệu của Summary.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Dựng App → Shift → Job. Mỗi ca có section tên ca và h2 gồm tên cùng số lượng trong ngoặc.</li><li><b>Chặng 2</b> · Ca trống hiện Chưa có phiếu thay danh sách. Ca có phiếu hiện danh sách đánh số theo thứ tự đầu vào.</li><li><b>Chặng 3</b> · Trong Summary, tính số phiếu toàn quầy và số phiếu gấp. Hiện Tổng phiếu 3 và Cần gấp 1.</li><li><b>Chặng 4</b> · Dùng h3 gồm id, dấu chấm giữa có cách và device, rồi đoạn văn gồm minutes và phút. Chỉ phiếu gấp có strong Gấp.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên mở bảng sáng. Dưới tiêu đề “Sáng (2)”, họ thấy hai phiếu “A1 · Quạt” và “A3 · Quạt”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ tên ca và id phiếu làm khóa ổn định. Chỉ đọc dữ liệu. Bảng là bản xem trước tĩnh.</p>",
+      "inputSpec": "Read the morning board.|||Kỹ thuật viên mở bảng sáng.",
+      "outputSpec": "The result is Sáng (2), A1 · Quạt, A3 · Quạt.|||Dưới tiêu đề “Sáng (2)”, họ thấy hai phiếu “A1 · Quạt” và “A3 · Quạt”.",
       "constraints": "Keep shift names and job ids as stable keys. Treat the data as read-only. The board is a static preview.|||Giữ tên ca và id phiếu làm khóa ổn định. Chỉ đọc dữ liệu. Bảng là bản xem trước tĩnh.",
       "examplesJson": [
         {
-          "input": "Read the morning board.|||Đọc bảng sáng.",
-          "output": "Sáng (2), A1 · Quạt, A3 · Quạt",
+          "input": "Read the morning board.|||Kỹ thuật viên mở bảng sáng.",
+          "output": "The result is Sáng (2), A1 · Quạt, A3 · Quạt.|||Dưới tiêu đề “Sáng (2)”, họ thấy hai phiếu “A1 · Quạt” và “A3 · Quạt”.",
           "explanation": "Check the afternoon before building its list. An explicit empty message makes a missing workload distinguishable from a broken page.|||Kiểm ca chiều trước khi dựng danh sách. Thông báo trống rõ ràng giúp phân biệt chưa có việc với trang hỏng."
         }
       ],
       "hintsJson": [
         "Draw the three levels on paper. App owns the shift order, Shift owns each section and Job presents a single repair ticket.|||Vẽ ba tầng lên giấy. App quản lý thứ tự ca, Shift quản lý từng phần và Job trình bày một phiếu sửa chữa.",
-        "Trace the morning data twice, once for the count and once for the rows. The two fans have distinct identifiers and different urgency.|||Lần dữ liệu sáng hai lượt, một lượt cho số lượng và một lượt cho các dòng. Hai quạt khác định danh và mức khẩn."
+        "Trace the morning data twice, once for the count and once for the rows. The two fans have distinct identifiers and different urgency.|||Theo dõi dữ liệu sáng hai lượt, một lượt cho số lượng và một lượt cho các dòng. Hai quạt khác định danh và mức khẩn."
       ],
       "starterCodeJson": [
         {
           "name": "src/App.jsx",
           "language": "jsx",
-          "code": "import React from 'react';\nconst shifts = [\n  { name:'Sáng', jobs:[\n    { id:'A1', device:'Quạt', minutes:0 },\n    { id:'A3', device:'Quạt', minutes:15, urgent:true }\n  ] },\n  { name:'Chiều', jobs:[] },\n  { name:'Tối', jobs:[{ id:'B2', device:'Đèn bàn', minutes:5 }] }\n];\n\nfunction Job({ job }) {\n  return <li>\n    <h3>{job.id} · {job.device}</h3>\n    <p>{job.minutes} phút</p>\n    {job.urgent && <strong>Gấp</strong>}\n  </li>;\n}\n\nfunction Shift({ name, jobs }) {\n  return <section aria-label={name}>\n    <h2>{name} ({jobs.length})</h2>\n    <p>Chưa có phiếu</p>\n  </section>;\n}\n\nexport default function App() {\n  return <main>\n    <h1>Quầy sửa chữa</h1>\n    {shifts.map(shift => <Shift key={shift.name} {...shift} />)}\n  </main>;\n}\n"
+          "code": "import React from 'react';\nimport { shifts } from './components/Shifts';\nimport { Shift } from './components/Shift';\nimport { Summary } from './components/Summary';\n\nexport default function App() {\n  return <main>\n    <h1>Quầy sửa chữa</h1>\n    <Summary shifts={shifts} />\n    {shifts.map(shift => <Shift key={shift.name} {...shift} />)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Shifts.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst shifts = [\n  { name:'Sáng', jobs:[\n    { id:'A1', device:'Quạt', minutes:0 },\n    { id:'A3', device:'Quạt', minutes:15, urgent:true }\n  ] },\n  { name:'Chiều', jobs:[] },\n  { name:'Tối', jobs:[{ id:'B2', device:'Đèn bàn', minutes:5 }] }\n];\n\nexport { shifts };\n"
+        },
+        {
+          "name": "src/components/Shift.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Shift({ name, jobs }) {\n  return <section aria-label={name}>\n    <h2>{name} (0)</h2>\n    <p>Chưa có phiếu</p>\n  </section>;\n}\n\nexport { Shift };\n"
+        },
+        {
+          "name": "src/components/Job.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Job({ job }) {\n  return <li>\n    <h3>{job.id} · {job.device}</h3>\n    <p>Chưa biết</p>\n\n  </li>;\n}\n\nexport { Job };\n"
+        },
+        {
+          "name": "src/components/Summary.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { shifts } from './Shifts';\n\nfunction Summary({ shifts }) {\n  const all = shifts.reduce((n, shift) => n + shift.jobs.length, 0);\n  const urgent = shifts.reduce((n, shift) =>\n    n + shift.jobs.filter(job => job.urgent).length, 0);\n  return (\n    <aside aria-label=\"Tổng hợp\">\n      <p>Tổng phiếu {all}</p>\n      <p>Cần gấp 0</p>\n    </aside>\n  );\n}\n\nexport { Summary };\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "src/App.jsx",
           "language": "jsx",
-          "code": "import React from 'react';\nconst shifts = [\n  { name:'Sáng', jobs:[\n    { id:'A1', device:'Quạt', minutes:0 },\n    { id:'A3', device:'Quạt', minutes:15, urgent:true }\n  ] },\n  { name:'Chiều', jobs:[] },\n  { name:'Tối', jobs:[{ id:'B2', device:'Đèn bàn', minutes:5 }] }\n];\n\nfunction Job({ job }) {\n  return <li>\n    <h3>{job.id} · {job.device}</h3>\n    <p>{job.minutes} phút</p>\n    {job.urgent && <strong>Gấp</strong>}\n  </li>;\n}\n\nfunction Shift({ name, jobs }) {\n  return <section aria-label={name}>\n    <h2>{name} ({jobs.length})</h2>\n    {jobs.length === 0\n      ? <p>Chưa có phiếu</p>\n      : <ol>{jobs.map(job => <Job key={job.id} job={job} />)}</ol>}\n  </section>;\n}\n\nexport default function App() {\n  return <main>\n    <h1>Quầy sửa chữa</h1>\n    {shifts.map(shift => <Shift key={shift.name} {...shift} />)}\n  </main>;\n}\n"
+          "code": "import React from 'react';\nimport { shifts } from './components/Shifts';\nimport { Shift } from './components/Shift';\nimport { Summary } from './components/Summary';\n\nexport default function App() {\n  return <main>\n    <h1>Quầy sửa chữa</h1>\n    <Summary shifts={shifts} />\n    {shifts.map(shift => <Shift key={shift.name} {...shift} />)}\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Shifts.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst shifts = [\n  { name:'Sáng', jobs:[\n    { id:'A1', device:'Quạt', minutes:0 },\n    { id:'A3', device:'Quạt', minutes:15, urgent:true }\n  ] },\n  { name:'Chiều', jobs:[] },\n  { name:'Tối', jobs:[{ id:'B2', device:'Đèn bàn', minutes:5 }] }\n];\n\nexport { shifts };\n"
+        },
+        {
+          "name": "src/components/Shift.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Job } from './Job';\n\nfunction Shift({ name, jobs }) {\n  return <section aria-label={name}>\n    <h2>{name} ({jobs.length})</h2>\n    {jobs.length === 0\n      ? <p>Chưa có phiếu</p>\n      : <ol>{jobs.map(job => <Job key={job.id} job={job} />)}</ol>}\n  </section>;\n}\n\nexport { Shift };\n"
+        },
+        {
+          "name": "src/components/Job.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Job({ job }) {\n  return <li>\n    <h3>{job.id} · {job.device}</h3>\n    <p>{job.minutes} phút</p>\n    {job.urgent && <strong>Gấp</strong>}\n  </li>;\n}\n\nexport { Job };\n"
+        },
+        {
+          "name": "src/components/Summary.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { shifts } from './Shifts';\n\nfunction Summary({ shifts }) {\n  const all = shifts.reduce((n, shift) => n + shift.jobs.length, 0);\n  const urgent = shifts.reduce((n, shift) =>\n    n + shift.jobs.filter(job => job.urgent).length, 0);\n  return (\n    <aside aria-label=\"Tổng hợp\">\n      <p>Tổng phiếu {all}</p>\n      <p>Cần gấp {urgent}</p>\n    </aside>\n  );\n}\n\nexport { Summary };\n"
         }
       ],
-      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Draw the three levels on paper. App owns the shift order, Shift owns each section and Job presents a single repair ticket.</li><li>Trace the morning data twice, once for the count and once for the rows. The two fans have distinct identifiers and different urgency.</li><li>Check the afternoon before building its list. An explicit empty message makes a missing workload distinguishable from a broken page.</li><li>Keep zero minutes visible because the first fan has already been inspected. Only the second job supplies the optional urgency flag.</li><li>Check the result against the example. Read the morning board. The expected result is Sáng (2), A1 · Quạt, A3 · Quạt.</li></ol><pre><code>{jobs.length === 0\n      ? &lt;p&gt;Chưa có phiếu&lt;/p&gt;\n      : &lt;ol&gt;{jobs.map(job =&gt; &lt;Job key={job.id} job={job} /&gt;)}&lt;/ol&gt;}</code></pre><p>Keying by device collides for the fans. The hidden source check catches that shortcut and the empty shift check rejects an empty list.</p><p>Extract the shift header as a separate component when another screen also needs it. The current header is short and belongs to Shift.</p>",
-      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Vẽ ba tầng lên giấy. App quản lý thứ tự ca, Shift quản lý từng phần và Job trình bày một phiếu sửa chữa.</li><li>Lần dữ liệu sáng hai lượt, một lượt cho số lượng và một lượt cho các dòng. Hai quạt khác định danh và mức khẩn.</li><li>Kiểm ca chiều trước khi dựng danh sách. Thông báo trống rõ ràng giúp phân biệt chưa có việc với trang hỏng.</li><li>Giữ số phút bằng không vì quạt đầu đã kiểm tra xong. Chỉ phiếu thứ hai truyền cờ khẩn tùy chọn.</li><li>Đối chiếu kết quả với ví dụ. Đọc bảng sáng. Kết quả cần thấy là Sáng (2), A1 · Quạt, A3 · Quạt.</li></ol><pre><code>{jobs.length === 0\n      ? &lt;p&gt;Chưa có phiếu&lt;/p&gt;\n      : &lt;ol&gt;{jobs.map(job =&gt; &lt;Job key={job.id} job={job} /&gt;)}&lt;/ol&gt;}</code></pre><p>Dùng thiết bị làm khóa gây trùng hai quạt. Kiểm mã ẩn bắt cách này và kiểm ca trống bác danh sách rỗng.</p><p>Tách đầu ca thành component riêng khi màn hình khác cũng cần. Đầu ca hiện ngắn và thuộc Shift.</p>",
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Draw the three levels on paper. App owns the shift order, Shift owns each section and Job presents a single repair ticket.</li><li>Trace the morning data twice, once for the count and once for the rows. The two fans have distinct identifiers and different urgency.</li><li>Check the afternoon before building its list. An explicit empty message makes a missing workload distinguishable from a broken page.</li><li>Keep zero minutes visible because the first fan has already been inspected. Only the second job supplies the optional urgency flag. The summary counts every ticket once. The empty shift contributes zero, and only A3 contributes to the urgent total.</li></ol><p>The change belongs at this point in the component.</p><pre><code>{jobs.length === 0\n      ? &lt;p&gt;Chưa có phiếu&lt;/p&gt;\n      : &lt;ol&gt;{jobs.map(job =&gt; &lt;Job key={job.id} job={job} /&gt;)}&lt;/ol&gt;}</code></pre><p>Keying by device collides for the fans. The hidden source check catches that shortcut and the empty shift check rejects an empty list.</p><p>Extract the shift header as a separate component when another screen also needs it. The current header is short and belongs to Shift.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Vẽ ba tầng lên giấy. App quản lý thứ tự ca, Shift quản lý từng phần và Job trình bày một phiếu sửa chữa.</li><li>Theo dõi dữ liệu sáng hai lượt, một lượt cho số lượng và một lượt cho các dòng. Hai quạt khác định danh và mức khẩn.</li><li>Kiểm ca chiều trước khi dựng danh sách. Thông báo trống rõ ràng giúp phân biệt chưa có việc với trang hỏng.</li><li>Giữ số phút bằng không vì quạt đầu đã kiểm tra xong. Chỉ phiếu thứ hai truyền cờ khẩn tùy chọn. Bảng tổng hợp đếm mỗi phiếu một lần. Ca chiều có 0 phiếu, còn A3 là phiếu gấp duy nhất trong ngày.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>{jobs.length === 0\n      ? &lt;p&gt;Chưa có phiếu&lt;/p&gt;\n      : &lt;ol&gt;{jobs.map(job =&gt; &lt;Job key={job.id} job={job} /&gt;)}&lt;/ol&gt;}</code></pre><p>Dùng thiết bị làm khóa gây trùng hai quạt. Ca kiểm mã ẩn bắt cách này và kiểm ca trống từ chối danh sách rỗng.</p><p>Tách đầu ca thành component riêng khi màn hình khác cũng cần. Đầu ca hiện ngắn và thuộc Shift.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
         "loai": "react",
         "renderTu": "src/App.jsx",
         "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "aside p",
+            "mongDoi": [
+              "Tổng phiếu 3",
+              "Cần gấp 1"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order aside p Tổng phiếu 3 / Cần gấp 1",
+              "vi": "Thứ tự aside p Tổng phiếu 3 / Cần gấp 1"
+            }
+          },
           {
             "kiem": "danh-sach-text",
             "selector": "h2",
@@ -152,7 +205,7 @@
             "kiem": "ma-nguon",
             "khop": "<Job\\s+key=\\{job\\.id\\}",
             "phuDinh": false,
-            "tep": "src/App.jsx",
+            "tep": "src/components/Shift.jsx",
             "truoc": [],
             "an": true,
             "moTa": {
@@ -166,10 +219,10 @@
       "kind": "project",
       "mistakesJson": [
         {
-          "loi": "Keying by device collides for the fans. The hidden source check catches that shortcut and the empty shift check rejects an empty list.|||Dùng thiết bị làm khóa gây trùng hai quạt. Kiểm mã ẩn bắt cách này và kiểm ca trống bác danh sách rỗng."
+          "loi": "Keying by device collides for the fans. The hidden source check catches that shortcut and the empty shift check rejects an empty list.|||Dùng thiết bị làm khóa gây trùng hai quạt. Ca kiểm mã ẩn bắt cách này và kiểm ca trống từ chối danh sách rỗng."
         },
         {
-          "loi": "Keep zero minutes visible because the first fan has already been inspected. Only the second job supplies the optional urgency flag.|||Giữ số phút bằng không vì quạt đầu đã kiểm tra xong. Chỉ phiếu thứ hai truyền cờ khẩn tùy chọn."
+          "loi": "Keep zero minutes visible because the first fan has already been inspected. Only the second job supplies the optional urgency flag. The summary counts every ticket once. The empty shift contributes zero, and only A3 contributes to the urgent total.|||Giữ số phút bằng không vì quạt đầu đã kiểm tra xong. Chỉ phiếu thứ hai truyền cờ khẩn tùy chọn. Bảng tổng hợp đếm mỗi phiếu một lần. Ca chiều có 0 phiếu, còn A3 là phiếu gấp duy nhất trong ngày."
         }
       ]
     }

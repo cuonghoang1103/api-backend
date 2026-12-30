@@ -1,0 +1,670 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-4-4-custom-hook",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-4-4-custom-hook"
+  },
+  "exercises": [
+    {
+      "title": "Restoring an empty saved draft",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Restoring an empty saved draft</b> · Warm-up</p><h4>Situation</h4>\n<p>An editor clears a draft. The original sample text comes back when the screen opens again.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Read draft on the first render. Use Mẫu only for a missing entry.</li><li>Preserve a stored empty string and allow further edits.</li></ol>\n<h4>Example action and result</h4>\n<p>The editor opens a saved blank draft. The field is empty.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Khôi phục bản nháp đã xóa chữ</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Biên tập viên xóa chữ trong bản nháp. Khi mở lại màn hình, chữ mẫu xuất hiện trở lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi mở trang, hook đọc khóa draft. Chỉ khi khóa chưa tồn tại thì ô nhập mới hiện “Mẫu”.</li><li>Nếu đã lưu chuỗi rỗng, ô nhập phải giữ nguyên và cho phép sửa tiếp.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Biên tập viên mở bản nháp đã lưu với nội dung rỗng. Ô nhập vẫn trống.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The editor opens a saved blank draft.|||Biên tập viên mở bản nháp đã lưu với nội dung rỗng.",
+      "outputSpec": "The field is empty.|||Ô nhập vẫn trống.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The editor opens a saved blank draft.|||Biên tập viên mở bản nháp đã lưu với nội dung rỗng.",
+          "output": "The field is empty.|||Ô nhập vẫn trống.",
+          "explanation": "Use the fallback only for missing data. The editor can then accept the blank draft without reintroducing the earlier sample text.|||Bạn chỉ dùng chữ mặc định khi thiếu dữ liệu. Trình sửa nhờ vậy giữ được bản nháp trống mà không đưa chữ mẫu cũ trở lại."
+        }
+      ],
+      "hintsJson": [
+        "Locate the lazy initializer passed to useState. React calls it to obtain the starting value when the draft editor mounts.|||Bạn tìm hàm khởi tạo truyền vào useState. React gọi hàm này để lấy nội dung ban đầu khi gắn trình sửa bản nháp.",
+        "The browser returns null if a storage key is absent. A stored empty string represents a value that the user deliberately entered.|||Trình duyệt trả null khi khóa chưa tồn tại. Chuỗi rỗng đã lưu biểu thị một giá trị mà người dùng đã chủ động chọn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useDraft() {\n  return React.useState(()=>'Mẫu');\n}\nexport default function App() {\n  const [text,setText] = useDraft();\n  return <input aria-label=\"Nháp\" value={text} onChange={e=>setText(e.target.value)} />;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useDraft() {\n  return React.useState(()=>localStorage.getItem('draft') ?? 'Mẫu');\n}\nexport default function App() {\n  const [text,setText] = useDraft();\n  return <input aria-label=\"Nháp\" value={text} onChange={e=>setText(e.target.value)} />;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Locate the lazy initializer passed to useState. React calls it to obtain the starting value when the draft editor mounts.</li><li>The browser returns null if a storage key is absent. A stored empty string represents a value that the user deliberately entered.</li><li>Use the fallback only for missing data. The editor can then accept the blank draft without reintroducing the earlier sample text.</li><li>After mounting, typing updates the existing state. Reading storage again on every render could overwrite a partially edited value before it is saved.</li></ol><p>The initializer distinguishes a missing key from a stored blank string.</p><pre><code>localStorage.getItem('draft') ?? 'Mẫu'</code></pre><p>Using the logical OR fallback fails the hidden empty draft check because it treats an empty string as false.</p><p>For a field that must always contain text, a fallback for empty strings may be appropriate. This editor permits empty drafts.</p><p>The editor opens a saved blank draft. The field is empty.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn tìm hàm khởi tạo truyền vào useState. React gọi hàm này để lấy nội dung ban đầu khi gắn trình sửa bản nháp.</li><li>Trình duyệt trả null khi khóa chưa tồn tại. Chuỗi rỗng đã lưu biểu thị một giá trị mà người dùng đã chủ động chọn.</li><li>Bạn chỉ dùng chữ mặc định khi thiếu dữ liệu. Trình sửa nhờ vậy giữ được bản nháp trống mà không đưa chữ mẫu cũ trở lại.</li><li>Sau khi mở trang, người dùng gõ chữ để cập nhật state. Nếu đọc lại kho mỗi lần render, chương trình có thể ghi đè phần đang sửa trước khi lưu.</li></ol><p>Hàm khởi tạo sau phân biệt khóa chưa có với chuỗi trống đã lưu.</p><pre><code>localStorage.getItem('draft') ?? 'Mẫu'</code></pre><p>Nếu dùng phép hoặc, ca ẩn mở bản nháp trống sẽ trượt vì chuỗi rỗng được coi là sai.</p><p>Nếu ô bắt buộc có chữ, bạn có thể dùng giá trị dự phòng cho chuỗi rỗng. Trình sửa này cho phép bản nháp trống.</p><p>Biên tập viên mở bản nháp đã lưu với nội dung rỗng. Ô nhập vẫn trống.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "Mẫu",
+            "truoc": [],
+            "moTa": {
+              "en": "Property input value Mẫu",
+              "vi": "Thuộc tính input value Mẫu"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [],
+            "khoCucBo": {
+              "draft": ""
+            },
+            "an": true,
+            "moTa": {
+              "en": "Property input value ",
+              "vi": "Thuộc tính input value "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using the logical OR fallback fails the hidden empty draft check because it treats an empty string as false.|||Nếu dùng phép hoặc, ca ẩn mở bản nháp trống sẽ trượt vì chuỗi rỗng được coi là sai."
+        },
+        {
+          "loi": "After mounting, typing updates the existing state. Reading storage again on every render could overwrite a partially edited value before it is saved.|||Sau khi mở trang, người dùng gõ chữ để cập nhật state. Nếu đọc lại kho mỗi lần render, chương trình có thể ghi đè phần đang sửa trước khi lưu."
+        }
+      ]
+    },
+    {
+      "title": "Storage defaults and delayed search",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Storage defaults and delayed search</b> · Code reading</p><h4>Situation</h4>\n<p>An editor wants each draft to survive a reload. Several pages use the same storage rules, and the team wants to extract them.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. A missing entry with value null gives A for both fallbacks.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Giá trị mặc định và tìm kiếm trì hoãn</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Biên tập viên muốn bản nháp còn sau khi tải lại. Nhiều trang dùng chung quy tắc lưu nên nhóm muốn tách logic thành hook.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Nếu giá trị là null, cả hai biểu thức dự phòng đều cho A.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "A missing entry with value null gives A for both fallbacks.|||Nếu giá trị là null, cả hai biểu thức dự phòng đều cho A.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "A missing entry with value null gives A for both fallbacks.|||Nếu giá trị là null, cả hai biểu thức dự phòng đều cho A.",
+          "explanation": "In the second example, every iteration makes a fresh function. It holds the word from that iteration, and the variable pending changes to point at it.|||Ở ví dụ thứ hai, mỗi vòng lặp tạo một hàm mới. Hàm đó giữ từ của lượt tương ứng và biến pending chuyển sang trỏ vào hàm mới."
+        }
+      ],
+      "hintsJson": [
+        "Read the initial stored value before choosing a fallback. An empty string records a deliberate edit, while a missing entry has no stored value.|||Bạn đọc giá trị đã lưu trước khi chọn mặc định. Chuỗi rỗng có thể là kết quả người dùng cố ý xóa chữ. Mục bị thiếu thì chưa có giá trị lưu.",
+        "Compare the two fallbacks. A nullish check preserves the empty draft and a truthiness check chooses the supplied default instead.|||Bạn so hai phép dự phòng. Phép kiểm null hoặc undefined giữ bản nháp trống, còn phép kiểm đúng sai theo giá trị sẽ chọn chữ mặc định."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b [\"\",\"A\"] / [\"\",\"A\"]\nq2 c moc / moc\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the initial stored value before choosing a fallback. An empty string records a deliberate edit, while a missing entry has no stored value.</li><li>Compare the two fallbacks. A nullish check preserves the empty draft and a truthiness check chooses the supplied default instead.</li><li>In the second example, every iteration makes a fresh function. It holds the word from that iteration, and the variable pending changes to point at it.</li><li>Only the final callback runs. A real debounce hook delays a search until typing pauses and cancels earlier scheduled work during cleanup.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const saved = '';\nJSON.stringify([saved ?? 'A', saved || 'A'])</code></pre><p>Reading the first term ignores the replacements. A debounce hook with no cancellation could actually run all three searches in a row.</p><p>Use immediate filtering for short local lists. A delayed search is useful when each new query would request data from a service.</p><p><b>1. [\"\",\"A\"]</b> The first operator replaces only null and undefined. The second also replaces an empty string.</p><p><b>2. moc</b> Replacing the pending callback leaves the final search term available at execution.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn đọc giá trị đã lưu trước khi chọn mặc định. Chuỗi rỗng có thể là kết quả người dùng cố ý xóa chữ. Mục bị thiếu thì chưa có giá trị lưu.</li><li>Bạn so hai phép dự phòng. Phép kiểm null hoặc undefined giữ bản nháp trống, còn phép kiểm đúng sai theo giá trị sẽ chọn chữ mặc định.</li><li>Ở ví dụ thứ hai, mỗi vòng lặp tạo một hàm mới. Hàm đó giữ từ của lượt tương ứng và biến pending chuyển sang trỏ vào hàm mới.</li><li>Chỉ hàm cuối chạy. Hook debounce thực tế đợi người dùng ngừng gõ rồi mới tìm, đồng thời hủy việc đã hẹn trước trong bước dọn dẹp.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const saved = '';\nJSON.stringify([saved ?? 'A', saved || 'A'])</code></pre><p>Nếu chọn từ đầu tiên, bạn đã bỏ qua hai lần thay hàm. Hook debounce thiếu bước hủy có thể chạy cả ba lượt tìm liên tiếp.</p><p>Bạn có thể lọc ngay nếu danh sách cục bộ ngắn. Trì hoãn hữu ích khi mỗi lần gõ đều có thể phát sinh một yêu cầu tới dịch vụ.</p><p><b>1. [\"\",\"A\"]</b> Toán tử đầu chỉ thay null và undefined. Toán tử sau thay cả chuỗi rỗng.</p><p><b>2. moc</b> Hàm mới thay hàm đang chờ trước đó nên khi chạy, nó đọc từ tìm kiếm cuối cùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const saved = '';\nJSON.stringify([saved ?? 'A', saved || 'A'])</code></pre><p>What do the fallback expressions produce? / Hai biểu thức dự phòng trả về gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "[\"A\",\"A\"] / [\"A\",\"A\"]"
+              },
+              {
+                "ma": "b",
+                "noiDung": "[\"\",\"A\"] / [\"\",\"A\"]"
+              },
+              {
+                "ma": "c",
+                "noiDung": "[null,\"A\"] / [null,\"A\"]"
+              },
+              {
+                "ma": "d",
+                "noiDung": "[\"\",\"\"] / [\"\",\"\"]"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The first operator replaces only null and undefined. The second also replaces an empty string. / Toán tử đầu chỉ thay null và undefined. Toán tử sau thay cả chuỗi rỗng.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>let pending;\nfor(const term of ['m','mo','moc']) pending=()=&gt;term;\npending()</code></pre><p>Only the final pending callback fires. What does it return? / Chỉ hàm đang chờ cuối cùng chạy. Hàm đó trả về gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "mo / mo"
+              },
+              {
+                "ma": "b",
+                "noiDung": "m / m"
+              },
+              {
+                "ma": "c",
+                "noiDung": "moc / moc"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Replacing the pending callback leaves the final search term available at execution. / Hàm mới thay hàm đang chờ trước đó nên khi chạy, nó đọc từ tìm kiếm cuối cùng.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading the first term ignores the replacements. A debounce hook with no cancellation could actually run all three searches in a row.|||Nếu chọn từ đầu tiên, bạn đã bỏ qua hai lần thay hàm. Hook debounce thiếu bước hủy có thể chạy cả ba lượt tìm liên tiếp."
+        },
+        {
+          "loi": "Only the final callback runs. A real debounce hook delays a search until typing pauses and cancels earlier scheduled work during cleanup.|||Chỉ hàm cuối chạy. Hook debounce thực tế đợi người dùng ngừng gõ rồi mới tìm, đồng thời hủy việc đã hẹn trước trong bước dọn dẹp."
+        }
+      ]
+    },
+    {
+      "title": "One storage hook for two drafts",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>One storage hook for two drafts</b> · Ticket</p><h4>Situation</h4>\n<p>An editor writes a headline and a body. After a reload, one field loses its text because the two writes collide.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Workspace.jsx</code> UI or data for Workspace.</p>\n<p><code>src/components/Frame.jsx</code> UI or data for Frame.</p>\n<p><code>src/components/Instructions.jsx</code> UI or data for Instructions.</p>\n<p><code>src/lib/notice.js</code> Shift instructions.</p>\n<p><b>Should the two fields share a storage key?</b><br>No. Restore the headline and body independently.</p>\n<h4>What to do</h4>\n<ol><li>Keep one reusable hook with separate storage keys for each field.</li><li>After a reload, restore both values without swapping them.</li></ol>\n<h4>Example action and result</h4>\n<p>The editor writes “Tin” and “Mới” and reloads. Both fields retain their own values.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Một hook lưu hai bản nháp riêng</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Biên tập viên nhập tiêu đề và nội dung. Khi tải lại, một ô mất chữ vì hai lần ghi dùng chung khóa.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Workspace.jsx</code> Phần giao diện hoặc dữ liệu của Workspace.</p>\n<p><code>src/components/Frame.jsx</code> Phần giao diện hoặc dữ liệu của Frame.</p>\n<p><code>src/components/Instructions.jsx</code> Phần giao diện hoặc dữ liệu của Instructions.</p>\n<p><code>src/lib/notice.js</code> Nội dung hướng dẫn của ca trực.</p>\n<p><b>Hai ô có dùng chung khóa lưu không?</b><br>Mỗi ô có khóa riêng. Khi tải lại, ứng dụng phải khôi phục đúng từng ô.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Bạn dùng chung một hook nhưng mỗi ô phải lưu dưới khóa riêng.</li><li>Khi tải lại, chương trình phải khôi phục đúng chữ cho từng ô.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Biên tập viên gõ “Tin” và “Mới” rồi tải lại trang. Hai ô giữ đúng nội dung riêng.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The editor writes “Tin” and “Mới” and reloads.|||Biên tập viên gõ “Tin” và “Mới” rồi tải lại trang.",
+      "outputSpec": "Both fields retain their own values.|||Hai ô giữ đúng nội dung riêng.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The editor writes “Tin” and “Mới” and reloads.|||Biên tập viên gõ “Tin” và “Mới” rồi tải lại trang.",
+          "output": "Both fields retain their own values.|||Hai ô giữ đúng nội dung riêng.",
+          "explanation": "Track both the key and the value. The effect writes after a change has committed, and it can also synchronize a newly supplied key.|||Bạn theo dõi cả khóa và giá trị. Effect ghi sau khi React cập nhật giao diện và cũng có thể đồng bộ khi bên gọi truyền khóa mới."
+        }
+      ],
+      "hintsJson": [
+        "Compare the two calls. They use different keys and separate React state cells even though their logic comes from the same hook.|||Bạn so hai lời gọi. Chúng dùng khóa và vùng state riêng dù cùng gọi một hook.",
+        "The initializer reads the provided key. The write needs to target the same location so that the next session can recover the correct field.|||Hàm khởi tạo đọc khóa được truyền vào. Lần ghi phải tới đúng vị trí đó để phiên sau khôi phục được nội dung của ô tương ứng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useDraft(key) {\n  const [value,setValue] = React.useState(()=>localStorage.getItem(key) ?? '');\n  React.useEffect(()=>{ localStorage.setItem('draft',value); },[key,value]);\n  return [value,setValue];\n}\nexport function Workspace() {\n  const [a,setA] = useDraft('title');\n  const [b,setB] = useDraft('body');\n  return <main>\n    <h2>Chi tiết</h2>\n    <input aria-label=\"Tiêu đề\" value={a} onChange={e=>setA(e.target.value)} />\n    <input aria-label=\"Nội dung\" value={b} onChange={e=>setB(e.target.value)} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Biên tập',\n  summary: 'Bản tin',\n  area: 'Soạn thảo',\n  help: 'Kiểm tra tiêu đề và nội dung',\n  footer: 'Bản nháp'\n};\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useDraft(key) {\n  const [value,setValue] = React.useState(()=>localStorage.getItem(key) ?? '');\n  React.useEffect(()=>{ localStorage.setItem(key,value); },[key,value]);\n  return [value,setValue];\n}\nexport function Workspace() {\n  const [a,setA] = useDraft('title');\n  const [b,setB] = useDraft('body');\n  return <main>\n    <h2>Chi tiết</h2>\n    <input aria-label=\"Tiêu đề\" value={a} onChange={e=>setA(e.target.value)} />\n    <input aria-label=\"Nội dung\" value={b} onChange={e=>setB(e.target.value)} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Biên tập',\n  summary: 'Bản tin',\n  area: 'Soạn thảo',\n  help: 'Kiểm tra tiêu đề và nội dung',\n  footer: 'Bản nháp'\n};\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Compare the two calls. They use different keys and separate React state cells even though their logic comes from the same hook.</li><li>The initializer reads the provided key. The write needs to target the same location so that the next session can recover the correct field.</li><li>Track both the key and the value. The effect writes after a change has committed, and it can also synchronize a newly supplied key.</li><li>On reload React mounts two new hook instances. Each initializer can read its own saved text instead of falling back to an empty field.</li></ol><p>The same argument identifies the read and write locations.</p><pre><code>localStorage.setItem(key,value);</code></pre><p>Always writing title leaves the body empty. The hidden reload check reads the second field to catch a collision that the first field alone cannot reveal.</p><p>Use a single serialized object if both values must be updated as a unit. Independent keys suit two separately editable drafts.</p><h4>Change summary</h4><p>Reused the draft hook for both fields.<br>Saved each value under its own key.<br>Kept text editable after reload.<br>Checked two distinct values after reload.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn so hai lời gọi. Chúng dùng khóa và vùng state riêng dù cùng gọi một hook.</li><li>Hàm khởi tạo đọc khóa được truyền vào. Lần ghi phải tới đúng vị trí đó để phiên sau khôi phục được nội dung của ô tương ứng.</li><li>Bạn theo dõi cả khóa và giá trị. Effect ghi sau khi React cập nhật giao diện và cũng có thể đồng bộ khi bên gọi truyền khóa mới.</li><li>Khi tải lại, React tạo hai bản hook mới. Mỗi hàm khởi tạo đọc chữ đã lưu của riêng ô đó thay vì dùng chuỗi trống.</li></ol><p>Đối số key xác định cả nơi đọc và nơi ghi.</p><pre><code>localStorage.setItem(key,value);</code></pre><p>Nếu luôn ghi vào title, ô nội dung sẽ trống. Ca ẩn tải lại kiểm ô thứ hai để phát hiện lỗi mà việc chỉ kiểm ô đầu dễ bỏ sót.</p><p>Nếu phải cập nhật hai giá trị cùng lúc, bạn có thể lưu một object. Hai khóa riêng phù hợp với hai bản nháp có thể sửa độc lập.</p><h4>Mô tả thay đổi</h4><p>Dùng chung hook cho hai ô.<br>Lưu mỗi giá trị dưới khóa riêng.<br>Giữ khả năng sửa sau khi tải lại.<br>Kiểm hai nội dung khác nhau sau khi tải lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input[aria-label=\"Tiêu đề\"]",
+            "thuocTinh": "value",
+            "giaTri": "Tin",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Tin"
+              },
+              {
+                "hanhDong": "tai-lai"
+              }
+            ],
+            "moTa": {
+              "en": "Type Tin input → Reload → Property input[aria-label=\"Tiêu đề\"] value Tin",
+              "vi": "Gõ Tin input → Tải lại → Thuộc tính input[aria-label=\"Tiêu đề\"] value Tin"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input[aria-label=\"Nội dung\"]",
+            "thuocTinh": "value",
+            "giaTri": "Mới",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Tin"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mới",
+                "thu": 1
+              },
+              {
+                "hanhDong": "tai-lai"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Tin input → Type Mới input #2 → Reload → Property input[aria-label=\"Nội dung\"] value Mới",
+              "vi": "Gõ Tin input → Gõ Mới input #2 → Tải lại → Thuộc tính input[aria-label=\"Nội dung\"] value Mới"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always writing title leaves the body empty. The hidden reload check reads the second field to catch a collision that the first field alone cannot reveal.|||Nếu luôn ghi vào title, ô nội dung sẽ trống. Ca ẩn tải lại kiểm ô thứ hai để phát hiện lỗi mà việc chỉ kiểm ô đầu dễ bỏ sót."
+        },
+        {
+          "loi": "On reload React mounts two new hook instances. Each initializer can read its own saved text instead of falling back to an empty field.|||Khi tải lại, React tạo hai bản hook mới. Mỗi hàm khởi tạo đọc chữ đã lưu của riêng ô đó thay vì dùng chuỗi trống."
+        }
+      ]
+    },
+    {
+      "title": "Restoring the tab title after closing a preview",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Restoring the tab title after closing a preview</b> · Investigation</p><h4>Situation</h4>\n<p>A copy editor closes a preview. The tab still identifies a document that is no longer open.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>When Preview mounts, set the browser title to Xem trước.</li><li>Restore the former title on unmount. The read button reports Trống for an empty title.</li></ol>\n<h4>Example action and result</h4>\n<p>The editor opens the preview and reads the tab. The result is Xem trước.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Khôi phục tiêu đề tab khi đóng bản xem trước</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Biên tập viên đóng bản xem trước. Tiêu đề tab vẫn ghi tên tài liệu đã đóng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi Preview xuất hiện, tiêu đề tab phải đổi thành “Xem trước”.</li><li>Khi đóng bản xem trước, hook phải khôi phục tiêu đề cũ. Nút đọc báo “Trống” nếu tiêu đề rỗng.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Biên tập viên mở bản xem trước rồi bấm “Đọc tab”. Dòng kết quả ghi “Xem trước”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The editor opens the preview and reads the tab.|||Biên tập viên mở bản xem trước rồi bấm “Đọc tab”.",
+      "outputSpec": "The result is Xem trước.|||Dòng kết quả ghi “Xem trước”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The editor opens the preview and reads the tab.|||Biên tập viên mở bản xem trước rồi bấm “Đọc tab”.",
+          "output": "The result is Xem trước.|||Dòng kết quả ghi “Xem trước”.",
+          "explanation": "React calls the returned function when Preview is removed. The assignment restores the title without requiring the parent to know the former value.|||Khi Preview bị gỡ, React gọi hàm được trả về. Phép gán khôi phục tiêu đề mà component cha không cần biết nội dung trước đó."
+        }
+      ],
+      "hintsJson": [
+        "Find the component that owns the temporary title. Preview mounts only when the main page switches into its open state.|||Bạn tìm component quản lý tiêu đề tạm thời. Preview chỉ xuất hiện khi trang chính chuyển sang chế độ mở.",
+        "The setup reads the title before replacing it. That ordering lets the cleanup remember the exact earlier value even if it was empty.|||Hàm thiết lập đọc tiêu đề trước khi thay nó. Nhờ thứ tự này, hàm dọn dẹp giữ đúng giá trị trước đó kể cả khi tiêu đề rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useTitle(value) {\n  React.useEffect(()=>{\n    const previous = document.title;\n    document.title = value;\n\n  },[value]);\n}\nfunction Preview() {\n  useTitle('Xem trước');\n  return <p>Đang xem</p>;\n}\nexport default function App() {\n  const [open,setOpen]=React.useState(false);\n  const [title,setTitle]=React.useState('');\n  return <main>\n    <button onClick={()=>setOpen(!open)}>Đổi màn hình</button>\n    <button onClick={()=>setTitle(document.title || 'Trống')}>Đọc tab</button>\n    {open && <Preview />}\n    <output>{title}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useTitle(value) {\n  React.useEffect(()=>{\n    const previous = document.title;\n    document.title = value;\n    return ()=>{document.title = previous;};\n  },[value]);\n}\nfunction Preview() {\n  useTitle('Xem trước');\n  return <p>Đang xem</p>;\n}\nexport default function App() {\n  const [open,setOpen]=React.useState(false);\n  const [title,setTitle]=React.useState('');\n  return <main>\n    <button onClick={()=>setOpen(!open)}>Đổi màn hình</button>\n    <button onClick={()=>setTitle(document.title || 'Trống')}>Đọc tab</button>\n    {open && <Preview />}\n    <output>{title}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the component that owns the temporary title. Preview mounts only when the main page switches into its open state.</li><li>The setup reads the title before replacing it. That ordering lets the cleanup remember the exact earlier value even if it was empty.</li><li>React calls the returned function when Preview is removed. The assignment restores the title without requiring the parent to know the former value.</li><li>The read button samples the browser state after the switch. Its output is intentionally independent of the preview paragraph and remains visible after closing.</li></ol><p>The cleanup uses the value captured before the assignment.</p><pre><code>return ()=&gt;{document.title = previous;};</code></pre><p>Restoring the new value leaves the preview title in place. The hidden close-and-read check expects the earlier empty title.</p><p>Set a permanent page title in a route component if the title should remain after its child closes. This preview has temporary ownership.</p><p>The editor opens the preview and reads the tab. The result is Xem trước.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn tìm component quản lý tiêu đề tạm thời. Preview chỉ xuất hiện khi trang chính chuyển sang chế độ mở.</li><li>Hàm thiết lập đọc tiêu đề trước khi thay nó. Nhờ thứ tự này, hàm dọn dẹp giữ đúng giá trị trước đó kể cả khi tiêu đề rỗng.</li><li>Khi Preview bị gỡ, React gọi hàm được trả về. Phép gán khôi phục tiêu đề mà component cha không cần biết nội dung trước đó.</li><li>Nút đọc lấy trạng thái trình duyệt sau khi đổi màn hình. Dòng kết quả độc lập với đoạn văn xem trước nên vẫn còn sau khi đóng.</li></ol><p>Hàm dọn dẹp dùng giá trị đã giữ trước phép gán.</p><pre><code>return ()=&gt;{document.title = previous;};</code></pre><p>Nếu gán lại tiêu đề mới, tab vẫn ghi “Xem trước”. Ca ẩn đóng rồi đọc tab mong đợi tiêu đề rỗng ban đầu.</p><p>Nếu tiêu đề phải giữ nguyên khi đóng thành phần con, bạn có thể đặt nó ở component trang. Bản xem trước chỉ quản lý tiêu đề tạm thời.</p><p>Biên tập viên mở bản xem trước rồi bấm “Đọc tab”. Dòng kết quả ghi “Xem trước”.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang xem",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Đang xem",
+              "vi": "Bấm button → Chữ p Đang xem"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Xem trước",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text output Xem trước",
+              "vi": "Bấm button → Bấm button #2 → Chữ output Xem trước"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Trống",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button #2 → Text output Trống",
+              "vi": "Bấm button → Bấm button → Bấm button #2 → Chữ output Trống"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Restoring the new value leaves the preview title in place. The hidden close-and-read check expects the earlier empty title.|||Nếu gán lại tiêu đề mới, tab vẫn ghi “Xem trước”. Ca ẩn đóng rồi đọc tab mong đợi tiêu đề rỗng ban đầu."
+        },
+        {
+          "loi": "The read button samples the browser state after the switch. Its output is intentionally independent of the preview paragraph and remains visible after closing.|||Nút đọc lấy trạng thái trình duyệt sau khi đổi màn hình. Dòng kết quả độc lập với đoạn văn xem trước nên vẫn còn sau khi đóng."
+        }
+      ]
+    },
+    {
+      "title": "Cancelling pending searches in a custom hook",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 24,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Cancelling pending searches in a custom hook</b> · Screen design</p><h4>Situation</h4>\n<p>A search panel schedules a request for every edit. The team wants a reproducible test of cancellation without waiting for real time.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep only the latest scheduled callback. The initial empty term also schedules one callback.</li><li>Chạy executes pending callbacks. Before the click display the current pending count in output.</li></ol>\n<h4>Example action and result</h4>\n<p>The visitor types A, then An, then presses Chạy. The search result is An.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Hủy lượt tìm đang chờ trong hook tự viết</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Bảng tìm kiếm hẹn một lượt tìm mỗi lần sửa chữ. Nhóm muốn thử việc hủy lượt cũ mà không phải đợi đồng hồ thật.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ giữ hàm chờ mới nhất. Lúc mở trang, từ tìm rỗng cũng tạo một lượt chờ.</li><li>Nút “Chạy” thực hiện các lượt chờ. Trước khi bấm, dòng output phải hiện số lượt đang chờ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách gõ A, sửa thành An rồi bấm “Chạy”. Kết quả tìm kiếm là An.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The visitor types A, then An, then presses Chạy.|||Khách gõ A, sửa thành An rồi bấm “Chạy”.",
+      "outputSpec": "The search result is An.|||Kết quả tìm kiếm là An.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The visitor types A, then An, then presses Chạy.|||Khách gõ A, sửa thành An rồi bấm “Chạy”.",
+          "output": "The search result is An.|||Kết quả tìm kiếm là An.",
+          "explanation": "Return a cleanup for that exact identifier. React cancels the earlier job before scheduling a replacement with the latest term.|||Bạn trả về hàm dọn dẹp cho đúng mã lượt hẹn. React hủy lượt trước rồi mới đặt lượt khác với từ tìm mới nhất."
+        }
+      ],
+      "hintsJson": [
+        "Read the clock implementation. Every schedule call inserts a new function into a map and returns its identifier to the hook.|||Bạn đọc cách đồng hồ giả hoạt động. Mỗi lần gọi schedule, chương trình thêm hàm mới vào Map rồi trả mã lượt hẹn cho hook.",
+        "The setup captures the current term. If the visitor edits the field, the old value stays inside the earlier pending callback.|||Hàm thiết lập giữ từ tìm hiện tại. Khi người dùng sửa ô, hàm đang chờ trước đó vẫn giữ chữ cũ trong phạm vi của nó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useSearch(term,clock) {\n  const [result,setResult]=React.useState('');\n  React.useEffect(()=>{\n    const id = clock.schedule(()=>setResult(term));\n\n  },[term,clock]);\n  return result;\n}\nfunction createClock() {\n  const jobs = new Map();\n  let next=0;\n  return {\n    schedule(fn){jobs.set(++next,fn);return next;},\n    cancel(id){jobs.delete(id);},\n    flush(){for(const fn of jobs.values())fn();jobs.clear();},\n    count(){return jobs.size;}\n  };\n}\nexport default function App() {\n  const [clock]=React.useState(createClock);\n  const [term,setTerm]=React.useState('');\n  const result = useSearch(term,clock);\n  return <main>\n    <input aria-label=\"Tìm\" value={term} onChange={e=>setTerm(e.target.value)} />\n    <button onClick={()=>clock.flush()}>Chạy</button>\n    <p role=\"status\">{result || 'Chưa tìm'}</p>\n    <output>Chờ {clock.count()}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction useSearch(term,clock) {\n  const [result,setResult]=React.useState('');\n  React.useEffect(()=>{\n    const id = clock.schedule(()=>setResult(term));\n    return ()=>clock.cancel(id);\n  },[term,clock]);\n  return result;\n}\nfunction createClock() {\n  const jobs = new Map();\n  let next=0;\n  return {\n    schedule(fn){jobs.set(++next,fn);return next;},\n    cancel(id){jobs.delete(id);},\n    flush(){for(const fn of jobs.values())fn();jobs.clear();},\n    count(){return jobs.size;}\n  };\n}\nexport default function App() {\n  const [clock]=React.useState(createClock);\n  const [term,setTerm]=React.useState('');\n  const result = useSearch(term,clock);\n  return <main>\n    <input aria-label=\"Tìm\" value={term} onChange={e=>setTerm(e.target.value)} />\n    <button onClick={()=>clock.flush()}>Chạy</button>\n    <p role=\"status\">{result || 'Chưa tìm'}</p>\n    <output>Chờ {clock.count()}</output>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the clock implementation. Every schedule call inserts a new function into a map and returns its identifier to the hook.</li><li>The setup captures the current term. If the visitor edits the field, the old value stays inside the earlier pending callback.</li><li>Return a cleanup for that exact identifier. React cancels the earlier job before scheduling a replacement with the latest term.</li><li>The test clock executes work only when the visitor clicks. Checking the pending count before that click exposes duplicated work even when the final result looks correct.</li></ol><p>The identifier connects each setup to its own cleanup.</p><pre><code>return ()=&gt;clock.cancel(id);</code></pre><p>Cancelling the next identifier leaves the existing callback queued. The hidden two-edit check expects exactly one pending job.</p><p>Use clearTimeout in an actual debounce hook. A manually advanced clock lets the learner reproduce the sequence without real delays.</p><p>The visitor types A, then An, then presses Chạy. The search result is An.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn đọc cách đồng hồ giả hoạt động. Mỗi lần gọi schedule, chương trình thêm hàm mới vào Map rồi trả mã lượt hẹn cho hook.</li><li>Hàm thiết lập giữ từ tìm hiện tại. Khi người dùng sửa ô, hàm đang chờ trước đó vẫn giữ chữ cũ trong phạm vi của nó.</li><li>Bạn trả về hàm dọn dẹp cho đúng mã lượt hẹn. React hủy lượt trước rồi mới đặt lượt khác với từ tìm mới nhất.</li><li>Đồng hồ giả chỉ chạy khi khách bấm nút. Nếu kiểm số lượt chờ trước cú bấm, bạn sẽ phát hiện lượt dư dù kết quả cuối cùng vẫn đúng.</li></ol><p>Mã lượt hẹn nối mỗi lần thiết lập với hàm dọn dẹp tương ứng.</p><pre><code>return ()=&gt;clock.cancel(id);</code></pre><p>Nếu hủy mã kế tiếp, hàm hiện tại vẫn nằm trong hàng đợi. Ca ẩn sửa chữ hai lần mong đợi đúng một lượt chờ.</p><p>Trong hook debounce thật, bạn có thể dùng clearTimeout. Đồng hồ điều khiển bằng nút giúp người học tái hiện thao tác mà không cần chờ.</p><p>Khách gõ A, sửa thành An rồi bấm “Chạy”. Kết quả tìm kiếm là An.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chưa tìm",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "A"
+              }
+            ],
+            "moTa": {
+              "en": "Type A input → Text p Chưa tìm",
+              "vi": "Gõ A input → Chữ p Chưa tìm"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "An",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "A"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "An"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Type A input → Type An input → Click button → Text p An",
+              "vi": "Gõ A input → Gõ An input → Bấm button → Chữ p An"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Chờ 1",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "A"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "An"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type A input → Type An input → Text output Chờ 1",
+              "vi": "Gõ A input → Gõ An input → Chữ output Chờ 1"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Cancelling the next identifier leaves the existing callback queued. The hidden two-edit check expects exactly one pending job.|||Nếu hủy mã kế tiếp, hàm hiện tại vẫn nằm trong hàng đợi. Ca ẩn sửa chữ hai lần mong đợi đúng một lượt chờ."
+        },
+        {
+          "loi": "The test clock executes work only when the visitor clicks. Checking the pending count before that click exposes duplicated work even when the final result looks correct.|||Đồng hồ giả chỉ chạy khi khách bấm nút. Nếu kiểm số lượt chờ trước cú bấm, bạn sẽ phát hiện lượt dư dù kết quả cuối cùng vẫn đúng."
+        }
+      ]
+    }
+  ]
+}

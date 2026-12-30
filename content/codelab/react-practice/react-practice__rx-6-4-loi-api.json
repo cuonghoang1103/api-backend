@@ -1,0 +1,760 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-6-4-loi-api",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-6-4-loi-api"
+  },
+  "exercises": [
+    {
+      "title": "Distinguishing an empty response from an error",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Distinguishing an empty response from an error</b> · Warm-up</p><h4>Situation</h4>\n<p>A visitor sees the empty message during an outage. They leave before the service returns.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Lỗi when the failure flag is true and Chưa có dữ liệu otherwise. Keep the existing switch.</li></ol>\n<h4>Example action and result</h4>\n<p>The visitor clicks Đổi once. The message changes to Lỗi.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Phân biệt phản hồi rỗng và lỗi</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách thấy thông báo rỗng khi dịch vụ gặp sự cố. Họ rời đi trước khi dịch vụ hoạt động trở lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi cờ lỗi đúng, màn hình phải ghi “Lỗi”. Các trường hợp khác hiện “Chưa có dữ liệu”. Giữ nút đổi trạng thái.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách bấm “Đổi” một lần. Thông báo đổi thành “Lỗi”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The visitor clicks Đổi once.|||Khách bấm “Đổi” một lần.",
+      "outputSpec": "The message changes to Lỗi.|||Thông báo đổi thành “Lỗi”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The visitor clicks Đổi once.|||Khách bấm “Đổi” một lần.",
+          "output": "The message changes to Lỗi.|||Thông báo đổi thành “Lỗi”.",
+          "explanation": "When the user presses the button again, the flag becomes false. The paragraph now returns to its initial message without a separate text setter.|||Khi người dùng bấm lần nữa, cờ trở về false. Đoạn văn hiện lại nội dung ban đầu mà không cần hàm đặt chữ riêng."
+        }
+      ],
+      "hintsJson": [
+        "A visitor sees the empty message during an outage. They leave before the service returns. Read the starting flag in the component. Before the first click the request succeeded with an empty result, so the initial message describes missing data.|||Khách thấy thông báo rỗng khi dịch vụ gặp sự cố. Họ rời đi trước khi dịch vụ hoạt động trở lại. Bạn đọc cờ ban đầu trong component. Trước lần bấm đầu, yêu cầu đã thành công nhưng kết quả rỗng nên thông báo mô tả tình trạng chưa có dữ liệu.",
+        "Use the error flag as the condition for the two visible messages. The first branch must describe failure and the second must describe a successful empty result.|||Bạn dùng cờ lỗi làm điều kiện chọn thông báo. Nhánh đầu mô tả lỗi, nhánh còn lại mô tả yêu cầu thành công nhưng không có dữ liệu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [error,setError]=React.useState(false);\n  return <main>\n    <button onClick={()=>setError(!error)}>Đổi</button>\n    <p>{'Chưa có dữ liệu'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [error,setError]=React.useState(false);\n  return <main>\n    <button onClick={()=>setError(!error)}>Đổi</button>\n    <p>{error?'Lỗi':'Chưa có dữ liệu'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A visitor sees the empty message during an outage. They leave before the service returns. Read the starting flag in the component. Before the first click the request succeeded with an empty result, so the initial message describes missing data.</li><li>Use the error flag as the condition for the two visible messages. The first branch must describe failure and the second must describe a successful empty result.</li><li>When the user presses the button again, the flag becomes false. The paragraph now returns to its initial message without a separate text setter.</li><li>The visitor clicks Đổi once. The message changes to Lỗi. Each subsequent click reverses the same boolean. The text should follow its new value rather than the number of earlier clicks.</li></ol><p>The transition depends on this part of the code.</p><pre><code>error?'Lỗi':'Chưa có dữ liệu'</code></pre><p>Reversing the branches displays the wrong message after the first switch. The hidden second switch also expects the original empty state.</p><p>Represent several distinct outcomes with a named status when a screen also supports loading and successful data. Two cases need only one boolean.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Khách thấy thông báo rỗng khi dịch vụ gặp sự cố. Họ rời đi trước khi dịch vụ hoạt động trở lại. Bạn đọc cờ ban đầu trong component. Trước lần bấm đầu, yêu cầu đã thành công nhưng kết quả rỗng nên thông báo mô tả tình trạng chưa có dữ liệu.</li><li>Bạn dùng cờ lỗi làm điều kiện chọn thông báo. Nhánh đầu mô tả lỗi, nhánh còn lại mô tả yêu cầu thành công nhưng không có dữ liệu.</li><li>Khi người dùng bấm lần nữa, cờ trở về false. Đoạn văn hiện lại nội dung ban đầu mà không cần hàm đặt chữ riêng.</li><li>Khách bấm “Đổi” một lần. Thông báo đổi thành “Lỗi”. Mỗi cú bấm đảo cùng một giá trị đúng sai. Chữ trên màn hình phải theo giá trị mới thay vì dựa vào số lần bấm trước đó.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>error?'Lỗi':'Chưa có dữ liệu'</code></pre><p>Nếu đảo hai nhánh, thông báo sai ngay lần đổi đầu. Ca ẩn đổi lần thứ hai còn mong đợi trạng thái rỗng ban đầu.</p><p>Nếu màn hình có thêm lúc tải và lúc có dữ liệu, bạn có thể dùng trạng thái có tên. Hai trường hợp ở đây chỉ cần một cờ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chưa có dữ liệu",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Chưa có dữ liệu",
+              "vi": "Chữ p Chưa có dữ liệu"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Lỗi",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Lỗi",
+              "vi": "Bấm button → Chữ p Lỗi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chưa có dữ liệu",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p Chưa có dữ liệu",
+              "vi": "Bấm button → Bấm button → Chữ p Chưa có dữ liệu"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reversing the branches displays the wrong message after the first switch. The hidden second switch also expects the original empty state.|||Nếu đảo hai nhánh, thông báo sai ngay lần đổi đầu. Ca ẩn đổi lần thứ hai còn mong đợi trạng thái rỗng ban đầu."
+        },
+        {
+          "loi": "The visitor clicks Đổi once. The message changes to Lỗi. Each subsequent click reverses the same boolean. The text should follow its new value rather than the number of earlier clicks.|||Khách bấm “Đổi” một lần. Thông báo đổi thành “Lỗi”. Mỗi cú bấm đảo cùng một giá trị đúng sai. Chữ trên màn hình phải theo giá trị mới thay vì dựa vào số lần bấm trước đó."
+        }
+      ]
+    },
+    {
+      "title": "Choosing whether to retry and what to display",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Choosing whether to retry and what to display</b> · Code reading</p><h4>Situation</h4>\n<p>A public station board must explain failure, waiting and missing data clearly. Staff need a recovery path after a temporary outage.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. An initial 500 response meets the retry rule.</p>\n<h4>Notes</h4>\n<p>The snippets use plain JavaScript to isolate one rule.</p>",
+      "problemHtmlVi": "<p><b>Chọn lúc thử lại và thông báo cần hiện</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Bảng thông tin bến phải phân biệt lỗi, đang chờ và thiếu dữ liệu. Nhân viên cần cách thử lại sau sự cố tạm thời.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Nếu phản hồi đầu có mã 500, quy tắc cho phép thử lại.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "An initial 500 response meets the retry rule.|||Nếu phản hồi đầu có mã 500, quy tắc cho phép thử lại.",
+      "constraints": "The snippets use plain JavaScript to isolate one rule.|||Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "An initial 500 response meets the retry rule.|||Nếu phản hồi đầu có mã 500, quy tắc cho phép thử lại.",
+          "explanation": "The 404 fails the status rule. The first 503 qualifies, and the final 503 reaches the limit.|||Mã 404 không đạt điều kiện trạng thái. Mã 503 đầu được thử lại, còn lần cuối đã tới giới hạn."
+        }
+      ],
+      "hintsJson": [
+        "A reviewer checks the retry policy before a public release. An empty response must remain distinguishable from a failed request.|||Người duyệt kiểm chính sách thử lại trước khi phát hành. Phản hồi rỗng phải phân biệt được với yêu cầu thất bại.",
+        "The policy combines a status check with an attempt limit. A temporary service failure can be retried, but a missing resource or an exhausted allowance needs a different recovery path.|||Chính sách kết hợp mã trạng thái và giới hạn số lượt. Lỗi dịch vụ tạm thời có thể thử lại. Tài nguyên bị thiếu hoặc lượt thử đã hết cần hướng xử lý khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d false, true, false / false, true, false\nq2 a Lỗi / Lỗi\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A reviewer checks the retry policy before a public release. An empty response must remain distinguishable from a failed request.</li><li>The policy combines a status check with an attempt limit. A temporary service failure can be retried, but a missing resource or an exhausted allowance needs a different recovery path.</li><li>The 404 fails the status rule. The first 503 qualifies, and the final 503 reaches the limit.</li><li>The error branch takes priority over checking the length of the result array.</li></ol><p>The first snippet shows the operation under review.</p><pre><code>const retry=(status,n)=&gt;status&gt;=500 &amp;&amp; n&lt;2;\n[retry(404,0),retry(503,1),retry(503,2)].join(', ')</code></pre><p>Checking only the attempt number would permit the missing resource to retry. Checking only the response code would allow the third request even though the allocated retries have already been used.</p><p>Offer a manual retry when staff can verify that the service has recovered. Automatic retries need a deliberate limit and a policy for permanent errors.</p><p><b>1. false, true, false</b> </p><p><b>2. Lỗi</b> </p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người duyệt kiểm chính sách thử lại trước khi phát hành. Phản hồi rỗng phải phân biệt được với yêu cầu thất bại.</li><li>Chính sách kết hợp mã trạng thái và giới hạn số lượt. Lỗi dịch vụ tạm thời có thể thử lại. Tài nguyên bị thiếu hoặc lượt thử đã hết cần hướng xử lý khác.</li><li>Mã 404 không đạt điều kiện trạng thái. Mã 503 đầu được thử lại, còn lần cuối đã tới giới hạn.</li><li>Chương trình xét lỗi trước khi kiểm số phần tử trong mảng kết quả.</li></ol><p>Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.</p><pre><code>const retry=(status,n)=&gt;status&gt;=500 &amp;&amp; n&lt;2;\n[retry(404,0),retry(503,1),retry(503,2)].join(', ')</code></pre><p>Nếu chỉ kiểm số lượt, tài nguyên bị thiếu vẫn được thử lại. Nếu chỉ kiểm mã, ứng dụng vẫn cho thử lần ba dù đã dùng hết lượt.</p><p>Bạn có thể cho phép nhân viên thử lại khi dịch vụ đã khôi phục. Nếu thử tự động, cần đặt giới hạn và quy tắc riêng cho lỗi lâu dài.</p><p><b>1. false, true, false</b> </p><p><b>2. Lỗi</b> </p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const retry=(status,n)=&gt;status&gt;=500 &amp;&amp; n&lt;2;\n[retry(404,0),retry(503,1),retry(503,2)].join(', ')</code></pre><p>Which attempts may retry? / Lượt nào được phép thử lại?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true, true, false / true, true, false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false, false, true / false, false, true"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false, true, true / false, true, true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false, true, false / false, true, false"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The 404 fails the status rule. The first 503 qualifies, and the final 503 reaches the limit. / Mã 404 không đạt điều kiện trạng thái. Mã 503 đầu được thử lại, còn lần cuối đã tới giới hạn.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const rows=[];\nconst error=true;\nerror?'Lỗi':rows.length?'Có dữ liệu':'Rỗng'</code></pre><p>What message appears? / Màn hình hiện thông báo nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Lỗi / Lỗi"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Rỗng / Rỗng"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Có dữ liệu / Có dữ liệu"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The error branch takes priority over checking the length of the result array. / Chương trình xét lỗi trước khi kiểm số phần tử trong mảng kết quả.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only the attempt number would permit the missing resource to retry. Checking only the response code would allow the third request even though the allocated retries have already been used.|||Nếu chỉ kiểm số lượt, tài nguyên bị thiếu vẫn được thử lại. Nếu chỉ kiểm mã, ứng dụng vẫn cho thử lần ba dù đã dùng hết lượt."
+        },
+        {
+          "loi": "The error branch takes priority over checking the length of the result array.|||Chương trình xét lỗi trước khi kiểm số phần tử trong mảng kết quả."
+        }
+      ]
+    },
+    {
+      "title": "Retry control missing on an unavailable station",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 17,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Retry control missing on an unavailable station</b> · Screen design</p><h4>Situation</h4>\n<p>A visitor sees a failure message on the station board. Clicking the retry control leaves the same alert onscreen.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the failure alert and wire its retry button to the supplied handler. A successful retry replaces the error and removes the control.</li><li>Preserve the loading state, empty state and cancellation of obsolete requests.</li></ol>\n<h4>Example action and result</h4>\n<p>The visitor chooses Giữa and presses Thử lại. The board eventually displays Bến giữa.</p>\n<h4>Notes</h4>\n<p>Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.</p>",
+      "problemHtmlVi": "<p><b>Bến gặp lỗi nhưng thiếu nút thử lại</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Khách thấy lỗi trên bảng bến. Khi họ bấm thử lại, cảnh báo vẫn nằm trên màn hình.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ cảnh báo lỗi và gắn hàm xử lý cho nút thử lại. Khi thành công, chương trình thay lỗi bằng dữ liệu mới và bỏ nút.</li><li>Giữ trạng thái chờ, trạng thái rỗng và cơ chế hủy yêu cầu cũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách chọn “Giữa” rồi bấm “Thử lại”. Sau khi nhận phản hồi, bảng ghi “Bến giữa”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.</p>",
+      "inputSpec": "The visitor chooses Giữa and presses Thử lại.|||Khách chọn “Giữa” rồi bấm “Thử lại”.",
+      "outputSpec": "The board eventually displays Bến giữa.|||Sau khi nhận phản hồi, bảng ghi “Bến giữa”.",
+      "constraints": "Use the supplied mock responses. A and B have different delays. C returns 503 once, then succeeds. D is empty. Keep the AbortSignal guard because the mock delivers late responses even after cancellation.|||Bạn dùng phản hồi giả có sẵn. A và B có độ trễ khác nhau. C trả 503 lần đầu rồi thành công. D trả dữ liệu trống. Hãy giữ kiểm tra AbortSignal vì máy giả vẫn trả phản hồi muộn sau khi hủy.",
+      "examplesJson": [
+        {
+          "input": "The visitor chooses Giữa and presses Thử lại.|||Khách chọn “Giữa” rồi bấm “Thử lại”.",
+          "output": "The board eventually displays Bến giữa.|||Sau khi nhận phản hồi, bảng ghi “Bến giữa”.",
+          "explanation": "During loading the user sees a status message. A successful response then displays the station name, and an empty response uses the separate fallback text.|||Trong lúc chờ, khách thấy thông báo tiến độ. Khi thành công, ứng dụng hiện tên bến. Nếu bến chưa có tên, ứng dụng dùng thông báo riêng."
+        }
+      ],
+      "hintsJson": [
+        "A visitor sees a failure message on the station board. Clicking the retry control leaves the same alert onscreen. Start in Panel and follow the callback prop back to the hook. The button must invoke the action that increases the attempt number, not merely display its label.|||Khách thấy lỗi trên bảng bến. Khi họ bấm thử lại, cảnh báo vẫn nằm trên màn hình. Bạn bắt đầu từ Panel rồi lần ngược prop hàm về hook. Nút phải gọi được thao tác tăng lượt thử để chương trình gửi lại yêu cầu.",
+        "The hook already handles the new request using the attempt dependency. Passing its callback directly lets React invoke the function on a real click.|||Hook đã dùng số lượt làm giá trị phụ thuộc để gửi yêu cầu mới. Khi truyền trực tiếp hàm, React gọi hàm đó lúc khách bấm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}\n\nexport function useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id,attempt]);\n  return {result,retry};\n}\n\nexport function Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport async function readStand(id,signal) {\n  const url = '/api/stands/'+id;\n  const response = await fetch(url,{signal});\n  if (!response.ok) throw new Error('Không tải được');\n  return response.json();\n}\n\nexport function useStand(id) {\n  const [attempt,retry] = React.useReducer(n=>n+1,0);\n  const [result,setResult] = React.useState({stage:'loading'});\n  React.useEffect(()=>{\n    const controller = new AbortController();\n    const {signal} = controller;\n    setResult({stage:'loading'});\n    readStand(id,signal).then(data=>{\n      if (!signal.aborted) setResult({stage:'ready',name:data.name});\n    }).catch(()=>{\n      if (!signal.aborted) setResult({stage:'error'});\n    });\n    return ()=>controller.abort();\n  },[id,attempt]);\n  return {result,retry};\n}\n\nexport function Panel({result,retry}) {\n  if (result.stage==='loading') return <p role=\"status\">Đang tải</p>;\n  if (result.stage==='error') return <section>\n    <p role=\"alert\">Không tải được</p>\n    <button onClick={retry}>Thử lại</button>\n  </section>;\n  return <p role=\"status\">{result.name || 'Chưa có tên'}</p>;\n}\n\nexport default function App() {\n  const [id,setId] = React.useState('A');\n  const {result,retry} = useStand(id);\n  return <main>\n    <header>\n      <h1>Bến {id}</h1>\n      <p>Tra cứu thông tin bến</p>\n    </header>\n    <button onClick={()=>setId('B')}>Tây</button>\n    <button onClick={()=>setId('C')}>Giữa</button>\n    <button onClick={()=>setId('D')}>Trống</button>\n    <article aria-label=\"Chi tiết bến\">\n      <Panel result={result} retry={retry} />\n    </article>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A visitor sees a failure message on the station board. Clicking the retry control leaves the same alert onscreen. Start in Panel and follow the callback prop back to the hook. The button must invoke the action that increases the attempt number, not merely display its label.</li><li>The hook already handles the new request using the attempt dependency. Passing its callback directly lets React invoke the function on a real click.</li><li>During loading the user sees a status message. A successful response then displays the station name, and an empty response uses the separate fallback text.</li><li>The visitor chooses Giữa and presses Thử lại. The board eventually displays Bến giữa. The error section should disappear after a successful retry because the same result object controls the alert and the retry button together.</li></ol><p>The transition depends on this part of the code.</p><pre><code>&lt;button onClick={retry}&gt;Thử lại&lt;/button&gt;</code></pre><p>Returning the callback from an arrow leaves the request untouched. The retry check waits for Bến giữa and catches the inactive button.</p><p>Use a wrapper when the retry function needs an argument such as a station id. The current hook already knows the active station.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Khách thấy lỗi trên bảng bến. Khi họ bấm thử lại, cảnh báo vẫn nằm trên màn hình. Bạn bắt đầu từ Panel rồi lần ngược prop hàm về hook. Nút phải gọi được thao tác tăng lượt thử để chương trình gửi lại yêu cầu.</li><li>Hook đã dùng số lượt làm giá trị phụ thuộc để gửi yêu cầu mới. Khi truyền trực tiếp hàm, React gọi hàm đó lúc khách bấm.</li><li>Trong lúc chờ, khách thấy thông báo tiến độ. Khi thành công, ứng dụng hiện tên bến. Nếu bến chưa có tên, ứng dụng dùng thông báo riêng.</li><li>Khách chọn “Giữa” rồi bấm “Thử lại”. Sau khi nhận phản hồi, bảng ghi “Bến giữa”. Khi thử lại thành công, vùng lỗi phải biến mất. Cùng một object kết quả điều khiển cả cảnh báo lẫn nút thử lại.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>&lt;button onClick={retry}&gt;Thử lại&lt;/button&gt;</code></pre><p>Nếu hàm mũi tên chỉ trả về retry, yêu cầu không chạy. Ca thử lại chờ “Bến giữa” và phát hiện nút không hoạt động.</p><p>Khi hàm cần đối số như mã bến, bạn có thể dùng hàm bọc. Hook hiện tại đã biết bến đang chọn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Đang tải",
+              "vi": "Chữ [role=\"status\"] Đang tải"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Không tải được",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text [role=\"alert\"] Không tải được",
+              "vi": "Bấm button #2 → Chữ [role=\"alert\"] Không tải được"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến giữa",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "section button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Click section button → Text [role=\"status\"] Bến giữa",
+              "vi": "Bấm button #2 → Bấm section button → Chữ [role=\"status\"] Bến giữa"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Chưa có tên",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Text [role=\"status\"] Chưa có tên",
+              "vi": "Bấm button #3 → Chữ [role=\"status\"] Chưa có tên"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Bến phía tây",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "cho",
+                "ms": 220
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Wait for mock response → Text [role=\"status\"] Bến phía tây",
+              "vi": "Bấm button → Chờ phản hồi giả → Chữ [role=\"status\"] Bến phía tây"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "controller\\.abort\\s*\\(",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "section button",
+            "giaTri": 0,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "section button"
+              },
+              {
+                "hanhDong": "cho",
+                "ms": 60
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click section button → Wait for mock response → Count section button 0",
+              "vi": "Bấm button #2 → Bấm section button → Chờ phản hồi giả → Số lượng section button 0"
+            }
+          }
+        ],
+        "fetchGia": {
+          "/api/stands/A": {
+            "json": {
+              "name": "Bến phía đông"
+            },
+            "treMs": 180
+          },
+          "/api/stands/B": {
+            "json": {
+              "name": "Bến phía tây"
+            },
+            "treMs": 5
+          },
+          "/api/stands/C": [
+            {
+              "status": 503,
+              "json": {
+                "error": "offline"
+              }
+            },
+            {
+              "json": {
+                "name": "Bến giữa"
+              }
+            }
+          ],
+          "/api/stands/D": {
+            "json": {
+              "name": ""
+            }
+          }
+        }
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Returning the callback from an arrow leaves the request untouched. The retry check waits for Bến giữa and catches the inactive button.|||Nếu hàm mũi tên chỉ trả về retry, yêu cầu không chạy. Ca thử lại chờ “Bến giữa” và phát hiện nút không hoạt động."
+        },
+        {
+          "loi": "The visitor chooses Giữa and presses Thử lại. The board eventually displays Bến giữa. The error section should disappear after a successful retry because the same result object controls the alert and the retry button together.|||Khách chọn “Giữa” rồi bấm “Thử lại”. Sau khi nhận phản hồi, bảng ghi “Bến giữa”. Khi thử lại thành công, vùng lỗi phải biến mất. Cùng một object kết quả điều khiển cả cảnh báo lẫn nút thử lại."
+        }
+      ]
+    },
+    {
+      "title": "Showing a refresh warning without clearing the list",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 19,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Showing a refresh warning without clearing the list</b> · Investigation</p><h4>Situation</h4>\n<p>The operator loses a useful station name when a background refresh fails. On the first load, a failure needs a different warning.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the previous station name when a refresh fails. Announce Dữ liệu cũ if a name exists and Không tải được otherwise.</li><li>Clear the error after a successful response.</li></ol>\n<h4>Example action and result</h4>\n<p>The operator receives station A and triggers an error. The heading stays Bến A and the alert reads Dữ liệu cũ.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Báo lỗi làm mới mà vẫn giữ danh sách</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Nhân viên mất tên bến đang dùng khi lượt làm mới thất bại. Nếu lỗi xảy ra lúc tải lần đầu, ứng dụng cần báo khác.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi làm mới thất bại, bạn giữ tên bến trước đó. Nếu có tên, ứng dụng báo “Dữ liệu cũ”. Nếu chưa có, ứng dụng báo “Không tải được”.</li><li>Sau phản hồi thành công, ứng dụng phải xóa lỗi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Nhận” rồi “Lỗi”. Tiêu đề vẫn là “Bến A” và cảnh báo ghi “Dữ liệu cũ”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The operator receives station A and triggers an error.|||Nhân viên bấm “Nhận” rồi “Lỗi”.",
+      "outputSpec": "The heading stays Bến A and the alert reads Dữ liệu cũ.|||Tiêu đề vẫn là “Bến A” và cảnh báo ghi “Dữ liệu cũ”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The operator receives station A and triggers an error.|||Nhân viên bấm “Nhận” rồi “Lỗi”.",
+          "output": "The heading stays Bến A and the alert reads Dữ liệu cũ.|||Tiêu đề vẫn là “Bến A” và cảnh báo ghi “Dữ liệu cũ”.",
+          "explanation": "The success handler writes a new name and clears the error flag. The next render removes the warning without affecting the heading.|||Hàm nhận thành công ghi tên mới rồi xóa cờ lỗi. Lần render sau bỏ cảnh báo nhưng vẫn hiện tiêu đề."
+        }
+      ],
+      "hintsJson": [
+        "The operator loses a useful station name when a background refresh fails. On the first load, a failure needs a different warning. Find the two state values in the page. One holds the last successful data, and the other tells the user that the most recent request failed.|||Nhân viên mất tên bến đang dùng khi lượt làm mới thất bại. Nếu lỗi xảy ra lúc tải lần đầu, ứng dụng cần báo khác. Bạn tìm hai state trên trang. Một biến giữ dữ liệu thành công gần nhất, biến kia cho biết yêu cầu vừa rồi đã thất bại.",
+        "Keep the existing name untouched. The conditional alert can then distinguish between a failed first load and a failed refresh of data already on the screen.|||Bạn giữ nguyên tên đã có. Điều kiện trong alert có thể phân biệt lỗi tải đầu với lỗi làm mới dữ liệu đang hiển thị."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [name,setName]=React.useState('');\n  const [failed,setFailed]=React.useState(false);\n  function report(){\n    setName('');setFailed(true);\n  }\n  return <main>\n    <button onClick={()=>{setName('Bến A');setFailed(false)}}>Nhận</button>\n    <button onClick={report}>Lỗi</button>\n    <h2>{name || 'Chưa có'}</h2>\n    {failed && <p role=\"alert\">{name?'Dữ liệu cũ':'Không tải được'}</p>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [name,setName]=React.useState('');\n  const [failed,setFailed]=React.useState(false);\n  function report(){\n    setFailed(true);\n  }\n  return <main>\n    <button onClick={()=>{setName('Bến A');setFailed(false)}}>Nhận</button>\n    <button onClick={report}>Lỗi</button>\n    <h2>{name || 'Chưa có'}</h2>\n    {failed && <p role=\"alert\">{name?'Dữ liệu cũ':'Không tải được'}</p>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>The operator loses a useful station name when a background refresh fails. On the first load, a failure needs a different warning. Find the two state values in the page. One holds the last successful data, and the other tells the user that the most recent request failed.</li><li>Keep the existing name untouched. The conditional alert can then distinguish between a failed first load and a failed refresh of data already on the screen.</li><li>The success handler writes a new name and clears the error flag. The next render removes the warning without affecting the heading.</li><li>The operator receives station A and triggers an error. The heading stays Bến A and the alert reads Dữ liệu cũ. The failure handler only needs to report a failed request. The previous name remains useful until a later response supplies a replacement.</li></ol><p>The transition depends on this part of the code.</p><pre><code>setFailed(true);</code></pre><p>Setting failure only when a name exists hides the first failure. The hidden cold-start check expects a visible error before any successful response.</p><p>Clear cached data when retaining it would expose outdated permissions. For a public station name the stale warning gives readers the necessary context.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Nhân viên mất tên bến đang dùng khi lượt làm mới thất bại. Nếu lỗi xảy ra lúc tải lần đầu, ứng dụng cần báo khác. Bạn tìm hai state trên trang. Một biến giữ dữ liệu thành công gần nhất, biến kia cho biết yêu cầu vừa rồi đã thất bại.</li><li>Bạn giữ nguyên tên đã có. Điều kiện trong alert có thể phân biệt lỗi tải đầu với lỗi làm mới dữ liệu đang hiển thị.</li><li>Hàm nhận thành công ghi tên mới rồi xóa cờ lỗi. Lần render sau bỏ cảnh báo nhưng vẫn hiện tiêu đề.</li><li>Nhân viên bấm “Nhận” rồi “Lỗi”. Tiêu đề vẫn là “Bến A” và cảnh báo ghi “Dữ liệu cũ”. Hàm báo lỗi chỉ cần ghi nhận yêu cầu thất bại. Tên bến trước vẫn hữu ích cho tới khi phản hồi mới cung cấp tên thay thế.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>setFailed(true);</code></pre><p>Nếu chỉ báo lỗi khi đã có tên, lần tải đầu thất bại sẽ không có cảnh báo. Ca ẩn kiểm ngay khi chưa có phản hồi thành công.</p><p>Nếu dữ liệu cũ liên quan quyền truy cập, bạn có thể xóa nó. Với tên bến công khai, thông báo dữ liệu cũ giúp người đọc hiểu tình trạng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Bến A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text h2 Bến A",
+              "vi": "Bấm button → Bấm button #2 → Chữ h2 Bến A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Dữ liệu cũ",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Text [role=\"alert\"] Dữ liệu cũ",
+              "vi": "Bấm button → Bấm button #2 → Chữ [role=\"alert\"] Dữ liệu cũ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Không tải được",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Text [role=\"alert\"] Không tải được",
+              "vi": "Bấm button #2 → Chữ [role=\"alert\"] Không tải được"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "[role=\"alert\"]",
+            "giaTri": 0,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button → Count [role=\"alert\"] 0",
+              "vi": "Bấm button #2 → Bấm button → Số lượng [role=\"alert\"] 0"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Setting failure only when a name exists hides the first failure. The hidden cold-start check expects a visible error before any successful response.|||Nếu chỉ báo lỗi khi đã có tên, lần tải đầu thất bại sẽ không có cảnh báo. Ca ẩn kiểm ngay khi chưa có phản hồi thành công."
+        },
+        {
+          "loi": "The operator receives station A and triggers an error. The heading stays Bến A and the alert reads Dữ liệu cũ. The failure handler only needs to report a failed request. The previous name remains useful until a later response supplies a replacement.|||Nhân viên bấm “Nhận” rồi “Lỗi”. Tiêu đề vẫn là “Bến A” và cảnh báo ghi “Dữ liệu cũ”. Hàm báo lỗi chỉ cần ghi nhận yêu cầu thất bại. Tên bến trước vẫn hữu ích cho tới khi phản hồi mới cung cấp tên thay thế."
+        }
+      ]
+    },
+    {
+      "title": "Limiting automatic retries after service errors",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Limiting automatic retries after service errors</b> · Refactoring</p><h4>Situation</h4>\n<p>A reviewer tests a retry policy with fixed server responses. The client keeps offering another attempt even for a missing resource.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Allow up to two retries for 503 and none for 404. Show the count and disable the button when the policy stops.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer retries twice with 503. The result reads Dừng · 2.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Giới hạn lượt thử tự động khi dịch vụ lỗi</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Người duyệt thử chính sách với phản hồi máy chủ cố định. Ứng dụng vẫn cho thử lại khi tài nguyên không tồn tại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Với 503, bạn cho thử lại tối đa hai lần. Với 404, khóa nút ngay. Dòng trạng thái phải hiện số lượt đã thử.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt bấm “Thử lại” hai lần khi mã là 503. Kết quả ghi “Dừng · 2”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The reviewer retries twice with 503.|||Người duyệt bấm “Thử lại” hai lần khi mã là 503.",
+      "outputSpec": "The result reads Dừng · 2.|||Kết quả ghi “Dừng · 2”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The reviewer retries twice with 503.|||Người duyệt bấm “Thử lại” hai lần khi mã là 503.",
+          "output": "The result reads Dừng · 2.|||Kết quả ghi “Dừng · 2”.",
+          "explanation": "The first retry increases the count to one. A second retry reaches the limit, so the button stops accepting new clicks even if the status remains unchanged.|||Lần thử đầu tăng số đếm lên 1. Lần hai chạm giới hạn nên nút ngừng nhận cú bấm dù mã lỗi vẫn như trước."
+        }
+      ],
+      "hintsJson": [
+        "A reviewer tests a retry policy with fixed server responses. The client keeps offering another attempt even for a missing resource. Identify which inputs belong to the retry decision. The response code describes the failure and the attempt count describes how much of the allowance remains.|||Người duyệt thử chính sách với phản hồi máy chủ cố định. Ứng dụng vẫn cho thử lại khi tài nguyên không tồn tại. Bạn xác định hai đầu vào của quyết định thử lại. Mã phản hồi mô tả lỗi, còn số lượt đã thử cho biết chương trình còn bao nhiêu lượt.",
+        "Check the error category and the remaining allowance together. The local simulation uses only the two supplied status codes, with no real waiting period.|||Bạn kiểm loại lỗi cùng với giới hạn số lượt. Bộ mô phỏng chỉ dùng hai mã đã cho và không cần đợi đồng hồ thật."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction canRetry(status,attempt){\n  return attempt<2;\n}\nexport default function App(){\n  const [attempt,setAttempt]=React.useState(0);\n  const [status,setStatus]=React.useState(503);\n  const allowed=canRetry(status,attempt);\n  return <main>\n    <button onClick={()=>setStatus(404)}>404</button>\n    <button onClick={()=>setStatus(503)}>503</button>\n    <button disabled={!allowed} onClick={()=>setAttempt(attempt+1)}>Thử lại</button>\n    <p role=\"status\">{allowed?'Có thể thử':'Dừng'} · {attempt}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction canRetry(status,attempt){\n  return status>=500 && attempt<2;\n}\nexport default function App(){\n  const [attempt,setAttempt]=React.useState(0);\n  const [status,setStatus]=React.useState(503);\n  const allowed=canRetry(status,attempt);\n  return <main>\n    <button onClick={()=>setStatus(404)}>404</button>\n    <button onClick={()=>setStatus(503)}>503</button>\n    <button disabled={!allowed} onClick={()=>setAttempt(attempt+1)}>Thử lại</button>\n    <p role=\"status\">{allowed?'Có thể thử':'Dừng'} · {attempt}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>A reviewer tests a retry policy with fixed server responses. The client keeps offering another attempt even for a missing resource. Identify which inputs belong to the retry decision. The response code describes the failure and the attempt count describes how much of the allowance remains.</li><li>Check the error category and the remaining allowance together. The local simulation uses only the two supplied status codes, with no real waiting period.</li><li>The first retry increases the count to one. A second retry reaches the limit, so the button stops accepting new clicks even if the status remains unchanged.</li><li>The reviewer retries twice with 503. The result reads Dừng · 2. The same policy controls the explanatory text and the disabled property. A blocked request should never leave the retry button enabled.</li></ol><p>The transition depends on this part of the code.</p><pre><code>status&gt;=500 &amp;&amp; attempt&lt;2</code></pre><p>Checking the status alone allows unlimited retries. The hidden check inspects the disabled property after the second attempt.</p><p>Use an explicit list of transient status codes for a larger service. The two fixed examples here make the policy easy to inspect.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Người duyệt thử chính sách với phản hồi máy chủ cố định. Ứng dụng vẫn cho thử lại khi tài nguyên không tồn tại. Bạn xác định hai đầu vào của quyết định thử lại. Mã phản hồi mô tả lỗi, còn số lượt đã thử cho biết chương trình còn bao nhiêu lượt.</li><li>Bạn kiểm loại lỗi cùng với giới hạn số lượt. Bộ mô phỏng chỉ dùng hai mã đã cho và không cần đợi đồng hồ thật.</li><li>Lần thử đầu tăng số đếm lên 1. Lần hai chạm giới hạn nên nút ngừng nhận cú bấm dù mã lỗi vẫn như trước.</li><li>Người duyệt bấm “Thử lại” hai lần khi mã là 503. Kết quả ghi “Dừng · 2”. Cùng một quy tắc điều khiển thông báo và thuộc tính disabled. Khi không được thử, giao diện phải khóa nút tương ứng.</li></ol><p>Đoạn mã sau quyết định cách chương trình chuyển trạng thái.</p><pre><code>status&gt;=500 &amp;&amp; attempt&lt;2</code></pre><p>Nếu chỉ kiểm mã trạng thái, chương trình cho thử vô hạn. Ca ẩn đọc thuộc tính disabled sau lần thử thứ hai.</p><p>Với dịch vụ lớn hơn, bạn có thể liệt kê mã lỗi tạm thời. Hai mã cố định ở đây giúp kiểm quy tắc trực tiếp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Dừng · 0",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Dừng · 0",
+              "vi": "Bấm button → Chữ p Dừng · 0"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Có thể thử · 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Click button #3 → Text p Có thể thử · 1",
+              "vi": "Bấm button #3 → Chữ p Có thể thử · 1"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "button:nth-child(3)",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #3 → Click button #3 → Property button:nth-child(3) disabled true",
+              "vi": "Bấm button #3 → Bấm button #3 → Thuộc tính button:nth-child(3) disabled true"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking the status alone allows unlimited retries. The hidden check inspects the disabled property after the second attempt.|||Nếu chỉ kiểm mã trạng thái, chương trình cho thử vô hạn. Ca ẩn đọc thuộc tính disabled sau lần thử thứ hai."
+        },
+        {
+          "loi": "The reviewer retries twice with 503. The result reads Dừng · 2. The same policy controls the explanatory text and the disabled property. A blocked request should never leave the retry button enabled.|||Người duyệt bấm “Thử lại” hai lần khi mã là 503. Kết quả ghi “Dừng · 2”. Cùng một quy tắc điều khiển thông báo và thuộc tính disabled. Khi không được thử, giao diện phải khóa nút tương ứng."
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@
   "docsUrl": "https://react.dev/learn",
   "status": "DRAFT",
   "level": "BEGINNER",
-  "description": "Luyện React 18 qua tình huống công việc. Ba chương đầu có 13 bộ bài và 3 mốc dự án quầy sửa chữa. Dữ liệu mẫu chạy tại chỗ.",
+  "description": "Luyện React 18 qua tình huống công việc. Sáu chương đầu có 26 bài thường và 6 mốc dự án. Dữ liệu mẫu chạy tại chỗ.",
   "modules": [
     {
       "slug": "rx-1-1-component",
@@ -104,6 +104,102 @@
       "name": "3.5 Mốc 3 · Phiếu tiếp nhận",
       "description": "Tạo, sửa và khôi phục phiếu sửa chữa với kiểm dữ liệu từng ô.",
       "level": "INTERMEDIATE"
+    },
+    {
+      "slug": "rx-4-1-use-effect",
+      "name": "4.1 Đồng bộ bằng useEffect",
+      "level": "BEGINNER",
+      "description": "Theo dõi phụ thuộc, đăng ký và gỡ bộ nghe."
+    },
+    {
+      "slug": "rx-4-2-khong-can",
+      "name": "4.2 Tính trong render và xử lý sự kiện",
+      "level": "BEGINNER",
+      "description": "Tính tổng trực tiếp, đặt lại theo key và phân biệt lệnh in với xem trước."
+    },
+    {
+      "slug": "rx-4-3-vong-lap",
+      "name": "4.3 Giá trị phụ thuộc và closure",
+      "level": "BEGINNER",
+      "description": "Xử lý tham chiếu mới, giá trị bị giữ và bộ đếm tin."
+    },
+    {
+      "slug": "rx-4-4-custom-hook",
+      "name": "4.4 Hook tự viết",
+      "level": "BEGINNER",
+      "description": "Lưu bản nháp, khôi phục tiêu đề và hủy lượt tìm cũ."
+    },
+    {
+      "slug": "rx-moc-4",
+      "name": "4.5 Mốc 4 · Bản nháp sửa chữa",
+      "level": "INTERMEDIATE",
+      "description": "Tách hook lưu ghi chú theo từng phiếu."
+    },
+    {
+      "slug": "rx-5-1-context",
+      "name": "5.1 Context và provider",
+      "level": "BEGINNER",
+      "description": "Đọc dữ liệu từ provider gần nhất và giữ state cục bộ."
+    },
+    {
+      "slug": "rx-5-2-reducer",
+      "name": "5.2 Hành động và reducer",
+      "level": "BEGINNER",
+      "description": "Bảo vệ giới hạn bước và điều kiện duyệt."
+    },
+    {
+      "slug": "rx-5-3-zustand",
+      "name": "5.3 Selector và lưu thiết lập",
+      "level": "BEGINNER",
+      "description": "Mô phỏng hợp đồng selector và persist của Zustand bằng React."
+    },
+    {
+      "slug": "rx-5-4-url-state",
+      "name": "5.4 Tham số URL",
+      "level": "BEGINNER",
+      "description": "Đọc và kiểm tham số, mô phỏng thao tác quay lại."
+    },
+    {
+      "slug": "rx-5-5-du-an",
+      "name": "5.5 Quy trình đặt chỗ",
+      "level": "BEGINNER",
+      "description": "Chọn trạm, giữ giờ và tạo liên kết chia sẻ."
+    },
+    {
+      "slug": "rx-moc-5",
+      "name": "5.6 Mốc 5 · Duyệt phiếu sửa chữa",
+      "level": "INTERMEDIATE",
+      "description": "Kết hợp context, reducer và bộ lọc."
+    },
+    {
+      "slug": "rx-6-1-fetch",
+      "name": "6.1 Fetch và hủy yêu cầu",
+      "level": "BEGINNER",
+      "description": "Kiểm HTTP, thử lại và loại phản hồi đến muộn."
+    },
+    {
+      "slug": "rx-6-2-tanstack",
+      "name": "6.2 Khóa truy vấn và độ mới",
+      "level": "BEGINNER",
+      "description": "Mô phỏng khóa và độ mới của TanStack Query bằng JavaScript."
+    },
+    {
+      "slug": "rx-6-3-mutation",
+      "name": "6.3 Ghi dữ liệu và hoàn tác",
+      "level": "BEGINNER",
+      "description": "Mô phỏng đặt hàng, hoàn tác và chọn mục cần làm mới."
+    },
+    {
+      "slug": "rx-6-4-loi-api",
+      "name": "6.4 Lỗi và thử lại",
+      "level": "BEGINNER",
+      "description": "Giữ kết quả cũ, phân biệt rỗng và lỗi, giới hạn lượt thử."
+    },
+    {
+      "slug": "rx-moc-6",
+      "name": "6.5 Mốc 6 · Danh bạ bến",
+      "level": "INTERMEDIATE",
+      "description": "Kết nối dịch vụ giả và kiểm khôi phục sau lỗi."
     }
   ]
 }

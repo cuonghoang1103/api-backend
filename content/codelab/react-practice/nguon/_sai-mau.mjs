@@ -18,6 +18,7 @@ export async function saiMau() {
     for (const [i,ex] of payload.exercises.entries()) {
       const de = source.de[i];
       assert.equal(ex.title,de.tieuDe.en);
+      if (ex.gradeKind!=='react') continue;
       const wrong = de._review.wrong;
       ex.starterCodeJson = ex.starterCodeJson.map(file=>{
         assert.ok(wrong[file.name]);
@@ -25,6 +26,7 @@ export async function saiMau() {
       });
       assert.ok(ex.starterCodeJson.some(file=>file.code.trim() !== de.khoiDau[file.name].trim()));
     }
+    payload.exercises = payload.exercises.filter(e=>e.gradeKind==='react');
     modules.push(payload);
   }
   return modules;

@@ -1,0 +1,236 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-5",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-5"
+  },
+  "exercises": [
+    {
+      "title": "Shared repair queue and per-ticket approval",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 46,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Mini project",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Shared repair queue and per-ticket approval</b> · Mini project</p><h4>Situation</h4>\n<p>A supervisor filters urgent tickets while a technician reviews a repair. The selection should survive filtering. An approval must never carry over to a different ticket.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><code>src/lib/desk.js</code> Rules and sample data.</p>\n<p><code>src/components/Queue.jsx</code> Reusable view and its props.</p>\n<p><code>src/components/Review.jsx</code> Reusable view and its props.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Build the query preview from the urgent filter. Show urgent=1 and only A1 when it is active, otherwise show Tất cả and both tickets.</li><li><b>Stage 2</b> · Use the shared context for ticket selection. The review panel must keep a selected ticket even if its row disappears from the filtered list.</li><li><b>Stage 3</b> · In the reducer require inspection before approval. Selecting any ticket starts a fresh review. Preserve the filter when reviewing.</li></ol>\n<h4>Example action and result</h4>\n<p>The technician selects B2, checks it and enables the filter. The queue shows A1 and the review still says B2 · Đã kiểm.</p>\n<h4>Notes</h4>\n<p>Keep the sample data and the existing control labels. The checks use the visible text and accessible names.</p>",
+      "problemHtmlVi": "<p><b>Hàng sửa chữa dùng chung và duyệt từng phiếu</b> · Dự án nhỏ</p><h4>Tình huống</h4>\n<p>Giám sát viên lọc phiếu gấp khi kỹ thuật viên đang duyệt sửa chữa. Lựa chọn phải còn sau khi lọc. Khi đổi phiếu, kết quả duyệt cũ phải biến mất.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><code>src/lib/desk.js</code> Quy tắc và dữ liệu mẫu.</p>\n<p><code>src/components/Queue.jsx</code> Giao diện dùng lại và các props.</p>\n<p><code>src/components/Review.jsx</code> Giao diện dùng lại và các props.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Bạn tạo chuỗi truy vấn từ bộ lọc. Khi bật, màn hình ghi “urgent=1” và chỉ hiện A1. Khi tắt, màn hình ghi “Tất cả” và hiện cả hai phiếu.</li><li><b>Chặng 2</b> · Bạn dùng context chung cho lựa chọn phiếu. Bảng duyệt phải giữ phiếu đang chọn kể cả khi bộ lọc ẩn dòng đó.</li><li><b>Chặng 3</b> · Trong reducer, bạn yêu cầu kiểm tra trước khi duyệt. Mỗi lần chọn phiếu, quy trình duyệt bắt đầu lại. Bộ lọc giữ nguyên khi nhân viên kiểm và duyệt.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên chọn B2, bấm “Kiểm” rồi bật bộ lọc. Danh sách chỉ hiện A1, còn bảng duyệt vẫn ghi “B2 · Đã kiểm”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.</p>",
+      "inputSpec": "The technician selects B2, checks it and enables the filter.|||Kỹ thuật viên chọn B2, bấm “Kiểm” rồi bật bộ lọc.",
+      "outputSpec": "The queue shows A1 and the review still says B2 · Đã kiểm.|||Danh sách chỉ hiện A1, còn bảng duyệt vẫn ghi “B2 · Đã kiểm”.",
+      "constraints": "Keep the sample data and the existing control labels. The checks use the visible text and accessible names.|||Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.",
+      "examplesJson": [
+        {
+          "input": "The technician selects B2, checks it and enables the filter.|||Kỹ thuật viên chọn B2, bấm “Kiểm” rồi bật bộ lọc.",
+          "output": "The queue shows A1 and the review still says B2 · Đã kiểm.|||Danh sách chỉ hiện A1, còn bảng duyệt vẫn ghi “B2 · Đã kiểm”.",
+          "explanation": "The review reads the shared object, so removing a row from the list does not remove the selection. The query string follows the filter alone.|||Bảng duyệt đọc object chung nên việc ẩn một dòng không làm mất lựa chọn. Chuỗi truy vấn chỉ phụ thuộc vào bộ lọc."
+        }
+      ],
+      "hintsJson": [
+        "Separate the visible subset of the queue from the selected identifier. The filter is local page state, while the two component branches use shared review data.|||Bạn tách danh sách đang hiện khỏi mã phiếu được chọn. Bộ lọc thuộc trang, còn hai nhánh component dùng chung dữ liệu duyệt.",
+        "The queue only sends a choice. The reducer starts that ticket in the new stage and can reject a premature approval even when the button is pressed.|||Danh sách chỉ gửi lựa chọn. Reducer đưa phiếu về trạng thái mới và có thể từ chối thao tác duyệt quá sớm dù người dùng bấm nút."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Desk,initial,reduce} from './lib/desk';\nimport {Queue} from './components/Queue';\nimport {Review} from './components/Review';\n\nexport default function App(){\n  const [s,dispatch]=React.useReducer(reduce,initial);\n  const [filter,setFilter]=React.useState('all');\n  const query=new URLSearchParams();\n  if(filter==='urgent') query.set('all','1');\n  return (\n    <Desk.Provider value={{s,dispatch}}>\n      <main>\n        <h1>Quầy sửa chữa</h1>\n        <button onClick={()=>setFilter(filter==='all'?'urgent':'all')}>Đổi bộ lọc</button>\n        <output>{query.toString() || 'Tất cả'}</output>\n        <Queue urgent={filter==='urgent'} />\n        <Review />\n      </main>\n    </Desk.Provider>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/desk.js",
+          "language": "javascript",
+          "code": "import React from 'react';\n\nexport const Desk=React.createContext(null);\nexport const initial={id:'',stage:'Mới'};\nexport function reduce(s,action){\n  if(action.type==='select'){\n    return {id:action.id,stage:s.stage};\n  }\n  if(!s.id) return s;\n  if(action.type==='check'){\n    return {...s,stage:'Đã kiểm'};\n  }\n  if(action.type==='approve'){\n    return {...s,stage:'Đã duyệt'};\n  }\n  return s;\n}\n"
+        },
+        {
+          "name": "src/components/Queue.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Desk} from '../lib/desk';\n\nconst tickets=[{id:'A1',urgent:true},{id:'B2',urgent:false}];\nexport function Queue({urgent}){\n  const {dispatch}=React.useContext(Desk);\n  const visible=tickets.filter(t=>true);\n  return (\n    <ol>\n      {visible.map(t=>(\n        <li key={t.id}>\n          <button onClick={()=>dispatch({type:'select',id:t.id})}>\n            {t.id}\n          </button>\n        </li>\n      ))}\n    </ol>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Review.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Desk} from '../lib/desk';\n\nexport function Review(){\n  const {s,dispatch}=React.useContext(Desk);\n  return (\n    <section aria-label=\"Duyệt phiếu\">\n      <p>{s.id || 'Chưa chọn'} · {s.stage}</p>\n      <button onClick={()=>dispatch({type:'check'})}>Kiểm</button>\n      <button onClick={()=>dispatch({type:'approve'})}>Duyệt</button>\n    </section>\n  );\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Desk,initial,reduce} from './lib/desk';\nimport {Queue} from './components/Queue';\nimport {Review} from './components/Review';\n\nexport default function App(){\n  const [s,dispatch]=React.useReducer(reduce,initial);\n  const [filter,setFilter]=React.useState('all');\n  const query=new URLSearchParams();\n  if(filter==='urgent') query.set('urgent','1');\n  return (\n    <Desk.Provider value={{s,dispatch}}>\n      <main>\n        <h1>Quầy sửa chữa</h1>\n        <button onClick={()=>setFilter(filter==='all'?'urgent':'all')}>Đổi bộ lọc</button>\n        <output>{query.toString() || 'Tất cả'}</output>\n        <Queue urgent={filter==='urgent'} />\n        <Review />\n      </main>\n    </Desk.Provider>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/desk.js",
+          "language": "javascript",
+          "code": "import React from 'react';\n\nexport const Desk=React.createContext(null);\nexport const initial={id:'',stage:'Mới'};\nexport function reduce(s,action){\n  if(action.type==='select'){\n    return {id:action.id,stage:'Mới'};\n  }\n  if(!s.id) return s;\n  if(action.type==='check'){\n    return {...s,stage:'Đã kiểm'};\n  }\n  if(action.type==='approve' && s.stage==='Đã kiểm'){\n    return {...s,stage:'Đã duyệt'};\n  }\n  return s;\n}\n"
+        },
+        {
+          "name": "src/components/Queue.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Desk} from '../lib/desk';\n\nconst tickets=[{id:'A1',urgent:true},{id:'B2',urgent:false}];\nexport function Queue({urgent}){\n  const {dispatch}=React.useContext(Desk);\n  const visible=tickets.filter(t=>!urgent || t.urgent);\n  return (\n    <ol>\n      {visible.map(t=>(\n        <li key={t.id}>\n          <button onClick={()=>dispatch({type:'select',id:t.id})}>\n            {t.id}\n          </button>\n        </li>\n      ))}\n    </ol>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Review.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Desk} from '../lib/desk';\n\nexport function Review(){\n  const {s,dispatch}=React.useContext(Desk);\n  return (\n    <section aria-label=\"Duyệt phiếu\">\n      <p>{s.id || 'Chưa chọn'} · {s.stage}</p>\n      <button onClick={()=>dispatch({type:'check'})}>Kiểm</button>\n      <button onClick={()=>dispatch({type:'approve'})}>Duyệt</button>\n    </section>\n  );\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Separate the visible subset of the queue from the selected identifier. The filter is local page state, while the two component branches use shared review data.</li><li>The queue only sends a choice. The reducer starts that ticket in the new stage and can reject a premature approval even when the button is pressed.</li><li>The review reads the shared object, so removing a row from the list does not remove the selection. The query string follows the filter alone.</li><li>Follow a switch from an approved ticket to a second one. The second identifier must appear with its own initial stage and need another inspection.</li></ol><p>The change belongs at this point in the component.</p><pre><code>query.set('urgent','1')</code></pre><p>Using zero for the active filter fails the exact hidden query check. Keeping the previous approval would also fail the hidden ticket switch.</p><p>Move the filter to browser history in a full app that supports shared links. This sandbox only previews the query because its frame cannot change the address freely.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bạn tách danh sách đang hiện khỏi mã phiếu được chọn. Bộ lọc thuộc trang, còn hai nhánh component dùng chung dữ liệu duyệt.</li><li>Danh sách chỉ gửi lựa chọn. Reducer đưa phiếu về trạng thái mới và có thể từ chối thao tác duyệt quá sớm dù người dùng bấm nút.</li><li>Bảng duyệt đọc object chung nên việc ẩn một dòng không làm mất lựa chọn. Chuỗi truy vấn chỉ phụ thuộc vào bộ lọc.</li><li>Bạn theo dõi lần chuyển từ phiếu đã duyệt sang phiếu khác. Phiếu mới phải hiện mã riêng và trạng thái ban đầu, chờ kiểm tra lại.</li></ol><p>Đây là chỗ trong component cần thay đổi.</p><pre><code>query.set('urgent','1')</code></pre><p>Nếu dùng 0 cho bộ lọc đang bật, ca ẩn kiểm chuỗi truy vấn sẽ trượt. Giữ kết quả duyệt trước cũng làm trượt ca đổi phiếu.</p><p>Trong ứng dụng thật có chia sẻ liên kết, bạn có thể đưa bộ lọc vào lịch sử trình duyệt. Bài này chỉ xem trước chuỗi truy vấn trong khung chấm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "A1",
+              "B2"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order li A1 / B2",
+              "vi": "Thứ tự li A1 / B2"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "A1"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order li A1",
+              "vi": "Bấm button → Thứ tự li A1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "B2 · Đã kiểm",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 3
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button #3 → Click button #4 → Click button → Text p B2 · Đã kiểm",
+              "vi": "Bấm button #3 → Bấm button #4 → Bấm button → Chữ p B2 · Đã kiểm"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "urgent=1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text output urgent=1",
+              "vi": "Bấm button → Chữ output urgent=1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "B2 · Mới",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 3
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 4
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #4 → Click button #5 → Click button #3 → Text p B2 · Mới",
+              "vi": "Bấm button #2 → Bấm button #4 → Bấm button #5 → Bấm button #3 → Chữ p B2 · Mới"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A1 · Mới",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 4
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #5 → Text p A1 · Mới",
+              "vi": "Bấm button #2 → Bấm button #5 → Chữ p A1 · Mới"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Using zero for the active filter fails the exact hidden query check. Keeping the previous approval would also fail the hidden ticket switch.|||Nếu dùng 0 cho bộ lọc đang bật, ca ẩn kiểm chuỗi truy vấn sẽ trượt. Giữ kết quả duyệt trước cũng làm trượt ca đổi phiếu."
+        },
+        {
+          "loi": "Follow a switch from an approved ticket to a second one. The second identifier must appear with its own initial stage and need another inspection.|||Bạn theo dõi lần chuyển từ phiếu đã duyệt sang phiếu khác. Phiếu mới phải hiện mã riêng và trạng thái ban đầu, chờ kiểm tra lại."
+        }
+      ]
+    }
+  ]
+}

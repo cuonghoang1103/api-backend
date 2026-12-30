@@ -57,5 +57,7 @@ export default {
     'job-9-1-test': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/background-jobs/09-test-va-go-loi/09-01-test-job-va-worker-82fcacce.mp4' }, defaultVideoTrack: 'VI'},
     'job-7-3-kafka': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/background-jobs/07-cac-he-thong-hang-doi-khac/07-03-kafka-nhat-ky-951007ea.mp4' }, defaultVideoTrack: 'VI'},
     'job-8-3-mo-rong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/background-jobs/08-van-hanh-hang-doi-production/08-03-mo-rong-50a0c681.mp4' }, defaultVideoTrack: 'VI' },
+    'job-0-2-cai-dat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/background-jobs/00-moi-truong-va-cai-dat/00-02-cai-redis-va-bullmq-c139f9ac.mp4' }, defaultVideoTrack: 'VI' },
+    'job-10-2-xay-dung': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/background-jobs/10-du-an-cuoi-khoa/10-02-dung-producer-va-worker-72138c4d.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

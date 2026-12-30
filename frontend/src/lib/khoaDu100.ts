@@ -39,7 +39,7 @@
  * software-requirements (xanh; A.11), software-development-project (đỏ; R.1 tới R.5).
  * 30/12/2026 GỠ linux-bash (xanh): Chương 19, 21 và 22 còn 25 bài giảng chưa có video (19.1–19.7, 21.1–21.10, 22.1–22.8). Đủ video thì gắn lại xanh.
  * 30/12/2026 lên xanh sau khi giải lại đề và soát lời video: rag-vector-search, nginx, deploy-vps, prisma-orm, nextjs (đã có 5 đề Code Lab SEO cho Chương 17).
- * redis để đỏ: video 7.2 nói khoá hết hạn không huỷ giao dịch (sai), video 0.3 và 4.1 nói ngưỡng 128. Ảnh slide đã dựng lại bản v2. tailwind-css xanh từ 30/12 (đã đủ slide Chương 5–11).
+ * redis xanh từ 30/12 (video 0.3, 4.1, 7.2 đã quay lại đúng số; slide bản v2). tailwind-css xanh từ 30/12 (đã đủ slide Chương 5–11).
  * 30/12/2026 (chiều) TRẢ LẠI xanh năm khoá vừa đủ video: linux-bash (134/134), software-requirements (132/132), front-end-web-development-with-react (45/45), spring-boot (127/127), introduction-to-databases (92/92).
  */
 export type MauDone = 'xanh' | 'do';
@@ -103,7 +103,8 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'java-core-chuyen-sau': { mau: 'do', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới' },
   'log-tu-a-den-z': { mau: 'do', ngay: '23/12/2026', ghiChu: '124/124 bài giảng có video giọng mới' },
   'mathematics-for-engineering': { mau: 'do', ngay: '23/12/2026', ghiChu: '33/33 bài giảng có video giọng mới' },
-  'redis': { mau: 'do', ngay: '30/12/2026', ghiChu: '65/65 bài giảng có video giọng mới, bài 0.3, 4.1, 7.2 chờ quay lại vài câu nói sai số' },
+  'redis': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · slide đủ · Code Lab 160 đề · quiz 13 chương · đề FE/PE/PT' },
+  'background-jobs': { mau: 'do', ngay: '30/12/2026', ghiChu: '44/44 bài giảng có video giọng mới · chưa có Code Lab và đề thi' },
   'mongodb': { mau: 'do', ngay: '23/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },
   'nestjs': { mau: 'do', ngay: '23/12/2026', ghiChu: '81/81 bài giảng có video giọng mới' },
   'nwc204-computer-networking': { mau: 'do', ngay: '23/12/2026', ghiChu: '47/47 bài giảng có video giọng mới' },

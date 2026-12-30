@@ -1514,7 +1514,7 @@ ${slide('git-00', 15, 'Three questions before pressing Enter + the diagnosis tri
 <p>Almost every Git horror story is question 3 answered wrong. Rewriting your own unpushed work is free; rewriting shared history is a coordination problem that no command can solve for you.</p>
 
 <h3>The one rule about lost work</h3>
-<div class="callout ok"><strong>If it was ever committed, it is not gone.</strong> Git keeps unreachable commits for at least 30 days, and <code>git reflog</code> lists every position <code>HEAD</code> has ever held on your machine. A "lost" branch, a bad <code>reset --hard</code>, a botched rebase — all recoverable in one command. Chapter 4.4 covers it; until then, simply know that panic is unnecessary.</div>
+<div class="callout ok"><strong>If it was ever committed, it is not gone.</strong> By default Git keeps unreachable commits for about 30 days, and <code>git reflog</code> lists every position <code>HEAD</code> has ever held on your machine. A "lost" branch, a bad <code>reset --hard</code>, a botched rebase — all recoverable in one command. Chapter 4.4 covers it; until then, simply know that panic is unnecessary.</div>
 <p>The genuine exception, and the only one worth fearing: changes you <strong>never committed</strong>. Git cannot restore what it was never shown. That is the practical argument for committing often on a local branch — commits are free, and each one is a save point.</p>
 
 <h3>When you get lost — the diagnostic trio</h3>
@@ -1626,7 +1626,7 @@ ${slide('git-00', 15, 'Ba câu hỏi trước khi bấm Enter + bộ ba chẩn �
 <p>Gần như mọi câu chuyện kinh dị về Git đều là câu 3 trả lời sai. Viết lại việc của chính mình khi chưa push thì miễn phí; viết lại lịch sử đã chia sẻ là một bài toán phối hợp mà không lệnh nào giải hộ bạn được.</p>
 
 <h3>Một luật duy nhất về việc bị mất</h3>
-<div class="callout ok"><strong>Nếu nó từng được commit, nó chưa mất.</strong> Git giữ các commit không còn với tới được ít nhất 30 ngày, và <code>git reflog</code> liệt kê mọi vị trí mà <code>HEAD</code> từng đứng trên máy bạn. Một nhánh "mất", một lần <code>reset --hard</code> hớ, một lần rebase hỏng — đều cứu được bằng một lệnh. Bài 4.4 nói kỹ; tới đó thì cứ biết rằng hoảng loạn là không cần thiết.</div>
+<div class="callout ok"><strong>Nếu nó từng được commit, nó chưa mất.</strong> Mặc định Git giữ các commit không còn với tới được khoảng 30 ngày, và <code>git reflog</code> liệt kê mọi vị trí mà <code>HEAD</code> từng đứng trên máy bạn. Một nhánh "mất", một lần <code>reset --hard</code> hớ, một lần rebase hỏng — đều cứu được bằng một lệnh. Bài 4.4 nói kỹ; tới đó thì cứ biết rằng hoảng loạn là không cần thiết.</div>
 <p>Ngoại lệ thật sự, và là ngoại lệ duy nhất đáng sợ: những thay đổi bạn <strong>chưa bao giờ commit</strong>. Git không khôi phục được thứ chưa từng được cho xem. Đó là lý lẽ thực tế cho việc commit thường xuyên trên một nhánh cục bộ — commit thì miễn phí, và mỗi cái là một điểm lưu.</p>
 
 <h3>Khi bạn lạc — bộ ba chẩn đoán</h3>

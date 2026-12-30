@@ -62,7 +62,7 @@ ${gallery('git-13', [
 <p class="lead">Ten situations, each with the diagnosis and the fix. Read it out of order. Before any of them, two commands are always safe and always worth running first:</p>
 <pre><code class="language-bash">git status                 <span class="tok-comment"># where am I, what is uncommitted</span>
 git reflog -15             <span class="tok-comment"># where HEAD has been (4.4)</span></code></pre>
-<div class="callout ok"><strong>The rule that makes all of this survivable:</strong> if it was ever committed, it is recoverable for at least 30 days. Only <em>uncommitted</em> work can truly be lost. So before attempting any fix on a dirty tree: <code>git stash -u</code>. One second, and the destructive command becomes reversible.</div>
+<div class="callout ok"><strong>The rule that makes all of this survivable:</strong> if it was ever committed, you can normally get it back for about 30 days (the default setting; a manual clean-up can shorten it). Only <em>uncommitted</em> work can truly be lost. So before attempting any fix on a dirty tree: <code>git stash -u</code>. One second, and the destructive command becomes reversible.</div>
 
 <h3>Which recipe? Start from the map</h3>
 ${slide('git-13', 3, 'The survival rule: Git can rescue only what it has seen')}
@@ -252,7 +252,7 @@ echo "Đã dựng 5 sự cố trong $(pwd). Cứu xong thì chạy: bash tham-ho
 <p class="lead">Mười tình huống, mỗi cái kèm chẩn đoán và cách xử lý. Đọc lẻ, không cần theo thứ tự. Trước bất kỳ tình huống nào, hai lệnh sau lúc nào cũng an toàn và lúc nào cũng đáng chạy trước:</p>
 <pre><code class="language-bash">git status                 <span class="tok-comment"># tôi đang ở đâu, cái gì chưa commit</span>
 git reflog -15             <span class="tok-comment"># HEAD đã đi qua những đâu (bài 4.4)</span></code></pre>
-<div class="callout ok"><strong>Luật làm cho mọi chuyện dưới đây đều sống sót được:</strong> nếu nó từng được commit thì nó cứu được, ít nhất trong 30 ngày. Chỉ công việc <em>CHƯA COMMIT</em> mới thật sự mất được. Nên trước khi thử bất kỳ cách sửa nào trên một cây còn thay đổi: <code>git stash -u</code>. Một giây, và cái lệnh phá huỷ trở thành đảo ngược được.</div>
+<div class="callout ok"><strong>Luật làm cho mọi chuyện dưới đây đều sống sót được:</strong> nếu nó từng được commit thì thường cứu được trong khoảng 30 ngày (mức mặc định; ai đó dọn kho bằng tay thì ngắn hơn). Chỉ công việc <em>CHƯA COMMIT</em> mới thật sự mất được. Nên trước khi thử bất kỳ cách sửa nào trên một cây còn thay đổi: <code>git stash -u</code>. Một giây, và cái lệnh phá huỷ trở thành đảo ngược được.</div>
 
 <h3>Công thức nào? Bắt đầu từ tấm bản đồ</h3>
 ${slide('git-13', 3, 'Luật sống sót: Git chỉ cứu thứ nó đã thấy')}

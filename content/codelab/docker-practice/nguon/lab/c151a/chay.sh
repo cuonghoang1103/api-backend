@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-im 'bash setup.sh || exit 1'
-khoi doc
-chay 'docker buildx bake -f docker-bake.hcl --print'
-im 'bash cleanup.sh --yes || exit 1'
+im 'bash setup.sh'
+khoi kehoach
+chay 'TAG=2.0 docker buildx bake --print web 2>/dev/null'
+im 'bash cleanup.sh --yes'
 hoc

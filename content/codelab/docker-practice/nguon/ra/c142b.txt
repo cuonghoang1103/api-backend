@@ -1,0 +1,23 @@
+### mucluc
+$ docker exec -i dkp-c142b-db pg_restore --list < night.dump | grep -v "^;"
+218; 1259 16392 TABLE public orders postgres
+217; 1259 16385 TABLE public prices postgres
+3461; 0 16392 TABLE DATA public orders postgres
+3460; 0 16385 TABLE DATA public prices postgres
+3314; 2606 16398 CONSTRAINT public orders orders_pkey postgres
+3312; 2606 16391 CONSTRAINT public prices prices_pkey postgres
+### thieu
+$ docker exec dkp-c142b-db psql -U postgres -d flowers -c '\d prices'
+                Table "public.prices"
+  Column  |  Type   | Collation | Nullable | Default 
+----------+---------+-----------+----------+---------
+ flower   | text    |           | not null | 
+ thousand | integer |           | not null | 
+
+### kiem
+$ bash check.sh
+orders 3
+lotus|15
+rose|25
+tulip|40
+ĐẠT

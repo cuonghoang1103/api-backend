@@ -130,7 +130,7 @@ cat ghi-chu.html</code></pre>
 | An    | 8.5  |
 | Binh  | 6    |
 +-------+------+</div>
-<p>Binh's 6 is not ≥ 7, yet there it is. That is not Docker's fault — it is a lesson about the tool you borrowed: <code>.import</code> stores every CSV column as TEXT, and in SQLite a TEXT value always compares greater than a number. With <code>where cast(diem as real) &gt;= 7</code> the same command prints only Cuong and An. Containers remove the <em>installation</em> problem, not the need to understand the tool.</p>
+<p>Binh's 6 is not ≥ 7, yet there it is. That is not Docker's fault — it is a lesson about the tool you borrowed: this version of <code>.import</code> creates the columns without a type, so every value stays text, and when SQLite compares a text value with a number directly, the text always counts as greater. Other versions give the columns a type and may leave the 6 out, so do not rely on it. With <code>where cast(diem as real) &gt;= 7</code> the same command prints only Cuong and An. Containers remove the <em>installation</em> problem, not the need to understand the tool.</p>
 <p>Fourth, lint a Dockerfile, reading it from stdin (hence <code>-i</code> and no mount):</p>
 <pre><code class="language-bash">docker run --rm -i hadolint/hadolint:v2.15.1-alpine hadolint - &lt; Dockerfile; echo "exit=$?"</code></pre>
 <div class="out">-:2 DL3018 warning: Pin versions in apk add. Instead of &#96;apk add &lt;package&gt;&#96; use &#96;apk add &lt;package&gt;=&lt;version&gt;&#96;
@@ -334,7 +334,7 @@ cat ghi-chu.html</code></pre>
 | An    | 8.5  |
 | Binh  | 6    |
 +-------+------+</div>
-<p>Điểm 6 của Bình đâu có ≥ 7, thế mà vẫn nằm đó. Lỗi này không phải của Docker — nó là bài học về chính công cụ bạn mượn: <code>.import</code> lưu mọi cột CSV dưới dạng TEXT (chữ), và trong SQLite một giá trị TEXT luôn được coi là LỚN HƠN mọi con số. Viết <code>where cast(diem as real) &gt;= 7</code> thì cùng lệnh đó chỉ in Cường và An. Container xoá được bài toán <em>cài đặt</em>, không xoá được việc phải hiểu công cụ.</p>
+<p>Điểm 6 của Bình đâu có ≥ 7, thế mà vẫn nằm đó. Lỗi này không phải của Docker — nó là bài học về chính công cụ bạn mượn: <code>.import</code> của phiên bản này tạo cột không ghi kiểu nên giá trị nào cũng giữ dạng chữ, và khi SQLite so thẳng chữ với số thì chữ luôn được coi là LỚN HƠN. Phiên bản khác có thể ghi kiểu cho cột và bỏ số 6 ra, nên đừng trông vào đó. Viết <code>where cast(diem as real) &gt;= 7</code> thì cùng lệnh đó chỉ in Cường và An. Container xoá được bài toán <em>cài đặt</em>, không xoá được việc phải hiểu công cụ.</p>
 <p>Thứ tư, soát lỗi một Dockerfile, đọc nó qua stdin (nên có <code>-i</code> và không cần mount):</p>
 <pre><code class="language-bash">docker run --rm -i hadolint/hadolint:v2.15.1-alpine hadolint - &lt; Dockerfile; echo "exit=$?"</code></pre>
 <div class="out">-:2 DL3018 warning: Pin versions in apk add. Instead of &#96;apk add &lt;package&gt;&#96; use &#96;apk add &lt;package&gt;=&lt;version&gt;&#96;

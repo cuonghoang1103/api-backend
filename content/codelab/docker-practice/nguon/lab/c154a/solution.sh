@@ -1,25 +1,20 @@
 #!/usr/bin/env bash
 set -eu
-cat > web.yaml <<'END_FILE'
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: dkp-c154a-web
-  labels: {dkp.lab: c154a}
-spec:
-  replicas: 2
-  selector:
-    matchLabels: {app: dkp-c154a-web}
-  template:
-    metadata:
-      labels: {app: dkp-c154a-web, dkp.lab: c154a}
-    spec:
-      containers:
-        - name: dkp-c154a-web
-          image: nginx:1.27-alpine
-          ports: [{containerPort: 80}]
-          readinessProbe:
-            httpGet: {path: /, port: 80}
-          resources:
-            limits: {cpu: 250m, memory: 64Mi}
-END_FILE
+cat > app.js <<'TXT'
+const net = require('net'), http = require('http')
+const cacheUp = () => new Promise(ok => {
+  const s = net.connect(6379, 'cache', () => { s.end(); ok(true) }).on('error', () => ok(false))
+  s.setTimeout(500, () => { s.destroy(); ok(false) })
+})
+
+http.createServer(async (req, res) => {
+  if (req.url === '/livez') return res.end('alive\n')
+  if (req.url === '/readyz') {
+    const up = await cacheUp()
+    return res.writeHead(up ? 200 : 503).end(up ? 'ok\n' : 'cache is down\n')
+  }
+  res.writeHead(req.url === '/' ? 200 : 404).end(req.url === '/' ? 'book a table\n' : 'not found\n')
+}).listen(8000)
+TXT
+awk '{ sub("LIVENESS: /healthz", "LIVENESS: /livez"); sub("READINESS: /healthz", "READINESS: /readyz"); print }' compose.yaml > moi.yaml && cat moi.yaml > compose.yaml && rm moi.yaml
+docker compose up -d --force-recreate

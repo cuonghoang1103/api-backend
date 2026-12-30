@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -eu
-cat > tool.sh <<'END_FILE'
-tool() {
-  docker run --pull=never --label dkp.lab=c141b --name dkp-c141b --network=none --rm -v "$PWD":/w -w /w node:22-alpine node "$@"
+cat > tools.sh <<'TXT'
+# source tools.sh, rồi gõ / then type: node22 card.js "An Nhien" "Bao Long"
+node22() {
+  docker run --rm -i --name dkp-c141b-node --label dkp.lab=c141b -v "$PWD:/w:ro" -w /w node:22-alpine node "$@"
 }
-END_FILE
+TXT
+source ./tools.sh
+node22 card.js "An Nhien" "Bao Long"
+printf '12\n30\n' | node22 sum.js

@@ -65,6 +65,10 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 10() { return dich('Compose trong đời thật', 'Compose in real life'); },
     get 11() { return dich('Chạy trên production', 'Running it in production'); },
     get 12() { return dich('Chẩn đoán container', 'Diagnosing containers'); },
+    get 13() { return dich('Docker trong vòng lặp phát triển', 'Docker in your daily dev loop'); },
+    get 14() { return dich('Docker cho mọi việc: công cụ, tự host, AI', 'Docker for everything: tools, self-hosting, AI'); },
+    get 15() { return dich('Nâng cao: build, bảo mật, nhiều máy', 'Advanced: builds, security, several hosts'); },
+    get 16() { return dich('Dự án cuối khoá', 'Capstone project'); },
   },
   'git-practice': {
     get 1() { return dich('Mô hình: ảnh chụp, không phải bản khác biệt', 'The model: snapshots, not diffs'); },

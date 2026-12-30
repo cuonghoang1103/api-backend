@@ -1,0 +1,11 @@
+### loi
+$ docker compose run --rm -T app
+ Container dkp-c144b-app-run-a613a7f9a5ef Creating 
+ Container dkp-c144b-app-run-a613a7f9a5ef Created 
+no answer from http://localhost:11434/v1: ECONNREFUSED
+
+### kiem
+$ bash check.sh
+Hello from mini-1b
+Hello from large-8b
+ĐẠT

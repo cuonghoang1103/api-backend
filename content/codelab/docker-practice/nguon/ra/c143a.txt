@@ -1,0 +1,14 @@
+### la
+$ grep server_name proxy/home.conf
+    server_name vault.localhost;
+    server_name status.localhost;
+$ curl -s -H "Host: vault.localhost" http://127.0.0.1:28143/
+Family password vault
+$ curl -s -H "Host: 203.0.113.9" http://127.0.0.1:28143/
+Family password vault
+$ curl -s -o /dev/null -w "%{http_code}\n" -H "Host: status.localhost" http://127.0.0.1:28143/
+502
+### kiem
+$ bash check.sh
+vault.localhost 200, status.localhost 200, unknown name 404
+ĐẠT

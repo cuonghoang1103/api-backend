@@ -1,0 +1,16 @@
+### loi
+$ bash open.sh
+ Container dkp-c131b-db-1 Running 
+ Container dkp-c131b-app-1 Starting 
+ Container dkp-c131b-app-1 Started 
++ postCreateCommand: node connect.js
+service "app" is not running
+postCreateCommand failed. Skipping any further commands.
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
+SERVICE   STATUS
+app       Exited (0) Less than a second ago
+db        Up 2 seconds
+### kiem
+$ bash check.sh
+db:5432 open
+ĐẠT

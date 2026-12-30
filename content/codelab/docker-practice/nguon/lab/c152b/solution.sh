@@ -1,18 +1,12 @@
 #!/usr/bin/env bash
 set -eu
-cat > compose.yaml <<'END_FILE'
-name: dkp-c152b
-services:
-  app:
-    image: alpine:3.20
-    labels: {dkp.lab: c152b}
-    pull_policy: never
-    user: "1000:1000"
-    cap_drop: [ALL]
-    read_only: true
-    security_opt: ["no-new-privileges:true"]
-networks:
-  default:
-    name: dkp-c152b-net
-    labels: {dkp.lab: c152b}
-END_FILE
+cat > judge.sh <<'TXT'
+# bash judge.sh <bài nộp / submission>
+docker run --rm --name dkp-c152b-judge --label dkp.lab=c152b \
+  --network none \
+  -u 1000:1000 --cap-drop ALL --security-opt no-new-privileges \
+  --read-only --pids-limit 50 --memory 128m \
+  -v "$PWD/in/$1:/code.js:ro" \
+  node:22-alpine timeout 5 node /code.js
+TXT
+for x in sum snoop scribble crowd; do bash judge.sh "$x.js"; done

@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
 set -eu
-cat > db.yaml <<'END_FILE'
-apiVersion: v1
-kind: Service
-metadata:
-  name: dkp-c154b-db
-  labels: {dkp.lab: c154b}
-spec:
-  type: ClusterIP
-  selector: {app: dkp-c154b-db}
-  ports: [{port: 5432, targetPort: 5432}]
-END_FILE
+moi=$(printf %s demo-only | base64)
+awk -v moi="$moi" '$1 == "password:" { print "  password: " moi; next } { print }' secret.yaml > moi.yaml && cat moi.yaml > secret.yaml && rm moi.yaml
+bash pod.sh

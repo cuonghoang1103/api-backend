@@ -1,0 +1,30 @@
+### kehoach
+$ TAG=2.0 docker buildx bake --print web 2>/dev/null
+{
+  "group": {
+    "default": {
+      "targets": [
+        "web"
+      ]
+    }
+  },
+  "target": {
+    "web": {
+      "context": "web",
+      "dockerfile": "Dockerfile",
+      "args": {
+        "APP_VERSION": "2.0"
+      },
+      "labels": {
+        "dkp.lab": "c151a"
+      },
+      "tags": [
+        "dkp-c151a:web-dev"
+      ]
+    }
+  }
+}
+### kiem
+$ bash check.sh
+api-3.1 web-3.1 api-3.2 web-3.2
+ĐẠT

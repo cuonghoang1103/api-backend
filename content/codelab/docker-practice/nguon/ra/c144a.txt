@@ -1,0 +1,13 @@
+### kiem
+$ bash check.sh
+found mini-1b on disk
+ready
+ĐẠT
+### gpu
+$ docker run --rm --name dkp-c144a-gpu --label dkp.lab=c144a --gpus all alpine:3.20 true; echo "exit code: $?"
+docker: Error response from daemon: failed to discover GPU vendor from CDI: no known GPU vendor found
+
+Run 'docker run --help' for more information
+exit code: 125
+$ docker info --format '{{range $ten, $x := .Runtimes}}{{$ten}} {{end}}'
+io.containerd.runc.v2 runc 

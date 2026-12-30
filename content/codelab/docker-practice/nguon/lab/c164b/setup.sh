@@ -1,24 +1,42 @@
 #!/usr/bin/env bash
 set -eu
-for anh in alpine:3.20; do
+# 1. Ảnh bài này cần, và tên chưa ai dùng / The images this lab needs, and free names
+for anh in node:22-alpine; do
   docker image inspect "$anh" >/dev/null 2>&1 || {
-    echo "Thiếu ảnh hoặc Docker chưa bật / Missing image or Docker is down"
-    echo "docker pull $anh"
+    echo "Chưa dựng được: máy bạn thiếu ảnh $anh, hoặc Docker chưa bật. Hãy chạy: docker pull $anh"
+    echo "Cannot start: the image $anh is missing, or Docker is not running. Run: docker pull $anh"
     exit 1
   }
 done
-export JWT_SECRET=demo
-cat > compose.yaml <<'END_FILE'
+if [ -n "$(docker ps -aq --filter name=dkp-c164b)$(docker network ls -q --filter name=dkp-c164b)$(docker volume ls -q --filter name=dkp-c164b)$(docker images -q --filter 'reference=dkp-c164b:*')" ]; then
+  echo "Đã có thứ mang tên dkp-c164b từ lần trước. Hãy chạy: bash cleanup.sh --yes"
+  echo "Something named dkp-c164b is left from an earlier try. Run: bash cleanup.sh --yes"
+  exit 1
+fi
+# 2. Dịch vụ cần SEAT_KEY để ký vé, .env trên máy chủ đã có nó / A service that signs tickets with SEAT_KEY, and .env on the server has it
+echo 'SEAT_KEY=demo-only' > .env
+cat > app.js <<'TXT'
+if (!process.env.SEAT_KEY) { console.log('SEAT_KEY is missing, stopping'); process.exit(1) }
+console.log('signing tickets with a key of ' + process.env.SEAT_KEY.length + ' characters')
+setInterval(() => {}, 1000)
+TXT
+cat > compose.yaml <<'YAML'
 name: dkp-c164b
+
 services:
-  api:
+  tickets:
     image: node:22-alpine
-    labels: {dkp.lab: c164b}
-    pull_policy: never
+    labels: [dkp.lab=c164b]
+    init: true
+    restart: unless-stopped
+    command: ["node", "/app.js"]
     environment:
       TZ: Asia/Ho_Chi_Minh
+    volumes: ["./app.js:/app.js:ro"]
+
 networks:
   default:
-    name: dkp-c164b-net
-    labels: {dkp.lab: c164b}
-END_FILE
+    labels: [dkp.lab=c164b]
+YAML
+docker compose up -d
+sleep 6

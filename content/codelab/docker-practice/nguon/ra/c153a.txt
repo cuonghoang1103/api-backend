@@ -1,0 +1,12 @@
+### dut
+$ cat roll.sh
+# bash roll.sh <bản phát hành / release>
+echo "$1" > release/current
+docker compose restart web1 web2
+$ bash watch.sh 2
+answered: 11  failed: 12
+### kiem
+$ bash check.sh
+release 7: answered: 73  failed: 0
+release broken: stopped at web1, web2 still on release 7
+ĐẠT

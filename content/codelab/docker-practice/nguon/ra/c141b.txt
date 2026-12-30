@@ -1,0 +1,19 @@
+### loi
+$ source ./tools.sh; node22 card.js "An Nhien" "Bao Long"
+4 cards
+  Dear An
+  Dear Nhien
+  Dear Bao
+  Dear Long
+(node22 finished)
+$ source ./tools.sh; printf "12\n30\n" | node22 sum.js; echo "exit code: $?"
+nothing to add up
+(node22 finished)
+exit code: 0
+### kiem
+$ bash check.sh
+2 cards
+  Dear An Nhien
+  Dear Bao Long
+pipe: total 42, exit code passed on: 3
+ĐẠT

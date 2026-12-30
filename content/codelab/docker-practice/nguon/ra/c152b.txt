@@ -1,0 +1,10 @@
+### loi
+$ for x in sum snoop scribble crowd; do bash judge.sh $x.js; done
+42
+stolen: An 9, Binh 6
+written
+started 120 of 120
+### kiem
+$ bash check.sh
+sum 42 / snoop nothing to see / scribble EROFS / crowd limited
+ĐẠT

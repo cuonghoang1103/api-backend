@@ -1,0 +1,13 @@
+### loi
+$ docker compose ps -a --format '{{.Service}}: {{.State}} ({{.ExitCode}})'
+api: exited (1)
+db: running (0)
+migrate: running (0)
+proxy: created (0)
+$ docker compose logs --no-log-prefix api
+relation "seats" does not exist
+### kiem
+$ bash check.sh
+through the proxy: 40 seats
+proxy to db: no such name, db to the internet: no way out
+ĐẠT

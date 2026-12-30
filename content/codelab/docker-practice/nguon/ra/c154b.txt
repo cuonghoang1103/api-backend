@@ -1,0 +1,13 @@
+### byte
+$ bash pod.sh 2>&1 | grep -o "FATAL.*"
+FATAL:  password authentication failed for user "postgres"
+$ awk '/password:/ {print $2}' secret.yaml | base64 -d | od -c
+0000000   d   e   m   o   -   o   n   l   y  \n
+0000012
+$ printf %s demo-only | od -c
+0000000   d   e   m   o   -   o   n   l   y
+0000011
+### kiem
+$ bash check.sh
+logged in as postgres
+ĐẠT

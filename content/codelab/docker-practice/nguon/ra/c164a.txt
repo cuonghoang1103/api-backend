@@ -1,0 +1,25 @@
+### gio
+$ docker exec dkp-c164a-db psql -U postgres library -c "select id, book, taken_at, taken_at::date as day_utc, (taken_at at time zone 'Asia/Ho_Chi_Minh')::date as day_vn from loans order by id"
+ id | book |        taken_at        |  day_utc   |   day_vn   
+----+------+------------------------+------------+------------
+  1 | Dune | 2026-10-01 07:10:00+00 | 2026-10-01 | 2026-10-01
+  2 | Emma | 2026-10-01 23:30:00+00 | 2026-10-01 | 2026-10-02
+  3 | Kim  | 2026-10-02 02:00:00+00 | 2026-10-02 | 2026-10-02
+(3 rows)
+
+$ docker exec dkp-c164a-db psql -U postgres library -Atc "show timezone"
+UTC
+### rong
+$ ls -l backup | awk "NR>1 {print \$5, \$9}"
+2730 latest.dump
+$ bash backup.sh; echo "exit code: $?"
+Error response from daemon: container d9d9ef23193321b4a308ffbba6f94d23e350588226619b78cdb034cf30c92c6a is not running
+backup done
+exit code: 0
+$ ls -l backup | awk "NR>1 {print \$5, \$9}"
+0 latest.dump
+### kiem
+$ bash check.sh
+restored on a second server: 3 of 3 loans
+night with an error: reported, old backup kept
+ĐẠT

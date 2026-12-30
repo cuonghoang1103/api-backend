@@ -1,0 +1,21 @@
+### kiem
+$ bash check.sh
+ok    a second booking of court 1 at 18:00 is refused
+without UNIQUE the same test is red
+ĐẠT
+### doc
+$ docker compose exec -T db psql -U postgres -d courts -v VERBOSITY=verbose -c "INSERT INTO booking VALUES (1, '18:00')"
+ERROR:  23505: duplicate key value violates unique constraint "booking_court_starts_key"
+DETAIL:  Key (court, starts)=(1, 18:00) already exists.
+SCHEMA NAME:  public
+TABLE NAME:  booking
+CONSTRAINT NAME:  booking_court_starts_key
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+### lai
+$ docker compose exec -T db psql -U postgres -d courts -c "INSERT INTO booking VALUES (2, '19:30')"
+INSERT 0 1
+$ docker compose restart db
+ Container dkp-c133a-db-1 Restarting 
+ Container dkp-c133a-db-1 Started 
+$ docker compose exec -T db psql -U postgres -d courts -tAc 'SELECT court, starts FROM booking'
+1|18:00

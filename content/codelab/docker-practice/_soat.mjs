@@ -19,16 +19,19 @@ const APPROVED = [
   { ten: 'Chương 1–3', co: n => n <= 3, so: { read: 15, predict: 16, order: 12, manual: 30, incident: 21, interview: 15 } },
   { ten: 'Chương 4–6', co: n => n >= 4 && n <= 6, so: { read: 15, predict: 15, order: 15, manual: 36, incident: 15, interview: 15 } },
   { ten: 'Chương 7–9', co: n => n >= 7 && n <= 9, so: { read: 15, predict: 15, order: 15, manual: 30, incident: 15, interview: 15 } },
-  { ten: 'Chương 10–12', co: n => n >= 10, so: { read: 13, predict: 13, order: 13, manual: 33, incident: 17, interview: 13 } },
+  { ten: 'Chương 10–12', co: n => n >= 10 && n <= 12, so: { read: 13, predict: 13, order: 13, manual: 33, incident: 17, interview: 13 } },
+  { ten: 'Chương 13–16', co: n => n >= 13, so: { read: 16, predict: 16, order: 14, manual: 32, incident: 36, interview: 16 } },
 ]
 /** Hai bài khép lại toàn bằng việc trên máy: 10.5 ráp cả hệ thống, 12.5 bốn ca trực. */
 const TOAN_MAY = { '10.5': 3, '12.5': 4 }
+/** Bài kiểm tra cuối khoá gồm sáu ca trực, đều là đề sự cố để làm được cả khi không có Docker trong tay. */
+const TOAN_SU_CO = { '16.5': 6 }
 /** Dockerfile trong lab chỉ dùng ảnh nền có sẵn, ảnh trống hoặc một stage khai ở trên. */
 // Chương 10–12 ráp hệ thống thật nên có thêm Node, Postgres và Redis.
 const anhThat = ['node:22-alpine', 'postgres:17-alpine', 'redis:8-alpine']
 const nenAnh = ['alpine:3.20', 'nginx:1.27-alpine', 'scratch']
 const composeImages = ['alpine:3.20', 'nginx:1.27-alpine']
-const chuongLab = lab => Number(/^c1[012]\d[abcd]$/.test(lab) ? lab.slice(1, 3) : lab[1])
+const chuongLab = lab => Number(/^c1[0-6]\d[abcd]$/.test(lab) ? lab.slice(1, 3) : lab[1])
 
 ok(!tronTu('tag', 'staged') && tronTu('tag', 'tag:stable') && !tronTu('PID 1', 'PID 10'), 'biên từ của tronTu sai')
 
@@ -170,8 +173,9 @@ function composeFile(lab, x, yaml) {
   same((yaml.match(/labels: \[dkp\.lab=(\w+)\]/g) ?? []).filter(s => s.includes('=' + lab + ']')).length, made, at + 'dịch vụ, volume, mạng đều phải có nhãn')
   for (const [, host] of yaml.matchAll(/"([\d.:]*):\d+"/g)) ok(/^127\.0\.0\.1:28\d{3}$/.test(host), at + 'cổng lạ ' + host)
   // Từ Chương 10 được gắn tệp nằm ngay trong thư mục bài, và chỉ để đọc.
-  const gan = heThong ? yaml.replace(/\.\/[\w./-]+:\/[\w./-]+:ro\b/g, 'x') : yaml
-  ok(!/privileged|network_mode|docker\.sock|cap_add|build:/.test(yaml) && !/^\s+- ["']?[./~]/m.test(gan) && !(heThong && /volumes: \[[^\]]*["']?[.~]\//.test(gan)), at + 'có khoá bị cấm hoặc gắn thư mục máy')
+  // Từ Chương 13 tập vòng phát triển nên được gắn thư mục con của bài ở chế độ ghi, và có volume ẩn danh che thư mục thư viện.
+  const gan = chuongLab(lab) >= 13 ? yaml.replace(/\.\/[\w-][\w./-]*:\/[\w./-]+(:ro)?\b/g, 'x').replace(/^(\s+- )\/[\w./-]+(?=\s*(#.*)?$)/gm, '$1x') : heThong ? yaml.replace(/\.\/[\w./-]+:\/[\w./-]+:ro\b/g, 'x') : yaml
+  ok(!/privileged|network_mode|docker\.sock|cap_add|^ {4}build:/m.test(yaml) && !/^\s+- ["']?[./~]/m.test(gan) && !(heThong && /volumes: \[[^\]]*["']?[.~]\//.test(gan)), at + 'có khoá bị cấm hoặc gắn thư mục máy')
 }
 /** Số volume và mạng khai ở cuối tệp Compose. */
 const khai = yaml => [...yaml.matchAll(/^(?:volumes|networks):\n((?: +.*\n?|\n)*)/gm)].flatMap(([, x]) => x.match(/^ {2}[\w-]+:/gm) ?? []).length
@@ -203,6 +207,7 @@ for (const m of lessons) {
   const kinds = m.tasks.map(t => t.kind)
   if (m.tongHop) same(kinds, ['manual', 'manual'], 'bài tổng hợp gồm đúng 2 bài máy')
   else if (TOAN_MAY[m.number]) same(kinds, Array(TOAN_MAY[m.number]).fill('manual'), 'bài này chỉ gồm bài máy')
+  else if (TOAN_SU_CO[m.number]) same(kinds, Array(TOAN_SU_CO[m.number]).fill('incident'), 'bài này chỉ gồm đề sự cố')
   else {
     ok(m.tasks.length >= 7 && m.tasks.length <= 8, 'mỗi bài 7–8 đề')
     same(kinds.filter(k => k === 'manual').length, 2, 'mỗi bài đúng 2 bài máy')
@@ -230,9 +235,9 @@ for (const { ten, co, so } of APPROVED) {
   for (const t of lessons.filter(m => co(chapter(m.number))).flatMap(m => m.tasks)) dem[t.kind] = (dem[t.kind] ?? 0) + 1
   for (const k in so) same(dem[k], so[k], 'số đề ' + k + ' của ' + ten + ' bị đổi')
 }
-same([...new Set(lessons.map(m => chapter(m.number)))], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'thứ tự chương sai')
-const thuong = lessons.filter(m => !m.tongHop && !TOAN_MAY[m.number]).length
-const soMay = lessons.reduce((n, m) => n + (TOAN_MAY[m.number] ?? 2), 0)
+same([...new Set(lessons.map(m => chapter(m.number)))], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], 'thứ tự chương sai')
+const thuong = lessons.filter(m => !m.tongHop && !TOAN_MAY[m.number] && !TOAN_SU_CO[m.number]).length
+const soMay = lessons.reduce((n, m) => n + (TOAN_SU_CO[m.number] ? 0 : TOAN_MAY[m.number] ?? 2), 0)
 same([totals.read, totals.manual, totals.interview], [thuong, soMay, thuong], 'số đề cố định theo bài bị lệch: ' + JSON.stringify(totals))
 ok(!coMauLap(questions), 'vị trí đáp án có mẫu lặp')
 const places = [...'abcd'].map(x => questions.filter(q => q.dapAn[0] === x).length)

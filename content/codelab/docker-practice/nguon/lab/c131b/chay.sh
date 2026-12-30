@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-im 'bash setup.sh || exit 1'
+im 'bash setup.sh'
 khoi loi
-chay 'cat compose.yaml'
-im 'bash cleanup.sh --yes || exit 1'
+im 'sleep 1'
+chay 'bash open.sh'
+chay "docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'"
+im 'bash cleanup.sh --yes'
 hoc

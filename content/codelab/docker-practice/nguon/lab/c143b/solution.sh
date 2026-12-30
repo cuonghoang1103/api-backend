@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
 set -eu
-docker run --pull=never --label dkp.lab=c143b --name dkp-c143b --network=none --rm -v dkp-c143b-data:/data:ro alpine:3.20 tar czf - -C /data . > notes.tgz
-tar tzf notes.tgz
+tar tzf book.tgz
+docker run --rm --name dkp-c143b-load --label dkp.lab=c143b -v dkp-c143b-new:/data -v "$PWD:/backup:ro" alpine:3.20 tar xzf /backup/book.tgz -C /
+bash open.sh

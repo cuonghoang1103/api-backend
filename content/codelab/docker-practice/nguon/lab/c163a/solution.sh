@@ -1,36 +1,18 @@
 #!/usr/bin/env bash
 set -eu
-cat > publish.yml <<'END_FILE'
-name: clinic
-on:
-  push:
-    branches: [main]
-concurrency:
-  group: production
-  cancel-in-progress: false
-permissions:
-  contents: read
-  packages: write
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-qemu-action@v3
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
-        with:
-          context: ./api
-          target: runtime
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ghcr.io/example/dkp-c163a-api:${{ github.sha }}
-          labels: dkp.lab=c163a
-          cache-from: type=gha,scope=api
-          cache-to: type=gha,mode=max,scope=api
-END_FILE
+cat > deploy.sh <<'TXT'
+# bash deploy.sh <tag>
+set -u
+new=$1 old=$(sed -n 's/^TAG=//p' .env)
+# Trên máy chủ thật, dòng này là: TAG=$new docker compose pull -q
+# On a real server this line is: TAG=$new docker compose pull -q
+docker image inspect "dkp-c163a:$new" >/dev/null 2>&1 || { echo "there is no image $new, nothing changed"; exit 1; }
+start() { echo "TAG=$1" > .env; docker compose up -d --wait && bash smoke.sh; }
+if start "$new"; then echo "now running $new"; exit 0; fi
+docker compose logs --no-log-prefix --tail 5 api
+echo "$new failed, going back to $old"
+start "$old"
+exit 1
+TXT
+bash deploy.sh v2
+bash deploy.sh v3 || true

@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 set -eu
-cat > .devcontainer/devcontainer.json <<'END_FILE'
+cat > app/.devcontainer/devcontainer.json <<'TXT'
 {
-  "image": "node:22-bookworm-slim",
-  "runArgs": ["--name","dkp-c131a","--label","dkp.lab=c131a"],
+  "name": "bus-board",
+  "image": "node:22-alpine",
+  "runArgs": ["--name", "dkp-c131a-dev", "--label", "dkp.lab=c131a", "-p", "127.0.0.1:28131:3000"],
   "forwardPorts": [3000],
-  "postCreateCommand": "node -v",
-  "customizations": {"vscode":{"extensions":["dbaeumer.vscode-eslint"]}}
+  "postCreateCommand": "node -v"
 }
-END_FILE
+TXT
+bash devup.sh
+docker exec -d dkp-c131a-dev node index.js
+sleep 1
+curl -s http://127.0.0.1:28131

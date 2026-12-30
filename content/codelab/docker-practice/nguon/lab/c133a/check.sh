@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-set -eu
-fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet · $2"; exit 1; }
-docker exec dkp-c133a-db psql -U postgres -d clinic -tAc "SELECT count(*) FROM seats WHERE row_no=3 AND seat IN (8,9)" | grep -qx 2 || fail 'Cần hai ghế 8 và 9' 'Need seats 8 and 9'
-if docker exec dkp-c133a-db psql -U postgres -d clinic --set ON_ERROR_STOP=1 -c "BEGIN; INSERT INTO seats VALUES (3,8); ROLLBACK;" 2>error.txt; then
-  fail "Trùng ghế vẫn lọt" "Duplicate accepted"
-fi
-grep -q 'duplicate key' error.txt || fail 'Kiểm ràng buộc UNIQUE' 'Check UNIQUE'
+set -u
+fail() { echo "CHƯA ĐẠT · $1"; echo "Not yet  · $2"; exit 1; }
+bash test.sh >/dev/null || fail "bash test.sh vẫn đỏ" "bash test.sh is still red"
+bash test.sh >/dev/null || fail "Lượt thử thứ hai lại đỏ" "The second run is red again"
+# Bỏ luật ra một lát, bài thử phải đỏ ngay / Without the rule the test must turn red at once
+cp seed/01.sql luat.sql
+sed '/UNIQUE/d; s/starts text NOT NULL,/starts text NOT NULL/' luat.sql > seed/01.sql
+bash test.sh >/dev/null; khongluat=$?
+cat luat.sql > seed/01.sql; rm luat.sql
+[ "$khongluat" = 1 ] || fail "Bỏ UNIQUE khỏi tệp mẫu mà bài thử không đỏ, dữ liệu cũ vẫn còn đâu đó" "Without UNIQUE in the seed the test must turn red. Old data is still kept somewhere"
+bash test.sh
+echo "without UNIQUE the same test is red"
 echo ĐẠT

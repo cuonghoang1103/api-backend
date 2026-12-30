@@ -8,8 +8,9 @@ no() { echo "LỚP AN TOÀN TỪ CHỐI: $1" >&2; exit 97; }
 mine="dkp-$lab"
 new=false
 dung=false   # Chương 4–6: được dựng ảnh, chỉ với tên dkp-<lab>:… và nhãn của lab
+cuoi=false   # Chương 13–16: công cụ dùng một lần, Buildx, và Compose cho vòng phát triển
 sau=false    # Chương 10–12: thêm ba ảnh Node, Postgres, Redis, gắn thư mục trong Compose và các lệnh vận hành
-case $lab in c[789][1-5][ab]) new=true ;; c[456][1-57][ab]) new=true dung=true ;; c1[012][1-5][abcd]) new=true dung=true sau=true ;; esac
+case $lab in c[789][1-5][ab]) new=true ;; c[456][1-57][ab]) new=true dung=true ;; c1[012][1-5][abcd]) new=true dung=true sau=true ;; c1[3456][1-5][ab]) new=true dung=true sau=true cuoi=true ;; esac
 named() {
   [[ $1 =~ ^[a-z0-9_-]+$ ]] || no "tên $1"
   case $1 in "$mine"|"$mine"[-_]*) ;; *) no "tên $1" ;; esac
@@ -69,7 +70,7 @@ mount_ok() {
 for a in "$@"; do
   case $a in
     prune|--privileged|--network=*|--net|--net=*|-v=*|--volume*|--mount=*|--pid|--pid=*|*docker.sock*|swarm|login|push|pull|--publish*|-P|--cap-add*|--device*) no "$a" ;;
-    -v) $new && [[ $1 = run || $1 = compose || $1 = rm ]] || no "$a" ;;
+    -v) $new && [[ $1 = run || $1 = compose || $1 = rm ]] || { $cuoi && [ "$1" = exec ]; } || no "$a" ;;
     --network|--mount|--tmpfs) $new && [ "$1" = run ] || no "$a" ;;
   esac
 done
@@ -93,14 +94,16 @@ case ${1:-} in
             case $a in host.docker.internal:host-gateway|"$mine"-host:host-gateway) ;; *) no "$a" ;; esac ;;
           --label) [ "$a" = "dkp.lab=$lab" ] || no "$a" ;;
           --network)
-            case $a in container:*) owned container "${a#container:}" ;; *) owned network "$a" ;; esac ;;
+            case $a in none) $cuoi || no "$a" ;; container:*) owned container "${a#container:}" ;; *) owned network "$a" ;; esac ;;
           -v) mount_ok "$a" ;;
           --mount)
             [[ $a =~ ^type=volume,src=([a-z0-9-]+),dst=/[a-z0-9/]+,volume-nocopy$ ]] || no "$a"
             owned volume "${BASH_REMATCH[1]}" ;;
-          -p) [[ $a =~ ^127\.0\.0\.1:28[0-9]{3}:[0-9]+(/udp)?$ ]] || no "$a" ;;
+          -p) [[ $a =~ ^127\.0\.0\.1:28[0-9]{3}:[0-9]+(/udp)?$ ]] || { $cuoi && [[ $a =~ ^127\.0\.0\.1::[0-9]+$ ]]; } || no "$a" ;;
           --tmpfs) [[ $a =~ ^/[a-z/]+:(rw,noexec,nosuid,)?size=[0-9]+m(,mode=[0-7]+)?$ ]] || no "$a" ;;
         esac
+        # Chỉ hỏi xem Docker có đưa được GPU vào không, không chạy gì trên GPU.
+        [ "$a" != --gpus ] || { $cuoi && [[ $* == *' --gpus all alpine:3.20 true' ]]; } || no "$a"
         case $a in -v?*|-p?*|--name=*|--label=*|--label-file*|--volumes-from*|--env-file*|--pull*|--add-host=*|--network-alias=*) no "$a" ;; esac
       fi
       prev=$a
@@ -109,7 +112,8 @@ case ${1:-} in
       # Ảnh do lab dựng đã mang nhãn, container thừa hưởng nhãn đó nên --rm không cần tên.
       if $dung && [ -n "${anh:-}" ] && [[ " $* " = *' --rm '* ]]; then seen=${seen:-dkp-khong-ten}; fi
       [ -n "$seen" ] || no 'thiếu --name'
-      [ -z "$("$real" ps -aq --filter "name=^/$seen$")" ] || no "đã có $seen"
+      # Từ Chương 13 để chính Docker báo trùng tên, vì có đề hỏi đúng câu lỗi đó.
+      $cuoi || [ -z "$("$real" ps -aq --filter "name=^/$seen$")" ] || no "đã có $seen"
     fi
     extra=(--pull=never --cpus 0.5 --label "dkp.lab=$lab")
     case " $* " in *' --memory '*) ;; *) extra+=(--memory 128m) ;; esac
@@ -142,6 +146,23 @@ case ${1:-} in
     dockerfile_ok "${f:-$ctx/Dockerfile}"
     $nhan || goc=(--label "dkp.lab=$lab" "${goc[@]}")
     exec "$real" build --builder default "${goc[@]}" ;;
+  buildx)
+    # Chỉ "docker buildx bake [--print] [đích…]": xem kế hoạch trước, mọi đích phải là ảnh của lab.
+    $cuoi && [ "${2:-}" = bake ] || no "$*"
+    [ -z "${BUILDX_BUILDER:-}" ] || no 'BUILDX_BUILDER'
+    for a in "${@:3}"; do [[ $a = --print || $a =~ ^[a-z]+$ ]] || no "bake $a"; done
+    ke=("${@:3}")
+    kh=$("$real" buildx bake --print "${ke[@]/#--print/--progress=quiet}" 2>/dev/null) || exec "$real" "$@"
+    printf '%s' "$kh" | python3 -c '
+import json, os, sys
+mine, lab = sys.argv[1], os.environ["DKP_LAB"]
+for ten, d in json.load(sys.stdin)["target"].items():
+    la = set(d) - {"context", "dockerfile", "args", "labels", "tags"}
+    ok = not la and d["context"].isalpha() and d.get("dockerfile", "Dockerfile") == "Dockerfile" and all(t.startswith(mine + ":") for t in d["tags"]) and d.get("labels", {}).get("dkp.lab") == lab
+    if not ok: sys.exit("LỚP AN TOÀN TỪ CHỐI: đích " + ten + " " + str(la))
+    print(d["context"])
+' "$mine" > /dev/null || no "$*"
+    for a in */Dockerfile; do dockerfile_ok "$a"; done ;;
   ps|images)
     case " $* " in *"$mine"*|*"dkp.lab=$lab"*) ;; *) no "liệt kê phải lọc theo $mine" ;; esac ;;
   volume|network)
@@ -226,7 +247,12 @@ for key, service in model["services"].items():
         [ "$1" = -d ] || no 'up phải có -d'
         set -- --pull never --no-build "$@" ;;
       down) for a in "$@"; do case $a in -v|--remove-orphans|-t|1) ;; *) no "$a" ;; esac; done ;;
-      run) for a in "$@"; do case $a in -*) case $a in --rm|-d|--no-deps) ;; -T) $sau || no "$a" ;; *) no "$a" ;; esac ;; *) break ;; esac; done
+      run) truoc=''
+        for a in "$@"; do
+          if [ "$truoc" = -e ]; then [[ $a =~ ^[A-Z_]+=[a-z0-9:/.-]*$ ]] || no "$a"; truoc=''; continue; fi
+          truoc=$a
+          case $a in --rm|-d|--no-deps) ;; -T) $sau || no "$a" ;; -e) $cuoi || no "$a" ;; -*) no "$a" ;; *) break ;; esac
+        done
         set -- --pull never "$@" ;;
     esac
     exec "$real" compose "${opts[@]}" "$verb" "$@" ;;
@@ -237,8 +263,12 @@ for key, service in model["services"].items():
         rm|restart|stop|start) for a in "${@:2}"; do case $a in -f|-t|-v|-a|1) ;; *) owned container "$a" ;; esac; done ;;
         kill) $sau && [ "$#" = 2 ] || no "$*"; owned container "$2" ;;
         update) $sau && [[ $* =~ ^update\ --restart\ (no|unless-stopped|always|on-failure:[1-5])\ [a-z0-9-]+$ ]] || no "$*"; owned container "$4" ;;
-        exec) if [ "$2" = -i ] || [ "$2" = -t ]; then owned container "$3"; else owned container "$2"; fi ;;
-        cp) [ "$2" = dummy ] && [ "$3" = "$mine-copy:/keys/token" ] || no "$*"
+        exec)
+          if $cuoi; then
+            for ((i = 2; i <= $#; i++)); do case ${!i} in -i|-d) ;; -w|-e|-u) i=$((i + 1)) ;; *) owned container "${!i}"; break ;; esac; done
+          elif [ "$2" = -i ] || [ "$2" = -t ]; then owned container "$3"; else owned container "$2"; fi ;;
+        cp) if $cuoi; then tep_ok "$2"; owned container "${3%%:*}"; exec "$real" cp "$2" "$3"; fi
+            [ "$2" = dummy ] && [ "$3" = "$mine-copy:/keys/token" ] || no "$*"
             owned container "${3%%:*}" ;;
         *) no "$*" ;;
       esac
@@ -275,6 +305,7 @@ for key, service in model["services"].items():
     # Chỉ xem lại sự kiện đã qua của một container thuộc lab, không ngồi chờ.
     $sau && [[ " $* " = *" --until "* && " $* " =~ \ --filter\ container=($mine-[a-z]+)\  ]] || no "$*"
     owned container "${BASH_REMATCH[1]}" ;;
+  info) $cuoi && [ "$2" = --format ] || no info ;;
   *) no "${1:-}" ;;
 esac
 exec "$real" "$@"

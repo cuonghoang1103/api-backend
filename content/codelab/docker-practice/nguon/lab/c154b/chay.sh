@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-im 'bash setup.sh || exit 1'
-khoi loi
-chay 'cat db.yaml'
-im 'bash cleanup.sh --yes || exit 1'
+im 'bash setup.sh'
+khoi byte
+chay 'bash pod.sh 2>&1 | grep -o "FATAL.*"'
+chay "awk '/password:/ {print \$2}' secret.yaml | base64 -d | od -c"
+chay 'printf %s demo-only | od -c'
+im 'bash cleanup.sh --yes'
 hoc

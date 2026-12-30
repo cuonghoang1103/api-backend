@@ -1,19 +1,25 @@
 #!/usr/bin/env bash
 set -eu
-cat > compose.yaml <<'END_FILE'
+cat > compose.yaml <<'YAML'
 name: dkp-c134a
+
 services:
-  app:
-    image: alpine:3.20
-    labels: {dkp.lab: c134a}
-    pull_policy: never
-    volumes: ["./src:/app:ro", "libs:/app/cache"]
+  build:
+    image: node:22-alpine
+    labels: [dkp.lab=c134a]
+    command: ["node", "/app/build.js"]
+    volumes:
+      - ./src:/app
+      - cache:/app/cache
+
+volumes:
+  cache:
+    labels: [dkp.lab=c134a]
+
 networks:
   default:
-    name: dkp-c134a-net
-    labels: {dkp.lab: c134a}
-volumes:
-  libs:
-    name: dkp-c134a-libs
-    labels: {dkp.lab: c134a}
-END_FILE
+    labels: [dkp.lab=c134a]
+YAML
+docker run --rm --name dkp-c134a-sweep --label dkp.lab=c134a -v "$PWD/src:/app" node:22-alpine rm -r /app/cache
+docker compose run --rm -T build
+ls -A src/cache

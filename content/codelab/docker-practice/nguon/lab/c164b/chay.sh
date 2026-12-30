@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../_chay.sh"
-im 'bash setup.sh || exit 1'
-khoi loi
-chay 'JWT_SECRET=demo docker compose --project-name dkp-c164b -f compose.yaml config'
-im 'bash cleanup.sh --yes || exit 1'
+im 'bash setup.sh'
+khoi vong
+chay "docker compose ps -a --format '{{.Service}}: {{.State}}'"
+chay 'docker compose logs --no-log-prefix tickets | tail -1'
+chay 'cat .env'
+chay 'docker compose config | grep -c SEAT_KEY'
+chay 'docker compose config --environment | grep SEAT_KEY'
+im 'bash cleanup.sh --yes'
 hoc

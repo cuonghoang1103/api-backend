@@ -1,0 +1,13 @@
+### dung
+$ docker exec dkp-c161b-api ps -o pid,user,args | grep -v ps
+PID   USER     COMMAND
+    1 root     npm start
+   19 root     node index.js
+$ docker exec dkp-c161b-api sh -c "echo // changed >> index.js; tail -1 index.js"
+// changed
+$ docker inspect dkp-c161b-api -f '{{if .Config.Healthcheck}}checked{{else}}no health check{{end}}'
+no health check
+### kiem
+$ bash check.sh
+user 1000, picture saved, healthy, closed with code 0
+ĐẠT

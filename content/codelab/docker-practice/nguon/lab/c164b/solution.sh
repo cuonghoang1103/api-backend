@@ -1,17 +1,6 @@
 #!/usr/bin/env bash
 set -eu
-cat > compose.yaml <<'END_FILE'
-name: dkp-c164b
-services:
-  api:
-    image: node:22-alpine
-    labels: {dkp.lab: c164b}
-    pull_policy: never
-    environment:
-      TZ: Asia/Ho_Chi_Minh
-      JWT_SECRET: ${JWT_SECRET:?required}
-networks:
-  default:
-    name: dkp-c164b-net
-    labels: {dkp.lab: c164b}
-END_FILE
+awk '{ print } /TZ: Asia/ { print "      SEAT_KEY: ${SEAT_KEY:?set it in .env}" }' compose.yaml > moi.yaml && cat moi.yaml > compose.yaml && rm moi.yaml
+docker compose up -d
+sleep 2
+docker compose logs --no-log-prefix tickets

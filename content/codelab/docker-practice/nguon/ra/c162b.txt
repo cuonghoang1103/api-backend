@@ -1,0 +1,18 @@
+### truoc
+$ docker compose -f compose.yaml -f prod.yaml config -q && echo valid
+valid
+$ bash look.sh | cut -d " " -f 1-3
+proxy: memory=0 restart=no
+api: memory=0 restart=no
+cache: memory=0 restart=no
+### oom
+$ docker inspect dkp-c162b-worker -f 'worker: exit code {{.State.ExitCode}}, OOMKilled {{.State.OOMKilled}}'
+worker: exit code 137, OOMKilled true
+$ docker logs dkp-c162b-worker 2>&1 | wc -l
+0
+### kiem
+$ bash check.sh
+proxy: memory=67108864 restart=unless-stopped log=10mx3
+api: memory=268435456 restart=unless-stopped log=10mx3
+cache: memory=134217728 restart=unless-stopped log=10mx3
+ĐẠT

@@ -1,0 +1,17 @@
+### tin
+$ cat deploy.sh
+# bash deploy.sh <tag>
+echo "TAG=$1" > .env
+docker compose up -d
+echo "now running $1"
+$ bash deploy.sh v3 2>/dev/null; echo "exit code: $?"
+now running v3
+exit code: 0
+$ curl -s -m 5 http://127.0.0.1:28165/seats; echo "curl exit code: $?"
+curl exit code: 7
+$ cat .env
+TAG=v3
+### kiem
+$ bash check.sh
+v2 is up, v3 v4 v9 were refused, still running: release v2
+ĐẠT

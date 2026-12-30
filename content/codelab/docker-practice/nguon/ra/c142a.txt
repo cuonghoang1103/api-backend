@@ -1,0 +1,15 @@
+### loi
+$ docker exec dkp-c142a-redis redis-cli SET code:vinh 1357 EX 60
+OK
+$ docker exec dkp-c142a-redis redis-cli TTL code:vinh
+60
+$ docker exec dkp-c142a-redis redis-cli SET code:vinh 8642
+OK
+$ docker exec dkp-c142a-redis redis-cli TTL code:vinh
+-1
+$ docker exec dkp-c142a-redis redis-cli TTL code:nobody
+-2
+### kiem
+$ bash check.sh
+three waiting codes kept, all of them expire, a new code starts at 60 seconds
+ĐẠT

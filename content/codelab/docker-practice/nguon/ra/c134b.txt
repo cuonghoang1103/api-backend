@@ -1,0 +1,14 @@
+### loi
+$ bash checkout.sh
+exec /w/print.sh: no such file or directory
+$ head -1 team/print.sh | od -c
+0000000   #   !   /   b   i   n   /   s   h  \n
+0000012
+$ head -1 laptop-win/print.sh | od -c
+0000000   #   !   /   b   i   n   /   s   h  \r  \n
+0000013
+### kiem
+$ bash check.sh
+fresh Windows checkout: labels printed: 12
+shell scripts always use LF
+ĐẠT

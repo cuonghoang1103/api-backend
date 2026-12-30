@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -eu
-cat > .gitattributes <<'END_FILE'
-*.sh text eol=lf
-END_FILE
-tr -d '\r' < start.sh > fixed
-mv fixed start.sh
+od -c laptop-win/print.sh | head -2
+cd team
+echo '*.sh text eol=lf' > .gitattributes
+git add .gitattributes
+git commit -qm 'shell scripts always use LF'
+cd ..
+bash checkout.sh

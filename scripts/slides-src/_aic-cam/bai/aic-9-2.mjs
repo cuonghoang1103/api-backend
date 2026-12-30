@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 export const meta = { so: '9.2', slug: '09-02-giao-va-giam-sat', web: 'ai-9-2-dung', ten: 'Dự án cuối: giao ba luồng, bắt lỗi kịp thời', en: 'Capstone: delegate and supervise', icon: '🧭', moc: 'Phạm vi, test, rồi mới đọc diff', sau: '9.3 · Cổng chất lượng',
   chuong: { so: 9, slug: '09-du-an-tech-lead', ten: 'Chương 9 — Dự án cuối khoá: làm tech lead một tính năng với agent', en: 'Capstone: lead a feature with agents' },
   bar: [['folder-tree', 'One place each'], ['ticket', 'A short ticket'], ['list-checks', 'Check order'], ['globe', 'Stream A'], ['route', 'Stream B'], ['git-merge', 'Merge, write down'], ['flag', 'Your turn']],
-  lienKet: [['Git · 10.1 — worktree', 'https://cuongthai.com/courses/git-github/learn?lessonSlug=git-10-1-worktree', 'cho'], ['Bài 1.4 — Git với agent', 'ai-1-4-git-voi-agent', 'cho']],
+  lienKet: [['Git · 10.1 — worktree', 'https://cuongthai.com/courses/git/learn?lessonSlug=git-10-1-worktree', 'cho'], ['Bài 1.4 — Git với agent', 'ai-1-4-git-voi-agent', 'cho']],
   hoi: ['Vì sao kiểm phạm vi trước khi chạy test?', 'Vì phần làm thừa vẫn có thể cho test xanh. Thấy xanh trước là bạn dễ bỏ qua phần thừa.'] };
 them('on', 'Bốn đứa làm tiểu luận', ['Chào bạn. Tiểu luận nhóm, chia mỗi đứa một phần. Tối trước hôm nộp ráp lại: hai đứa viết trùng nhau, một đứa viết sang đề khác.', 'Giao việc cho agent mà không kiểm giữa chừng thì cũng y vậy, chỉ là nhanh hơn.', 'Hôm nay ba luồng, hai trong ba bản nộp đầu đều sai. Mình tập phát hiện trong vài giây.'],
   bia('Four people,\none report, two topics', 'Capstone: delegate and supervise', `${bt('route', 1440, 390, 270, m.cam)}${nv('builder/noi', 1440, 945, 350)}`));

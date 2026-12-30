@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 export const meta = { so: '6.2', slug: '06-02-ke-hoach-diem-dung', web: 'ai-6-2-agent', ten: 'Việc lớn hơn: kế hoạch, điểm dừng, chạy song song', en: 'Bigger jobs: plans, stops, parallel work', icon: '🧗', moc: 'Một bước, một phép kiểm, một commit', sau: '6.3 · MCP: để agent tự đọc issue',
   chuong: { so: 6, slug: '06-tool-mcp-rao-chan', ten: 'Chương 6 — Tool, MCP và rào chắn', en: 'Tools, MCP and guardrails' },
   bar: [['map', 'Plan first'], ['list-checks', 'Steps with checks'], ['bot', 'A helper agent'], ['git-branch', 'In parallel'], ['git-merge', 'Two kinds of clash'], ['scale', 'Worth it?'], ['flag', 'Your turn']],
-  lienKet: [['Git · 10.1 — Worktree', 'https://cuongthai.com/courses/git-github/learn?lessonSlug=git-10-1-worktree', 'song']],
+  lienKet: [['Git · 10.1 — Worktree', 'https://cuongthai.com/courses/git/learn?lessonSlug=git-10-1-worktree', 'song']],
   hoi: ['Hai nhánh đều xanh, Git gộp không xung đột. Đẩy lên được chưa?', 'Chưa. Chạy mọi test trên bản đã gộp trước đã. Hai nhánh xanh riêng vẫn có thể hỏng khi đứng chung.'] };
 them('on', 'Leo núi có chốt', ['Chào bạn. Người leo núi cứ vài mét lại đóng một cái chốt. Trượt tay thì rơi về chốt gần nhất, không rơi xuống chân núi.', 'Việc lớn giao cho agent cũng cần chốt. Đụng cả dịch vụ, API lẫn màn hình mà làm một lần, sai là sai cả dây.', 'Hôm nay mình đóng chốt.'],
   bia('Climb with\nanchors', 'Plans, stops and parallel work', `${bt('mountain', 1440, 390, 270, m.cam)}${nv('builder/noi', 1440, 945, 350)}`));

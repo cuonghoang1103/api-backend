@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 export const meta = { so: '8.5', slug: '08-05-quy-trinh-nhom', web: 'ai-8-5-quy-trinh-nhom', ten: 'Quy trình nhóm: ai giao, ai duyệt', en: 'Team rules: who asks, who approves', icon: '🤝', moc: 'Ai mở PR, người đó là tác giả', sau: '9.1 · Thiết kế trước khi giao',
   chuong: { so: 8, slug: '08-danh-gia-chi-phi-an-toan', ten: 'Chương 8 — Đánh giá, chi phí và an toàn', en: 'Measuring, cost and safety' },
   bar: [['users', 'Who does what'], ['shield-check', 'A gate, not a reminder'], ['key-round', 'Sensitive files'], ['clipboard-list', 'PR template'], ['scroll-text', 'One-page policy'], ['door-open', 'New member'], ['flag', 'Your turn']],
-  lienKet: [['Git · 6.4 — Bảo vệ nhánh', 'https://cuongthai.com/courses/git-github/learn?lessonSlug=git-6-4-bao-ve-nhanh', 'cong']],
+  lienKet: [['Git · 6.4 — Bảo vệ nhánh', 'https://cuongthai.com/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh', 'cong']],
   hoi: ['Vì sao nên huỷ lượt duyệt cũ khi có commit mới?', 'Vì thứ được duyệt không còn là thứ sắp gộp. Agent có thể đổi rất nhiều tệp sau một câu góp ý nhỏ.'] };
 them('on', 'Tưởng bạn rửa rồi', ['Chào bạn. Phòng trọ bốn người, bồn rửa chén đầy ba ngày. Đứa nào cũng nói: ủa, tưởng mày rửa rồi.', 'Nhóm dùng agent cũng dễ vậy. Lỗi ra tới khách, rồi ai cũng nói: tưởng bạn đọc rồi.', 'Hôm nay mình viết ra giấy: ai giao, ai duyệt, ai chịu trách nhiệm.'],
   bia('“I thought YOU\ndid it.”', 'Team rules: who asks, who approves', `${bt('users', 1440, 390, 270, m.cam)}${nv('builder/noi', 1440, 945, 350)}`));

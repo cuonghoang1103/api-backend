@@ -3,7 +3,7 @@ const m = M; export const { canh, them } = taoCanh();
 export const meta = { so: '6.4', slug: '06-04-rao-chan', web: 'ai-6-4-an-toan', ten: 'Rào chắn cho agent chạy lệnh', en: 'Guardrails for an agent that runs commands', icon: '🧱', moc: 'Bốn lớp, vì không lớp nào hoàn hảo', sau: '7.1 · Agent đọc gì, và quên gì',
   chuong: { so: 6, slug: '06-tool-mcp-rao-chan', ten: 'Chương 6 — Tool, MCP và rào chắn', en: 'Tools, MCP and guardrails' },
   bar: [['triangle-alert', 'What can go wrong'], ['scale', 'Layer 1: rules'], ['webhook', 'Layer 2: hook'], ['test-tube', 'Test the fence'], ['box', 'Layer 3: a wall'], ['mail', 'Layer 4: the app'], ['flag', 'Your turn']],
-  lienKet: [['Git · 6.4 — Bảo vệ nhánh', 'https://cuongthai.com/courses/git-github/learn?lessonSlug=git-6-4-bao-ve-nhanh', 'kiem']],
+  lienKet: [['Git · 6.4 — Bảo vệ nhánh', 'https://cuongthai.com/courses/git/learn?lessonSlug=git-6-4-bao-ve-nhanh', 'kiem']],
   hoi: ['Vì sao hook thoát với mã hai khi không đọc được đầu vào?', 'Vì mã lỗi khác sẽ để lệnh chạy qua. Không chắc thì từ chối, như vậy mới là rào.'] };
 them('on', 'Nhà có em bé', ['Chào bạn. Nhà có em bé mới biết bò thì sao? Bịt ổ điện, chặn cầu thang, cất dao kéo, và luôn có người ngó.', 'Không ai làm mỗi một thứ rồi yên tâm. Mỗi lớp chặn được một ít.', 'Agent chạy lệnh cũng vậy. Bạn xoá được gì thì nó xoá được cái đó, mà nó nhanh hơn bạn đọc.'],
   bia('Four layers,\nnone is perfect', 'Guardrails for an agent that runs commands', `${bt('brick-wall', 1440, 390, 270, m.cam)}${nv('builder/noi', 1440, 945, 350)}`));

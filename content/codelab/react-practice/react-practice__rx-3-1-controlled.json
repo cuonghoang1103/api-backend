@@ -1,0 +1,746 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-3-1-controlled",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-3-1-controlled"
+  },
+  "exercises": [
+    {
+      "title": "Live preview of a controlled input",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Live preview of a controlled input</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk previews a shelf label before printing. The field currently refuses edits and the heading stays fixed.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the controlled input named Tên kệ. Show the typed text in h2 on each edit.</li><li>Clearing the input must leave it empty and show Chưa đặt in the heading.</li></ol>\n<h4>Example action and result</h4>\n<p>Type Kệ gỗ. The result is Kệ gỗ.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>",
+      "problemHtmlVi": "<p><b>Xem trước nội dung ô nhập có kiểm soát</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Thủ kho xem nhãn kệ trước khi in. Ô nhập hiện từ chối sửa và tiêu đề đứng yên.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ ô kiểm soát tên Tên kệ. Hiện chữ đã gõ trong h2 mỗi lần sửa.</li><li>Xóa ô phải để ô rỗng và hiện Chưa đặt trong tiêu đề.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Thủ kho gõ “Kệ gỗ” vào ô tên kệ. Tiêu đề đổi ngay thành “Kệ gỗ”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>",
+      "inputSpec": "Type Kệ gỗ.|||Thủ kho gõ “Kệ gỗ” vào ô tên kệ.",
+      "outputSpec": "The result is Kệ gỗ.|||Tiêu đề đổi ngay thành “Kệ gỗ”.",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Type Kệ gỗ.|||Thủ kho gõ “Kệ gỗ” vào ô tên kệ.",
+          "output": "The result is Kệ gỗ.|||Tiêu đề đổi ngay thành “Kệ gỗ”.",
+          "explanation": "Pass that raw string to the setter. The next render updates both the field and its preview using the same piece of state.|||Đưa chuỗi thô vào hàm đặt. Lần vẽ sau cập nhật cả ô và bản xem trước từ cùng state."
+        }
+      ],
+      "hintsJson": [
+        "Look at the existing value prop. It tells React to display the current state in the input, so the browser cannot keep a separate edit.|||Xem prop value có sẵn. Nó yêu cầu React hiện state hiện tại trong ô nên trình duyệt không thể giữ bản sửa riêng.",
+        "Connect the change handler to the actual input value. Each edit supplies the full string, including the empty string after deletion.|||Nối hàm xử lý thay đổi với giá trị ô thật. Mỗi lần sửa truyền cả chuỗi, gồm chuỗi rỗng sau khi xóa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function LabelEditor() {\n  const [title,setTitle] = useState('Kho');\n  return <section>\n    <label>Tên kệ<input value={title} readOnly /></label>\n    <h2>{title || 'Chưa đặt'}</h2>\n  </section>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function LabelEditor() {\n  const [title,setTitle] = useState('Kho');\n  return <section>\n    <label>Tên kệ<input value={title} onChange={e => setTitle(e.target.value)} /></label>\n    <h2>{title || 'Chưa đặt'}</h2>\n  </section>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Typing does nothing: the input has <code>value={title}</code> together with <code>readOnly</code>. A <b>controlled</b> input always shows exactly what is in state. For the text to change, each keystroke must write the new value into state through <code>onChange</code>.</p><p>Remove <code>readOnly</code> and add <code>onChange={e =&gt; setTitle(e.target.value)}</code>. The heading reads the same <code>title</code>, so it follows at once. For an empty string, <code>title || 'Chưa đặt'</code> provides the fallback while state stays <code>''</code>.</p><pre><code>export default function LabelEditor() {\n  const [title,setTitle] = useState('Kho');\n  return &lt;section&gt;\n    &lt;label&gt;Tên kệ&lt;input value={title} onChange={e =&gt; setTitle(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;h2&gt;{title || 'Chưa đặt'}&lt;/h2&gt;\n  &lt;/section&gt;;\n}</code></pre><p><b>Trace it:</b> on load, box and heading say \"Kho\". Type \"Kệ gỗ\": state receives the box's string and the <code>h2</code> follows. Clear it: state <code>''</code>, empty box, heading \"Chưa đặt\".</p><p><b>Wrong fix:</b> <code>setTitle(e.target.value || \"Kho\")</code>. It looks like \"do not allow empty\", but someone clearing the box to type a new name sees \"Kho\" jump back. You only notice by <b>emptying</b> the field.</p><p>Keep them apart: fallback text belongs where you display; the input value must be exactly what the user is typing.</p>",
+      "solutionExplanationHtmlVi": "<p>Gõ vào ô mà chữ không đổi: ô có <code>value={title}</code> nhưng kèm <code>readOnly</code>. Một ô <b>controlled</b> (được kiểm soát) luôn hiện đúng giá trị trong state. Muốn chữ đổi thì mỗi lần gõ phải ghi giá trị mới vào state, qua <code>onChange</code>.</p><p>Bỏ <code>readOnly</code>, thêm <code>onChange={e =&gt; setTitle(e.target.value)}</code>. Tiêu đề đọc cùng <code>title</code> nên đổi theo ngay. Khi chuỗi rỗng, <code>title || 'Chưa đặt'</code> cho dòng thay thế, còn state vẫn là <code>''</code>.</p><pre><code>export default function LabelEditor() {\n  const [title,setTitle] = useState('Kho');\n  return &lt;section&gt;\n    &lt;label&gt;Tên kệ&lt;input value={title} onChange={e =&gt; setTitle(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;h2&gt;{title || 'Chưa đặt'}&lt;/h2&gt;\n  &lt;/section&gt;;\n}</code></pre><p><b>Chạy tay:</b> mở trang, ô và tiêu đề là \"Kho\". Gõ \"Kệ gỗ\": state nhận đúng chuỗi trong ô, <code>h2</code> đổi theo. Xoá hết: state <code>''</code>, ô rỗng, tiêu đề \"Chưa đặt\".</p><p><b>Sửa nhầm:</b> <code>setTitle(e.target.value || \"Kho\")</code>. Nhìn như \"không cho bỏ trống\", nhưng người dùng xoá hết để gõ tên khác thì chữ \"Kho\" tự bật lại, rất bực. Chỉ thấy khi thử <b>xoá trắng</b> ô.</p><p>Phân biệt: chữ thay thế để hiển thị đặt ở chỗ hiển thị; giá trị trong ô phải đúng thứ người dùng đang gõ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Kệ gỗ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Kệ gỗ"
+              }
+            ],
+            "moTa": {
+              "en": "Type Kệ gỗ input → Text h2 Kệ gỗ",
+              "vi": "Gõ Kệ gỗ input → Chữ h2 Kệ gỗ"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": ""
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type input → Property input value ",
+              "vi": "Gõ input → Thuộc tính input value "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "Chưa đặt",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": ""
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type input → Text h2 Chưa đặt",
+              "vi": "Gõ input → Chữ h2 Chưa đặt"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Replacing empty text with Kho inside the handler blocks deletion. The hidden empty field check catches the old label returning.|||Thay chữ rỗng bằng Kho trong hàm xử lý chặn xóa. Ca kiểm ẩn ô trống phát hiện nhãn cũ quay lại."
+        },
+        {
+          "loi": "Keep the fallback in the heading alone. This lets the clerk see a helpful placeholder while the field remains empty for new text. A controlled input receives its displayed text from the component after each change event.|||Giữ chữ thay thế chỉ trong tiêu đề. Nhân viên thấy gợi ý hữu ích trong khi ô vẫn rỗng để gõ mới. Sau mỗi lần người dùng gõ, React lấy chữ trong state để cập nhật cả ô nhập lẫn tiêu đề xem trước."
+        }
+      ]
+    },
+    {
+      "title": "Editing an input before its default changes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Editing an input before its default changes</b> · Code reading</p><h4>Situation</h4>\n<p>A reviewer sees an old note after loading a different default. The clerk wants to keep the unsaved edit.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the input immediately after mounting. The result is A.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Sửa ô nhập trước khi giá trị mặc định đổi</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người duyệt thấy ghi chú cũ sau khi nạp mặc định khác. Nhân viên muốn giữ bản sửa chưa lưu.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi ô vừa xuất hiện, nhân viên thấy chữ A. Kết quả hiển thị là A.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Read the input immediately after mounting.|||Khi ô vừa xuất hiện, nhân viên thấy chữ A.",
+      "outputSpec": "The result is A.|||Kết quả hiển thị là A.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
+      "examplesJson": [
+        {
+          "input": "Read the input immediately after mounting.|||Khi ô vừa xuất hiện, nhân viên thấy chữ A.",
+          "output": "The result is A.|||Kết quả hiển thị là A.",
+          "explanation": "Check the identity of the element. Its type and key remain stable, so React keeps the existing input rather than mounting another one.|||Kiểm danh tính phần tử. Loại và key ổn định nên React giữ ô sẵn có thay vì gắn ô khác."
+        }
+      ],
+      "hintsJson": [
+        "Distinguish the initial value from the current value. The defaultValue prop provides the starting text for an uncontrolled input.|||Phân biệt giá trị đầu với giá trị hiện tại. Prop defaultValue cung cấp chữ ban đầu cho ô không kiểm soát.",
+        "Typing B changes the live browser value. There is no controlled value prop to replace that text on the next render. The browser holds the live edit.|||Gõ B đổi giá trị hiện tại của trình duyệt. Không có prop value kiểm soát để thay chữ đó ở lần render sau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b B / B\nq2 d true, false / true, false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: the input uses <code>defaultValue</code>, so it is <b>uncontrolled</b> (the DOM keeps its value). <code>defaultValue</code> is used only when the input is created. The user types B, then the component renders with <code>initial=\"C\"</code>: same type and key, so React keeps the element and the visible text is still <code>B</code>.</p><ul><li>\"C\" would be right with <code>value={initial}</code> (controlled).</li><li>\"Empty\": the input is not removed.</li><li>\"A\": the user already replaced A; the default does not take over again.</li></ul><p>To load a new default, change the <code>key</code> so React builds a new input (discarding the edit, so think first).</p><p>Question 2: <code>value</code> is the string <code>'on'</code>, non-empty so <code>Boolean</code> gives <code>true</code>; <code>checked</code> is <code>false</code>. Result <code>true, false</code>. This is the checkbox trap: its <code>value</code> is usually <code>'on'</code> <b>even when unchecked</b>. To know whether it is ticked read <code>e.target.checked</code>, not <code>value</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: ô dùng <code>defaultValue</code>, tức ô <b>uncontrolled</b> (tự giữ giá trị trong DOM). <code>defaultValue</code> chỉ được dùng lúc ô được tạo. Người dùng gõ thành B, rồi component vẽ lại với <code>initial=\"C\"</code>: cùng loại, cùng key nên React giữ nguyên phần tử cũ, và chữ đang hiện vẫn là <code>B</code>.</p><ul><li>\"C\" đúng với <code>value={initial}</code> (ô controlled).</li><li>\"Rỗng\": ô không bị gỡ ra.</li><li>\"A\": A đã bị chính người dùng sửa; mặc định không \"thắng lại\".</li></ul><p>Muốn nạp mặc định mới thì đổi <code>key</code>, React dựng ô mới (và bỏ bản đang sửa, nên cân nhắc).</p><p>Câu 2: <code>value</code> là chuỗi <code>'on'</code>, chuỗi khác rỗng nên <code>Boolean</code> cho <code>true</code>; <code>checked</code> là <code>false</code>. Kết quả <code>true, false</code>. Đây đúng là bẫy của ô đánh dấu: <code>value</code> của nó thường là <code>'on'</code> <b>kể cả khi chưa chọn</b>. Muốn biết có chọn hay không, đọc <code>e.target.checked</code>, đừng đọc <code>value</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>\nfunction Note({ initial }) {\n  return &lt;input defaultValue={initial} /&gt;;\n}\n// Mount with initial=\"A\", type B, then rerender\n// the same component with initial=\"C\" and the same key.</code></pre><p>What is the input value immediately after the rerender? / Giá trị ô nhập ngay sau lần render lại là gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "C because every prop change replaces the current text / C vì mỗi lần đổi prop thay chữ hiện tại"
+              },
+              {
+                "ma": "b",
+                "noiDung": "B / B"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Empty because React unmounts the field / Rỗng vì React gỡ ô"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A because the original default always wins / A vì mặc định gốc luôn thắng"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Check the identity of the element. Its type and key remain stable, so React keeps the existing input rather than mounting another one. / Kiểm danh tính phần tử. Loại và key ổn định nên React giữ ô sẵn có thay vì gắn ô khác.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const input = {value:'on', checked:false};\n[String(Boolean(input.value)), String(input.checked)].join(', ')</code></pre><p>Which values describe the text and the checked state? / Hai giá trị nào mô tả chữ trong ô và trạng thái đánh dấu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true, true / true, true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false, true / false, true"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false, false / false, false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "true, false / true, false"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>A nonempty string converts to true. The checkbox can still be unchecked because checked is an independent boolean property. / Chuỗi có chữ chuyển thành true. Ô đánh dấu vẫn có thể đang bỏ chọn vì thuộc tính checked giữ một giá trị đúng sai riêng.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing C treats defaultValue as value. The hidden answer check expects the live edit, so relying on the new prop alone fails.|||Chọn C là coi defaultValue như value. Ca kiểm ẩn đáp án mong đợi bản sửa hiện tại nên chỉ dựa vào prop mới sẽ trượt."
+        },
+        {
+          "loi": "The new default can affect a later form reset. The current edited value remains B immediately after the parent updates its props.|||Mặc định mới có thể tác động lần đặt lại form sau. Giá trị đang sửa vẫn là B ngay sau khi cha cập nhật props."
+        }
+      ]
+    },
+    {
+      "title": "Controlled input warning on first edit",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Bug report",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Controlled input warning on first edit</b> · Bug report</p><h4>Situation</h4>\n<p>A clerk reports a warning on the first letter. React 18 development mode says “A component is changing an uncontrolled input to be controlled.” The preview and the field must start empty.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Layout.jsx</code> The Layout component, part of the screen.</p>\n<p><code>src/components/Workspace.jsx</code> The Workspace component, part of the screen.</p>\n<p><code>src/components/Note.jsx</code> The Note component, part of the screen.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the input controlled from its first render. The field begins empty and the preview says Chưa ghi.</li><li>Typing mirrors the text. Xóa clears both the input and preview.</li></ol>\n<h4>Example action and result</h4>\n<p>Type Trầy nhẹ then click Xóa. The result is Empty input, Chưa ghi.</p>\n<h4>Notes</h4>\n<p>Change the initial note state only. Keep the fallback outside the input.</p>",
+      "problemHtmlVi": "<p><b>Cảnh báo ô kiểm soát khi gõ chữ đầu</b> · Báo lỗi</p><h4>Tình huống</h4>\n<p>Nhân viên báo cảnh báo khi gõ chữ đầu. React 18 bản phát triển báo “A component is changing an uncontrolled input to be controlled.” Bản xem trước và ô cần bắt đầu ở trạng thái chưa ghi.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Layout.jsx</code> Component Layout, một phần của giao diện.</p>\n<p><code>src/components/Workspace.jsx</code> Component Workspace, một phần của giao diện.</p>\n<p><code>src/components/Note.jsx</code> Component Note, một phần của giao diện.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ ô được kiểm soát từ lần render đầu. Ô bắt đầu rỗng và bản xem trước ghi Chưa ghi.</li><li>Gõ sẽ hiện chữ tương ứng. Xóa làm rỗng ô và đưa bản xem trước về trạng thái đầu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ “Trầy nhẹ” rồi bấm “Xóa”. Ô nhập trở về trạng thái rỗng và bản xem trước ghi “Chưa ghi”.</p>\n<h4>Lưu ý</h4>\n<p>Chỉ đổi state note ban đầu. Giữ chữ thay thế bên ngoài ô.</p>",
+      "inputSpec": "Type Trầy nhẹ then click Xóa.|||Nhân viên gõ “Trầy nhẹ” rồi bấm “Xóa”.",
+      "outputSpec": "The result is Empty input, Chưa ghi.|||Ô nhập trở về trạng thái rỗng và bản xem trước ghi “Chưa ghi”.",
+      "constraints": "Change the initial note state only. Keep the fallback outside the input.|||Chỉ đổi state note ban đầu. Giữ chữ thay thế bên ngoài ô.",
+      "examplesJson": [
+        {
+          "input": "Type Trầy nhẹ then click Xóa.|||Nhân viên gõ “Trầy nhẹ” rồi bấm “Xóa”.",
+          "output": "The result is Empty input, Chưa ghi.|||Ô nhập trở về trạng thái rỗng và bản xem trước ghi “Chưa ghi”.",
+          "explanation": "Choose a string for the initial state. An empty string is still a value, so control stays with React from the beginning.|||Chọn chuỗi cho state ban đầu. Chuỗi rỗng vẫn là giá trị nên React quản lý từ đầu."
+        }
+      ],
+      "hintsJson": [
+        "Follow the first render into Note. Without an argument useState returns undefined, which leaves the browser in charge of the field.|||Theo lần render đầu vào Note. Không có đối số, useState trả undefined khiến trình duyệt quản lý ô.",
+        "The first typed letter reaches the setter through onChange. React then supplies a string to value, switching the input into controlled mode.|||Chữ đầu tới hàm đặt qua onChange. React sau đó đưa chuỗi vào value khiến ô chuyển sang chế độ kiểm soát."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Title, Help, Panel, Footer } from './components/Layout';\nimport { Workspace } from './components/Workspace';\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Sổ mượn</h1>\n      <p>Phiếu bàn giao</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Ghi rõ tình trạng đồ</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Ghi chú\">\n      <h2>Ghi chú</h2>\n      {children}\n    </section>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Bản nháp tại quầy</p>\n    </footer>\n  );\n}\n\nexport { Title, Help, Panel, Footer };\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\nimport { Note } from './Note';\n\nfunction Workspace() {\n  const [note,setNote] = useState();\n  return (\n    <>\n      <Note value={note} onChange={setNote} />\n      <p>{note || 'Chưa ghi'}</p>\n      <button onClick={() => setNote('')}>\n        Xóa\n      </button>\n    </>\n  );\n}\n\nexport { Workspace };\n"
+        },
+        {
+          "name": "src/components/Note.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Note({value,onChange}) {\n  return (\n    <label>\n      Mô tả\n      <input\n        value={value}\n        onChange={e => onChange(e.target.value)}\n      />\n    </label>\n  );\n}\n\nexport { Note };\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Title, Help, Panel, Footer } from './components/Layout';\nimport { Workspace } from './components/Workspace';\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Sổ mượn</h1>\n      <p>Phiếu bàn giao</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Ghi rõ tình trạng đồ</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Ghi chú\">\n      <h2>Ghi chú</h2>\n      {children}\n    </section>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Bản nháp tại quầy</p>\n    </footer>\n  );\n}\n\nexport { Title, Help, Panel, Footer };\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\nimport { Note } from './Note';\n\nfunction Workspace() {\n  const [note,setNote] = useState('');\n  return (\n    <>\n      <Note value={note} onChange={setNote} />\n      <p>{note || 'Chưa ghi'}</p>\n      <button onClick={() => setNote('')}>\n        Xóa\n      </button>\n    </>\n  );\n}\n\nexport { Workspace };\n"
+        },
+        {
+          "name": "src/components/Note.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Note({value,onChange}) {\n  return (\n    <label>\n      Mô tả\n      <input\n        value={value}\n        onChange={e => onChange(e.target.value)}\n      />\n    </label>\n  );\n}\n\nexport { Note };\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Read the warning literally: an uncontrolled input became controlled. On the first render it received <code>value={undefined}</code>, which React treats as no <code>value</code>. After the first keystroke <code>value</code> is a string, so the input changed mode mid-life, and React complains.</p><p>Follow <code>value</code> back: <code>Note</code> ← <code>note</code> ← <code>useState()</code> in <code>Workspace</code>. With no argument the state is <code>undefined</code>. Start with an empty string: <code>useState('')</code>.</p><pre><code>function Workspace() {\n  const [note,setNote] = useState('');\n  return (\n    &lt;&gt;\n      &lt;Note value={note} onChange={setNote} /&gt;\n      &lt;p&gt;{note || 'Chưa ghi'}&lt;/p&gt;\n      &lt;button onClick={() =&gt; setNote('')}&gt;\n        Xóa\n      &lt;/button&gt;\n    &lt;/&gt;\n  );\n}</code></pre><p><b>Trace it:</b> empty box, preview <code>'' || 'Chưa ghi'</code>. Type \"Trầy nhẹ\": box and paragraph show it. \"Xóa\" sets <code>''</code>, returning to the initial state with no warning.</p><p><b>Wrong fix:</b> <code>useState('Chưa ghi')</code>. The warning goes, but the placeholder now sits <b>inside the box</b>: users must delete it before typing, and it may be submitted as a real note. Hint text belongs in the preview (or <code>placeholder</code>), not in state.</p><p>Initialise controlled inputs with the right type: <code>''</code> for text, <code>false</code> for a checkbox. For API data that may be <code>null</code>, write <code>value={x ?? ''}</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Cảnh báo đọc thành lời: ô đang uncontrolled bỗng thành controlled. Lần vẽ đầu nó nhận <code>value={undefined}</code>, React coi như không có <code>value</code>. Gõ chữ đầu, <code>value</code> thành chuỗi, ô đổi \"chế độ\" giữa đời, và đó là điều React cảnh báo.</p><p>Lần theo <code>value</code>: <code>Note</code> ← <code>note</code> ← <code>useState()</code> trong <code>Workspace</code>. Không truyền gì thì state là <code>undefined</code>. Khởi tạo bằng chuỗi rỗng: <code>useState('')</code>.</p><pre><code>function Workspace() {\n  const [note,setNote] = useState('');\n  return (\n    &lt;&gt;\n      &lt;Note value={note} onChange={setNote} /&gt;\n      &lt;p&gt;{note || 'Chưa ghi'}&lt;/p&gt;\n      &lt;button onClick={() =&gt; setNote('')}&gt;\n        Xóa\n      &lt;/button&gt;\n    &lt;/&gt;\n  );\n}</code></pre><p><b>Chạy tay:</b> ô rỗng, bản xem trước <code>'' || 'Chưa ghi'</code>. Gõ \"Trầy nhẹ\": cả ô và đoạn văn hiện chữ đó. \"Xóa\": set <code>''</code>, trở về đúng trạng thái đầu, không cảnh báo.</p><p><b>Sửa nhầm:</b> <code>useState('Chưa ghi')</code>. Hết cảnh báo, nhưng câu thay thế nằm <b>trong ô</b>, người dùng phải xoá nó trước khi gõ, và nó có thể được gửi đi như ghi chú thật. Chữ gợi ý thuộc về bản xem trước (hoặc <code>placeholder</code>), không thuộc state.</p><p>Với ô controlled, luôn khởi tạo đúng kiểu: chuỗi <code>''</code>, ô đánh dấu <code>false</code>. Dữ liệu từ API có <code>null</code> thì viết <code>value={x ?? ''}</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "section p",
+            "giaTri": "Trầy nhẹ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Trầy nhẹ"
+              }
+            ],
+            "moTa": {
+              "en": "Type Trầy nhẹ input → Text section p Trầy nhẹ",
+              "vi": "Gõ Trầy nhẹ input → Chữ section p Trầy nhẹ"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Trầy nhẹ"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Type Trầy nhẹ input → Click button → Property input value ",
+              "vi": "Gõ Trầy nhẹ input → Bấm button → Thuộc tính input value "
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Property input value ",
+              "vi": "Thuộc tính input value "
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "useState\\(\\s*['\"]{2}\\s*\\)",
+            "phuDinh": false,
+            "tep": "src/components/Workspace.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Initializing with Chưa ghi puts placeholder text into the actual field. The hidden initial value check expects an empty string.|||Khởi tạo bằng Chưa ghi đưa chữ gợi ý vào ô thật. Ca kiểm ẩn giá trị đầu mong đợi chuỗi rỗng."
+        },
+        {
+          "loi": "Compare the initial value with the reset value. Both now give the same blank field, and the paragraph handles the missing note separately. The first keystroke and the reset must both preserve the same controlled input contract throughout the session.|||So giá trị đầu với giá trị đặt lại. Cả hai giờ cho ô trống và đoạn văn xử lý ghi chú thiếu riêng. Trong cả hai lần gõ và xóa, React phải luôn nhận chuỗi ở prop value. Nhờ đó ô nhập giữ cùng chế độ kiểm soát."
+        }
+      ]
+    },
+    {
+      "title": "One handler for text and checkbox values",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>One handler for text and checkbox values</b> · Refactoring</p><h4>Situation</h4>\n<p>A packing assistant needs one handler for two inputs. Changing the seal currently wipes the code or leaves the seal permanently on.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep one draft object and the shared change handler. Use a string for code and a boolean for sealed.</li><li>Show the code or Chưa mã, then Kín when checked and Mở otherwise.</li></ol>\n<h4>Example action and result</h4>\n<p>Type G8 and check Niêm phong. The result is G8 · Kín.</p>\n<h4>Notes</h4>\n<p>Use the name of the edited input as the property key. Preserve the other value.</p>",
+      "problemHtmlVi": "<p><b>Một hàm xử lý ô chữ và ô đánh dấu</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Nhân viên đóng gói cần một hàm cho hai ô. Đổi niêm phong hiện làm mất mã hoặc khiến dấu niêm phong luôn bật.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ một object draft và hàm change chung. Dùng chuỗi cho code và boolean cho sealed.</li><li>Hiện mã hoặc Chưa mã, rồi Kín khi đánh dấu và Mở khi bỏ dấu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ G8 rồi đánh dấu “Niêm phong”. Màn hình hiện “G8 · Kín”.</p>\n<h4>Lưu ý</h4>\n<p>Dùng name của ô được sửa làm khóa thuộc tính. Giữ giá trị còn lại.</p>",
+      "inputSpec": "Type G8 and check Niêm phong.|||Nhân viên gõ G8 rồi đánh dấu “Niêm phong”.",
+      "outputSpec": "The result is G8 · Kín.|||Màn hình hiện “G8 · Kín”.",
+      "constraints": "Use the name of the edited input as the property key. Preserve the other value.|||Dùng name của ô được sửa làm khóa thuộc tính. Giữ giá trị còn lại.",
+      "examplesJson": [
+        {
+          "input": "Type G8 and check Niêm phong.|||Nhân viên gõ G8 rồi đánh dấu “Niêm phong”.",
+          "output": "The result is G8 · Kín.|||Màn hình hiện “G8 · Kín”.",
+          "explanation": "For a checkbox, checked is a boolean that changes with each click. The ordinary value property can stay equal to the string on.|||Với ô đánh dấu, checked là boolean đổi mỗi lần bấm. Thuộc tính value thông thường có thể vẫn bằng chuỗi on."
+        }
+      ],
+      "hintsJson": [
+        "Read the two bindings in JSX. The text input uses value and the checkbox uses checked, which already indicate two different data types.|||Đọc hai liên kết trong JSX. Ô chữ dùng value và ô đánh dấu dùng checked, cho thấy hai kiểu dữ liệu khác nhau.",
+        "Inspect the DOM event target. Its name selects the draft field and its type tells the handler how to read the new value.|||Xem đích sự kiện DOM. Name chọn trường draft và type cho hàm biết cách đọc giá trị mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function App() {\n  const [draft,setDraft] = useState({code:'',sealed:false});\n  function change(e) {\n    const {name,value,checked,type} = e.target;\n    setDraft(old => ({...old,[name]:checked}));\n  }\n  return <main>\n    <label>Mã<input name=\"code\" value={draft.code} onChange={change} /></label>\n    <label>Niêm phong<input type=\"checkbox\" name=\"sealed\" checked={draft.sealed} onChange={change} /></label>\n    <p>{draft.code || 'Chưa mã'} · {draft.sealed ? 'Kín' : 'Mở'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function App() {\n  const [draft,setDraft] = useState({code:'',sealed:false});\n  function change(e) {\n    const {name,value,checked,type} = e.target;\n    setDraft(old => ({...old,[name]:type === 'checkbox' ? checked : value}));\n  }\n  return <main>\n    <label>Mã<input name=\"code\" value={draft.code} onChange={change} /></label>\n    <label>Niêm phong<input type=\"checkbox\" name=\"sealed\" checked={draft.sealed} onChange={change} /></label>\n    <p>{draft.code || 'Chưa mã'} · {draft.sealed ? 'Kín' : 'Mở'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ticking \"Niêm phong\" turns the code into <code>true</code>, or the seal stays stuck on: the shared handler reads the wrong property. A text box carries its information in <code>value</code>, a checkbox in <code>checked</code>. The starter takes <code>checked</code> for both.</p><p><code>e.target.type</code> says which it is: take <code>checked</code> for a <code>checkbox</code>, otherwise <code>value</code>. <code>[name]</code> in brackets is a <b>computed key</b>: <code>name=\"code\"</code> writes into <code>code</code>, <code>name=\"sealed\"</code> into <code>sealed</code>. <code>...old</code> keeps the other field.</p><pre><code>  function change(e) {\n    const {name,value,checked,type} = e.target;\n    setDraft(old =&gt; ({...old,[name]:type === 'checkbox' ? checked : value}));\n  }</code></pre><p><b>Trace it:</b> start <code>{code:'', sealed:false}</code>. Type \"G8\": <code>code</code> is \"G8\". Tick: <code>sealed: true</code>, \"G8 · Kín\". Untick: \"G8 · Mở\".</p><p><b>Wrong fix:</b> taking <code>value</code> for both. A checkbox's <code>value</code> is always <code>'on'</code>, a truthy string, so it reads \"Kín\" however often you click. Only <b>unticking</b> exposes it. Forgetting <code>...old</code> makes typing the code drop the seal.</p><p>A shared handler pays off when fields follow one rule, \"write straight into the draft\". Fields needing special treatment (numbers, dates) deserve their own function rather than more <code>if</code>s.</p>",
+      "solutionExplanationHtmlVi": "<p>Đánh dấu \"Niêm phong\" mà mã biến thành <code>true</code>, hoặc dấu cứ bật mãi: một hàm chung đang lấy sai thuộc tính. Ô chữ mang thông tin ở <code>value</code>, ô đánh dấu mang ở <code>checked</code>. Mã khởi đầu lấy <code>checked</code> cho cả hai.</p><p><code>e.target.type</code> cho biết đang là ô nào: <code>checkbox</code> thì lấy <code>checked</code>, còn lại lấy <code>value</code>. <code>[name]</code> trong ngoặc vuông là <b>khoá tính toán</b>: <code>name=\"code\"</code> thì ghi vào <code>code</code>, <code>name=\"sealed\"</code> thì ghi vào <code>sealed</code>. <code>...old</code> giữ trường kia.</p><pre><code>  function change(e) {\n    const {name,value,checked,type} = e.target;\n    setDraft(old =&gt; ({...old,[name]:type === 'checkbox' ? checked : value}));\n  }</code></pre><p><b>Chạy tay:</b> đầu <code>{code:'', sealed:false}</code>. Gõ \"G8\": <code>code</code> là \"G8\". Đánh dấu: <code>sealed: true</code>, \"G8 · Kín\". Bỏ dấu: \"G8 · Mở\".</p><p><b>Sửa nhầm:</b> lấy <code>value</code> cho cả hai. <code>value</code> của ô đánh dấu luôn là <code>'on'</code>, một chuỗi truthy, nên bấm mấy lần cũng \"Kín\". Thử <b>bỏ dấu</b> mới lộ. Còn quên <code>...old</code> thì gõ mã làm mất dấu niêm phong.</p><p>Một hàm chung đáng dùng khi các ô cùng quy tắc \"ghi thẳng vào draft\". Ô nào cần xử lý riêng (số, ngày) thì tách hàm, đừng nhồi thêm nhiều <code>if</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "G8 · Kín",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "G8"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "input",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Type G8 input → Click input #2 → Text p G8 · Kín",
+              "vi": "Gõ G8 input → Bấm input #2 → Chữ p G8 · Kín"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "G8 · Mở",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "G8"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "input",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "input",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type G8 input → Click input #2 → Click input #2 → Text p G8 · Mở",
+              "vi": "Gõ G8 input → Bấm input #2 → Bấm input #2 → Chữ p G8 · Mở"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "G8 · Kín",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "input",
+                "thu": 1
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "G8"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click input #2 → Type G8 input → Text p G8 · Kín",
+              "vi": "Bấm input #2 → Gõ G8 input → Chữ p G8 · Kín"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always reading value leaves the checkbox truthy after a second click. The hidden unseal check expects Mở and catches that error.|||Luôn đọc value khiến ô vẫn đúng sau cú bấm hai. Ca kiểm ẩn bỏ dấu mong đợi Mở và bắt lỗi đó."
+        },
+        {
+          "loi": "Copy the old draft before replacing the selected key. The preview can then combine the latest code and the seal without losing either. The shared handler needs to preserve the box code even when the seal changes twice in succession.|||Chép draft cũ trước khi thay khóa được chọn. Bản xem trước có thể ghép mã mới nhất và dấu niêm phong mà không mất bên nào. Khi nhân viên đánh dấu rồi bỏ dấu, mã kiện trong bản nháp phải giữ nguyên qua cả hai lần sửa."
+        }
+      ]
+    },
+    {
+      "title": "Restoring input focus after a scan",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 19,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Restoring input focus after a scan</b> · Ticket</p><h4>Situation</h4>\n<p>An operator scans a string of parcels. After accepting one code the next scan can land on the button instead of the field.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Workspace.jsx</code> The Workspace component, part of the screen.</p>\n<p><code>src/components/Frame.jsx</code> The Frame component, part of the screen.</p>\n<p><code>src/components/Instructions.jsx</code> The Instructions component, part of the screen.</p>\n<p><code>src/lib/notice.js</code> Shift instructions.</p>\n<p><b>What happens on an empty scan?</b><br>Keep the last code and return focus.</p>\n<h4>What to do</h4>\n<ol><li>Nhận saves the latest nonempty code in the paragraph, clears the field and focuses it again.</li><li>An empty click keeps the previous accepted code. Start with Chưa quét.</li></ol>\n<h4>Example action and result</h4>\n<p>Type B7 and click Nhận. The result is B7, empty field with focus.</p>\n<h4>Notes</h4>\n<p>Keep the ref attached to the input. Use state for displayed text.</p>",
+      "problemHtmlVi": "<p><b>Đưa tiêu điểm về ô nhập sau khi quét</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Nhân viên quét liên tiếp nhiều kiện. Sau khi nhận mã, lần quét kế có thể rơi vào nút thay vì ô nhập.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Workspace.jsx</code> Component Workspace, một phần của giao diện.</p>\n<p><code>src/components/Frame.jsx</code> Component Frame, một phần của giao diện.</p>\n<p><code>src/components/Instructions.jsx</code> Component Instructions, một phần của giao diện.</p>\n<p><code>src/lib/notice.js</code> Nội dung hướng dẫn của ca trực.</p>\n<p><b>Quét rỗng thì sao?</b><br>Giữ mã cuối và đưa tiêu điểm về ô.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Nhận lưu mã không rỗng mới nhất trong đoạn văn, xóa ô và đưa tiêu điểm về ô.</li><li>Bấm khi trống giữ mã đã nhận trước. Bắt đầu bằng Chưa quét.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ B7 và bấm “Nhận”. Dòng kết quả hiện B7 và con trỏ trở về ô trống.</p>\n<h4>Lưu ý</h4>\n<p>Giữ ref gắn ô nhập. Dùng state cho chữ hiển thị.</p>",
+      "inputSpec": "Type B7 and click Nhận.|||Nhân viên gõ B7 và bấm “Nhận”.",
+      "outputSpec": "The result is B7, empty field with focus.|||Dòng kết quả hiện B7 và con trỏ trở về ô trống.",
+      "constraints": "Keep the ref attached to the input. Use state for displayed text.|||Giữ ref gắn ô nhập. Dùng state cho chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Type B7 and click Nhận.|||Nhân viên gõ B7 và bấm “Nhận”.",
+          "output": "The result is B7, empty field with focus.|||Dòng kết quả hiện B7 và con trỏ trở về ô trống.",
+          "explanation": "The ref points at the mounted input. Calling focus on that element sends the next keyboard input to the right place without changing text.|||Ref trỏ ô nhập đã gắn. Gọi focus trên phần tử đưa lần gõ kế tới đúng nơi mà không đổi chữ."
+        }
+      ],
+      "hintsJson": [
+        "Separate the scan in progress from the accepted code. Clearing code should leave last untouched so the operator can verify the previous parcel.|||Tách lượt quét đang làm khỏi mã đã nhận. Xóa code phải giữ last để nhân viên kiểm lại kiện trước.",
+        "Use the current value before requesting a reset. The state update for last captures the code available during this click.|||Dùng giá trị hiện tại trước khi yêu cầu đặt lại. Cập nhật last giữ mã có sẵn trong cú bấm này."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useRef,useState} from 'react';\nexport function Workspace() {\n  const input = useRef(null);\n  const [code,setCode] = useState('');\n  const [last,setLast] = useState('Chưa quét');\n  function accept() {\n    if (code) setLast(code);\n    setCode('');\n  }\n  return <main>\n    <h2>Chi tiết</h2>\n    <input ref={input} aria-label=\"Mã kiện\" value={code} onChange={e => setCode(e.target.value)} />\n    <button onClick={accept}>Nhận</button>\n    <p>{last}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Bàn quét',\n  summary: 'Tiếp nhận',\n  area: 'Kiện hàng',\n  help: 'Quét từng mã một',\n  footer: 'Cuối lượt'\n};\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Workspace } from './components/Workspace';\nimport { Frame } from './components/Frame';\nimport { notice } from './lib/notice';\n\nexport default function App() {\n  return (\n    <Frame notice={notice}>\n      <Workspace />\n    </Frame>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useRef,useState} from 'react';\nexport function Workspace() {\n  const input = useRef(null);\n  const [code,setCode] = useState('');\n  const [last,setLast] = useState('Chưa quét');\n  function accept() {\n    if (code) setLast(code);\n    setCode('');\n    input.current?.focus();\n  }\n  return <main>\n    <h2>Chi tiết</h2>\n    <input ref={input} aria-label=\"Mã kiện\" value={code} onChange={e => setCode(e.target.value)} />\n    <button onClick={accept}>Nhận</button>\n    <p>{last}</p>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Frame.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Instructions } from './Instructions';\nexport function Frame({ notice, children }) {\n  return (\n    <>\n      <header id=\"start\">\n        <h1>{notice.header}</h1>\n        <span>{notice.summary}</span>\n        <a href=\"#work\">Đến nội dung</a>\n      </header>\n      <div id=\"work\" role=\"region\" aria-label={notice.area}>\n        {children}\n      </div>\n      <Instructions text={notice.help} area={notice.area} />\n      <footer aria-label=\"Thông tin cuối trang\">\n        <small>{notice.footer}</small>\n        <span>{notice.header}</span>\n      </footer>\n    </>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Instructions.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Instructions({text, area}) {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <span>{area}</span>\n      <span>{text}</span>\n      <a href=\"#start\">Về đầu trang</a>\n    </aside>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/notice.js",
+          "language": "javascript",
+          "code": "export const notice = {\n  header: 'Bàn quét',\n  summary: 'Tiếp nhận',\n  area: 'Kiện hàng',\n  help: 'Quét từng mã một',\n  footer: 'Cuối lượt'\n};\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After pressing \"Nhận\" the cursor sits on the button. A scanner types like a keyboard, so the next code lands on the button and is lost. After accepting, <b>return focus to the input</b>.</p><p>Focusing is a command to the real DOM element, not a change of displayed data, so use a <b>ref</b>: <code>useRef(null)</code>, attach <code>ref={input}</code>, then call <code>input.current?.focus()</code> at the end of <code>accept</code>. The displayed text (<code>code</code>, <code>last</code>) stays in state.</p><pre><code>  function accept() {\n    if (code) setLast(code);\n    setCode('');\n    input.current?.focus();\n  }</code></pre><p><b>Trace it:</b> type B7, press \"Nhận\": <code>code</code> is non-empty so <code>last</code> = \"B7\", the box clears, focus returns. Press again while empty: <code>if (code)</code> skips, \"B7\" stays, focus still returns.</p><p><b>Wrong fix:</b> putting the focus call inside the <code>if</code>, so an empty scan leaves the cursor on the button. Putting <code>setLast(code)</code> outside the <code>if</code> makes an empty press erase the last code, which the check tests by pressing \"Nhận\" twice.</p><p>In practice, wrapping the input and button in a <code>form</code> lets the Enter a scanner sends after each code accept the parcel without touching the mouse.</p><h4>Change summary</h4><p>Kept the last accepted code visible.<br>Cleared the field after acceptance.<br>Returned focus to the scanner input.<br>Checked an empty second click.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Nhận\" xong, con trỏ nằm ở nút. Máy quét gõ như bàn phím, nên mã kế tiếp rơi vào nút và mất. Sau khi nhận phải <b>đưa focus về ô</b>.</p><p>Đặt focus là ra lệnh cho phần tử DOM thật, không phải đổi dữ liệu hiển thị, nên dùng <b>ref</b>: <code>useRef(null)</code>, gắn <code>ref={input}</code> vào ô, rồi gọi <code>input.current?.focus()</code> ở cuối <code>accept</code>. Chữ hiển thị (<code>code</code>, <code>last</code>) vẫn là state.</p><pre><code>  function accept() {\n    if (code) setLast(code);\n    setCode('');\n    input.current?.focus();\n  }</code></pre><p><b>Chạy tay:</b> gõ B7, bấm \"Nhận\": <code>code</code> không rỗng nên <code>last</code> = \"B7\", ô xoá, focus về ô. Bấm \"Nhận\" khi trống: <code>if (code)</code> bỏ qua, \"B7\" còn nguyên, focus vẫn về ô.</p><p><b>Sửa nhầm:</b> đặt lệnh focus bên trong <code>if</code>, thì quét rỗng để con trỏ lại ở nút. Đặt <code>setLast(code)</code> ngoài <code>if</code> thì lần bấm trống xoá mã cuối, đúng tình huống ca kiểm bấm \"Nhận\" hai lần.</p><p>Ngoài đời, bọc ô và nút trong <code>form</code> thì phím Enter mà máy quét gửi sau mã sẽ tự nhận kiện, không cần với tay tới chuột.</p><h4>Mô tả thay đổi</h4><p>Giữ mã đã nhận gần nhất.<br>Xóa ô sau khi nhận.<br>Đưa tiêu điểm về ô quét.<br>Kiểm lần bấm hai khi ô trống.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "#work p",
+            "giaTri": "B7",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B7"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Type B7 input → Click button → Click button → Text p B7",
+              "vi": "Gõ B7 input → Bấm button → Bấm button → Chữ p B7"
+            }
+          },
+          {
+            "kiem": "focus",
+            "selector": "input",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Focus input",
+              "vi": "Bấm button → Con trỏ input"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B7"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type B7 input → Click button → Property input value ",
+              "vi": "Gõ B7 input → Bấm button → Thuộc tính input value "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Focusing without clearing leaves B7 in the input. The hidden value check catches it even if the next scan would reach the correct field.|||Đưa tiêu điểm mà không xóa để B7 trong ô. Ca kiểm ẩn giá trị bắt lỗi dù lượt quét sau sẽ tới đúng ô."
+        },
+        {
+          "loi": "Check a second click with no new scan. The guard keeps the accepted code, while the field still receives focus for the next parcel. The scanner can start the next parcel without requiring a separate click in the field.|||Kiểm lần bấm hai khi chưa quét mới. Điều kiện giữ mã đã nhận, còn ô vẫn nhận tiêu điểm cho kiện kế. Nhân viên có thể quét kiện tiếp theo mà không cần bấm lại vào ô."
+        }
+      ]
+    }
+  ]
+}

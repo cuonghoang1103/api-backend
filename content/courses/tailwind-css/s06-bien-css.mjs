@@ -109,6 +109,18 @@ lightbg / lightcard / lightsurface / lightborder    0
 <p><strong>One sentence.</strong> Putting <code>var(--x)</code> in the config makes Tailwind emit the variable rather than a colour, so resolution moves to the browser and one class name is correct in every theme — which is why the variable-backed family here is used 4,304 times while the paired palette it replaced is used zero.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">var(--x) in config</span><span class="v">Putting a CSS variable where a colour goes makes Tailwind emit the variable, not a fixed colour.</span></div>
+  <div class="kv"><span class="k">Browser-side resolution</span><span class="v">The actual colour is resolved by the browser per theme, not baked in at build time.</span></div>
+  <div class="kv"><span class="k">Single class name</span><span class="v">One class (e.g. <code>bg-card</code>) that is correct in every theme — no per-call-site variant.</span></div>
+  <div class="kv"><span class="k">Variable-backed family</span><span class="v">The colour family defined through variables — used 4,304 times here.</span></div>
+  <div class="kv"><span class="k">Paired palette</span><span class="v">The light/dark colour-pair approach it replaced — used zero times (Chapter 5's failure).</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Putting <code>var(--x)</code> in the config makes Tailwind emit the variable instead of a colour.</li><li>Resolution moves to the browser, so one class name is correct in every theme.</li><li>The mechanism is three lines and removes the need for a variant at every call site.</li><li>The variable-backed family is used 4,304 times; the paired palette it replaced, zero.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Using CSS custom properties</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties — cascade behaviour, scoping, fallback syntax, and what happens when a variable is undefined.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Using CSS variables as colours</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors#using-css-variables — the config syntax, and the <code>&lt;alpha-value&gt;</code> note that lesson 6.2 measures the cost of ignoring.</span></span></div>
@@ -206,6 +218,18 @@ lightbg / lightcard / lightsurface / lightborder    0
 <p><strong>Một câu.</strong> Đặt <code>var(--x)</code> vào config khiến Tailwind phát sinh CÁI BIẾN thay vì một màu, nên việc phân giải DỜI sang trình duyệt và MỘT tên lớp đúng ở MỌI theme — đó là lý do họ dựa-trên-biến ở đây được dùng 4.304 lần trong khi bảng màu cặp mà nó thay thế được dùng KHÔNG lần.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">var(--x) trong config</span><span class="v">Đặt một biến CSS vào chỗ một cái màu khiến Tailwind phát sinh cái BIẾN, không phải màu cố định.</span></div>
+  <div class="kv"><span class="k">Browser-side resolution (phân giải phía trình duyệt)</span><span class="v">Màu thật do trình duyệt phân giải theo từng theme, không nung vào lúc dựng.</span></div>
+  <div class="kv"><span class="k">Single class name (một tên lớp)</span><span class="v">Một lớp (vd <code>bg-card</code>) đúng ở MỌI theme — không cần biến thể ở từng chỗ gọi.</span></div>
+  <div class="kv"><span class="k">Variable-backed family (họ dựa-trên-biến)</span><span class="v">Họ màu định nghĩa qua biến — dùng 4.304 lần ở đây.</span></div>
+  <div class="kv"><span class="k">Paired palette (bảng màu cặp)</span><span class="v">Cách dùng cặp màu sáng/tối mà nó thay thế — dùng KHÔNG lần (thất bại của Chương 5).</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Đặt <code>var(--x)</code> vào config khiến Tailwind phát sinh cái biến thay vì một màu.</li><li>Việc phân giải dời sang trình duyệt, nên MỘT tên lớp đúng ở mọi theme.</li><li>Cơ chế gói trong ba dòng và bỏ đi nhu cầu một biến thể ở mọi chỗ gọi.</li><li>Họ dựa-trên-biến dùng 4.304 lần; bảng màu cặp mà nó thay thế, không lần nào.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — Using CSS custom properties</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties — hành vi cascade, giới hạn phạm vi, cú pháp dự phòng, và chuyện gì xảy ra khi một biến không được định nghĩa.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — dùng biến CSS làm màu</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors#using-css-variables — cú pháp config, và ghi chú <code>&lt;alpha-value&gt;</code> mà bài 6.2 đo cái giá của việc PHỚT LỜ nó.</span></span></div>
@@ -290,7 +314,7 @@ $ grep -c 'text-text-muted\\\\/60' out.css
 <p>Only the base class exists. Both <code>/60</code> and <code>/70</code> are absent from the output.</p>
 
 <div class="callout warn">
-<p><strong>Why this survived review and testing.</strong> Nothing errors at any stage. TypeScript is happy — it never sees class strings. The build succeeds. The linter has no opinion. Visual regression tests pass if the baseline was captured after the bug existed. And the rendered result — muted grey text at 100% instead of 60% — is a small enough difference that it reads as a design choice rather than a defect.</p>
+<p><strong>Why this survived review and testing.</strong> Nothing errors at any stage. TypeScript is happy — it never sees class strings. The build succeeds. The linter has no opinion. Visual regression tests pass if the baseline was captured after the bug existed. And the rendered result is quiet: with no rule emitted, the element simply inherits its parent's text colour (measured in Chromium), so an icon meant to be 30% muted shows up in the parent's full-strength colour — which reads as a design choice rather than a defect.</p>
 </div>
 
 <h3>The fix, which is two changes not one</h3>
@@ -309,7 +333,7 @@ $ grep -c 'text-text-muted\\\\/60' out.css
 
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">the cost</span><span class="lz-lnote">a designer opening <code>globals.css</code> sees <code>100 116 139</code> instead of <code>#64748b</code>. Add the hex in a comment; there is no way to have both in the value</span></div>
-<div class="lz-layer"><span class="lz-lname">what it buys</span><span class="lz-lnote">every colour gains all eleven opacity steps for free, which for this repo is 91 currently-dead classes plus every future one nobody has written yet</span></div>
+<div class="lz-layer"><span class="lz-lname">what it buys</span><span class="lz-lnote">every colour gains all twenty-one opacity steps of the default scale (0 to 100 in fives) for free, which for this repo is 91 currently-dead classes plus every future one nobody has written yet</span></div>
 <div class="lz-layer"><span class="lz-lname">when to skip it</span><span class="lz-lnote">a colour that will genuinely never take an opacity modifier can stay in the readable form. The trouble is that "never" is a prediction, and this repo's 91 uses are what that prediction being wrong looks like</span></div>
 <div class="lz-layer"><span class="lz-lname">the newer alternative</span><span class="lz-lnote">Tailwind 4 uses <code>@theme</code> and native <code>color-mix()</code>, which removes this whole awkwardness. On Tailwind 3.4 the channel form is the only option</span></div>
 </div>
@@ -334,6 +358,18 @@ $ grep -rhoE '\\b[a-z-]+-(text|cat)-[a-z-]+/[0-9]+' src --include="*.tsx" | sort
 <div class="callout">
 <p><strong>One sentence.</strong> A colour defined as plain <code>var(--x)</code> silently refuses to generate its opacity-modified variants, and this repository has ninety-one such classes rendering fully opaque where 30-80% was written — fixable only by changing the variables to space-separated channels <em>and</em> wrapping them in <code>rgb(… / &lt;alpha-value&gt;)</code>, in the same commit.</p>
 </div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">&lt;alpha-value&gt; placeholder</span><span class="v">The token Tailwind substitutes when generating opacity-modified colour variants.</span></div>
+  <div class="kv"><span class="k">Opacity modifier</span><span class="v">The <code>/30</code> in <code>bg-card/30</code> — silently a no-op when the colour is a plain <code>var(--x)</code>.</span></div>
+  <div class="kv"><span class="k">Space-separated channels</span><span class="v">Defining the variable as <code>34 40 49</code> (not a finished colour) so an alpha can be slotted in.</span></div>
+  <div class="kv"><span class="k">rgb(… / &lt;alpha-value&gt;)</span><span class="v">The config wrapper that lets the opacity modifier actually take effect.</span></div>
+  <div class="kv"><span class="k">91 dead classes</span><span class="v">The measured count of opacity classes rendering fully opaque in this repo.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>A colour defined as plain <code>var(--x)</code> silently refuses to generate its opacity variants.</li><li>This repo has 91 such classes rendering fully opaque where 30-80% was written.</li><li>The fix has two parts: variables as space-separated channels AND wrapping them in <code>rgb(… / &lt;alpha-value&gt;)</code>.</li><li>Both parts must land in the same commit, or the colours break outright.</li></ul>
 
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Using CSS variables with alpha</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors#using-css-variables — the <code>&lt;alpha-value&gt;</code> placeholder and the channel format it requires. One short section, and this whole lesson is the cost of not reading it.</span></span></div>
@@ -410,7 +446,7 @@ $ grep -c 'text-text-muted\\\\/60' out.css
 <p>CHỈ có lớp nền tồn tại. Cả <code>/60</code> lẫn <code>/70</code> đều VẮNG khỏi đầu ra.</p>
 
 <div class="callout warn">
-<p><strong>Vì sao chuyện này sống sót qua review và kiểm thử.</strong> KHÔNG gì báo lỗi ở bất kỳ giai đoạn nào. TypeScript vui vẻ — nó không bao giờ thấy chuỗi lớp. Bản dựng thành công. Bộ lint không có ý kiến. Kiểm thử hồi quy thị giác QUA nếu ảnh nền được chụp SAU khi con bọ đã tồn tại. Và kết quả dựng ra — chữ xám mờ ở 100% thay vì 60% — là một khác biệt ĐỦ NHỎ để đọc ra thành một lựa chọn thiết kế chứ không phải một khuyết tật.</p>
+<p><strong>Vì sao chuyện này sống sót qua review và kiểm thử.</strong> KHÔNG gì báo lỗi ở bất kỳ giai đoạn nào. TypeScript vui vẻ — nó không bao giờ thấy chuỗi lớp. Bản dựng thành công. Bộ lint không có ý kiến. Kiểm thử hồi quy thị giác QUA nếu ảnh nền được chụp SAU khi con bọ đã tồn tại. Và kết quả dựng ra rất im: không có quy tắc nào nên phần tử KẾ THỪA màu chữ của thẻ cha (đo trong Chromium), một biểu tượng muốn mờ 30% lại hiện đúng màu đậm của thẻ cha, và người xem đọc nó thành một lựa chọn thiết kế chứ không phải một khuyết tật.</p>
 </div>
 
 <h3>Cú vá, HAI thay đổi chứ không phải một</h3>
@@ -429,7 +465,7 @@ $ grep -c 'text-text-muted\\\\/60' out.css
 
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">cái giá</span><span class="lz-lnote">một nhà thiết kế mở <code>globals.css</code> sẽ thấy <code>100 116 139</code> thay vì <code>#64748b</code>. Hãy thêm mã hex vào một comment; KHÔNG có cách nào có cả hai trong giá trị</span></div>
-<div class="lz-layer"><span class="lz-lname">cái nó mua được</span><span class="lz-lnote">MỌI màu có được cả mười một bậc độ mờ MIỄN PHÍ, với kho này là 91 lớp đang chết cộng với mọi lớp tương lai chưa ai viết</span></div>
+<div class="lz-layer"><span class="lz-lname">cái nó mua được</span><span class="lz-lnote">MỌI màu có được cả hai mươi mốt bậc độ mờ của thang mặc định (0 tới 100, bước 5) MIỄN PHÍ, với kho này là 91 lớp đang chết cộng với mọi lớp tương lai chưa ai viết</span></div>
 <div class="lz-layer"><span class="lz-lname">khi nào BỎ QUA nó</span><span class="lz-lnote">một màu THẬT SỰ sẽ không bao giờ nhận bổ từ độ mờ thì giữ dạng đọc-được cũng được. Rắc rối là chữ "không bao giờ" là một DỰ ĐOÁN, và 91 lượt dùng của kho này chính là hình ảnh của dự đoán ấy SAI</span></div>
 <div class="lz-layer"><span class="lz-lname">lựa chọn mới hơn</span><span class="lz-lnote">Tailwind 4 dùng <code>@theme</code> và <code>color-mix()</code> nguyên bản, gỡ bỏ toàn bộ sự vụng về này. Trên Tailwind 3.4 thì dạng kênh là lựa chọn DUY NHẤT</span></div>
 </div>
@@ -454,6 +490,18 @@ $ grep -rhoE '\\b[a-z-]+-(text|cat)-[a-z-]+/[0-9]+' src --include="*.tsx" | sort
 <div class="callout">
 <p><strong>Một câu.</strong> Một cái màu định nghĩa là <code>var(--x)</code> trần sẽ ÂM THẦM từ chối phát sinh các biến thể có bổ từ độ mờ của nó, và kho này có chín mươi mốt lớp như thế đang dựng ra ĐỤC HOÀN TOÀN ở chỗ 30-80% được viết — chỉ vá được bằng cách đổi các biến sang KÊNH ngăn-bằng-khoảng-trắng <em>VÀ</em> bọc chúng trong <code>rgb(… / &lt;alpha-value&gt;)</code>, trong CÙNG một commit.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">&lt;alpha-value&gt; placeholder (chỗ giữ chỗ)</span><span class="v">Token Tailwind thay vào khi phát sinh các biến thể màu có bổ từ độ mờ.</span></div>
+  <div class="kv"><span class="k">Opacity modifier (bổ từ độ mờ)</span><span class="v">Cái <code>/30</code> trong <code>bg-card/30</code> — âm thầm vô tác dụng khi màu là <code>var(--x)</code> trần.</span></div>
+  <div class="kv"><span class="k">Space-separated channels (kênh ngăn bằng khoảng trắng)</span><span class="v">Định nghĩa biến là <code>34 40 49</code> (không phải màu hoàn chỉnh) để nhét được alpha vào.</span></div>
+  <div class="kv"><span class="k">rgb(… / &lt;alpha-value&gt;)</span><span class="v">Vỏ bọc trong config để bổ từ độ mờ thật sự có tác dụng.</span></div>
+  <div class="kv"><span class="k">91 dead classes (91 lớp chết)</span><span class="v">Số đo các lớp độ mờ đang dựng ra đục hoàn toàn trong kho này.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Một màu định nghĩa là <code>var(--x)</code> trần âm thầm từ chối phát sinh các biến thể độ mờ.</li><li>Kho này có 91 lớp như thế đang dựng ra đục hoàn toàn ở chỗ 30-80% được viết.</li><li>Cú vá hai phần: biến thành kênh ngăn-bằng-khoảng-trắng VÀ bọc trong <code>rgb(… / &lt;alpha-value&gt;)</code>.</li><li>Cả hai phần phải vào CÙNG một commit, nếu không màu vỡ hẳn.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — dùng biến CSS với alpha</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors#using-css-variables — chỗ giữ chỗ <code>&lt;alpha-value&gt;</code> và định dạng kênh mà nó đòi. MỘT mục ngắn, và cả bài này là cái giá của việc KHÔNG đọc nó.</span></span></div>
@@ -561,6 +609,18 @@ Con lai: chi voi toi duoc tu CSS thuong
 <p><strong>One sentence.</strong> This theme is 197 variables in three blocks — <code>:root</code> holding light as the base so a failed theme script still renders readably, <code>theme-dark</code> overriding 40 of 42, and <code>html.light</code> making an explicit choice distinguishable from no choice — and its names follow the role discipline the Tailwind config's <code>darkbg</code> family does not.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">197 variables</span><span class="v">The full CSS-variable theme in <code>globals.css</code>, read here as a design rather than an inventory.</span></div>
+  <div class="kv"><span class="k">:root (light base)</span><span class="v">Holds light as the base so a failed theme script still renders a readable page.</span></div>
+  <div class="kv"><span class="k">theme-dark</span><span class="v">The override block that re-sets 40 of 42 variables for dark mode.</span></div>
+  <div class="kv"><span class="k">html.light</span><span class="v">The third block making an explicit light choice distinguishable from no choice at all.</span></div>
+  <div class="kv"><span class="k">color-scheme</span><span class="v">Declares the scheme to form controls, scrollbars and the canvas — so it sits next to the variables.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>The theme is 197 variables laid out in three blocks.</li><li><code>:root</code> holds light as the base, so a broken theme script still renders readably.</li><li><code>theme-dark</code> overrides 40 of 42; <code>html.light</code> distinguishes an explicit choice from none.</li><li>The names follow the role discipline the Tailwind config's <code>darkbg</code> family does not.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — color-scheme</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/color-scheme — what declaring it does to form controls, scrollbars and the canvas background, which is why it belongs next to the variables.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">web.dev — Building a colour scheme</span><span class="lc-sub">web.dev/building-a-color-scheme — the base-plus-override structure, and handling the system option alongside an explicit choice.</span></span></div>
@@ -658,6 +718,18 @@ Con lai: chi voi toi duoc tu CSS thuong
 <p><strong>Một câu.</strong> Theme này là 197 biến trong ba khối — <code>:root</code> giữ SÁNG làm nền để một script theme hỏng vẫn dựng ra trang đọc được, <code>theme-dark</code> đè 40 trên 42, và <code>html.light</code> làm cho một LỰA CHỌN TƯỜNG MINH phân biệt được với KHÔNG LỰA CHỌN — và tên của nó theo đúng kỷ luật vai-trò mà họ <code>darkbg</code> trong config Tailwind KHÔNG theo.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">197 variables (197 biến)</span><span class="v">Toàn bộ theme biến-CSS trong <code>globals.css</code>, đọc ở đây như một THIẾT KẾ chứ không phải bản kiểm kê.</span></div>
+  <div class="kv"><span class="k">:root (nền sáng)</span><span class="v">Giữ SÁNG làm nền để một script theme hỏng vẫn dựng ra trang đọc được.</span></div>
+  <div class="kv"><span class="k">theme-dark</span><span class="v">Khối đè đặt lại 40 trên 42 biến cho theme tối.</span></div>
+  <div class="kv"><span class="k">html.light</span><span class="v">Khối thứ ba làm một LỰA CHỌN SÁNG TƯỜNG MINH phân biệt được với KHÔNG lựa chọn.</span></div>
+  <div class="kv"><span class="k">color-scheme</span><span class="v">Khai scheme cho điều khiển biểu mẫu, thanh cuộn và canvas — nên nó nằm ngay cạnh các biến.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Theme là 197 biến bố trí trong ba khối.</li><li><code>:root</code> giữ sáng làm nền, nên một script theme hỏng vẫn dựng ra trang đọc được.</li><li><code>theme-dark</code> đè 40 trên 42; <code>html.light</code> phân biệt một lựa chọn tường minh với không lựa chọn.</li><li>Tên biến theo đúng kỷ luật vai-trò mà họ <code>darkbg</code> trong config Tailwind không theo.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — color-scheme</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/color-scheme — khai nó thì tác động gì tới điều khiển biểu mẫu, thanh cuộn và nền canvas, đó là lý do nó thuộc về chỗ ngay cạnh các biến.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">web.dev — Building a colour scheme</span><span class="lc-sub">web.dev/building-a-color-scheme — cấu trúc nền-cộng-đè, và cách xử lý tuỳ chọn hệ thống song song với một lựa chọn tường minh.</span></span></div>
@@ -751,6 +823,18 @@ const cls = 'flex items-center';
 <p><strong>One sentence.</strong> A CSS variable earns its indirection only when one class must resolve differently by context — so a value that never varies belongs in a utility, something a variant expresses belongs in a variant, a per-element value is data rather than a theme, and no variable can ever become a class name.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Indirection</span><span class="v">The extra lookup a variable adds — justified only when a class must resolve differently by context.</span></div>
+  <div class="kv"><span class="k">Context-dependent resolution</span><span class="v">The one job a variable does that a utility cannot: the same class, different value per context.</span></div>
+  <div class="kv"><span class="k">Utility vs variable</span><span class="v">A value that never varies belongs in a utility, not a variable.</span></div>
+  <div class="kv"><span class="k">Variant vs variable</span><span class="v">Something a variant (<code>hover:</code>, <code>md:</code>) already expresses does not need a variable.</span></div>
+  <div class="kv"><span class="k">Per-element data</span><span class="v">A value that differs per element is data, not a theme — a variable is the wrong home for it.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>A CSS variable earns its indirection only when one class must resolve differently by context.</li><li>A value that never varies belongs in a utility.</li><li>Something a variant expresses belongs in a variant; a per-element value is data, not a theme.</li><li>No variable can ever become a class name — that is the fourth failure case.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — @property</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@property — registering a custom property with a type so it can be interpolated, which is what makes animating one possible at all.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — custom property performance notes</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties — inheritance behaviour and what changing a property high in the tree invalidates.</span></span></div>
@@ -834,6 +918,18 @@ const cls = 'flex items-center';
 <div class="callout">
 <p><strong>Một câu.</strong> Một biến CSS xứng đáng cái lớp gián tiếp của nó CHỈ khi một cái lớp phải phân giải khác nhau theo NGỮ CẢNH — nên một giá trị không bao giờ biến thiên thuộc về một tiện ích, thứ mà một biến thể diễn đạt được thuộc về một biến thể, một giá trị theo-từng-thẻ là DỮ LIỆU chứ không phải theme, và KHÔNG biến nào có thể trở thành một tên lớp.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Indirection (lớp gián tiếp)</span><span class="v">Lượt tra cứu thêm mà một biến thêm vào — chỉ đáng khi một lớp phải phân giải khác theo ngữ cảnh.</span></div>
+  <div class="kv"><span class="k">Context-dependent resolution (phân giải theo ngữ cảnh)</span><span class="v">Việc duy nhất biến làm được mà tiện ích không làm: cùng một lớp, giá trị khác theo ngữ cảnh.</span></div>
+  <div class="kv"><span class="k">Utility vs variable (tiện ích vs biến)</span><span class="v">Một giá trị không bao giờ biến thiên thuộc về một tiện ích, không phải một biến.</span></div>
+  <div class="kv"><span class="k">Variant vs variable (biến thể vs biến)</span><span class="v">Thứ mà một biến thể (<code>hover:</code>, <code>md:</code>) đã diễn đạt thì không cần một biến.</span></div>
+  <div class="kv"><span class="k">Per-element data (dữ liệu theo từng thẻ)</span><span class="v">Giá trị khác nhau theo từng thẻ là DỮ LIỆU, không phải theme — biến là chỗ sai cho nó.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Một biến CSS xứng đáng lớp gián tiếp của nó chỉ khi một lớp phải phân giải khác theo ngữ cảnh.</li><li>Một giá trị không bao giờ biến thiên thuộc về một tiện ích.</li><li>Thứ một biến thể diễn đạt được thuộc về một biến thể; giá trị theo-từng-thẻ là dữ liệu, không phải theme.</li><li>Không biến nào có thể trở thành một tên lớp — đó là ca hỏng thứ tư.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MDN — @property</span><span class="lc-sub">developer.mozilla.org/en-US/docs/Web/CSS/@property — đăng ký một custom property kèm KIỂU để nó nội suy được, chính là thứ làm cho việc hoạt ảnh hoá nó KHẢ THI chút nào.</span></span></div>
@@ -941,6 +1037,18 @@ colors: {
 <p><strong>One sentence.</strong> Three findings, ordered by impact over risk rather than by size: fix the 91 dead opacity classes first because they are the only user-visible defect and the change touches two files, then move the 767 bracket uses into config as a boring synonym-first refactor, and only then take on renaming the 2,677 theme-named colours — which needs design decisions the first two steps make easier.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Impact-over-risk ordering</span><span class="v">Sequencing a backlog by impact divided by risk, not by size.</span></div>
+  <div class="kv"><span class="k">91 dead opacity classes</span><span class="v">The only user-visible defect — fixed first because the change touches just two files.</span></div>
+  <div class="kv"><span class="k">767 bracket uses</span><span class="v">Arbitrary-value classes to fold into config as a boring synonym-first refactor.</span></div>
+  <div class="kv"><span class="k">2,677 theme-named colours</span><span class="v">The largest job — renaming — left last because it needs design decisions.</span></div>
+  <div class="kv"><span class="k">Synonym-first refactor</span><span class="v">Add the config name as a synonym, migrate call sites gradually, then remove the old form.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Three findings from Chapters 5-6 form one work plan, ordered by impact over risk.</li><li>Fix the 91 dead opacity classes first: the only user-visible defect, two files.</li><li>Then move the 767 bracket uses into config as a synonym-first refactor.</li><li>Rename the 2,677 theme-named colours last — it needs design decisions the first two steps make easier.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — Using CSS variables with alpha</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors#using-css-variables — the exact syntax for step A, including the channel format.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Martin Fowler — Branch By Abstraction</span><span class="lc-sub">martinfowler.com/bliki/BranchByAbstraction.html — the add-the-new-name-first pattern that makes B and C reviewable in batches instead of one enormous diff.</span></span></div>
@@ -1038,6 +1146,18 @@ colors: {
 <p><strong>Một câu.</strong> Ba phát hiện, xếp theo TÁC ĐỘNG chia RỦI RO chứ không theo KÍCH THƯỚC: vá 91 lớp độ mờ chết TRƯỚC vì chúng là khuyết tật DUY NHẤT người dùng thấy được và thay đổi chỉ động hai file, rồi dời 767 lượt ngoặc vào config như một cú tái cấu trúc nhàm chán đồng-nghĩa-trước, và CHỈ SAU ĐÓ mới nhận việc đổi tên 2.677 màu đặt-tên-theo-theme — vốn cần các quyết định thiết kế mà hai bước đầu làm cho dễ hơn.</p>
 </div>
 
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Impact-over-risk ordering (xếp theo tác động chia rủi ro)</span><span class="v">Xếp thứ tự việc theo tác động chia rủi ro, không theo kích thước.</span></div>
+  <div class="kv"><span class="k">91 dead opacity classes (91 lớp độ mờ chết)</span><span class="v">Khuyết tật DUY NHẤT người dùng thấy — vá trước vì chỉ động hai file.</span></div>
+  <div class="kv"><span class="k">767 bracket uses (767 lượt ngoặc)</span><span class="v">Các lớp giá-trị-tuỳ-ý cần gộp vào config như một tái cấu trúc đồng-nghĩa-trước nhàm chán.</span></div>
+  <div class="kv"><span class="k">2.677 theme-named colours (màu đặt-tên-theo-theme)</span><span class="v">Việc lớn nhất — đổi tên — để cuối vì cần quyết định thiết kế.</span></div>
+  <div class="kv"><span class="k">Synonym-first refactor (tái cấu trúc đồng-nghĩa-trước)</span><span class="v">Thêm tên config làm đồng nghĩa, di dời chỗ gọi dần, rồi bỏ dạng cũ.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Ba phát hiện từ Chương 5-6 hợp thành một kế hoạch làm việc, xếp theo tác động chia rủi ro.</li><li>Vá 91 lớp độ mờ chết trước: khuyết tật duy nhất người dùng thấy, hai file.</li><li>Rồi dời 767 lượt ngoặc vào config như một tái cấu trúc đồng-nghĩa-trước.</li><li>Đổi tên 2.677 màu đặt-tên-theo-theme cuối cùng — cần quyết định thiết kế mà hai bước đầu làm cho dễ hơn.</li></ul>
+
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind docs — dùng biến CSS với alpha</span><span class="lc-sub">tailwindcss.com/docs/customizing-colors#using-css-variables — cú pháp CHÍNH XÁC cho bước A, gồm cả định dạng kênh.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Martin Fowler — Branch By Abstraction</span><span class="lc-sub">martinfowler.com/bliki/BranchByAbstraction.html — khuôn mẫu thêm-tên-mới-trước khiến B và C review được theo LÔ thay vì một diff khổng lồ.</span></span></div>
@@ -1107,7 +1227,7 @@ colors: {
           {
             question: 'This repo has 91 such opacity classes. Why did none of the tooling catch it?|||Kho này có 91 lớp độ mờ như thế. Vì sao KHÔNG công cụ nào bắt được?',
             options: [
-              'Nothing errors at any stage — TypeScript never sees class strings, the build succeeds, the linter has no opinion, and fully-opaque muted grey looks like a design choice rather than a defect|||KHÔNG gì báo lỗi ở bất kỳ giai đoạn nào — TypeScript không bao giờ thấy chuỗi lớp, bản dựng thành công, bộ lint không có ý kiến, và màu xám mờ đục hoàn toàn TRÔNG như một lựa chọn thiết kế chứ không phải khuyết tật',
+              'Nothing errors at any stage — TypeScript never sees class strings, the build succeeds, the linter has no opinion, and text that inherits the solid colour of its parent looks like a design choice rather than a defect|||KHÔNG gì báo lỗi ở bất kỳ giai đoạn nào — TypeScript không bao giờ thấy chuỗi lớp, bản dựng thành công, bộ lint không có ý kiến, và chữ kế thừa màu đặc của thẻ cha TRÔNG như một lựa chọn thiết kế chứ không phải khuyết tật',
               'The classes are only used in files outside the content globs|||Các lớp ấy chỉ dùng trong file ngoài các glob content',
               'Tailwind logs a warning that CI suppresses|||Tailwind ghi một cảnh báo mà CI nén đi',
               'They fail only in production builds|||Chúng chỉ hỏng trong bản dựng production',
@@ -1149,9 +1269,9 @@ colors: {
             points: 1,
           },
           {
-            question: 'A variable is referenced but never defined. What happens?|||Một biến được tham chiếu mà KHÔNG BAO GIỜ được định nghĩa. Chuyện gì xảy ra?',
+            question: '`color: var(--text-secondry)` uses a variable that is never defined, and there is no fallback. What happens?|||`color: var(--text-secondry)` dùng một biến KHÔNG BAO GIỜ được định nghĩa, và không có giá trị dự phòng. Chuyện gì xảy ra?',
             options: [
-              'It is invalid at computed-value time, so the declaration is DISCARDED and the element inherits its parent\'s value — often close enough to look intentional, with no error anywhere|||Nó KHÔNG hợp lệ lúc tính giá trị, nên khai báo bị VỨT và thẻ KẾ THỪA giá trị của cha — thường đủ gần để trông như có chủ ý, mà KHÔNG có lỗi ở đâu cả',
+              'It is invalid at computed-value time, so `color` behaves as unset and takes the parent\'s value — often close enough to look intentional, with no error anywhere|||Nó KHÔNG hợp lệ lúc tính giá trị, nên `color` coi như chưa đặt và KẾ THỪA giá trị của cha — thường đủ gần để trông như có chủ ý, mà KHÔNG có lỗi ở đâu cả',
               'The browser logs a console warning|||Trình duyệt ghi một cảnh báo console',
               'The property falls back to its CSS initial value|||Thuộc tính rơi về giá trị khởi tạo CSS của nó',
               'Tailwind refuses to generate the class|||Tailwind từ chối phát sinh cái lớp',

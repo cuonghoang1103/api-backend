@@ -62,7 +62,7 @@ export default {
           options: [
             B('So the list can be sorted automatically by React', 'Để danh sách được React tự sắp xếp'),
             B('So each item gets a unique CSS class applied', 'Để mỗi phần tử được gán một class CSS riêng'),
-            B('So React can match items to instances across renders', 'Để React khớp phần tử với thể hiện qua các lần render'),
+            B('So React can match items across renders', 'Để React khớp phần tử qua các render'),
             B('So the key is rendered as an id in the DOM output', 'Để key được render thành id trong DOM'),
           ],
           correct: 2,
@@ -113,7 +113,7 @@ export default {
           ),
           options: [
             B('A runtime error about an unknown prop', 'Một lỗi lúc chạy về prop không xác định'),
-            B('Simply ignored unless collected via a rest (...rest)', 'Đơn giản là bị bỏ qua trừ khi gom bằng rest (...rest)'),
+            B('Ignored, unless a rest collects it', 'Bị bỏ qua, trừ khi gom bằng rest'),
             B('Automatically forwarded to the root DOM element', 'Tự động chuyển tiếp tới phần tử DOM gốc'),
             B('Merged into the component&#x27;s internal state', 'Trộn vào state nội bộ của component'),
           ],
@@ -165,7 +165,7 @@ export default {
           ),
           options: [
             B('Move isEven into a global store for sharing', 'Chuyển isEven vào một store toàn cục để chia sẻ'),
-            B('Compute isEven from count during render (derived state)', 'Tính isEven từ count khi render (dữ liệu suy ra)'),
+            B('Compute isEven during render instead', 'Tính isEven ngay lúc render'),
             B('Store isEven in a ref updated on each change', 'Lưu isEven trong một ref cập nhật mỗi lần đổi'),
             B('Recompute isEven inside a setTimeout callback', 'Tính lại isEven trong một callback setTimeout'),
           ],
@@ -235,7 +235,7 @@ export default {
           ),
           options: [
             B('Pass a new inline function on every render', 'Truyền một hàm inline mới ở mỗi render'),
-            B('Wrap onData in useCallback so its reference is stable', 'Bọc onData trong useCallback để tham chiếu ổn định'),
+            B('Wrap onData in useCallback', 'Bọc onData trong useCallback'),
             B('Store onData in a global variable instead', 'Lưu onData vào một biến toàn cục thay thế'),
             B('Omit onData from the dependency array', 'Bỏ onData khỏi mảng dependency'),
           ],
@@ -252,7 +252,7 @@ export default {
             '<code>useRef(0)</code> trả về gì, và điều gì xảy ra khi <code>ref.current++</code>?',
           ),
           options: [
-            B('An object { current: 0 }; incrementing does not re-render', 'Một object { current: 0 }; tăng nó không render lại'),
+            B('An object { current: 0 }; no re-render', 'Object { current: 0 }; không render lại'),
             B('A getter/setter pair; incrementing throws', 'Một cặp getter/setter; tăng nó ném lỗi'),
             B('undefined until the first render completes', 'undefined cho tới khi lần render đầu xong'),
             B('The number 0; incrementing schedules a re-render', 'Con số 0; tăng nó lên lịch render lại'),
@@ -272,7 +272,7 @@ export default {
             B('useContext to read a debounce provider', 'useContext để đọc một provider debounce'),
             B('Only useMemo to cache the value', 'Chỉ useMemo để lưu tạm giá trị'),
             B('Only useRef to hold the value', 'Chỉ useRef để giữ giá trị'),
-            B('useState and useEffect (with a timer and cleanup)', 'useState và useEffect (với một timer và dọn dẹp)'),
+            B('useState plus useEffect with a timer', 'useState và useEffect có timer'),
           ],
           correct: 3,
           explanation: EX(
@@ -304,7 +304,7 @@ export default {
             'Để đặt lại state của một component con khi id được chọn đổi, mẹo gọn nhất là…',
           ),
           options: [
-            B('Give the child key={id} so it remounts on change', 'Cho con key={id} để nó remount khi đổi'),
+            B('Give the child key={id} to remount it', 'Cho con key={id} để nó remount khi đổi'),
             B('Call the child&#x27;s reset method via a ref', 'Gọi phương thức reset của con qua một ref'),
             B('Add an effect that clears state on id change', 'Thêm một effect xoá state khi id đổi'),
             B('Wrap the child in React.memo to reset it', 'Bọc con trong React.memo để đặt lại nó'),
@@ -341,7 +341,7 @@ export default {
           options: [
             B('They become /auth/login and /auth/register', 'Chúng thành /auth/login và /auth/register'),
             B('They are hidden from the router entirely', 'Chúng bị ẩn khỏi router hoàn toàn'),
-            B('Not at all — URLs stay /login and /register', 'Không hề — URL vẫn là /login và /register'),
+            B('Not at all — the URLs stay the same', 'Không hề — URL vẫn như cũ'),
             B('They require a dynamic [auth] segment', 'Chúng đòi một đoạn động [auth]'),
           ],
           correct: 2,
@@ -356,7 +356,7 @@ export default {
             'Vì sao một <code>layout.tsx</code> dùng chung tốt cho một thanh bên tồn tại lâu?',
           ),
           options: [
-            B('It stays mounted across navigations, keeping its state', 'Nó vẫn mounted qua các lần điều hướng, giữ state'),
+            B('It stays mounted and keeps its state', 'Nó vẫn mounted, giữ state'),
             B('It renders only once and then is removed', 'Nó chỉ render một lần rồi bị gỡ'),
             B('It re-mounts each navigation to reset the sidebar', 'Nó remount mỗi lần điều hướng để đặt lại thanh bên'),
             B('It runs the sidebar logic entirely on the client', 'Nó chạy logic thanh bên hoàn toàn trên client'),
@@ -376,7 +376,7 @@ export default {
           options: [
             B('Fetch inside the Client Component with useEffect', 'Tải bên trong Client Component bằng useEffect'),
             B('Read the database directly from the client', 'Đọc cơ sở dữ liệu trực tiếp từ client'),
-            B('Fetch in a Server parent and pass the data down as props', 'Tải ở cha Server và truyền dữ liệu xuống làm props'),
+            B('Fetch in a Server parent, pass it as props', 'Tải ở cha Server, truyền làm props'),
             B('Put the API key in a NEXT_PUBLIC_ variable', 'Đặt API key vào một biến NEXT_PUBLIC_'),
           ],
           correct: 2,
@@ -392,14 +392,14 @@ export default {
           ),
           options: [
             B('A Server Action function', 'Một hàm Server Action'),
-            B('A Map or Set instance with methods', 'Một thể hiện Map hoặc Set có phương thức'),
+            B('An instance of your own class', 'Một thể hiện của class tự viết'),
             B('A plain array of numbers', 'Một mảng số thuần'),
             B('A string label for a button', 'Một chuỗi nhãn cho một nút'),
           ],
           correct: 1,
           explanation: EX(
-            'Props must be serializable; a <code>Map</code>/<code>Set</code> (with methods) is not plain data and cannot cross. Plain arrays/strings serialize fine, and Server Actions are specially handled by Next so they can be passed too.',
-            'Prop phải tuần tự hoá được; một <code>Map</code>/<code>Set</code> (có phương thức) không phải dữ liệu thuần nên không vượt được. Mảng/chuỗi thuần tuần tự hoá tốt, và Server Action được Next xử lý riêng nên cũng truyền được.',
+            'Props must be serializable; an instance of your own class (<code>new Cart()</code>) carries behaviour, not just data, so the build fails with "Only plain objects, and a few built-ins, can be passed". Those built-ins do cross: <code>Date</code>, <code>Map</code>, <code>Set</code>, <code>BigInt</code>. Arrays and strings serialize fine, and a Server Action is sent as a reference.',
+            'Prop phải tuần tự hoá được; một thể hiện của class tự viết (<code>new Cart()</code>) mang hành vi chứ không chỉ dữ liệu, nên build lỗi "Only plain objects, and a few built-ins, can be passed". Các kiểu có sẵn thì qua được: <code>Date</code>, <code>Map</code>, <code>Set</code>, <code>BigInt</code>. Mảng và chuỗi tuần tự hoá tốt, còn Server Action được gửi dưới dạng tham chiếu.',
           ),
         }),
         mcq({
@@ -411,7 +411,7 @@ export default {
             B('The parent is forced to become a Client Component too', 'Cha cũng bị buộc thành Client Component'),
             B('The leaf can no longer receive props from the parent', 'Lá không còn nhận được prop từ cha'),
             B('The whole page loses its Server Component benefits', 'Cả trang mất lợi ích của Server Component'),
-            B('Only the leaf ships JS; the rest stays server-rendered', 'Chỉ lá gửi JS; phần còn lại vẫn render trên server'),
+            B('Only the leaf ships JavaScript', 'Chỉ lá gửi JavaScript'),
           ],
           correct: 3,
           explanation: EX(
@@ -460,7 +460,7 @@ export default {
             'Một trang cần tĩnh và nhanh nên tránh…',
           ),
           options: [
-            B('cookies(), headers(), and reading searchParams', 'cookies(), headers(), và đọc searchParams'),
+            B('Request APIs like cookies()', 'API riêng-request như cookies()'),
             B('Setting metadata for SEO', 'Đặt metadata cho SEO'),
             B('Importing Server Components', 'Import các Server Component'),
             B('Using generateStaticParams', 'Dùng generateStaticParams'),
@@ -502,8 +502,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Middleware runs on the edge before the route, so it can check a session and redirect for the whole section before any protected content renders. Client effects flash the UI; <code>error.tsx</code> is for errors; <code>getServerSideProps</code> is Pages Router.',
-            'Middleware chạy ở biên trước route, nên có thể kiểm phiên và chuyển hướng cho cả mảng trước khi nội dung được bảo vệ render. Effect client làm nháy UI; <code>error.tsx</code> dành cho lỗi; <code>getServerSideProps</code> là Pages Router.',
+            'Middleware runs before the route, so it can check a session and redirect for the whole section before any protected content renders. Client effects flash the UI; <code>error.tsx</code> is for errors; <code>getServerSideProps</code> is Pages Router.',
+            'Middleware chạy trước route, nên có thể kiểm phiên và chuyển hướng cho cả mảng trước khi nội dung được bảo vệ render. Effect client làm nháy UI; <code>error.tsx</code> dành cho lỗi; <code>getServerSideProps</code> là Pages Router.',
           ),
         }),
         // Ch12
@@ -530,7 +530,7 @@ export default {
             'Vì sao render lại các Server Component bị ảnh hưởng bằng <code>revalidatePath</code> thay vì tải lại phía client sau một thay đổi?',
           ),
           options: [
-            B('It refreshes server data without extra client fetch code', 'Nó làm tươi dữ liệu server mà không cần thêm mã fetch client'),
+            B('It refreshes server data with no client fetch', 'Nó làm tươi dữ liệu server, khỏi fetch ở client'),
             B('Client refetching is impossible after a Server Action', 'Tải lại phía client là không thể sau một Server Action'),
             B('It converts the page into a Client Component', 'Nó biến trang thành một Client Component'),
             B('It clears the browser cache and localStorage', 'Nó xoá cache trình duyệt và localStorage'),
@@ -566,7 +566,7 @@ export default {
           ),
           options: [
             B('An if statement inside the className attribute', 'Một câu lệnh if bên trong thuộc tính className'),
-            B('A helper like clsx/cn building the class string', 'Một helper như clsx/cn dựng chuỗi class'),
+            B('A helper like clsx building the string', 'Một helper như clsx dựng chuỗi'),
             B('Mutating element.className after render', 'Sửa element.className sau khi render'),
             B('A separate stylesheet per boolean state', 'Một stylesheet riêng cho mỗi trạng thái boolean'),
           ],
@@ -584,7 +584,7 @@ export default {
           options: [
             B('It applied only inside the print stylesheet', 'Nó chỉ áp trong stylesheet lúc in'),
             B('It disabled all CSS variables on the page', 'Nó tắt mọi biến CSS trên trang'),
-            B('It force-enabled every Tailwind dark: utility globally', 'Nó bật cưỡng bức mọi tiện ích dark: của Tailwind toàn cục'),
+            B('It force-enabled all dark: utilities', 'Nó bật cưỡng bức mọi tiện ích dark:'),
             B('The class dark is invalid HTML and was ignored', 'Class dark là HTML không hợp lệ và bị bỏ qua'),
           ],
           correct: 2,
@@ -600,7 +600,7 @@ export default {
             'React Context không hợp với một giá trị mà…',
           ),
           options: [
-            B('Changes many times per second (all consumers re-render)', 'Đổi nhiều lần mỗi giây (mọi consumer render lại)'),
+            B('Changes many times per second', 'Đổi nhiều lần mỗi giây'),
             B('Is read by components deep in the tree', 'Được đọc bởi component sâu trong cây'),
             B('Rarely changes, like the current theme', 'Hiếm đổi, như theme hiện tại'),
             B('Represents the signed-in user', 'Đại diện người dùng đã đăng nhập'),
@@ -617,7 +617,7 @@ export default {
             'Một store đã lưu hiện mặc định trước giá trị đã lưu khi tải lại vì…',
           ),
           options: [
-            B('localStorage rehydrates on the client after the first render', 'localStorage nạp lại ở client sau lần render đầu'),
+            B('localStorage is read after the first render', 'localStorage được đọc sau lần render đầu'),
             B('The server pre-reads localStorage incorrectly', 'Server đọc trước localStorage sai cách'),
             B('The store deletes its data on unload', 'Store xoá dữ liệu khi rời trang'),
             B('Zustand cannot persist to localStorage at all', 'Zustand hoàn toàn không lưu được vào localStorage'),
@@ -637,13 +637,13 @@ export default {
           options: [
             B('A useCookie() hook in the Server Component', 'Một hook useCookie() trong Server Component'),
             B('document.cookie split on semicolons', 'document.cookie tách theo dấu chấm phẩy'),
-            B('cookies().get("session") from next/headers', 'cookies().get("session") từ next/headers'),
+            B('(await cookies()).get("session")', '(await cookies()).get("session")'),
             B('localStorage.getItem("session")', 'localStorage.getItem("session")'),
           ],
           correct: 2,
           explanation: EX(
-            'On the server there is no <code>document</code> or <code>localStorage</code>; use <code>cookies()</code> from <code>next/headers</code>. Reading a cookie makes the route dynamic. Hooks like <code>useCookie</code> are client-only.',
-            'Trên server không có <code>document</code> hay <code>localStorage</code>; hãy dùng <code>cookies()</code> từ <code>next/headers</code>. Đọc một cookie làm route trở nên động. Các hook như <code>useCookie</code> chỉ ở client.',
+            'On the server there is no <code>document</code> or <code>localStorage</code>; use <code>cookies()</code> from <code>next/headers</code> (from Next.js 15 it returns a Promise, so <code>await</code> it). Reading a cookie makes the route dynamic. Hooks like <code>useCookie</code> are client-only.',
+            'Trên server không có <code>document</code> hay <code>localStorage</code>; hãy dùng <code>cookies()</code> từ <code>next/headers</code> (từ Next.js 15 nó trả về Promise nên phải <code>await</code>). Đọc một cookie làm route trở nên động. Các hook như <code>useCookie</code> chỉ ở client.',
           ),
         }),
         mcq({
@@ -655,7 +655,7 @@ export default {
             B('The cookie being deleted by the browser early', 'Cookie bị trình duyệt xoá sớm'),
             B('The token stored in localStorage being cleared', 'Token lưu trong localStorage bị xoá'),
             B('A server clock drift of exactly 24 hours', 'Đồng hồ server lệch đúng 24 giờ'),
-            B('A 24h JWT under a 7-day cookie with no working refresh', 'Một JWT 24 giờ dưới cookie 7 ngày không có refresh hoạt động'),
+            B('A 24h JWT with no working refresh', 'JWT 24 giờ không có refresh chạy'),
           ],
           correct: 3,
           explanation: EX(
@@ -672,7 +672,7 @@ export default {
             B('The route is public and perfectly healthy', 'Route công khai và hoàn toàn khoẻ mạnh'),
             B('The database behind the route is unreachable', 'Cơ sở dữ liệu sau route không truy cập được'),
             B('The route is mounted but needs authentication', 'Route đã mount nhưng cần xác thực'),
-            B('The route is not mounted — likely a stale/partial build', 'Route chưa được mount — nhiều khả năng build cũ/dở'),
+            B('The route is not mounted — a stale build', 'Route chưa mount — build cũ hoặc dở'),
           ],
           correct: 3,
           explanation: EX(
@@ -724,7 +724,7 @@ export default {
           options: [
             B('CSR so the client renders everything', 'CSR để client render mọi thứ'),
             B('A dynamic route reading cookies each visit', 'Một route động đọc cookie mỗi lần vào'),
-            B('SSG (optionally ISR), for cached fast loads', 'SSG (tuỳ chọn ISR), cho tải nhanh bằng cache'),
+            B('SSG (optionally ISR), cached', 'SSG (tuỳ chọn ISR), có cache'),
             B('SSR on every request for freshness', 'SSR ở mọi request cho tươi'),
           ],
           correct: 2,
@@ -739,7 +739,7 @@ export default {
             'Cách của App Router để đặt tiêu đề trang phụ thuộc dữ liệu là…',
           ),
           options: [
-            B('An async generateMetadata that fetches and returns it', 'Một generateMetadata async tải và trả về nó'),
+            B('An async generateMetadata', 'Một generateMetadata async'),
             B('document.title assigned inside a useEffect', 'document.title gán trong một useEffect'),
             B('A &lt;title&gt; element in the component JSX', 'Một phần tử &lt;title&gt; trong JSX component'),
             B('A title field in next.config.js', 'Một trường title trong next.config.js'),
@@ -793,7 +793,7 @@ export default {
           ),
           options: [
             B('The order hooks are declared in the file', 'Thứ tự các hook được khai báo trong file'),
-            B('Visible output and accessible roles, like a user', 'Kết quả hiển thị và vai trò accessible, như người dùng'),
+            B('Visible output and accessible roles', 'Kết quả hiển thị và vai trò'),
             B('Internal state and private variables', 'State nội bộ và biến riêng tư'),
             B('Exact class names and DOM structure', 'Đúng tên class và cấu trúc DOM'),
           ],
@@ -809,7 +809,7 @@ export default {
             'Vì sao thêm <code>typecheck:seed</code> và một lần chạy seed thật vào bộ kiểm trước khi push?',
           ),
           options: [
-            B('tsc excludes prisma/**, so seed breakage is invisible to it', 'tsc loại trừ prisma/**, nên hỏng seed vô hình với nó'),
+            B('tsc excludes prisma/**, so it misses this', 'tsc loại trừ prisma/**, nên bỏ sót'),
             B('TypeScript cannot check any Prisma code ever', 'TypeScript không bao giờ kiểm được mã Prisma'),
             B('Seeds always contain runtime-only syntax errors', 'Seed luôn chứa lỗi cú pháp chỉ lộ lúc chạy'),
             B('The seed must run before every single git push', 'Seed phải chạy trước từng lần git push'),
@@ -830,7 +830,7 @@ export default {
             B('Immediately in the browser without any restart', 'Ngay lập tức trong trình duyệt không cần restart'),
             B('Never, until the database is migrated', 'Không bao giờ, cho tới khi migrate cơ sở dữ liệu'),
             B('Only after a full client bundle rebuild', 'Chỉ sau khi build lại toàn bộ bundle client'),
-            B('After the container reloads it (no client rebuild needed)', 'Sau khi container nạp lại nó (không cần build lại client)'),
+            B('After the container reloads it', 'Sau khi container nạp lại nó'),
           ],
           correct: 3,
           explanation: EX(
@@ -844,7 +844,7 @@ export default {
             'Sau khi đổi một file trong <code>frontend/public/**</code> ở dev, một tài nguyên 404 mà không có lỗi. Cách sửa là…',
           ),
           options: [
-            B('Restart the Next dev server (it fixes the file list at startup)', 'Khởi động lại server dev Next (nó chốt danh sách file lúc khởi động)'),
+            B('Restart the Next dev server', 'Khởi động lại server dev Next'),
             B('Rebuild the production Docker image', 'Dựng lại image Docker production'),
             B('Clear the browser cache and hard reload', 'Xoá cache trình duyệt và tải lại cứng'),
             B('Wait for the CDN cache TTL to expire', 'Chờ TTL cache CDN hết hạn'),
@@ -861,7 +861,7 @@ export default {
             'Vì sao <code>bash deploy.sh --no-build</code> nguy hiểm sau khi đổi mã?',
           ),
           options: [
-            B('It only rsyncs and skips rebuild, so the old image keeps running', 'Nó chỉ rsync và bỏ build, nên image cũ vẫn chạy'),
+            B('It skips the build; the old image runs on', 'Nó bỏ build, image cũ vẫn chạy'),
             B('It always force-pushes to the main branch', 'Nó luôn force-push lên nhánh main'),
             B('It disables the CDN for the whole site', 'Nó tắt CDN cho cả site'),
             B('It deletes the production database on the VPS', 'Nó xoá cơ sở dữ liệu production trên VPS'),
@@ -899,7 +899,7 @@ export default {
             B('The smoke-test seeds the database for that router', 'Smoke-test seed cơ sở dữ liệu cho router đó'),
             B('It automatically generates tests for the router', 'Nó tự sinh test cho router đó'),
             B('Every route must be listed or the app will not start', 'Mọi route phải được liệt kê nếu không ứng dụng không chạy'),
-            B('The smoke-test fails the deploy on 404, catching a stale build', 'Smoke-test làm deploy thất bại khi gặp 404, bắt được build cũ'),
+            B('The smoke-test fails the deploy on a 404', 'Smoke-test làm deploy hỏng khi gặp 404'),
           ],
           correct: 3,
           explanation: EX(

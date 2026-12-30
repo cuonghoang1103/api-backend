@@ -325,7 +325,7 @@ redis-cli HEXISTS cfg nothing</code></pre>
 <pre><code class="language-python">redis-cli DEL h1 h2 h3 &gt;/dev/null
 redis-cli HSET h1 a 1 b 2 c 3 &gt;/dev/null
 python3 -c "
-for i in range(200): print(f'HSET h2 f{i} {i}')
+for i in range(600): print(f'HSET h2 f{i} {i}')
 " | redis-cli --pipe &gt;/dev/null
 redis-cli HSET h3 big "$(python3 -c 'print("x"*100)')" &gt;/dev/null
 for k in h1 h2 h3; do
@@ -333,17 +333,17 @@ for k in h1 h2 h3; do
 done
 redis-cli CONFIG GET hash-max-listpack-entries
 redis-cli CONFIG GET hash-max-listpack-value</code></pre>
-<div class="out">h1   listpack   96
-h2   hashtable  15408
-h3   hashtable  200
+<div class="out">h1   listpack   64
+h2   hashtable  41880
+h3   hashtable  272
 1) "hash-max-listpack-entries"
-2) "128"
+2) "512"
 1) "hash-max-listpack-value"
 2) "64"</div>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-lname">listpack — the small case</span><span class="lz-lnote">One flat, contiguous block: field, value, field, value, with length prefixes. No pointers, no hash table, no per-field allocation. Lookups scan linearly, which on 128 entries inside one cache-friendly block is fast. Memory is roughly <strong>the size of your data plus a few bytes per entry</strong>.</span></div>
-  <div class="lz-layer"><span class="lz-lname">hashtable — the general case</span><span class="lz-lnote">A real dict: buckets, a <code>dictEntry</code> per field, an <code>robj</code> per value, an SDS header per string. True O(1) lookups, and roughly <strong>60–100 bytes of overhead per field</strong> before your data. That is why h3 above, holding one 100-byte value, costs 200 bytes.</span></div>
-  <div class="lz-layer"><span class="lz-lname">Either threshold flips it</span><span class="lz-lnote">More than <code>hash-max-listpack-entries</code> fields (128), <em>or</em> any single field name or value longer than <code>hash-max-listpack-value</code> (64 bytes). h3 has one field and still converted, because its value is 100 bytes. And like sets and sorted sets, the conversion is one-way: deleting fields back down does not convert it back.</span></div>
+  <div class="lz-layer"><span class="lz-lname">listpack — the small case</span><span class="lz-lnote">One flat, contiguous block: field, value, field, value, with length prefixes. No pointers, no hash table, no per-field allocation. Lookups scan linearly, which on a few hundred short entries inside one cache-friendly block is fast. Memory is roughly <strong>the size of your data plus a few bytes per entry</strong>.</span></div>
+  <div class="lz-layer"><span class="lz-lname">hashtable — the general case</span><span class="lz-lnote">A real dict: buckets, a <code>dictEntry</code> per field, an <code>robj</code> per value, an SDS header per string. True O(1) lookups, and roughly <strong>60–100 bytes of overhead per field</strong> before your data. That is why h3 above, holding one 100-byte value, costs 272 bytes (Redis 8.2.2 on macOS; byte counts shift a little between builds, the encodings do not).</span></div>
+  <div class="lz-layer"><span class="lz-lname">Either threshold flips it</span><span class="lz-lnote">More than <code>hash-max-listpack-entries</code> fields (512 by default, measured on 7.4 and 8.2 — but it is configurable, so read it on your own server), <em>or</em> any single field name or value longer than <code>hash-max-listpack-value</code> (64 bytes). h3 has one field and still converted, because its value is 100 bytes. And like sets and sorted sets, the conversion is one-way: deleting fields back down does not convert it back.</span></div>
 </div>
 
 <h3>The measurement that changes how you model things</h3>
@@ -375,10 +375,10 @@ const fieldFor = (id) =&gt; String(id % BUCKET);
 await redis.hSet(keyFor(id), fieldFor(id), value);
 const v = await redis.hGet(keyFor(id), fieldFor(id));
 
-<span class="tok-comment">// Pick BUCKET so it stays under hash-max-listpack-entries (128).</span>
-<span class="tok-comment">// 100 leaves headroom; 128 exactly is one bad assumption away from 60x memory.</span></code></pre>
+<span class="tok-comment">// Pick BUCKET so it stays under hash-max-listpack-entries (512 by default).</span>
+<span class="tok-comment">// 100 leaves headroom and stays safe on a server configured with 128.</span></code></pre>
 <div class="kv-grid">
-  <div class="kv"><span class="k">The bucket must stay under the threshold</span><span class="v">One field over 128 and that bucket becomes a hashtable, silently, and its memory jumps ~5×. Choose 100, not 128, and never let the bucket size be derived from something that can grow.</span></div>
+  <div class="kv"><span class="k">The bucket must stay under the threshold</span><span class="v">One field over the limit and that bucket becomes a hashtable, silently: measured on Redis 8.2.2, 512 fields took 5,152 bytes and 513 took 37,008, about 7×. Choose 100, not 512, and never let the bucket size be derived from something that can grow.</span></div>
   <div class="kv"><span class="k">Values must stay under 64 bytes too</span><span class="v">The value threshold is the one people forget. A bucket of 100 short IDs is a listpack; add one field holding a 200-character URL and the whole bucket converts. If your values are long, this trick does not apply.</span></div>
   <div class="kv"><span class="k">Lookups become O(bucket), not O(1)</span><span class="v">A linear scan of 100 entries in one contiguous block. Measurably slower than a hash lookup, and still microseconds — the trade is almost always worth it, but it is a trade.</span></div>
   <div class="kv"><span class="k">You lose per-object TTL — mostly</span><span class="v">Until Redis 7.4 a field could not expire on its own; the whole bucket expired together. <code>HEXPIRE</code> changed that, and Lesson 5.4 is entirely about it.</span></div>
@@ -415,7 +415,7 @@ mem_fragmentation_ratio:1.53</div>
   <div class="kv"><span class="k"><code>mem_fragmentation_ratio</code> above 1.5</span><span class="v">RSS well above <code>used_memory</code> means the allocator is holding memory Redis is not using. Often normal after a big delete; persistent high values are what <code>activedefrag</code> exists for (Chapter 9).</span></div>
   <div class="kv"><span class="k">Overhead you cannot see per-key</span><span class="v"><code>INFO memory</code> also reports <code>used_memory_overhead</code> — replication buffers, client output buffers, the keyspace dict itself. On an instance with millions of tiny keys, this is often the biggest line.</span></div>
 </div>
-<div class="pitfall"><strong>Pitfall:</strong> "fixing" the memory problem by raising <code>hash-max-listpack-entries</code> to 10,000. It works, briefly, and then a lookup that used to be a hash probe becomes a linear scan of ten thousand entries in a single-threaded server — and now every <code>HGET</code> is an O(10,000) operation that blocks everyone (Lesson 1.1). Redis picked 128 because that is roughly where the linear scan stops being cheaper than the pointer chase, and the number is not arbitrary. Raising it to 256 or 512 with short values is defensible and occasionally useful; raising it into the thousands trades a memory problem you can see for a latency problem you cannot. The right fix is almost always the opposite direction: fewer, better-shaped keys — bucketing (above), shorter field names, and integer values where possible, since Redis shares integer objects 0–9999 (Lesson 3.1).</div>
+<div class="pitfall"><strong>Pitfall:</strong> "fixing" the memory problem by raising <code>hash-max-listpack-entries</code> to 10,000. It works, briefly, and then a lookup that used to be a hash probe becomes a linear scan of ten thousand entries in a single-threaded server — and now every <code>HGET</code> is an O(10,000) operation that blocks everyone (Lesson 1.1). The default of 512 is a compromise between the memory saved and the length of that scan. Doubling it with short values is defensible and occasionally useful; raising it into the many thousands trades a memory problem you can see for a latency problem you cannot. The right fix is almost always the opposite direction: fewer, better-shaped keys — bucketing (above), shorter field names, and integer values where possible, since Redis shares integer objects 0–9999 (Lesson 3.1).</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/" target="_blank" rel="noopener">
   <span class="lc-ico">🧮</span>
@@ -430,21 +430,21 @@ mem_fragmentation_ratio:1.53</div>
   <span class="lc-body"><span class="lc-title">Practice: shrink an instance</span><span class="lc-sub">Graded exercises: measure a million keys two ways, implement the bucketing helpers, find the one value length that silently converts a bucket, and read a <code>--memkeys</code> report to name the real culprit.</span></span>
 </a>
 
-<p class="note-ct"><strong>Three things to remember.</strong> A hash is a listpack until it has more than 128 fields <em>or</em> any field/value longer than 64 bytes, and after that it is a hashtable costing 60–100 bytes per field forever — the conversion never reverses. Bucketing many small objects into fewer hashes cut a real million-object dataset from 89 MB to 26 MB, because you stop paying top-level key overhead a million times. And measure before you optimise: <code>--memkeys</code> ranks by actual memory, <code>MEMORY USAGE</code> is sampled unless you say <code>SAMPLES 0</code>, and raising the listpack thresholds to force the win converts a visible memory problem into an invisible latency one.</p>
+<p class="note-ct"><strong>Three things to remember.</strong> A hash is a listpack until it has more than 512 fields (the default) <em>or</em> any field/value longer than 64 bytes, and after that it is a hashtable costing 60–100 bytes per field forever — the conversion never reverses. Bucketing many small objects into fewer hashes cut a real million-object dataset from 89 MB to 26 MB, because you stop paying top-level key overhead a million times. And measure before you optimise: <code>--memkeys</code> ranks by actual memory, <code>MEMORY USAGE</code> is sampled unless you say <code>SAMPLES 0</code>, and raising the listpack thresholds to force the win converts a visible memory problem into an invisible latency one.</p>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">listpack</span><span class="v">The compact encoding for a small hash: one contiguous block, roughly data size plus a few bytes per entry.</span></div>
   <div class="kv"><span class="k">hashtable</span><span class="v">The general encoding: true O(1) lookups but 60–100 bytes of overhead per field, and the conversion is one-way.</span></div>
-  <div class="kv"><span class="k">hash-max-listpack-entries</span><span class="v">The field-count threshold (128) above which a hash flips from listpack to hashtable.</span></div>
+  <div class="kv"><span class="k">hash-max-listpack-entries</span><span class="v">The field-count threshold (512 by default) above which a hash flips from listpack to hashtable.</span></div>
   <div class="kv"><span class="k">hash-max-listpack-value</span><span class="v">The value-length threshold (64 bytes); one long field or value flips the whole hash.</span></div>
   <div class="kv"><span class="k">Bucketing</span><span class="v">Grouping many small objects into fewer hashes so you pay top-level key overhead once per bucket (the Instagram trick).</span></div>
   <div class="kv"><span class="k">MEMORY USAGE</span><span class="v">Reports a key's byte cost; sampled by default, exact only with SAMPLES 0.</span></div>
 </div>
 <h3>📌 Summary</h3>
 <ul>
-<li>A hash is a listpack until it has more than 128 fields or any field/value over 64 bytes, then it becomes a hashtable costing 60–100 bytes per field forever — the conversion never reverses.</li>
+<li>A hash is a listpack until it has more than 512 fields (the default) or any field/value over 64 bytes, then it becomes a hashtable costing 60–100 bytes per field forever — the conversion never reverses.</li>
 <li>Bucketing a million objects into 10,000 hashes cut memory from 89 MB to 26 MB by paying top-level key overhead once per bucket, not once per object.</li>
-<li>Keep a bucket under 128 entries and its values under 64 bytes, or it silently converts to a hashtable and its memory jumps about 5×.</li>
+<li>Keep a bucket well under 512 entries (100 is a good choice) and its values under 64 bytes, or it silently converts to a hashtable and its memory jumps about 7×.</li>
 <li>Measure first: --memkeys ranks by real memory, MEMORY USAGE is sampled unless you say SAMPLES 0, and raising the thresholds trades a visible memory problem for an invisible latency one.</li>
 </ul>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
@@ -462,7 +462,7 @@ mem_fragmentation_ratio:1.53</div>
 <pre><code class="language-python">redis-cli DEL h1 h2 h3 &gt;/dev/null
 redis-cli HSET h1 a 1 b 2 c 3 &gt;/dev/null
 python3 -c "
-for i in range(200): print(f'HSET h2 f{i} {i}')
+for i in range(600): print(f'HSET h2 f{i} {i}')
 " | redis-cli --pipe &gt;/dev/null
 redis-cli HSET h3 big "$(python3 -c 'print("x"*100)')" &gt;/dev/null
 for k in h1 h2 h3; do
@@ -470,17 +470,17 @@ for k in h1 h2 h3; do
 done
 redis-cli CONFIG GET hash-max-listpack-entries
 redis-cli CONFIG GET hash-max-listpack-value</code></pre>
-<div class="out">h1   listpack   96
-h2   hashtable  15408
-h3   hashtable  200
+<div class="out">h1   listpack   64
+h2   hashtable  41880
+h3   hashtable  272
 1) "hash-max-listpack-entries"
-2) "128"
+2) "512"
 1) "hash-max-listpack-value"
 2) "64"</div>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-lname">listpack — trường hợp nhỏ</span><span class="lz-lnote">Một khối phẳng, liền mạch: trường, giá trị, trường, giá trị, kèm tiền tố độ dài. Không con trỏ, không bảng băm, không cấp phát riêng cho từng trường. Tra cứu là quét tuyến tính, mà trên 128 mục nằm gọn trong một khối thân thiện với cache thì nhanh. Bộ nhớ xấp xỉ <strong>bằng kích thước dữ liệu của bạn cộng vài byte mỗi mục</strong>.</span></div>
-  <div class="lz-layer"><span class="lz-lname">hashtable — trường hợp tổng quát</span><span class="lz-lnote">Một cái dict thật: các gáo, một <code>dictEntry</code> cho mỗi trường, một <code>robj</code> cho mỗi giá trị, một phần đầu SDS cho mỗi chuỗi. Tra cứu O(1) thật, và tốn khoảng <strong>60–100 byte chi phí phụ mỗi trường</strong> trước khi tính dữ liệu. Đó là vì sao h3 ở trên, chỉ giữ một giá trị 100 byte, lại tốn 200 byte.</span></div>
-  <div class="lz-layer"><span class="lz-lname">Chỉ cần một trong hai ngưỡng là lật</span><span class="lz-lnote">Nhiều hơn <code>hash-max-listpack-entries</code> trường (128), <em>hoặc</em> có bất kỳ tên trường hay giá trị nào dài hơn <code>hash-max-listpack-value</code> (64 byte). h3 chỉ có một trường mà vẫn chuyển kiểu, vì giá trị của nó dài 100 byte. Và giống set với sorted set, việc chuyển kiểu là một chiều: xoá bớt trường không làm nó quay lại.</span></div>
+  <div class="lz-layer"><span class="lz-lname">listpack — trường hợp nhỏ</span><span class="lz-lnote">Một khối phẳng, liền mạch: trường, giá trị, trường, giá trị, kèm tiền tố độ dài. Không con trỏ, không bảng băm, không cấp phát riêng cho từng trường. Tra cứu là quét tuyến tính, mà trên vài trăm mục ngắn nằm gọn trong một khối thân thiện với cache thì nhanh. Bộ nhớ xấp xỉ <strong>bằng kích thước dữ liệu của bạn cộng vài byte mỗi mục</strong>.</span></div>
+  <div class="lz-layer"><span class="lz-lname">hashtable — trường hợp tổng quát</span><span class="lz-lnote">Một cái dict thật: các gáo, một <code>dictEntry</code> cho mỗi trường, một <code>robj</code> cho mỗi giá trị, một phần đầu SDS cho mỗi chuỗi. Tra cứu O(1) thật, và tốn khoảng <strong>60–100 byte chi phí phụ mỗi trường</strong> trước khi tính dữ liệu. Đó là vì sao h3 ở trên, chỉ giữ một giá trị 100 byte, lại tốn 272 byte (đo trên Redis 8.2.2, macOS; số byte xê dịch chút ít giữa các bản dựng, còn kiểu mã hoá thì không).</span></div>
+  <div class="lz-layer"><span class="lz-lname">Chỉ cần một trong hai ngưỡng là lật</span><span class="lz-lnote">Nhiều hơn <code>hash-max-listpack-entries</code> trường (mặc định 512, đo trên bản 7.4 và 8.2 — nhưng nó cấu hình được, nên hãy đọc trên chính máy chủ của bạn), <em>hoặc</em> có bất kỳ tên trường hay giá trị nào dài hơn <code>hash-max-listpack-value</code> (64 byte). h3 chỉ có một trường mà vẫn chuyển kiểu, vì giá trị của nó dài 100 byte. Và giống set với sorted set, việc chuyển kiểu là một chiều: xoá bớt trường không làm nó quay lại.</span></div>
 </div>
 
 <h3>Phép đo làm thay đổi cách bạn mô hình hoá mọi thứ</h3>
@@ -512,10 +512,10 @@ const fieldFor = (id) =&gt; String(id % BUCKET);
 await redis.hSet(keyFor(id), fieldFor(id), value);
 const v = await redis.hGet(keyFor(id), fieldFor(id));
 
-<span class="tok-comment">// Chọn BUCKET sao cho nó luôn dưới hash-max-listpack-entries (128).</span>
-<span class="tok-comment">// 100 còn chừa chỗ; đúng 128 thì chỉ cách một giả định sai là gấp 60 lần bộ nhớ.</span></code></pre>
+<span class="tok-comment">// Chọn BUCKET sao cho nó luôn dưới hash-max-listpack-entries (mặc định 512).</span>
+<span class="tok-comment">// 100 còn chừa chỗ, và vẫn an toàn trên máy chủ bị cấu hình ngưỡng 128.</span></code></pre>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Gáo phải luôn nằm dưới ngưỡng</span><span class="v">Dư một trường quá 128 là cái gáo đó thành hashtable, âm thầm, và bộ nhớ của nó nhảy lên ~5 lần. Hãy chọn 100 chứ đừng chọn 128, và đừng bao giờ để kích thước gáo được suy ra từ thứ có thể lớn lên.</span></div>
+  <div class="kv"><span class="k">Gáo phải luôn nằm dưới ngưỡng</span><span class="v">Dư một trường quá ngưỡng là cái gáo đó thành hashtable, âm thầm: đo trên Redis 8.2.2, 512 trường tốn 5.152 byte còn 513 trường tốn 37.008, khoảng 7 lần. Hãy chọn 100 chứ đừng chọn 512, và đừng bao giờ để kích thước gáo được suy ra từ thứ có thể lớn lên.</span></div>
   <div class="kv"><span class="k">Giá trị cũng phải dưới 64 byte</span><span class="v">Ngưỡng giá trị mới là cái người ta hay quên. Một gáo 100 mã ngắn là listpack; thêm một trường giữ một URL 200 ký tự là cả cái gáo chuyển kiểu. Nếu giá trị của bạn dài thì mẹo này không áp dụng được.</span></div>
   <div class="kv"><span class="k">Tra cứu thành O(kích thước gáo), không còn O(1)</span><span class="v">Một lượt quét tuyến tính 100 mục trong một khối liền mạch. Chậm hơn một phép tra bảng băm ở mức đo được, và vẫn ở cỡ micro giây — cuộc đổi chác này gần như luôn đáng, nhưng nó là một cuộc đổi chác.</span></div>
   <div class="kv"><span class="k">Bạn mất TTL theo từng đối tượng — phần lớn là vậy</span><span class="v">Cho tới bản Redis 7.4 thì một trường không thể tự hết hạn; cả cái gáo hết hạn cùng nhau. <code>HEXPIRE</code> đã thay đổi điều đó, và Bài 5.4 dành trọn cho nó.</span></div>
@@ -552,7 +552,7 @@ mem_fragmentation_ratio:1.53</div>
   <div class="kv"><span class="k"><code>mem_fragmentation_ratio</code> trên 1,5</span><span class="v">RSS cao hơn hẳn <code>used_memory</code> nghĩa là bộ cấp phát đang ôm phần bộ nhớ mà Redis không dùng. Thường là bình thường sau một lượt xoá lớn; giá trị cao dai dẳng chính là thứ mà <code>activedefrag</code> sinh ra để trị (Chương 9).</span></div>
   <div class="kv"><span class="k">Chi phí phụ bạn không thấy được theo từng khoá</span><span class="v"><code>INFO memory</code> còn báo <code>used_memory_overhead</code> — bộ đệm nhân bản, bộ đệm đầu ra của khách, và chính cái dict không gian khoá. Trên một máy có hàng triệu khoá tí hon thì đây thường là dòng lớn nhất.</span></div>
 </div>
-<div class="pitfall"><strong>Cái bẫy:</strong> "chữa" vấn đề bộ nhớ bằng cách nâng <code>hash-max-listpack-entries</code> lên 10.000. Nó chạy được, trong chốc lát, rồi một phép tra cứu vốn là một lần dò bảng băm trở thành một lượt quét tuyến tính mười nghìn mục trên một máy chủ đơn luồng — và giờ mỗi lệnh <code>HGET</code> là một phép O(10.000) chặn tất cả mọi người (Bài 1.1). Redis chọn 128 vì đó xấp xỉ chỗ mà lượt quét tuyến tính hết rẻ hơn việc đuổi theo con trỏ, và con số đó không phải tuỳ tiện. Nâng lên 256 hay 512 với giá trị ngắn thì bảo vệ được và đôi khi có ích; nâng lên hàng nghìn là đổi một vấn đề bộ nhớ bạn nhìn thấy lấy một vấn đề độ trễ bạn không nhìn thấy. Cách chữa đúng gần như luôn theo hướng ngược lại: ít khoá hơn và khoá có hình dáng tốt hơn — chia gáo (ở trên), tên trường ngắn hơn, và giá trị dạng số nguyên khi có thể, vì Redis dùng chung đối tượng số nguyên 0–9999 (Bài 3.1).</div>
+<div class="pitfall"><strong>Cái bẫy:</strong> "chữa" vấn đề bộ nhớ bằng cách nâng <code>hash-max-listpack-entries</code> lên 10.000. Nó chạy được, trong chốc lát, rồi một phép tra cứu vốn là một lần dò bảng băm trở thành một lượt quét tuyến tính mười nghìn mục trên một máy chủ đơn luồng — và giờ mỗi lệnh <code>HGET</code> là một phép O(10.000) chặn tất cả mọi người (Bài 1.1). Mặc định 512 là chỗ dung hoà giữa bộ nhớ tiết kiệm được và độ dài lượt quét ấy. Nâng gấp đôi với giá trị ngắn thì bảo vệ được và đôi khi có ích; nâng lên nhiều nghìn là đổi một vấn đề bộ nhớ bạn nhìn thấy lấy một vấn đề độ trễ bạn không nhìn thấy. Cách chữa đúng gần như luôn theo hướng ngược lại: ít khoá hơn và khoá có hình dáng tốt hơn — chia gáo (ở trên), tên trường ngắn hơn, và giá trị dạng số nguyên khi có thể, vì Redis dùng chung đối tượng số nguyên 0–9999 (Bài 3.1).</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/" target="_blank" rel="noopener">
   <span class="lc-ico">🧮</span>
@@ -567,21 +567,21 @@ mem_fragmentation_ratio:1.53</div>
   <span class="lc-body"><span class="lc-title">Thực hành: làm nhỏ một máy Redis</span><span class="lc-sub">Bài chấm điểm: đo một triệu khoá theo hai cách, cài đặt cặp hàm chia gáo, tìm ra đúng một độ dài giá trị âm thầm chuyển kiểu cả gáo, và đọc một báo cáo <code>--memkeys</code> để chỉ đúng thủ phạm thật.</span></span>
 </a>
 
-<p class="note-ct"><strong>Ba điều cần nhớ.</strong> Một hash là listpack cho tới khi nó có hơn 128 trường <em>hoặc</em> có trường/giá trị nào dài hơn 64 byte, sau đó nó là hashtable tốn 60–100 byte mỗi trường mãi mãi — việc chuyển kiểu không bao giờ đảo ngược. Gom nhiều đối tượng nhỏ vào ít hash hơn đã cắt một tập dữ liệu một triệu đối tượng thật từ 89 MB xuống 26 MB, vì bạn thôi trả chi phí khoá cấp cao nhất một triệu lần. Và hãy đo trước khi tối ưu: <code>--memkeys</code> xếp hạng theo bộ nhớ thật, <code>MEMORY USAGE</code> là lấy mẫu trừ khi bạn nói <code>SAMPLES 0</code>, và nâng ngưỡng listpack lên để ép lấy phần thắng chỉ biến một vấn đề bộ nhớ nhìn thấy được thành một vấn đề độ trễ vô hình.</p>
+<p class="note-ct"><strong>Ba điều cần nhớ.</strong> Một hash là listpack cho tới khi nó có hơn 512 trường (mặc định) <em>hoặc</em> có trường/giá trị nào dài hơn 64 byte, sau đó nó là hashtable tốn 60–100 byte mỗi trường mãi mãi — việc chuyển kiểu không bao giờ đảo ngược. Gom nhiều đối tượng nhỏ vào ít hash hơn đã cắt một tập dữ liệu một triệu đối tượng thật từ 89 MB xuống 26 MB, vì bạn thôi trả chi phí khoá cấp cao nhất một triệu lần. Và hãy đo trước khi tối ưu: <code>--memkeys</code> xếp hạng theo bộ nhớ thật, <code>MEMORY USAGE</code> là lấy mẫu trừ khi bạn nói <code>SAMPLES 0</code>, và nâng ngưỡng listpack lên để ép lấy phần thắng chỉ biến một vấn đề bộ nhớ nhìn thấy được thành một vấn đề độ trễ vô hình.</p>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">listpack</span><span class="v">Kiểu mã hoá gọn cho hash nhỏ: một khối liền mạch, xấp xỉ bằng kích thước dữ liệu cộng vài byte mỗi mục.</span></div>
   <div class="kv"><span class="k">hashtable</span><span class="v">Kiểu mã hoá tổng quát: tra cứu O(1) thật nhưng tốn 60–100 byte mỗi trường, và chuyển kiểu là một chiều.</span></div>
-  <div class="kv"><span class="k">hash-max-listpack-entries</span><span class="v">Ngưỡng số trường (128); vượt qua là hash lật từ listpack sang hashtable.</span></div>
+  <div class="kv"><span class="k">hash-max-listpack-entries</span><span class="v">Ngưỡng số trường (mặc định 512); vượt qua là hash lật từ listpack sang hashtable.</span></div>
   <div class="kv"><span class="k">hash-max-listpack-value</span><span class="v">Ngưỡng độ dài giá trị (64 byte); một trường hay giá trị dài là lật cả hash.</span></div>
   <div class="kv"><span class="k">Chia gáo (bucketing)</span><span class="v">Gom nhiều đối tượng nhỏ vào ít hash hơn để trả chi phí khoá cấp cao nhất một lần mỗi gáo (mẹo của Instagram).</span></div>
   <div class="kv"><span class="k">MEMORY USAGE</span><span class="v">Báo chi phí byte của một khoá; mặc định lấy mẫu, chỉ chính xác với SAMPLES 0.</span></div>
 </div>
 <h3>📌 Tóm tắt</h3>
 <ul>
-<li>Một hash là listpack cho tới khi có hơn 128 trường hoặc trường/giá trị nào dài hơn 64 byte, sau đó thành hashtable tốn 60–100 byte mỗi trường mãi mãi — việc chuyển kiểu không đảo ngược.</li>
+<li>Một hash là listpack cho tới khi có hơn 512 trường (mặc định) hoặc trường/giá trị nào dài hơn 64 byte, sau đó thành hashtable tốn 60–100 byte mỗi trường mãi mãi — việc chuyển kiểu không đảo ngược.</li>
 <li>Gom một triệu đối tượng vào 10.000 hash đã cắt bộ nhớ từ 89 MB xuống 26 MB vì trả chi phí khoá cấp cao nhất một lần mỗi gáo, không phải mỗi đối tượng.</li>
-<li>Giữ mỗi gáo dưới 128 mục và giá trị dưới 64 byte, nếu không nó âm thầm chuyển sang hashtable và bộ nhớ nhảy khoảng 5 lần.</li>
+<li>Giữ mỗi gáo thấp hơn hẳn 512 mục (100 là vừa) và giá trị dưới 64 byte, nếu không nó âm thầm chuyển sang hashtable và bộ nhớ nhảy khoảng 7 lần.</li>
 <li>Đo trước: --memkeys xếp theo bộ nhớ thật, MEMORY USAGE là lấy mẫu trừ khi bạn nói SAMPLES 0, và nâng ngưỡng chỉ đổi một vấn đề bộ nhớ thấy được lấy một vấn đề độ trễ vô hình.</li>
 </ul>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
@@ -611,23 +611,22 @@ redis-cli SET u:json '{"id":1042,"name":"Cuong","email":"c@example.com","plan":"
 <span class="tok-comment"># B — one hash</span>
 redis-cli HSET u:hash id 1042 name Cuong email c@example.com plan pro bio "Backend engineer in Hanoi" logins 37 &gt;/dev/null
 <span class="tok-comment"># C — one key per field</span>
-for f in id:1042 name:Cuong email:c@example.com plan:pro logins:37; do
+for f in id:1042 name:Cuong email:c@example.com plan:pro "bio:Backend engineer in Hanoi" logins:37; do
   redis-cli SET "u:split:\${f%%:*}" "\${f#*:}" &gt;/dev/null
 done
-for k in u:json u:hash u:split:name; do
+for k in u:json u:hash; do
   printf "%-14s %-10s %s\\n" "$k" "$(redis-cli OBJECT ENCODING $k)" "$(redis-cli MEMORY USAGE $k)"
 done
-redis-cli MEMORY USAGE u:hash SAMPLES 0</code></pre>
-<div class="out">u:json         embstr     168
-u:hash         listpack   224
-u:split:name   embstr     56
-224</div>
+redis-cli --scan --pattern 'u:split:*' | while read k; do redis-cli MEMORY USAGE "$k"; done | paste -sd+ - | bc</code></pre>
+<div class="out">u:json         raw        176
+u:hash         listpack   160
+400</div>
 <div class="kv-grid">
-  <div class="kv"><span class="k">A · JSON string — 168 bytes</span><span class="v">The smallest, because it is one key and one allocation. Reading it is one <code>GET</code>; changing one field is <code>GET</code> + parse + serialise + <code>SET</code>, and two concurrent writers lose one update (Lesson 5.1).</span></div>
-  <div class="kv"><span class="k">B · Hash — 224 bytes</span><span class="v">33% more, and you get atomic per-field writes, <code>HINCRBY</code> on <code>logins</code>, and <code>HMGET</code> that transfers only what the page needs. In almost every case this is the right default.</span></div>
-  <div class="kv"><span class="k">C · Separate keys — 56 bytes × 5 = 280</span><span class="v">The most memory (five key overheads instead of one) and the most round trips, unless you pipeline. It buys exactly one thing: independent TTLs per field.</span></div>
+  <div class="kv"><span class="k">A · JSON string — 176 bytes</span><span class="v">One key and one allocation, but the field names, quotes and braces are stored as text. Reading it is one <code>GET</code>; changing one field is <code>GET</code> + parse + serialise + <code>SET</code>, and two concurrent writers lose one update (Lesson 5.1).</span></div>
+  <div class="kv"><span class="k">B · Hash — 160 bytes</span><span class="v">The smallest here, because a small hash is a packed listpack, and you also get atomic per-field writes, <code>HINCRBY</code> on <code>logins</code>, and <code>HMGET</code> that transfers only what the page needs. In almost every case this is the right default.</span></div>
+  <div class="kv"><span class="k">C · Separate keys — 400 bytes in total</span><span class="v">The most memory (six key overheads instead of one) and the most round trips, unless you pipeline. It buys exactly one thing: independent TTLs per field.</span></div>
   <div class="kv"><span class="k">D · RedisJSON — a module, not Redis</span><span class="v"><code>JSON.SET</code>/<code>JSON.GET</code> with real nesting and JSONPath. Excellent, and unavailable unless you run Redis Stack or install the module — which rules it out on most managed hosting.</span></div>
-  <div class="kv"><span class="k">The numbers move with object size</span><span class="v">At six short fields the differences are noise. At sixty fields the hash wins on transfer and the JSON string wins on storage; at values over 64 bytes the hash converts to <code>hashtable</code> and the gap inverts (Lesson 5.2). Measure your real objects.</span></div>
+  <div class="kv"><span class="k">The numbers move with object size</span><span class="v">At six short fields the differences are noise. A small hash wins on both storage and transfer; once any value passes 64 bytes the hash converts to <code>hashtable</code>, pays per-field overhead, and the JSON string becomes the smaller one (Lesson 5.2). Measure your real objects.</span></div>
 </div>
 
 <h3>Decide with three questions</h3>
@@ -720,23 +719,22 @@ redis-cli SET u:json '{"id":1042,"name":"Cuong","email":"c@example.com","plan":"
 <span class="tok-comment"># B — một hash</span>
 redis-cli HSET u:hash id 1042 name Cuong email c@example.com plan pro bio "Backend engineer in Hanoi" logins 37 &gt;/dev/null
 <span class="tok-comment"># C — mỗi trường một khoá</span>
-for f in id:1042 name:Cuong email:c@example.com plan:pro logins:37; do
+for f in id:1042 name:Cuong email:c@example.com plan:pro "bio:Backend engineer in Hanoi" logins:37; do
   redis-cli SET "u:split:\${f%%:*}" "\${f#*:}" &gt;/dev/null
 done
-for k in u:json u:hash u:split:name; do
+for k in u:json u:hash; do
   printf "%-14s %-10s %s\\n" "$k" "$(redis-cli OBJECT ENCODING $k)" "$(redis-cli MEMORY USAGE $k)"
 done
-redis-cli MEMORY USAGE u:hash SAMPLES 0</code></pre>
-<div class="out">u:json         embstr     168
-u:hash         listpack   224
-u:split:name   embstr     56
-224</div>
+redis-cli --scan --pattern 'u:split:*' | while read k; do redis-cli MEMORY USAGE "$k"; done | paste -sd+ - | bc</code></pre>
+<div class="out">u:json         raw        176
+u:hash         listpack   160
+400</div>
 <div class="kv-grid">
-  <div class="kv"><span class="k">A · Chuỗi JSON — 168 byte</span><span class="v">Nhỏ nhất, vì nó là một khoá và một lần cấp phát. Đọc nó là một lệnh <code>GET</code>; đổi một trường là <code>GET</code> + phân tích + tuần tự hoá + <code>SET</code>, và hai người ghi cùng lúc thì mất một lần cập nhật (Bài 5.1).</span></div>
-  <div class="kv"><span class="k">B · Hash — 224 byte</span><span class="v">Nhiều hơn 33%, đổi lại bạn có ghi nguyên tử theo từng trường, <code>HINCRBY</code> trên <code>logins</code>, và <code>HMGET</code> chỉ chuyển đúng thứ trang cần. Trong gần như mọi trường hợp thì đây là mặc định đúng.</span></div>
-  <div class="kv"><span class="k">C · Khoá rời — 56 byte × 5 = 280</span><span class="v">Tốn bộ nhớ nhất (năm lần chi phí khoá thay vì một) và nhiều vòng đi-về nhất, trừ khi bạn dùng pipeline. Nó mua về đúng một thứ: TTL độc lập cho từng trường.</span></div>
+  <div class="kv"><span class="k">A · Chuỗi JSON — 176 byte</span><span class="v">Một khoá và một lần cấp phát, nhưng tên trường, dấu nháy và dấu ngoặc đều được lưu thành chữ. Đọc nó là một lệnh <code>GET</code>; đổi một trường là <code>GET</code> + phân tích + tuần tự hoá + <code>SET</code>, và hai người ghi cùng lúc thì mất một lần cập nhật (Bài 5.1).</span></div>
+  <div class="kv"><span class="k">B · Hash — 160 byte</span><span class="v">Nhỏ nhất ở đây, vì hash nhỏ là một listpack đóng gói, và bạn còn có thêm ghi nguyên tử theo từng trường, <code>HINCRBY</code> trên <code>logins</code>, và <code>HMGET</code> chỉ chuyển đúng thứ trang cần. Trong gần như mọi trường hợp thì đây là mặc định đúng.</span></div>
+  <div class="kv"><span class="k">C · Khoá rời — tổng 400 byte</span><span class="v">Tốn bộ nhớ nhất (sáu lần chi phí khoá thay vì một) và nhiều vòng đi-về nhất, trừ khi bạn dùng pipeline. Nó mua về đúng một thứ: TTL độc lập cho từng trường.</span></div>
   <div class="kv"><span class="k">D · RedisJSON — một module, không phải Redis</span><span class="v"><code>JSON.SET</code>/<code>JSON.GET</code> với lồng nhau thật và JSONPath. Tuyệt vời, và không có sẵn trừ khi bạn chạy Redis Stack hoặc cài module — điều này loại nó ra khỏi phần lớn dịch vụ lưu trữ có quản lý.</span></div>
-  <div class="kv"><span class="k">Các con số dịch chuyển theo kích thước đối tượng</span><span class="v">Ở sáu trường ngắn thì khác biệt chỉ là nhiễu. Ở sáu mươi trường thì hash thắng về lượng chuyển và chuỗi JSON thắng về chỗ lưu; khi giá trị vượt 64 byte thì hash chuyển sang <code>hashtable</code> và khoảng cách đảo chiều (Bài 5.2). Hãy đo trên đối tượng thật của bạn.</span></div>
+  <div class="kv"><span class="k">Các con số dịch chuyển theo kích thước đối tượng</span><span class="v">Ở sáu trường ngắn thì khác biệt chỉ là nhiễu. Hash nhỏ thắng cả về chỗ lưu lẫn lượng chuyển; chỉ cần một giá trị vượt 64 byte thì hash chuyển sang <code>hashtable</code>, phải trả chi phí phụ cho từng trường, và chuỗi JSON lại là bên nhỏ hơn (Bài 5.2). Hãy đo trên đối tượng thật của bạn.</span></div>
 </div>
 
 <h3>Quyết bằng ba câu hỏi</h3>
@@ -880,7 +878,7 @@ redis-cli OBJECT ENCODING sess:abc</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">The <code>FIELDS numfields …</code> clause is mandatory</span><span class="v">Even for one field. <code>HEXPIRE key 60 FIELDS 1 token</code>, not <code>HEXPIRE key 60 token</code>. The count must match the number of field names or you get an error — a design that reads badly and parses unambiguously.</span></div>
   <div class="kv"><span class="k">Six commands, three pairs</span><span class="v"><code>HEXPIRE</code>/<code>HPEXPIRE</code> (relative, seconds/ms), <code>HEXPIREAT</code>/<code>HPEXPIREAT</code> (absolute unix time), <code>HTTL</code>/<code>HPTTL</code> (remaining). Plus <code>HEXPIRETIME</code>/<code>HPEXPIRETIME</code> for the absolute deadline and <code>HPERSIST</code> to remove a TTL.</span></div>
-  <div class="kv"><span class="k">Conditions: <code>NX XX GT LT</code></span><span class="v">The same flags as <code>EXPIRE</code> (Lesson 2.2). <code>HEXPIRE k 60 XX GT FIELDS 1 f</code> extends a TTL only if the field already has one and the new one is longer — the safe way to refresh without accidentally granting immortality.</span></div>
+  <div class="kv"><span class="k">Conditions: <code>NX XX GT LT</code></span><span class="v">The same flags as <code>EXPIRE</code> (Lesson 2.2), with one difference: <code>HEXPIRE</code> takes only ONE of them, so <code>XX GT</code> together is a syntax error. <code>HEXPIRE k 60 GT FIELDS 1 f</code> extends a TTL only if the new one is longer, and it returns 0 on a field with no TTL, because "no TTL" counts as infinite.</span></div>
   <div class="kv"><span class="k">A new encoding: <code>listpackex</code></span><span class="v">Redis 7.4 added a listpack variant that stores a TTL beside each entry, so small hashes with field TTLs stay cheap. Above the usual thresholds it becomes a <code>hashtable</code> with a companion structure.</span></div>
   <div class="kv"><span class="k"><code>HGETEX</code> and <code>HGETDEL</code> came later</span><span class="v">Redis 8.0 added read-and-expire and read-and-delete in one command. Useful, and check your server version before reaching for them — 7.4 has the eight above and not these.</span></div>
 </div>
@@ -893,7 +891,7 @@ redis-cli HEXISTS sess:abc theme
 redis-cli HEXPIRE sess:abc 60 NX FIELDS 1 token        <span class="tok-comment"># token already has a TTL</span>
 redis-cli HTTL sess:abc FIELDS 1 user                  <span class="tok-comment"># exists, no TTL</span></code></pre>
 <div class="out">1) (integer) -2
-(error) ERR no such key
+1) (integer) -2
 1) (integer) 2
 (integer) 0
 1) (integer) 0
@@ -920,15 +918,15 @@ redis-cli --timeout 2 PSUBSCRIBE '__keyevent@0__:*' &amp;</code></pre>
 (integer) 1
 (integer) 0
 none
-pmessage __keyevent@0__:* __keyevent@0__:hexpired only
+pmessage __keyevent@0__:* __keyevent@0__:hexpired tiny
 pmessage __keyevent@0__:* __keyevent@0__:del tiny</div>
-<div class="callout ok"><strong>An empty hash cannot exist, so the key disappears with its last field.</strong> That is not new behaviour — <code>HDEL</code> has always deleted a hash that runs out of fields — but it is worth internalising here, because it means a hash whose every field has a TTL <em>is</em> a self-deleting key, with no <code>EXPIRE</code> on the key itself. And 7.4 added a new notification event, <code>hexpired</code>, carrying the field name, so a listener can react to a single field expiring rather than only to the whole key vanishing (Lesson 2.4).</div>
+<div class="callout ok"><strong>An empty hash cannot exist, so the key disappears with its last field.</strong> That is not new behaviour — <code>HDEL</code> has always deleted a hash that runs out of fields — but it is worth internalising here, because it means a hash whose every field has a TTL <em>is</em> a self-deleting key, with no <code>EXPIRE</code> on the key itself. And 7.4 added a new notification event, <code>hexpired</code>, so a listener can react when a field expires rather than only when the whole key vanishes (Lesson 2.4). The message carries the KEY name (<code>tiny</code> above), not the field name, so the listener has to read the hash to see what is left.</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Expiry is lazy plus active, same as keys</span><span class="v">A field can be past its deadline and still occupy memory until something reads it or the active cycle finds it (Lesson 2.2). <code>HLEN</code> does not count expired-but-not-yet-collected fields, so the number you see is honest even if the memory is not yet back.</span></div>
   <div class="kv"><span class="k">Replicas do not expire fields themselves</span><span class="v">Exactly like key TTLs: the primary decides, and propagates an explicit <code>HDEL</code>. A replica will not serve a logically-expired field, but it waits to be told before removing it (Chapter 11).</span></div>
   <div class="kv"><span class="k">Field TTLs survive persistence</span><span class="v">RDB and AOF both carry them, and the RDB format was versioned for it — which means an RDB written by 7.4 with field TTLs cannot be read by an older Redis. Check that before a downgrade (Chapter 9).</span></div>
   <div class="kv"><span class="k">Deleting the key deletes the TTLs</span><span class="v">Obvious, and worth stating: <code>DEL</code>, <code>RENAME</code> onto the key, or an eviction under <code>maxmemory</code> take the field deadlines with them.</span></div>
-  <div class="kv"><span class="k"><code>HPERSIST</code>, not <code>HEXPIRE … -1</code></span><span class="v">A negative TTL is not "remove the expiry" — <code>HEXPIRE</code> with a past deadline deletes the field. Use <code>HPERSIST</code> to make a field permanent again.</span></div>
+  <div class="kv"><span class="k"><code>HPERSIST</code>, not <code>HEXPIRE … -1</code></span><span class="v">A negative TTL is not "remove the expiry": it is refused with <code>ERR invalid expire time, must be &gt;= 0</code>, while <code>0</code> or a past <code>HEXPIREAT</code> deadline deletes the field at once. Use <code>HPERSIST</code> to make a field permanent again.</span></div>
 </div>
 
 <h3>Four things this makes possible</h3>
@@ -974,13 +972,13 @@ redis-cli HEXPIREAT flags 1756512000 FIELDS 1 new-editor</code></pre>
   <div class="kv"><span class="k">HTTL</span><span class="v">Reports a field's remaining TTL: -1 means the field exists with no TTL, -2 means no such field.</span></div>
   <div class="kv"><span class="k">HPERSIST</span><span class="v">Removes a field's TTL so it lives forever again — not the same as an HEXPIRE with a negative time.</span></div>
   <div class="kv"><span class="k">listpackex</span><span class="v">The 7.4 listpack variant that stores a TTL beside each entry, so small hashes with field TTLs stay cheap.</span></div>
-  <div class="kv"><span class="k">hexpired</span><span class="v">The keyspace-notification event fired when a single field expires, carrying the field name.</span></div>
+  <div class="kv"><span class="k">hexpired</span><span class="v">The keyspace-notification event fired when fields expire; it carries the key name, not the field.</span></div>
 </div>
 <h3>📌 Summary</h3>
 <ul>
 <li>Redis 7.4 made TTL a property of a field, not just a key: HEXPIRE and seven siblings, all requiring the FIELDS numfields clause even for one field.</li>
 <li>The return codes are the API — -2 no such field, -1 no TTL, 0 condition refused, 1 set, 2 deleted now — and treating -1 and -2 alike is the classic bug.</li>
-<li>An empty hash cannot exist, so a hash whose every field has a TTL is a self-deleting key, and a new hexpired notification lets a listener react per field.</li>
+<li>An empty hash cannot exist, so a hash whose every field has a TTL is a self-deleting key, and a new hexpired notification tells a listener which key lost a field.</li>
 <li>This unlocks bucketed caches with per-object lifetimes — but check the server version, because on older Redis HEXPIRE is ERR unknown command at runtime, failing open.</li>
 </ul>
 </div>
@@ -1022,7 +1020,7 @@ redis-cli OBJECT ENCODING sess:abc</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">Mệnh đề <code>FIELDS numfields …</code> là bắt buộc</span><span class="v">Kể cả với một trường. <code>HEXPIRE key 60 FIELDS 1 token</code>, chứ không phải <code>HEXPIRE key 60 token</code>. Con số phải khớp số tên trường nếu không bạn nhận lỗi — một thiết kế đọc thì dở mà phân tích cú pháp thì không nhập nhằng.</span></div>
   <div class="kv"><span class="k">Sáu lệnh, ba cặp</span><span class="v"><code>HEXPIRE</code>/<code>HPEXPIRE</code> (tương đối, giây/mili giây), <code>HEXPIREAT</code>/<code>HPEXPIREAT</code> (mốc unix tuyệt đối), <code>HTTL</code>/<code>HPTTL</code> (còn lại bao lâu). Cộng thêm <code>HEXPIRETIME</code>/<code>HPEXPIRETIME</code> cho hạn tuyệt đối và <code>HPERSIST</code> để gỡ một TTL.</span></div>
-  <div class="kv"><span class="k">Điều kiện: <code>NX XX GT LT</code></span><span class="v">Đúng những cờ của <code>EXPIRE</code> (Bài 2.2). <code>HEXPIRE k 60 XX GT FIELDS 1 f</code> chỉ kéo dài TTL nếu trường đó đã có TTL và cái mới dài hơn — cách an toàn để làm mới mà không vô tình ban cho nó sự bất tử.</span></div>
+  <div class="kv"><span class="k">Điều kiện: <code>NX XX GT LT</code></span><span class="v">Đúng những cờ của <code>EXPIRE</code> (Bài 2.2), khác một chỗ: <code>HEXPIRE</code> chỉ nhận MỘT cờ, nên ghép <code>XX GT</code> là lỗi cú pháp. <code>HEXPIRE k 60 GT FIELDS 1 f</code> chỉ kéo dài TTL khi cái mới dài hơn, và trả 0 với trường chưa có TTL, vì "không có TTL" được coi là dài vô hạn.</span></div>
   <div class="kv"><span class="k">Một kiểu mã hoá mới: <code>listpackex</code></span><span class="v">Redis 7.4 thêm một biến thể listpack lưu TTL ngay cạnh mỗi mục, nên hash nhỏ có TTL theo trường vẫn rẻ. Vượt các ngưỡng thường lệ thì nó thành <code>hashtable</code> kèm một cấu trúc đi cùng.</span></div>
   <div class="kv"><span class="k"><code>HGETEX</code> và <code>HGETDEL</code> tới sau</span><span class="v">Redis 8.0 thêm phép đọc-rồi-đặt-hạn và đọc-rồi-xoá gói trong một lệnh. Hữu ích, và hãy kiểm phiên bản máy chủ trước khi với tay lấy chúng — bản 7.4 có tám lệnh ở trên và không có hai cái này.</span></div>
 </div>
@@ -1035,7 +1033,7 @@ redis-cli HEXISTS sess:abc theme
 redis-cli HEXPIRE sess:abc 60 NX FIELDS 1 token        <span class="tok-comment"># token đã có TTL rồi</span>
 redis-cli HTTL sess:abc FIELDS 1 user                  <span class="tok-comment"># có tồn tại, không có TTL</span></code></pre>
 <div class="out">1) (integer) -2
-(error) ERR no such key
+1) (integer) -2
 1) (integer) 2
 (integer) 0
 1) (integer) 0
@@ -1062,15 +1060,15 @@ redis-cli --timeout 2 PSUBSCRIBE '__keyevent@0__:*' &amp;</code></pre>
 (integer) 1
 (integer) 0
 none
-pmessage __keyevent@0__:* __keyevent@0__:hexpired only
+pmessage __keyevent@0__:* __keyevent@0__:hexpired tiny
 pmessage __keyevent@0__:* __keyevent@0__:del tiny</div>
-<div class="callout ok"><strong>Một hash rỗng không thể tồn tại, nên cái khoá biến mất cùng trường cuối cùng của nó.</strong> Đây không phải hành vi mới — <code>HDEL</code> xưa nay vẫn xoá một hash khi nó cạn trường — nhưng ở đây nó đáng được ngấm vào người, vì nó nghĩa là một hash mà mọi trường đều có TTL <em>chính là</em> một khoá tự xoá, mà không cần <code>EXPIRE</code> nào trên bản thân cái khoá. Và 7.4 thêm một loại thông báo mới, <code>hexpired</code>, mang theo tên trường, nên một bên nghe có thể phản ứng với việc một trường đơn lẻ hết hạn chứ không chỉ với việc cả khoá biến mất (Bài 2.4).</div>
+<div class="callout ok"><strong>Một hash rỗng không thể tồn tại, nên cái khoá biến mất cùng trường cuối cùng của nó.</strong> Đây không phải hành vi mới — <code>HDEL</code> xưa nay vẫn xoá một hash khi nó cạn trường — nhưng ở đây nó đáng được ngấm vào người, vì nó nghĩa là một hash mà mọi trường đều có TTL <em>chính là</em> một khoá tự xoá, mà không cần <code>EXPIRE</code> nào trên bản thân cái khoá. Và 7.4 thêm một loại thông báo mới, <code>hexpired</code>, nên một bên nghe có thể phản ứng ngay khi có trường hết hạn chứ không chỉ khi cả khoá biến mất (Bài 2.4). Thông điệp mang TÊN KHOÁ (<code>tiny</code> ở trên) chứ không mang tên trường, nên bên nghe phải đọc lại hash để biết còn gì.</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Hết hạn là lười cộng chủ động, y như với khoá</span><span class="v">Một trường có thể đã quá hạn mà vẫn chiếm bộ nhớ cho tới khi có gì đó đọc nó hoặc chu kỳ chủ động tìm thấy nó (Bài 2.2). <code>HLEN</code> không đếm những trường đã hết hạn mà chưa được thu dọn, nên con số bạn thấy là thành thật kể cả khi bộ nhớ chưa về.</span></div>
   <div class="kv"><span class="k">Bản sao không tự cho trường hết hạn</span><span class="v">Hệt như TTL của khoá: bản chính quyết định, và lan truyền một lệnh <code>HDEL</code> tường minh. Một bản sao sẽ không phục vụ một trường đã hết hạn về mặt logic, nhưng nó chờ được báo mới gỡ đi (Chương 11).</span></div>
   <div class="kv"><span class="k">TTL của trường sống sót qua phép lưu lâu dài</span><span class="v">Cả RDB lẫn AOF đều mang nó theo, và định dạng RDB đã được nâng phiên bản vì nó — nghĩa là một tệp RDB do 7.4 ghi ra có TTL theo trường thì Redis cũ hơn không đọc được. Hãy kiểm chuyện đó trước khi hạ phiên bản (Chương 9).</span></div>
   <div class="kv"><span class="k">Xoá khoá là xoá luôn các TTL</span><span class="v">Hiển nhiên, và đáng nói ra: <code>DEL</code>, một lệnh <code>RENAME</code> đè lên khoá, hay một lần đẩy khoá dưới <code>maxmemory</code> đều mang theo mọi hạn của các trường.</span></div>
-  <div class="kv"><span class="k"><code>HPERSIST</code>, không phải <code>HEXPIRE … -1</code></span><span class="v">Một TTL âm không có nghĩa "gỡ hạn" — <code>HEXPIRE</code> với hạn đã qua sẽ xoá trường. Hãy dùng <code>HPERSIST</code> để cho một trường vĩnh viễn trở lại.</span></div>
+  <div class="kv"><span class="k"><code>HPERSIST</code>, không phải <code>HEXPIRE … -1</code></span><span class="v">Một TTL âm không có nghĩa "gỡ hạn": nó bị từ chối bằng <code>ERR invalid expire time, must be &gt;= 0</code>, còn số <code>0</code> hay một mốc <code>HEXPIREAT</code> đã qua thì xoá trường ngay. Hãy dùng <code>HPERSIST</code> để cho một trường vĩnh viễn trở lại.</span></div>
 </div>
 
 <h3>Bốn thứ chuyện này làm cho khả thi</h3>
@@ -1116,13 +1114,13 @@ redis-cli HEXPIREAT flags 1756512000 FIELDS 1 new-editor</code></pre>
   <div class="kv"><span class="k">HTTL</span><span class="v">Báo TTL còn lại của trường: -1 nghĩa là trường tồn tại nhưng không có TTL, -2 nghĩa là không có trường đó.</span></div>
   <div class="kv"><span class="k">HPERSIST</span><span class="v">Gỡ TTL của một trường để nó sống mãi trở lại — khác với HEXPIRE đặt thời gian âm.</span></div>
   <div class="kv"><span class="k">listpackex</span><span class="v">Biến thể listpack của 7.4 lưu một TTL cạnh mỗi mục, nên hash nhỏ có TTL theo trường vẫn rẻ.</span></div>
-  <div class="kv"><span class="k">hexpired</span><span class="v">Sự kiện thông báo không gian khoá bắn ra khi một trường hết hạn, kèm tên trường.</span></div>
+  <div class="kv"><span class="k">hexpired</span><span class="v">Sự kiện thông báo không gian khoá bắn ra khi có trường hết hạn; nó mang tên khoá chứ không mang tên trường.</span></div>
 </div>
 <h3>📌 Tóm tắt</h3>
 <ul>
 <li>Redis 7.4 biến TTL thành thuộc tính của một trường, không chỉ của một khoá: HEXPIRE cùng bảy lệnh anh em, tất cả đòi mệnh đề FIELDS numfields kể cả cho một trường.</li>
 <li>Các mã trả về chính là giao diện — -2 không có trường, -1 không có TTL, 0 điều kiện từ chối, 1 đã đặt, 2 xoá ngay — và coi -1 với -2 là một thứ là lỗi kinh điển.</li>
-<li>Một hash rỗng không thể tồn tại, nên hash mà mọi trường đều có TTL là một khoá tự xoá, và sự kiện hexpired mới cho phép người nghe phản ứng theo từng trường.</li>
+<li>Một hash rỗng không thể tồn tại, nên hash mà mọi trường đều có TTL là một khoá tự xoá, và sự kiện hexpired mới báo cho người nghe biết khoá nào vừa mất trường.</li>
 <li>Chuyện này mở khoá bộ đệm chia gáo có tuổi thọ riêng từng đối tượng — nhưng hãy kiểm phiên bản máy chủ, vì trên Redis cũ HEXPIRE là ERR unknown command lúc chạy, hỏng kiểu mở toang.</li>
 </ul>
 </div>
@@ -1279,7 +1277,7 @@ await sub.pSubscribe('__keyspace@0__:config:app', () =&gt; loadConfig());</code>
   <div class="kv"><span class="k">Never put secrets here</span><span class="v">Redis config is readable by anything with the connection, dumps into RDB files, and appears in <code>MONITOR</code>. API keys belong in the environment; this is for behaviour, not credentials (Chapter 10).</span></div>
 </div>
 
-<div class="pitfall"><strong>Pitfall:</strong> the unbounded dimension. All four patterns above are safe because something real bounds them — a session key expires, a cart expires, the stats hash has a fixed dimension list, the config hash has twenty fields you wrote by hand. Add one dimension whose values come from users — <code>path:</code> on a site with arbitrary URLs, <code>referrer:</code>, <code>query:</code>, <code>userAgent:</code> — and the hash grows with traffic instead of with your feature set. It crosses 128 fields within an hour and converts to a hashtable (Lesson 5.2), the "safe" <code>HGETALL</code> your dashboard runs every 10 seconds becomes O(400,000) and blocks the server (Lesson 5.1), and none of this shows up in testing because your test data has six paths. Before you add a dimension, ask what its cardinality is at a million requests — and if the answer is "unbounded", the answer is a sorted set with <code>ZREMRANGEBYRANK</code> keeping the top 100 (Lesson 4.4), not another hash field.</div>
+<div class="pitfall"><strong>Pitfall:</strong> the unbounded dimension. All four patterns above are safe because something real bounds them — a session key expires, a cart expires, the stats hash has a fixed dimension list, the config hash has twenty fields you wrote by hand. Add one dimension whose values come from users — <code>path:</code> on a site with arbitrary URLs, <code>referrer:</code>, <code>query:</code>, <code>userAgent:</code> — and the hash grows with traffic instead of with your feature set. It crosses 512 fields within an hour and converts to a hashtable (Lesson 5.2), the "safe" <code>HGETALL</code> your dashboard runs every 10 seconds becomes O(400,000) and blocks the server (Lesson 5.1), and none of this shows up in testing because your test data has six paths. Before you add a dimension, ask what its cardinality is at a million requests — and if the answer is "unbounded", the answer is a sorted set with <code>ZREMRANGEBYRANK</code> keeping the top 100 (Lesson 4.4), not another hash field.</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/develop/clients/patterns/twitter-clone/" target="_blank" rel="noopener">
   <span class="lc-ico">🏗️</span>
@@ -1440,7 +1438,7 @@ await sub.pSubscribe('__keyspace@0__:config:app', () =&gt; loadConfig());</code>
   <div class="kv"><span class="k">Đừng bao giờ đặt bí mật ở đây</span><span class="v">Cấu hình Redis đọc được bởi bất cứ thứ gì có kết nối, đổ vào tệp RDB, và hiện ra trong <code>MONITOR</code>. Khoá API thuộc về biến môi trường; chỗ này dành cho hành vi, không dành cho thông tin xác thực (Chương 10).</span></div>
 </div>
 
-<div class="pitfall"><strong>Cái bẫy:</strong> cái chiều không có trần. Cả bốn khuôn ở trên đều an toàn vì có một thứ có thật chặn chúng lại — khoá phiên hết hạn, giỏ hàng hết hạn, hash thống kê có danh sách chiều cố định, hash cấu hình có hai mươi trường do bạn tự tay viết. Thêm đúng một chiều mà giá trị đến từ người dùng — <code>path:</code> trên một trang có URL tuỳ ý, <code>referrer:</code>, <code>query:</code>, <code>userAgent:</code> — là cái hash lớn lên theo lưu lượng chứ không còn theo bộ tính năng của bạn. Nó vượt 128 trường trong vòng một tiếng và chuyển sang hashtable (Bài 5.2), cái <code>HGETALL</code> "an toàn" mà bảng điều khiển của bạn chạy 10 giây một lần thành O(400.000) và chặn cả máy chủ (Bài 5.1), và chẳng có thứ nào lộ ra lúc thử nghiệm vì dữ liệu thử của bạn chỉ có sáu đường dẫn. Trước khi thêm một chiều, hãy hỏi lực lượng của nó là bao nhiêu ở mức một triệu lượt yêu cầu — và nếu câu trả lời là "không có trần" thì đáp án là một sorted set với <code>ZREMRANGEBYRANK</code> giữ lại top 100 (Bài 4.4), chứ không phải thêm một trường hash nữa.</div>
+<div class="pitfall"><strong>Cái bẫy:</strong> cái chiều không có trần. Cả bốn khuôn ở trên đều an toàn vì có một thứ có thật chặn chúng lại — khoá phiên hết hạn, giỏ hàng hết hạn, hash thống kê có danh sách chiều cố định, hash cấu hình có hai mươi trường do bạn tự tay viết. Thêm đúng một chiều mà giá trị đến từ người dùng — <code>path:</code> trên một trang có URL tuỳ ý, <code>referrer:</code>, <code>query:</code>, <code>userAgent:</code> — là cái hash lớn lên theo lưu lượng chứ không còn theo bộ tính năng của bạn. Nó vượt 512 trường trong vòng một tiếng và chuyển sang hashtable (Bài 5.2), cái <code>HGETALL</code> "an toàn" mà bảng điều khiển của bạn chạy 10 giây một lần thành O(400.000) và chặn cả máy chủ (Bài 5.1), và chẳng có thứ nào lộ ra lúc thử nghiệm vì dữ liệu thử của bạn chỉ có sáu đường dẫn. Trước khi thêm một chiều, hãy hỏi lực lượng của nó là bao nhiêu ở mức một triệu lượt yêu cầu — và nếu câu trả lời là "không có trần" thì đáp án là một sorted set với <code>ZREMRANGEBYRANK</code> giữ lại top 100 (Bài 4.4), chứ không phải thêm một trường hash nữa.</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/develop/clients/patterns/twitter-clone/" target="_blank" rel="noopener">
   <span class="lc-ico">🏗️</span>
@@ -1541,7 +1539,7 @@ await sub.pSubscribe('__keyspace@0__:config:app', () =&gt; loadConfig());</code>
               'Because a hash with an odd number of fields cannot use listpack|||Vì một hash có số trường lẻ thì không dùng được listpack',
               'Because listpack is only used for hashes created with a single HSET call|||Vì listpack chỉ dùng cho hash được tạo bằng đúng một lời gọi HSET',
               'Because the value contains no digits, so it cannot be packed|||Vì giá trị không chứa chữ số nào nên không đóng gói được',
-              'Because EITHER threshold flips it: more than hash-max-listpack-entries fields (128), OR any single field name or value longer than hash-max-listpack-value (64 bytes)|||Vì CHỈ CẦN một trong hai ngưỡng là lật: nhiều hơn hash-max-listpack-entries trường (128), HOẶC có tên trường hay giá trị nào dài hơn hash-max-listpack-value (64 byte)',
+              'Because EITHER threshold flips it: more than hash-max-listpack-entries fields (512 by default), OR any single field name or value longer than hash-max-listpack-value (64 bytes)|||Vì CHỈ CẦN một trong hai ngưỡng là lật: nhiều hơn hash-max-listpack-entries trường (mặc định 512), HOẶC có tên trường hay giá trị nào dài hơn hash-max-listpack-value (64 byte)',
             ],
             correctIndex: 3,
             points: 1,
@@ -1605,7 +1603,7 @@ await sub.pSubscribe('__keyspace@0__:config:app', () =&gt; loadConfig());</code>
             question: 'Your daily stats hash has 12 hand-picked dimensions and a dashboard that runs HGETALL every 10 seconds. Someone adds a `path:<url>` dimension on a site with user-generated URLs. What breaks, and when?|||Hash thống kê theo ngày của bạn có 12 chiều chọn tay và một bảng điều khiển chạy HGETALL mỗi 10 giây. Ai đó thêm một chiều `path:<url>` trên trang có URL do người dùng sinh ra. Cái gì hỏng, và hỏng khi nào?',
             options: [
               'Nothing — HGETALL is O(N) but N is the number of distinct paths, which browsers cache anyway|||Không gì cả — HGETALL là O(N) nhưng N là số đường dẫn khác nhau, mà trình duyệt vốn đã lưu đệm rồi',
-              'The hash grows with traffic instead of with your feature set: it passes 128 fields within an hour and converts to hashtable, and the "safe" HGETALL becomes an O(400,000) command that blocks the single-threaded server every 10 seconds|||Hash lớn lên theo lưu lượng thay vì theo bộ tính năng: nó vượt 128 trường trong vòng một tiếng và chuyển sang hashtable, còn cái HGETALL "an toàn" thành một lệnh O(400.000) chặn máy chủ đơn luồng mỗi 10 giây',
+              'The hash grows with traffic instead of with your feature set: it passes 512 fields within an hour and converts to hashtable, and the "safe" HGETALL becomes an O(400,000) command that blocks the single-threaded server every 10 seconds|||Hash lớn lên theo lưu lượng thay vì theo bộ tính năng: nó vượt 512 trường trong vòng một tiếng và chuyển sang hashtable, còn cái HGETALL "an toàn" thành một lệnh O(400.000) chặn máy chủ đơn luồng mỗi 10 giây',
               'Redis refuses new fields once the hash exceeds hash-max-listpack-entries|||Redis từ chối trường mới khi hash vượt hash-max-listpack-entries',
               'The TTL stops working, because a hashtable-encoded hash cannot carry an expiry|||TTL ngừng hoạt động, vì một hash mã hoá kiểu hashtable không mang được hạn dùng',
             ],

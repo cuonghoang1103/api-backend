@@ -1,0 +1,624 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-1-3-danh-sach",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-1-3-danh-sach"
+  },
+  "exercises": [
+    {
+      "title": "Parcel labels with weights and IDs",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Parcel labels with weights and IDs</b> · Warm-up</p><h4>Situation</h4>\n<p>A weighing station prints only parcel codes. A worker cannot tell which label goes on the empty crate.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Print one list item per parcel in input order.</li><li>Show id, a spaced middle dot and kg followed by the unit kg. Keep the id as key.</li></ol>\n<h4>Example action and result</h4>\n<p>Read parcel L. The result is L · 2 kg.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>",
+      "problemHtmlVi": "<p><b>Nhãn kiện hàng có mã và trọng lượng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Trạm cân chỉ in mã kiện. Nhân viên không biết nhãn nào dán lên thùng rỗng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>In một mục cho mỗi kiện theo thứ tự đầu vào.</li><li>Hiện id, dấu chấm giữa có cách hai bên, kg rồi đơn vị kg. Giữ id làm key.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người cân hàng đọc nhãn kiện L và thấy “L · 2 kg”. Kết quả hiển thị là L · 2 kg.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>",
+      "inputSpec": "Read parcel L.|||Người cân hàng đọc nhãn kiện L và thấy “L · 2 kg”.",
+      "outputSpec": "The result is L · 2 kg.|||Kết quả hiển thị là L · 2 kg.",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Read parcel L.|||Người cân hàng đọc nhãn kiện L và thấy “L · 2 kg”.",
+          "output": "The result is L · 2 kg.|||Kết quả hiển thị là L · 2 kg.",
+          "explanation": "React uses the key to match rows. This identifier stays separate from the visible code and never supplies label text by itself.|||React dùng key để ghép dòng. Định danh này tách biệt với mã hiển thị và tự nó không tạo chữ trên nhãn."
+        }
+      ],
+      "hintsJson": [
+        "Read the array as three separate records. Each record has a unique code and a weight that can match another weight.|||Đọc mảng như ba bản ghi riêng. Mỗi bản ghi có mã duy nhất và trọng lượng có thể trùng với kiện khác.",
+        "Follow the callback passed to map. It receives one parcel at a time, so the two displayed fields must come from that same object.|||Theo hàm đưa vào map. Nó nhận từng kiện nên hai trường hiển thị phải lấy từ cùng một object."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst parcels = [{id:'K',kg:0}, {id:'L',kg:2}, {id:'M',kg:2}];\nexport default function Labels({ items = parcels }) {\n  return <ol>\n    {items.map(item =>\n      <li key={item.id}>{item.id}</li>\n    )}\n  </ol>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst parcels = [{id:'K',kg:0}, {id:'L',kg:2}, {id:'M',kg:2}];\nexport default function Labels({ items = parcels }) {\n  return <ol>\n    {items.map(item =>\n      <li key={item.id}>{item.id} · {item.kg} kg</li>\n    )}\n  </ol>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The labels print only \"K\", \"L\", \"M\", so the person weighing cannot tell which crate is empty. The <code>items</code> data already has <code>kg</code>; the <code>&lt;li&gt;</code> just never reads it.</p><p><code>map</code> turns each array item into one <code>li</code>, keeping the order. Inside it write <code>{item.id} · {item.kg} kg</code>. Text outside the braces is printed as is, including the spaces around the middle dot.</p><pre><code>export default function Labels({ items = parcels }) {\n  return &lt;ol&gt;\n    {items.map(item =&gt;\n      &lt;li key={item.id}&gt;{item.id} · {item.kg} kg&lt;/li&gt;\n    )}\n  &lt;/ol&gt;;\n}</code></pre><p><b>Trace it:</b> three parcels give three lines: \"K · 0 kg\", \"L · 2 kg\", \"M · 2 kg\". Parcel K weighs 0 and must still show the 0.</p><p><b>Wrong fix:</b> <code>{item.kg || 1}</code> \"in case the number is missing\". The 0 kg parcel becomes 1 kg because 0 is falsy. The two visible checks still pass (they count three lines and read the second); only the hidden check reading the whole list notices.</p><p><code>key={item.id}</code> is already right, leave it: L and M both weigh 2 kg, so weight cannot identify a row. A <code>key</code> never appears on screen; it is how React recognises each row between renders.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhãn in ra chỉ có \"K\", \"L\", \"M\", nên người cân không biết thùng nào rỗng. Dữ liệu <code>items</code> đã có <code>kg</code>; dòng <code>&lt;li&gt;</code> chỉ chưa đọc tới.</p><p><code>map</code> biến mỗi phần tử của mảng thành một <code>li</code>, giữ nguyên thứ tự. Trong <code>li</code> ghép <code>{item.id} · {item.kg} kg</code>. Chữ nằm ngoài ngoặc nhọn được in nguyên, kể cả dấu cách quanh dấu chấm giữa.</p><pre><code>export default function Labels({ items = parcels }) {\n  return &lt;ol&gt;\n    {items.map(item =&gt;\n      &lt;li key={item.id}&gt;{item.id} · {item.kg} kg&lt;/li&gt;\n    )}\n  &lt;/ol&gt;;\n}</code></pre><p><b>Chạy tay:</b> ba kiện cho ba dòng: \"K · 0 kg\", \"L · 2 kg\", \"M · 2 kg\". Kiện K nặng 0 vẫn phải hiện số 0.</p><p><b>Sửa nhầm:</b> <code>{item.kg || 1}</code> để \"phòng thiếu số\". Kiện 0 kg biến thành 1 kg, vì 0 là falsy. Hai ca kiểm nhìn thấy vẫn xanh (đếm ba dòng, đọc dòng thứ hai), chỉ ca ẩn đọc cả danh sách mới thấy.</p><p><code>key={item.id}</code> đã đúng, đừng đổi: L và M cùng nặng 2 kg nên cân nặng không thể làm định danh. <code>key</code> không hiện ra màn hình, nó là tên để React nhận ra từng dòng giữa hai lần vẽ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "so-luong",
+            "selector": "ol li",
+            "giaTri": 3,
+            "truoc": [],
+            "moTa": {
+              "en": "Count ol li 3",
+              "vi": "Số lượng ol li 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "li:nth-child(2)",
+            "giaTri": "L · 2 kg",
+            "truoc": [],
+            "moTa": {
+              "en": "Text li:nth-child(2) L · 2 kg",
+              "vi": "Chữ li:nth-child(2) L · 2 kg"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "K · 0 kg",
+              "L · 2 kg",
+              "M · 2 kg"
+            ],
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Order li K · 0 kg / L · 2 kg / M · 2 kg",
+              "vi": "Thứ tự li K · 0 kg / L · 2 kg / M · 2 kg"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fallback using || replaces zero with one. The hidden check reads the first label, where that extra kilogram changes the shipping record.|||Dùng || thay số không bằng một. Ca kiểm ẩn đọc nhãn đầu, nơi một ký thừa làm sai bản ghi vận chuyển."
+        },
+        {
+          "loi": "Read the first record carefully. Its weight is zero, a meaningful value that needs the same unit as the heavier parcels. A weight alone cannot distinguish the two heavier parcels. Their separate identifiers make the printed labels useful.|||Đọc kỹ kiện đầu. Trọng lượng bằng không vẫn có nghĩa và cần cùng đơn vị như các kiện nặng hơn. Hai kiện nặng hơn có cùng trọng lượng. Nhân viên phải nhìn mã riêng để biết mỗi nhãn thuộc kiện nào."
+        }
+      ]
+    },
+    {
+      "title": "Link keys after filtering tabs",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Link keys after filtering tabs</b> · Code reading</p><h4>Situation</h4>\n<p>A reviewer checks a menu after filtering. A report claims that the remaining link keeps its original position number.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the original second record. The result is B, id 9.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Khóa liên kết sau khi lọc thẻ</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người duyệt kiểm menu sau khi lọc. Báo cáo nói liên kết còn lại giữ số vị trí ban đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Trước khi lọc, người duyệt thấy dòng thứ hai có tên B và id 9. Kết quả hiển thị là B, id 9.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Read the original second record.|||Trước khi lọc, người duyệt thấy dòng thứ hai có tên B và id 9.",
+      "outputSpec": "The result is B, id 9.|||Kết quả hiển thị là B, id 9.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
+      "examplesJson": [
+        {
+          "input": "Read the original second record.|||Trước khi lọc, người duyệt thấy dòng thứ hai có tên B và id 9.",
+          "output": "The result is B, id 9.|||Kết quả hiển thị là B, id 9.",
+          "explanation": "The key expression reads this fresh position. React converts the number to a key string when it creates the element.|||Biểu thức key đọc vị trí mới. React đổi số thành chuỗi khóa khi tạo phần tử."
+        }
+      ],
+      "hintsJson": [
+        "Evaluate filter first. Seven fails the strict comparison, so shown contains a single record with the name B and id nine.|||Tính filter trước. Bảy không qua phép so sánh lớn hơn nên shown chứa một bản ghi tên B và id chín.",
+        "Inspect the receiver of map. Its callback receives positions from shown, which now starts at zero even though B started in second place.|||Xem mảng gọi map. Hàm nhận vị trí từ shown, giờ bắt đầu từ không dù B ban đầu đứng thứ hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d 0 and #9 / 0 và #9\nq2 b 7:0 4:1 8:2 / 7:0 4:1 8:2\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: the source array has A (id 7) then B (id 9). <code>filter</code> keeps <code>id &gt; 7</code>, leaving only B. The point to notice: <code>index</code> in <code>map</code> counts positions <b>in the array being mapped</b>, which is <code>shown</code>, so B is at 0 although it was second originally. The <code>href</code> comes from <code>tab.id</code>, still <code>#9</code>. Answer: <code>0 and #9</code>.</p><ul><li>\"1 and #9\" uses the position in the old array.</li><li>\"9 and #9\" would hold for <code>key={tab.id}</code>; React does not go looking for an <code>id</code> on its own.</li><li>\"0 and #7\" assumes the first item survived the filter.</li></ul><p>Question 2: <code>{id: 7}</code> is inserted at the front. Ids travel with their rows while positions are renumbered: <code>7:0 4:1 8:2</code>. \"7:0 4:0 8:1\" assumes the old rows keep their old numbers.</p><p>Together they explain why an index is a poor <code>key</code> for lists that filter, insert or sort: the same key now points at a different row, React treats it as the old one and keeps its state or typed text. An <code>id</code> key travels with the data.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: mảng gốc có A (id 7) rồi B (id 9). <code>filter</code> giữ lại <code>id &gt; 7</code>, chỉ còn B. Điểm cần để ý: <code>index</code> trong <code>map</code> đếm vị trí <b>trong mảng đang map</b>, tức <code>shown</code>, nên B đứng ở 0 dù ban đầu đứng thứ hai. Còn <code>href</code> ghép từ <code>tab.id</code>, vẫn là <code>#9</code>. Đáp án <code>0 và #9</code>.</p><ul><li>\"1 và #9\" lấy vị trí ở mảng cũ.</li><li>\"9 và #9\" đúng nếu viết <code>key={tab.id}</code>; React không tự đi tìm <code>id</code>.</li><li>\"0 và #7\" nhầm rằng phần tử đầu được giữ lại.</li></ul><p>Câu 2: chèn <code>{id: 7}</code> lên đầu. Các <code>id</code> đi theo dòng, còn vị trí thì đánh lại từ đầu: <code>7:0 4:1 8:2</code>. \"7:0 4:0 8:1\" cho rằng hai dòng cũ giữ số cũ.</p><p>Ghép hai câu lại là lý do không dùng index làm <code>key</code> khi danh sách lọc, chèn hay sắp xếp: cùng một key lúc này chỉ sang dòng khác, React tưởng là dòng cũ và giữ lại state hay chữ đang gõ của nó. Dùng <code>id</code> thì key đi theo dữ liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>\nconst tabs = [{id: 7, name: 'A'}, {id: 9, name: 'B'}];\nconst shown = tabs.filter(tab =&gt; tab.id &gt; 7);\nconst links = shown.map((tab, index) =&gt;\n  &lt;a key={index} href={'#' + tab.id}&gt;{tab.name}&lt;/a&gt;\n);</code></pre><p>Which key and destination does the remaining link get? / Liên kết còn lại nhận key và đích nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "1 and #9 because B was second / 1 và #9 vì B đứng thứ hai"
+              },
+              {
+                "ma": "b",
+                "noiDung": "0 and #7 because the first row stays / 0 và #7 vì dòng đầu còn lại"
+              },
+              {
+                "ma": "c",
+                "noiDung": "9 and #9 because React reads the id / 9 và #9 vì React đọc id"
+              },
+              {
+                "ma": "d",
+                "noiDung": "0 and #9 / 0 và #9"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The key expression reads this fresh position. React converts the number to a key string when it creates the element. / Biểu thức key đọc vị trí mới. React đổi số thành chuỗi khóa khi tạo phần tử.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const rows = [{id: 4}, {id: 8}];\nconst added = [{id: 7}, ...rows];\nadded.map((row,i) =&gt; row.id + ':' + i).join(' ')</code></pre><p>What are the id and position pairs after insertion? / Sau khi chèn, mỗi dòng có cặp id và vị trí nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "7:0 4:0 8:1 / 7:0 4:0 8:1"
+              },
+              {
+                "ma": "b",
+                "noiDung": "7:0 4:1 8:2 / 7:0 4:1 8:2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "4:0 8:1 7:2 / 4:0 8:1 7:2"
+              },
+              {
+                "ma": "d",
+                "noiDung": "7:1 4:2 8:3 / 7:1 4:2 8:3"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The new row comes first. The old ids stay fixed while both old positions shift by one. / Dòng mới đứng đầu. Mã hai dòng cũ giữ nguyên, còn vị trí của chúng đều tăng thêm một.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing position one uses the old array. The hidden review checks the whole pair and catches the wrong key even with the correct destination.|||Chọn vị trí một là dùng mảng cũ. Ca kiểm ẩn đối chiếu cả cặp và bắt khóa sai dù đích đúng."
+        },
+        {
+          "loi": "The href expression still reads tab.id. Filtering kept the original record, so the destination keeps the number nine after the hash.|||Biểu thức href vẫn đọc tab.id. Lọc giữ bản ghi gốc nên đích vẫn có số chín sau dấu thăng."
+        }
+      ]
+    },
+    {
+      "title": "Duplicate key warning on the dock board",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Bug report",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Duplicate key warning on the dock board</b> · Bug report</p><h4>Situation</h4>\n<p>The dock lead reports “Two arrivals share a dock and the board warns on refresh.” The team cannot trust row identity when the list changes. The development console says “Encountered two children with the same key, Bến Tây.”</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Board.jsx</code> The Board component, part of the screen.</p>\n<p><code>src/components/Call.jsx</code> The Call component, part of the screen.</p>\n<p><code>src/components/Schedule.jsx</code> The Schedule component, part of the screen.</p>\n<p><code>src/components/Layout.jsx</code> The Layout component, part of the screen.</p>\n\n<h4>What to do</h4>\n<ol><li>Fix the warning with the smallest edit. Each trip has its own id, even when cargo or dock repeats.</li><li>Keep all headings, bay numbers and the single Gấp marker in their current order.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the two west dock entries. The result is Bến Tây · A1, Bến Tây · A2.</p>\n<h4>Notes</h4>\n<p>Use the trip identifier directly as the key on Call. The production grader checks the source because it omits development warnings.</p>",
+      "problemHtmlVi": "<p><b>Cảnh báo khóa trùng trên bảng phân bến</b> · Báo lỗi</p><h4>Tình huống</h4>\n<p>Trưởng bến báo “Hai chuyến cùng bến và bảng cảnh báo khi làm mới.” Nhóm không thể tin danh tính dòng khi danh sách đổi. Console bản phát triển báo “Encountered two children with the same key, Bến Tây.”</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Board.jsx</code> Component Board, một phần của giao diện.</p>\n<p><code>src/components/Call.jsx</code> Component Call, một phần của giao diện.</p>\n<p><code>src/components/Schedule.jsx</code> Component Schedule, một phần của giao diện.</p>\n<p><code>src/components/Layout.jsx</code> Component Layout, một phần của giao diện.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Sửa cảnh báo với thay đổi nhỏ nhất. Mỗi chuyến có id riêng dù hàng hoặc bến trùng.</li><li>Giữ mọi tiêu đề, số ô và một dấu Gấp theo thứ tự cũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên nhìn hai dòng bến Tây và thấy lần lượt “Bến Tây · A1” và “Bến Tây · A2”. Kết quả hiển thị là Bến Tây · A1, Bến Tây · A2.</p>\n<h4>Lưu ý</h4>\n<p>Dùng định danh chuyến trực tiếp làm key trên Call. Máy chấm bản production soi mã vì bỏ cảnh báo lúc phát triển.</p>",
+      "inputSpec": "Read the two west dock entries.|||Nhân viên nhìn hai dòng bến Tây và thấy lần lượt “Bến Tây · A1” và “Bến Tây · A2”.",
+      "outputSpec": "The result is Bến Tây · A1, Bến Tây · A2.|||Kết quả hiển thị là Bến Tây · A1, Bến Tây · A2.",
+      "constraints": "Use the trip identifier directly as the key on Call. The production grader checks the source because it omits development warnings.|||Dùng định danh chuyến trực tiếp làm key trên Call. Máy chấm bản production soi mã vì bỏ cảnh báo lúc phát triển.",
+      "examplesJson": [
+        {
+          "input": "Read the two west dock entries.|||Nhân viên nhìn hai dòng bến Tây và thấy lần lượt “Bến Tây · A1” và “Bến Tây · A2”.",
+          "output": "The result is Bến Tây · A1, Bến Tây · A2.|||Kết quả hiển thị là Bến Tây · A1, Bến Tây · A2.",
+          "explanation": "Compare candidate identifiers across all three records. Cargo repeats for the last two, and a bay may be reassigned later.|||So định danh dự kiến trên cả ba bản ghi. Hàng trùng ở hai mục cuối, còn ô có thể được phân lại về sau."
+        }
+      ],
+      "hintsJson": [
+        "Match the warning value to the data. Both west dock entries share their dock name but have different ids and assigned bays.|||Đối chiếu giá trị cảnh báo với dữ liệu. Hai mục bến Tây chung tên bến nhưng khác id và ô được phân.",
+        "Find the element returned directly from map. Board creates sibling Call elements, so this is where React needs to distinguish trips.|||Tìm phần tử trả về trực tiếp từ map. Board tạo các Call ngang hàng nên React cần phân biệt chuyến ở đây."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Board } from './components/Board';\nimport { calls } from './components/Schedule';\nimport { Banner, Footer } from './components/Layout';\n\nexport default function App() {\n  return (\n    <main>\n      <Banner />\n      <Board trips={calls} />\n      <Footer />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Board.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Call } from './Call';\n\nfunction Board({ trips }) {\n  return (\n    <section aria-label=\"Phân bến\">\n      <h2>Đang chờ ({trips.length})</h2>\n      <ol>\n        {trips.map(trip => (\n          <Call key={trip.dock} trip={trip} />\n        ))}\n      </ol>\n    </section>\n  );\n}\n\nexport { Board };\n"
+        },
+        {
+          "name": "src/components/Call.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Call({ trip }) {\n  return (\n    <li>\n      <h3>{trip.dock} · {trip.id}</h3>\n      <Bay number={trip.bay} />\n      <Cargo name={trip.cargo} urgent={trip.urgent} />\n    </li>\n  );\n}\n\nfunction Bay({ number }) {\n  return <span>Ô {number}</span>;\n}\n\nfunction Cargo({ name, urgent }) {\n  return (\n    <p>\n      {name}\n      {urgent && <strong> Gấp</strong>}\n    </p>\n  );\n}\n\nexport { Call, Bay, Cargo };\n"
+        },
+        {
+          "name": "src/components/Schedule.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst calls = [\n  { id:'A1', dock:'Bến Tây', cargo:'Đá', bay:1, urgent:false },\n  { id:'A2', dock:'Bến Tây', cargo:'Gỗ', bay:4, urgent:true },\n  { id:'C7', dock:'Bến Đông', cargo:'Gỗ', bay:3, urgent:false }\n];\n\nexport { calls };\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Banner() {\n  return (\n    <header>\n      <h1>Chuyến sáng</h1>\n      <p>Kiểm tra ô trước khi dỡ</p>\n    </header>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Chỉ dỡ khi có tín hiệu</p>\n    </footer>\n  );\n}\n\nexport { Banner, Footer };\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Board } from './components/Board';\nimport { calls } from './components/Schedule';\nimport { Banner, Footer } from './components/Layout';\n\nexport default function App() {\n  return (\n    <main>\n      <Banner />\n      <Board trips={calls} />\n      <Footer />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Board.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Call } from './Call';\n\nfunction Board({ trips }) {\n  return (\n    <section aria-label=\"Phân bến\">\n      <h2>Đang chờ ({trips.length})</h2>\n      <ol>\n        {trips.map(trip => (\n          <Call key={trip.id} trip={trip} />\n        ))}\n      </ol>\n    </section>\n  );\n}\n\nexport { Board };\n"
+        },
+        {
+          "name": "src/components/Call.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Call({ trip }) {\n  return (\n    <li>\n      <h3>{trip.dock} · {trip.id}</h3>\n      <Bay number={trip.bay} />\n      <Cargo name={trip.cargo} urgent={trip.urgent} />\n    </li>\n  );\n}\n\nfunction Bay({ number }) {\n  return <span>Ô {number}</span>;\n}\n\nfunction Cargo({ name, urgent }) {\n  return (\n    <p>\n      {name}\n      {urgent && <strong> Gấp</strong>}\n    </p>\n  );\n}\n\nexport { Call, Bay, Cargo };\n"
+        },
+        {
+          "name": "src/components/Schedule.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst calls = [\n  { id:'A1', dock:'Bến Tây', cargo:'Đá', bay:1, urgent:false },\n  { id:'A2', dock:'Bến Tây', cargo:'Gỗ', bay:4, urgent:true },\n  { id:'C7', dock:'Bến Đông', cargo:'Gỗ', bay:3, urgent:false }\n];\n\nexport { calls };\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Banner() {\n  return (\n    <header>\n      <h1>Chuyến sáng</h1>\n      <p>Kiểm tra ô trước khi dỡ</p>\n    </header>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Chỉ dỡ khi có tín hiệu</p>\n    </footer>\n  );\n}\n\nexport { Banner, Footer };\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The warning says it plainly: two children share the key \"Bến Tây\". Find where the key is set, in <code>Board.jsx</code> (not <code>Call.jsx</code>): <code>key={trip.dock}</code>. A dock is where a boat ties up; several trips sharing one is normal, so it cannot identify a trip.</p><p>In the data (<code>Schedule.jsx</code>) only <code>id</code> is unique: A1, A2, C7. Change that one expression.</p><pre><code>function Board({ trips }) {\n  return (\n    &lt;section aria-label=\"Phân bến\"&gt;\n      &lt;h2&gt;Đang chờ ({trips.length})&lt;/h2&gt;\n      &lt;ol&gt;\n        {trips.map(trip =&gt; (\n          &lt;Call key={trip.id} trip={trip} /&gt;\n        ))}\n      &lt;/ol&gt;\n    &lt;/section&gt;\n  );\n}</code></pre><p><b>Trace it:</b> keys A1, A2, C7 are distinct, the warning is gone, and headings, bay numbers and the urgent mark keep their order.</p><p><b>Wrong fix:</b> picking another field that \"looks different\", such as <code>trip.cargo</code>. A2 and C7 both carry \"Gỗ\", so the warning returns. <code>dock + cargo</code> is unique today and collides the day two timber trips use one dock. <code>Math.random()</code> is worse: a new key on every render makes React destroy and rebuild every row.</p><p>Why fix it when the screen \"looks right\"? With duplicate keys React cannot tell the rows apart when the list changes and may duplicate or drop one. Production builds print no warning, so this exercise checks the source for <code>key={trip.id}</code> on <code>Call</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Cảnh báo nói rõ: hai con cùng key \"Bến Tây\". Tìm chỗ đặt key trong <code>Board.jsx</code> (không phải <code>Call.jsx</code>): <code>key={trip.dock}</code>. Bến là nơi tàu đậu, nhiều chuyến chung một bến là chuyện bình thường, nên nó không định danh được một chuyến.</p><p>Trong dữ liệu (<code>Schedule.jsx</code>), <code>id</code> là thứ duy nhất: A1, A2, C7. Đổi đúng một biểu thức.</p><pre><code>function Board({ trips }) {\n  return (\n    &lt;section aria-label=\"Phân bến\"&gt;\n      &lt;h2&gt;Đang chờ ({trips.length})&lt;/h2&gt;\n      &lt;ol&gt;\n        {trips.map(trip =&gt; (\n          &lt;Call key={trip.id} trip={trip} /&gt;\n        ))}\n      &lt;/ol&gt;\n    &lt;/section&gt;\n  );\n}</code></pre><p><b>Chạy tay:</b> ba key A1, A2, C7 khác nhau, hết cảnh báo; tiêu đề, số ô và dấu Gấp vẫn theo thứ tự cũ.</p><p><b>Sửa nhầm:</b> lấy trường khác \"trông khác nhau\" như <code>trip.cargo</code>. A2 và C7 cùng chở \"Gỗ\", cảnh báo quay lại. Ghép <code>dock + cargo</code> thì hôm nay không trùng, mai có hai chuyến gỗ cùng bến là trùng. <code>Math.random()</code> còn tệ hơn: mỗi lần vẽ một key mới, React huỷ hết dòng cũ và dựng lại.</p><p>Vì sao màn hình \"trông vẫn đúng\" mà vẫn phải sửa? Key trùng khiến React không phân biệt được hai dòng khi danh sách đổi, có thể nhân đôi hoặc bỏ sót dòng. Bản production không in cảnh báo, nên bài này kiểm bằng cách đọc mã tìm <code>key={trip.id}</code> trên <code>Call</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "h3",
+            "mongDoi": [
+              "Bến Tây · A1",
+              "Bến Tây · A2",
+              "Bến Đông · C7"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order h3 Bến Tây · A1 / Bến Tây · A2 / Bến Đông · C7",
+              "vi": "Thứ tự h3 Bến Tây · A1 / Bến Tây · A2 / Bến Đông · C7"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li span",
+            "mongDoi": [
+              "Ô 1",
+              "Ô 4",
+              "Ô 3"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order li span Ô 1 / Ô 4 / Ô 3",
+              "vi": "Thứ tự li span Ô 1 / Ô 4 / Ô 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "strong",
+            "giaTri": "Gấp",
+            "truoc": [],
+            "moTa": {
+              "en": "Text strong Gấp",
+              "vi": "Chữ strong Gấp"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "<Call\\s+key=\\{trip\\.id\\}",
+            "phuDinh": false,
+            "tep": "src/components/Board.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Switching to cargo only moves the collision to Gỗ. The hidden source check expects the stable id at the Call site and catches that patch.|||Đổi sang hàng chỉ chuyển lỗi trùng sang Gỗ. Ca kiểm mã ẩn mong đợi id ổn định tại chỗ gọi Call và bắt bản vá này."
+        },
+        {
+          "loi": "Leave Call and its children alone. Their job is presentation, and changing the sibling keys does not change any displayed trip fields. A duplicate warning concerns identity, even when all three headings happen to appear correctly on the board.|||Giữ nguyên Call và các con. Chúng lo trình bày, còn đổi khóa của các phần tử ngang hàng không đổi trường nào trên màn hình. Dù bảng tình cờ hiện đủ ba tiêu đề, React vẫn cảnh báo vì hai dòng dùng chung định danh."
+        }
+      ]
+    },
+    {
+      "title": "Four queue states across shifts",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Four queue states across shifts</b> · Screen design</p><h4>Situation</h4>\n<p>A visitor reads four shifts on one screen. An error currently looks like an empty queue, so the visitor may leave too early.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Give each shift its heading and named section. Show Đang tải as status or Lỗi đọc as alert when appropriate.</li><li>For ready shifts show Chưa gọi if empty. Otherwise show one link to #desk per unique name and preserve all text.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the noon panel. The result is Trưa, Lỗi đọc.</p>\n<h4>Notes</h4>\n<p>The four inputs are fixed examples, not live requests. Use native links so visitors can tab to the desk.</p>",
+      "problemHtmlVi": "<p><b>Bốn trạng thái hàng đợi theo ca</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Khách đọc bốn ca trên một màn hình. Lỗi hiện giống hàng đợi rỗng nên khách có thể về sớm.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mỗi ca có tiêu đề và section có tên. Hiện Đang tải với status hoặc Lỗi đọc với alert khi tương ứng.</li><li>Ca ready rỗng hiện Chưa gọi. Nếu có dữ liệu, hiện một liên kết tới #desk cho mỗi tên duy nhất và giữ nguyên chữ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khi khách đọc mục “Trưa”, họ thấy thông báo “Lỗi đọc”. Kết quả hiển thị là Trưa, Lỗi đọc.</p>\n<h4>Lưu ý</h4>\n<p>Bốn đầu vào là ví dụ cố định, không gọi thật. Dùng liên kết gốc để khách nhấn Tab tới quầy.</p>",
+      "inputSpec": "Read the noon panel.|||Khi khách đọc mục “Trưa”, họ thấy thông báo “Lỗi đọc”.",
+      "outputSpec": "The result is Trưa, Lỗi đọc.|||Kết quả hiển thị là Trưa, Lỗi đọc.",
+      "constraints": "The four inputs are fixed examples, not live requests. Use native links so visitors can tab to the desk.|||Bốn đầu vào là ví dụ cố định, không gọi thật. Dùng liên kết gốc để khách nhấn Tab tới quầy.",
+      "examplesJson": [
+        {
+          "input": "Read the noon panel.|||Khi khách đọc mục “Trưa”, họ thấy thông báo “Lỗi đọc”.",
+          "output": "The result is Trưa, Lỗi đọc.|||Kết quả hiển thị là Trưa, Lỗi đọc.",
+          "explanation": "Use the remaining branch for ready data. The empty list gets a short message and a populated list gets navigable desk names.|||Dùng nhánh còn lại cho dữ liệu sẵn sàng. Mảng rỗng nhận thông báo ngắn, mảng có mục nhận tên quầy điều hướng được."
+        }
+      ],
+      "hintsJson": [
+        "Compare the first three records. Their arrays are equally empty, yet only the afternoon response confirms that nobody has been called.|||So ba bản ghi đầu. Mảng đều rỗng nhưng chỉ phản hồi buổi chiều xác nhận chưa gọi ai.",
+        "Read the status before inspecting the list. A pending request needs a progress message and a failed request needs a visible warning.|||Đọc trạng thái trước khi xét danh sách. Yêu cầu đang chờ cần báo tiến độ, yêu cầu thất bại cần cảnh báo rõ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst batches = [\n  {name:'Sáng', status:'loading', calls:[]},\n  {name:'Trưa', status:'error', calls:[]},\n  {name:'Chiều', status:'ready', calls:[]},\n  {name:'Tối', status:'ready', calls:['Cửa tiếp nhận hồ sơ bổ sung phía tây']}\n];\n\nfunction Hall({ batch }) {\n  const { status, calls } = batch;\n  return <section aria-label={batch.name}>\n    <h2>{batch.name}</h2>\n    {calls.length === 0 ? <p>Chưa gọi</p>\n      : <ul>{calls.map(name => <li key={name}><a href=\"#desk\">{name}</a></li>)}</ul>}\n  </section>;\n}\n\nexport default function App() {\n  return <main>{batches.map(batch => <Hall key={batch.name} batch={batch} />)}\n    <h2 id=\"desk\">Quầy</h2>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst batches = [\n  {name:'Sáng', status:'loading', calls:[]},\n  {name:'Trưa', status:'error', calls:[]},\n  {name:'Chiều', status:'ready', calls:[]},\n  {name:'Tối', status:'ready', calls:['Cửa tiếp nhận hồ sơ bổ sung phía tây']}\n];\n\nfunction Hall({ batch }) {\n  const { status, calls } = batch;\n  return <section aria-label={batch.name}>\n    <h2>{batch.name}</h2>\n    {status === 'loading' ? <p role=\"status\">Đang tải</p>\n      : status === 'error' ? <p role=\"alert\">Lỗi đọc</p>\n      : calls.length === 0 ? <p>Chưa gọi</p>\n      : <ul>{calls.map(name => <li key={name}><a href=\"#desk\">{name}</a></li>)}</ul>}\n  </section>;\n}\n\nexport default function App() {\n  return <main>{batches.map(batch => <Hall key={batch.name} batch={batch} />)}\n    <h2 id=\"desk\">Quầy</h2>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The noon shift failed to load, yet the screen says \"Chưa gọi\" (no one called), so a visitor assumes the queue is empty and leaves. The cause: the code only asks <code>calls.length === 0</code>. While loading or after an error the array is empty too. Its length cannot say <b>why</b> it is empty; <code>status</code> can.</p><p>So ask about <code>status</code> first and length second. The chain of ternaries reads top to bottom: loading? error? ready but empty? otherwise there is data.</p><pre><code>function Hall({ batch }) {\n  const { status, calls } = batch;\n  return &lt;section aria-label={batch.name}&gt;\n    &lt;h2&gt;{batch.name}&lt;/h2&gt;\n    {status === 'loading' ? &lt;p role=\"status\"&gt;Đang tải&lt;/p&gt;\n      : status === 'error' ? &lt;p role=\"alert\"&gt;Lỗi đọc&lt;/p&gt;\n      : calls.length === 0 ? &lt;p&gt;Chưa gọi&lt;/p&gt;\n      : &lt;ul&gt;{calls.map(name =&gt; &lt;li key={name}&gt;&lt;a href=\"#desk\"&gt;{name}&lt;/a&gt;&lt;/li&gt;)}&lt;/ul&gt;}\n  &lt;/section&gt;;\n}</code></pre><p><b>Trace</b> the four shifts: morning stops at the first branch, \"Đang tải\" with <code>role=\"status\"</code>. Noon stops at the second, \"Lỗi đọc\" with <code>role=\"alert\"</code>. Afternoon passes both with an empty array, \"Chưa gọi\". Evening renders a list with one link.</p><p><b>Wrong fix:</b> merging <code>status !== 'ready' || calls.length === 0</code> into \"Chưa gọi\". Shorter, but it merges exactly the three situations visitors must tell apart.</p><p><code>status</code> and <code>alert</code> also help screen readers, being the roles for status and urgent messages. The data here is fixed; with a real API you keep the same four branches in the same order, which is what an interviewer wants to hear when asking which states a list screen has.</p>",
+      "solutionExplanationHtmlVi": "<p>Ca \"Trưa\" đọc lỗi nhưng màn hình nói \"Chưa gọi\", khách tưởng không còn ai và đi về. Lý do: mã chỉ hỏi <code>calls.length === 0</code>. Khi đang tải hay bị lỗi, mảng cũng rỗng. Độ dài mảng không nói được <b>vì sao</b> rỗng; <code>status</code> mới nói được.</p><p>Vì vậy phải hỏi <code>status</code> trước, độ dài sau. Chuỗi toán tử ba ngôi đọc từ trên xuống: đang tải? lỗi? đã sẵn sàng mà rỗng? còn lại là có dữ liệu.</p><pre><code>function Hall({ batch }) {\n  const { status, calls } = batch;\n  return &lt;section aria-label={batch.name}&gt;\n    &lt;h2&gt;{batch.name}&lt;/h2&gt;\n    {status === 'loading' ? &lt;p role=\"status\"&gt;Đang tải&lt;/p&gt;\n      : status === 'error' ? &lt;p role=\"alert\"&gt;Lỗi đọc&lt;/p&gt;\n      : calls.length === 0 ? &lt;p&gt;Chưa gọi&lt;/p&gt;\n      : &lt;ul&gt;{calls.map(name =&gt; &lt;li key={name}&gt;&lt;a href=\"#desk\"&gt;{name}&lt;/a&gt;&lt;/li&gt;)}&lt;/ul&gt;}\n  &lt;/section&gt;;\n}</code></pre><p><b>Chạy tay</b> bốn ca: Sáng dừng ở nhánh đầu, hiện \"Đang tải\" với <code>role=\"status\"</code>. Trưa dừng ở nhánh hai, \"Lỗi đọc\" với <code>role=\"alert\"</code>. Chiều qua hai nhánh, mảng rỗng, \"Chưa gọi\". Tối ra danh sách một liên kết.</p><p><b>Sửa nhầm:</b> gộp <code>status !== 'ready' || calls.length === 0</code> rồi hiện \"Chưa gọi\". Ngắn, nhưng gộp đúng ba tình huống mà khách cần phân biệt.</p><p><code>status</code> và <code>alert</code> còn giúp trình đọc màn hình: chúng được thiết kế cho thông báo trạng thái và thông báo khẩn. Ở bài này dữ liệu cố định; khi nối API thật, bạn vẫn dùng đúng thứ tự bốn nhánh ấy, và đây là thứ người phỏng vấn muốn nghe khi hỏi \"màn hình danh sách có những trạng thái nào?\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Đang tải",
+              "vi": "Chữ [role=\"status\"] Đang tải"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section[aria-label=\"Chiều\"] p",
+            "giaTri": "Chưa gọi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text section[aria-label=\"Chiều\"] p Chưa gọi",
+              "vi": "Chữ section[aria-label=\"Chiều\"] p Chưa gọi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "li a[href=\"#desk\"]",
+            "giaTri": "Cửa tiếp nhận hồ sơ bổ sung phía tây",
+            "truoc": [],
+            "moTa": {
+              "en": "Text li a[href=\"#desk\"] Cửa tiếp nhận hồ sơ bổ sung phía tây",
+              "vi": "Chữ li a[href=\"#desk\"] Cửa tiếp nhận hồ sơ bổ sung phía tây"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section[aria-label=\"Trưa\"] [role=\"alert\"]",
+            "giaTri": "Lỗi đọc",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Text section[aria-label=\"Trưa\"] [role=\"alert\"] Lỗi đọc",
+              "vi": "Chữ section[aria-label=\"Trưa\"] [role=\"alert\"] Lỗi đọc"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking length alone shows Chưa gọi at noon. The hidden alert check catches that error even when the evening link is correct.|||Chỉ kiểm độ dài khiến buổi trưa hiện Chưa gọi. Ca kiểm ẩn alert bắt lỗi dù liên kết buổi tối đúng."
+        },
+        {
+          "loi": "Retain the full west desk name. Cutting it to the first few words could hide the distinction between two entrances. The final direction matters most. Visitors can follow the complete evening link with a keyboard even if it wraps across several lines.|||Giữ trọn tên quầy phía tây. Cắt còn vài chữ đầu có thể làm mất điểm khác nhau giữa hai cửa. Khách vẫn dùng bàn phím để mở liên kết buổi tối dù tên quầy dài đến mức xuống nhiều dòng."
+        }
+      ]
+    },
+    {
+      "title": "Typed notes disappear after a refresh",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Typed notes disappear after a refresh</b> · Investigation</p><h4>Situation</h4>\n<p>A tester types a note beside T2. A parent refresh changes revision from 1 to 2 and the note vanishes. The record ids stay the same.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep one input per record with its id as accessible name. Keep the matching summary list.</li><li>Use the permanent id directly on Line so a future refresh can preserve the browser value.</li></ol>\n<h4>Example action and result</h4>\n<p>Type “Vỡ” in T2. The result is Vỡ.</p>\n<h4>Notes</h4>\n<p>This page has no refresh button. Check the key in source and test typing in the existing inputs. Titles may change.</p>",
+      "problemHtmlVi": "<p><b>Ghi chú đã gõ biến mất khi làm mới</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Người thử gõ ghi chú cạnh T2. Cha làm mới làm revision đổi từ 1 sang 2 và ghi chú biến mất. Id bản ghi giữ nguyên.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ một ô mỗi bản ghi, dùng id làm tên trợ năng. Giữ danh sách tóm tắt tương ứng.</li><li>Dùng trực tiếp id cố định trên Line để lần làm mới sau có thể giữ giá trị trình duyệt.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ “Vỡ” vào ô T2. Trình duyệt giữ chữ “Vỡ” trong ô đó.</p>\n<h4>Lưu ý</h4>\n<p>Trang này không có nút làm mới. Kiểm key trong mã và thử gõ ở ô có sẵn. Tiêu đề có thể đổi.</p>",
+      "inputSpec": "Type “Vỡ” in T2.|||Nhân viên gõ “Vỡ” vào ô T2.",
+      "outputSpec": "The result is Vỡ.|||Trình duyệt giữ chữ “Vỡ” trong ô đó.",
+      "constraints": "This page has no refresh button. Check the key in source and test typing in the existing inputs. Titles may change.|||Trang này không có nút làm mới. Kiểm key trong mã và thử gõ ở ô có sẵn. Tiêu đề có thể đổi.",
+      "examplesJson": [
+        {
+          "input": "Type “Vỡ” in T2.|||Nhân viên gõ “Vỡ” vào ô T2.",
+          "output": "The result is Vỡ.|||Trình duyệt giữ chữ “Vỡ” trong ô đó.",
+          "explanation": "Compare the two lists. The summary already uses the identifier that persists across new objects, so the editable rows can follow it.|||So hai danh sách. Tóm tắt đã dùng định danh tồn tại qua các object mới nên dòng có thể gõ có thể làm tương tự."
+        }
+      ],
+      "hintsJson": [
+        "Locate the note before considering React state. The input has no value prop, so the browser stores the typed text on that element.|||Tìm nơi giữ ghi chú trước khi xét state React. Ô không có prop value nên trình duyệt giữ chữ đã gõ trên phần tử đó.",
+        "Follow the reported refresh. Adding the revision to the key gives React no stable match for the previous row, even when the logical record is unchanged.|||Theo lần làm mới đã báo. Thêm phiên bản vào khóa khiến React không ghép được dòng cũ dù bản ghi về mặt nghiệp vụ vẫn như trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst records = [{id:'T1', title:'Gỗ'}, {id:'T2', title:'Đá'}];\nconst revision = 1; // The parent supplies a new revision on refresh.\n\nfunction Line({ item }) {\n  return <li><label>{item.title}<input aria-label={item.id} /></label></li>;\n}\n\nexport default function App() {\n  return <main>\n    <ul>{records.map(item => <Line key={item.title + revision} item={item} />)}</ul>\n    <ol>{records.map(item => <li key={item.id}>{item.title}</li>)}</ol>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst records = [{id:'T1', title:'Gỗ'}, {id:'T2', title:'Đá'}];\nconst revision = 1; // The parent supplies a new revision on refresh.\n\nfunction Line({ item }) {\n  return <li><label>{item.title}<input aria-label={item.id} /></label></li>;\n}\n\nexport default function App() {\n  return <main>\n    <ul>{records.map(item => <Line key={item.id} item={item} />)}</ul>\n    <ol>{records.map(item => <li key={item.id}>{item.title}</li>)}</ol>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The note vanishes when <code>revision</code> changes, although record T2 is still T2. What the user typed is not in <code>records</code>; the browser holds it inside the <code>input</code> element. Discard the element and the text goes with it.</p><p>What makes React discard it? <code>key={item.title + revision}</code>. React compares old and new keys to decide whether this is the same row. \"Đá1\" differs from \"Đá2\", so it destroys the old <code>li</code> and builds a new one with an empty input.</p><pre><code>export default function App() {\n  return &lt;main&gt;\n    &lt;ul&gt;{records.map(item =&gt; &lt;Line key={item.id} item={item} /&gt;)}&lt;/ul&gt;\n    &lt;ol&gt;{records.map(item =&gt; &lt;li key={item.id}&gt;{item.title}&lt;/li&gt;)}&lt;/ol&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace</b> a refresh: the key was <code>T2</code> and is still <code>T2</code>, so React keeps the <code>li</code> and its input and only updates the text if the title changed.</p><p><b>Wrong fix:</b> <code>key={item.title}</code>. The <code>revision</code> dependency is gone, but renaming \"Đá\" loses the typed text again, and two records with the same name would collide.</p><p>The sample page has no refresh button, so the behaviour check can only type into the box; the real bug is caught by reading the source. When someone reports a form that \"clears itself\", inspect the <code>key</code>s above the input before suspecting state.</p>",
+      "solutionExplanationHtmlVi": "<p>Ghi chú biến mất khi <code>revision</code> đổi, dù bản ghi T2 vẫn là T2. Chữ người dùng gõ vào ô này không nằm trong <code>records</code>; trình duyệt giữ nó trong chính phần tử <code>input</code>. Phần tử bị bỏ đi thì chữ đi theo.</p><p>Cái gì khiến React bỏ nó? <code>key={item.title + revision}</code>. React so key cũ và mới để quyết định \"đây có phải dòng cũ không\". \"Đá1\" khác \"Đá2\", nên nó coi là dòng khác: huỷ <code>li</code> cũ, dựng <code>li</code> mới với ô trống.</p><pre><code>export default function App() {\n  return &lt;main&gt;\n    &lt;ul&gt;{records.map(item =&gt; &lt;Line key={item.id} item={item} /&gt;)}&lt;/ul&gt;\n    &lt;ol&gt;{records.map(item =&gt; &lt;li key={item.id}&gt;{item.title}&lt;/li&gt;)}&lt;/ol&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay</b> lần làm mới: key trước là <code>T2</code>, sau vẫn <code>T2</code>, React giữ nguyên <code>li</code> và ô nhập, chỉ cập nhật phần chữ nếu tiêu đề đổi.</p><p><b>Sửa nhầm:</b> <code>key={item.title}</code>. Hết phụ thuộc <code>revision</code>, nhưng ai đó sửa \"Đá\" thành \"Đá xanh\" là chữ đang gõ lại mất, và hai bản ghi cùng tên sẽ trùng key.</p><p>Trang mẫu không có nút làm mới nên ca kiểm hành vi chỉ gõ được vào ô; lỗi thật được bắt bằng cách đọc mã. Gặp báo cáo kiểu \"tự nhiên form bị xoá trắng\", hãy nhìn các <code>key</code> phía trên ô nhập trước khi nghi ngờ state.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "ol li",
+            "mongDoi": [
+              "Gỗ",
+              "Đá"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order ol li Gỗ / Đá",
+              "vi": "Thứ tự ol li Gỗ / Đá"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input[aria-label=\"T2\"]",
+            "thuocTinh": "value",
+            "giaTri": "Vỡ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input[aria-label=\"T2\"]",
+                "giaTri": "Vỡ"
+              }
+            ],
+            "moTa": {
+              "en": "Type Vỡ input[aria-label=\"T2\"] → Property input[aria-label=\"T2\"] value Vỡ",
+              "vi": "Gõ Vỡ input[aria-label=\"T2\"] → Thuộc tính input[aria-label=\"T2\"] value Vỡ"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "<Line\\s+key=\\{item\\.id\\}",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using the title works on the first screen. The hidden source check rejects it because a rename would still replace the input.|||Dùng tiêu đề chạy được ở màn hình đầu. Ca kiểm mã ẩn từ chối cách này vì đổi tên vẫn thay ô nhập."
+        },
+        {
+          "loi": "Leave the input alone. Its label can change with the title while the same record keeps its identity through the id. A refresh can change labels without changing the underlying record or the identity of its input.|||Giữ nguyên ô nhập. Nhãn có thể đổi theo tiêu đề trong khi cùng bản ghi giữ danh tính qua id. Khi làm mới, tên có thể đổi nhưng bản ghi và ô nhập tương ứng vẫn giữ danh tính."
+        }
+      ]
+    }
+  ]
+}

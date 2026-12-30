@@ -1,0 +1,608 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-5-3-zustand",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-5-3-zustand"
+  },
+  "exercises": [
+    {
+      "title": "Selecting a single display setting",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Selecting a single display setting</b> · Warm-up</p><h4>Situation</h4>\n<p>A designer wants a font size in a preview. The component currently displays the theme name instead.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Return the numeric size from the selector and display it beside Cỡ chữ.</li></ol>\n<h4>Example action and result</h4>\n<p>The designer opens the preview. The line reads Cỡ chữ 18.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chọn một thiết lập hiển thị</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người thiết kế cần thấy cỡ chữ trong bản xem trước. Component lại hiện tên giao diện.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hàm chọn phải trả về số trong trường size. Đoạn văn hiển thị số đó sau chữ “Cỡ chữ”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người thiết kế mở bản xem trước. Dòng chữ hiện “Cỡ chữ 18”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The designer opens the preview.|||Người thiết kế mở bản xem trước.",
+      "outputSpec": "The line reads Cỡ chữ 18.|||Dòng chữ hiện “Cỡ chữ 18”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The designer opens the preview.|||Người thiết kế mở bản xem trước.",
+          "output": "The line reads Cỡ chữ 18.|||Dòng chữ hiện “Cỡ chữ 18”.",
+          "explanation": "The paragraph supplies the presentation label. The selector can therefore also serve a component that uses the same number as a style value.|||Đoạn văn cung cấp nhãn hiển thị. Component khác vẫn có thể dùng số do hàm chọn trả về để đặt kiểu chữ."
+        }
+      ],
+      "hintsJson": [
+        "The settings object contains both a numeric size and a separate mode. Read the contract for the caller before picking a field.|||Object settings có cỡ chữ dạng số và chế độ riêng. Bạn đọc yêu cầu của nơi gọi trước khi chọn trường.",
+        "Return the field directly. There is no need to allocate an object or convert the value into formatted text inside the selector.|||Bạn trả thẳng giá trị trường. Hàm chọn không cần tạo object hoặc chuyển số thành chữ đã định dạng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst settings={size:18,mode:'Sáng'};\nfunction select(state){\n  return state.mode;\n}\nexport default function App(){\n  return <p>Cỡ chữ {select(settings)}</p>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst settings={size:18,mode:'Sáng'};\nfunction select(state){\n  return state.size;\n}\nexport default function App(){\n  return <p>Cỡ chữ {select(settings)}</p>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The \"Cỡ chữ\" line shows \"Sáng\". <code>select</code> returns <code>state.mode</code>, the wrong field of the same object.</p><p>A <b>selector</b> is a function that takes the whole store and returns just what the component needs. Here that is <code>state.size</code>, the number 18.</p><pre><code>function select(state){\n  return state.size;\n}</code></pre><p><b>Trace it:</b> <code>settings</code> = <code>{size:18, mode:'Sáng'}</code> → <code>select</code> returns 18 → \"Cỡ chữ 18\".</p><p><b>Wrong fix:</b> <code>state.size + 1</code>. A selector should <b>pick</b>, not adjust; quiet arithmetic there makes readers see something different from the store. Hardcoding <code>return 18</code> works today and breaks when the setting changes.</p><p>This web exercise uses a plain object to practise the idea. With real Zustand you write <code>useStore(s =&gt; s.size)</code>: the same selector, and the component re-renders only when its result changes. That is why selecting narrowly matters: changing <code>mode</code> will not rerun a component that reads only <code>size</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Dòng \"Cỡ chữ\" hiện chữ \"Sáng\". <code>select</code> trả <code>state.mode</code>, lấy nhầm trường của cùng một object.</p><p><b>Selector</b> (hàm chọn) là hàm nhận cả kho và trả đúng phần component cần. Ở đây phần đó là <code>state.size</code>, số 18.</p><pre><code>function select(state){\n  return state.size;\n}</code></pre><p><b>Chạy tay:</b> <code>settings</code> = <code>{size:18, mode:'Sáng'}</code> → <code>select</code> trả 18 → \"Cỡ chữ 18\".</p><p><b>Sửa nhầm:</b> <code>state.size + 1</code>. Selector nên <b>chọn</b>, không nên chỉnh số; cộng trừ lén ở đó khiến mỗi nơi đọc thấy một giá trị khác kho. Viết cứng <code>return 18</code> thì đúng hôm nay, sai khi thiết lập đổi.</p><p>Bài trên web dùng object thường để luyện ý tưởng. Với Zustand thật bạn viết <code>useStore(s =&gt; s.size)</code>: cùng một hàm chọn, và component chỉ vẽ lại khi kết quả của hàm đó đổi. Đó là lý do chọn hẹp đáng giá: đổi <code>mode</code> sẽ không làm component chỉ đọc <code>size</code> chạy lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "so-luong",
+            "selector": "p",
+            "giaTri": 1,
+            "truoc": [],
+            "moTa": {
+              "en": "Count p 1",
+              "vi": "Số lượng p 1"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "function select",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Cỡ chữ 18",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Text p Cỡ chữ 18",
+              "vi": "Chữ p Cỡ chữ 18"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding one gives a plausible but incorrect size. The hidden exact text check expects the original numeric value from the supplied object.|||Nếu cộng thêm một, cỡ chữ nhìn có vẻ hợp lý nhưng sai. Ca ẩn mong đợi đúng số trong object đầu vào."
+        },
+        {
+          "loi": "The selected number should remain unchanged when an unrelated setting changes elsewhere in the store.|||Số được chọn phải giữ nguyên khi người dùng thay đổi một tùy chọn khác trong store."
+        }
+      ]
+    },
+    {
+      "title": "Selector results and persisted values",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Selector results and persisted values</b> · Code reading</p><h4>Situation</h4>\n<p>A team maintains a shared set of display preferences. The web exercises use local React state and selector functions to study the same contracts as Zustand.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. For a selector returning a number, two reads of 14 are equal.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Kết quả selector và giá trị đã lưu</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhóm dùng chung thiết lập hiển thị. Bài trên web dùng state React và hàm chọn dữ liệu để luyện hợp đồng tương tự Zustand.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Nếu hàm chọn trả số 14, hai lần đọc đều cho cùng giá trị.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "For a selector returning a number, two reads of 14 are equal.|||Nếu hàm chọn trả số 14, hai lần đọc đều cho cùng giá trị.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "For a selector returning a number, two reads of 14 are equal.|||Nếu hàm chọn trả số 14, hai lần đọc đều cho cùng giá trị.",
+          "explanation": "Only the explicitly selected field is serialized. The temporary draft remains outside the stored record.|||Chương trình chỉ chuyển trường được chọn thành chuỗi. Nháp tạm thời nằm ngoài bản ghi đã lưu."
+        }
+      ],
+      "hintsJson": [
+        "A selector reads a subset of the store. Returning an object introduces a new identity that a subscriber may treat as a change, even when the selected mode is unchanged.|||Selector là hàm chọn một phần dữ liệu trong store. Nếu hàm trả object mới, bên theo dõi có thể nhận thấy thay đổi dù chế độ vẫn như trước.",
+        "A fresh wrapper has a distinct identity even when the selected property matches.|||Object bọc mới có tham chiếu riêng dù thuộc tính được chọn giống nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b false / false\nq2 a size / size\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: every call of <code>select</code> writes <code>{mode: s.mode}</code>, creating a new object. Same contents, different references, so <code>false</code>.</p><ul><li>\"true\" compares contents, but <code>Object.is</code> compares references.</li><li>\"A\" confuses \"same object?\" with the value inside.</li><li>\"null\" appears nowhere.</li></ul><p>Question 2: <code>saved</code> is built from <code>size</code> only, so <code>Object.keys</code> gives <code>size</code>. <code>draft</code> was not included, so after a reload there is nothing to restore it from.</p><ul><li>\"size, draft\" assumes the whole <code>s</code> object was saved.</li><li>\"draft\" reverses what is kept and dropped.</li><li>\"none\" assumes nothing was saved.</li></ul><p>In Zustand terms: a selector returning a new object makes readers think data keeps changing (select single fields, or use <code>useShallow</code>); and <code>persist</code> offers <code>partialize</code> to save only the fields you want kept.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: mỗi lần gọi, <code>select</code> viết <code>{mode: s.mode}</code> là tạo một object mới. Hai object cùng nội dung nhưng khác tham chiếu, nên <code>false</code>.</p><ul><li>\"true\" so nội dung, còn <code>Object.is</code> so tham chiếu.</li><li>\"A\" nhầm câu hỏi \"có cùng object không\" với giá trị bên trong.</li><li>\"null\" không xuất hiện ở đâu cả.</li></ul><p>Câu 2: <code>saved</code> chỉ được tạo từ <code>size</code>, nên <code>Object.keys</code> cho <code>size</code>. Nháp <code>draft</code> không được đưa vào thì sau khi tải lại không có gì để khôi phục.</p><ul><li>\"size, draft\" tưởng cả object <code>s</code> được lưu.</li><li>\"draft\" đảo ngược phần giữ và bỏ.</li><li>\"none\" tưởng không có gì được lưu.</li></ul><p>Liên hệ với Zustand: selector trả object mới sẽ khiến nơi dùng tưởng dữ liệu đổi mãi (chọn từng trường, hoặc dùng <code>useShallow</code>); còn <code>persist</code> có tuỳ chọn <code>partialize</code> để chỉ lưu những trường muốn giữ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const select=s=&gt;({mode:s.mode});\nconst s={mode:'A'};\nString(Object.is(select(s),select(s)))</code></pre><p>Do two calls return the same object? / Hai lần gọi có trả cùng một object không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A / A"
+              },
+              {
+                "ma": "b",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "null / null"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A fresh wrapper has a distinct identity even when the selected property matches. / Object bọc mới có tham chiếu riêng dù thuộc tính được chọn giống nhau.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const s={size:14,draft:'A'};\nconst saved={size:s.size};\nObject.keys(saved).join(', ')</code></pre><p>Which setting can the store restore after a reload? / Sau khi tải lại, store có thể khôi phục trường nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "size / size"
+              },
+              {
+                "ma": "b",
+                "noiDung": "size, draft / size, draft"
+              },
+              {
+                "ma": "c",
+                "noiDung": "none / none"
+              },
+              {
+                "ma": "d",
+                "noiDung": "draft / draft"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Only the explicitly selected field is serialized. The temporary draft remains outside the stored record. / Chương trình chỉ chuyển trường được chọn thành chuỗi. Nháp tạm thời nằm ngoài bản ghi đã lưu.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "In the first test the wrapper itself changes even though its field is stable. In the second test the stored object is built explicitly, so the draft is not included in the saved record. The draft is deliberately excluded.|||Trong phép thử đầu, object bọc đổi dù trường bên trong giữ nguyên. Ở phép thử sau, chương trình tạo object lưu bằng cách chọn trường cụ thể nên bản lưu không chứa trường nháp."
+        },
+        {
+          "loi": "For a selector returning a number, two reads of 14 are equal.|||Nếu hàm chọn trả số 14, hai lần đọc đều cho cùng giá trị."
+        }
+      ]
+    },
+    {
+      "title": "Shared font settings across two panels",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Shared font settings across two panels</b> · Refactoring</p><h4>Situation</h4>\n<p>Two panels preview one shared setting. Both labels stay at the initial size after a user enlarges the text.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Read the shared size in Size using useSlice. Each click increases both labels by two.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Tăng twice. Both paragraphs read Cỡ 16.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chia sẻ cỡ chữ giữa hai bảng</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Hai bảng xem trước dùng chung một thiết lập. Cả hai nhãn vẫn ghi cỡ ban đầu khi người dùng tăng chữ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trong Size, bạn dùng useSlice để đọc cỡ chữ chung. Mỗi lần bấm, cả hai nhãn phải tăng hai đơn vị.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Tăng” hai lần. Cả hai dòng đều ghi “Cỡ 16”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Tăng twice.|||Người dùng bấm “Tăng” hai lần.",
+      "outputSpec": "Both paragraphs read Cỡ 16.|||Cả hai dòng đều ghi “Cỡ 16”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Tăng twice.|||Người dùng bấm “Tăng” hai lần.",
+          "output": "Both paragraphs read Cỡ 16.|||Cả hai dòng đều ghi “Cỡ 16”.",
+          "explanation": "The button increments the shared number once. Each reader renders that number separately, so the number of readers cannot multiply the adjustment.|||Nút tăng số chung một lần. Mỗi nơi đọc hiển thị riêng số đó nên số lượng bảng không làm phép tăng bị nhân lên."
+        }
+      ],
+      "hintsJson": [
+        "The parent owns the size. Both Size components are descendants of the same provider, so they can read the same current number.|||Cha quản lý cỡ chữ. Hai component Size cùng nằm dưới một provider nên có thể đọc cùng một số.",
+        "Read the context through the supplied hook. The hook calls the selector with the provider value, which now contains the newest size.|||Bạn đọc context qua hook đã cho. Hook gọi hàm chọn với giá trị provider chứa cỡ chữ mới nhất."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Store = React.createContext(null);\nfunction useSlice(select) {\n  return select(React.useContext(Store));\n}\nfunction Size(){\n  const size=12;\n  return <p>Cỡ {size}</p>;\n}\nexport default function App(){\n  const [size,setSize]=React.useState(12);\n  return <Store.Provider value={{size}}>\n    <Size />\n    <button onClick={()=>setSize(n=>n+2)}>Tăng</button>\n    <Size />\n  </Store.Provider>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Store = React.createContext(null);\nfunction useSlice(select) {\n  return select(React.useContext(Store));\n}\nfunction Size(){\n  const size=useSlice(s=>s.size);\n  return <p>Cỡ {size}</p>;\n}\nexport default function App(){\n  const [size,setSize]=React.useState(12);\n  return <Store.Provider value={{size}}>\n    <Size />\n    <button onClick={()=>setSize(n=>n+2)}>Tăng</button>\n    <Size />\n  </Store.Provider>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pressing \"Tăng\" leaves both lines at \"Cỡ 12\". <code>Size</code> hardcodes <code>const size=12</code>, so <code>App</code>'s state changes with nobody reading it.</p><p><code>useSlice(select)</code> takes the store from context and applies the selector. <code>Size</code> calls <code>useSlice(s =&gt; s.size)</code> and both copies read one source.</p><pre><code>function Size(){\n  const size=useSlice(s=&gt;s.size);\n  return &lt;p&gt;Cỡ {size}&lt;/p&gt;;\n}</code></pre><p><b>Trace it:</b> store <code>{size:12}</code>. Press: <code>size</code> = 14, the provider supplies a new object, both <code>Size</code>s read again: \"Cỡ 14\", \"Cỡ 14\". Again: 16.</p><p><b>Wrong fix:</b> <code>useSlice(s =&gt; s.size + 2)</code>. It shows 14 on load: the increment belongs to the button, not to reading. A separate <code>useState(12)</code> inside <code>Size</code> is also wrong, giving two independent numbers.</p><p>Know the limit of this imitation: with Context, <code>value={{size}}</code> is a new object on each <code>App</code> render, and <b>every</b> consumer re-renders even if its selector returns the same thing. A real Zustand store compares selector results before deciding, which this <code>useSlice</code> cannot do.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Tăng\" mà hai dòng vẫn \"Cỡ 12\". <code>Size</code> gán cứng <code>const size=12</code>, nên state trong <code>App</code> đổi mà chẳng ai đọc.</p><p><code>useSlice(select)</code> lấy kho từ context rồi áp hàm chọn. <code>Size</code> gọi <code>useSlice(s =&gt; s.size)</code> và cả hai bản đều đọc cùng một nguồn.</p><pre><code>function Size(){\n  const size=useSlice(s=&gt;s.size);\n  return &lt;p&gt;Cỡ {size}&lt;/p&gt;;\n}</code></pre><p><b>Chạy tay:</b> kho <code>{size:12}</code>. Bấm: <code>size</code> = 14, provider cấp object mới, hai <code>Size</code> đọc lại: \"Cỡ 14\", \"Cỡ 14\". Bấm nữa: 16.</p><p><b>Sửa nhầm:</b> <code>useSlice(s =&gt; s.size + 2)</code>. Ngay lúc mở đã là 14: phép tăng thuộc về nút bấm, không thuộc về hàm đọc. Đặt <code>useState(12)</code> riêng trong <code>Size</code> cũng sai, vì hai bảng sẽ có hai số độc lập.</p><p>Cần biết giới hạn của bản mô phỏng: với Context, <code>value={{size}}</code> là object mới mỗi lần <code>App</code> vẽ, và <b>mọi</b> nơi dùng đều vẽ lại dù hàm chọn trả kết quả cũ. Kho Zustand thật so kết quả selector rồi mới quyết định, đó là thứ <code>useSlice</code> này không làm được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Cỡ 12",
+              "Cỡ 12"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order p Cỡ 12 / Cỡ 12",
+              "vi": "Thứ tự p Cỡ 12 / Cỡ 12"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Cỡ 14",
+              "Cỡ 14"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order p Cỡ 14 / Cỡ 14",
+              "vi": "Bấm button → Thứ tự p Cỡ 14 / Cỡ 14"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Cỡ 16",
+              "Cỡ 16"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Order p Cỡ 16 / Cỡ 16",
+              "vi": "Bấm button → Bấm button → Thứ tự p Cỡ 16 / Cỡ 16"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding two in the selector applies the adjustment twice on the first click. The hidden check expects both labels to equal sixteen after two clicks.|||Nếu cộng hai trong selector, lần bấm đầu sẽ làm số tăng hai lượt. Ca ẩn mong đợi cả hai nhãn bằng 16 sau hai lần bấm."
+        },
+        {
+          "loi": "The second panel should agree with the first after every update, including consecutive changes to the same setting.|||Bảng thứ hai phải khớp với bảng đầu sau mọi lần cập nhật, kể cả khi người dùng tăng liên tiếp."
+        }
+      ]
+    },
+    {
+      "title": "A temporary search survives reload",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A temporary search survives reload</b> · Investigation</p><h4>Situation</h4>\n<p>A reader wants larger text on the next visit. The search term is temporary and must start empty after a reload.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Write the current size to storage and restore it after a reload. Leave the query in local state.</li></ol>\n<h4>Example action and result</h4>\n<p>The reader increases the size once and reloads. The page displays Cỡ 14 and a blank search field.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Từ tìm tạm thời còn sau khi tải lại</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Người đọc muốn giữ cỡ chữ lớn hơn ở lần truy cập sau. Từ tìm chỉ dùng tạm và phải rỗng khi tải lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn lưu cỡ chữ hiện tại và khôi phục sau khi tải lại. Từ tìm chỉ nằm trong state cục bộ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người đọc bấm “Tăng” một lần rồi tải lại trang. Trang ghi “Cỡ 14” và ô tìm trống.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The reader increases the size once and reloads.|||Người đọc bấm “Tăng” một lần rồi tải lại trang.",
+      "outputSpec": "The page displays Cỡ 14 and a blank search field.|||Trang ghi “Cỡ 14” và ô tìm trống.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The reader increases the size once and reloads.|||Người đọc bấm “Tăng” một lần rồi tải lại trang.",
+          "output": "The page displays Cỡ 14 and a blank search field.|||Trang ghi “Cỡ 14” và ô tìm trống.",
+          "explanation": "The search input reads a separate state value. Remounting the page resets that field without affecting the saved preference.|||Ô tìm đọc một state riêng. Khi trang được gắn lại, ô này trở về rỗng mà không tác động tới thiết lập đã lưu."
+        }
+      ],
+      "hintsJson": [
+        "Identify the setting the reader wants to keep. The size initializer already looks up a browser storage key when the component mounts.|||Bạn xác định thiết lập cần giữ. Khi component xuất hiện, hàm khởi tạo cỡ chữ đã đọc một khóa trong kho trình duyệt.",
+        "Write the committed size as a string under that exact key. The browser stores text and the initializer converts it back into a number.|||Bạn ghi cỡ chữ hiện tại dưới đúng khóa dưới dạng chuỗi. Trình duyệt lưu chữ và hàm khởi tạo chuyển chuỗi về số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [size,setSize]=React.useState(()=>Number(localStorage.getItem('size')??12));\n  const [query,setQuery]=React.useState('');\n  React.useEffect(()=>{\n    localStorage.setItem('size','12');\n  },[size]);\n  return <main>\n    <p>Cỡ {size}</p>\n    <button onClick={()=>setSize(size+2)}>Tăng</button>\n    <input aria-label=\"Tìm\" value={query} onChange={e=>setQuery(e.target.value)} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App(){\n  const [size,setSize]=React.useState(()=>Number(localStorage.getItem('size')??12));\n  const [query,setQuery]=React.useState('');\n  React.useEffect(()=>{\n    localStorage.setItem('size',String(size));\n  },[size]);\n  return <main>\n    <p>Cỡ {size}</p>\n    <button onClick={()=>setSize(size+2)}>Tăng</button>\n    <input aria-label=\"Tìm\" value={query} onChange={e=>setQuery(e.target.value)} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Raise the size to 14, reload, and it is 12 again. Reading is right (from <code>localStorage</code>), but the effect always <b>writes</b> the string <code>'12'</code> instead of the current value.</p><p>Write <code>size</code>: <code>String(size)</code>. The effect depends on <code>[size]</code>, so it runs on every change. The search text <code>query</code> is plain <code>useState</code>, nobody saves it, so it is empty after a reload.</p><pre><code>  React.useEffect(()=&gt;{\n    localStorage.setItem('size',String(size));\n  },[size]);</code></pre><p><b>Trace it:</b> empty storage: <code>?? 12</code> gives 12, the effect writes \"12\". \"Tăng\": 14, writes \"14\". Type \"A\", reload: reads \"14\", <code>Number</code> converts it, the search box is empty.</p><p><b>Wrong fix:</b> <code>String(size+2)</code>. Storage runs one step ahead: reloading without pressing anything makes the text grow.</p><p><code>Number(...)</code> is needed because storage holds strings; without it <code>size+2</code> concatenates into \"142\". With real Zustand, <code>persist</code> plus <code>partialize: s =&gt; ({size: s.size})</code> replaces this effect, and it is the same decision: which fields deserve to survive to the next visit.</p>",
+      "solutionExplanationHtmlVi": "<p>Tăng cỡ lên 14, tải lại lại thấy 12. Đọc thì đúng (lấy từ <code>localStorage</code>), nhưng effect luôn <b>ghi</b> chuỗi <code>'12'</code>, không ghi giá trị hiện tại.</p><p>Ghi đúng <code>size</code>: <code>String(size)</code>. Effect phụ thuộc <code>[size]</code> nên chạy mỗi khi cỡ đổi. Từ tìm <code>query</code> chỉ là <code>useState</code>, không ai lưu nó, nên tự rỗng sau khi tải.</p><pre><code>  React.useEffect(()=&gt;{\n    localStorage.setItem('size',String(size));\n  },[size]);</code></pre><p><b>Chạy tay:</b> kho trống: <code>?? 12</code> cho 12, effect ghi \"12\". \"Tăng\": 14, ghi \"14\". Gõ \"A\", tải lại: đọc \"14\", <code>Number</code> đổi thành số, ô tìm trống.</p><p><b>Sửa nhầm:</b> <code>String(size+2)</code>. Ghi đi trước màn hình một nấc: tải lại mà chưa bấm gì cũng thấy chữ tự to ra.</p><p><code>Number(...)</code> cần thiết vì kho chỉ chứa chuỗi; thiếu nó, <code>size+2</code> nối thành \"142\". Với Zustand thật, <code>persist</code> kèm <code>partialize: s =&gt; ({size: s.size})</code> thay cho effect này, và vẫn là cùng một quyết định: trường nào đáng sống qua lần truy cập sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Cỡ 14",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Cỡ 14",
+              "vi": "Bấm button → Chữ p Cỡ 14"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "A"
+              },
+              {
+                "hanhDong": "tai-lai"
+              }
+            ],
+            "moTa": {
+              "en": "Type A input → Reload → Property input value ",
+              "vi": "Gõ A input → Tải lại → Thuộc tính input value "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Cỡ 16",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "tai-lai"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Reload → Text p Cỡ 16",
+              "vi": "Bấm button → Bấm button → Tải lại → Chữ p Cỡ 16"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing the next size instead of the current one produces an extra increase on reload. The hidden check reloads after two changes.|||Nếu lưu cỡ chữ kế tiếp, số sẽ tăng thêm khi tải lại. Ca ẩn tải lại sau hai lần thay đổi."
+        },
+        {
+          "loi": "The initial value is twelve only when no stored size is present. A later session must recover the last actual user choice.|||Số 12 chỉ là giá trị mặc định khi chưa có dữ liệu. Phiên sau cần nhận lựa chọn cuối cùng của người dùng."
+        }
+      ]
+    },
+    {
+      "title": "Comparing selected fields after a store update",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 21,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Comparing selected fields after a store update</b> · Screen design</p><h4>Situation</h4>\n<p>A preview changes after every search edit. The design team needs to distinguish actual theme changes from unrelated typing.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Compare both selected fields with the baseline. Show Giữ when both match and Đổi when either differs.</li></ol>\n<h4>Example action and result</h4>\n<p>The user types a search term. The preview still reports Giữ.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>So các trường đã chọn sau khi cập nhật store</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Bản xem trước thay đổi sau mỗi lần sửa từ tìm. Nhóm thiết kế muốn phân biệt đổi giao diện thật với thao tác gõ chữ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn so cả hai trường với thiết lập gốc. Nếu cả hai khớp, màn hình hiện “Giữ”. Nếu một trường khác, màn hình hiện “Đổi”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng gõ từ tìm kiếm. Bản xem trước vẫn báo “Giữ”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user types a search term.|||Người dùng gõ từ tìm kiếm.",
+      "outputSpec": "The preview still reports Giữ.|||Bản xem trước vẫn báo “Giữ”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user types a search term.|||Người dùng gõ từ tìm kiếm.",
+          "output": "The preview still reports Giữ.|||Bản xem trước vẫn báo “Giữ”.",
+          "explanation": "Typing changes query alone, so both selected fields remain equal. Either button changes a field that the preview actually needs to display.|||Khi gõ, chỉ query thay đổi nên cả hai trường vẫn bằng nhau. Mỗi nút thay một trường mà bản xem trước cần."
+        }
+      ],
+      "hintsJson": [
+        "Read the selected shape. The preview only needs the numeric size and the current mode, although the store also contains a query.|||Bạn xem dữ liệu đã chọn. Bản xem trước chỉ cần cỡ chữ và chế độ hiện tại, dù store còn chứa từ tìm.",
+        "The selector constructs a fresh object each time. Compare the individual fields instead of comparing object references that are always distinct.|||Hàm chọn tạo object mới mỗi lần gọi. Bạn so từng trường thay vì so hai tham chiếu luôn khác nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction select(state){\n  return {size:state.size,mode:state.mode};\n}\nfunction same(a,b){\n  return a===b;\n}\nexport default function App(){\n  const [s,set]=React.useState({size:12,mode:'Sáng',query:''});\n  const old=select({size:12,mode:'Sáng'});\n  return <main>\n    <button onClick={()=>set({...s,size:14})}>Tăng</button>\n    <button onClick={()=>set({...s,mode:'Tối'})}>Đổi nền</button>\n    <input aria-label=\"Tìm\" value={s.query} onChange={e=>set({...s,query:e.target.value})}/>\n    <p role=\"status\">{same(old,select(s))?'Giữ':'Đổi'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction select(state){\n  return {size:state.size,mode:state.mode};\n}\nfunction same(a,b){\n  return a.size===b.size && a.mode===b.mode;\n}\nexport default function App(){\n  const [s,set]=React.useState({size:12,mode:'Sáng',query:''});\n  const old=select({size:12,mode:'Sáng'});\n  return <main>\n    <button onClick={()=>set({...s,size:14})}>Tăng</button>\n    <button onClick={()=>set({...s,mode:'Tối'})}>Đổi nền</button>\n    <input aria-label=\"Tìm\" value={s.query} onChange={e=>set({...s,query:e.target.value})}/>\n    <p role=\"status\">{same(old,select(s))?'Giữ':'Đổi'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The screen says \"Đổi\" before anything changes. <code>same</code> compares <code>a === b</code>, and <code>select</code> returns a new object each time, so the references are never equal.</p><p>Compare the <b>selected fields</b>: <code>size</code> and <code>mode</code>. <code>query</code> is not in <code>select</code>, so typing a search does not count as a visual change.</p><pre><code>function same(a,b){\n  return a.size===b.size &amp;&amp; a.mode===b.mode;\n}</code></pre><p><b>Trace it:</b> base <code>{12,'Sáng'}</code>. Type \"A\": selection <code>{12,'Sáng'}</code>, both match, \"Giữ\". \"Tăng\": size 14, \"Đổi\". \"Đổi nền\" alone: size matches, mode differs, \"Đổi\" too.</p><p><b>Wrong fix:</b> comparing <code>size</code> only. The background button is ignored. Every field the selector returns needs its clause in <code>same</code>; adding a field and forgetting to compare it is a very quiet bug.</p><p>Zustand ships <code>useShallow</code>, which does this shallow comparison over all keys so you need not list them. \"Shallow\" means one level only: a field holding an array rebuilt each time still counts as different.</p>",
+      "solutionExplanationHtmlVi": "<p>Chưa đổi gì mà màn hình đã báo \"Đổi\". <code>same</code> so <code>a === b</code>, mà <code>select</code> mỗi lần trả một object mới, nên hai tham chiếu không bao giờ bằng nhau.</p><p>So <b>từng trường được chọn</b>: <code>size</code> và <code>mode</code>. <code>query</code> không nằm trong <code>select</code> nên gõ tìm kiếm không tính là đổi giao diện.</p><pre><code>function same(a,b){\n  return a.size===b.size &amp;&amp; a.mode===b.mode;\n}</code></pre><p><b>Chạy tay:</b> gốc <code>{12,'Sáng'}</code>. Gõ \"A\": chọn ra <code>{12,'Sáng'}</code>, hai trường khớp, \"Giữ\". \"Tăng\": size 14, \"Đổi\". Chỉ \"Đổi nền\": size khớp nhưng mode khác, cũng \"Đổi\".</p><p><b>Sửa nhầm:</b> chỉ so <code>size</code>. Nút đổi nền bị bỏ qua. Mỗi trường selector trả ra cần một vế trong <code>same</code>; thêm trường mà quên so là loại lỗi rất khó thấy.</p><p>Zustand có sẵn <code>useShallow</code> làm phép so nông này cho mọi khoá, nên không phải liệt kê tay. \"Nông\" nghĩa là chỉ so một tầng: nếu trường là mảng được tạo mới mỗi lần, nó vẫn bị coi là khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Giữ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "A"
+              }
+            ],
+            "moTa": {
+              "en": "Type A input → Text p Giữ",
+              "vi": "Gõ A input → Chữ p Giữ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đổi",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Đổi",
+              "vi": "Bấm button → Chữ p Đổi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đổi",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Text p Đổi",
+              "vi": "Bấm button #2 → Chữ p Đổi"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only the size misses a mode change. The hidden background switch expects Đổi while the size is still twelve.|||Nếu chỉ so cỡ chữ, chương trình bỏ sót lần đổi nền. Ca ẩn mong đợi “Đổi” khi cỡ chữ vẫn là 12."
+        },
+        {
+          "loi": "The reported decision compares the latest selection against the original pair, rather than comparing two consecutive edits.|||Kết quả so lựa chọn mới nhất với cặp ban đầu. Chương trình không so hai lần sửa liên tiếp."
+        }
+      ]
+    }
+  ]
+}

@@ -61,6 +61,9 @@ const starter = (n, ten, ghiChu) =>
   '-- Chạy đúng những câu lệnh trong khối "kết quả mong đợi" rồi đối chiếu\n' +
   '-- từng dòng một trước khi nộp.\n';
 
+/** Khung cho file .prisma — lược đồ Prisma chỉ nhận chú thích `//`, gặp `--` là P1012. */
+const starterPrisma = (n, ten, ghiChu) => starter(n, ten, ghiChu).replace(/^-- /gm, '// ');
+
 /** Khung cho các câu TypeScript — mốc là chú thích `//` để file vẫn chạy được. */
 const starterTs = (n, ten, ghiChu) =>
   `// ── ĐỀ CHO SẴN — KHÔNG SỬA ─────────────────────────────────────────────\n` +
@@ -666,7 +669,7 @@ export default {
             '</ul>' +
             '<p>Có bốn thứ bị chấm mà một lược đồ chỉ cần validate được vẫn sẽ làm sai: mỗi trong năm khoá ngoại nhận hành vi tham chiếu nào, hai liên kết tới <code>NguoiDung</code> có mang hai tên quan hệ khác nhau không, <code>@@unique</code> dùng <code>map:</code> hay <code>name:</code>, và những cột chẳng ai tự đánh chỉ mục hộ đã có chỉ mục chưa.</p>',
           ),
-          starterCode: starter(1, 'them-vao-schema.prisma',
+          starterCode: starterPrisma(1, 'them-vao-schema.prisma',
             'Chep nguyen khoi nay vao cuoi prisma/schema.prisma cua ban, roi\n' +
             'them cac truong quan he nguoc vao NguoiDung, BaiViet va BinhLuan.\n' +
             'Giu mot ban sao luoc do NEN o prisma/schema-nen.prisma de chay\n' +

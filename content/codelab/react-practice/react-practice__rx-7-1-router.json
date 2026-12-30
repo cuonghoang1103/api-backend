@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-7-1-router",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-7-1-router"
+  },
+  "exercises": [
+    {
+      "title": "Keep leading zeros in a route ID",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Keep leading zeros in a route ID</b> · Warm-up</p><h4>Situation</h4>\n<p>The archive assigns separate files to 07 and 7. The clerk sees the same file label for both.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Display the exact ID after Hồ sơ and a space.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters 12 in Mã hồ sơ. The paragraph changes from Hồ sơ 07 to Hồ sơ 12.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Giữ số 0 đầu mã trên đường dẫn</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Kho lưu trữ có hai hồ sơ 07 và 7. Nhân viên thấy cùng một nhãn cho cả hai.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện nguyên mã sau chữ “Hồ sơ” và một dấu cách.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập 12 vào ô “Mã hồ sơ”. Dòng chữ đổi từ Hồ sơ 07 sang Hồ sơ 12.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters 12 in Mã hồ sơ.|||Người dùng nhập 12 vào ô “Mã hồ sơ”.",
+      "outputSpec": "The paragraph changes from Hồ sơ 07 to Hồ sơ 12.|||Dòng chữ đổi từ Hồ sơ 07 sang Hồ sơ 12.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters 12 in Mã hồ sơ.|||Người dùng nhập 12 vào ô “Mã hồ sơ”.",
+          "output": "The paragraph changes from Hồ sơ 07 to Hồ sơ 12.|||Dòng chữ đổi từ Hồ sơ 07 sang Hồ sơ 12.",
+          "explanation": "Start with id set to \"07\". The first calculation gives Hồ sơ 07. When the user edits Mã hồ sơ, onChange reads the new text.|||Ban đầu id bằng \"07\" nên phép tính đầu cho Hồ sơ 07. Khi người dùng sửa ô “Mã hồ sơ”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Inspect Number(id) first. It changes the value before React sees the label.|||Bạn xem Number(id) trước vì phép đổi kiểu làm mất chữ số trước khi React nhận nhãn.",
+        "An identifier answers which record to open. Arithmetic has no role here, even if every character happens to be a digit.|||Mã cho biết cần mở hồ sơ nào. Bạn không cần tính toán với mã dù toàn bộ ký tự đều là chữ số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [id, setValue] = React.useState(\"07\");\n  const result = \"Hồ sơ \"+Number(id);\n  return <main>\n    <label>Mã hồ sơ<input value={id} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [id, setValue] = React.useState(\"07\");\n  const result = \"Hồ sơ \"+id;\n  return <main>\n    <label>Mã hồ sơ<input value={id} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Files \"07\" and \"7\" get the same label. <code>Number(\"07\")</code> is 7: converting drops the leading zero, which is exactly what tells these two apart.</p><p>A file code looks numeric but is an <b>identifier</b>; nobody does arithmetic on it. Keep it a string: <code>\"Hồ sơ \" + id</code>.</p><pre><code>export default function App() {\n  const [id, setValue] = React.useState(\"07\");\n  const result = \"Hồ sơ \"+id;\n  return &lt;main&gt;\n    &lt;label&gt;Mã hồ sơ&lt;input value={id} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>id</code> = \"07\" → \"Hồ sơ 07\". Type \"7\" → \"Hồ sơ 7\". \"12\" → \"Hồ sơ 12\". \"A-03\" still displays, where the old code gave \"NaN\".</p><p><b>Wrong fix:</b> hardcoding \"Hồ sơ 07\". Right on load, unmoved by typing.</p><p>This matters for routing: everything taken from a path (<code>/files/07</code>) reaches you as a string. Phone numbers, postcodes and student ids are the same. Convert to a number only when you really need to calculate.</p>",
+      "solutionExplanationHtmlVi": "<p>Hồ sơ \"07\" và \"7\" hiện cùng một nhãn. <code>Number(\"07\")</code> là 7: đổi sang số thì số 0 đứng đầu biến mất, mà hai hồ sơ này khác nhau đúng ở số 0 đó.</p><p>Mã hồ sơ trông giống số nhưng là <b>định danh</b>: không ai cộng trừ nó. Giữ nguyên là chuỗi: <code>\"Hồ sơ \" + id</code>.</p><pre><code>export default function App() {\n  const [id, setValue] = React.useState(\"07\");\n  const result = \"Hồ sơ \"+id;\n  return &lt;main&gt;\n    &lt;label&gt;Mã hồ sơ&lt;input value={id} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>id</code> = \"07\" → \"Hồ sơ 07\". Gõ \"7\" → \"Hồ sơ 7\". Gõ \"12\" → \"Hồ sơ 12\". Gõ \"A-03\" vẫn hiện đúng, còn mã cũ cho \"NaN\".</p><p><b>Sửa nhầm:</b> viết cứng \"Hồ sơ 07\". Đúng lúc mở trang, gõ gì cũng không đổi.</p><p>Điều này quan trọng với router: mọi thứ lấy từ đường dẫn (<code>/files/07</code>) đến tay bạn đều là chuỗi. Số điện thoại, mã bưu chính, mã sinh viên cũng vậy. Chỉ đổi sang số khi thật sự cần tính toán.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Hồ sơ 07",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Hồ sơ 07",
+              "vi": "Chữ p Hồ sơ 07"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Hồ sơ 12",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "12"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type 12 input → Text p Hồ sơ 12",
+              "vi": "Gõ 12 input → Chữ p Hồ sơ 12"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed label passes the first check but the second record must show 12. A numeric conversion fails on 07.|||Nhãn cố định qua ca đầu nhưng hồ sơ thứ hai cần hiện 12. Ép sang số làm hỏng mã 07."
+        },
+        {
+          "loi": "When React calls App again, it reads \"12\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Hồ sơ 12.|||Khi React gọi lại App, hàm đọc \"12\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Hồ sơ 12."
+        }
+      ]
+    },
+    {
+      "title": "Route parameters and relative links",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Route parameters and relative links</b> · Code reading</p><h4>Situation</h4>\n<p>The archive assigns separate files to 07 and 7. The clerk sees the same file label for both.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The route provides id “8”. The label id + 1 reads “81”.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc tham số và liên kết tương đối</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Kho lưu trữ có hai hồ sơ 07 và 7. Nhân viên thấy cùng một nhãn cho cả hai.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Route cấp id “8”. Nhãn id + 1 ghi “81”.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The route provides id “8”.|||Route cấp id “8”.",
+      "outputSpec": "The label id + 1 reads “81”.|||Nhãn id + 1 ghi “81”.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The route provides id “8”.|||Route cấp id “8”.",
+          "output": "The label id + 1 reads “81”.|||Nhãn id + 1 ghi “81”.",
+          "explanation": "A relative child link keeps the matched parent. A leading slash would instead start at the root.|||Liên kết tương đối giữ đường dẫn cha đã khớp. Nếu thêm dấu gạch chéo đầu, đường dẫn bắt đầu từ gốc."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the shape of params first. React Router 8.4.0 supplies string values for matched parameters. The two examples illustrate URL rules in JavaScript.|||Bạn xem dạng của params trước. React Router 8.4.0 trả chuỗi cho tham số khớp. Hai đoạn JavaScript minh họa quy tắc của URL.",
+        "The plus operator joins text here. The string survives even when the parameter only contains digits.|||Dấu cộng nối chữ vì id là chuỗi. Chuỗi vẫn giữ nguyên khi tham số chỉ gồm chữ số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a 071 / 071\nq2 b /files/07/edit / /files/07/edit\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>params.id</code> is the string <code>'07'</code>. When one side of <code>+</code> is a string, <code>+</code> <b>concatenates</b>: <code>'07' + 1</code> gives <code>071</code>.</p><ul><li>\"08\" assumes numeric addition that keeps the zero.</li><li>\"8\" is what you would get after <code>Number</code>.</li><li>\"71\" assumes the zero drops first and then joins.</li></ul><p>Route parameters are <b>always</b> strings, digits or not. To calculate, convert yourself and check <code>Number.isNaN</code>, since users can type anything into the address.</p><p>Question 2: the relative link <code>edit</code> is appended to the matched route: <code>/files/07/edit</code>.</p><ul><li>\"/files/07\" is where you already are.</li><li>\"/files/edit\" is how a plain <code>&lt;a href&gt;</code> resolves against an address without a trailing slash, replacing the last segment; React Router's <code>Link</code> follows the route tree.</li><li>\"/edit\" happens only with <code>to=\"/edit\"</code>.</li></ul>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>params.id</code> là chuỗi <code>'07'</code>. Một bên của <code>+</code> là chuỗi thì <code>+</code> <b>nối chữ</b>: <code>'07' + 1</code> thành <code>071</code>.</p><ul><li>\"08\" tưởng cộng số mà giữ số 0.</li><li>\"8\" là kết quả nếu đã đổi bằng <code>Number</code> trước.</li><li>\"71\" tưởng số 0 đầu tự rụng rồi mới nối.</li></ul><p>Tham số route <b>luôn</b> là chuỗi, kể cả toàn chữ số. Muốn tính thì tự đổi, và kiểm <code>Number.isNaN</code> vì người dùng gõ gì vào địa chỉ cũng được.</p><p>Câu 2: liên kết tương đối <code>edit</code> nối vào sau route đang khớp: <code>/files/07/edit</code>.</p><ul><li>\"/files/07\" là trang đang đứng, không đi đâu.</li><li>\"/files/edit\" là cách thẻ <code>&lt;a href&gt;</code> thường xử lý địa chỉ không có dấu <code>/</code> cuối, thay đoạn cuối; <code>Link</code> của React Router tính theo cây route.</li><li>\"/edit\" chỉ đúng khi viết <code>to=\"/edit\"</code>.</li></ul>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const params={id:'07'};\nparams.id+1</code></pre><p>What will a label using id + 1 show? / Nhãn dùng id + 1 hiện gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "071 / 071"
+              },
+              {
+                "ma": "b",
+                "noiDung": "08 / 08"
+              },
+              {
+                "ma": "c",
+                "noiDung": "8 / 8"
+              },
+              {
+                "ma": "d",
+                "noiDung": "71 / 71"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The plus operator joins text here. The string survives even when the parameter only contains digits. / Dấu cộng nối chữ vì id là chuỗi. Chuỗi vẫn giữ nguyên khi tham số chỉ gồm chữ số.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const parent='/files/07';\nparent+'/edit'</code></pre><p>A child link points to edit under the current route. Which path should it open? / Liên kết con trỏ tới edit dưới route hiện tại. Khách sẽ tới đâu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "/files/07 / /files/07"
+              },
+              {
+                "ma": "b",
+                "noiDung": "/files/07/edit / /files/07/edit"
+              },
+              {
+                "ma": "c",
+                "noiDung": "/files/edit / /files/edit"
+              },
+              {
+                "ma": "d",
+                "noiDung": "/edit / /edit"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A relative child link keeps the matched parent. A leading slash would instead start at the root. / Liên kết tương đối giữ đường dẫn cha đã khớp. Nếu thêm dấu gạch chéo đầu, đường dẫn bắt đầu từ gốc.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed label passes the first check but the second record must show 12. A numeric conversion fails on 07.|||Nhãn cố định qua ca đầu nhưng hồ sơ thứ hai cần hiện 12. Ép sang số làm hỏng mã 07."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The route provides id “8”. The label id + 1 reads “81”. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Route cấp id “8”. Nhãn id + 1 ghi “81”. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Every archive link opens the first file",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Every archive link opens the first file</b> · Local lab</p><h4>Situation</h4>\n<p>The clerk follows the link to 12. The address changes but the title still shows 07.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/files.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Use the current route parameter to select a file.</li><li>Show Không tìm thấy for unknown IDs and keep the link back.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens /files/12 and selects Danh sách. The title reads Biên bản before the list returns.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Mọi liên kết đều mở hồ sơ đầu tiên</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhân viên mở liên kết đến 12. Địa chỉ đổi nhưng tiêu đề vẫn ghi 07.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/files.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dùng tham số route hiện tại để chọn hồ sơ.</li><li>Hiện “Không tìm thấy” cho mã lạ và giữ liên kết quay lại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở /files/12 rồi chọn “Danh sách”. Tiêu đề ghi “Biên bản” trước khi danh sách hiện lại.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk opens /files/12 and selects Danh sách.|||Nhân viên mở /files/12 rồi chọn “Danh sách”.",
+      "outputSpec": "The title reads Biên bản before the list returns.|||Tiêu đề ghi “Biên bản” trước khi danh sách hiện lại.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens /files/12 and selects Danh sách.|||Nhân viên mở /files/12 rồi chọn “Danh sách”.",
+          "output": "The title reads Biên bản before the list returns.|||Tiêu đề ghi “Biên bản” trước khi danh sách hiện lại.",
+          "explanation": "Try a direct visit to /files/99. No record has that ID, so reading title directly would throw before the user could go back.|||Bạn thử mở thẳng /files/99. Không hồ sơ nào có mã ấy nên nếu đọc title trực tiếp, chương trình sẽ lỗi trước khi khách quay lại được."
+        }
+      ],
+      "hintsJson": [
+        "Look in Detail at the argument to find. That is the first place where the address can stop influencing the view.|||Bạn xem đối số của find trong Detail trước. Đây là chỗ đầu tiên mà địa chỉ có thể mất tác dụng lên màn hình.",
+        "The home page creates two distinct links. When the second one matches /files/:id, the router supplies the string 12. The current lookup always picks index zero, which belongs to 07.|||Trang đầu tạo hai liên kết khác nhau. Khi liên kết thứ hai khớp /files/:id, router cấp chuỗi 12. Mã cũ luôn lấy phần tử đầu, tức hồ sơ 07."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter, Routes, Route, Link, useParams} from 'react-router';\nimport {files} from './lib/files.js';\n\nfunction Home() {\n  return <nav aria-label=\"Hồ sơ\">\n    {files.map(file => <Link key={file.id} to={'/files/'+file.id}>{file.id}</Link>)}\n  </nav>;\n}\n\nfunction Detail() {\n  const {id} = useParams();\n  const record = files[0];\n  return <main>\n    <h1>{record?.title ?? 'Không tìm thấy'}</h1>\n    <Link to=\"/\">Danh sách</Link>\n  </main>;\n}\n\nexport default function App({path='/'}) {\n  return <MemoryRouter initialEntries={[path]}>\n    <Routes>\n      <Route path=\"/\" element={<Home />} />\n      <Route path=\"/files/:id\" element={<Detail />} />\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/lib/files.js",
+          "language": "javascript",
+          "code": "export const files = [\n  {id:'07',title:'Phiếu nhập'},\n  {id:'12',title:'Biên bản'}\n];\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('open another file and return',async()=>{\n  render(<App />);\n  const u=user();\n  await u.click(screen.getByRole('link',{name:'12'}));\n  expect(screen.getByRole('heading').textContent).toBe('Biên bản');\n  await u.click(screen.getByRole('link',{name:'Danh sách'}));\n  expect(screen.getAllByRole('link')).toHaveLength(2);\n});\ntest('unknown direct link',()=>{\n  render(<App path=\"/files/99\" />);\n  expect(screen.getByRole('heading').textContent).toBe('Không tìm thấy');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter, Routes, Route, Link, useParams} from 'react-router';\nimport {files} from './lib/files.js';\n\nfunction Home() {\n  return <nav aria-label=\"Hồ sơ\">\n    {files.map(file => <Link key={file.id} to={'/files/'+file.id}>{file.id}</Link>)}\n  </nav>;\n}\n\nfunction Detail() {\n  const {id} = useParams();\n  const record = files.find(file => file.id === id);\n  return <main>\n    <h1>{record?.title ?? 'Không tìm thấy'}</h1>\n    <Link to=\"/\">Danh sách</Link>\n  </main>;\n}\n\nexport default function App({path='/'}) {\n  return <MemoryRouter initialEntries={[path]}>\n    <Routes>\n      <Route path=\"/\" element={<Home />} />\n      <Route path=\"/files/:id\" element={<Detail />} />\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/lib/files.js",
+          "language": "javascript",
+          "code": "export const files = [\n  {id:'07',title:'Phiếu nhập'},\n  {id:'12',title:'Biên bản'}\n];\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('open another file and return',async()=>{\n  render(<App />);\n  const u=user();\n  await u.click(screen.getByRole('link',{name:'12'}));\n  expect(screen.getByRole('heading').textContent).toBe('Biên bản');\n  await u.click(screen.getByRole('link',{name:'Danh sách'}));\n  expect(screen.getAllByRole('link')).toHaveLength(2);\n});\ntest('unknown direct link',()=>{\n  render(<App path=\"/files/99\" />);\n  expect(screen.getByRole('heading').textContent).toBe('Không tìm thấy');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The address changes to <code>/files/12</code> while the heading still shows record 07. The route matches, but <code>Detail</code> takes <code>files[0]</code> and never looks at the address.</p><p><code>useParams()</code> returns the dynamic parts of the route; <code>path=\"/files/:id\"</code> gives <code>{id:'12'}</code>. Look the record up with <code>find</code>. A miss yields <code>undefined</code>, so <code>record?.title ?? 'Không tìm thấy'</code> covers unknown codes too. Compare two <b>strings</b> with <code>===</code>; no conversion.</p><pre><code>import React from 'react';\nimport {MemoryRouter, Routes, Route, Link, useParams} from 'react-router';\nimport {files} from './lib/files.js';\n\nfunction Home() {\n  return &lt;nav aria-label=\"Hồ sơ\"&gt;\n    {files.map(file =&gt; &lt;Link key={file.id} to={'/files/'+file.id}&gt;{file.id}&lt;/Link&gt;)}\n  &lt;/nav&gt;;\n}\n\nfunction Detail() {\n  const {id} = useParams();\n  const record = files.find(file =&gt; file.id === id);\n  return &lt;main&gt;\n    &lt;h1&gt;{record?.title ?? 'Không tìm thấy'}&lt;/h1&gt;\n    &lt;Link to=\"/\"&gt;Danh sách&lt;/Link&gt;\n  &lt;/main&gt;;\n}\n\nexport default function App({path='/'}) {\n  return &lt;MemoryRouter initialEntries={[path]}&gt;\n    &lt;Routes&gt;\n      &lt;Route path=\"/\" element={&lt;Home /&gt;} /&gt;\n      &lt;Route path=\"/files/:id\" element={&lt;Detail /&gt;} /&gt;\n    &lt;/Routes&gt;\n  &lt;/MemoryRouter&gt;;\n}\n</code></pre><p><b>Trace it:</b> <code>/</code> has two links. Click 12: <code>id</code> = '12' → \"Biên bản\". \"Danh sách\": back to <code>/</code>. Open <code>/files/99</code> directly: \"Không tìm thấy\", with a way back.</p><p><b>Wrong fix:</b> <code>files[1]</code>. The 12 link looks right while 07 and 99 both show \"Biên bản\".</p><p>The exercise uses <code>MemoryRouter</code> so tests can run, with the address held in memory; a real browser app uses <code>BrowserRouter</code> or <code>createBrowserRouter</code>, and <code>useParams</code> stays the same. This one runs on your machine: install the packages and run the tests in <code>App.test.jsx</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Địa chỉ đổi sang <code>/files/12</code> mà tiêu đề vẫn là phiếu 07. Route khớp đúng, nhưng <code>Detail</code> lấy <code>files[0]</code> và không hỏi địa chỉ.</p><p><code>useParams()</code> trả các phần động của route; <code>path=\"/files/:id\"</code> cho <code>{id:'12'}</code>. Tìm hồ sơ bằng <code>find</code>. Không thấy thì <code>find</code> trả <code>undefined</code>, nên <code>record?.title ?? 'Không tìm thấy'</code> lo luôn mã lạ. So sánh <code>===</code> giữa hai <b>chuỗi</b>, không đổi sang số.</p><pre><code>import React from 'react';\nimport {MemoryRouter, Routes, Route, Link, useParams} from 'react-router';\nimport {files} from './lib/files.js';\n\nfunction Home() {\n  return &lt;nav aria-label=\"Hồ sơ\"&gt;\n    {files.map(file =&gt; &lt;Link key={file.id} to={'/files/'+file.id}&gt;{file.id}&lt;/Link&gt;)}\n  &lt;/nav&gt;;\n}\n\nfunction Detail() {\n  const {id} = useParams();\n  const record = files.find(file =&gt; file.id === id);\n  return &lt;main&gt;\n    &lt;h1&gt;{record?.title ?? 'Không tìm thấy'}&lt;/h1&gt;\n    &lt;Link to=\"/\"&gt;Danh sách&lt;/Link&gt;\n  &lt;/main&gt;;\n}\n\nexport default function App({path='/'}) {\n  return &lt;MemoryRouter initialEntries={[path]}&gt;\n    &lt;Routes&gt;\n      &lt;Route path=\"/\" element={&lt;Home /&gt;} /&gt;\n      &lt;Route path=\"/files/:id\" element={&lt;Detail /&gt;} /&gt;\n    &lt;/Routes&gt;\n  &lt;/MemoryRouter&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> <code>/</code> có hai liên kết. Bấm 12: <code>id</code> = '12' → \"Biên bản\". \"Danh sách\": về <code>/</code>. Mở thẳng <code>/files/99</code>: \"Không tìm thấy\", vẫn có đường về.</p><p><b>Sửa nhầm:</b> <code>files[1]</code>. Liên kết 12 trông đúng, còn 07 và 99 đều ra \"Biên bản\".</p><p>Bài dùng <code>MemoryRouter</code> để chạy trong test, địa chỉ nằm trong bộ nhớ; ứng dụng thật trên trình duyệt dùng <code>BrowserRouter</code> hoặc <code>createBrowserRouter</code>, còn phần <code>useParams</code> giữ nguyên. Đề này chạy trên máy bạn: cài gói rồi chạy test trong tệp <code>App.test.jsx</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The first record happens to work with a fixed index. The direct visit to 12 and the missing ID case expose that shortcut.|||Chọn chỉ số cố định vẫn đúng với hồ sơ đầu. Ca mở thẳng 12 và ca mã lạ phát hiện cách làm này."
+        },
+        {
+          "loi": "Read useParams inside Detail and compare IDs as strings. After navigation React runs the same component with the new match, so the lookup runs again.|||Bạn gọi useParams trong Detail rồi so mã dạng chuỗi. Sau khi chuyển trang, React gọi lại component với kết quả khớp mới nên phép tìm chạy lại."
+        }
+      ]
+    }
+  ]
+}

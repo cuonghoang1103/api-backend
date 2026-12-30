@@ -1,0 +1,77 @@
+=== 1
+[vi]
+Tra cứu đã hỏng mà màn hình vẫn "Đợi". `result` viết cứng, không nhìn `status`.
+
+Chọn chữ theo trạng thái: `status === 'error' ? 'Lỗi' : 'Đợi'`.
+
+[code]
+
+**Chạy tay:** "pending" → "Đợi". "Nhận phản hồi" → "error" → "Lỗi".
+
+**Sửa nhầm:** viết cứng "Lỗi". Mở trang đã báo hỏng khi chưa gửi gì.
+
+Toán tử ba ngôi này gom mọi trạng thái không phải lỗi vào "Đợi". Với hai trạng thái thì ổn; thêm "thành công" là nó vẫn nói "Đợi" mãi, đúng loại lỗi bài đang sửa. Khi có từ ba trạng thái, viết từng nhánh rõ ràng. Với test, trạng thái "đến muộn" này là thứ bạn chờ bằng `await screen.findByText('Lỗi')`, không phải bằng cách ngủ vài trăm mili giây. Thông báo lỗi thật nên có `role="alert"` để được đọc lên ngay.
+[en]
+The lookup has failed while the screen still says "Đợi". `result` is hardcoded and ignores `status`.
+
+Pick the text from the status: `status === 'error' ? 'Lỗi' : 'Đợi'`.
+
+[code]
+
+**Trace it:** "pending" → "Đợi". "Nhận phản hồi" → "error" → "Lỗi".
+
+**Wrong fix:** hardcoding "Lỗi". The page reports failure before anything is sent.
+
+This ternary lumps every non-error state into "Đợi". Fine with two states; add "success" and it says "Đợi" forever, the very bug being fixed. From three states up, write each branch explicitly. In tests, this late-arriving state is what you await with `await screen.findByText('Lỗi')`, not by sleeping a few hundred milliseconds. A real error message should carry `role="alert"` so it is announced at once.
+=== 2
+[vi]
+Câu 1: lúc này mảng chỉ có "Đợi", `includes('Xong')` là `false`. Giống `getByText('Xong')` chạy ngay sau khi bấm: chữ chưa có, nó ném lỗi.
+
+- "true" tưởng truy vấn tự đợi.
+- "Đợi", "Xong" trả chuỗi trong khi phép gọi trả đúng sai.
+
+Câu 2: mảng giờ có hai ảnh chụp, `find` thấy `Xong`.
+
+- "Đợi" lấy ảnh đầu.
+- "undefined" là khi không bao giờ thấy.
+- "false" là kiểu kết quả của `includes`, không phải `find`.
+
+Ba họ truy vấn cần thuộc: `getBy` lấy ngay, không có là lỗi; `queryBy` lấy ngay, không có là `null`, dùng để khẳng định vắng mặt; `findBy` trả promise, **đợi** tới khi xuất hiện hoặc hết hạn (mặc định 1 giây). Nội dung đến sau thao tác bất đồng bộ thì dùng `await findBy...`. Ngủ một khoảng cố định vừa chậm vừa chập chờn.
+[en]
+Question 1: right now the array holds only "Đợi", so `includes('Xong')` is `false`. Like `getByText('Xong')` straight after a click: the text is not there yet and it throws.
+
+- "true" assumes queries wait by themselves.
+- "Đợi", "Xong" return strings where the call returns a boolean.
+
+Question 2: the array now holds two snapshots and `find` locates `Xong`.
+
+- "Đợi" takes the first snapshot.
+- "undefined" is for never finding it.
+- "false" is the kind of result `includes` gives, not `find`.
+
+Know the three query families: `getBy` looks now and errors if absent; `queryBy` looks now and returns `null`, for asserting absence; `findBy` returns a promise and **waits** until it appears or times out (1 second by default). For content arriving after async work use `await findBy...`. Fixed sleeps are both slow and flaky.
+=== 3
+[vi]
+Test cũ dừng ở cảnh báo đầu tiên, nên nút "Thử lại" mất hàm xử lý cũng không ai biết. Muốn bắt lỗi phải **đi tiếp qua nút đó**.
+
+Cần một `request` giả cư xử khác nhau theo lần gọi: lần đầu ném lỗi, lần sau trả dữ liệu. Sau đó: bấm "Tải", đợi cảnh báo, bấm "Thử lại", đợi tiêu đề, kiểm cảnh báo đã mất.
+
+[code]
+
+**Chạy tay** bản đúng: `calls`=1 ném → "Lỗi". Thử lại: `calls`=2 → `<h1>Đã nhận</h1>`. Bản lỗi: nút không có `onClick`, màn hình đứng ở cảnh báo, `findByRole('heading')` hết giờ, test đỏ.
+
+**Sửa nhầm:** để trống phần khẳng định sau khi bấm. Test không có `expect` cho kết quả thì bản nào cũng xanh.
+
+`findBy` thay cho việc ngủ cố định: xong sớm thì đi tiếp ngay. Đếm lượt gọi trong chính hàm giả giúp test tự đủ, không phụ thuộc mạng. Muốn chặt hơn, kiểm `calls` bằng 2 để chắc nút không gửi hai lần. Đề chạy trên máy bạn bằng `npm run check`.
+[en]
+The old test stops at the first alert, so a "Thử lại" button with no handler goes unnoticed. To catch it you must **go on through that button**.
+
+You need a fake `request` that behaves differently per call: throw first, return data next. Then: click "Tải", await the alert, click "Thử lại", await the heading, check the alert is gone.
+
+[code]
+
+**Trace** the correct build: `calls`=1 throws → "Lỗi". Retry: `calls`=2 → `<h1>Đã nhận</h1>`. Broken build: the button has no `onClick`, the alert stays, `findByRole('heading')` times out, the test goes red.
+
+**Wrong fix:** leaving the part after the click without assertions. A test with no `expect` on the outcome passes any build.
+
+`findBy` replaces fixed sleeps: it continues as soon as the element appears. Counting calls inside the fake keeps the test self-contained, with no network. To be stricter, assert `calls` is 2 so the button does not send twice. Run it on your machine with `npm run check`.

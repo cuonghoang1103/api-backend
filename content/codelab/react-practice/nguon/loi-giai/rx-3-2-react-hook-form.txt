@@ -1,0 +1,156 @@
+=== 1
+[vi]
+Gõ " A " (chữ A có dấu cách hai bên) mà được nhận, vì quy tắc đếm cả dấu cách: độ dài 3. Người dùng không coi dấu cách là một phần của mã.
+
+Thứ tự quyết định: **làm sạch trước, kiểm sau**. `trim()` chỉ bỏ khoảng trắng ở hai đầu, giữ khoảng trắng giữa. Sau đó mới hỏi độ dài, và trả về chính chuỗi đã sạch.
+
+[code]
+
+**Chạy tay:** " A " → "A", dài 1, "Mã quá ngắn". " AB " → "AB", đạt. " A B " → "A B", dài 3, đạt và giữ dấu cách giữa.
+
+**Sửa nhầm:** `raw.replaceAll(" ", "")`. Hai ví dụ đầu đúng, nhưng "A B" thành "AB": mã bị sửa thành một mã khác mà không ai báo. Cần thử một chuỗi có khoảng trắng **ở giữa**.
+
+Trong dự án dùng Zod, cùng ý này viết `z.string().trim().min(2)`, và thứ tự `trim` trước `min` cũng quan trọng y như ở đây. Trình chấm web không có Zod nên ta viết hàm thường; bài VS Code của mục này dùng thư viện thật.
+[en]
+Typing " A " (an A with a space on each side) is accepted because the rule counts the spaces: length 3. Users do not consider those spaces part of the code.
+
+Order decides: **clean first, validate second**. `trim()` removes only leading and trailing whitespace and keeps inner spaces. Then check the length and return the cleaned string.
+
+[code]
+
+**Trace it:** " A " → "A", length 1, "Mã quá ngắn". " AB " → "AB", passes. " A B " → "A B", length 3, passes and keeps the inner space.
+
+**Wrong fix:** `raw.replaceAll(" ", "")`. The first two examples work, but "A B" becomes "AB": the code is silently turned into another code. You need a test string with a space **in the middle**.
+
+With Zod the same idea is `z.string().trim().min(2)`, and putting `trim` before `min` matters just as it does here. The web checker has no Zod, so we write a plain function; the VS Code lab of this lesson uses the real library.
+=== 2
+[vi]
+Mô hình này bắt chước chế độ "chỉ kiểm sau khi rời ô" (`onTouched`). `check` trả `true` (có lỗi) khi **cả hai**: đã chạm ô **và** ngắn hơn 3 ký tự.
+
+Câu 1: lúc đầu `touched` là `false`, nên dù "AB" ngắn vẫn `false`. Sau blur, `touched` là `true`: "AB" cho `true`, "ABC" cho `false`. Nhật ký `false, true, false`.
+
+- "false, true, true" nghĩ rằng lỗi đã hiện thì không tự hết.
+- "true, true, false" kiểm ngay từ đầu, bỏ qua `touched`.
+- "false, false, false" coi "AB" đủ dài.
+
+Câu 2: `trim` trước: "A", "B C", "". Lọc độ dài ≥ 2 chỉ còn `B C`, dài 3 vì dấu cách giữa vẫn tính. "BC" nghĩ `trim` xoá mọi dấu cách; "A, B C" đúng nếu đếm trước khi cắt.
+
+Vì sao người ta chờ rời ô mới báo lỗi? Đang gõ chữ đầu mà đã đỏ "quá ngắn" là mắng người dùng khi họ chưa làm xong.
+[en]
+This model imitates "validate after leaving the field" (`onTouched`). `check` returns `true` (an error) only when **both** hold: the field was touched **and** it is shorter than 3.
+
+Question 1: at first `touched` is `false`, so even the short "AB" gives `false`. After blur `touched` is `true`: "AB" gives `true`, "ABC" gives `false`. Log: `false, true, false`.
+
+- "false, true, true" assumes a shown error never clears.
+- "true, true, false" validates from the start, ignoring `touched`.
+- "false, false, false" treats "AB" as long enough.
+
+Question 2: `trim` first: "A", "B C", "". Keeping length ≥ 2 leaves only `B C`, length 3 since the inner space counts. "BC" assumes `trim` removes every space; "A, B C" would follow from counting before trimming.
+
+Why wait for blur? Turning red with "too short" at the first letter scolds users before they have finished.
+=== 3
+[vi]
+Bản xem trước báo "Tối thiểu 3" mà bấm "Lưu" vẫn nhận "AB". Có hai luật sống song song: `validate` (≥ 3 sau khi cắt) và một điều kiện viết riêng trong `save` (`raw.length >= 2`). Hai nơi giữ một luật thì sớm muộn cũng lệch.
+
+Góp ý quan trọng nhất là **d**: lưu dựa trên **kết quả đã kiểm** và lưu giá trị đã làm sạch. Đợi gửi mới hiện lỗi (a) hay đổi tên nút (b) không làm hai luật khớp nhau; lưu chuỗi gốc (c) đưa dấu cách thừa vào dữ liệu.
+
+[code]
+
+**Chạy tay:** " ABC ": `result` là `{value:'ABC', error:''}`, lưu "ABC", ô vẫn giữ " ABC ". Gõ "A" rồi "Lưu": có `error`, không làm gì, output vẫn "ABC".
+
+**Sửa nhầm:** `if (!result.error) setSaved(raw)`. Luật đã thống nhất nhưng thứ lưu lại còn dấu cách, sau này tìm "ABC" không thấy.
+
+Góp ý mẫu: "`save` đang kiểm `raw.length >= 2`, khác `validate`. Gõ AB rồi Lưu: form báo lỗi nhưng vẫn lưu. Nên dùng `result.error` và lưu `result.value`."
+[en]
+The preview says "Tối thiểu 3" yet "Lưu" accepts "AB". Two rules live side by side: `validate` (≥ 3 after trimming) and a separate condition in `save` (`raw.length >= 2`). One rule kept in two places eventually drifts.
+
+The most important comment is **d**: save based on the **validation result** and store the cleaned value. Showing errors only on submit (a) or renaming the button (b) does not align the rules; storing the raw string (c) puts stray spaces into the data.
+
+[code]
+
+**Trace it:** " ABC ": `result` is `{value:'ABC', error:''}`, "ABC" is saved and the box keeps " ABC ". Type "A" and save: there is an `error`, nothing happens, the output stays "ABC".
+
+**Wrong fix:** `if (!result.error) setSaved(raw)`. One rule now, but the stored value keeps its spaces and a later search for "ABC" misses it.
+
+Sample comment: "`save` checks `raw.length >= 2`, which differs from `validate`. Type AB and save: the form shows an error but still saves. Use `result.error` and store `result.value`."
+=== 4
+[vi]
+Form vừa mở đã đỏ "Thiếu mã", dù người dùng chưa làm gì. `error` đang được tính thẳng từ `value` rỗng. Đề muốn: im lặng tới lần gửi đầu, sau đó báo lỗi theo từng lần sửa.
+
+Cờ `attempted` đã được bật trong `onSubmit`; chỉ cần dùng nó: `attempted ? errorFor(value) : ''`. Lỗi không lưu vào state, nó được tính lại mỗi lần vẽ từ `value` hiện tại, nên sửa là đổi ngay.
+
+[code]
+
+**Chạy tay:** mở: chưa gửi, "Sẵn sàng". Gửi trống: `attempted` thành `true`, "Thiếu mã". Gõ K: `errorFor('K')` rỗng, "Sẵn sàng". Xoá thành toàn dấu cách: `trim` cho rỗng, lỗi hiện lại.
+
+**Sửa nhầm:** `attempted ? 'Thiếu mã' : ''`. Đúng lúc vừa gửi trống, nhưng gõ mã rồi vẫn đỏ. Phải gửi **rồi sửa** mới lộ.
+
+Đây là hành vi mặc định quen thuộc của React Hook Form: kiểm khi gửi, sau đó kiểm khi đổi. `preventDefault` giữ trang không tải lại.
+[en]
+The form opens already showing "Thiếu mã" although the user has done nothing: `error` is computed straight from the empty `value`. The task wants silence until the first submit, then feedback on every edit.
+
+`onSubmit` already sets the `attempted` flag; just use it: `attempted ? errorFor(value) : ''`. The error is not stored in state; it is recomputed from the current `value` on each render, so an edit updates it at once.
+
+[code]
+
+**Trace it:** on load nothing was submitted, "Sẵn sàng". Submit empty: `attempted` becomes `true`, "Thiếu mã". Type K: `errorFor('K')` is empty, "Sẵn sàng". Replace with spaces only: `trim` yields empty and the error returns.
+
+**Wrong fix:** `attempted ? 'Thiếu mã' : ''`. Right after an empty submit, but still red after typing a code. Only submitting **then editing** reveals it.
+
+This is React Hook Form's familiar default: validate on submit, then on change. `preventDefault` stops the page reload.
+=== 5
+[vi]
+"3e0" được nhận thành 3 hộp. `Number` hiểu nhiều cách viết: ký pháp mũ, `0x10`, chuỗi rỗng thành 0. Yêu cầu mới hẹp hơn: chỉ **chữ số**. Muốn vậy phải kiểm **chuỗi** trước khi đổi thành số.
+
+`/^[0-9]+$/` nghĩa là từ đầu tới cuối chỉ gồm chữ số, ít nhất một. Qua được mới `Number`, rồi mới kiểm khoảng 1–8. Hai luật khác loại, viết thành hai bước.
+
+[code]
+
+**Chạy tay:** "03" khớp mẫu, thành 3, "Số hộp 3". "9" khớp mẫu nhưng ngoài khoảng, "Sai số". "3e0", "2.5", "-1", "" không khớp, "Sai số".
+
+**Sửa nhầm:** kiểm `Number.isNaN(Number(value))`. "3e0" không phải NaN nên vẫn lọt; "2.5" cũng thế. Đầu vào làm lộ là những cách viết hợp lệ với JavaScript mà không hợp lệ với nghiệp vụ.
+
+**Phỏng vấn:** hỏi trước định dạng được chấp nhận, rồi nói vì sao giữ chữ gốc trong state (đang gõ có giá trị dở dang), và rằng máy chủ vẫn phải kiểm lại. `type="number"` không thay được việc này: nó vẫn cho gõ `e`.
+[en]
+"3e0" is accepted as 3 boxes. `Number` understands many notations: exponents, `0x10`, and the empty string as 0. The new requirement is narrower: **digits only**. So check the **string** before converting.
+
+`/^[0-9]+$/` means digits only from start to end, at least one. Only then call `Number`, then check the 1–8 range. Two different rules, two steps.
+
+[code]
+
+**Trace it:** "03" matches and becomes 3, "Số hộp 3". "9" matches but is out of range, "Sai số". "3e0", "2.5", "-1", "" do not match, "Sai số".
+
+**Wrong fix:** testing `Number.isNaN(Number(value))`. "3e0" is not NaN, so it slips through, and so does "2.5". What exposes it are notations valid in JavaScript but not in the business rule.
+
+**In an interview,** ask which formats are accepted, explain why the raw text stays in state (typing passes through unfinished values), and say the server must validate again. `type="number"` is no substitute: it still lets people type `e`.
+=== 6
+[vi]
+Làm theo đúng đường đi của dữ liệu: ô nhập → `register` → khi gửi, `zodResolver` chạy `schema` → đạt thì `handleSubmit` đưa dữ liệu **đã biến đổi** cho bạn, không đạt thì `errors` có thông báo cho từng ô.
+
+Trong `schema.js`: `code` cắt khoảng trắng rồi mới `min(3)`. `amount` đi vào là chuỗi; kiểm bằng regex `^[1-9][0-9]*$` (loại "0", "02", "2.5", rỗng), `transform(Number)`, rồi `pipe` sang schema số để chặn trên 8. Trong `App.jsx` chỉ cần thêm `resolver` và đổi `mode` sang `'onTouched'`.
+
+```
+resolver: zodResolver(schema),
+mode: 'onTouched',
+```
+
+**Chạy tay:** " K10 " và "3" → `{code:'K10', amount:3}`, màn hình "K10 · 3". "AB" báo dưới ô mã; "9" báo "Tối đa 8 hộp" dưới ô số.
+
+**Hay mắc:** `z.string().min(3)` không `trim` thì " AB " (4 ký tự) lọt. Dùng `z.coerce.number()` cho số hộp thì "02" được nhận. Quên `resolver` thì form gửi mọi thứ mà không lỗi.
+
+Kiểm cả hai: `npm test` cho schema, rồi thao tác tay để xem lỗi hiện đúng lúc rời ô. Tách schema ra tệp riêng để máy chủ dùng lại được cùng luật.
+[en]
+Follow the data: inputs → `register` → on submit `zodResolver` runs `schema` → on success `handleSubmit` hands you the **transformed** data, otherwise `errors` holds a message per field.
+
+In `schema.js`: `code` trims before `min(3)`. `amount` arrives as a string; check it with `^[1-9][0-9]*$` (rejecting "0", "02", "2.5" and empty), `transform(Number)`, then `pipe` into a number schema for the upper limit of 8. In `App.jsx` you only add `resolver` and change `mode` to `'onTouched'`.
+
+```
+resolver: zodResolver(schema),
+mode: 'onTouched',
+```
+
+**Trace it:** " K10 " and "3" → `{code:'K10', amount:3}`, screen "K10 · 3". "AB" reports under the code field; "9" reports "Tối đa 8 hộp" under the count.
+
+**Common mistakes:** `z.string().min(3)` without `trim` lets " AB " (4 characters) through. `z.coerce.number()` accepts "02". Forgetting `resolver` submits anything with no error.
+
+Check both ways: `npm test` for the schema, then use the form to see errors appear when you leave a field. Keeping the schema in its own file lets the server reuse the same rules.

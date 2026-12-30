@@ -1,0 +1,85 @@
+=== 1
+[vi]
+Bảng mở rồi mà chữ vẫn "Mở rộng", nhân viên không biết bấm gì để đóng. `result` viết cứng.
+
+Nhãn phải nói **việc sẽ xảy ra tiếp theo** ứng với trạng thái: `open ? 'Thu gọn' : 'Mở rộng'`.
+
+[code]
+
+**Chạy tay:** `open` false → "Mở rộng". Bấm "Mở": true → "Thu gọn".
+
+**Sửa nhầm:** viết cứng "Thu gọn". Bảng đang đóng mà mời thu gọn.
+
+Trong bài, nút chỉ đặt `true` nên không đóng lại được; đề chỉ luyện việc suy nhãn. Khối mở rộng thật đảo cờ bằng `set(x => !x)` và báo thêm `aria-expanded` cho trình đọc màn hình, đó là việc của bài thứ ba. Khi làm component dùng chung, nhãn, cờ và `aria-expanded` cần đến từ **một** state, không thì sẽ có lúc chữ nói một đằng, máy đọc một nẻo.
+[en]
+The panel is open and the text still says "Mở rộng", so staff cannot tell what to press to close it. `result` is hardcoded.
+
+The label should describe **what happens next** for the current state: `open ? 'Thu gọn' : 'Mở rộng'`.
+
+[code]
+
+**Trace it:** `open` false → "Mở rộng". Press "Mở": true → "Thu gọn".
+
+**Wrong fix:** hardcoding "Thu gọn". A closed panel invites you to collapse it.
+
+Here the button only sets `true`, so it cannot close again; the exercise practises deriving the label. A real disclosure flips the flag with `set(x => !x)` and also reports `aria-expanded` to screen readers, which the third exercise does. In a shared component the label, the flag and `aria-expanded` should all come from **one** state, or sooner or later the words say one thing and the screen reader another.
+=== 2
+[vi]
+Câu 1: `shared.open` được đặt `true` rồi mới đọc, nên chọn `'visible'`.
+
+- "hidden" đọc giá trị lúc khai báo.
+- "false", "undefined" trả cờ thay vì kết quả của biểu thức.
+
+Câu 2: `props.as` là `'a'`: component sẽ vẽ thẻ liên kết và thẻ đó nhận `href`.
+
+- "div", "span" không đi đâu khi bấm, không Tab tới được.
+- "button" không có `href`; nút là để **làm**, liên kết là để **đến**.
+
+Hai kỹ thuật của component dùng chung. Component ghép để nút và nội dung đọc cùng một state (trong React, đổi bằng hàm set qua context, không sửa object như mô hình này). Prop `as` cho người dùng chọn thẻ thật mà vẫn giữ kiểu dáng, nhờ vậy giữ được mở tab mới, bàn phím và ngữ nghĩa sẵn có của thẻ `a`.
+[en]
+Question 1: `shared.open` is set to `true` before being read, so `'visible'`.
+
+- "hidden" reads the value at declaration.
+- "false", "undefined" return the flag instead of the expression's result.
+
+Question 2: `props.as` is `'a'`: the component renders a link and that element receives `href`.
+
+- "div", "span" go nowhere on click and cannot be tabbed to.
+- "button" has no `href`; a button **does**, a link **goes**.
+
+Two techniques of shared components. Compound components let the trigger and content read one state (in React, changed with a setter through context, not by mutating an object as in this model). The `as` prop lets the caller pick the real element while keeping the styling, preserving open-in-new-tab, keyboard support and the built-in meaning of `a`.
+=== 3
+[vi]
+Bấm nút mà nội dung không hiện. `Content` đang `return null` vô điều kiện, không hề hỏi cờ `open`.
+
+`Disclosure` đã cất `{open, toggle}` vào context. `Content` chỉ cần đọc cùng context đó.
+
+```
+const {open}=React.useContext(Panel);
+return open ? <p>{children}</p> : null;
+```
+
+[code]
+
+**Chạy tay:** hai khối, mỗi khối một `useState`. Ban đầu không thấy "Hàng". Bấm "Kho": khối đó `open` true, `aria-expanded="true"`, hiện "Hàng". "Ngày" của khối kia vẫn ẩn, vì `useContext` lấy `Provider` **gần nhất**.
+
+**Sửa nhầm:** luôn trả `<p>`. Nội dung hiện ngay từ đầu, nút thành vô dụng.
+
+Nếu đưa `useState` ra ngoài `Disclosure` thì mọi khối mở cùng nhau. Dùng `Trigger` ngoài `Disclosure` sẽ lỗi vì context là `null`; thư viện thật nên ném thông báo rõ. Thêm `aria-controls` trỏ tới vùng nội dung là bước hoàn thiện tiếp. Đề chạy trên máy bạn.
+[en]
+Press the button and no content appears. `Content` returns `null` unconditionally without consulting `open`.
+
+`Disclosure` already puts `{open, toggle}` in context. `Content` just needs to read the same context.
+
+```
+const {open}=React.useContext(Panel);
+return open ? <p>{children}</p> : null;
+```
+
+[code]
+
+**Trace it:** two blocks, each with its own `useState`. At first "Hàng" is absent. Press "Kho": that block's `open` is true, `aria-expanded="true"`, "Hàng" shows. The other block's "Ngày" stays hidden, since `useContext` takes the **nearest** `Provider`.
+
+**Wrong fix:** always returning `<p>`. Content shows from the start and the button does nothing.
+
+Moving the `useState` out of `Disclosure` would open every block together. Using `Trigger` outside `Disclosure` crashes because the context is `null`; a real library should throw a clear message. Adding `aria-controls` pointing at the content is the next refinement. This runs on your machine.

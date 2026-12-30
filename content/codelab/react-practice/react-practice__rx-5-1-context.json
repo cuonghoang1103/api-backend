@@ -1,0 +1,573 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-5-1-context",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-5-1-context"
+  },
+  "exercises": [
+    {
+      "title": "Reading a desk name from Context",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Reading a desk name from Context</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk opens a desk view. The badge displays its fallback instead of the selected desk.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Read the nearest Desk provider inside Badge. The badge must show Kho in a paragraph.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens the warehouse desk. The badge reads Kho.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Đọc tên quầy từ Context</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên mở trang quầy. Nhãn hiệu hiện chữ mặc định dù hệ thống đã chọn quầy.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trong Badge, bạn đọc giá trị từ Desk gần nhất. Đoạn văn phải hiện “Kho”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở trang quầy kho. Nhãn ghi “Kho”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The clerk opens the warehouse desk.|||Nhân viên mở trang quầy kho.",
+      "outputSpec": "The badge reads Kho.|||Nhãn ghi “Kho”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens the warehouse desk.|||Nhân viên mở trang quầy kho.",
+          "output": "The badge reads Kho.|||Nhãn ghi “Kho”.",
+          "explanation": "Read that context inside Badge. React looks for the closest matching provider on the current branch and returns the value from that provider.|||Bạn đọc context trong Badge. React tìm provider tương ứng gần nhất trên nhánh hiện tại và trả giá trị của provider đó."
+        }
+      ],
+      "hintsJson": [
+        "Start with the provider above Badge. Its value is the string Kho, which is the exact name the clerk expects to see in the paragraph.|||Bạn bắt đầu từ provider phía trên Badge. Prop value chứa chuỗi “Kho”, tức tên mà nhân viên cần thấy trong đoạn văn.",
+        "The context object describes a channel for passing data. Its display name is intended for debugging and does not contain the particular desk selected by a provider.|||Object context mô tả đường truyền dữ liệu. Tên dùng để gỡ lỗi trên object đó không chứa quầy mà provider đang chọn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk = React.createContext('Chưa chọn');\nfunction Badge() {\n  const name = 'Chưa chọn';\n  return <p>{name}</p>;\n}\nexport default function App() {\n  return <Desk.Provider value=\"Kho\"><Badge /></Desk.Provider>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk = React.createContext('Chưa chọn');\nfunction Badge() {\n  const name = React.useContext(Desk);\n  return <p>{name}</p>;\n}\nexport default function App() {\n  return <Desk.Provider value=\"Kho\"><Badge /></Desk.Provider>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The screen says \"Chưa chọn\" although <code>App</code> provides \"Kho\". The provider is fine; <code>Badge</code> never asks it, it just hardcodes a string equal to the default.</p><p><code>React.useContext(Desk)</code> walks up the tree, finds the nearest <code>Desk.Provider</code> and returns its <code>value</code>. <code>Badge</code> needs no prop.</p><pre><code>function Badge() {\n  const name = React.useContext(Desk);\n  return &lt;p&gt;{name}&lt;/p&gt;;\n}</code></pre><p><b>Trace it:</b> <code>App</code> provides \"Kho\" → <code>Badge</code> calls <code>useContext</code> → the provider is right above → <code>&lt;p&gt;Kho&lt;/p&gt;</code>.</p><p><b>Wrong fix:</b> reading <code>Desk.displayName</code>. That is a label for DevTools, not the provided value; the paragraph would be empty. Hardcoding <code>'Kho'</code> looks right but changing <code>value</code> in <code>App</code> then does nothing.</p><p>The <code>'Chưa chọn'</code> in <code>createContext</code> appears only when there is <b>no</b> provider above. Context pays off when many deep components need one value; for a single level like this, a prop is clearer.</p>",
+      "solutionExplanationHtmlVi": "<p>Màn hình ghi \"Chưa chọn\" trong khi <code>App</code> đã cấp \"Kho\". Provider ở trên đúng rồi; <code>Badge</code> không hề hỏi nó, chỉ gán cứng một chuỗi trùng với giá trị mặc định.</p><p><code>React.useContext(Desk)</code> đi ngược lên cây, tìm <code>Desk.Provider</code> gần nhất và trả <code>value</code> của nó. <code>Badge</code> không cần nhận prop nào.</p><pre><code>function Badge() {\n  const name = React.useContext(Desk);\n  return &lt;p&gt;{name}&lt;/p&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>App</code> cấp \"Kho\" → <code>Badge</code> gọi <code>useContext</code> → gặp provider ngay phía trên → <code>&lt;p&gt;Kho&lt;/p&gt;</code>.</p><p><b>Sửa nhầm:</b> đọc <code>Desk.displayName</code>. Đó là nhãn để DevTools hiển thị, không phải giá trị đang được cấp; đoạn văn sẽ trống. Gõ cứng <code>'Kho'</code> thì màn hình đúng nhưng đổi <code>value</code> ở <code>App</code> sẽ không có tác dụng.</p><p>Chuỗi <code>'Chưa chọn'</code> trong <code>createContext</code> chỉ xuất hiện khi <b>không có</b> provider nào bên trên. Context đáng dùng khi nhiều component ở sâu cùng cần một giá trị; chỉ truyền qua một tầng như ở đây thì prop vẫn rõ hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "so-luong",
+            "selector": "p",
+            "giaTri": 1,
+            "truoc": [],
+            "moTa": {
+              "en": "Count p 1",
+              "vi": "Số lượng p 1"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "useContext\\s*\\(",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Kho",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Text p Kho",
+              "vi": "Chữ p Kho"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading displayName produces no desk name. The hidden check looks for the visible Kho text after the provider has supplied that value.|||Đọc displayName không lấy được tên quầy. Ca ẩn kiểm chữ “Kho” sau khi provider đã truyền giá trị."
+        },
+        {
+          "loi": "The text is a direct rendering of the result. If the provider changes its name later, the consumer can update without holding a second copy in state.|||Đoạn văn hiển thị trực tiếp kết quả đọc được. Khi provider đổi tên quầy, nơi đọc có thể cập nhật mà không cần giữ thêm một bản trong state."
+        }
+      ]
+    },
+    {
+      "title": "Nearest provider and default values",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Nearest provider and default values</b> · Code reading</p><h4>Situation</h4>\n<p>The dispatch desk provides a location to several panels. A new nested panel displays the wrong address.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer changes the input in a separate test. With only the warehouse provider, the inner label reads Kho.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Provider gần nhất và giá trị mặc định</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Quầy điều phối cung cấp địa điểm cho nhiều bảng. Một bảng mới lồng bên trong lại hiện sai địa chỉ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt thay đầu vào trong một phép thử riêng. Khi chỉ có provider của kho, nhãn bên trong ghi “Kho”.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+      "outputSpec": "With only the warehouse provider, the inner label reads Kho.|||Khi chỉ có provider của kho, nhãn bên trong ghi “Kho”.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The reviewer changes the input in a separate test.|||Người duyệt thay đầu vào trong một phép thử riêng.",
+          "output": "With only the warehouse provider, the inner label reads Kho.|||Khi chỉ có provider của kho, nhãn bên trong ghi “Kho”.",
+          "explanation": "A provider with a blank value still supplies that value. The default is used only when no provider exists.|||Provider truyền chuỗi rỗng vẫn cấp giá trị đó. React chỉ dùng mặc định khi không có provider phía trên."
+        }
+      ],
+      "hintsJson": [
+        "The stack represents the order from outermost to innermost. In React a reader walks up its own branch rather than looking for the last provider rendered anywhere on the page.|||Mảng mô phỏng thứ tự từ ngoài vào trong. Trong React, component tìm provider trên nhánh tổ tiên của nó, kể cả khi một nhánh khác có provider được render sau.",
+        "The inner provider supplies Sân to its descendants. The outer value remains available outside that subtree.|||Provider bên trong cấp “Sân” cho các component con. Bên ngoài nhánh đó, người đọc vẫn nhận “Kho”."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a Sân / Sân\nq2 a [\"Mặc định\",\"\"] / [\"Mặc định\",\"\"]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: the <code>stack</code> array models nested providers, outer first. <code>at(-1)</code> is the last item, the innermost layer closest to the reading component: <code>Sân</code>.</p><ul><li>\"Kho\" picks the outermost layer.</li><li>\"Kho, Sân\" assumes values merge; context never merges, the nearer layer hides the farther one.</li><li>\"Trống\" assumes the two layers conflict.</li></ul><p>Question 2: <code>read(false, '')</code> means \"no provider\" and returns <code>Mặc định</code>. <code>read(true, '')</code> means \"a provider giving an empty string\" and returns <code>''</code>. Result <code>[\"Mặc định\",\"\"]</code>.</p><ul><li><code>[\"\",\"Mặc định\"]</code> swaps the cases.</li><li><code>[\"\",\"\"]</code> forgets the default.</li><li>Two defaults mistakes an empty string for \"nothing\".</li></ul><p>The point: React checks <b>whether a provider exists</b>, not whether its value looks useful. Even <code>value={undefined}</code> is returned as is, without falling back to the default.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: mảng <code>stack</code> mô phỏng các provider lồng nhau, ngoài trước trong sau. <code>at(-1)</code> là phần tử cuối, tức lớp trong cùng, gần component đọc nhất: <code>Sân</code>.</p><ul><li>\"Kho\" chọn lớp ngoài cùng.</li><li>\"Kho, Sân\" tưởng các giá trị được gộp lại; context không gộp, lớp gần che hẳn lớp xa.</li><li>\"Trống\" tưởng hai lớp xung đột nhau.</li></ul><p>Câu 2: <code>read(false, '')</code> là \"không có provider\", trả <code>Mặc định</code>. <code>read(true, '')</code> là \"có provider, cấp chuỗi rỗng\", trả <code>''</code>. Kết quả <code>[\"Mặc định\",\"\"]</code>.</p><ul><li><code>[\"\",\"Mặc định\"]</code> đảo hai trường hợp.</li><li><code>[\"\",\"\"]</code> quên mất giá trị mặc định.</li><li>Hai lần \"Mặc định\" là nhầm chuỗi rỗng với \"không có gì\".</li></ul><p>Điểm cần nhớ: React xét <b>có provider hay không</b>, không xét giá trị đẹp hay xấu. Kể cả <code>value={undefined}</code> cũng được trả nguyên, không lùi về mặc định.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const stack=['Kho','Sân'];\nstack.at(-1)</code></pre><p>Which name is closest to the reader? / Tên nào gần component đọc nhất?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Sân / Sân"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Kho, Sân / Kho, Sân"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Kho / Kho"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Trống / Trống"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The inner provider supplies Sân to its descendants. The outer value remains available outside that subtree. / Provider bên trong cấp “Sân” cho các component con. Bên ngoài nhánh đó, người đọc vẫn nhận “Kho”.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>function read(provided,value){return provided ? value : 'Mặc định'}\nJSON.stringify([read(false,''),read(true,'')])</code></pre><p>Which values reach the two readers? / Hai nơi đọc nhận giá trị nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "[\"Mặc định\",\"\"] / [\"Mặc định\",\"\"]"
+              },
+              {
+                "ma": "b",
+                "noiDung": "[\"\",\"Mặc định\"] / [\"\",\"Mặc định\"]"
+              },
+              {
+                "ma": "c",
+                "noiDung": "[\"\",\"\"] / [\"\",\"\"]"
+              },
+              {
+                "ma": "d",
+                "noiDung": "[\"Mặc định\",\"Mặc định\"] / [\"Mặc định\",\"Mặc định\"]"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A provider with a blank value still supplies that value. The default is used only when no provider exists. / Provider truyền chuỗi rỗng vẫn cấp giá trị đó. React chỉ dùng mặc định khi không có provider phía trên.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The outer provider still supplies Kho to the header. The nested panel can receive Sân independently. A missing provider is a separate case because the default belongs to the context itself.|||Provider ngoài vẫn cấp “Kho” cho phần đầu trang. Khi thiếu provider, React mới dùng giá trị mặc định thuộc về context."
+        },
+        {
+          "loi": "With only the warehouse provider, the inner label reads Kho.|||Khi chỉ có provider của kho, nhãn bên trong ghi “Kho”."
+        }
+      ]
+    },
+    {
+      "title": "A nested panel shows the outer location",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A nested panel shows the outer location</b> · Investigation</p><h4>Situation</h4>\n<p>The guard changes the destination of a nested panel. The panel keeps showing the location of the warehouse.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the header at Kho. The section starts at Sân and changes to Cổng when the guard clicks Đổi.</li><li>Use the same Badge in both places.</li></ol>\n<h4>Example action and result</h4>\n<p>The guard changes the destination once. The header reads Kho and the panel reads Cổng.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Bảng con hiển thị địa điểm của bảng ngoài</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Bảo vệ đổi điểm đến của bảng con. Bảng vẫn hiện địa điểm của kho.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Tiêu đề trên cùng luôn ghi “Kho”. Bảng con bắt đầu ở “Sân” rồi đổi thành “Cổng” khi bảo vệ bấm “Đổi”.</li><li>Hai vị trí phải dùng chung Badge.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bảo vệ bấm “Đổi” một lần. Phần đầu hiện “Kho” và bảng con hiện “Cổng”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The guard changes the destination once.|||Bảo vệ bấm “Đổi” một lần.",
+      "outputSpec": "The header reads Kho and the panel reads Cổng.|||Phần đầu hiện “Kho” và bảng con hiện “Cổng”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The guard changes the destination once.|||Bảo vệ bấm “Đổi” một lần.",
+          "output": "The header reads Kho and the panel reads Cổng.|||Phần đầu hiện “Kho” và bảng con hiện “Cổng”.",
+          "explanation": "Pass the current state as the inner value. When the button changes yard, only consumers under that provider receive the new location from it.|||Bạn truyền state hiện tại cho provider trong. Khi nút đổi yard, chỉ các component bên dưới provider đó nhận địa điểm mới từ nó."
+        }
+      ],
+      "hintsJson": [
+        "Trace the two instances of Badge separately. The first is a descendant of the outer provider alone, so its name must remain the warehouse.|||Bạn theo dõi riêng hai lần dùng Badge. Nhãn đầu chỉ nằm dưới provider ngoài nên luôn phải hiện tên kho.",
+        "The second reader belongs to the inner provider. Its data should come from yard, the state that the button changes when the guard chooses another destination.|||Nhãn thứ hai thuộc provider bên trong. Dữ liệu của nó phải lấy từ yard, biến state mà nút thay đổi khi bảo vệ chọn điểm mới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk = React.createContext('Chưa chọn');\nfunction Badge() {\n  const name = React.useContext(Desk);\n  return <p>{name}</p>;\n}\nexport default function App() {\n  const [yard,setYard]=React.useState('Sân');\n  return <Desk.Provider value=\"Kho\">\n    <header><Badge /></header>\n    <button onClick={()=>setYard('Cổng')}>Đổi</button>\n    <Desk.Provider value=\"Kho\"><section><Badge /></section></Desk.Provider>\n  </Desk.Provider>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk = React.createContext('Chưa chọn');\nfunction Badge() {\n  const name = React.useContext(Desk);\n  return <p>{name}</p>;\n}\nexport default function App() {\n  const [yard,setYard]=React.useState('Sân');\n  return <Desk.Provider value=\"Kho\">\n    <header><Badge /></header>\n    <button onClick={()=>setYard('Cổng')}>Đổi</button>\n    <Desk.Provider value={yard}><section><Badge /></section></Desk.Provider>\n  </Desk.Provider>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The child board still says \"Kho\". Both badges sit under the same provider, so they read the same value; there is nothing of its own for the child board to change.</p><p>To give a subtree a different value, wrap it in a <b>second provider</b> of the same context. <code>useContext</code> takes the nearest one, so the <code>Badge</code> in <code>section</code> hears the inner layer while the one in <code>header</code> still hears the outer. The inner value changes, so it comes from the <code>yard</code> state.</p><pre><code>export default function App() {\n  const [yard,setYard]=React.useState('Sân');\n  return &lt;Desk.Provider value=\"Kho\"&gt;\n    &lt;header&gt;&lt;Badge /&gt;&lt;/header&gt;\n    &lt;button onClick={()=&gt;setYard('Cổng')}&gt;Đổi&lt;/button&gt;\n    &lt;Desk.Provider value={yard}&gt;&lt;section&gt;&lt;Badge /&gt;&lt;/section&gt;&lt;/Desk.Provider&gt;\n  &lt;/Desk.Provider&gt;;\n}</code></pre><p><b>Trace it:</b> first: header \"Kho\", section \"Sân\". \"Đổi\": <code>yard</code> = \"Cổng\", the inner provider supplies it, only the child board changes.</p><p><b>Wrong fix:</b> a fixed <code>value=\"Sân\"</code>. It looks right on load, yet \"Đổi\" does nothing. Putting <code>yard</code> on the outer provider instead changes the top heading too, against the task.</p><p>One <code>Badge</code> serves both places without any edit: it does not know where it is, it just asks the nearest layer. The same technique gives one area of a page its own light or dark theme.</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng con vẫn ghi \"Kho\". Cả hai <code>Badge</code> đang nằm dưới cùng một provider, nên đọc cùng một giá trị; không có gì riêng cho bảng con để đổi.</p><p>Muốn một nhánh có giá trị khác, bọc nhánh đó bằng <b>provider thứ hai</b> cùng context. <code>useContext</code> lấy provider gần nhất, nên <code>Badge</code> trong <code>section</code> nghe lớp trong, <code>Badge</code> trong <code>header</code> vẫn nghe lớp ngoài. Giá trị lớp trong đổi được nên lấy từ state <code>yard</code>.</p><pre><code>export default function App() {\n  const [yard,setYard]=React.useState('Sân');\n  return &lt;Desk.Provider value=\"Kho\"&gt;\n    &lt;header&gt;&lt;Badge /&gt;&lt;/header&gt;\n    &lt;button onClick={()=&gt;setYard('Cổng')}&gt;Đổi&lt;/button&gt;\n    &lt;Desk.Provider value={yard}&gt;&lt;section&gt;&lt;Badge /&gt;&lt;/section&gt;&lt;/Desk.Provider&gt;\n  &lt;/Desk.Provider&gt;;\n}</code></pre><p><b>Chạy tay:</b> đầu: header \"Kho\", section \"Sân\". \"Đổi\": <code>yard</code> = \"Cổng\", provider trong cấp giá trị mới, chỉ bảng con đổi.</p><p><b>Sửa nhầm:</b> <code>value=\"Sân\"</code> cố định. Lúc mở trang trông đúng, nhưng bấm \"Đổi\" không có gì xảy ra. Ngược lại, đưa <code>yard</code> lên provider ngoài thì tiêu đề trên cùng đổi theo, trái yêu cầu.</p><p>Một <code>Badge</code> dùng cho hai nơi mà không sửa dòng nào: nó không biết mình đang ở đâu, chỉ hỏi lớp gần nhất. Đó cũng là cách chủ đề sáng/tối cho riêng một vùng trang được làm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Kho",
+              "Sân"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order p Kho / Sân",
+              "vi": "Thứ tự p Kho / Sân"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "header p",
+            "giaTri": "Kho",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text header p Kho",
+              "vi": "Bấm button → Chữ header p Kho"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section p",
+            "giaTri": "Cổng",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text section p Cổng",
+              "vi": "Bấm button → Chữ section p Cổng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed Sân passes the initial check. The hidden click expects Cổng and reveals that the provider is disconnected from the button.|||Nếu ghi cố định “Sân”, ca đầu vẫn qua. Ca ẩn bấm nút mong đợi “Cổng” và phát hiện provider không dùng giá trị mới."
+        },
+        {
+          "loi": "Compare the two paragraphs after the change. A correct solution keeps the outer warehouse name while updating the panel without any special logic inside Badge.|||Sau khi đổi, bạn so hai đoạn văn. Cách làm đúng giữ tên kho bên ngoài và cập nhật bảng con mà không phải thêm điều kiện vào Badge."
+        }
+      ]
+    },
+    {
+      "title": "Handling a missing location provider",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Handling a missing location provider</b> · Refactoring</p><h4>Situation</h4>\n<p>The team extracts a hook for a location badge. A missing provider gives a blank screen and a deliberately empty location must remain empty.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>In useDesk return Chưa cấp when the context is missing. Keep an explicitly supplied empty string.</li><li>Use Row for all three locations.</li></ol>\n<h4>Example action and result</h4>\n<p>The reviewer opens the three rows. The rows show Chưa cấp, Sân and an empty string.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Xử lý trường hợp thiếu provider địa điểm</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Nhóm tách hook cho nhãn địa điểm. Khi thiếu provider, màn hình trống. Nếu người dùng cố ý để địa điểm rỗng thì ô đó phải giữ nguyên.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trong useDesk, bạn trả về “Chưa cấp” khi thiếu context. Nếu provider truyền chuỗi rỗng, hook phải giữ nguyên.</li><li>Cả ba vị trí đều dùng Row.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người duyệt mở trang có ba dòng. Ba dòng lần lượt hiện “Chưa cấp”, “Sân” và chuỗi trống.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The reviewer opens the three rows.|||Người duyệt mở trang có ba dòng.",
+      "outputSpec": "The rows show Chưa cấp, Sân and an empty string.|||Ba dòng lần lượt hiện “Chưa cấp”, “Sân” và chuỗi trống.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The reviewer opens the three rows.|||Người duyệt mở trang có ba dòng.",
+          "output": "The rows show Chưa cấp, Sân and an empty string.|||Ba dòng lần lượt hiện “Chưa cấp”, “Sân” và chuỗi trống.",
+          "explanation": "Choose the fallback only for missing data. Keeping this decision in the hook lets each Row render the returned string without its own conditional logic.|||Bạn chỉ dùng chữ dự phòng khi thiếu dữ liệu. Nếu đặt quy tắc trong hook, mỗi Row có thể hiện chuỗi nhận được mà không cần thêm điều kiện."
+        }
+      ],
+      "hintsJson": [
+        "Find the value returned by the context when no provider exists. The default is null, which marks a missing location in this design.|||Bạn tìm giá trị context trả về khi không có provider. Giá trị mặc định là null, biểu thị trường hợp chưa cấp địa điểm.",
+        "The second and third rows have providers. The second has a name and the third deliberately supplies a blank string to hide the location.|||Hai dòng sau đều có provider. Dòng thứ hai có tên địa điểm, còn dòng cuối truyền chuỗi rỗng để chủ động ẩn tên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk=React.createContext(null);\nfunction useDesk(){\n  const location=React.useContext(Desk);\n  return location;\n}\nfunction Row(){\n  return <p>{useDesk()}</p>;\n}\nexport default function App(){\n  return <main>\n    <Row />\n    <Desk.Provider value=\"Sân\"><Row /></Desk.Provider>\n    <Desk.Provider value=\"\"><Row /></Desk.Provider>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk=React.createContext(null);\nfunction useDesk(){\n  const location=React.useContext(Desk);\n  return location ?? 'Chưa cấp';\n}\nfunction Row(){\n  return <p>{useDesk()}</p>;\n}\nexport default function App(){\n  return <main>\n    <Row />\n    <Desk.Provider value=\"Sân\"><Row /></Desk.Provider>\n    <Desk.Provider value=\"\"><Row /></Desk.Provider>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Outside every provider, <code>useContext(Desk)</code> returns the default <code>null</code>, and <code>&lt;p&gt;{null}&lt;/p&gt;</code> is blank. A substitute is needed, but only when the value is <b>really missing</b>, never for an empty string someone deliberately provided.</p><p><code>??</code> does exactly that: it replaces only <code>null</code> and <code>undefined</code>. Putting the rule in <code>useDesk</code> gives every caller the same behaviour.</p><pre><code>return location ?? 'Chưa cấp';</code></pre><pre><code>function useDesk(){\n  const location=React.useContext(Desk);\n  return location ?? 'Chưa cấp';\n}</code></pre><p><b>Trace</b> the three rows: no provider → <code>null</code> → \"Chưa cấp\". Provider \"Sân\" → \"Sân\". Provider <code>\"\"</code> → kept, a blank row.</p><p><b>Wrong fix:</b> <code>location || 'Chưa cấp'</code>. The first two rows are still right; the third shows \"Chưa cấp\" because <code>''</code> is falsy. Only the empty-string case tells them apart.</p><p>In real projects, when a missing provider is a <b>programming error</b> (an auth context, say), the hook usually does <code>throw new Error('useDesk must be inside DeskProvider')</code> to surface it at once. Here a missing location is a legitimate case, so it returns text.</p>",
+      "solutionExplanationHtmlVi": "<p>Ngoài mọi provider, <code>useContext(Desk)</code> trả giá trị mặc định là <code>null</code>, và <code>&lt;p&gt;{null}&lt;/p&gt;</code> là ô trống. Cần một chữ thay thế, nhưng chỉ khi <b>thật sự thiếu</b>, không được đụng tới chuỗi rỗng do người dùng cố ý cấp.</p><p><code>??</code> làm đúng việc đó: chỉ thay <code>null</code> và <code>undefined</code>. Đặt quy tắc trong <code>useDesk</code> thì mọi nơi gọi đều nhận cùng cách xử lý.</p><pre><code>return location ?? 'Chưa cấp';</code></pre><pre><code>function useDesk(){\n  const location=React.useContext(Desk);\n  return location ?? 'Chưa cấp';\n}</code></pre><p><b>Chạy tay</b> ba dòng: không provider → <code>null</code> → \"Chưa cấp\". Provider \"Sân\" → \"Sân\". Provider <code>\"\"</code> → giữ <code>\"\"</code>, dòng trống.</p><p><b>Sửa nhầm:</b> <code>location || 'Chưa cấp'</code>. Hai dòng đầu vẫn đúng, dòng thứ ba hiện \"Chưa cấp\" vì <code>''</code> là falsy. Chỉ ca chuỗi rỗng phân biệt được.</p><p>Trong dự án thật, khi thiếu provider là <b>lỗi lập trình</b> (ví dụ context đăng nhập), hook thường <code>throw new Error('useDesk phải nằm trong DeskProvider')</code> để lộ ngay, thay vì hiện chữ thay thế. Ở đây thiếu địa điểm là tình huống hợp lệ nên trả chữ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p:first-child",
+            "giaTri": "Chưa cấp",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p:first-child Chưa cấp",
+              "vi": "Chữ p:first-child Chưa cấp"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p:nth-child(2)",
+            "giaTri": "Sân",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p:nth-child(2) Sân",
+              "vi": "Chữ p:nth-child(2) Sân"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Chưa cấp",
+              "Sân",
+              ""
+            ],
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Order p Chưa cấp / Sân / ",
+              "vi": "Thứ tự p Chưa cấp / Sân / "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using logical OR replaces the supplied empty string. The hidden list check sees an extra Chưa cấp in the third position.|||Nếu dùng phép hoặc, chuỗi rỗng sẽ bị thay thế. Ca ẩn kiểm danh sách sẽ thấy thêm chữ “Chưa cấp” ở vị trí thứ ba."
+        },
+        {
+          "loi": "The third paragraph remains in the document even though its text is empty. Checking all three rows distinguishes that case from a missing component.|||Đoạn văn thứ ba vẫn nằm trong tài liệu dù không có chữ. Ca kiểm đủ ba dòng giúp phân biệt ô trống với component bị thiếu."
+        }
+      ]
+    },
+    {
+      "title": "Separating shared desk settings from local edits",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 22,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Separating shared desk settings from local edits</b> · Screen design</p><h4>Situation</h4>\n<p>The operator writes a note for the entire shift. Switching desks clears the note even though the same operator is still working.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>The shared status must follow the selected desk. Keep the local note across switches.</li><li>Keep the existing labelled input and one Editor instance.</li></ol>\n<h4>Example action and result</h4>\n<p>The operator types “Đã kiểm” then switches desks. The status says Quầy B and the note remains intact.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Tách thiết lập quầy khỏi chữ đang sửa</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Nhân viên viết ghi chú chung cho cả ca. Khi đổi quầy, chữ biến mất dù vẫn là nhân viên đó làm việc.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Vùng trạng thái phải theo quầy đang chọn. Ghi chú trong ô phải còn nguyên khi đổi quầy.</li><li>Giữ ô có nhãn và một phiên bản Editor trong suốt ca.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ “Đã kiểm” rồi đổi quầy. Vùng trạng thái hiện “Quầy B” và ô vẫn ghi “Đã kiểm”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The operator types “Đã kiểm” then switches desks.|||Nhân viên gõ “Đã kiểm” rồi đổi quầy.",
+      "outputSpec": "The status says Quầy B and the note remains intact.|||Vùng trạng thái hiện “Quầy B” và ô vẫn ghi “Đã kiểm”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The operator types “Đã kiểm” then switches desks.|||Nhân viên gõ “Đã kiểm” rồi đổi quầy.",
+          "output": "The status says Quầy B and the note remains intact.|||Vùng trạng thái hiện “Quầy B” và ô vẫn ghi “Đã kiểm”.",
+          "explanation": "Keep the editor in the same position with a stable identity. Changing the provider value can still update the status without destroying local input state.|||Bạn giữ Editor tại cùng vị trí với định danh ổn định. Khi provider đổi giá trị, dòng trạng thái vẫn cập nhật và ô nhập vẫn giữ chữ."
+        }
+      ],
+      "hintsJson": [
+        "Identify the two pieces of information. The desk belongs to the shared view, while the note belongs to the editor for the current shift.|||Bạn xác định hai loại thông tin. Tên quầy thuộc giao diện chung, còn ghi chú thuộc trình sửa trong cả ca trực.",
+        "Inspect the key supplied to Editor. A different key tells React to discard the previous editor and create a new instance with empty state.|||Bạn xem key của Editor. Khi key đổi, React bỏ trình sửa trước và tạo phiên bản mới với state ban đầu là chuỗi trống."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk=React.createContext('');\nfunction Status(){\n  const desk=React.useContext(Desk);\n  return <p role=\"status\">Quầy {desk}</p>;\n}\nfunction Editor(){\n  const [note,setNote]=React.useState('');\n  return <label>Ghi chú<input value={note} onChange={e=>setNote(e.target.value)} /></label>;\n}\nexport default function App(){\n  const [desk,setDesk]=React.useState('A');\n  return <Desk.Provider value={desk}>\n    <Status />\n    <Editor key={desk} />\n    <button onClick={()=>setDesk(desk==='A'?'B':'A')}>Đổi quầy</button>\n  </Desk.Provider>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst Desk=React.createContext('');\nfunction Status(){\n  const desk=React.useContext(Desk);\n  return <p role=\"status\">Quầy {desk}</p>;\n}\nfunction Editor(){\n  const [note,setNote]=React.useState('');\n  return <label>Ghi chú<input value={note} onChange={e=>setNote(e.target.value)} /></label>;\n}\nexport default function App(){\n  const [desk,setDesk]=React.useState('A');\n  return <Desk.Provider value={desk}>\n    <Status />\n    <Editor />\n    <button onClick={()=>setDesk(desk==='A'?'B':'A')}>Đổi quầy</button>\n  </Desk.Provider>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Switching desks wipes the note. The JSX has <code>&lt;Editor key={desk} /&gt;</code>: whenever <code>desk</code> changes the key changes, so React drops the old <code>Editor</code> and builds a new one with <code>note = ''</code>.</p><p>The note belongs to the whole shift, not to a desk. So do not tie the <code>Editor</code>'s identity to the desk: remove the <code>key</code>. The chosen desk reaches <code>Status</code> through context, and <code>Editor</code> does not read it.</p><pre><code>export default function App(){\n  const [desk,setDesk]=React.useState('A');\n  return &lt;Desk.Provider value={desk}&gt;\n    &lt;Status /&gt;\n    &lt;Editor /&gt;\n    &lt;button onClick={()=&gt;setDesk(desk==='A'?'B':'A')}&gt;Đổi quầy&lt;/button&gt;\n  &lt;/Desk.Provider&gt;;\n}</code></pre><p><b>Trace it:</b> type \"Đã kiểm\". \"Đổi quầy\": <code>desk</code> = \"B\", <code>Status</code> shows \"Quầy B\". <code>Editor</code> keeps the same type and position with no key → state kept, text intact.</p><p><b>Wrong fix:</b> <code>key={desk===\"A\"}</code>. It still flips between <code>true</code> and <code>false</code> on every press and the note is still lost.</p><p>This is the mirror image of \"a separate note per order\" earlier: change the <code>key</code> when you <b>want</b> state to restart, keep it when state should live on. Before adding a key, ask whose data this is.</p>",
+      "solutionExplanationHtmlVi": "<p>Đổi quầy là ghi chú bay mất. Trong JSX có <code>&lt;Editor key={desk} /&gt;</code>: mỗi lần <code>desk</code> đổi, key đổi, React bỏ <code>Editor</code> cũ và dựng cái mới với <code>note = ''</code>.</p><p>Ghi chú là của cả ca, không thuộc quầy nào. Vậy đừng gắn danh tính của <code>Editor</code> vào quầy: bỏ <code>key</code>. Quầy đang chọn đi xuống <code>Status</code> qua context, còn <code>Editor</code> không đọc context nên không liên quan.</p><pre><code>export default function App(){\n  const [desk,setDesk]=React.useState('A');\n  return &lt;Desk.Provider value={desk}&gt;\n    &lt;Status /&gt;\n    &lt;Editor /&gt;\n    &lt;button onClick={()=&gt;setDesk(desk==='A'?'B':'A')}&gt;Đổi quầy&lt;/button&gt;\n  &lt;/Desk.Provider&gt;;\n}</code></pre><p><b>Chạy tay:</b> gõ \"Đã kiểm\". \"Đổi quầy\": <code>desk</code> = \"B\", <code>Status</code> hiện \"Quầy B\". <code>Editor</code> vẫn cùng loại, cùng vị trí, không key → giữ state, ô còn nguyên chữ.</p><p><b>Sửa nhầm:</b> <code>key={desk===\"A\"}</code>. Vẫn đổi giữa <code>true</code> và <code>false</code> mỗi lần bấm, ghi chú vẫn mất.</p><p>Bài này là mặt trái của bài \"ghi chú riêng từng đơn\" ở mục trước: <code>key</code> đổi khi bạn <b>muốn</b> state làm lại, giữ nguyên khi muốn state sống tiếp. Trước khi đặt key, hãy hỏi: dữ liệu này thuộc về ai?</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Quầy B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text [role=\"status\"] Quầy B",
+              "vi": "Bấm button → Chữ [role=\"status\"] Quầy B"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "Đã kiểm",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Đã kiểm"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Đã kiểm input → Click button → Property input value Đã kiểm",
+              "vi": "Gõ Đã kiểm input → Bấm button → Thuộc tính input value Đã kiểm"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using a boolean derived from the desk still changes the key. The hidden input check after switching to B catches the lost draft.|||Nếu dùng giá trị boolean phụ thuộc vào quầy, key vẫn đổi. Ca ẩn kiểm ô nhập sau khi chuyển sang B phát hiện bản nháp đã mất."
+        },
+        {
+          "loi": "Return to desk A and check the note again. It should contain both the original text and any edits made while desk B was selected.|||Bạn quay lại quầy A rồi kiểm ghi chú. Ô nhập phải giữ cả chữ ban đầu và những sửa đổi mà nhân viên đã thực hiện ở quầy B."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Người nhìn thấy chữ đỏ nằm dưới ô nên hiểu ngay. Trình đọc màn hình thì cần được **nói** rằng đoạn kia mô tả ô này: đó là `aria-describedby`, trỏ tới `id` của đoạn lỗi. Mã khởi đầu trỏ tới `"hint"`, một id không tồn tại.
+
+Chỉ trỏ khi đoạn lỗi có thật: `bad ? 'problem' : undefined`. Nhận `undefined`, React không ghi thuộc tính lên DOM.
+
+[code]
+
+**Chạy tay:** mở form: `bad` sai, ô không có `aria-describedby`, `aria-invalid` là `false`. Bấm "Kiểm": `bad` đúng, đoạn `#problem` xuất hiện, ô trỏ tới nó và được đánh dấu không hợp lệ.
+
+**Sửa nhầm:** ghi cố định `aria-describedby="problem"`. Sau khi bấm thì đúng, nhưng trước đó thuộc tính trỏ vào chỗ trống. Ca ẩn đếm ô có thuộc tính này lúc mới mở.
+
+`role="alert"` làm lỗi được đọc ngay khi xuất hiện; `aria-describedby` làm nó được đọc lại mỗi khi người dùng quay về ô. Hai thứ bổ sung nhau. Kiểm nhanh bằng tab Accessibility của DevTools: ô nhập phải có phần mô tả là câu lỗi.
+[en]
+A sighted user sees red text under the box and understands. A screen reader has to be **told** that the paragraph describes this input: that is `aria-describedby`, pointing at the error's `id`. The starter points at `"hint"`, an id that does not exist.
+
+Point only when the error exists: `bad ? 'problem' : undefined`. Given `undefined`, React writes no attribute.
+
+[code]
+
+**Trace it:** on load `bad` is false, no `aria-describedby`, `aria-invalid` is `false`. Press "Kiểm": `bad` is true, `#problem` appears, the input points at it and is marked invalid.
+
+**Wrong fix:** hardcoding `aria-describedby="problem"`. Right after pressing, but beforehand it points at nothing. The hidden check counts inputs with the attribute on load.
+
+`role="alert"` announces the error when it appears; `aria-describedby` repeats it whenever the user returns to the field. They complement each other. Check quickly in the DevTools Accessibility tab: the input's description should be the error sentence.
+=== 2
+[vi]
+Câu 1: `retryTwice` gọi `send` hai lần **trong cùng một lượt**. Lần một: `busy` là `false`, set `true`, gọi `request`. Lần hai: biến `busy` mà hàm đang cầm vẫn `false`, vì state mới chỉ có ở lần vẽ sau. `request` chạy **hai** lần.
+
+- "Một" tưởng `setBusy` đổi biến ngay.
+- "Không": gom cập nhật không huỷ lời gọi hàm thường.
+- "Bốn": Strict Mode gọi lặp phần **render** và hàm cập nhật state để dò lỗi, không lặp trình xử lý sự kiện.
+
+Câu 2 thay state bằng một object `lock`. `lock.current = true` có hiệu lực **ngay**, nên lần `send` thứ hai dừng. Sau khi mở chốt, lần thứ ba đếm thêm: `2`. "1" quên việc mở chốt, "3" quên chốt có tác dụng.
+
+Đó chính là `useRef` trong component: giá trị đổi ngay, không gây vẽ lại. State dùng để **hiển thị** "đang gửi", ref dùng để **chặn** gửi trùng.
+[en]
+Question 1: `retryTwice` calls `send` twice **in one go**. First call: `busy` is `false`, set `true`, `request`. Second call: the `busy` this function holds is still `false`, because new state exists only on the next render. `request` runs **twice**.
+
+- "One" assumes `setBusy` changes the variable at once.
+- "None": batching does not cancel ordinary function calls.
+- "Four": Strict Mode double-invokes **rendering** and state updater functions to find bugs, not event handlers.
+
+Question 2 replaces state with a `lock` object. `lock.current = true` takes effect **immediately**, so the second `send` stops. After unlocking, the third counts again: `2`. "1" forgets the unlock, "3" ignores the lock.
+
+That is `useRef` in a component: it changes at once and causes no render. State is for **showing** "sending"; a ref is for **blocking** duplicates.
+=== 3
+[vi]
+Một lần bấm mà hai phiếu. Nhật ký in "send busy=false" hai lần: lần gọi thứ hai không hề thấy lần đầu đã bắt đầu gửi. `busy` là state, trong lượt này nó vẫn là giá trị cũ; `disabled={busy}` cũng chỉ có tác dụng sau khi vẽ lại.
+
+Cần một chốt đổi **tức thì**. `lock = useRef(false)` đã có sẵn: kiểm `lock.current`, rồi đóng chốt **trước** mọi việc khác. `finish` đã mở chốt.
+
+[code]
+
+**Chạy tay** "Gửi đôi": lần một chốt mở → đóng, `busy` set `true`, `calls` +1. Lần hai thấy chốt đóng, thoát. "Số lượt 1", "Đang gửi". "Xong": mở chốt, "Sẵn sàng". Gửi đôi lại: "Số lượt 2".
+
+**Sửa nhầm:** giữ `if (busy) return` và trông vào `disabled`. Trong một sự kiện, cả hai đều chưa đổi. Một lỗi khác: đóng chốt mà `finish` quên mở, nút sáng lại nhưng bấm không có gì.
+
+Với mạng thật, mở chốt trong `finally` để lỗi cũng mở được. Và chốt ở giao diện không đủ: thanh toán, đặt hàng cần **idempotency key** để máy chủ bỏ yêu cầu trùng. Người phỏng vấn thường hỏi tiếp đúng câu này.
+[en]
+One click, two slips. The log prints "send busy=false" twice: the second call never saw that the first had started. `busy` is state and keeps its old value during this event; `disabled={busy}` also acts only after a re-render.
+
+You need a lock that changes **instantly**. `lock = useRef(false)` already exists: check `lock.current`, then close it **before** anything else. `finish` already reopens it.
+
+[code]
+
+**Trace** "Gửi đôi": the first call closes the open lock, sets `busy`, adds 1 to `calls`. The second finds it closed and returns. "Số lượt 1", "Đang gửi". "Xong" reopens, "Sẵn sàng". Double-send again: "Số lượt 2".
+
+**Wrong fix:** keeping `if (busy) return` and relying on `disabled`. Within one event neither has changed yet. Another mistake: closing the lock but never reopening it in `finish`, so the button lights up and does nothing.
+
+With a real network, unlock in `finally` so failures release it too. A UI lock is not enough for payments or orders: they need an **idempotency key** so the server drops duplicates. Interviewers usually ask exactly that next.
+=== 4
+[vi]
+Màn hình chỉ có một câu "Chưa gửi" viết cứng. Trước khi viết JSX, liệt kê các trạng thái: chưa gửi, đang gửi, bị từ chối, đã nhận. Chúng loại trừ nhau, nên **một** biến `stage` là đủ, và `busy` suy ra từ nó.
+
+Mỗi trạng thái một thông báo. Bị từ chối dùng `role="alert"`; còn lại dùng `role="status"`. Ô và nút "Gửi" khoá khi `busy`; hai nút mô phỏng chỉ mở khi đang chờ.
+
+[code]
+
+**Chạy tay:** "Chưa gửi". Gõ "Lô phía đông", gửi: "Đang gửi", ô khoá. "Từ chối": alert "Thử lại", ô mở và **vẫn còn mã**. Gửi lại rồi "Chấp nhận": "Đã nhận Lô phía đông".
+
+**Sửa nhầm:** chỉ phân biệt đang gửi và còn lại, rồi cho phần còn lại là "Đã nhận". Vừa mở trang đã "Đã nhận", và bị từ chối cũng "Đã nhận": đúng thứ làm nhân viên vứt mã đi.
+
+Dùng hai cờ `isSending`, `isError` thì có thể lỡ cả hai cùng đúng. Một biến trạng thái làm tổ hợp vô lý không viết ra được. Và đừng xoá ô khi gửi: chỉ xoá sau khi máy chủ nhận.
+[en]
+The screen has only a hardcoded "Chưa gửi". Before writing JSX, list the states: not sent, sending, rejected, accepted. They exclude each other, so **one** `stage` variable is enough and `busy` derives from it.
+
+Each state gets one message. Rejection uses `role="alert"`; the others `role="status"`. The input and "Gửi" are disabled while `busy`; the two simulation buttons are enabled only then.
+
+[code]
+
+**Trace it:** "Chưa gửi". Type "Lô phía đông", submit: "Đang gửi", input disabled. "Từ chối": alert "Thử lại", input enabled and **the code is still there**. Submit again and "Chấp nhận": "Đã nhận Lô phía đông".
+
+**Wrong fix:** separating only "sending" from everything else and calling the rest "Đã nhận". The page opens saying received, and a rejection says received too: exactly what makes a clerk discard the code.
+
+With two flags, `isSending` and `isError`, both can end up true. A single state variable makes nonsense combinations impossible to express. And do not clear the field on submit; clear it only after the server accepts.
+=== 5
+[vi]
+Gửi "X" bị từ chối, sửa thành "Y" gửi lại: kết quả đã nhận "Y" mà dòng "Mã X đã dùng" vẫn nằm đó, nên nhân viên tưởng thất bại và gửi thêm. Mã có `setError(true)` nhưng không chỗ nào đặt lại `false`.
+
+Trạng thái lỗi thuộc về **lần thử gần nhất**. Vì vậy trên đường thành công phải xoá nó: `setError(false)` trước `setSaved(note)`. Đường thất bại `return` sớm nên không đụng tới `saved`.
+
+[code]
+
+**Chạy tay:** gửi X: alert hiện, output "Chưa lưu". Gửi Y: alert biến mất, output "Y". Gửi X nữa: alert hiện lại, output vẫn "Y", đúng yêu cầu giữ ghi chú đã nhận gần nhất.
+
+**Sửa nhầm:** xoá `saved` khi có lỗi, khiến người dùng tưởng ghi chú cũ cũng mất. Hoặc chỉ xoá lỗi trong `onChange`: alert biến mất khi mới gõ, nhưng nếu gửi lại cùng chữ thành công bằng đường khác thì vẫn sót.
+
+Thói quen: mỗi khi viết `setError(true)`, hỏi ngay "ai đặt nó về `false`?". Với API thật thường đặt lại ở đầu `save`, trước khi gọi mạng.
+[en]
+"X" is rejected, you change it to "Y" and resubmit: "Y" is accepted but "Mã X đã dùng" is still there, so the clerk thinks it failed and sends again. The code calls `setError(true)` and never sets it back to `false`.
+
+An error belongs to the **latest attempt**. So the success path must clear it: `setError(false)` before `setSaved(note)`. The failure path returns early and leaves `saved` alone.
+
+[code]
+
+**Trace it:** send X: the alert shows, output "Chưa lưu". Send Y: the alert disappears, output "Y". Send X again: the alert returns and the output stays "Y", keeping the last accepted note as required.
+
+**Wrong fix:** clearing `saved` on error, so the user thinks the old note is lost too. Or clearing the error only in `onChange`: it vanishes as soon as they type, but any success reached another way leaves it behind.
+
+A habit: every time you write `setError(true)`, ask "who sets it back?". With a real API you usually reset it at the top of `save`, before the request.

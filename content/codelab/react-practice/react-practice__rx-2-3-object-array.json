@@ -1,0 +1,693 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-2-3-object-array",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-2-3-object-array"
+  },
+  "exercises": [
+    {
+      "title": "Shelf move loses the parcel code",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Shelf move loses the parcel code</b> · Warm-up</p><h4>Situation</h4>\n<p>A stock clerk moves a box to the next shelf. The display must keep the original parcel code for scanning.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>On Chuyển, increment shelf by one and preserve code.</li><li>Return a new object for every move. Keep the existing paragraph format.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Chuyển once. The result is M4 · Kệ 3.</p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>",
+      "problemHtmlVi": "<p><b>Chuyển kệ làm mất mã kiện</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Thủ kho chuyển hộp sang kệ kế. Màn hình phải giữ mã kiện gốc để quét.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi bấm Chuyển, tăng shelf một đơn vị và giữ code.</li><li>Trả object mới mỗi lần chuyển. Giữ định dạng đoạn văn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Thủ kho bấm “Chuyển” một lần. Nhãn mới ghi “M4 · Kệ 3”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>",
+      "inputSpec": "Click Chuyển once.|||Thủ kho bấm “Chuyển” một lần.",
+      "outputSpec": "The result is M4 · Kệ 3.|||Nhãn mới ghi “M4 · Kệ 3”.",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Click Chuyển once.|||Thủ kho bấm “Chuyển” một lần.",
+          "output": "The result is M4 · Kệ 3.|||Nhãn mới ghi “M4 · Kệ 3”.",
+          "explanation": "Spread copies the existing fields into a new object. The later shelf property replaces the copied number with the next one.|||Dấu trải chép các trường hiện có vào object mới. Thuộc tính shelf phía sau thay số đã chép bằng số tiếp theo."
+        }
+      ],
+      "hintsJson": [
+        "Read the two fields in box. Both are used in the visible label, although the move affects only the shelf number.|||Đọc hai trường trong box. Cả hai đều dùng trong nhãn hiển thị dù lần chuyển chỉ tác động số kệ.",
+        "Follow the previous record into the updater. The function gets the latest box, which may already have moved since the starting value.|||Theo bản ghi trước vào hàm cập nhật. Hàm nhận hộp mới nhất, có thể đã chuyển từ vị trí đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function Shelf() {\n  const [box,setBox] = useState({code:'M4',shelf:2});\n  return <section>\n    <p>{box.code} · Kệ {box.shelf}</p>\n    <button onClick={() => setBox(old => (old))}>Chuyển</button>\n  </section>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function Shelf() {\n  const [box,setBox] = useState({code:'M4',shelf:2});\n  return <section>\n    <p>{box.code} · Kệ {box.shelf}</p>\n    <button onClick={() => setBox(old => ({...old,shelf:old.shelf+1}))}>Chuyển</button>\n  </section>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Press \"Chuyển\" and it still says \"Kệ 2\". The updater returns <code>old</code>, the very same object. React compares with <code>Object.is</code>: same object means nothing changed, so no re-render.</p><p>You must return a <b>new</b> object. Object state is replaced whole, never merged for you, so copy the old fields with <code>...old</code> and then override the one that changes.</p><pre><code>export default function Shelf() {\n  const [box,setBox] = useState({code:'M4',shelf:2});\n  return &lt;section&gt;\n    &lt;p&gt;{box.code} · Kệ {box.shelf}&lt;/p&gt;\n    &lt;button onClick={() =&gt; setBox(old =&gt; ({...old,shelf:old.shelf+1}))}&gt;Chuyển&lt;/button&gt;\n  &lt;/section&gt;;\n}</code></pre><p><b>Trace it:</b> <code>old</code> is <code>{code:'M4', shelf:2}</code>. The new value is <code>{code:'M4', shelf:3}</code>: <code>code</code> comes from the spread, <code>shelf</code> is overridden by the later entry. Press again for 4.</p><p><b>Wrong fix:</b> <code>({shelf: old.shelf + 1})</code>. The shelf goes up, but <code>code</code> is gone, the label reads \" · Kệ 3\" and there is nothing to scan. The opposite mistake is <code>old.shelf++; return old</code>: data changes silently while the screen stands still.</p><p>Order matters inside an object: with <code>{shelf: ..., ...old}</code> the old value overwrites the new one. Spread first, override after.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Chuyển\" mà vẫn \"Kệ 2\". Hàm cập nhật đang trả <code>old</code>, chính object cũ. React so bằng <code>Object.is</code>: cùng một object thì coi như không có gì đổi và không vẽ lại.</p><p>Phải trả một object <b>mới</b>. State object được thay trọn, không trộn tự động, nên chép mọi trường cũ bằng <code>...old</code> rồi ghi đè trường cần đổi.</p><pre><code>export default function Shelf() {\n  const [box,setBox] = useState({code:'M4',shelf:2});\n  return &lt;section&gt;\n    &lt;p&gt;{box.code} · Kệ {box.shelf}&lt;/p&gt;\n    &lt;button onClick={() =&gt; setBox(old =&gt; ({...old,shelf:old.shelf+1}))}&gt;Chuyển&lt;/button&gt;\n  &lt;/section&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>old</code> là <code>{code:'M4', shelf:2}</code>. Kết quả mới <code>{code:'M4', shelf:3}</code>: <code>code</code> đến từ dấu trải, <code>shelf</code> bị dòng sau ghi đè. Bấm nữa ra 4.</p><p><b>Sửa nhầm:</b> <code>({shelf: old.shelf + 1})</code>. Số kệ tăng đúng, nhưng <code>code</code> biến mất, nhãn thành \" · Kệ 3\" và máy quét không còn mã. Lỗi ngược lại là <code>old.shelf++; return old</code>: dữ liệu đổi ngầm mà màn hình đứng yên.</p><p>Thứ tự trong object có nghĩa: viết <code>{shelf: ..., ...old}</code> thì giá trị cũ lại đè giá trị mới. Trải trước, ghi đè sau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "M4 · Kệ 2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p M4 · Kệ 2",
+              "vi": "Chữ p M4 · Kệ 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "M4 · Kệ 3",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p M4 · Kệ 3",
+              "vi": "Bấm button → Chữ p M4 · Kệ 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "M4 · Kệ 4",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p M4 · Kệ 4",
+              "vi": "Bấm button → Bấm button → Chữ p M4 · Kệ 4"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Returning only shelf loses the code. The hidden two move check expects M4 on shelf four and catches the missing field.|||Chỉ trả shelf làm mất mã. Ca kiểm ẩn chuyển hai lần mong đợi M4 ở kệ bốn và phát hiện trường thiếu."
+        },
+        {
+          "loi": "On the next render React reads the new object. A second click starts from shelf three and the label keeps its parcel code. The shelf label depends on two fields. A new shelf number alone cannot identify the parcel.|||Lần vẽ sau React đọc object mới. Cú bấm thứ hai bắt đầu ở kệ ba và nhãn giữ mã kiện. Nhãn kệ cần cả mã kiện và số kệ. Nếu chỉ đọc số kệ mới, nhân viên không thể biết mình vừa chuyển kiện nào."
+        }
+      ]
+    },
+    {
+      "title": "Editing a nested bin after copying a record",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Editing a nested bin after copying a record</b> · Code reading</p><h4>Situation</h4>\n<p>A colleague keeps the old record for an audit. The report shows the same remaining capacity on both sides.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Use the answer panel for both questions.</p>\n\n<h4>What to do</h4>\n<ol><li>Read each snippet and select one answer for each question.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the free count before the assignment. The result is 4.</p>\n<h4>Notes</h4>\n<p>The two snippets run independently.</p>",
+      "problemHtmlVi": "<p><b>Sửa ngăn lồng sau khi chép bản ghi</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp giữ bản ghi cũ để đối soát. Báo cáo hiện dung lượng còn lại giống nhau ở hai phía.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Chọn đáp án cho cả hai câu trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc từng đoạn mã và chọn một đáp án cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Trước phép gán, người kiểm kho đọc được 4 chỗ trống. Kết quả hiển thị là 4.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã chạy độc lập.</p>",
+      "inputSpec": "Read the free count before the assignment.|||Trước phép gán, người kiểm kho đọc được 4 chỗ trống.",
+      "outputSpec": "The result is 4.|||Kết quả hiển thị là 4.",
+      "constraints": "The two snippets run independently.|||Hai đoạn mã chạy độc lập.",
+      "examplesJson": [
+        {
+          "input": "Read the free count before the assignment.|||Trước phép gán, người kiểm kho đọc được 4 chỗ trống.",
+          "output": "The result is 4.|||Kết quả hiển thị là 4.",
+          "explanation": "Follow the assignment to the nested object. The subtraction updates its free field from four to three through the second reference.|||Theo phép gán tới object lồng. Phép trừ cập nhật trường free từ bốn xuống ba qua tham chiếu thứ hai."
+        }
+      ],
+      "hintsJson": [
+        "Draw a separate box for each outer record. The spread expression creates a new object with the same two property values.|||Vẽ một hộp cho mỗi bản ghi ngoài. Biểu thức trải tạo object mới có cùng hai giá trị thuộc tính.",
+        "The id is a number. The bin property holds a reference to another object, so both outer boxes point to one bin.|||Id là số. Thuộc tính bin giữ tham chiếu tới object khác nên cả hai hộp ngoài trỏ cùng ngăn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Questions\n1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d 3 and 3 / 3 và 3\nq2 b 1, 2 / 1, 2\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>{...before}</code> copies <b>one level</b>. <code>id</code> is a number, so its value is copied; <code>bin</code> is an object, so only the <b>reference</b> (its address) is copied. <code>after.bin</code> and <code>before.bin</code> are one object. Subtract through either and both see it: <code>3 and 3</code>.</p><ul><li>\"4 and 3\" is what the author hoped, and would hold with <code>bin: {...before.bin}</code> as well.</li><li>\"4 and 4\": <code>const</code> only forbids reassigning <code>before</code>, it does not lock the object's contents.</li><li>\"3 and 4\": the assignment targets <code>after.bin</code>; nothing would leave only <code>after</code> with the old number.</li></ul><p>Question 2: <code>map</code> with <code>({...row})</code> makes a new object for <b>each row</b>, and each row holds just a number, so one level is enough. Changing <code>next[0]</code> leaves <code>old[0]</code> alone: <code>1, 2</code>.</p><p>In React this bug makes the \"original kept for checking\" change along with the draft. The rule: copy every level <b>on the path</b> to what you change; untouched branches may be shared.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>{...before}</code> chép <b>một tầng</b>. <code>id</code> là số nên được chép giá trị; <code>bin</code> là object nên chỉ chép <b>tham chiếu</b>, tức địa chỉ. <code>after.bin</code> và <code>before.bin</code> là cùng một object. Trừ qua đường nào thì cả hai cùng thấy: <code>3 và 3</code>.</p><ul><li>\"4 và 3\" là điều người viết mong, và đúng nếu chép thêm <code>bin: {...before.bin}</code>.</li><li>\"4 và 4\": <code>const</code> chỉ cấm gán lại biến <code>before</code>, không khoá nội dung object.</li><li>\"3 và 4\": phép gán nhắm vào <code>after.bin</code>, không có lý do gì để riêng <code>after</code> giữ số cũ.</li></ul><p>Câu 2: <code>map</code> với <code>({...row})</code> tạo object mới cho <b>từng dòng</b>, mỗi dòng chỉ có trường số, nên chép một tầng là đủ. Sửa <code>next[0]</code> không đụng <code>old[0]</code>: <code>1, 2</code>.</p><p>Trong React, lỗi này làm \"bản gốc để đối soát\" đổi theo bản nháp. Quy tắc: chép mọi tầng <b>nằm trên đường đi</b> tới chỗ sửa; nhánh không sửa thì dùng chung được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>\nconst before = {id: 2, bin: {free: 4}};\nconst after = {...before};\nafter.bin.free -= 1;</code></pre><p>What are before.bin.free and after.bin.free? / before.bin.free và after.bin.free bằng bao nhiêu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "3 and 4 because only the original changes / 3 và 4 vì chỉ bản gốc đổi"
+              },
+              {
+                "ma": "b",
+                "noiDung": "4 and 3 because the spread copies everything / 4 và 3 vì dấu trải chép mọi thứ"
+              },
+              {
+                "ma": "c",
+                "noiDung": "4 and 4 because const prevents changes / 4 và 4 vì const chặn thay đổi"
+              },
+              {
+                "ma": "d",
+                "noiDung": "3 and 3 / 3 và 3"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Follow the assignment to the nested object. The subtraction updates its free field from four to three through the second reference. / Theo phép gán tới object lồng. Phép trừ cập nhật trường free từ bốn xuống ba qua tham chiếu thứ hai.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const old = [{count: 1}, {count: 2}];\nconst next = old.map(row =&gt; ({...row}));\nnext[0].count++;\n[old[0].count, next[0].count].join(', ')</code></pre><p>Which counts remain in the first records? / Hai bản ghi đầu có số lượng nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "2, 1 / 2, 1"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1, 2 / 1, 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1, 1 / 1, 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2, 2 / 2, 2"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The map builds a new object for every row. Incrementing the copy changes only its own numeric field. / Hàm map tạo object mới cho từng dòng. Phép tăng tác động vào trường số của bản sao nên dòng đầu trong mảng cũ vẫn giữ số lượng ban đầu.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing four and three assumes a deep copy. The hidden check compares both columns and detects the change to the original.|||Chọn bốn và ba là giả định chép sâu. Ca kiểm ẩn so hai cột và phát hiện bản gốc đã đổi."
+        },
+        {
+          "loi": "Reading the first record now reaches that same object. The audit sees three in both columns and loses the earlier capacity.|||Đọc bản ghi đầu giờ vẫn tới object ấy. Báo cáo thấy ba ở hai cột và mất dung lượng cũ."
+        }
+      ]
+    },
+    {
+      "title": "Stock changes appear only after refresh",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 20,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Bug report",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Stock changes appear only after refresh</b> · Bug report</p><h4>Situation</h4>\n<p>The clerk reports “Lấy P changes nothing until another screen refreshes.” A diagnostic log shows “Object.is(previous, next) true” after the stock edit.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> Page entry point.</p>\n<p><code>src/components/Layout.jsx</code> The Layout component, part of the screen.</p>\n<p><code>src/components/Workspace.jsx</code> The Workspace component, part of the screen.</p>\n<p><code>src/components/Stock.jsx</code> The Stock component, part of the screen.</p>\n<p><code>src/components/Row.jsx</code> The Row component, part of the screen.</p>\n\n<h4>What to do</h4>\n<ol><li>Change take only. Return a new array and a new record for the chosen id. Keep other rows intact.</li><li>Each click removes one unit and the button disables at zero.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Lấy P. The result is P còn 1, Q còn 1.</p>\n<h4>Notes</h4>\n<p>Preserve row keys, order and all controls. Never edit the current record in place.</p>",
+      "problemHtmlVi": "<p><b>Tồn kho chỉ đổi sau khi làm mới</b> · Báo lỗi</p><h4>Tình huống</h4>\n<p>Thủ kho báo “Lấy P không đổi gì tới khi màn hình khác làm mới.” Nhật ký chẩn đoán ghi “Object.is(previous, next) true” sau khi sửa tồn.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Điểm vào của trang.</p>\n<p><code>src/components/Layout.jsx</code> Component Layout, một phần của giao diện.</p>\n<p><code>src/components/Workspace.jsx</code> Component Workspace, một phần của giao diện.</p>\n<p><code>src/components/Stock.jsx</code> Component Stock, một phần của giao diện.</p>\n<p><code>src/components/Row.jsx</code> Component Row, một phần của giao diện.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ sửa take. Trả mảng mới và bản ghi mới cho id được chọn. Giữ dòng khác.</li><li>Mỗi cú bấm lấy một đơn vị và nút bị khóa ở số không.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Thủ kho bấm “Lấy P”. Hai dòng lần lượt ghi “P còn 1” và “Q còn 1”.</p>\n<h4>Lưu ý</h4>\n<p>Giữ khóa dòng, thứ tự và mọi nút. Không sửa trực tiếp bản ghi hiện tại.</p>",
+      "inputSpec": "Click Lấy P.|||Thủ kho bấm “Lấy P”.",
+      "outputSpec": "The result is P còn 1, Q còn 1.|||Hai dòng lần lượt ghi “P còn 1” và “Q còn 1”.",
+      "constraints": "Preserve row keys, order and all controls. Never edit the current record in place.|||Giữ khóa dòng, thứ tự và mọi nút. Không sửa trực tiếp bản ghi hiện tại.",
+      "examplesJson": [
+        {
+          "input": "Click Lấy P.|||Thủ kho bấm “Lấy P”.",
+          "output": "The result is P còn 1, Q còn 1.|||Hai dòng lần lượt ghi “P còn 1” và “Q còn 1”.",
+          "explanation": "Map makes a new array with the original order. Copy the matching item before replacing its quantity, preserving its code for future clicks.|||Map tạo mảng mới giữ thứ tự. Chép mục khớp trước khi thay số lượng, giữ mã cho các lần bấm sau."
+        }
+      ],
+      "hintsJson": [
+        "Start from the diagnostic. Object.is compares object references, so true means React received the same array even after a field changed.|||Bắt đầu từ chẩn đoán. Object.is so tham chiếu object nên true nghĩa là React nhận cùng mảng dù trường đã đổi.",
+        "Find the selected row through its id. The callback passes P or Q, and no other row should lose a unit.|||Tìm dòng được chọn qua id. Hàm gọi lại truyền P hoặc Q và không dòng nào khác được giảm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Title, Help, Panel, Footer } from './components/Layout';\nimport { Workspace } from './components/Workspace';\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Kiểm kê</h1>\n      <p>Đối chiếu thùng</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Chọn đúng mã trước khi trừ</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Dãy kệ\">\n      <h2>Dãy kệ</h2>\n      {children}\n    </section>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Hàng thử</p>\n    </footer>\n  );\n}\n\nexport { Title, Help, Panel, Footer };\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\nimport { initial } from './Stock';\nimport { Row } from './Row';\n\nfunction Workspace() {\n  const [items,setItems] = useState(initial);\n  function take(id) {\n    items.find(item => item.id === id).units--;\n    console.log(\"Object.is(previous, next)\", Object.is(items, items));\n    setItems(items);\n  }\n\n  return (\n    <ol>\n      {items.map(item => (\n        <Row key={item.id} item={item} onTake={take} />\n      ))}\n    </ol>\n  );\n}\n\nexport { Workspace };\n"
+        },
+        {
+          "name": "src/components/Stock.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst initial = [\n  {id:'P',units:2},\n  {id:'Q',units:1}\n];\n\nexport { initial };\n"
+        },
+        {
+          "name": "src/components/Row.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Row({ item, onTake }) {\n  return (\n    <li>\n      <span>{item.id} còn {item.units}</span>\n      <button disabled={!item.units} onClick={() => onTake(item.id)}>\n        Lấy {item.id}\n      </button>\n    </li>\n  );\n}\n\nexport { Row };\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Title, Help, Panel, Footer } from './components/Layout';\nimport { Workspace } from './components/Workspace';\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Layout.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Kiểm kê</h1>\n      <p>Đối chiếu thùng</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Chọn đúng mã trước khi trừ</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Dãy kệ\">\n      <h2>Dãy kệ</h2>\n      {children}\n    </section>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Hàng thử</p>\n    </footer>\n  );\n}\n\nexport { Title, Help, Panel, Footer };\n"
+        },
+        {
+          "name": "src/components/Workspace.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\nimport { initial } from './Stock';\nimport { Row } from './Row';\n\nfunction Workspace() {\n  const [items,setItems] = useState(initial);\n  function take(id) {\n    setItems(old => old.map(item =>\n      item.id === id ? {...item, units:item.units-1} : item\n    ));\n  }\n\n  return (\n    <ol>\n      {items.map(item => (\n        <Row key={item.id} item={item} onTake={take} />\n      ))}\n    </ol>\n  );\n}\n\nexport { Workspace };\n"
+        },
+        {
+          "name": "src/components/Stock.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nconst initial = [\n  {id:'P',units:2},\n  {id:'Q',units:1}\n];\n\nexport { initial };\n"
+        },
+        {
+          "name": "src/components/Row.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nfunction Row({ item, onTake }) {\n  return (\n    <li>\n      <span>{item.id} còn {item.units}</span>\n      <button disabled={!item.units} onClick={() => onTake(item.id)}>\n        Lấy {item.id}\n      </button>\n    </li>\n  );\n}\n\nexport { Row };\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The log says <code>Object.is(previous, next) true</code>: React was handed the same old array. The code changes <code>units</code> on the record itself and calls <code>setItems(items)</code>. Memory changed, but React does not know, so the new number shows only when something else causes a render.</p><p>Two new things are needed: a new <b>array</b> (so React sees a change) and a new <b>record</b> for the chosen id. <code>map</code> does both: the matching row returns a copy, the others are returned as they are.</p><pre><code>  function take(id) {\n    setItems(old =&gt; old.map(item =&gt;\n      item.id === id ? {...item, units:item.units-1} : item\n    ));\n  }</code></pre><p><b>Trace</b> \"Lấy P\": P matches and becomes <code>{id:'P', units:1}</code>; Q keeps its old object. The screen shows \"P còn 1\", \"Q còn 1\". Again and P is 0 with its button disabled.</p><p><b>Wrong fix:</b> forgetting the condition, <code>old.map(item =&gt; ({...item, units: item.units - 1}))</code>: taking P also removes one from Q. Press the <b>second</b> row's button and watch the first. Calling <code>setItems([...items])</code> after mutating in place updates the screen but leaves the old record damaged; a memoised component or an undo history will read it wrongly.</p><p>When the data is right but the screen does not change, suspect in-place mutation first.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhật ký ghi <code>Object.is(previous, next) true</code>: React được đưa lại đúng mảng cũ. Mã sửa <code>units</code> ngay trên bản ghi rồi <code>setItems(items)</code>. Dữ liệu trong bộ nhớ đã đổi, nhưng React không biết, nên tới khi có lý do khác để vẽ lại, số mới mới lộ ra.</p><p>Cần hai thứ mới: <b>mảng</b> mới (để React thấy có thay đổi) và <b>bản ghi</b> mới cho đúng id được chọn. <code>map</code> làm cả hai: dòng khớp id trả object chép lại, dòng khác trả nguyên.</p><pre><code>  function take(id) {\n    setItems(old =&gt; old.map(item =&gt;\n      item.id === id ? {...item, units:item.units-1} : item\n    ));\n  }</code></pre><p><b>Chạy tay</b> bấm \"Lấy P\": P khớp, thành <code>{id:'P', units:1}</code>; Q giữ nguyên object cũ. Màn hình \"P còn 1\", \"Q còn 1\". Bấm nữa P còn 0, nút khoá.</p><p><b>Sửa nhầm:</b> quên điều kiện, <code>old.map(item =&gt; ({...item, units: item.units - 1}))</code>: lấy P thì Q cũng mất một. Thử bấm nút của dòng <b>thứ hai</b> và nhìn dòng thứ nhất. Cách <code>setItems([...items])</code> sau khi vẫn sửa tại chỗ thì màn hình đổi, nhưng bản ghi cũ bị hỏng; component được <code>memo</code> hay lịch sử hoàn tác sẽ đọc sai.</p><p>Khi \"dữ liệu đúng mà màn hình không đổi\", hãy nghi ngay tới sửa tại chỗ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li span",
+            "mongDoi": [
+              "P còn 1",
+              "Q còn 1"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order li span P còn 1 / Q còn 1",
+              "vi": "Bấm button → Thứ tự li span P còn 1 / Q còn 1"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "li:first-child button",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button → Property li:first-child button disabled true",
+              "vi": "Bấm button → Bấm button → Thuộc tính li:first-child button disabled true"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li span",
+            "mongDoi": [
+              "P còn 2",
+              "Q còn 0"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Order li span P còn 2 / Q còn 0",
+              "vi": "Bấm button #2 → Thứ tự li span P còn 2 / Q còn 0"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "items\\.find\\s*\\(",
+            "phuDinh": true,
+            "tep": "src/components/Workspace.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Subtracting from all rows gives the right first number but also empties Q. The hidden isolated Q check catches the same mistake in reverse.|||Trừ mọi dòng cho số đầu đúng nhưng cũng làm Q hết. Ca kiểm ẩn riêng Q bắt lỗi tương tự theo chiều ngược lại."
+        },
+        {
+          "loi": "Read Q after a single click on its button. Its last unit disappears and Row disables only the Q control. The disabled button protects the last unit only after the row has reached zero.|||Đọc Q sau khi bấm nút của nó một lần. Đơn vị cuối mất đi và Row chỉ khóa nút Q. Khi số lượng giảm về 0, nút của dòng đó mới bị khóa. Nhân viên vẫn có thể lấy hàng ở dòng còn lại."
+        }
+      ]
+    },
+    {
+      "title": "Draft edits overwrite the saved address",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 13,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Draft edits overwrite the saved address</b> · Investigation</p><h4>Situation</h4>\n<p>A courier clicks Nhà kế and then Bỏ sửa. The original address has changed too, so cancellation cannot recover it.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Move only the draft to the next house on the same lane. Keep Gốc B4 visible.</li><li>Bỏ sửa restores the original address every time.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Nhà kế once. The result is Gốc B4, Nháp B5.</p>\n<h4>Notes</h4>\n<p>Preserve both nested address objects and the existing reset control. Do not mutate saved data.</p>",
+      "problemHtmlVi": "<p><b>Sửa nháp làm đổi địa chỉ gốc</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Người giao hàng bấm Nhà kế rồi Bỏ sửa. Địa chỉ gốc cũng đổi nên hủy không khôi phục được.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ chuyển nháp sang nhà kế trong cùng hẻm. Giữ Gốc B4 hiển thị.</li><li>Bỏ sửa khôi phục địa chỉ ban đầu mọi lần.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người giao hàng bấm “Nhà kế” một lần. Bản gốc vẫn ghi B4, còn bản nháp ghi B5.</p>\n<h4>Lưu ý</h4>\n<p>Giữ cấu trúc địa chỉ lồng và nút đặt lại có sẵn. Không sửa trực tiếp dữ liệu đã lưu.</p>",
+      "inputSpec": "Click Nhà kế once.|||Người giao hàng bấm “Nhà kế” một lần.",
+      "outputSpec": "The result is Gốc B4, Nháp B5.|||Bản gốc vẫn ghi B4, còn bản nháp ghi B5.",
+      "constraints": "Preserve both nested address objects and the existing reset control. Do not mutate saved data.|||Giữ cấu trúc địa chỉ lồng và nút đặt lại có sẵn. Không sửa trực tiếp dữ liệu đã lưu.",
+      "examplesJson": [
+        {
+          "input": "Click Nhà kế once.|||Người giao hàng bấm “Nhà kế” một lần.",
+          "output": "The result is Gốc B4, Nháp B5.|||Bản gốc vẫn ghi B4, còn bản nháp ghi B5.",
+          "explanation": "Copy the outer record and its address on the way to house. Preserve lane while replacing only the numeric house field.|||Chép bản ghi ngoài và địa chỉ trên đường tới house. Giữ lane khi chỉ thay trường số nhà."
+        }
+      ],
+      "hintsJson": [
+        "Compare the initial references. Draft starts from saved, so both names point at the same address object before the first edit.|||So tham chiếu đầu. Draft khởi tạo từ saved nên hai tên trỏ cùng object địa chỉ trước lần sửa đầu.",
+        "The old increment changes that shared object before copying the outer container. React then renders both labels with the modified number.|||Phép tăng cũ đổi object chung trước khi chép lớp ngoài. React sau đó vẽ hai nhãn với số đã sửa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nexport default function App() {\n  const [saved] = useState({address:{lane:'B',house:4}});\n  const [draft,setDraft] = useState(saved);\n  function move() {\n    draft.address.house++;\n    setDraft({...draft});\n  }\n  return <main>\n    <p>Gốc {saved.address.lane}{saved.address.house}</p>\n    <p>Nháp {draft.address.lane}{draft.address.house}</p>\n    <button onClick={move}>Nhà kế</button>\n    <button onClick={() => setDraft(saved)}>Bỏ sửa</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nexport default function App() {\n  const [saved] = useState({address:{lane:'B',house:4}});\n  const [draft,setDraft] = useState(saved);\n  function move() {\n    setDraft(old => ({...old,address:{...old.address,house:old.address.house+1}}));\n  }\n  return <main>\n    <p>Gốc {saved.address.lane}{saved.address.house}</p>\n    <p>Nháp {draft.address.lane}{draft.address.house}</p>\n    <button onClick={move}>Nhà kế</button>\n    <button onClick={() => setDraft(saved)}>Bỏ sửa</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>\"Bỏ sửa\" cannot restore anything because there is nothing left to restore: <code>saved</code> and <code>draft</code> start as <b>the same object</b>, and <code>draft.address.house++</code> writes straight into it. <code>{...draft}</code> then creates only a new shell that shares <code>address</code>.</p><p>Copy exactly the path down to the house number: the outer object, then <code>address</code>, then write the new <code>house</code>. The original is never touched.</p><pre><code>  function move() {\n    setDraft(old =&gt; ({...old,address:{...old.address,house:old.address.house+1}}));\n  }</code></pre><p><b>Trace</b> \"Nhà kế\": you build <code>{address: {lane:'B', house:5}}</code>. <code>saved.address.house</code> is still 4: \"Gốc B4\", \"Nháp B5\". Again: B6. \"Bỏ sửa\" sets <code>draft</code> back to <code>saved</code>: \"Nháp B4\".</p><p><b>Wrong fix:</b> <code>address: {house: old.address.house + 1}</code>. Without <code>...old.address</code> the <code>lane</code> is lost and the draft reads \"Nháp 5\". Every level needs its own spread.</p><p>Since <code>setDraft(saved)</code> hands back the original object, draft and saved share it again from then on. That stays safe because every later edit copies. The whole design rests on one promise: <b>nobody mutates</b>. If objects nest deeply, consider flattening the state or using Immer.</p>",
+      "solutionExplanationHtmlVi": "<p>\"Bỏ sửa\" không khôi phục được vì không còn gì để khôi phục: <code>saved</code> và <code>draft</code> lúc đầu là <b>cùng một object</b>, <code>draft.address.house++</code> sửa thẳng vào nó. <code>{...draft}</code> sau đó chỉ tạo vỏ mới, bên trong vẫn chung <code>address</code>.</p><p>Phải chép đúng con đường tới số nhà: object ngoài, rồi <code>address</code>, rồi mới ghi <code>house</code> mới. Bản gốc không bị ai chạm.</p><pre><code>  function move() {\n    setDraft(old =&gt; ({...old,address:{...old.address,house:old.address.house+1}}));\n  }</code></pre><p><b>Chạy tay</b> \"Nhà kế\": tạo <code>{address: {lane:'B', house:5}}</code>. <code>saved.address.house</code> vẫn 4, màn hình \"Gốc B4\", \"Nháp B5\". Bấm nữa: B6. \"Bỏ sửa\" đặt <code>draft</code> về <code>saved</code>: \"Nháp B4\".</p><p><b>Sửa nhầm:</b> <code>address: {house: old.address.house + 1}</code>. Quên <code>...old.address</code> thì mất <code>lane</code>, nháp hiện \"Nháp 5\". Mỗi tầng đều cần dấu trải của chính nó.</p><p>Vì <code>setDraft(saved)</code> đưa lại đúng object gốc, từ lúc đó nháp và gốc lại chung nhau. Vẫn an toàn, vì mọi lần sửa sau đều chép mới. Cả hệ thống đứng trên một lời hứa: <b>không ai sửa tại chỗ</b>. Object lồng sâu quá thì cân nhắc làm phẳng state hoặc dùng thư viện Immer.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Gốc B4",
+              "Nháp B5"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order p Gốc B4 / Nháp B5",
+              "vi": "Bấm button → Thứ tự p Gốc B4 / Nháp B5"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Gốc B4",
+              "Nháp B4"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button #2 → Order p Gốc B4 / Nháp B4",
+              "vi": "Bấm button → Bấm button #2 → Thứ tự p Gốc B4 / Nháp B4"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "p",
+            "mongDoi": [
+              "Gốc B4",
+              "Nháp B6"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Order p Gốc B4 / Nháp B6",
+              "vi": "Bấm button → Bấm button → Thứ tự p Gốc B4 / Nháp B6"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Copying just house into a fresh address loses the lane. The hidden second move expects Nháp B6, including the letter B.|||Chỉ chép house vào địa chỉ mới làm mất hẻm. Ca kiểm ẩn lần chuyển thứ hai mong đợi Nháp B6 gồm cả chữ B."
+        },
+        {
+          "loi": "Cancellation can now reuse saved safely. The next move starts at four again because the original number survived the previous operation. The saved address remains available. The two labels should diverge during editing and agree again as soon as the user cancels.|||Hủy giờ có thể dùng lại saved an toàn. Lần chuyển kế lại bắt đầu ở bốn vì số gốc còn nguyên. Khi người giao hàng sửa bản nháp, hai địa chỉ khác nhau. Sau khi họ hủy, hai dòng lại hiện cùng địa chỉ."
+        }
+      ]
+    },
+    {
+      "title": "Sorting a dispatch queue without losing arrival order",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Sorting a dispatch queue without losing arrival order</b> · Refactoring</p><h4>Situation</h4>\n<p>A dispatch team wants a sorted preview without losing arrival order. The old preview changes the arrival summary as well.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep Queue and let the button alternate between arrival order and ascending rank.</li><li>Keep ties in arrival order and never change the original stock array.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Đổi thứ tự once. The result is Z, X, Y.</p>\n<h4>Notes</h4>\n<p>The arrival summary must always say Nhập đầu X. Use a fresh array when sorting.</p>",
+      "problemHtmlVi": "<p><b>Sắp xếp hàng xuất mà vẫn giữ thứ tự đến</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Đội xuất hàng muốn xem thứ tự ưu tiên mà giữ thứ tự đến. Bản xem cũ làm đổi cả tóm tắt hàng tới.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ Queue và cho nút đổi qua lại giữa thứ tự đến và hạng tăng dần.</li><li>Giữ các mục đồng hạng theo thứ tự đến và không đổi mảng stock gốc.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Đổi thứ tự” lần đầu. Danh sách chuyển sang thứ tự Z, X, Y.</p>\n<h4>Lưu ý</h4>\n<p>Tóm tắt luôn phải ghi Nhập đầu X. Dùng mảng mới khi sắp xếp.</p>",
+      "inputSpec": "Click Đổi thứ tự once.|||Nhân viên bấm “Đổi thứ tự” lần đầu.",
+      "outputSpec": "The result is Z, X, Y.|||Danh sách chuyển sang thứ tự Z, X, Y.",
+      "constraints": "The arrival summary must always say Nhập đầu X. Use a fresh array when sorting.|||Tóm tắt luôn phải ghi Nhập đầu X. Dùng mảng mới khi sắp xếp.",
+      "examplesJson": [
+        {
+          "input": "Click Đổi thứ tự once.|||Nhân viên bấm “Đổi thứ tự” lần đầu.",
+          "output": "The result is Z, X, Y.|||Danh sách chuyển sang thứ tự Z, X, Y.",
+          "explanation": "Use a fresh array for the ranked view. The comparator puts rank one first and treats the two rank two records as equal.|||Dùng mảng mới cho giao diện xếp hạng. Hàm so sánh đặt hạng một trước và coi hai mục hạng hai bằng nhau."
+        }
+      ],
+      "hintsJson": [
+        "Start with the two readers of stock. Queue needs a temporary order, and the summary always needs the first arrival.|||Bắt đầu từ hai nơi đọc stock. Queue cần thứ tự tạm thời còn tóm tắt luôn cần mục đến đầu.",
+        "Find the mutating operation. Sorting items directly changes the shared array, which also changes the data available for the next click.|||Tìm thao tác sửa trực tiếp. Sắp xếp items làm đổi mảng chung, đồng thời đổi dữ liệu dùng cho lần bấm sau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst stock = [{id:'X',rank:2},{id:'Z',rank:1},{id:'Y',rank:2}];\n\nfunction Queue({items,sorted}) {\n  const view = sorted ? items.sort((a,b) => a.rank-b.rank) : items;\n  return <ol>{view.map(item => <li key={item.id}>{item.id}</li>)}</ol>;\n}\nexport default function App() {\n  const [sorted,setSorted] = useState(false);\n  return <main>\n    <button onClick={() => setSorted(!sorted)}>Đổi thứ tự</button>\n    <Queue items={stock} sorted={sorted} />\n    <p>Nhập đầu {stock[0].id}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst stock = [{id:'X',rank:2},{id:'Z',rank:1},{id:'Y',rank:2}];\n\nfunction Queue({items,sorted}) {\n  const view = sorted ? [...items].sort((a,b) => a.rank-b.rank) : items;\n  return <ol>{view.map(item => <li key={item.id}>{item.id}</li>)}</ol>;\n}\nexport default function App() {\n  const [sorted,setSorted] = useState(false);\n  return <main>\n    <button onClick={() => setSorted(!sorted)}>Đổi thứ tự</button>\n    <Queue items={stock} sorted={sorted} />\n    <p>Nhập đầu {stock[0].id}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>View by priority and the line \"Nhập đầu X\" turns into Z: the arrival order has been overwritten. <code>items.sort(...)</code> sorts the array it is given, and that array is the page's own <code>stock</code>.</p><p>Copy first, then sort: <code>[...items].sort(...)</code>. The original stays intact, so the second press simply shows <code>items</code> again; no \"sorting back\".</p><pre><code>function Queue({items,sorted}) {\n  const view = sorted ? [...items].sort((a,b) =&gt; a.rank-b.rank) : items;\n  return &lt;ol&gt;{view.map(item =&gt; &lt;li key={item.id}&gt;{item.id}&lt;/li&gt;)}&lt;/ol&gt;;\n}</code></pre><p><b>Trace it:</b> arrivals X(2), Z(1), Y(2). Ascending <code>rank</code> puts Z first; X and Y tie at 2, and JavaScript's <code>sort</code> is <b>stable</b>: equal items keep their order, X before Y. Result Z, X, Y. Press again: X, Z, Y.</p><p><b>Wrong fix:</b> adding <code>.reverse()</code> or reversing before sorting disturbs the tied pair: Z, Y, X. You only see this if the test data contains a tie.</p><p>The page computes <code>view</code> while rendering instead of storing the sorted array in state; a stored copy drifts as soon as stock changes. Newer environments offer <code>toSorted()</code>, which returns a copy, where your targets support it.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm xem theo ưu tiên, rồi dòng \"Nhập đầu X\" đổi thành Z: thứ tự đến đã bị ghi đè. <code>items.sort(...)</code> sắp ngay trên mảng được đưa vào, mà mảng đó chính là <code>stock</code> của cả trang.</p><p>Chép trước rồi sắp: <code>[...items].sort(...)</code>. Bản gốc còn nguyên nên bấm lần hai chỉ cần hiện lại <code>items</code>, không phải \"sắp ngược\".</p><pre><code>function Queue({items,sorted}) {\n  const view = sorted ? [...items].sort((a,b) =&gt; a.rank-b.rank) : items;\n  return &lt;ol&gt;{view.map(item =&gt; &lt;li key={item.id}&gt;{item.id}&lt;/li&gt;)}&lt;/ol&gt;;\n}</code></pre><p><b>Chạy tay:</b> đến: X(2), Z(1), Y(2). Sắp theo <code>rank</code> tăng: Z đứng đầu; X và Y cùng hạng 2, và <code>sort</code> của JavaScript là <b>ổn định</b> (stable): phần tử bằng nhau giữ thứ tự cũ, X trước Y. Ra Z, X, Y. Bấm nữa: X, Z, Y.</p><p><b>Sửa nhầm:</b> thêm <code>.reverse()</code> hay đảo trước khi sắp làm hỏng thứ tự giữa hai mục đồng hạng: ra Z, Y, X. Dữ liệu thử cần có hai mục bằng hạng thì mới thấy.</p><p>Trang này tính <code>view</code> ngay khi vẽ, không lưu mảng đã sắp vào state; lưu riêng thì thêm hàng mới là hai bản lệch nhau. Trình duyệt mới có <code>toSorted()</code> trả sẵn bản sao, dùng được khi môi trường của bạn hỗ trợ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Nhập đầu X",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Nhập đầu X",
+              "vi": "Bấm button → Chữ p Nhập đầu X"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "X",
+              "Z",
+              "Y"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button → Order li X / Z / Y",
+              "vi": "Bấm button → Bấm button → Thứ tự li X / Z / Y"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "li",
+            "mongDoi": [
+              "Z",
+              "X",
+              "Y"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Order li Z / X / Y",
+              "vi": "Bấm button → Thứ tự li Z / X / Y"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reversing the copy before sorting flips the ties. The hidden ranked list check expects X before Y and detects the changed order.|||Đảo bản sao trước khi sắp xếp làm đảo mục đồng hạng. Ca kiểm ẩn danh sách xếp hạng mong đợi X trước Y và phát hiện thứ tự đổi."
+        },
+        {
+          "loi": "Stable sorting keeps X before Y. Returning to arrival order uses the untouched input array with X at the front again. The summary also continues to show X. The summary must remain correct while the sorted preview is visible, not just after returning to arrival order.|||Sắp xếp ổn định giữ X trước Y. Quay lại thứ tự đến dùng mảng đầu vào nguyên vẹn với X đứng đầu. Tóm tắt phải đúng ngay cả khi người dùng đang xem danh sách đã sắp xếp."
+        }
+      ]
+    }
+  ]
+}

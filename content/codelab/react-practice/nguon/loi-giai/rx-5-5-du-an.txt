@@ -1,0 +1,141 @@
+=== 1
+[vi]
+Bấm "Tiếp" mà tiêu đề vẫn "Bước 1 / 4". State `step` tăng đúng; trong JSX số 1 được gõ cứng nên không ai đọc state.
+
+Đặt `{step}` vào chỗ con số. Số 4 là tổng số bước, không đổi, nên để nguyên chữ.
+
+[code]
+
+**Chạy tay:** `step` = 1, "Bước 1 / 4". Bấm: `min(4, 2)` = 2, vẽ lại "Bước 2 / 4". Bấm thêm ba lần: 3, 4, rồi `min(4, 5)` = 4.
+
+**Sửa nhầm:** `{step+1}`. Sau một lần bấm hiện 3, mở trang đã hiện 2. Màn hình nên in đúng state; nếu thấy mình cộng trừ lúc hiển thị thì kiểm lại xem state đang đếm từ 0 hay từ 1.
+
+`Math.min` đã giữ trần sẵn trong hàm bấm. Khi quy trình có thêm nút "Lùi", "Xác nhận", gom các luật đó vào một reducer như những bài sau sẽ dễ kiểm hơn là rải trong từng nút.
+[en]
+Pressing "Tiếp" leaves "Bước 1 / 4". The `step` state does increase; the JSX has a typed-in 1, so nobody reads it.
+
+Put `{step}` where the number is. The 4 is the total number of steps and never changes, so it stays as text.
+
+[code]
+
+**Trace it:** `step` = 1, "Bước 1 / 4". Press: `min(4, 2)` = 2, "Bước 2 / 4". Three more: 3, 4, then `min(4, 5)` = 4.
+
+**Wrong fix:** `{step+1}`. It shows 3 after one press and already 2 on load. The screen should print the state as is; if you are adding while displaying, check whether the state counts from 0 or 1.
+
+`Math.min` already holds the ceiling in the handler. Once the flow gains "back" and "confirm" buttons, gathering those rules in one reducer, as the next exercises do, is easier to check than spreading them over buttons.
+=== 2
+[vi]
+Câu 1: `{...old, station:'B'}` chép cả `station` lẫn `slot`, rồi chỉ thay `station`. Giờ `8h` đi theo sang trạm mới: `B 8h`.
+
+- "B undefined" tưởng đổi trạm thì giờ tự mất.
+- "A 8h" tưởng phần ghi đè không có tác dụng.
+- "A undefined" sai cả hai.
+
+Đây chính là lỗi: giờ 8h thuộc lịch của trạm A, có thể trạm B không có. Muốn bỏ thì phải viết `slot:''` cùng lúc.
+
+Câu 2: `step === 3` là `false` vì đang ở bước 2, `&&` dừng ngay và cho `false`; `String` biến thành chữ "false".
+
+- "true" bỏ qua điều kiện.
+- "2" tưởng biểu thức trả số bước.
+- "undefined" tưởng thiếu giờ thì không có giá trị.
+
+Ghi nhớ: khi một trường **phụ thuộc** trường khác (giờ theo trạm, huyện theo tỉnh), đổi trường cha thì phải xoá trường con.
+[en]
+Question 1: `{...old, station:'B'}` copies both `station` and `slot`, then replaces only `station`. The `8h` slot travels to the new station: `B 8h`.
+
+- "B undefined" assumes changing station drops the slot by itself.
+- "A 8h" assumes the override does nothing.
+- "A undefined" is wrong twice.
+
+That is the bug: 8h belongs to station A's timetable and B may not offer it. Dropping it means writing `slot:''` at the same time.
+
+Question 2: `step === 3` is `false` at step 2, `&&` stops there and yields `false`; `String` turns it into "false".
+
+- "true" ignores the condition.
+- "2" assumes the expression returns the step.
+- "undefined" assumes a missing slot gives no value.
+
+Remember: when one field **depends** on another (slot on station, district on province), changing the parent must clear the child.
+=== 3
+[vi]
+Đã chọn Bắc, 9h, đổi sang Nam mà tóm tắt vẫn ghi 9h. Nhánh `choose` viết `...state` rồi thay trạm, nên `slot` cũ được chép nguyên.
+
+Giờ thuộc về trạm. Đổi trạm là bắt đầu lượt chọn giờ mới, nên trả một object nêu rõ cả ba trường: trạm mới, `slot:''`, `step:2`.
+
+```
+if(action.type==='choose') return {station:action.value,slot:'',step:2};
+```
+
+[code]
+
+**Chạy tay:** Bắc: `{Bắc,'',2}`. 9h: `{Bắc,9h,3}`. Nam: `{Nam,'',2}`, "Bước 2 · Nam · Chưa đặt". Nút 9h bật lại vì đang ở bước 2.
+
+**Sửa nhầm:** xoá giờ nhưng giữ `station:state.station`: bấm Nam mà vẫn là Bắc. Đọc lại object trả về và hỏi từng trường: lấy từ hành động, giữ cũ, hay đặt lại?
+
+Vì reducer chỉ có một chỗ đổi trạm, luật "xoá giờ" không thể bị quên ở nút thứ ba. Nếu đặt nó trong từng `onClick`, sớm muộn một nút sẽ thiếu.
+[en]
+Pick Bắc, 9h, switch to Nam, and the summary still says 9h. The `choose` branch spreads `...state` and replaces the station, so the old `slot` is copied.
+
+The slot belongs to the station. Changing station starts a new slot choice, so return an object stating all three fields: new station, `slot:''`, `step:2`.
+
+```
+if(action.type==='choose') return {station:action.value,slot:'',step:2};
+```
+
+[code]
+
+**Trace it:** Bắc: `{Bắc,'',2}`. 9h: `{Bắc,9h,3}`. Nam: `{Nam,'',2}`, "Bước 2 · Nam · Chưa đặt". The 9h button is enabled again at step 2.
+
+**Wrong fix:** clearing the slot but keeping `station:state.station`: pressing Nam stays at Bắc. Read the returned object and ask of each field: from the action, kept, or reset?
+
+Since the reducer is the single place a station changes, the "clear the slot" rule cannot be forgotten by a third button. Put it in each `onClick` and sooner or later one will miss it.
+=== 4
+[vi]
+Bấm "Xác nhận" khi chưa chọn gì mà nhảy thẳng bước 4. Nhánh `confirm` không có điều kiện nào.
+
+Chỉ cho đi từ bước 3, tức đã có trạm và giờ. Không đạt thì rơi xuống `return state`, màn hình đứng yên. Các trường khác được giữ nhờ `...state`.
+
+[code]
+
+**Chạy tay:** bước 1, xác nhận: không đổi. Bắc: bước 2, xác nhận: không đổi. 9h: bước 3, xác nhận: bước 4, "Bước 4 · Bắc · 9h".
+
+**Sửa nhầm:** `&& state.station`. Chặn được lúc mới mở nhưng ở bước 2 đã có trạm nên vẫn xác nhận được dù chưa có giờ. Chọn điều kiện đúng với điều cần bảo đảm: ở đây bước 3 chỉ tới được sau khi chọn giờ.
+
+Nút bị từ chối mà im lặng làm người dùng bối rối. Ngoài đời nên thêm `disabled={s.step!==3}` như nút 9h đã làm; reducer vẫn giữ luật, nút chỉ là phần giải thích trên giao diện.
+[en]
+"Xác nhận" with nothing chosen jumps to step 4. The `confirm` branch has no condition.
+
+Allow it only from step 3, which means station and slot exist. Otherwise control reaches `return state` and the screen stays. `...state` keeps the other fields.
+
+[code]
+
+**Trace it:** step 1, confirm: nothing. Bắc: step 2, confirm: nothing. 9h: step 3, confirm: step 4, "Bước 4 · Bắc · 9h".
+
+**Wrong fix:** `&& state.station`. It blocks the fresh page, but at step 2 a station exists, so confirming works without a slot. Choose the condition matching the guarantee you need: step 3 is reachable only after picking a slot.
+
+A button that silently refuses confuses people. In a real app add `disabled={s.step!==3}`, as the 9h button already does; the reducer keeps the rule and the button only explains it on screen.
+=== 5
+[vi]
+Liên kết chia sẻ ra `?zone=9h`, hoặc rỗng giá trị: hàm bấm đưa `slot` vào `filterLink` trong khi hàm này đặt nó làm `zone`.
+
+Truyền `zone`. `filterLink` tự quyết định liên kết chứa gì: nó tạo `URLSearchParams` **rỗng** và chỉ `set` khu vực, nên không thứ gì khác lọt theo.
+
+[code]
+
+**Chạy tay:** "Nam", "9h": dòng cục bộ "Nam · 9h". "Chia sẻ": `?zone=Nam`. Đổi khu rồi không bấm chia sẻ thì liên kết vẫn cũ, vì nó được tạo lúc bấm.
+
+**Sửa nhầm:** `filterLink(zone)+'&slot='+slot`. Đúng khu nhưng làm lộ giờ đặt tạm cho người nhận. Cái gì đã vào URL thì nằm trong lịch sử trình duyệt, log máy chủ và tin nhắn chuyển tiếp.
+
+Nguyên tắc: bắt đầu từ chuỗi rỗng rồi **thêm thứ được phép**, đừng chép cả state rồi xoá thứ riêng tư. Cách sau sẽ rò ngay khi ai đó thêm trường mới. `URLSearchParams` còn mã hoá chữ có dấu, nên chuỗi thật có thể chứa `%C4%...`.
+[en]
+The shared link comes out as `?zone=9h`, or empty-valued: the handler passes `slot` to `filterLink`, which stores it as `zone`.
+
+Pass `zone`. `filterLink` alone decides what a link holds: it creates an **empty** `URLSearchParams` and sets only the area, so nothing else can ride along.
+
+[code]
+
+**Trace it:** "Nam", "9h": local line "Nam · 9h". "Chia sẻ": `?zone=Nam`. Change the area without sharing and the link stays old, since it is built on click.
+
+**Wrong fix:** `filterLink(zone)+'&slot='+slot`. Right area, but it exposes the tentative slot to the recipient. Whatever enters a URL ends up in browser history, server logs and forwarded messages.
+
+Start from an empty string and **add what is allowed**; do not copy all state and delete the private parts, which leaks as soon as someone adds a field. `URLSearchParams` also encodes accented letters, so a real string may contain `%C4%...`.

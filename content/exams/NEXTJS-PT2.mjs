@@ -61,7 +61,7 @@ export default {
           ),
           options: [
             B('It runs entirely in the browser', 'Nó chạy hoàn toàn trong trình duyệt'),
-            B('It stays mounted and preserves its state across the navigation', 'Nó vẫn được gắn (mounted) và giữ nguyên state qua lần điều hướng'),
+            B('It stays mounted and keeps its state', 'Nó vẫn được gắn và giữ nguyên state'),
             B('It unmounts and remounts on every navigation', 'Nó bị gỡ rồi gắn lại ở mỗi lần điều hướng'),
             B('It only renders on the very first page load', 'Nó chỉ render ở lần tải trang đầu tiên'),
           ],
@@ -94,7 +94,7 @@ export default {
             'Thư mục đoạn động <code>app/blog/[slug]/page.tsx</code> nhận slug ở đâu?',
           ),
           options: [
-            B('In the page&#x27;s params prop, e.g. params.slug', 'Trong prop params của trang, ví dụ params.slug'),
+            B('In params, awaited in the page', 'Trong prop params, await lấy ra'),
             B('From a useParams call only', 'Chỉ từ một lời gọi useParams'),
             B('As a global variable named slug', 'Dưới dạng một biến toàn cục tên slug'),
             B('Injected into process.env.slug', 'Được đưa vào process.env.slug'),
@@ -129,7 +129,7 @@ export default {
           ),
           options: [
             B('A hardcoded "/" that the client rewrites later', 'Một chuỗi "/" gán cứng để client viết lại sau'),
-            B('The canonical route with its real params, not a relative or empty href', 'Route chuẩn kèm tham số thật của nó, không phải href tương đối hay rỗng'),
+            B('The canonical route, with real params filled in', 'Route chuẩn, đã điền tham số thật'),
             B('The referrer header only', 'Chỉ dựa vào header referrer'),
             B('window.location on the server', 'window.location ngay trên server'),
           ],
@@ -183,13 +183,13 @@ export default {
           options: [
             B('A plain object or an array', 'Một object thuần hoặc một mảng'),
             B('Another Server Component passed as children', 'Một Server Component khác truyền dưới dạng children'),
-            B('A function that is not a Server Action, or a class instance', 'Một hàm không phải Server Action, hoặc một thể hiện của class'),
+            B('An ordinary function or class instance', 'Một hàm thường, hoặc một thể hiện của class'),
             B('A string or a number', 'Một chuỗi hoặc một số'),
           ],
           correct: 2,
           explanation: EX(
-            'Props crossing from Server to Client must be <b>serializable</b> (they travel as JSON-like data): strings, numbers, booleans, plain objects/arrays, and JSX/Server Components as children are fine. Arbitrary functions, class instances, Dates-with-methods, etc. are not — except Server Actions, which Next handles specially.',
-            'Prop đi từ Server sang Client phải <b>tuần tự hoá được</b> (chúng đi như dữ liệu kiểu JSON): chuỗi, số, boolean, object/mảng thuần, và JSX/Server Component truyền làm children đều được. Hàm bất kỳ, thể hiện class, Date-kèm-phương-thức... thì không — trừ Server Action, thứ được Next xử lý riêng.',
+            'Props crossing from Server to Client must be <b>serializable</b> (they travel as JSON-like data): strings, numbers, booleans, plain objects/arrays, and JSX/Server Components as children are fine. Built-ins such as <code>Date</code>, <code>Map</code> and <code>Set</code> cross too. Ordinary functions and instances of your own classes do not — except Server Actions, which are sent as a reference.',
+            'Prop đi từ Server sang Client phải <b>tuần tự hoá được</b> (chúng đi như dữ liệu kiểu JSON): chuỗi, số, boolean, object/mảng thuần, và JSX/Server Component truyền làm children đều được. Vài kiểu có sẵn như <code>Date</code>, <code>Map</code>, <code>Set</code> cũng qua được. Hàm thường và thể hiện của class tự viết thì không — trừ Server Action, thứ được gửi dưới dạng tham chiếu.',
           ),
         }),
         mcq({
@@ -199,7 +199,7 @@ export default {
           ),
           options: [
             B('Make every component a Client Component for consistency', 'Biến mọi component thành Client Component cho đồng nhất'),
-            B('Keep the page a Server Component and drop small Client Components at the leaves', 'Giữ trang là Server Component và đặt các Client Component nhỏ ở phần lá'),
+            B('Keep the page on the server, with small client leaves', 'Giữ trang ở server, chỉ để các lá nhỏ là client'),
             B('Fetch all data inside useEffect on the client', 'Tải toàn bộ dữ liệu trong useEffect phía client'),
             B('Put "use client" at the very top of the root layout', 'Đặt "use client" ngay đầu root layout'),
           ],
@@ -217,7 +217,7 @@ export default {
           options: [
             B('It is minified and shipped like any other component', 'Nó được nén và gửi đi như mọi component khác'),
             B('It runs in a Web Worker', 'Nó chạy trong một Web Worker'),
-            B('It runs on the server and is never sent to the browser bundle', 'Nó chạy trên server và không bao giờ được gửi vào bundle của trình duyệt'),
+            B('It runs on the server and is never shipped', 'Nó chạy trên server, không gửi xuống client'),
             B('It is inlined into a script tag on the page', 'Nó được nhúng vào một thẻ script trên trang'),
           ],
           correct: 2,
@@ -235,7 +235,7 @@ export default {
             B('Disable "use client" on that component', 'Tắt "use client" trên component đó'),
             B('Move the flag into a Server Component', 'Chuyển cờ đó vào một Server Component'),
             B('Always render on the server so hydration never runs', 'Luôn render trên server để hydration không bao giờ chạy'),
-            B('Do not gate on an unreliable store flag; use a local mounted state or read storage directly', 'Đừng chặn bằng một cờ store không đáng tin; dùng state mounted cục bộ hoặc đọc storage trực tiếp'),
+            B('Use a local mounted state, or read storage directly', 'Dùng state mounted cục bộ, hoặc đọc thẳng storage'),
           ],
           correct: 3,
           explanation: EX(
@@ -286,7 +286,7 @@ export default {
           ),
           options: [
             B('Times out any fetch after 60 seconds', 'Bắt mọi fetch hết giờ sau 60 giây'),
-            B('Serves a cached render and regenerates it in the background at most every 60 seconds', 'Phục vụ bản render đã cache và tái tạo nền tối đa mỗi 60 giây'),
+            B('Serves a cached render, refreshed at most every 60 seconds', 'Phục vụ bản cache, làm mới tối đa mỗi 60 giây'),
             B('Forces a full reload of the page every 60 seconds in the browser', 'Ép trình duyệt tải lại toàn trang mỗi 60 giây'),
             B('Caches the page for exactly 60 requests', 'Cache trang cho đúng 60 request'),
           ],
@@ -303,7 +303,7 @@ export default {
           ),
           options: [
             B('Reading query-string parameters on the client', 'Đọc tham số chuỗi truy vấn phía client'),
-            B('Pre-rendering dynamic routes at build time by listing their param values', 'Dựng sẵn các route động lúc build bằng cách liệt kê các giá trị tham số của chúng'),
+            B('Pre-rendering dynamic routes at build time', 'Dựng sẵn các route động lúc build'),
             B('Generating random ids for React keys', 'Sinh id ngẫu nhiên cho key của React'),
             B('Validating form parameters on submit', 'Kiểm tra tham số form khi submit'),
           ],
@@ -338,13 +338,13 @@ export default {
           options: [
             B('Cached forever regardless of input', 'Cache vĩnh viễn bất kể dữ liệu vào'),
             B('A Client Component automatically', 'Tự động thành Client Component'),
-            B('Dynamically rendered on each request (it opts out of static caching)', 'Render động ở mỗi request (nó thoát khỏi cache tĩnh)'),
+            B('Rendered dynamically per request', 'Render động ở mỗi request'),
             B('Statically generated once at build time', 'Dựng tĩnh một lần lúc build'),
           ],
           correct: 2,
           explanation: EX(
-            'Reading request-specific data (cookies, headers, searchParams) makes a route dynamic — Next cannot pre-render it at build because the output depends on the request. If you want static + fast, avoid those APIs on that segment or push them into a small dynamic child.',
-            'Đọc dữ liệu riêng của request (cookies, headers, searchParams) làm route trở nên động — Next không thể dựng sẵn lúc build vì kết quả phụ thuộc vào request. Muốn tĩnh + nhanh thì tránh các API đó ở đoạn ấy, hoặc đẩy chúng vào một component con động nhỏ.',
+            'Reading request-specific data (cookies, headers, searchParams) makes a route dynamic — Next cannot pre-render it at build because the output depends on the request. If you want static + fast, avoid those APIs on that segment or let a small Client Component fetch that part. Wrapping a cookie read in <code>&lt;Suspense&gt;</code> alone leaves the route dynamic.',
+            'Đọc dữ liệu riêng của request (cookies, headers, searchParams) làm route trở nên động — Next không thể dựng sẵn lúc build vì kết quả phụ thuộc vào request. Muốn tĩnh + nhanh thì tránh các API đó ở đoạn ấy, hoặc để một Client Component nhỏ tự fetch phần đó. Chỉ bọc lời đọc cookie trong <code>&lt;Suspense&gt;</code> thì route vẫn động.',
           ),
         }),
 
@@ -358,7 +358,7 @@ export default {
             B('Client-side caching of API responses', 'Cache phản hồi API phía client'),
             B('Automatic retries of failed requests', 'Tự động thử lại các request thất bại'),
             B('A global spinner for the entire application', 'Một vòng xoay toàn cục cho cả ứng dụng'),
-            B('An instant Suspense fallback shown while that segment&#x27;s data loads', 'Một màn dự phòng Suspense hiện tức thì trong khi dữ liệu đoạn đó đang tải'),
+            B('A Suspense fallback while data loads', 'Màn dự phòng Suspense khi dữ liệu tải'),
           ],
           correct: 3,
           explanation: EX(
@@ -375,7 +375,7 @@ export default {
             B('app/api/gifs/page.tsx returning JSON', 'app/api/gifs/page.tsx trả về JSON'),
             B('A Server Action in the layout', 'Một Server Action trong layout'),
             B('pages/api/gifs.ts', 'pages/api/gifs.ts'),
-            B('app/api/gifs/route.ts exporting GET/POST handlers', 'app/api/gifs/route.ts export các handler GET/POST'),
+            B('app/api/gifs/route.ts with a GET', 'app/api/gifs/route.ts có hàm GET'),
           ],
           correct: 3,
           explanation: EX(
@@ -407,14 +407,14 @@ export default {
           ),
           options: [
             B('Only inside Client Components', 'Chỉ bên trong Client Component'),
-            B('Before the request reaches a route — e.g. auth checks, redirects, rewrites', 'Trước khi request tới một route — ví dụ kiểm auth, chuyển hướng, viết lại URL'),
+            B('Before a route runs — auth checks, redirects', 'Trước khi route chạy — kiểm auth, chuyển hướng'),
             B('As a replacement for every Route Handler', 'Thay thế cho mọi Route Handler'),
             B('After rendering, to post-process HTML in the browser', 'Sau khi render, để hậu xử lý HTML trong trình duyệt'),
           ],
           correct: 1,
           explanation: EX(
-            '<code>middleware.ts</code> runs on the edge before a request is handled, so it is ideal for gatekeeping: checking a session cookie and redirecting to <code>/login</code>, rewriting paths, setting headers, A/B routing. It should be fast and must not do heavy work — the route handles that.',
-            '<code>middleware.ts</code> chạy ở biên (edge) trước khi request được xử lý, nên rất hợp để gác cổng: kiểm cookie phiên rồi chuyển tới <code>/login</code>, viết lại đường dẫn, đặt header, định tuyến A/B. Nó phải nhanh và không nên làm việc nặng — việc đó để route lo.',
+            '<code>middleware.ts</code> runs before a request is handled, so it is ideal for gatekeeping: checking a session cookie and redirecting to <code>/login</code>, rewriting paths, setting headers, A/B routing. It should be fast and must not do heavy work — the route handles that.',
+            '<code>middleware.ts</code> chạy trước khi request được xử lý, nên rất hợp để gác cổng: kiểm cookie phiên rồi chuyển tới <code>/login</code>, viết lại đường dẫn, đặt header, định tuyến A/B. Nó phải nhanh và không nên làm việc nặng — việc đó để route lo.',
           ),
         }),
         mcq({
@@ -425,7 +425,7 @@ export default {
           options: [
             B('Cache two entirely separate pages inside the very same slot', 'Cache hai trang hoàn toàn tách biệt bên trong cùng một slot'),
             B('Disable client-side navigation across the whole application', 'Tắt điều hướng phía client trên toàn bộ ứng dụng'),
-            B('Show a photo/detail in a modal over the current page, with a shareable URL', 'Hiện ảnh/chi tiết trong một modal đè lên trang hiện tại, kèm URL chia sẻ được'),
+            B('Show a photo in a modal over the page, with its own URL', 'Hiện ảnh trong modal đè lên trang, có URL riêng'),
             B('Replace Server Actions with a lighter routing mechanism', 'Thay thế Server Actions bằng một cơ chế định tuyến nhẹ hơn'),
           ],
           correct: 2,
@@ -441,7 +441,7 @@ export default {
           ),
           options: [
             B('Disabling the browser back button', 'Vô hiệu hoá nút back của trình duyệt'),
-            B('Client-side transitions plus prefetching the target route in the background', 'Chuyển trang phía client cộng với việc prefetch route đích ở nền'),
+            B('Client-side transitions plus route prefetch', 'Chuyển trang ở client, kèm prefetch route'),
             B('Forcing a full server round-trip for each click', 'Ép một vòng gọi server đầy đủ cho mỗi lần click'),
             B('Rendering the target page inside an iframe', 'Render trang đích bên trong một iframe'),
           ],
@@ -478,7 +478,7 @@ export default {
           options: [
             B('Nothing — Server Actions always refresh everything', 'Không cần gì — Server Action luôn tự làm mới tất cả'),
             B('Manually clear localStorage', 'Xoá localStorage bằng tay'),
-            B('Call revalidatePath("/...") or revalidateTag(...) inside the action', 'Gọi revalidatePath("/...") hoặc revalidateTag(...) trong action'),
+            B('Call revalidatePath("/...") inside the action', 'Gọi revalidatePath("/...") trong action'),
             B('Do a window.location.reload()', 'Gọi window.location.reload()'),
           ],
           correct: 2,
@@ -496,7 +496,7 @@ export default {
             B('useForm (from react) replaces both hooks', 'useForm (từ react) thay thế cả hai hook'),
             B('useState is the official form-action hook', 'useState là hook chính thức cho form-action'),
             B('useFormState (from react-dom) is still the current name', 'useFormState (từ react-dom) vẫn là tên hiện hành'),
-            B('useActionState (from react) for state; useFormStatus (from react-dom) for pending', 'useActionState (từ react) cho state; useFormStatus (từ react-dom) cho trạng thái đang chờ'),
+            B('useActionState for state; useFormStatus for pending', 'useActionState giữ state; useFormStatus báo chờ'),
           ],
           correct: 3,
           explanation: EX(
@@ -510,7 +510,7 @@ export default {
             'Vì sao Server Action gắn vào <code>&lt;form action={...}&gt;</code> được coi là "nâng cấp tiệm tiến" (progressive enhancement)?',
           ),
           options: [
-            B('The form still submits and works even before/without client-side JavaScript', 'Form vẫn submit và hoạt động ngay cả trước/khi không có JavaScript phía client'),
+            B('The form still submits without JavaScript', 'Form vẫn submit khi không có JS'),
             B('They automatically add animations to the form', 'Chúng tự thêm hiệu ứng cho form'),
             B('They upgrade the CSS to the latest version', 'Chúng nâng CSS lên phiên bản mới nhất'),
             B('They require WebSocket to function', 'Chúng cần WebSocket mới hoạt động'),
@@ -527,7 +527,7 @@ export default {
             'Bên trong một Server Action, bạn đọc một trường bằng <code>formData.get("email")</code>. Việc bắt buộc trước khi tin nó là gì?',
           ),
           options: [
-            B('Validate/parse it on the server (e.g. with a schema) — never trust client input', 'Kiểm tra/parse nó trên server (ví dụ bằng schema) — không bao giờ tin dữ liệu từ client'),
+            B('Validate it on the server — never trust client input', 'Kiểm trên server — đừng tin dữ liệu từ client'),
             B('Store it directly, validation is the database&#x27;s job', 'Lưu thẳng, kiểm tra là việc của cơ sở dữ liệu'),
             B('Nothing — form data from your own UI is already safe', 'Không cần gì — dữ liệu form từ UI của mình đã an toàn'),
             B('Only check it again in the browser', 'Chỉ kiểm lại nó trong trình duyệt'),

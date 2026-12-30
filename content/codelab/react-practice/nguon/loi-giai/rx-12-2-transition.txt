@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Khách đã gõ thành "Cam", nhưng trước đó kết quả của "Ca" vẫn mang nhãn "Mới". `result` viết cứng nên không bao giờ báo đang chậm.
+
+Kết quả chỉ mới khi khớp từ cần tìm: `shown === 'Cam' ? 'Mới' : 'Đang cập nhật'`.
+
+[code]
+
+**Chạy tay:** "Ca" → "Đang cập nhật". Gõ thêm "m": "Cam" → "Mới".
+
+**Sửa nhầm:** viết cứng "Đang cập nhật". Kết quả đã về mà vẫn quay, người dùng đợi mãi.
+
+Đây là mô hình thu nhỏ: một từ đích cố định, ô nhập đóng vai kết quả đang hiển thị. Trong app thật không ai biết trước từ đích; bạn so **từ đang gõ** với **từ mà kết quả đang ứng với**, khác nhau thì kết quả đã cũ. Bài thứ ba làm đúng phép so đó bằng `useDeferredValue`. Nên đánh dấu kết quả cũ chứ đừng xoá trắng: đọc được thứ hơi cũ vẫn hơn màn hình chớp.
+[en]
+The customer has typed "Cam", yet the results for "Ca" were labelled "Mới" all along. `result` is hardcoded and never admits to lagging.
+
+Results are current only when they match the term: `shown === 'Cam' ? 'Mới' : 'Đang cập nhật'`.
+
+[code]
+
+**Trace it:** "Ca" → "Đang cập nhật". Type "m": "Cam" → "Mới".
+
+**Wrong fix:** hardcoding "Đang cập nhật". The results have arrived and the indicator keeps spinning.
+
+This is a miniature model: a fixed target term, with the input standing in for the results on screen. In a real app nobody knows the target in advance; you compare **the term being typed** with **the term the results belong to**, and if they differ the results are stale. The third exercise makes exactly that comparison with `useDeferredValue`. Mark stale results rather than blanking them: slightly old content beats a flashing screen.
+=== 2
+[vi]
+Câu 1: ô chữ gắn với `input`, là `abc`. Đó là thứ người dùng vừa gõ.
+
+- "ab" lấy giá trị hoãn: ô nhập sẽ nuốt phím, chính là lỗi phải tránh.
+- "a", "empty" không ứng với trường nào.
+
+Câu 2: `input !== deferred` với hai chuỗi `abc` là `false`, chỉ báo "đang cũ" tắt.
+
+- "true" tưởng từng khác thì còn đánh dấu.
+- "abc", "undefined" trả giá trị thay vì đúng sai.
+
+Quy tắc chia việc của `useDeferredValue`: phần người dùng **đang chạm vào** nhận giá trị tức thời; phần tốn công **chỉ để xem** nhận giá trị hoãn. Cờ cũ hay mới tính thẳng từ hai giá trị đó lúc render, không cần thêm state hay effect để bật tắt, nên không bao giờ lệch.
+[en]
+Question 1: the text field is bound to `input`, `abc`. That is what the user just typed.
+
+- "ab" takes the deferred value: the field would swallow keystrokes, the very bug to avoid.
+- "a", "empty" match no field.
+
+Question 2: `input !== deferred` with both `abc` is `false`, so the stale marker goes off.
+
+- "true" assumes that having differed once keeps it on.
+- "abc", "undefined" return values instead of a boolean.
+
+The division of labour with `useDeferredValue`: what the user is **touching** gets the immediate value; the expensive part that is **only viewed** gets the deferred one. Stale or current is computed straight from the two during render, with no extra state or effect to toggle it, so it cannot drift.
+=== 3
+[vi]
+Khung đã có `deferred` và dòng trạng thái, nhưng danh sách vẫn lọc theo `query`, nên việc hoãn chẳng hoãn gì: `rows` tính lại ngay trong lượt gõ.
+
+Cho mỗi giá trị đúng một việc: ô nhập `value={query}`, phép lọc dùng `deferred`.
+
+```
+const rows = items.filter(x => x.includes(deferred));
+```
+
+[code]
+
+**Chạy tay:** gõ "C": lượt khẩn cấp có `query` "C", `deferred` còn rỗng: "Đang cập nhật", đủ ba mục. Lượt sau `deferred` "C": còn "Cam", "Mới".
+
+**Sửa nhầm:** `includes("")`. Chuỗi rỗng nằm trong mọi chuỗi, danh sách không lọc gì.
+
+Test đọc cả mã nguồn để chắc hai chỗ nối đúng, vì với ba mục bạn không thấy được độ trễ. Hoãn chỉ có lợi khi phần vẽ danh sách đủ nặng **và** được tách ra component bọc `memo`; nó không giảm số việc, chỉ cho phím gõ đi trước. Phân biệt hoa thường vẫn còn. Đề chạy trên máy bạn.
+[en]
+The frame already has `deferred` and a status line, but the list still filters with `query`, so deferring defers nothing: `rows` is recomputed within the keystroke render.
+
+Give each value one job: the input is `value={query}`, filtering uses `deferred`.
+
+```
+const rows = items.filter(x => x.includes(deferred));
+```
+
+[code]
+
+**Trace it:** type "C": the urgent render has `query` "C", `deferred` still empty: "Đang cập nhật", all three items. The next render has `deferred` "C": only "Cam", "Mới".
+
+**Wrong fix:** `includes("")`. The empty string is in every string, so nothing is filtered.
+
+The test also reads the source to confirm both wirings, since with three items you cannot see any lag. Deferring pays off only when drawing the list is heavy **and** it is split into a `memo`-wrapped component; it does not reduce work, it lets keystrokes go first. Matching is still case-sensitive. This runs on your machine.

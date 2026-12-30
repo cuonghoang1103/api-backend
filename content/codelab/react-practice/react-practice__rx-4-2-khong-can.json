@@ -1,0 +1,657 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-4-2-khong-can",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-4-2-khong-can"
+  },
+  "exercises": [
+    {
+      "title": "Previewing the cost of extra copies",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Previewing the cost of extra copies</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk adds copies to a print order. The total remains at the original price.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show the current total at four units per copy. Each click adds one copy.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk adds a third copy. The total changes to 12.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Tính tiền khi in thêm bản</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên thêm bản in vào đơn hàng. Tổng tiền vẫn giữ nguyên như lúc đầu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mỗi lần nhân viên bấm “Thêm bản”, số bản tăng một. Tổng tiền phải tính theo giá 4 đơn vị mỗi bản.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên bấm “Thêm bản” khi đang có hai bản. Dòng tổng tiền đổi thành “Tổng 12”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The clerk adds a third copy.|||Nhân viên bấm “Thêm bản” khi đang có hai bản.",
+      "outputSpec": "The total changes to 12.|||Dòng tổng tiền đổi thành “Tổng 12”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The clerk adds a third copy.|||Nhân viên bấm “Thêm bản” khi đang có hai bản.",
+          "output": "The total changes to 12.|||Dòng tổng tiền đổi thành “Tổng 12”.",
+          "explanation": "Multiply those inputs during rendering. The paragraph can show the correct price without waiting for a second update from an effect.|||Bạn nhân hai giá trị ngay lúc render. Đoạn văn có thể hiển thị giá đúng mà không phải chờ một effect gửi thêm yêu cầu cập nhật state."
+        }
+      ],
+      "hintsJson": [
+        "Locate the two inputs to the price calculation. The component knows the number of copies and the price per copy is fixed throughout this order.|||Bạn tìm hai đầu vào của phép tính. Component đã có số bản hiện tại và nhà in giữ nguyên đơn giá trong suốt đơn hàng.",
+        "Read the existing click handler. It requests the next number of copies, which will be available when React calls the component again.|||Hàm xử lý nút bấm yêu cầu tăng số bản. Khi React gọi lại component, biến copies sẽ chứa số mới để tính chi phí."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [copies,setCopies] = React.useState(2);\n  const cost = 8;\n  return <main>\n    <button onClick={()=>setCopies(copies+1)}>Thêm bản</button>\n    <p>Tổng {cost}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [copies,setCopies] = React.useState(2);\n  const cost = copies * 4;\n  return <main>\n    <button onClick={()=>setCopies(copies+1)}>Thêm bản</button>\n    <p>Tổng {cost}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Adding copies leaves \"Tổng 8\". <code>copies</code> goes up correctly while <code>cost</code> is hardcoded to 8. The total is not new information: knowing the copies gives the price.</p><p>Compute it while rendering: <code>const cost = copies * 4;</code>. No state, and certainly no <code>useEffect</code> to \"update the total when copies change\".</p><pre><code>export default function App() {\n  const [copies,setCopies] = React.useState(2);\n  const cost = copies * 4;\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setCopies(copies+1)}&gt;Thêm bản&lt;/button&gt;\n    &lt;p&gt;Tổng {cost}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> 2 copies → 8. Click: <code>copies</code> 3, the component runs again, <code>cost</code> 12. Again: 16.</p><p><b>Wrong fix:</b> <code>copies + 4</code>. With 2 copies it gives 6 and shows at once; but testing only a state where two formulas happen to agree lets such bugs through. Try at least two different values.</p><p>A detour beginners often take: <code>const [cost,setCost]</code> plus an effect calling <code>setCost(copies*4)</code>. It renders twice per click, briefly shows new copies with the old total, and adds something to forget. Ask: \"if I delete this effect and just compute, do I lose anything?\"</p>",
+      "solutionExplanationHtmlVi": "<p>Thêm bản in mà tổng vẫn \"Tổng 8\". <code>copies</code> tăng đúng, còn <code>cost</code> được gán cứng 8. Tổng tiền không phải thông tin mới: biết số bản là biết tiền.</p><p>Tính ngay trong lúc vẽ: <code>const cost = copies * 4;</code>. Không cần state, càng không cần <code>useEffect</code> để \"cập nhật tổng khi số bản đổi\".</p><pre><code>export default function App() {\n  const [copies,setCopies] = React.useState(2);\n  const cost = copies * 4;\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setCopies(copies+1)}&gt;Thêm bản&lt;/button&gt;\n    &lt;p&gt;Tổng {cost}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> 2 bản → 8. Bấm: <code>copies</code> 3, component chạy lại, <code>cost</code> 12. Bấm nữa: 16.</p><p><b>Sửa nhầm:</b> <code>copies + 4</code>. Với 2 bản ra 6, lộ ngay; nhưng ai chỉ thử từ một trạng thái mà hai công thức tình cờ trùng nhau sẽ lọt. Thử ít nhất hai giá trị khác nhau.</p><p>Cách vòng vèo hay gặp ở người mới: <code>const [cost,setCost]</code> cộng một effect gọi <code>setCost(copies*4)</code>. Nó vẽ hai lần mỗi cú bấm, có một khoảnh khắc số bản mới đi với tổng cũ, và thêm một thứ có thể quên. Câu hỏi để tự kiểm: \"nếu bỏ effect này và tính thẳng, có mất gì không?\"</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Tổng 8",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Tổng 8",
+              "vi": "Chữ p Tổng 8"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Tổng 12",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Tổng 12",
+              "vi": "Bấm button → Chữ p Tổng 12"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Tổng 16",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p Tổng 16",
+              "vi": "Bấm button → Bấm button → Chữ p Tổng 16"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding the price to the count gives seven after the first click. The hidden fourth copy check catches the same arithmetic mistake.|||Nếu cộng số bản với đơn giá, lần bấm đầu cho ra 7. Ca ẩn kiểm giá của bốn bản cũng phát hiện phép tính sai này."
+        },
+        {
+          "loi": "At four copies the clerk should see sixteen. The new number is calculated from the latest count, independently of how many clicks preceded it.|||Khi nhân viên thêm đến bản thứ tư, tổng phải là 16. Phép tính chỉ cần số bản hiện tại, dù trước đó người dùng đã bấm bao nhiêu lần."
+        }
+      ]
+    },
+    {
+      "title": "State changes during a new render",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>State changes during a new render</b> · Code reading</p><h4>Situation</h4>\n<p>A print shop reports inconsistent previews. Staff see the previous document for a moment after choosing another one.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens a new document. The current document determines the preview.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Giá trị thay đổi khi React render lại</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhà in báo bản xem trước thiếu nhất quán. Khi nhân viên chọn tài liệu khác, màn hình vẫn hiện bản cũ trong chốc lát.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên mở tài liệu mới. Nội dung xem trước phụ thuộc tài liệu đang mở.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The clerk opens a new document.|||Nhân viên mở tài liệu mới.",
+      "outputSpec": "The current document determines the preview.|||Nội dung xem trước phụ thuộc tài liệu đang mở.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens a new document.|||Nhân viên mở tài liệu mới.",
+          "output": "The current document determines the preview.|||Nội dung xem trước phụ thuộc tài liệu đang mở.",
+          "explanation": "In a component the same distinction matters when a render reads state. The preview can calculate the total immediately from the current inputs.|||Trong component, bạn cũng cần phân biệt kết quả cũ với dữ liệu đang có. Bản xem trước có thể tính tổng ngay trong lúc render từ giá và số bản hiện tại."
+        }
+      ],
+      "hintsJson": [
+        "Start with the values available before the clerk changes the number of copies. Price is fixed and the first calculation uses two copies.|||Bạn đọc hai giá trị có trước khi nhân viên sửa số bản in. Giá mỗi bản giữ nguyên và phép tính đầu dùng hai bản.",
+        "Changing copies does not change the number already assigned to previous. A new multiplication reads the updated value instead.|||Việc đổi copies không tác động đến số đã gán cho previous. Phép nhân mới đọc số bản đã thay đổi và cho kết quả khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b 8, 12 / 8, 12\nq2 d B / B\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>previous</code> is computed while <code>copies</code> is 2, so it keeps 8. Changing <code>copies</code> to 3 does not rewrite it. The later multiplication reads the new value: 12. Result <code>8, 12</code>.</p><ul><li>\"8, 8\" assumes both use the old count.</li><li>\"12, 12\" assumes <code>previous</code> updates itself.</li><li>\"4, 3\" reads the price and count rather than totals.</li></ul><p>Question 2: only the call <code>print(preview[1])</code> writes to <code>sent</code>. <code>preview[1]</code> is the second item, <code>B</code>. Building the preview array prints nothing. \"A\" counts from 1; \"A, B, C\" treats previewing as printing.</p><p>These are the lesson's two ideas: whatever can be <b>computed</b> is recomputed when needed instead of kept as a stale copy; an <b>action</b> such as printing happens only when someone asks, so it belongs in an event handler, not in an effect that follows data.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>previous</code> được tính khi <code>copies</code> còn là 2, nên giữ 8 mãi. Đổi <code>copies</code> thành 3 không sửa lại nó. Phép nhân sau đọc giá trị mới: 12. Kết quả <code>8, 12</code>.</p><ul><li>\"8, 8\" tưởng cả hai cùng dùng số cũ.</li><li>\"12, 12\" tưởng <code>previous</code> tự cập nhật.</li><li>\"4, 3\" đọc đơn giá và số bản chứ không đọc tổng.</li></ul><p>Câu 2: chỉ lời gọi <code>print(preview[1])</code> ghi vào <code>sent</code>. <code>preview[1]</code> là phần tử thứ hai, <code>B</code>. Việc tạo mảng xem trước không in gì. \"A\" đếm chỉ số từ 1; \"A, B, C\" coi xem trước là in.</p><p>Hai câu này là hai ý của bài: thứ <b>tính được</b> thì tính lại mỗi lần cần, đừng cất bản cũ; còn <b>hành động</b> như in chỉ xảy ra khi có người yêu cầu, nên đặt nó trong hàm xử lý sự kiện, không đặt trong effect chạy theo dữ liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>let price=4, copies=2;\nconst previous=price*copies;\ncopies=3;\n[previous,price*copies].join(', ')</code></pre><p>Which totals are available? / Hai phép đọc cho ra tổng nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "8, 8 / 8, 8"
+              },
+              {
+                "ma": "b",
+                "noiDung": "8, 12 / 8, 12"
+              },
+              {
+                "ma": "c",
+                "noiDung": "12, 12 / 12, 12"
+              },
+              {
+                "ma": "d",
+                "noiDung": "4, 3 / 4, 3"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The old calculation remains eight. Multiplication with the latest count gives twelve. / Kết quả tính trước vẫn là 8. Khi nhân với số bản mới, chương trình nhận được 12.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const sent=[];\nfunction print(id){sent.push(id)}\nconst preview=['A','B','C'];\nprint(preview[1]);\nsent.join(', ')</code></pre><p>Which documents are printed? / Nhà in nhận lệnh in tài liệu nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A, B, C / A, B, C"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A / A"
+              },
+              {
+                "ma": "c",
+                "noiDung": "C / C"
+              },
+              {
+                "ma": "d",
+                "noiDung": "B / B"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Only the explicit print call writes to sent. Building the preview list has no printing effect. / Chỉ lời gọi print mới ghi vào sent. Việc tạo danh sách xem trước không phát lệnh in.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing twelve twice assumes a constant tracks an expression. That misses the difference between a stored result and a fresh calculation.|||Nếu chọn hai số 12, bạn đã giả định biến tự theo dõi biểu thức đã tạo ra nó. Giá trị cũ vẫn còn trong previous."
+        },
+        {
+          "loi": "For printing, follow the explicit call site. Selecting a document for preview should only display its content until the clerk deliberately requests a print.|||Với lệnh in, hãy tìm nơi chương trình gọi hàm. Khi nhân viên chọn tài liệu, họ chỉ muốn xem nội dung cho đến lúc chủ động bấm nút in."
+        }
+      ]
+    },
+    {
+      "title": "Notes follow the wrong print job",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Notes follow the wrong print job</b> · Investigation</p><h4>Situation</h4>\n<p>A printer types a paper instruction on order A. Switching to B carries the note into a different order.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep typing local to Editor. Each change of order must start with an empty field and the text Trống.</li><li>Keep the selected order visible in the heading.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk writes “Mờ” on A and switches to B. The heading shows B and the note is empty.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Ghi chú đi theo nhầm đơn in</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Nhân viên ghi loại giấy cho đơn A. Khi họ chuyển sang B, ghi chú cũ xuất hiện trên đơn khác.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ state của ô nhập trong Editor. Mỗi lần đổi đơn, ô phải trống và dòng xem trước phải ghi “Trống”.</li><li>Tiêu đề phải ghi mã đơn đang chọn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ “Mờ” trên đơn A rồi bấm “Đổi đơn”. Tiêu đề hiện B và ô ghi chú rỗng.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The clerk writes “Mờ” on A and switches to B.|||Nhân viên gõ “Mờ” trên đơn A rồi bấm “Đổi đơn”.",
+      "outputSpec": "The heading shows B and the note is empty.|||Tiêu đề hiện B và ô ghi chú rỗng.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The clerk writes “Mờ” on A and switches to B.|||Nhân viên gõ “Mờ” trên đơn A rồi bấm “Đổi đơn”.",
+          "output": "The heading shows B and the note is empty.|||Tiêu đề hiện B và ô ghi chú rỗng.",
+          "explanation": "Use that identifier to give each order a separate editor identity. React discards the old instance and initializes the new note from the empty string.|||Bạn dùng mã đơn để phân biệt các phiên bản Editor. React gỡ phiên bản cũ rồi khởi tạo ghi chú cho phiên bản mới bằng chuỗi rỗng."
+        }
+      ],
+      "hintsJson": [
+        "Trace the note from the input into Editor. React preserves that state as long as the component occupies the same position with the same identity.|||Bạn theo dõi chữ trong ô nhập tới state của Editor. React giữ state khi component ở cùng vị trí và vẫn có cùng định danh.",
+        "The parent already knows the active order. Its identifier changes every time the clerk moves from one job to another.|||Component cha đã biết mã đơn đang mở. Mỗi lần nhân viên chuyển sang đơn khác, mã này thay đổi theo lựa chọn trên màn hình."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Editor({job}) {\n  const [note,setNote] = React.useState('');\n  return <section>\n    <h2>{job}</h2>\n    <input aria-label=\"Ghi chú\" value={note} onChange={e=>setNote(e.target.value)} />\n    <p>{note || 'Trống'}</p>\n  </section>;\n}\nexport default function App() {\n  const [job,setJob] = React.useState('A');\n  return <main>\n    <button onClick={()=>setJob(job==='A'?'B':'A')}>Đổi đơn</button>\n    <Editor key=\"order\" job={job} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Editor({job}) {\n  const [note,setNote] = React.useState('');\n  return <section>\n    <h2>{job}</h2>\n    <input aria-label=\"Ghi chú\" value={note} onChange={e=>setNote(e.target.value)} />\n    <p>{note || 'Trống'}</p>\n  </section>;\n}\nexport default function App() {\n  const [job,setJob] = React.useState('A');\n  return <main>\n    <button onClick={()=>setJob(job==='A'?'B':'A')}>Đổi đơn</button>\n    <Editor key={job} job={job} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Order A's note shows up on order B. <code>note</code> lives in <code>Editor</code>, and to React the <code>Editor</code> for B is <b>still the same one</b>: same type, same place, same <code>key=\"order\"</code>. Changing the <code>job</code> prop only changes the heading.</p><p>A <code>key</code> is what says \"this is a different thing\". Set <code>key={job}</code>: when the order changes React discards the old <code>Editor</code> and builds a new one, with state starting from <code>''</code>.</p><pre><code>export default function App() {\n  const [job,setJob] = React.useState('A');\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setJob(job==='A'?'B':'A')}&gt;Đổi đơn&lt;/button&gt;\n    &lt;Editor key={job} job={job} /&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> type \"Mờ\" on A. \"Đổi đơn\": the key goes from \"A\" to \"B\", a new <code>Editor</code>, empty box, \"Trống\", heading B. Back to A: empty too, since the old instance was discarded.</p><p><b>Wrong fix:</b> <code>key={job.length}</code>. \"A\" and \"B\" both have length 1, so the key never changes and the note follows. A key must differ exactly when you want fresh state.</p><p>An effect (<code>useEffect(() =&gt; setNote(''), [job])</code>) also clears it but renders B once with A's text. If the task wanted each order to <b>keep</b> its note, you would lift notes to the parent, stored by order id, instead of using a key.</p>",
+      "solutionExplanationHtmlVi": "<p>Ghi chú của đơn A hiện trên đơn B. State <code>note</code> nằm trong <code>Editor</code>, và với React, <code>Editor</code> ở đơn B <b>vẫn là Editor cũ</b>: cùng loại, cùng chỗ, cùng <code>key=\"order\"</code>. Đổi prop <code>job</code> chỉ đổi tiêu đề.</p><p><code>key</code> là thứ nói \"đây là một thực thể khác\". Đặt <code>key={job}</code>: khi đơn đổi, React bỏ <code>Editor</code> cũ và dựng cái mới, state bắt đầu lại từ <code>''</code>.</p><pre><code>export default function App() {\n  const [job,setJob] = React.useState('A');\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setJob(job==='A'?'B':'A')}&gt;Đổi đơn&lt;/button&gt;\n    &lt;Editor key={job} job={job} /&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> gõ \"Mờ\" trên A. \"Đổi đơn\": key từ \"A\" sang \"B\", <code>Editor</code> mới, ô trống, \"Trống\", tiêu đề B. Đổi về A: cũng trống, vì bản cũ đã bị bỏ.</p><p><b>Sửa nhầm:</b> <code>key={job.length}</code>. \"A\" và \"B\" đều dài 1, key không đổi, ghi chú vẫn đi theo. Key phải khác nhau đúng khi bạn muốn state mới.</p><p>Cách dùng effect (<code>useEffect(() =&gt; setNote(''), [job])</code>) cũng xoá được, nhưng có một lần vẽ đơn B còn chữ của A. Nếu đề muốn <b>nhớ</b> ghi chú từng đơn thì không dùng key, mà đưa ghi chú lên cha, lưu theo mã đơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mờ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mờ"
+              }
+            ],
+            "moTa": {
+              "en": "Type Mờ input → Text p Mờ",
+              "vi": "Gõ Mờ input → Chữ p Mờ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "h2",
+            "giaTri": "B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text h2 B",
+              "vi": "Bấm button → Chữ h2 B"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mờ"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Mờ input → Click button → Property input value ",
+              "vi": "Gõ Mờ input → Bấm button → Thuộc tính input value "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Trống",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mờ"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Type Mờ input → Click button → Text p Trống",
+              "vi": "Bấm button → Gõ Mờ input → Bấm button → Chữ p Trống"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The length of either identifier is one. The hidden return trip catches that shortcut because both jobs would share a single instance.|||Hai mã đều dài một ký tự. Ca ẩn chuyển qua B rồi trở về A bắt lỗi dùng độ dài làm key vì cả hai đơn sẽ dùng chung một Editor."
+        },
+        {
+          "loi": "Returning to A creates another fresh editor. The business rule explicitly discards the original draft instead of restoring it when the clerk returns.|||Khi nhân viên quay về A, React tạo một Editor mới. Quy tắc của nhà in yêu cầu bỏ bản nháp cũ ngay khi người dùng chuyển đơn."
+        }
+      ]
+    },
+    {
+      "title": "Printing only after an explicit request",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Printing only after an explicit request</b> · Refactoring</p><h4>Situation</h4>\n<p>A print assistant previews several pages before choosing which to print. The print history should record only deliberate requests.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Each press of In records the current page. Keep duplicate requests and preserve the order.</li><li>Previewing a different page must leave the history intact.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk previews B and clicks In twice. The history reads B, B.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chỉ in khi nhân viên yêu cầu</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Nhân viên xem qua nhiều trang trước khi chọn trang cần in. Nhật ký chỉ được ghi những lần họ chủ động yêu cầu in.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Mỗi lần bấm “In”, nhật ký phải thêm trang hiện tại. Nếu nhân viên in cùng trang nhiều lần, nhật ký phải ghi đủ từng lần.</li><li>Khi nhân viên xem trang khác, nhật ký in phải giữ nguyên.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên chuyển sang B rồi bấm “In” hai lần. Nhật ký ghi “B, B”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The clerk previews B and clicks In twice.|||Nhân viên chuyển sang B rồi bấm “In” hai lần.",
+      "outputSpec": "The history reads B, B.|||Nhật ký ghi “B, B”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The clerk previews B and clicks In twice.|||Nhân viên chuyển sang B rồi bấm “In” hai lần.",
+          "output": "The history reads B, B.|||Nhật ký ghi “B, B”.",
+          "explanation": "Attach the existing function to the print control. React calls it only on a click, so a preview change cannot silently trigger printing.|||Bạn gắn hàm có sẵn vào nút in. React gọi hàm khi người dùng bấm nút, nên việc đổi trang xem trước không phát sinh lệnh in."
+        }
+      ],
+      "hintsJson": [
+        "Separate the selection event from the request to print. The first changes the preview, while the second commits a deliberate action to the history.|||Bạn tách hai thao tác. Khi chọn trang, người dùng chỉ đổi bản xem trước. Khi bấm in, họ mới yêu cầu ghi một mục vào nhật ký.",
+        "Inspect the print function. It takes the page visible during this render and adds it to a new array based on the previous history.|||Hàm print đọc trang hiện tại rồi thêm mã trang vào một mảng mới chứa tất cả mục trước đó. Mỗi lần bấm có thể thêm cùng một mã."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [page,setPage] = React.useState('A');\n  const [printed,setPrinted] = React.useState([]);\n  function print() {\n    setPrinted(old => [...old,page]);\n  }\n  return <main>\n    <button onClick={()=>setPage(page==='A'?'B':'A')}>Xem trang</button>\n    <button onClick={undefined}>In</button>\n    <p>{printed.join(', ') || 'Chưa in'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [page,setPage] = React.useState('A');\n  const [printed,setPrinted] = React.useState([]);\n  function print() {\n    setPrinted(old => [...old,page]);\n  }\n  return <main>\n    <button onClick={()=>setPage(page==='A'?'B':'A')}>Xem trang</button>\n    <button onClick={print}>In</button>\n    <p>{printed.join(', ') || 'Chưa in'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pressing \"In\" does nothing: the button has <code>onClick={undefined}</code>. The <code>print</code> function is written; nobody calls it.</p><p>The question worth thinking about: where should logging happen? The task says \"the times they <b>actively</b> ask\". That is a user event, so it belongs in <code>onClick</code>. An effect watching <code>page</code> would log merely <b>viewing</b> a page, and printing the same page twice would not rerun it.</p><pre><code>  function print() {\n    setPrinted(old =&gt; [...old,page]);\n  }\nonClick={print}</code></pre><p><b>Trace it:</b> \"Xem trang\" moves to B with nothing printed: \"Chưa in\". \"In\": <code>['B']</code>. Again: <code>['B','B']</code>, shown as \"B, B\". Changing page leaves the log alone.</p><p><b>Wrong fix:</b> <code>setPrinted([page])</code> overwrites, keeping one entry. Printing once does not reveal it; print twice. <code>print</code> uses <code>old =&gt; [...old, page]</code> to append.</p><p>The rule: what happens <b>because the user did something</b> goes in a handler; what happens <b>because the component is on screen</b> goes in an effect. Mixing them is where \"the email was sent twice\" comes from.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"In\" không có gì xảy ra: nút đang gắn <code>onClick={undefined}</code>. Hàm <code>print</code> đã viết sẵn, chỉ chưa ai gọi.</p><p>Câu hỏi đáng nghĩ: nên ghi nhật ký ở đâu? Đề nói \"những lần họ <b>chủ động</b> yêu cầu\". Đó là một sự kiện của người dùng, nên nó thuộc về <code>onClick</code>. Nếu viết effect theo dõi <code>page</code>, chỉ cần <b>xem</b> trang là đã ghi, còn in cùng trang hai lần thì effect không chạy lại.</p><pre><code>  function print() {\n    setPrinted(old =&gt; [...old,page]);\n  }\nonClick={print}</code></pre><p><b>Chạy tay:</b> \"Xem trang\" sang B, chưa in: \"Chưa in\". \"In\": <code>['B']</code>. \"In\" nữa: <code>['B','B']</code>, hiện \"B, B\". Chuyển trang: nhật ký không đổi.</p><p><b>Sửa nhầm:</b> <code>setPrinted([page])</code> ghi đè, mỗi lần chỉ còn một mục. Ca thử in một lần không thấy; phải in hai lần. <code>print</code> dùng <code>old =&gt; [...old, page]</code> để nối.</p><p>Quy tắc dễ nhớ: việc xảy ra <b>vì người dùng làm gì</b> thì đặt trong hàm xử lý; việc xảy ra <b>vì component đang hiển thị</b> mới đặt trong effect. Lẫn hai thứ này là nguồn của lỗi \"gửi email hai lần\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chưa in",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Chưa in",
+              "vi": "Bấm button → Chữ p Chưa in"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text p A",
+              "vi": "Bấm button #2 → Chữ p A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "B, B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Click button #2 → Text p B, B",
+              "vi": "Bấm button → Bấm button #2 → Bấm button #2 → Chữ p B, B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Replacing the array loses the first request. The hidden repeated print check expects two entries and catches the missing copy.|||Nếu thay cả mảng bằng trang mới, yêu cầu đầu tiên sẽ mất. Ca ẩn bấm in hai lần phát hiện nhật ký thiếu một bản."
+        },
+        {
+          "loi": "Two clicks on the same page represent two physical copies. The history should preserve both entries even though the selection did not change.|||Hai lần bấm trên cùng một trang tương ứng hai bản in. Nhật ký phải giữ đủ hai mục dù người dùng không đổi trang giữa hai lần bấm."
+        }
+      ]
+    },
+    {
+      "title": "Resetting a quote when the paper changes",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 20,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Resetting a quote when the paper changes</b> · Screen design</p><h4>Situation</h4>\n<p>A clerk quotes a new paper type after adding several copies. The customer wants each new quote to start with one copy.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Start with one matte copy at 4. Each click on Thêm adds a copy and recalculates the total.</li><li>Switch between Mờ and Bóng, priced at 6. Reset the quantity at each switch.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk adds a copy and changes paper. The new quote reads 1 bản · 6.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Đặt lại báo giá khi đổi loại giấy</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Nhân viên đổi loại giấy sau khi thêm nhiều bản in. Khách muốn mỗi báo giá mới bắt đầu từ một bản.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Ban đầu khách thấy một bản giấy mờ giá 4. Mỗi lần bấm “Thêm”, số bản tăng và tổng tiền đổi theo.</li><li>Nút “Đổi giấy” chuyển giữa Mờ và Bóng. Giấy bóng có giá 6. Mỗi lần đổi, số bản trở về 1.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên thêm một bản rồi đổi giấy. Báo giá mới ghi “1 bản · 6”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The clerk adds a copy and changes paper.|||Nhân viên thêm một bản rồi đổi giấy.",
+      "outputSpec": "The new quote reads 1 bản · 6.|||Báo giá mới ghi “1 bản · 6”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The clerk adds a copy and changes paper.|||Nhân viên thêm một bản rồi đổi giấy.",
+          "output": "The new quote reads 1 bản · 6.|||Báo giá mới ghi “1 bản · 6”.",
+          "explanation": "Use the type name to identify Quote. A changed key starts the new quote from the initial quantity before the first heading and total appear.|||Bạn dùng tên loại giấy để phân biệt Quote. Khi key đổi, báo giá mới bắt đầu từ một bản ngay trong lần render đầu tiên của loại giấy đó."
+        }
+      ],
+      "hintsJson": [
+        "Find which information must survive a paper change. App owns the selected type, whereas the number of copies belongs to a single quote.|||Bạn xác định thông tin nào phải giữ khi đổi giấy. App quản lý loại giấy đang chọn, còn số bản chỉ có ý nghĩa trong một báo giá.",
+        "The paper object is created during rendering. Its name is stable for the same type and changes when the clerk switches to the other one.|||Mỗi lần render, App tạo object giấy mới. Tên giấy giữ nguyên khi người dùng chọn cùng loại và đổi khi họ chuyển sang loại khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Quote({paper}) {\n  const [quantity,setQuantity] = React.useState(1);\n  const total = quantity * paper.price;\n  return <section>\n    <h2>{paper.name}</h2>\n    <button onClick={()=>setQuantity(quantity+1)}>Thêm</button>\n    <p>{quantity} bản · {total}</p>\n  </section>;\n}\nexport default function App() {\n  const [premium,setPremium] = React.useState(false);\n  const paper = premium ? {name:'Bóng',price:6} : {name:'Mờ',price:4};\n  return <main>\n    <button onClick={()=>setPremium(!premium)}>Đổi giấy</button>\n    <Quote key=\"paper\" paper={paper} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Quote({paper}) {\n  const [quantity,setQuantity] = React.useState(1);\n  const total = quantity * paper.price;\n  return <section>\n    <h2>{paper.name}</h2>\n    <button onClick={()=>setQuantity(quantity+1)}>Thêm</button>\n    <p>{quantity} bản · {total}</p>\n  </section>;\n}\nexport default function App() {\n  const [premium,setPremium] = React.useState(false);\n  const paper = premium ? {name:'Bóng',price:6} : {name:'Mờ',price:4};\n  return <main>\n    <button onClick={()=>setPremium(!premium)}>Đổi giấy</button>\n    <Quote key={paper.name} paper={paper} />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Changing paper keeps the old quantity, so the customer sees the previous order multiplied. <code>quantity</code> is state inside <code>Quote</code>, and <code>key=\"paper\"</code> never changes, so React keeps the same <code>Quote</code> and its state.</p><p>Each paper is a new quote, so let the key follow the paper: <code>key={paper.name}</code>. The total <code>quantity * paper.price</code> is still computed while rendering.</p><pre><code>export default function App() {\n  const [premium,setPremium] = React.useState(false);\n  const paper = premium ? {name:'Bóng',price:6} : {name:'Mờ',price:4};\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setPremium(!premium)}&gt;Đổi giấy&lt;/button&gt;\n    &lt;Quote key={paper.name} paper={paper} /&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> \"Mờ\", \"1 bản · 4\". \"Thêm\": \"2 bản · 8\". \"Đổi giấy\": key \"Mờ\" → \"Bóng\", a new <code>Quote</code>, \"1 bản · 6\". Switch back: \"1 bản · 4\".</p><p><b>Wrong fix:</b> <code>key={paper.name.length &gt; 0}</code>. The expression is always <code>true</code>, so the key never changes. A key has to <b>tell cases apart</b>.</p><p><b>When not to use a key:</b> changing it throws away all inner state, scroll position and focus included. If the quote also had a note the customer wants to keep, lift <code>quantity</code> into <code>App</code> and reset only that in the \"Đổi giấy\" handler. Use a key when <b>everything</b> should start over.</p>",
+      "solutionExplanationHtmlVi": "<p>Đổi giấy mà số bản vẫn là số cũ, khách thấy giá của đơn trước nhân lên. <code>quantity</code> là state trong <code>Quote</code>, và <code>key=\"paper\"</code> không đổi nên React giữ nguyên <code>Quote</code> cùng state của nó.</p><p>Mỗi loại giấy là một báo giá mới, vậy cho key đi theo loại giấy: <code>key={paper.name}</code>. Tổng tiền <code>quantity * paper.price</code> vẫn tính khi vẽ, không lưu.</p><pre><code>export default function App() {\n  const [premium,setPremium] = React.useState(false);\n  const paper = premium ? {name:'Bóng',price:6} : {name:'Mờ',price:4};\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;setPremium(!premium)}&gt;Đổi giấy&lt;/button&gt;\n    &lt;Quote key={paper.name} paper={paper} /&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> \"Mờ\", \"1 bản · 4\". \"Thêm\": \"2 bản · 8\". \"Đổi giấy\": key \"Mờ\" → \"Bóng\", <code>Quote</code> mới, \"1 bản · 6\". Đổi lại Mờ: \"1 bản · 4\".</p><p><b>Sửa nhầm:</b> <code>key={paper.name.length &gt; 0}</code>. Biểu thức luôn <code>true</code>, key không bao giờ đổi. Một key phải <b>phân biệt</b> được các trường hợp.</p><p><b>Khi nào không nên dùng key:</b> đổi key là bỏ toàn bộ state bên trong, cả vị trí cuộn và focus. Nếu báo giá còn ô ghi chú khách muốn giữ, chỉ nên đặt lại <code>quantity</code> trong hàm bấm \"Đổi giấy\", sau khi đưa nó lên <code>App</code>. Chọn key khi muốn <b>mọi thứ</b> làm lại từ đầu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "2 bản · 8",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text p 2 bản · 8",
+              "vi": "Bấm button #2 → Chữ p 2 bản · 8"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "1 bản · 6",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Click button → Text p 1 bản · 6",
+              "vi": "Bấm button #2 → Bấm button → Chữ p 1 bản · 6"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "1 bản · 4",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Click button → Text p 1 bản · 4",
+              "vi": "Bấm button → Bấm button #2 → Bấm button → Chữ p 1 bản · 4"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using a boolean that only checks whether a name exists gives both types the same identity. The hidden quote after switching back keeps the wrong quantity.|||Nếu chỉ kiểm tên có tồn tại, cả hai loại giấy đều có cùng key. Ca ẩn đổi về giấy mờ sẽ phát hiện số bản chưa được đặt lại."
+        },
+        {
+          "loi": "The total follows the current quantity and price. A second glossy copy should cost twelve, and the next switch should restore one matte copy.|||Tổng tiền phụ thuộc số bản và đơn giá. Hai bản giấy bóng có giá 12. Khi nhân viên đổi giấy lần nữa, màn hình trở về một bản giấy mờ."
+        }
+      ]
+    }
+  ]
+}

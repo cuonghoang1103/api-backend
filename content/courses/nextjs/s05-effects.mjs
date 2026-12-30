@@ -85,7 +85,7 @@ function ChatRoom({ roomId }) {
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Add a <code>useEffect</code> that sets <code>document.title</code> from state; watch it run after the render paints.</li>
+<li>Add a <code>useEffect</code> that sets <code>document.title</code> from state; watch it run after the render.</li>
 <li>Add a <code>console.log</code> inside the effect and another in the component body, and note the order.</li>
 <li>Describe one thing that belongs in an effect (syncing with something outside React) and one that does not (computing a value for render).</li>
 </ol>
@@ -198,14 +198,14 @@ curl -s localhost:3000/hieu-ung | grep -o "&lt;title&gt;[^&lt;]*&lt;/title&gt;"
 <div class="kv-grid">
   <div class="kv"><span class="k">useEffect</span><span class="v">Runs code after render to sync with systems outside React.</span></div>
   <div class="kv"><span class="k">Side effect</span><span class="v">Anything beyond computing UI: DOM, network, timers, subscriptions.</span></div>
-  <div class="kv"><span class="k">After paint</span><span class="v">Effects run after the browser has painted the render.</span></div>
+  <div class="kv"><span class="k">After commit</span><span class="v">Effects run after React updates the DOM. The browser has usually painted by then, but that is not guaranteed.</span></div>
   <div class="kv"><span class="k">Dependency array</span><span class="v">The list that decides when the effect re-runs.</span></div>
   <div class="kv"><span class="k">Escape hatch</span><span class="v">Effects are for leaving React's world, not for ordinary logic.</span></div>
   <div class="kv"><span class="k">Render vs effect</span><span class="v">Render computes UI; effects reach out to the outside.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>An effect runs code after render to synchronise with something outside React (DOM, network, timers).</li><li>Effects run after the browser paints, not during render.</li><li>Treat <code>useEffect</code> as an escape hatch, not a place for ordinary computation.</li><li>If you can compute a value during render, you do not need an effect.</li></ul>
+<ul><li>An effect runs code after render to synchronise with something outside React (DOM, network, timers).</li><li>Effects run after React updates the DOM, not during render. Usually that is after the paint, but a slow effect can delay the paint.</li><li>Treat <code>useEffect</code> as an escape hatch, not a place for ordinary computation.</li><li>If you can compute a value during render, you do not need an effect.</li></ul>
 
 <h3>📚 Learn deeper</h3>
 <a class="link-card dl" href="https://react.dev/learn/synchronizing-with-effects" target="_blank" rel="noopener">
@@ -390,14 +390,14 @@ curl -s localhost:3000/hieu-ung | grep -o "&lt;title&gt;[^&lt;]*&lt;/title&gt;"
 <div class="kv-grid">
   <div class="kv"><span class="k">useEffect</span><span class="v">Chạy code sau render để đồng bộ với hệ thống ngoài React.</span></div>
   <div class="kv"><span class="k">Side effect</span><span class="v">Mọi thứ ngoài việc tính UI: DOM, mạng, timer, subscription.</span></div>
-  <div class="kv"><span class="k">Sau khi vẽ</span><span class="v">Effect chạy sau khi trình duyệt đã vẽ xong lần render.</span></div>
+  <div class="kv"><span class="k">Sau commit</span><span class="v">Effect chạy sau khi React cập nhật DOM. Lúc đó trình duyệt thường đã vẽ xong, nhưng không bảo đảm.</span></div>
   <div class="kv"><span class="k">Mảng phụ thuộc</span><span class="v">Danh sách quyết định khi nào effect chạy lại.</span></div>
   <div class="kv"><span class="k">Cửa thoát</span><span class="v">Effect để rời khỏi thế giới React, không phải cho logic thường.</span></div>
   <div class="kv"><span class="k">Render vs effect</span><span class="v">Render tính UI; effect vươn ra bên ngoài.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Một effect chạy code sau render để đồng bộ với cái ngoài React (DOM, mạng, timer).</li><li>Effect chạy sau khi trình duyệt vẽ xong, không phải trong lúc render.</li><li>Hãy xem <code>useEffect</code> là cửa thoát, không phải chỗ cho tính toán thường.</li><li>Nếu tính được một giá trị trong lúc render, bạn không cần effect.</li></ul>
+<ul><li>Một effect chạy code sau render để đồng bộ với cái ngoài React (DOM, mạng, timer).</li><li>Effect chạy sau khi React cập nhật DOM, không phải trong lúc render. Thường là sau khi vẽ, nhưng một effect chậm có thể làm trễ việc vẽ.</li><li>Hãy xem <code>useEffect</code> là cửa thoát, không phải chỗ cho tính toán thường.</li><li>Nếu tính được một giá trị trong lúc render, bạn không cần effect.</li></ul>
 
 <h3>📚 Học sâu thêm</h3>
 <a class="link-card dl" href="https://react.dev/learn/synchronizing-with-effects" target="_blank" rel="noopener">
@@ -1936,7 +1936,7 @@ curl -s localhost:3000/cuoc-dua/sv/2 | grep -o "&lt;h1[^&lt;]*&lt;/h1&gt;"
             question: 'When does a useEffect run relative to render?|||useEffect chạy khi nào so với render?',
             options: [
               'During render, before the DOM updates|||Trong lúc render, trước khi DOM cập nhật',
-              'After React commits to the DOM — the screen has already updated|||Sau khi React commit vào DOM — màn hình đã cập nhật',
+              'After React commits the changes to the DOM|||Sau khi React commit thay đổi vào DOM',
               'Only on the very first render, never again|||Chỉ ở lần render đầu tiên, không bao giờ nữa',
               'Before the component function is called|||Trước khi hàm component được gọi',
             ],

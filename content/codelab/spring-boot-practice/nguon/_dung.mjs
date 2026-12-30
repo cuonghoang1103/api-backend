@@ -67,7 +67,7 @@ try{
     }
   }
   const track={groupSlug:'cuongthai',slug:'spring-boot-practice',name:'Spring Boot · Quầy mượn thiết bị',
-    language:'java',color:'#438b26',docsUrl:'https://docs.spring.io/spring-boot/',status:'DRAFT',level:'INTERMEDIATE',
+    language:'java',color:'#438b26',docsUrl:'https://docs.spring.io/spring-boot/',status:'PUBLISHED',capNhatMoTa:true,level:'INTERMEDIATE',
     description:'Chương 3–14 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.',modules};
   fs.writeFileSync(path.join(dir,'../_track.json'),JSON.stringify(track,null,2)+'\n');
 } finally{

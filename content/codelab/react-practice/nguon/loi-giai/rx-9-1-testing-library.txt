@@ -1,0 +1,79 @@
+=== 1
+[vi]
+Hai nút cùng tên "Xóa", test bấm trúng nút của món khác. `result` chỉ có động từ.
+
+Tên nút phải nói **xoá cái gì**: `'Xóa ' + item`. Dấu cách nằm trong chuỗi đầu.
+
+[code]
+
+**Chạy tay:** `item` = "Trà" → "Xóa Trà". Gõ "Mứt" → "Xóa Mứt".
+
+**Sửa nhầm:** viết cứng "Xóa Trà". Mọi dòng lại cùng một tên như cũ, chỉ dài hơn.
+
+Vì sao chuyện này thuộc bài kiểm thử: Testing Library tìm phần tử theo cách người dùng tìm, bằng vai trò và tên (`getByRole('button', {name: 'Xóa Mứt'})`). Khi test không phân biệt được hai nút thì người dùng trình đọc màn hình cũng không. Sửa tên nút giải quyết cả hai, tốt hơn là gắn `data-testid` để test tự xoay xở. Nếu thiết kế chỉ muốn hiện chữ "Xóa", đặt tên đầy đủ bằng `aria-label`.
+[en]
+Two buttons are both named "Xóa", and the test clicks the wrong item's. `result` has only the verb.
+
+A button name must say **what** gets deleted: `'Xóa ' + item`. The space lives in the first string.
+
+[code]
+
+**Trace it:** `item` = "Trà" → "Xóa Trà". Type "Mứt" → "Xóa Mứt".
+
+**Wrong fix:** hardcoding "Xóa Trà". Every row shares a name again, just a longer one.
+
+Why this belongs to testing: Testing Library finds elements the way people do, by role and name (`getByRole('button', {name: 'Xóa Mứt'})`). When a test cannot tell two buttons apart, neither can a screen-reader user. Fixing the name solves both, better than adding `data-testid` so the test can cope. If the design shows only "Xóa", give the full name with `aria-label`.
+=== 2
+[vi]
+Câu 1: cả hai chuỗi đều bắt đầu bằng "Xóa", `filter` giữ cả hai, `length` là 2.
+
+- "1" tưởng truy vấn tự lấy phần tử đầu.
+- "0" tưởng phải khớp nguyên chuỗi, nhưng `startsWith` chỉ xét phần đầu.
+- "3" không đủ phần tử để có.
+
+Câu 2: `find` với phép so `===` trả đúng chuỗi khớp: `Xóa Mứt`.
+
+- "Xóa Trà" lấy theo vị trí đầu.
+- "Xóa" nghĩ `find` trả phần chung.
+- "undefined" là kết quả khi không khớp, ở đây có khớp.
+
+Trong Testing Library, `getByRole` đòi **đúng một** phần tử: khớp hai là ném lỗi, khớp không cũng ném. Đừng chữa bằng `getAllByRole(...)[1]`, vì đổi thứ tự danh sách là test xoá nhầm mà vẫn chạy. Tìm bằng tên đầy đủ, hoặc thu hẹp vào dòng bằng `within`.
+[en]
+Question 1: both strings start with "Xóa", `filter` keeps both, `length` is 2.
+
+- "1" assumes a query takes the first automatically.
+- "0" assumes the whole string must match, but `startsWith` checks the beginning.
+- "3": there are not that many items.
+
+Question 2: `find` with `===` returns the matching string: `Xóa Mứt`.
+
+- "Xóa Trà" picks by position.
+- "Xóa" thinks `find` returns the common part.
+- "undefined" is the result of no match; there is one.
+
+In Testing Library `getByRole` demands **exactly one** element: two matches throw, none throws. Do not cure it with `getAllByRole(...)[1]`, since reordering the list makes the test delete the wrong item yet still run. Query by the full name, or narrow to the row with `within`.
+=== 3
+[vi]
+Test chỉ đếm còn một nút. Bản lỗi (`MUTANT`) luôn xoá món **đầu tiên**, bấm xoá "Mứt" thì "Trà" mất, vẫn còn một nút và test vẫn xanh.
+
+Một test tốt phải nói rõ **cái gì còn, cái gì mất**. Bấm theo tên, rồi kiểm cả hai phía. Chọn bấm "Mứt", món thứ hai: bấm "Trà" thì bản lỗi cũng làm đúng.
+
+[code]
+
+**Chạy tay** bản đúng: bấm "Xóa Mứt" → còn "Xóa Trà", không còn "Xóa Mứt". Bản lỗi: "Trà" biến mất, `getByRole` ném lỗi, test đỏ. Đúng điều ta cần.
+
+**Sửa nhầm:** kiểm không có "Xóa Bánh". Điều đó luôn đúng, kể cả khi nút xoá không làm gì.
+
+`queryByRole` trả `null` khi không thấy nên dùng để khẳng định vắng mặt; `getByRole` thì ném lỗi. Câu góp ý khi soát: nêu hành vi ("xoá Mứt mà Trà mất, test vẫn xanh"), không chỉ "test yếu". Đề chạy trên máy bạn bằng `npm run check`, lệnh chạy cả bản đúng lẫn bản lỗi.
+[en]
+The test only counts one remaining button. The broken build (`MUTANT`) always removes the **first** item: delete "Mứt" and "Trà" goes, one button is left, the test stays green.
+
+A good test states **what remains and what is gone**. Click by name, then check both sides. Click "Mứt", the second item: clicking "Trà" would behave correctly even when broken.
+
+[code]
+
+**Trace** the correct build: click "Xóa Mứt" → "Xóa Trà" remains, "Xóa Mứt" gone. Broken build: "Trà" vanishes, `getByRole` throws, the test goes red. Exactly what we want.
+
+**Wrong fix:** asserting there is no "Xóa Bánh". That is always true, even if delete does nothing.
+
+`queryByRole` returns `null` when nothing matches, so use it to assert absence; `getByRole` throws. In a review comment name the behaviour ("deleting Mứt removes Trà and the test stays green"), not just "weak test". This runs on your machine with `npm run check`, which runs both builds.

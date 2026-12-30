@@ -1,0 +1,125 @@
+=== 1
+[vi]
+Bấm "Đổi sáng" mà bản đồ đứng yên. State `dim` và đoạn văn đọc `dim` đều đã có; chỉ có `onClick` đang gọi một hàm không làm gì.
+
+"Đổi qua đổi lại" nghĩa là giá trị mới là phủ định của giá trị đang hiển thị: `setDim(!dim)`. Gọi hàm set làm hai việc: ghi giá trị mới và báo React vẽ lại component. Lần vẽ mới, `useState` trả giá trị mới, đoạn văn đổi chữ. Nhãn nút là chuỗi cố định nên không đổi.
+
+[code]
+
+**Chạy tay:** đầu tiên `dim` là `false`, hiện "Sáng". Bấm: `!false` là `true`, vẽ lại, "Mờ". Bấm nữa: `!true`, về "Sáng".
+
+**Sửa nhầm:** `setDim(true)`. Lần bấm đầu đúng nên dễ tưởng xong, nhưng không bao giờ quay về "Sáng". Phải bấm **hai lần** mới lộ, đúng cái ca kiểm ẩn làm. Khi thử nút bật tắt, luôn bấm ít nhất hai lần.
+
+Viết `setDim(d => !d)` cũng đúng và chắc hơn nếu cùng một lượt có nhiều lần đảo; với một lần đảo mỗi cú bấm thì hai cách như nhau.
+[en]
+Pressing "Đổi sáng" changes nothing. The `dim` state and the paragraph reading it already exist; only `onClick` calls a function that does nothing.
+
+"Switch back and forth" means the new value is the opposite of the one on screen: `setDim(!dim)`. A setter does two things: it records the new value and tells React to render again. On that render `useState` returns the new value and the paragraph changes. The button label is a constant string, so it stays.
+
+[code]
+
+**Trace it:** at first `dim` is `false`, showing "Sáng". Click: `!false` is `true`, re-render, "Mờ". Click again: `!true`, back to "Sáng".
+
+**Wrong fix:** `setDim(true)`. The first click is right, so it looks done, but it never returns to "Sáng". Only **two** clicks expose it, which is what the hidden check does. Always press a toggle at least twice.
+
+`setDim(d => !d)` is also right and safer when one event flips several times; with one flip per click the two behave the same.
+=== 2
+[vi]
+Câu 1: hãy coi mỗi `setStock` là một dòng ghi vào hàng đợi, React chạy hàng đợi ở lần vẽ sau. Trong suốt hàm `adjust`, biến `stock` vẫn là 8.
+
+- `n => n - 3`: nhận 8, ra 5.
+- `stock + 1`: được tính **ngay lúc gọi**, là 9. Hàng đợi chỉ nhớ "đặt bằng 9", vứt kết quả 5.
+- `n => n * 2`: nhận 9, ra 18.
+
+"12" coi cả ba phép nối tiếp nhau (8 − 3 + 1) × 2, quên rằng `stock` là ảnh chụp cũ. "16" cho hàm cuối thấy 8. "9" cho rằng lệnh thay thế huỷ luôn cả lệnh đến **sau** nó.
+
+Câu 2 mô phỏng đúng hàng đợi ấy bằng `reduce`: 4 → 7; hàm thứ hai không dùng `n`, trả `start - 1` = 3; rồi 3 + 2 = `5`. "9" là (4 + 3 + 2), bỏ qua việc thay thế ở giữa.
+
+Quy tắc mang theo: giá trị mới phụ thuộc giá trị cũ thì truyền **hàm**; truyền giá trị là ghi đè, kể cả khi giá trị đó được tính từ một ảnh chụp đã cũ.
+[en]
+Question 1: treat each `setStock` as a line added to a queue that React runs on the next render. Throughout `adjust`, the variable `stock` is still 8.
+
+- `n => n - 3`: receives 8, gives 5.
+- `stock + 1`: computed **when called**, so 9. The queue only remembers "set to 9" and drops the 5.
+- `n => n * 2`: receives 9, gives 18.
+
+"12" chains all three, (8 − 3 + 1) × 2, forgetting that `stock` is an old snapshot. "16" lets the last function see 8. "9" assumes a replacement also cancels updates queued **after** it.
+
+Question 2 models that queue with `reduce`: 4 → 7; the second function ignores `n` and returns `start - 1` = 3; then 3 + 2 = `5`. "9" is (4 + 3 + 2), skipping the replacement in the middle.
+
+The rule to keep: when the new value depends on the old one, pass a **function**; passing a value overwrites, even if you computed it from a stale snapshot.
+=== 3
+[vi]
+Màn hình ghi "Còn 5, Đã chuyển 2": một thùng biến mất khỏi sổ. Nhật ký in "left=6" trước cả hai phép trừ, đó là manh mối. Cả hai dòng `setLeft(left - 1)` đều đọc cùng một `left` là 6, nên cả hai nói "đặt bằng 5".
+
+`left` là ảnh chụp của lần vẽ này; gọi set không sửa biến đang cầm. Muốn lần trừ sau nối tiếp lần trước thì đưa hàm: `n => n - 1`. React chạy lần lượt và truyền kết quả hàm trước vào hàm sau.
+
+[code]
+
+**Chạy tay** cú đầu: hàng đợi 6 → 5 → 4; `moved` thành 2; tổng vẫn 6. Bấm ba lần: còn 0, đã chuyển 6, nút khoá vì `left < 2`. Nhật ký vẫn in số cũ hai lần, đúng như đề muốn: nó cho xem ảnh chụp.
+
+**Sửa nhầm:** đổi thành `n => n - 2` mà giữ cả hai dòng, mỗi cú trừ 4. Gộp còn một dòng `n => n - 2` cho số đúng nhưng đề yêu cầu giữ hai lần trừ để đối soát.
+
+`setMoved(moved + 2)` không cần đổi: chỉ gọi một lần mỗi cú bấm, nên ảnh chụp là đủ. Dấu hiệu cần dùng hàm là **hai lần set cùng một state** trong một lượt, hoặc set sau khi chờ bất đồng bộ.
+[en]
+The screen says "Còn 5, Đã chuyển 2": one crate vanished from the books. The log prints "left=6" before both subtractions, and that is the clue. Both `setLeft(left - 1)` lines read the same `left`, 6, so both say "set to 5".
+
+`left` is this render's snapshot; calling a setter does not change the variable you are holding. To make the second subtraction follow the first, pass a function: `n => n - 1`. React runs them in order, feeding each result into the next.
+
+[code]
+
+**Trace** the first click: the queue goes 6 → 5 → 4; `moved` becomes 2; the total stays 6. Three clicks: 0 left, 6 moved, button disabled by `left < 2`. The log still prints the old number twice, as intended: it shows the snapshot.
+
+**Wrong fix:** changing to `n => n - 2` while keeping both lines removes 4 per click. Merging into one `n => n - 2` gives the right numbers, but the task keeps two subtractions for reconciliation.
+
+`setMoved(moved + 2)` can stay: it runs once per click, so the snapshot is enough. Reach for a function when you set **the same state twice** in one event, or set after waiting on something asynchronous.
+=== 4
+[vi]
+Bấm "Đổi khu" mà vé vẫn "Khu A". Hàm `advance` có đổi `zone` thật, nhưng đoạn văn hiển thị `message`, một state khác được khởi tạo bằng 'Khu A' và không ai gọi `setMessage`. Hai nơi cùng nói về một sự thật, và một nơi bị bỏ quên.
+
+Cách sửa không phải là thêm `setMessage`, mà bỏ hẳn state thừa. Nhãn suy ra được từ `zone`, nên tính ngay khi vẽ: `const message = 'Khu ' + zone`.
+
+[code]
+
+**Chạy tay:** `zone` 'A' → "Khu A". Bấm: set 'B', component chạy lại từ đầu, `message` được tính lại thành "Khu B". Bấm nữa: "Khu A".
+
+**Sửa nhầm:** `'Khu ' + (zone === 'A' ? 'B' : 'A')`, "để hiện khu sắp tới". Trước khi bấm vé đã ghi B. Đảo chữ lúc hiển thị chỉ giấu lỗi. Cách gọi cả `setZone` lẫn `setMessage` thì chạy được hôm nay, nhưng thêm một nút thứ hai mà quên một lệnh là lệch lại; phép kiểm đọc mã cấm `useState` thứ hai.
+
+Câu tự hỏi trước khi thêm state: "tính được từ thứ đã có không?". Được thì dùng biến thường.
+[en]
+Press "Đổi khu" and the ticket still says "Khu A". `advance` really changes `zone`, but the paragraph shows `message`, another state initialised to 'Khu A' that nobody ever sets. Two places hold one fact, and one was forgotten.
+
+The fix is not to add `setMessage` but to remove the extra state. The label can be derived from `zone`, so compute it while rendering: `const message = 'Khu ' + zone`.
+
+[code]
+
+**Trace it:** `zone` 'A' → "Khu A". Click: set 'B', the component runs again and `message` is recomputed as "Khu B". Click again: "Khu A".
+
+**Wrong fix:** `'Khu ' + (zone === 'A' ? 'B' : 'A')`, "to show the next zone". The ticket then reads B before any click; flipping the display only hides the bug. Calling both `setZone` and `setMessage` works today, but a second button that forgets one brings the mismatch back; the source check forbids a second `useState`.
+
+Before adding state, ask: "can I compute it from what I have?" If so, use a plain variable.
+=== 5
+[vi]
+Đóng nhầm một dấu, muốn gỡ đúng một dấu. Nút "Đặt lại về 0" không làm được việc đó; hoàn tác ở đây là **trừ một** trên chính số đếm đang có.
+
+Hai nút cùng thao tác trên một state `stamps`: một nút cộng, một nút trừ. Điều kiện khoá không cần state riêng: `disabled={stamps === 0}` tính lại mỗi lần vẽ.
+
+[code]
+
+**Chạy tay:** 0, nút "Hoàn tác" khoá. Đóng → 1, mở khoá. Đóng → 2. Hoàn tác → 1, màn hình "Đã đóng 1". Hoàn tác nữa → 0, khoá lại, nên số không bao giờ âm.
+
+**Sửa nhầm:** `setStamps(0)`. Thử với một dấu thì không thể phân biệt, vì 1 − 1 cũng là 0. Ca kiểm ẩn đóng hai lần rồi mới hoàn tác. Đây là kinh nghiệm chọn dữ liệu thử: chọn số đủ lớn để hai cách hiểu cho hai kết quả khác nhau.
+
+Hoàn tác trong ứng dụng thật (soạn thảo, vẽ) phức tạp hơn: phải giữ lịch sử các trạng thái. Với một bộ đếm thì lịch sử chính là con số, nên chưa cần.
+[en]
+One stamp was added by mistake and only that one should come off. A "reset to 0" button cannot do it; undo here means **subtracting one** from the current count.
+
+Both buttons work on the same state, `stamps`: one adds, one subtracts. The disabled rule needs no state of its own: `disabled={stamps === 0}` is recomputed on each render.
+
+[code]
+
+**Trace it:** 0, "Hoàn tác" disabled. Stamp → 1, enabled. Stamp → 2. Undo → 1, the screen says "Đã đóng 1". Undo again → 0, disabled, so the count never goes negative.
+
+**Wrong fix:** `setStamps(0)`. With a single stamp you cannot tell the difference, since 1 − 1 is also 0. The hidden check stamps twice before undoing. A lesson in test data: pick values large enough that the two interpretations give different results.
+
+Undo in real applications (editors, drawing tools) is harder: you keep a history of states. For a counter the number is the whole history, so none is needed.

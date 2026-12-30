@@ -1,0 +1,29 @@
+=== 1
+[vi]
+Ba rủi ro, ba chỗ sửa. Chia việc: `submitOrder` lo quy tắc mạng, `App` lo vòng đời của yêu cầu.
+
+- **Mất mạng:** `if(!online) return 'Mất mạng';` đứng trước mọi lần gửi.
+- **401:** làm mới một lần, gửi lại cùng `key`. Đã huỷ thì dừng, cả trước lẫn sau khi làm mới.
+- **Đăng xuất:** `active.current?.abort()`, và sau `await` chỉ ghi khi `signal.aborted` còn false, ở cả `catch`.
+
+[code]
+
+**Chạy tay:** offline: "Mất mạng", `send` 0 lần. 401 rồi 200: khoá `['A7','A7']`, refresh 1, "Đã đặt". Đang gửi bấm "Đăng xuất": `aborted` true, hai nút ẩn; 200 về muộn bị bỏ, vẫn "Đã đăng xuất".
+
+**Lỗi hay mắc:** `active.current=null` thay vì `abort()`: quên tham chiếu chứ không huỷ. Hoặc viết `if(request.signal.aborted) set(result)`, ngược hẳn.
+
+`abort` chỉ dừng được mạng khi `service` chuyển `signal` cho `fetch`; và kể cả vậy máy chủ có thể đã nhận đơn, nên đăng xuất không phải huỷ đơn. `main.jsx` dùng dịch vụ giữ chỗ luôn ném lỗi, nên chạy thử sẽ thấy "Lỗi". Khoá cứng `'A7'` chỉ để kiểm. Đề chạy trên máy bạn.
+[en]
+Three risks, three fixes. The split: `submitOrder` owns the network rules, `App` owns the request's lifetime.
+
+- **Offline:** `if(!online) return 'Mất mạng';` before any send.
+- **401:** refresh once and resend with the same `key`. If aborted, stop, both before and after refreshing.
+- **Sign out:** `active.current?.abort()`, and after `await` write only while `signal.aborted` is false, in `catch` too.
+
+[code]
+
+**Trace it:** offline: "Mất mạng", `send` called 0 times. 401 then 200: keys `['A7','A7']`, one refresh, "Đã đặt". Press "Đăng xuất" while sending: `aborted` true, both buttons hidden; a late 200 is dropped, still "Đã đăng xuất".
+
+**Common mistakes:** `active.current=null` instead of `abort()`: that forgets the reference without cancelling. Or `if(request.signal.aborted) set(result)`, exactly backwards.
+
+`abort` stops the network only if `service` passes `signal` to `fetch`; even then the server may already have the order, so signing out is not cancelling it. `main.jsx` uses a placeholder service that always throws, so running the app shows "Lỗi". The fixed `'A7'` key is for testing only. This runs on your machine.

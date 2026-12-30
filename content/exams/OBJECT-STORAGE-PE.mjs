@@ -539,7 +539,7 @@ const Q4_STARTER =
   '// Q4/lifecycle.cjs — quy tac vong doi + tinh chi phi.\n' +
   'const GIA = {           // bang gia R2 cong bo trong giao trinh\n' +
   '  luuTruGBThang: 0.015,\n' +
-  '  classATrieu:   4.50,  // PUT / POST / COPY / LIST / DELETE hang loat\n' +
+  '  classATrieu:   4.50,  // PUT / POST / COPY / LIST (DELETE mien phi)\n' +
   '  classBTrieu:   0.36,  // GET / HEAD\n' +
   '};\n' +
   'const GiB = 1024 ** 3;\n' +
@@ -772,7 +772,7 @@ const Q5_SOLUTION =
   '      return [\'URL_HET_HAN\', \'ky lai o moi request, dung luu URL da ky trong DB\'];\n' +
   '    }\n' +
   '    if (v.doc.code === \'SignatureDoesNotMatch\') {\n' +
-  '      return [\'CHU_KY_LECH\', \'kiem lech dong ho, chuoi region, va khoa da xoay chua deploy\'];\n' +
+  '      return [\'CHU_KY_LECH\', \'kiem secret, cac header da ky, va khoa da xoay chua deploy\'];\n' +
   '    }\n' +
   '  }\n' +
   '\n' +
@@ -794,7 +794,7 @@ const Q5_OUTPUT =
   'V1  SAI_LOAI_URL   tra ve buildPublicUrl(key) — ten mien tuy chinh qua CDN\n' +
   'V2  NGOAI_PHAM_VI  key nam ngoai tien to duoc cap; chuyen sang tien to cong khai hoac phuc vu bang URL ky ngan han\n' +
   'V3  URL_HET_HAN    ky lai o moi request, dung luu URL da ky trong DB\n' +
-  'V4  CHU_KY_LECH    kiem lech dong ho, chuoi region, va khoa da xoay chua deploy\n' +
+  'V4  CHU_KY_LECH    kiem secret, cac header da ky, va khoa da xoay chua deploy\n' +
   'V5  XSS_LUU_TRU    them \'content-type\' vao signableHeaders roi ghi de lai object\n';
 
 export default {
@@ -1030,7 +1030,7 @@ export default {
             '<li><code>CHU_KY_LECH</code> — also a presigned URL, but <code>SignatureDoesNotMatch</code>: the server and the client disagree about the signature itself.</li>' +
             '<li><code>XSS_LUU_TRU</code> — the read returned <b>200</b>, and it is the worst ticket of the five: the presign committed to <code>host</code> only, so the uploader replaced the content type and the bucket now serves an "image" as <code>text/html</code>.</li>' +
             '</ul>' +
-            '<p>Two habits are being graded more than the answers. First, <b>read the <code>Message</code>, not just the <code>Code</code></b>: cases 3 and 4 are both 403 <code>AccessDenied</code>-shaped in a console log and lead to completely different rooms — one is a link lifecycle problem, the other is clock skew or a rotated key. Second, <b>a 200 is not a pass</b>: case 5 has no error at all, and the whole point is that nothing in the response status tells you the object is dangerous.</p>',
+            '<p>Two habits are being graded more than the answers. First, <b>read the <code>Message</code>, not just the <code>Code</code></b>: cases 3 and 4 are both 403 <code>AccessDenied</code>-shaped in a console log and lead to completely different rooms — one is a link lifecycle problem, the other is a wrong secret, a changed signed header or a rotated key (a wrong clock has its own code, <code>RequestTimeTooSkewed</code>). Second, <b>a 200 is not a pass</b>: case 5 has no error at all, and the whole point is that nothing in the response status tells you the object is dangerous.</p>',
 
             '<p><b>Câu 5 — "Tải lên xanh mà ảnh vẫn 403" (chương 4 và 9).</b> Năm phiếu báo lỗi, cùng một dòng tiêu đề và năm nguyên nhân khác nhau. Khối mã cho sẵn đưa ra đúng những bằng chứng mà bạn sẽ thật sự thu thập được: URL ký sẵn đã cam kết những gì, object được lưu ra sao, frontend đang phục vụ URL nào, và một lượt đọc không xác thực trả về cái gì. Hãy viết <code>Q5/chan-doan.cjs</code> xuất ra ' + c('chanDoan(ve)') + ' trả về <code>[ma, viec]</code> — một mã nguyên nhân và một dòng việc cần làm.</p>' +
             '<p>Năm mã, và cái gì phân biệt từng cái với cái nằm cạnh nó:</p>' +
@@ -1041,7 +1041,7 @@ export default {
             '<li><code>CHU_KY_LECH</code> — cũng là URL ký sẵn, nhưng <code>SignatureDoesNotMatch</code>: máy chủ và client bất đồng về chính cái chữ ký.</li>' +
             '<li><code>XSS_LUU_TRU</code> — lượt đọc trả về <b>200</b>, và đây là phiếu tệ nhất trong năm phiếu: lượt ký sẵn chỉ cam kết <code>host</code>, nên bên tải lên đã thay kiểu nội dung và giờ bucket đang phục vụ một "tấm ảnh" dưới dạng <code>text/html</code>.</li>' +
             '</ul>' +
-            '<p>Có hai thói quen bị chấm nặng hơn cả các đáp án. Một, <b>hãy đọc <code>Message</code> chứ đừng chỉ đọc <code>Code</code></b>: ca 3 và ca 4 trong một dòng log console đều mang hình dạng 403 <code>AccessDenied</code> và dẫn tới hai căn phòng hoàn toàn khác nhau — một cái là vấn đề vòng đời của liên kết, cái kia là lệch đồng hồ hoặc một cái khoá vừa xoay. Hai, <b>một cái 200 không phải một lượt đạt</b>: ca 5 hoàn toàn không có lỗi nào, và toàn bộ mấu chốt là chẳng có gì trong mã trạng thái của phản hồi nói cho bạn biết object đó đang nguy hiểm.</p>',
+            '<p>Có hai thói quen bị chấm nặng hơn cả các đáp án. Một, <b>hãy đọc <code>Message</code> chứ đừng chỉ đọc <code>Code</code></b>: ca 3 và ca 4 trong một dòng log console đều mang hình dạng 403 <code>AccessDenied</code> và dẫn tới hai căn phòng hoàn toàn khác nhau — một cái là vấn đề vòng đời của liên kết, cái kia là secret sai, một header đã ký bị đổi, hoặc một cái khoá vừa xoay (đồng hồ lệch thì có mã riêng, <code>RequestTimeTooSkewed</code>). Hai, <b>một cái 200 không phải một lượt đạt</b>: ca 5 hoàn toàn không có lỗi nào, và toàn bộ mấu chốt là chẳng có gì trong mã trạng thái của phản hồi nói cho bạn biết object đó đang nguy hiểm.</p>',
           ),
           starterCode: Q5_STARTER,
           expectedOutput: Q5_OUTPUT,
@@ -1060,8 +1060,8 @@ export default {
               'Việc phân loại URL được làm trên chính cái URL — nó có mang chữ ký hay không, và host của nó là endpoint API hay tên miền tuỳ chỉnh — nhờ vậy hai phiếu <code>AccessDenied</code> được đưa lần lượt về phía chính sách và về phía bộ dựng URL chứ không cùng đổ về một cách chữa.',
               0.5],
             ['hanhdong',
-              'Each action names a concrete change rather than a restatement of the symptom, and the actions are not interchangeable — signing per request, adding a header to <code>signableHeaders</code>, calling the public-URL builder, and checking clock skew each fix exactly one of the five.',
-              'Mỗi dòng việc cần làm nêu một thay đổi CỤ THỂ chứ không phải một cách nói lại triệu chứng, và các việc đó không hoán đổi cho nhau được — ký lại ở mỗi request, thêm một header vào <code>signableHeaders</code>, gọi bộ dựng URL công khai, và kiểm lệch đồng hồ, mỗi cái chữa đúng một trong năm ca.',
+              'Each action names a concrete change rather than a restatement of the symptom, and the actions are not interchangeable — signing per request, adding a header to <code>signableHeaders</code>, calling the public-URL builder, and checking the secret and the signed headers each fix exactly one of the five.',
+              'Mỗi dòng việc cần làm nêu một thay đổi CỤ THỂ chứ không phải một cách nói lại triệu chứng, và các việc đó không hoán đổi cho nhau được — ký lại ở mỗi request, thêm một header vào <code>signableHeaders</code>, gọi bộ dựng URL công khai, và kiểm secret cùng các header đã ký, mỗi cái chữa đúng một trong năm ca.',
               0.4],
           ]),
         }),

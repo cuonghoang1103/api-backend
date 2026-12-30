@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-12-1-suspense-use",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-12-1-suspense-use"
+  },
+  "exercises": [
+    {
+      "title": "Describe a resource before it resolves",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Describe a resource before it resolves</b> · Warm-up</p><h4>Situation</h4>\n<p>A dashboard opens before its report is ready. The placeholder is missing.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Đợi until the report name is available.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Nhận dữ liệu once. The paragraph changes from Đợi to Tổng hợp.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Mô tả tài nguyên trước khi có dữ liệu</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Bảng điều khiển mở trước khi có báo cáo. Khung chờ bị thiếu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Đợi” đến khi có tên báo cáo.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Nhận dữ liệu” một lần. Dòng chữ đổi từ Đợi sang Tổng hợp.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Nhận dữ liệu once.|||Người dùng bấm “Nhận dữ liệu” một lần.",
+      "outputSpec": "The paragraph changes from Đợi to Tổng hợp.|||Dòng chữ đổi từ Đợi sang Tổng hợp.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Nhận dữ liệu once.|||Người dùng bấm “Nhận dữ liệu” một lần.",
+          "output": "The paragraph changes from Đợi to Tổng hợp.|||Dòng chữ đổi từ Đợi sang Tổng hợp.",
+          "explanation": "On the first render name is null. JavaScript evaluates the expression and React puts Đợi in the paragraph. Clicking Nhận dữ liệu asks React to store \"Tổng hợp\".|||Lần render đầu, name bằng null. JavaScript tính biểu thức rồi React đưa Đợi vào đoạn văn. Khi người dùng bấm “Nhận dữ liệu”, hàm xử lý yêu cầu React lưu \"Tổng hợp\"."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression name is what the paragraph reads, so check whether changing name can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức name, nên hãy xem đổi name có ảnh hưởng tới biểu thức ấy không.",
+        "This React 18 preview uses a plain value. The local lab uses a real promise and React 19 instead.|||Bản xem trước React 18 dùng giá trị thường. Bài trên máy dùng promise thật và React 19."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [name, setValue] = React.useState(null);\n  const result = name;\n  return <main>\n    <button onClick={() => setValue(\"Tổng hợp\")}>Nhận dữ liệu</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [name, setValue] = React.useState(null);\n  const result = name ?? 'Đợi';\n  return <main>\n    <button onClick={() => setValue(\"Tổng hợp\")}>Nhận dữ liệu</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The report has not arrived and the reader gets no cue: <code>name</code> is <code>null</code> and the line prints that value directly.</p><p><code>name ?? 'Đợi'</code> uses the waiting text when the value is <code>null</code> or <code>undefined</code>, and keeps the name otherwise.</p><pre><code>export default function App() {\n  const [name, setValue] = React.useState(null);\n  const result = name ?? 'Đợi';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(\"Tổng hợp\")}&gt;Nhận dữ liệu&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>null</code> → \"Đợi\". \"Nhận dữ liệu\": \"Tổng hợp\" → \"Tổng hợp\".</p><p><b>Wrong fix:</b> hardcoding \"Đợi\". The data arrives and the placeholder never leaves.</p><p><code>??</code> differs from <code>||</code>: if an empty string were a valid (if odd) name, <code>??</code> keeps it while <code>||</code> treats it as missing. This exercise manages waiting with a variable of its own. The next two hand that job to <code>Suspense</code>: the component reading data is written as if it already had it, and the placeholder is declared once above, so <code>null</code> checks are not scattered everywhere.</p>",
+      "solutionExplanationHtmlVi": "<p>Báo cáo chưa về mà người đọc không thấy lời nhắc nào: <code>name</code> đang là <code>null</code>, và dòng chữ in thẳng giá trị đó.</p><p><code>name ?? 'Đợi'</code> dùng lời chờ khi giá trị là <code>null</code> hoặc <code>undefined</code>, còn lại giữ nguyên tên.</p><pre><code>export default function App() {\n  const [name, setValue] = React.useState(null);\n  const result = name ?? 'Đợi';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(\"Tổng hợp\")}&gt;Nhận dữ liệu&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>null</code> → \"Đợi\". \"Nhận dữ liệu\": \"Tổng hợp\" → \"Tổng hợp\".</p><p><b>Sửa nhầm:</b> viết cứng \"Đợi\". Dữ liệu về rồi mà khung chờ không bao giờ đi.</p><p><code>??</code> khác <code>||</code>: chuỗi rỗng là một tên hợp lệ (dù lạ) thì <code>??</code> giữ lại, <code>||</code> lại coi là chưa có. Bài này tự quản trạng thái chờ bằng một biến. Cách của hai bài sau là giao việc đó cho <code>Suspense</code>: component đọc dữ liệu cứ viết như thể đã có, còn khung chờ khai một lần ở phía trên, nhờ vậy không phải rải kiểm tra <code>null</code> khắp nơi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đợi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đợi",
+              "vi": "Chữ p Đợi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhận dữ liệu",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Nhận dữ liệu",
+              "vi": "Chữ button Nhận dữ liệu"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Tổng hợp",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Tổng hợp",
+              "vi": "Bấm button → Chữ p Tổng hợp"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant placeholder stays visible after the data arrives.|||Khung chờ cố định vẫn hiện sau khi có dữ liệu."
+        },
+        {
+          "loi": "When React calls App again, it reads \"Tổng hợp\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Tổng hợp.|||Khi React gọi lại App, hàm đọc \"Tổng hợp\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Tổng hợp."
+        }
+      ]
+    },
+    {
+      "title": "Promise identity and Suspense",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Promise identity and Suspense</b> · Code reading</p><h4>Situation</h4>\n<p>A dashboard opens before its report is ready. The placeholder is missing.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>Two reads use the same stored promise. The references compare equal.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc danh tính promise và Suspense</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Bảng điều khiển mở trước khi có báo cáo. Khung chờ bị thiếu.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Hai lần đọc dùng cùng promise đã lưu. Hai tham chiếu bằng nhau.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "Two reads use the same stored promise.|||Hai lần đọc dùng cùng promise đã lưu.",
+      "outputSpec": "The references compare equal.|||Hai tham chiếu bằng nhau.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "Two reads use the same stored promise.|||Hai lần đọc dùng cùng promise đã lưu.",
+          "output": "The references compare equal.|||Hai tham chiếu bằng nhau.",
+          "explanation": "The map returns the same reference for the same key. A stable resource lets React resume with the resolved result.|||Map trả cùng tham chiếu cho cùng khóa. Tài nguyên ổn định giúp React tiếp tục với kết quả đã có."
+        }
+      ],
+      "hintsJson": [
+        "Inspect who creates the promise. React 19.3.0 use reads a promise and suspends while it is pending. These comparisons model the identity requirement.|||Bạn xem nơi tạo promise. React 19.3.0 use đọc promise và tạm dừng khi đang chờ. Các phép so mô phỏng yêu cầu về danh tính.",
+        "Each call creates a new object. Recreating a promise during a retry can make the component suspend again.|||Mỗi lời gọi tạo object mới. Tạo promise lại khi render tiếp có thể khiến component chờ lần nữa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a false / false\nq2 c true / true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: two calls to <code>Promise.resolve(7)</code> create <b>two</b> objects. <code>===</code> compares references, not the results inside: <code>false</code>.</p><ul><li>\"true\" compares by the value 7.</li><li>\"7\" returns the promise's result instead of the comparison.</li><li>\"undefined\" comes from nowhere.</li></ul><p>Question 2: <code>Map</code> hands back the very object stored under <code>'A'</code>, so two <code>get</code> calls give one reference: <code>true</code>.</p><ul><li>\"false\" assumes each <code>get</code> copies it.</li><li>\"A\" is the key, \"0\" is unrelated.</li></ul><p>This is the condition for using <code>use</code>. React recognises \"what I am waiting for\" by the promise's <b>identity</b>. A component that creates a new promise on each render meets another unfinished one next time and falls back to the placeholder again, possibly forever. So create the promise outside render, or take it from a cache by key.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: hai lần <code>Promise.resolve(7)</code> tạo <b>hai</b> object. <code>===</code> so tham chiếu, không so kết quả bên trong: <code>false</code>.</p><ul><li>\"true\" so theo giá trị 7.</li><li>\"7\" trả kết quả của promise thay vì phép so.</li><li>\"undefined\" không có gì tạo ra.</li></ul><p>Câu 2: <code>Map</code> trả lại đúng object đã cất dưới khoá <code>'A'</code>, hai lần <code>get</code> là cùng tham chiếu: <code>true</code>.</p><ul><li>\"false\" tưởng mỗi lần <code>get</code> chép một bản.</li><li>\"A\" là khoá, \"0\" không liên quan.</li></ul><p>Đây là điều kiện để dùng <code>use</code>. React nhận ra \"đang chờ cái này\" bằng <b>danh tính</b> của promise. Nếu component tạo promise mới mỗi lần vẽ, lần vẽ sau lại gặp một thứ chưa xong và quay về khung chờ, có thể mãi mãi. Vì thế promise phải tạo ngoài lượt render hoặc lấy từ cache theo khoá.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const a=Promise.resolve(7),b=Promise.resolve(7);\na===b</code></pre><p>Do equal results imply one promise? / Cùng kết quả có nghĩa là cùng promise không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "c",
+                "noiDung": "7 / 7"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Each call creates a new object. Recreating a promise during a retry can make the component suspend again. / Mỗi lời gọi tạo object mới. Tạo promise lại khi render tiếp có thể khiến component chờ lần nữa.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const cache=new Map([['A',{}]]);\ncache.get('A')===cache.get('A')</code></pre><p>Does the second read reuse the object? / Lần đọc thứ hai dùng lại object không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A / A"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "0 / 0"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The map returns the same reference for the same key. A stable resource lets React resume with the resolved result. / Map trả cùng tham chiếu cho cùng khóa. Tài nguyên ổn định giúp React tiếp tục với kết quả đã có.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant placeholder stays visible after the data arrives.|||Khung chờ cố định vẫn hiện sau khi có dữ liệu."
+        },
+        {
+          "loi": "Change the first input to check your prediction. Two reads use the same stored promise. The references compare equal. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Hai lần đọc dùng cùng promise đã lưu. Hai tham chiếu bằng nhau. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Read a stable report promise with React 19 use",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 23,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Read a stable report promise with React 19 use</b> · Local lab</p><h4>Situation</h4>\n<p>The report panel prints a promise as text. The reader never sees the resolved heading.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Report.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Read the supplied promise with use inside Report.</li><li>Keep the menu outside the waiting boundary.</li></ol>\n<h4>Example action and result</h4>\n<p>The caller resolves the resource to Tháng 5. The heading replaces the pending message.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Đọc promise báo cáo ổn định bằng use của React 19</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Bảng báo cáo in promise thành chữ. Người đọc không thấy tiêu đề đã tải.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Report.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đọc promise được cấp bằng use trong Report.</li><li>Giữ menu ngoài vùng chờ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bên gọi hoàn tất tài nguyên với “Tháng 5”. Tiêu đề thay lời nhắc chờ.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The caller resolves the resource to Tháng 5.|||Bên gọi hoàn tất tài nguyên với “Tháng 5”.",
+      "outputSpec": "The heading replaces the pending message.|||Tiêu đề thay lời nhắc chờ.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The caller resolves the resource to Tháng 5.|||Bên gọi hoàn tất tài nguyên với “Tháng 5”.",
+          "output": "The heading replaces the pending message.|||Tiêu đề thay lời nhắc chờ.",
+          "explanation": "When the caller resolves the promise, React retries Report with the same object. The read now returns the report title.|||Khi bên gọi hoàn tất promise, React thử render Report với cùng object. Lần đọc này trả tiêu đề báo cáo."
+        }
+      ],
+      "hintsJson": [
+        "Start with the resource passed into Report. Its identity must survive retries, so the caller supplies it once.|||Bạn xem tài nguyên truyền vào Report trước. Danh tính phải giữ qua các lượt thử lại nên bên gọi cấp một lần.",
+        "React calls Report with a pending promise. Reading it with use interrupts that render and the nearest Suspense boundary shows the fallback.|||React gọi Report với promise đang chờ. Đọc bằng use tạm dừng lượt render và Suspense gần nhất hiện nội dung chờ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Report} from './components/Report.jsx';\n\nexport default function App({resource}){\n  return <main>\n    <nav>Menu</nav>\n    <React.Suspense fallback={<p>Đợi</p>}>\n      <Report resource={resource} />\n    </React.Suspense>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Report.jsx",
+          "language": "jsx",
+          "code": "import React,{use} from 'react';\nfunction Report({resource}){\n  const title=String(resource);\n  return <h1>{title}</h1>;\n}\n\nexport {Report};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('resolve a report',async()=>{\n  let resolve;\n  const resource=new Promise(done=>{resolve=done;});\n  await act(async()=>{render(<App resource={resource} />);});\n  expect(screen.getByText('Đợi')).toBeTruthy();\n  expect(screen.getByText('Menu')).toBeTruthy();\n  await act(async()=>resolve('Tháng 5'));\n  expect(screen.getByRole('heading').textContent).toBe('Tháng 5');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Report} from './components/Report.jsx';\n\nexport default function App({resource}){\n  return <main>\n    <nav>Menu</nav>\n    <React.Suspense fallback={<p>Đợi</p>}>\n      <Report resource={resource} />\n    </React.Suspense>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Report.jsx",
+          "language": "jsx",
+          "code": "import React,{use} from 'react';\nfunction Report({resource}){\n  const title=use(resource);\n  return <h1>{title}</h1>;\n}\n\nexport {Report};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('resolve a report',async()=>{\n  let resolve;\n  const resource=new Promise(done=>{resolve=done;});\n  await act(async()=>{render(<App resource={resource} />);});\n  expect(screen.getByText('Đợi')).toBeTruthy();\n  expect(screen.getByText('Menu')).toBeTruthy();\n  await act(async()=>resolve('Tháng 5'));\n  expect(screen.getByRole('heading').textContent).toBe('Tháng 5');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The heading shows <code>[object Promise]</code>: <code>String(resource)</code> prints the promise itself without waiting.</p><p><code>use(resource)</code> reads the result. While pending, the component <b>suspends</b> and the <code>Suspense</code> above shows \"Đợi\"; once settled, React renders again and <code>use</code> returns the string.</p><pre><code>import React,{use} from 'react';\nfunction Report({resource}){\n  const title=use(resource);\n  return &lt;h1&gt;{title}&lt;/h1&gt;;\n}\n\nexport {Report};</code></pre><p><b>Trace it:</b> promise pending: \"Đợi\" and \"Menu\" are visible. <code>resolve('Tháng 5')</code>: the heading \"Tháng 5\" replaces \"Đợi\".</p><p><b>Wrong fix:</b> <code>use(resource).toUpperCase()</code>. It reads correctly but turns the text into \"THÁNG 5\"; for capitals use CSS and leave the data alone.</p><p>\"Menu\" sits <b>outside</b> <code>Suspense</code>, so it stays during the wait: put the boundary around only what depends on the data. The promise comes from the caller and is stable across renders; do not create it inside <code>Report</code>. A rejected promise is not <code>Suspense</code>'s job: that needs an error boundary. Unlike hooks, <code>use</code> may be called conditionally. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Tiêu đề hiện <code>[object Promise]</code>: <code>String(resource)</code> in chính cái promise, không chờ kết quả.</p><p><code>use(resource)</code> đọc kết quả. Chưa xong thì component <b>tạm dừng</b> và <code>Suspense</code> phía trên hiện \"Đợi\"; xong thì React vẽ lại và <code>use</code> trả chuỗi.</p><pre><code>import React,{use} from 'react';\nfunction Report({resource}){\n  const title=use(resource);\n  return &lt;h1&gt;{title}&lt;/h1&gt;;\n}\n\nexport {Report};</code></pre><p><b>Chạy tay:</b> promise còn treo: thấy \"Đợi\" và \"Menu\". <code>resolve('Tháng 5')</code>: tiêu đề \"Tháng 5\" thay \"Đợi\".</p><p><b>Sửa nhầm:</b> <code>use(resource).toUpperCase()</code>. Đọc đúng nhưng đổi chữ thành \"THÁNG 5\"; muốn chữ hoa thì dùng CSS, đừng sửa dữ liệu.</p><p>\"Menu\" nằm <b>ngoài</b> <code>Suspense</code> nên không biến mất khi chờ: đặt ranh giới quanh đúng phần phụ thuộc dữ liệu. Promise do bên gọi truyền vào, ổn định giữa các lượt; đừng tạo nó trong <code>Report</code>. Promise bị từ chối thì <code>Suspense</code> không lo, cần error boundary. <code>use</code> gọi được trong điều kiện, khác các hook. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Converting the promise to a string skips the fallback. The test examines the waiting state before resolving the resource.|||Đổi promise thành chữ bỏ qua khung chờ. Test xem trạng thái chờ trước khi hoàn tất tài nguyên."
+        },
+        {
+          "loi": "Keep use in the child. Calling it before returning the boundary would leave that boundary unable to catch the wait.|||Bạn giữ use trong con. Gọi trước khi trả ranh giới khiến ranh giới ấy không bắt được lượt chờ."
+        }
+      ]
+    }
+  ]
+}

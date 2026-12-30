@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Hai thẻ cùng mở trang gốc `/items`: phần phân biệt sản phẩm này với sản phẩm kia, **slug** (tên ngắn trong địa chỉ), không được nối vào.
+
+Ghép `'/items/' + slug`. Dấu `/` cuối trong chuỗi trước là chỗ hay rơi nhất.
+
+[code]
+
+**Chạy tay:** `slug` = "muc" → "/items/muc". Gõ "giay" → "/items/giay". Xoá trống → "/items/", đáng để ý: ứng dụng thật nên không tạo liên kết khi chưa có slug.
+
+**Sửa nhầm:** viết cứng "/items/muc". Đúng với giá trị đầu, gõ gì cũng không đổi. Còn `'/items' + slug` cho "/itemsmuc".
+
+Slug có dấu cách hay dấu `?` cần `encodeURIComponent(slug)`; thường thì slug được làm sạch từ lúc tạo sản phẩm. Trong Next.js, chuỗi này đưa vào `<Link href=...>`, và thư mục `app/items/[slug]` là nơi nhận nó.
+[en]
+Both cards open the root `/items` page: the part that tells products apart, the **slug** (short name in the address), is never appended.
+
+Join `'/items/' + slug`. The trailing `/` in the first string is the piece most often lost.
+
+[code]
+
+**Trace it:** `slug` = "muc" → "/items/muc". Type "giay" → "/items/giay". Empty → "/items/", worth noticing: a real app should not build a link without a slug.
+
+**Wrong fix:** hardcoding "/items/muc". Right for the first value, never changes. And `'/items' + slug` gives "/itemsmuc".
+
+A slug containing spaces or `?` needs `encodeURIComponent(slug)`; usually slugs are cleaned when the product is created. In Next.js this string goes into `<Link href=...>`, and the folder `app/items/[slug]` receives it.
+=== 2
+[vi]
+Câu 1: `slice(1,-1)` bỏ phần tử đầu (`app`) và cuối (`page.jsx`), còn `['items','[slug]']`; nối lại và thay `[slug]` được `items/muc`.
+
+- "items/[slug]" quên thay giá trị.
+- "app/items/muc" tưởng thư mục `app` là một đoạn địa chỉ.
+- "items/muc/page" tưởng tên tệp `page` cũng vào URL.
+
+Đó đúng là quy ước App Router: thư mục tạo đoạn đường dẫn, ngoặc vuông là đoạn động, `page.jsx` chỉ đánh dấu "đoạn này có trang".
+
+Câu 2: `files.Filter` là `'client'`. Bộ lọc có state và `onClick`, hai thứ chỉ chạy được ở trình duyệt.
+
+- "server" lấy giá trị của `Page`.
+- "static" không có trong object.
+- "both" tưởng một tệp tự chạy được cả hai nơi với tương tác.
+
+Trang vẫn ở phía máy chủ và render `Filter` như con; chỉ phần cần bấm mới gửi mã JavaScript xuống.
+[en]
+Question 1: `slice(1,-1)` drops the first (`app`) and last (`page.jsx`), leaving `['items','[slug]']`; joining and replacing `[slug]` gives `items/muc`.
+
+- "items/[slug]" forgets to substitute.
+- "app/items/muc" treats the `app` folder as a URL segment.
+- "items/muc/page" assumes the file name `page` enters the URL.
+
+That is the App Router convention: folders make path segments, square brackets a dynamic segment, and `page.jsx` only marks that the segment has a page.
+
+Question 2: `files.Filter` is `'client'`. The filter has state and `onClick`, which only work in the browser.
+
+- "server" takes `Page`'s value.
+- "static" is not in the object.
+- "both" assumes one file can run interactively in both places.
+
+The page stays on the server and renders `Filter` as a child; only the clickable part ships JavaScript.
+=== 3
+[vi]
+Build báo lỗi dùng hook trong Server Component. Trong App Router, mọi tệp mặc định chạy **ở máy chủ**, nơi không có state hay sự kiện bấm. `Filter.jsx` gọi `useState` mà chỉ có dòng chú thích ở chỗ chỉ thị.
+
+Đặt `'use client';` ở dòng đầu `Filter.jsx`. `page.jsx` giữ nguyên: nó `await params` (ở bản Next.js này `params` là promise) và truyền `slug`, một chuỗi, xuống.
+
+[code]
+
+**Chạy tay:** máy chủ render trang với `slug="muc"`; trình duyệt nạp `Filter`. "Lọc": `only` true, "Còn hàng". Lần nữa: "Tất cả", tiêu đề không đổi.
+
+**Sửa nhầm:** `'use server'`. Tên nghe đối xứng nhưng nghĩa khác hẳn: nó đánh dấu **hàm máy chủ** gọi được từ phía khách, không biến component thành phía khách.
+
+Đặt `'use client'` càng sâu càng tốt. Gắn lên `page.jsx` cũng hết lỗi, nhưng cả trang cùng mã phụ thuộc bị gửi xuống và `async` không còn dùng được. Vitest không hiểu ranh giới này, nên bài có thêm một ca chỉ đọc dòng đầu của tệp. `next build` mới kiểm thật, và nó dò theo tên nhập: viết `React.useState` thay cho `import { useState }` thì build có thể lọt, lỗi chỉ hiện khi mở trang.
+[en]
+The build rejects a hook in a Server Component. In the App Router every file runs **on the server** by default, where there is no state and no click events. `Filter.jsx` calls `useState` with only a comment where the directive belongs.
+
+Put `'use client';` on the first line of `Filter.jsx`. `page.jsx` stays: it awaits `params` (a promise in this Next.js version) and passes `slug`, a string, down.
+
+[code]
+
+**Trace it:** the server renders the page with `slug="muc"`; the browser loads `Filter`. "Lọc": `only` true, "Còn hàng". Again: "Tất cả", heading unchanged.
+
+**Wrong fix:** `'use server'`. It sounds symmetrical but means something else: it marks **server functions** callable from the client; it does not make a component client-side.
+
+Keep `'use client'` as deep as possible. On `page.jsx` it would also silence the error, but the whole page and its dependencies ship to the browser and `async` stops working. Vitest knows nothing about this boundary, so the exercise adds a case that just reads the first line of the file. `next build` does the real check, and it looks at imported names: write `React.useState` instead of `import { useState }` and the build can pass, with the error showing only when the page is opened.

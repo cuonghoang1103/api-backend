@@ -1,0 +1,129 @@
+=== 1
+[vi]
+Bấm "Giữ" mà vẫn "Còn 2". Hàm bấm gọi `set(units)`, tức đặt lại đúng số đang có. React thấy giá trị y nguyên nên không có gì đổi.
+
+Giá trị mới là `units - 1`. Việc khoá nút đã đúng sẵn: `disabled={!units}`, vì `!0` là `true`.
+
+[code]
+
+**Chạy tay:** 2 → bấm → 1 → bấm → 0, nút khoá, không xuống âm được.
+
+**Sửa nhầm:** `set(0)`. Bấm một lần là hết hàng. Ca chỉ bấm hai lần rồi kiểm nút khoá sẽ không thấy gì, phải nhìn số sau **một** lần bấm.
+
+Số giảm ngay trên màn hình trước khi máy chủ trả lời gọi là **cập nhật lạc quan** (optimistic update). Bài này mới là nửa đầu; các bài sau thêm phần khó hơn: máy chủ từ chối thì trả lại, đang chờ thì không cho bấm thêm. Đừng coi con số lạc quan là sự thật: kho do máy chủ quyết định.
+[en]
+Pressing "Giữ" keeps "Còn 2". The handler calls `set(units)`, setting the value it already has. React sees no change.
+
+The new value is `units - 1`. The disabling is already right: `disabled={!units}`, because `!0` is `true`.
+
+[code]
+
+**Trace it:** 2 → press → 1 → press → 0, the button locks, no negative stock.
+
+**Wrong fix:** `set(0)`. One press empties the stock. A check that presses twice and only looks at the locked button sees nothing; look at the number after **one** press.
+
+Lowering the number before the server replies is an **optimistic update**. This is only the first half; later exercises add the harder part: restore it when the server refuses, and block further presses while waiting. Do not treat the optimistic number as truth: the server owns the stock.
+=== 2
+[vi]
+Câu 1: `shown` đầu là `before - 1 = 4`, ghi vào nhật ký. Sau đó gán lại `before` (vẫn 5, chưa ai sửa) và ghi tiếp. Kết quả `4, 5`.
+
+- "4, 4" tưởng không có hoàn tác.
+- "5, 5" bỏ mất bước hiện số lạc quan.
+- "5, 4" đảo thứ tự: hoàn tác xảy ra sau.
+
+Câu 2: `filter` giữ các khoá có phần tử đầu là `'stock'`: kho A và kho B, tức 2.
+
+- "3" đếm cả `order`.
+- "1" tưởng chỉ khớp một khoá cụ thể.
+- "0" tưởng `['stock']` phải trùng nguyên cả khoá.
+
+Trong TanStack Query, hai mô hình này là: `onMutate` chụp lại dữ liệu cũ và trả nó ra, `onError` dùng bản chụp để khôi phục; còn `invalidateQueries({queryKey:['stock']})` mặc định khớp theo **tiền tố**, thêm `exact: true` mới đòi trùng khít. Cần làm mới kho thì đừng đụng đơn hàng.
+[en]
+Question 1: `shown` starts as `before - 1 = 4` and is logged. Then it is reassigned to `before` (still 5, never changed) and logged again. Result `4, 5`.
+
+- "4, 4" assumes no rollback.
+- "5, 5" skips showing the optimistic number.
+- "5, 4" reverses the order: rollback comes after.
+
+Question 2: `filter` keeps keys whose first element is `'stock'`: stock A and stock B, so 2.
+
+- "3" counts `order` too.
+- "1" assumes only one specific key matches.
+- "0" assumes `['stock']` must equal a whole key.
+
+In TanStack Query these are: `onMutate` snapshots the old data and returns it, `onError` restores from the snapshot; and `invalidateQueries({queryKey:['stock']})` matches by **prefix** by default, requiring exact equality only with `exact: true`. Refreshing stock should not touch orders.
+=== 3
+[vi]
+Giữ một món, máy chủ nhận; giữ tiếp, bị từ chối, số nhảy về 3. `reject` gõ cứng `setUnits(3)`, con số đầu ngày. Nó xoá luôn lượt đã được xác nhận.
+
+Trả về số **ngay trước lần thử này**, thứ `reserve` đã cất vào `previous`.
+
+[code]
+
+**Chạy tay:** 3. "Giữ": `previous`=3, còn 2. "Nhận": `previous`=null. "Giữ": `previous`=2, còn 1. "Từ chối": `setUnits(2)`, "Còn 2", kèm "Thử lại".
+
+**Sửa nhầm:** `setUnits(units)`. Đặt lại đúng số lạc quan, không hoàn tác gì. Còn gõ `3` thì đúng ở lượt đầu tiên, chỉ lộ sau một lượt đã nhận.
+
+`previous` kiêm luôn cờ "đang chờ": khác `null` thì khoá "Giữ", mở "Nhận" và "Từ chối". Nhờ chỉ có một lượt chờ tại một thời điểm nên một bản chụp là đủ. Cho phép nhiều lượt song song thì khôi phục bằng bản chụp có thể đè lượt khác; khi đó nên hỏi lại máy chủ số thật.
+[en]
+Reserve one, the server accepts; reserve again, it refuses, and the number jumps to 3. `reject` hardcodes `setUnits(3)`, the opening figure, erasing the accepted reservation.
+
+Restore the number **from just before this attempt**, which `reserve` stored in `previous`.
+
+[code]
+
+**Trace it:** 3. "Giữ": `previous`=3, 2 left. "Nhận": `previous`=null. "Giữ": `previous`=2, 1 left. "Từ chối": `setUnits(2)`, "Còn 2", with "Thử lại".
+
+**Wrong fix:** `setUnits(units)`, which re-sets the optimistic number and undoes nothing. Typing `3` is right on the first attempt and fails only after an accepted one.
+
+`previous` doubles as the "pending" flag: non-null locks "Giữ" and enables "Nhận" and "Từ chối". With only one attempt in flight, one snapshot suffices. With parallel attempts, restoring a snapshot can overwrite another one; then refetch the real number from the server.
+=== 4
+[vi]
+"Làm mới" liệt kê cả đơn hàng. `invalidate` trả nguyên `keys`, nên mọi thứ bị đánh dấu cũ và sẽ bị tải lại.
+
+Lọc theo phần đầu của khoá: `k[0] === 'stock'`. Một lần giữ hàng làm sai số liệu kho, không làm sai danh sách đơn trong mô hình này.
+
+[code]
+
+**Chạy tay:** ba khoá, lọc còn `stock/A`, `stock/B` theo đúng thứ tự cũ. "Thêm C" rồi "Làm mới": thêm `stock/C`. Không cần sửa hàm khi có kho mới.
+
+**Sửa nhầm:** lọc `k[1] === 'A'`. Đó là lọc theo **kho A**, lấy cả `order/A` và bỏ `stock/B`. Vị trí trong khoá mang nghĩa, nên phải biết mình đang hỏi vị trí nào.
+
+Đây là việc `invalidateQueries({queryKey:['stock']})` làm, gọi trong `onSuccess` hoặc `onSettled` của mutation. Nghĩ trước xem thao tác ghi làm cũ những dữ liệu nào: nếu giữ hàng còn tạo đơn mới thì `order` cũng phải làm mới. Làm mới thiếu thì người dùng thấy số cũ; làm mới thừa chỉ tốn thêm yêu cầu.
+[en]
+"Làm mới" lists orders too. `invalidate` returns all `keys`, so everything is marked stale and refetched.
+
+Filter by the first part of the key: `k[0] === 'stock'`. A reservation changes stock figures, not the order list in this model.
+
+[code]
+
+**Trace it:** three keys, filtered to `stock/A`, `stock/B` in the original order. "Thêm C" then "Làm mới": `stock/C` joins. A new warehouse needs no change to the function.
+
+**Wrong fix:** filtering `k[1] === 'A'`. That filters by **warehouse A**, keeping `order/A` and dropping `stock/B`. Positions in a key carry meaning; know which one you are asking about.
+
+This is what `invalidateQueries({queryKey:['stock']})` does, called in a mutation's `onSuccess` or `onSettled`. Think first about which data a write makes stale: if reserving also created an order, `order` would need refreshing too. Too little leaves old numbers; too much only costs extra requests.
+=== 5
+[vi]
+Bấm "Giữ" hai lần khi chưa có phản hồi: còn 1, và `previous` bị ghi đè thành 2. Nếu lượt đầu bị từ chối, chỉ lấy lại được 2 trong khi đúng là 3.
+
+Khoá nút khi đang có lượt chờ: `previous !== null`. Giữ thêm điều kiện hết hàng: `|| !units`. Hai lý do khác nhau, cần cả hai.
+
+[code]
+
+**Chạy tay:** "Giữ": còn 2, nút khoá, bấm nữa không chạy. "Từ chối": 3, mở lại. Ba lượt giữ rồi nhận: còn 0, không còn chờ, nhưng nút vẫn khoá vì `!units`.
+
+**Sửa nhầm:** chỉ `previous !== null`. Hết hàng và đã nhận xong thì nút mở, số xuống âm.
+
+Phải viết `!== null`, không viết `previous && ...`: bản chụp có thể là số 0 hay được so sai. `disabled` dựa vào lần vẽ mới; hai sự kiện lọt trước khi vẽ lại thì cần cờ `useRef`. Và khoá nút chỉ chặn một trình duyệt: hai người cùng giữ món cuối phải do máy chủ xử.
+[en]
+Press "Giữ" twice before a reply: 1 left, and `previous` is overwritten with 2. If the first attempt is refused you can only get back 2 when the truth is 3.
+
+Lock the button while an attempt is pending: `previous !== null`. Keep the out-of-stock condition: `|| !units`. Two different reasons, both needed.
+
+[code]
+
+**Trace it:** "Giữ": 2 left, locked, another press does nothing. "Từ chối": 3, unlocked. Three reserve-and-accept rounds: 0 left, nothing pending, still locked by `!units`.
+
+**Wrong fix:** `previous !== null` alone. With empty stock and everything accepted the button opens and stock goes negative.
+
+Write `!== null` rather than testing `previous` for truthiness, since a snapshot of 0 would read as not pending. `disabled` relies on the next render; events arriving before it need a `useRef` flag. And a locked button guards one browser only: two people taking the last item must be resolved by the server.

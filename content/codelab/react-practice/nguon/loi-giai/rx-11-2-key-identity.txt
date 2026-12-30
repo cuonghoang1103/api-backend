@@ -1,0 +1,85 @@
+=== 1
+[vi]
+Mở hồ sơ B3 mà nhãn vẫn "Mã A7". Dòng chữ viết cứng, `id` không được dùng.
+
+`'Mã ' + id` giữ nguyên mã người dùng nhập, kể cả chữ và số 0 đứng đầu.
+
+[code]
+
+**Chạy tay:** "A7" → "Mã A7". Gõ "B3" → "Mã B3".
+
+**Sửa nhầm:** in riêng `id`. Mã đúng nhưng mất nhãn "Mã", và ca chấm so cả dòng.
+
+Mã hồ sơ không chỉ để hiện. Nó là thứ xác định **đây là bản ghi nào**, và ở hai bài sau nó làm `key`. Khi màn hình hiện mã đúng mà phần khác (ghi chú đang gõ) còn của hồ sơ cũ, người dùng sẽ ghi nhầm hồ sơ, lỗi tệ hơn nhiều so với nhãn sai. Đó là vì state không tự đi theo mã; phải nói cho React biết hai mã là hai thực thể.
+[en]
+Record B3 is open but the label says "Mã A7". The line is hardcoded and `id` is unused.
+
+`'Mã ' + id` keeps the code exactly as entered, letters and leading zeros included.
+
+[code]
+
+**Trace it:** "A7" → "Mã A7". Type "B3" → "Mã B3".
+
+**Wrong fix:** printing just `id`. The code is right but the "Mã" label is gone, and the check compares the whole line.
+
+A record code is not only for display. It says **which record this is**, and in the next two exercises it becomes a `key`. When the screen shows the right code while something else (a half-typed note) still belongs to the previous record, users write to the wrong record, far worse than a wrong label. State does not follow the code by itself; you must tell React that two codes are two different things.
+=== 2
+[vi]
+Câu 1: `'A' === 'B'` sai nên chọn `'reset'`. Với React: trình sửa có `key` khác là một thực thể khác, state dựng lại từ đầu.
+
+- "keep" là khi key không đổi.
+- "A", "B" trả key thay vì điều xảy ra với bản nháp.
+
+Câu 2: `reverse` đảo mảng tại chỗ thành `['B','A']`, phần tử 0 là `B`.
+
+- "A" tưởng vị trí 0 giữ nguyên mục.
+- "0" là chỉ số, không phải mục.
+- "undefined" tưởng đảo làm rỗng mảng.
+
+Ghép hai câu lại ra lỗi kinh điển. Dùng chỉ số làm `key` thì sau khi đảo, key 0 vẫn là 0, React kết luận "vẫn là dòng cũ" và giữ state của A cho dữ liệu của B. Key phải đi theo **dữ liệu**. Cũng lưu ý `reverse` sửa mảng gốc; trong React hãy chép trước: `[...rows].reverse()`.
+[en]
+Question 1: `'A' === 'B'` is false, so `'reset'`. To React, an editor with a different `key` is a different thing and its state starts over.
+
+- "keep" is for an unchanged key.
+- "A", "B" return a key instead of what happens to the draft.
+
+Question 2: `reverse` flips the array in place to `['B','A']`, so index 0 is `B`.
+
+- "A" assumes position 0 keeps its item.
+- "0" is the index, not the item.
+- "undefined" assumes reversing empties the array.
+
+Together they make the classic bug. With the index as `key`, after reversing, key 0 is still 0, so React concludes "same row as before" and keeps A's state for B's data. A key must follow the **data**. Note also that `reverse` mutates the array; in React copy first: `[...rows].reverse()`.
+=== 3
+[vi]
+Ghi "Mở" cho A, đảo, chữ nằm cạnh B. `key={i}` gắn state theo vị trí: dòng ở chỗ đầu vẫn mang key 0 dù giờ nó là B, nên nhãn đổi còn ô nhập giữ nguyên chữ.
+
+Dùng mã kiện: `key={id}`. React thấy key A chuyển xuống dưới thì dời cả nút lẫn state theo.
+
+```
+{ids.map(id => <Row key={id} id={id} />)}
+```
+
+[code]
+
+**Chạy tay:** gõ "Mở" vào A. "Đảo": thứ tự B, A; dòng key A mang theo "Mở", B trống. "Đảo" lại: A lên đầu, vẫn "Mở".
+
+**Sửa nhầm:** `key={id+i}`. Trông "độc nhất hơn", nhưng đảo xong key A0 thành A1: React coi là dòng mới và **mất** nháp. Key phải vừa phân biệt, vừa ổn định qua các lượt vẽ.
+
+Chỉ số làm key chấp nhận được khi danh sách không bao giờ đổi thứ tự, chèn hay xoá; đoán trước điều đó khó, nên cứ dùng id từ dữ liệu. Đừng dùng `Math.random()`. Đề chạy trên máy bạn.
+[en]
+Write "Mở" for A, reverse, and the text sits beside B. `key={i}` ties state to position: the first row keeps key 0 although it is now B, so the label changes while the input keeps its text.
+
+Use the parcel code: `key={id}`. React sees key A move down and moves the node and its state with it.
+
+```
+{ids.map(id => <Row key={id} id={id} />)}
+```
+
+[code]
+
+**Trace it:** type "Mở" into A. "Đảo": order B, A; the row keyed A carries "Mở", B empty. "Đảo" again: A on top, still "Mở".
+
+**Wrong fix:** `key={id+i}`. It looks "more unique", but after reversing, key A0 becomes A1: React treats it as a new row and **loses** the draft. A key must both distinguish and stay stable across renders.
+
+An index key is tolerable only for lists that are never reordered, inserted into or deleted from; that is hard to foresee, so use ids from the data. Never `Math.random()`. This runs on your machine.

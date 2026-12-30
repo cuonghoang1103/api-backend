@@ -1,0 +1,224 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-4",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-4"
+  },
+  "exercises": [
+    {
+      "title": "Persistent repair notes and tab titles",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 39,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Mini project",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Persistent repair notes and tab titles</b> · Mini project</p><h4>Situation</h4>\n<p>The technician moves between two repair tickets. Notes disappear on reload and the tab title still names the previous device. Staff need separate drafts for each ticket.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><code>src/lib/useDraft.js</code> Rules and sample data.</p>\n<p><code>src/components/Editor.jsx</code> Reusable view and its props.</p>\n<p><code>src/components/Summary.jsx</code> Reusable view and its props.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Store the latest note under its ticket code in a single drafts object. Switching tickets must preserve the previous draft.</li><li><b>Stage 2</b> · Restore drafts from localStorage after reload. Use the key repairs and preserve blank text after deletion.</li><li><b>Stage 3</b> · Update the title on each ticket change. Show the current code, character count and tab title in the summary after pressing Đọc tab.</li></ol>\n<h4>Example action and result</h4>\n<p>The technician types “Vỡ” on A1, switches to B2 and returns. A1 still contains “Vỡ” and the summary reports two characters.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Lưu ghi chú sửa chữa và đồng bộ tiêu đề tab</b> · Dự án nhỏ</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên chuyển qua lại giữa hai phiếu sửa chữa. Ghi chú biến mất khi tải lại, còn tiêu đề tab vẫn ghi thiết bị trước. Nhân viên cần bản nháp riêng cho từng phiếu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><code>src/lib/useDraft.js</code> Quy tắc và dữ liệu mẫu.</p>\n<p><code>src/components/Editor.jsx</code> Giao diện dùng lại và các props.</p>\n<p><code>src/components/Summary.jsx</code> Giao diện dùng lại và các props.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Bạn lưu ghi chú mới nhất theo mã phiếu trong một object chung. Khi đổi phiếu, ứng dụng phải giữ bản nháp trước đó.</li><li><b>Chặng 2</b> · Bạn khôi phục bản nháp từ khóa repairs trong localStorage sau khi tải lại. Nếu người dùng xóa hết chữ, bản nháp phải tiếp tục rỗng.</li><li><b>Chặng 3</b> · Khi đổi phiếu, ứng dụng cập nhật tiêu đề tab. Dòng tóm tắt phải hiện mã, số ký tự và tiêu đề tab sau khi bấm “Đọc tab”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên gõ “Vỡ” ở A1, chuyển sang B2 rồi quay lại. Ô A1 vẫn chứa “Vỡ” và dòng tóm tắt báo hai ký tự.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The technician types “Vỡ” on A1, switches to B2 and returns.|||Kỹ thuật viên gõ “Vỡ” ở A1, chuyển sang B2 rồi quay lại.",
+      "outputSpec": "A1 still contains “Vỡ” and the summary reports two characters.|||Ô A1 vẫn chứa “Vỡ” và dòng tóm tắt báo hai ký tự.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The technician types “Vỡ” on A1, switches to B2 and returns.|||Kỹ thuật viên gõ “Vỡ” ở A1, chuyển sang B2 rồi quay lại.",
+          "output": "A1 still contains “Vỡ” and the summary reports two characters.|||Ô A1 vẫn chứa “Vỡ” và dòng tóm tắt báo hai ký tự.",
+          "explanation": "The storage effect writes the new object after each edit. On reload the hook initializes from the stored JSON and the initial ticket displays its own saved text.|||Effect lưu object mới sau mỗi lần sửa. Khi tải lại, hook khởi tạo từ JSON đã lưu và phiếu đầu hiện chữ của riêng nó."
+        }
+      ],
+      "hintsJson": [
+        "Start with the two ticket codes. Only the selection changes when the technician switches devices, while the object of drafts must survive that switch.|||Bạn bắt đầu từ hai mã phiếu. Khi kỹ thuật viên đổi thiết bị, chỉ lựa chọn thay đổi. Object chứa các bản nháp phải còn nguyên.",
+        "Read the selected field from the object during rendering. Updating the current field on a copied object retains all other ticket notes for later use.|||Bạn đọc trường đang chọn trong lúc render. Khi sửa, chương trình chép object rồi cập nhật trường hiện tại để giữ ghi chú của các phiếu khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useDraft} from './lib/useDraft';\nimport {Summary} from './components/Summary';\nimport {Editor} from './components/Editor';\n\nexport default function App(){\n  const [code,setCode]=React.useState('A1');\n  const [draft,setDraft]=useDraft(code);\n  function change(value){\n    setDraft(old=>({...old,A1:value}));\n  }\n  const note=draft[code] ?? '';\n  return (\n    <main>\n      <h1>Quầy sửa chữa</h1>\n      <button onClick={()=>setCode('A1')}>Quạt</button>\n      <button onClick={()=>setCode('B2')}>Đèn</button>\n      <Editor code={code} value={note} onEdit={change} />\n      <Summary code={code} note={note} />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/useDraft.js",
+          "language": "javascript",
+          "code": "import React from 'react';\n\nexport function useDraft(code){\n  const [draft,setDraft]=React.useState(()=>{\n    const raw=localStorage.getItem('repairs');\n    return raw ? JSON.parse(raw) : {};\n  });\n  React.useEffect(()=>{\n\n  },[draft]);\n  React.useEffect(()=>{\n    const previous=document.title;\n    document.title='Phiếu '+code;\n    return ()=>{document.title=previous;};\n  },[]);\n  return [draft,setDraft];\n}\n"
+        },
+        {
+          "name": "src/components/Editor.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport function Editor({code,value,onEdit}){\n  return (\n    <section aria-label=\"Bản nháp\">\n      <h2>Phiếu {code}</h2>\n      <label>\n        Ghi chú\n        <input value={value} onChange={e=>onEdit(e.target.value)} />\n      </label>\n    </section>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Summary.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport function Summary({code,note}){\n  const [title,setTitle]=React.useState('');\n  return (\n    <aside aria-label=\"Tóm tắt\">\n      <p>{code} · 0 ký tự</p>\n      <button onClick={()=>setTitle(document.title)}>Đọc tab</button>\n      <output>{title}</output>\n    </aside>\n  );\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useDraft} from './lib/useDraft';\nimport {Summary} from './components/Summary';\nimport {Editor} from './components/Editor';\n\nexport default function App(){\n  const [code,setCode]=React.useState('A1');\n  const [draft,setDraft]=useDraft(code);\n  function change(value){\n    setDraft(old=>({...old,[code]:value}));\n  }\n  const note=draft[code] ?? '';\n  return (\n    <main>\n      <h1>Quầy sửa chữa</h1>\n      <button onClick={()=>setCode('A1')}>Quạt</button>\n      <button onClick={()=>setCode('B2')}>Đèn</button>\n      <Editor code={code} value={note} onEdit={change} />\n      <Summary code={code} note={note} />\n    </main>\n  );\n}\n"
+        },
+        {
+          "name": "src/lib/useDraft.js",
+          "language": "javascript",
+          "code": "import React from 'react';\n\nexport function useDraft(code){\n  const [draft,setDraft]=React.useState(()=>{\n    const raw=localStorage.getItem('repairs');\n    return raw ? JSON.parse(raw) : {};\n  });\n  React.useEffect(()=>{\n    localStorage.setItem('repairs',JSON.stringify(draft));\n  },[draft]);\n  React.useEffect(()=>{\n    const previous=document.title;\n    document.title='Phiếu '+code;\n    return ()=>{document.title=previous;};\n  },[code]);\n  return [draft,setDraft];\n}\n"
+        },
+        {
+          "name": "src/components/Editor.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport function Editor({code,value,onEdit}){\n  return (\n    <section aria-label=\"Bản nháp\">\n      <h2>Phiếu {code}</h2>\n      <label>\n        Ghi chú\n        <input value={value} onChange={e=>onEdit(e.target.value)} />\n      </label>\n    </section>\n  );\n}\n"
+        },
+        {
+          "name": "src/components/Summary.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\n\nexport function Summary({code,note}){\n  const [title,setTitle]=React.useState('');\n  return (\n    <aside aria-label=\"Tóm tắt\">\n      <p>{code} · {note.length} ký tự</p>\n      <button onClick={()=>setTitle(document.title)}>Đọc tab</button>\n      <output>{title}</output>\n    </aside>\n  );\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three requirements, three places, one at a time.</p><p><b>Keep a draft per ticket.</b> One <code>draft</code> object, <code>{A1: '...', B2: '...'}</code>. On typing, copy the old object and write under the open ticket's key: <code>[code]: value</code>. Switching tickets changes only <code>code</code>, not <code>draft</code>.</p><p><b>Survive reload.</b> <code>useDraft</code> reads the <code>repairs</code> key once at initialisation (<code>JSON.parse</code>), and an effect depending on <code>[draft]</code> writes it back with <code>JSON.stringify</code>.</p><p><b>Tab title.</b> A separate effect depending on <code>[code]</code>, with a cleanup restoring the previous title. <code>Summary</code> shows <code>note.length</code>, computed while rendering.</p><pre><code>setDraft(old=&gt;({...old,[code]:value}));</code></pre><pre><code>  function change(value){\n    setDraft(old=&gt;({...old,[code]:value}));\n  }</code></pre><p><b>Trace it:</b> type \"Vỡ\" on A1: \"A1 · 2 ký tự\". Switch to B2: <code>draft.B2</code> is missing, <code>?? ''</code> gives an empty box. Type \"Mờ\", return to A1: \"Vỡ\" is still there. Reload: read from storage, A1 still \"Vỡ\". \"Đọc tab\" on B2: \"Phiếu B2\".</p><p><b>Common mistakes:</b> hardcoding <code>A1:</code> or <code>B2:</code>, so typing on one ticket changes the other. A title effect with <code>[]</code> leaves the tab on the first ticket.</p><p>In real apps wrap the <code>JSON.parse</code> of stored data in <code>try</code>: a corrupt string would blank the whole page while state is initialising.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba yêu cầu, ba chỗ, làm lần lượt.</p><p><b>Nhớ nháp theo phiếu.</b> Một object <code>draft</code> dạng <code>{A1: '...', B2: '...'}</code>. Khi gõ, chép object cũ và ghi vào khoá của phiếu đang mở: <code>[code]: value</code>. Đổi phiếu chỉ đổi <code>code</code>, không đụng <code>draft</code>.</p><p><b>Sống qua tải lại.</b> <code>useDraft</code> đọc khoá <code>repairs</code> một lần khi khởi tạo (<code>JSON.parse</code>), và một effect phụ thuộc <code>[draft]</code> ghi lại bằng <code>JSON.stringify</code>.</p><p><b>Tiêu đề tab.</b> Effect riêng, phụ thuộc <code>[code]</code>, có hàm dọn trả tiêu đề cũ. <code>Summary</code> hiện <code>note.length</code>, tính khi vẽ.</p><pre><code>setDraft(old=&gt;({...old,[code]:value}));</code></pre><pre><code>  function change(value){\n    setDraft(old=&gt;({...old,[code]:value}));\n  }</code></pre><p><b>Chạy tay:</b> gõ \"Vỡ\" ở A1: \"A1 · 2 ký tự\". Sang B2: <code>draft.B2</code> chưa có, <code>?? ''</code> cho ô trống. Gõ \"Mờ\", quay A1: còn \"Vỡ\". Tải lại: đọc từ kho, ô A1 vẫn \"Vỡ\". \"Đọc tab\" ở B2: \"Phiếu B2\".</p><p><b>Lỗi hay mắc:</b> ghi cứng <code>A1:</code> hoặc <code>B2:</code>, gõ ở phiếu này lại đổi phiếu kia. Effect tiêu đề để <code>[]</code> thì tab đứng ở phiếu đầu. Dùng <code>|| ''</code> ở đây vô hại, nhưng quen dùng <code>??</code> thì không phải nghĩ.</p><p>Ngoài đời, <code>JSON.parse</code> dữ liệu trong kho nên bọc <code>try</code>: chuỗi hỏng sẽ làm cả trang trắng ngay lúc khởi tạo state.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A1 · 2 ký tự",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Vỡ"
+              }
+            ],
+            "moTa": {
+              "en": "Type Vỡ input → Text p A1 · 2 ký tự",
+              "vi": "Gõ Vỡ input → Chữ p A1 · 2 ký tự"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mờ"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Type Mờ input → Click button #2 → Property input value ",
+              "vi": "Gõ Mờ input → Bấm button #2 → Thuộc tính input value "
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "Vỡ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Vỡ"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Mờ"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Vỡ input → Click button #2 → Type Mờ input → Click button → Property input value Vỡ",
+              "vi": "Gõ Vỡ input → Bấm button #2 → Gõ Mờ input → Bấm button → Thuộc tính input value Vỡ"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "Vỡ",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Vỡ"
+              },
+              {
+                "hanhDong": "tai-lai"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Vỡ input → Reload → Property input value Vỡ",
+              "vi": "Gõ Vỡ input → Tải lại → Thuộc tính input value Vỡ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Phiếu B2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #3 → Text output Phiếu B2",
+              "vi": "Bấm button #2 → Bấm button #3 → Chữ output Phiếu B2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Writing every note under B2 loses A1. The hidden round trip checks the restored input after editing both tickets, including a fresh mount after reload.|||Nếu luôn ghi vào B2, chương trình làm mất A1. Ca ẩn sửa cả hai phiếu rồi quay lại kiểm ô nhập, kể cả sau khi tải lại trang."
+        },
+        {
+          "loi": "The second effect follows the code alone. Changing the note should update the character count immediately without requiring another change of the browser title.|||Effect thứ hai chỉ theo dõi mã phiếu. Khi nhân viên sửa ghi chú, số ký tự đổi ngay mà không cần cập nhật lại tiêu đề tab."
+        }
+      ]
+    }
+  ]
+}

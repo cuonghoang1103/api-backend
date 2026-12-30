@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-11-5-du-an",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-11-5-du-an"
+  },
+  "exercises": [
+    {
+      "title": "Show the active editing session",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Show the active editing session</b> · Warm-up</p><h4>Situation</h4>\n<p>A receptionist switches bookings. The editor title still refers to the previous booking.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Sửa and the current booking code.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters B2 in Mã hẹn. The paragraph changes from Sửa A1 to Sửa B2.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hiện phiên sửa đang mở</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Lễ tân đổi lịch hẹn. Tiêu đề sửa vẫn nhắc đến lịch cũ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Sửa” và mã hẹn hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập B2 vào ô “Mã hẹn”. Dòng chữ đổi từ Sửa A1 sang Sửa B2.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters B2 in Mã hẹn.|||Người dùng nhập B2 vào ô “Mã hẹn”.",
+      "outputSpec": "The paragraph changes from Sửa A1 to Sửa B2.|||Dòng chữ đổi từ Sửa A1 sang Sửa B2.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters B2 in Mã hẹn.|||Người dùng nhập B2 vào ô “Mã hẹn”.",
+          "output": "The paragraph changes from Sửa A1 to Sửa B2.|||Dòng chữ đổi từ Sửa A1 sang Sửa B2.",
+          "explanation": "Start with booking set to \"A1\". The first calculation gives Sửa A1. When the user edits Mã hẹn, onChange reads the new text.|||Ban đầu booking bằng \"A1\" nên phép tính đầu cho Sửa A1. Khi người dùng sửa ô “Mã hẹn”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Sửa A1' is what the paragraph reads, so check whether changing booking can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Sửa A1', nên hãy xem đổi booking có ảnh hưởng tới biểu thức ấy không.",
+        "The parent selects the booking. Children that display its code should receive that value on each render.|||Cha chọn lịch hẹn. Con hiển thị mã cần nhận giá trị ấy ở mỗi lượt render."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [booking, setValue] = React.useState(\"A1\");\n  const result = 'Sửa A1';\n  return <main>\n    <label>Mã hẹn<input value={booking} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [booking, setValue] = React.useState(\"A1\");\n  const result = 'Sửa '+booking;\n  return <main>\n    <label>Mã hẹn<input value={booking} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Booking B2 is being edited while the heading says \"Sửa A1\". The receptionist reads the heading to know which booking is open, so an error here means editing the wrong one.</p><p><code>'Sửa ' + booking</code>, computed from state on each render.</p><pre><code>export default function App() {\n  const [booking, setValue] = React.useState(\"A1\");\n  const result = 'Sửa '+booking;\n  return &lt;main&gt;\n    &lt;label&gt;Mã hẹn&lt;input value={booking} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> \"A1\" → \"Sửa A1\". Type \"B2\" → \"Sửa B2\".</p><p><b>Wrong fix:</b> showing just <code>booking</code>. The word \"Sửa\" is gone and the reader cannot tell a view screen from an edit screen.</p><p>In this box every keystroke changes <code>booking</code> and the heading follows: \"Sửa \", \"Sửa B\", \"Sửa B2\". In a real project the code is usually picked from a list, not typed. And a correct heading is not enough: the next two exercises show that a half-written note can still belong to the old booking if the editor is not rebuilt when the code changes.</p>",
+      "solutionExplanationHtmlVi": "<p>Đang sửa lịch B2 mà tiêu đề ghi \"Sửa A1\". Lễ tân nhìn tiêu đề để biết mình sửa lịch nào, nên sai ở đây là sửa nhầm lịch.</p><p><code>'Sửa ' + booking</code>, tính từ state mỗi lần vẽ.</p><pre><code>export default function App() {\n  const [booking, setValue] = React.useState(\"A1\");\n  const result = 'Sửa '+booking;\n  return &lt;main&gt;\n    &lt;label&gt;Mã hẹn&lt;input value={booking} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> \"A1\" → \"Sửa A1\". Gõ \"B2\" → \"Sửa B2\".</p><p><b>Sửa nhầm:</b> in riêng <code>booking</code>. Mất chữ \"Sửa\", người đọc không biết đây là màn xem hay màn sửa.</p><p>Trong ô này, mỗi phím gõ đổi <code>booking</code>, tiêu đề đổi theo từng chữ: \"Sửa \", \"Sửa B\", \"Sửa B2\". Ở dự án thật, mã hẹn thường chọn từ danh sách, không gõ tay. Và tiêu đề đúng chưa đủ: hai bài sau cho thấy ghi chú đang gõ vẫn có thể thuộc lịch cũ nếu trình sửa không được dựng lại khi mã đổi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sửa A1",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Sửa A1",
+              "vi": "Chữ p Sửa A1"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sửa B2",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B2"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type B2 input → Text p Sửa B2",
+              "vi": "Gõ B2 input → Chữ p Sửa B2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed label fails after the clerk switches records.|||Nhãn cố định trượt sau khi lễ tân đổi hồ sơ."
+        },
+        {
+          "loi": "When React calls App again, it reads \"B2\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Sửa B2.|||Khi React gọi lại App, hàm đọc \"B2\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Sửa B2."
+        }
+      ]
+    },
+    {
+      "title": "Reset a booking editor deliberately",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Reset a booking editor deliberately</b> · Code reading</p><h4>Situation</h4>\n<p>A receptionist switches bookings. The editor title still refers to the previous booking.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The booking remains A while help opens. The editor keeps its note.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc cách đặt lại trình sửa lịch hẹn</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Lễ tân đổi lịch hẹn. Tiêu đề sửa vẫn nhắc đến lịch cũ.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Lịch vẫn là A khi mở trợ giúp. Trình sửa giữ ghi chú.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The booking remains A while help opens.|||Lịch vẫn là A khi mở trợ giúp.",
+      "outputSpec": "The editor keeps its note.|||Trình sửa giữ ghi chú.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The booking remains A while help opens.|||Lịch vẫn là A khi mở trợ giúp.",
+          "output": "The editor keeps its note.|||Trình sửa giữ ghi chú.",
+          "explanation": "The two keys match, so a help toggle should preserve the same editor instance and the text the clerk has already typed.|||Hai key khớp nên mở trợ giúp vẫn giữ cùng trình sửa."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the editor key first. A key change tells React to start a separate local state for a different booking.|||Bạn xem key của trình sửa trước. Đổi key yêu cầu React tạo state cục bộ riêng cho lịch khác.",
+        "The identifier changes, so the editor starts without the previous note.|||Mã đổi nên trình sửa bắt đầu mà không có ghi chú trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c Trống / Trống\nq2 c true / true\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>old.id</code> is <code>'A'</code> and the new <code>id</code> is <code>'B'</code>, so the comparison fails and <code>'Trống'</code> is chosen.</p><ul><li>\"Gấp\" is booking A's note, exactly what must not carry over.</li><li>\"A\", \"B\" return a code instead of the editor's content.</li></ul><p>Question 2: <code>keys[0]</code> and <code>keys[1]</code> are both <code>'A'</code>, so <code>===</code> gives <code>true</code>.</p><ul><li>\"false\" assumes each render makes a new key.</li><li>\"A\" returns the value instead of the comparison.</li><li>\"undefined\" comes from nowhere.</li></ul><p>Side by side: the key changes when the <b>booking</b> changes, so the note restarts; it stays when only help opens, so the note remains. That is the test for choosing a key: it changes exactly when the identity of the thing being edited changes, and not for anything else on screen.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>old.id</code> là <code>'A'</code>, <code>id</code> mới là <code>'B'</code>, so sai nên chọn <code>'Trống'</code>.</p><ul><li>\"Gấp\" là ghi chú của lịch A, đúng thứ không được mang theo.</li><li>\"A\", \"B\" trả mã thay vì nội dung trình sửa.</li></ul><p>Câu 2: <code>keys[0]</code> và <code>keys[1]</code> đều là <code>'A'</code>, <code>===</code> cho <code>true</code>.</p><ul><li>\"false\" tưởng mỗi lượt render là một key mới.</li><li>\"A\" trả giá trị thay vì kết quả so.</li><li>\"undefined\" không có gì tạo ra.</li></ul><p>Đặt cạnh nhau: key đổi khi <b>lịch</b> đổi thì ghi chú làm lại, key giữ nguyên khi chỉ mở trợ giúp thì ghi chú còn. Đó chính là tiêu chí chọn key: nó phải đổi đúng khi danh tính của thứ đang sửa đổi, và không đổi vì những chuyện khác trên màn hình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const old={id:'A',note:'Gấp'};\nconst id='B';\nold.id===id?old.note:'Trống'</code></pre><p>What does the new editor show? / Trình sửa mới hiện gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Gấp / Gấp"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A / A"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Trống / Trống"
+              },
+              {
+                "ma": "d",
+                "noiDung": "B / B"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The identifier changes, so the editor starts without the previous note. / Mã đổi nên trình sửa bắt đầu mà không có ghi chú trước.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const keys=['A','A'];\nkeys[0]===keys[1]</code></pre><p>Does the key stay equal when help opens? / Khi mở trợ giúp, key có giữ nguyên không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A / A"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The two keys match, so a help toggle should preserve the same editor instance and the text the clerk has already typed. / Hai key khớp nên mở trợ giúp vẫn giữ cùng trình sửa.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A fixed label fails after the clerk switches records.|||Nhãn cố định trượt sau khi lễ tân đổi hồ sơ."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The booking remains A while help opens. The editor keeps its note. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Lịch vẫn là A khi mở trợ giúp. Trình sửa giữ ghi chú. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Reset only the booking editor on a record change",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 21,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Reset only the booking editor on a record change</b> · Local lab</p><h4>Situation</h4>\n<p>The booking panel shares its draft between two appointments. Clearing the entire page would also close the help panel.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/components/Editor.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Reset the editor on a booking switch.</li><li>Keep help open and preserve text on a help toggle.</li></ol>\n<h4>Example action and result</h4>\n<p>The clerk opens help and switches from A to B. The help text remains and the note clears.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Chỉ đặt lại trình sửa khi đổi lịch hẹn</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Bảng đặt lịch dùng chung nháp cho hai cuộc hẹn. Xóa cả trang cũng làm đóng trợ giúp.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/components/Editor.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đặt lại trình sửa khi đổi lịch.</li><li>Giữ trợ giúp mở và giữ chữ khi bật tắt trợ giúp.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Lễ tân mở trợ giúp rồi chuyển từ A sang B. Thông tin trợ giúp còn và ghi chú được xóa.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The clerk opens help and switches from A to B.|||Lễ tân mở trợ giúp rồi chuyển từ A sang B.",
+      "outputSpec": "The help text remains and the note clears.|||Thông tin trợ giúp còn và ghi chú được xóa.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The clerk opens help and switches from A to B.|||Lễ tân mở trợ giúp rồi chuyển từ A sang B.",
+          "output": "The help text remains and the note clears.|||Thông tin trợ giúp còn và ghi chú được xóa.",
+          "explanation": "Switching to B changes a prop. React still matches the same component unless the key changes too.|||Chuyển sang B đổi prop. React vẫn nhận ra cùng component trừ khi key cũng đổi."
+        }
+      ],
+      "hintsJson": [
+        "Start with the boundary between App and Editor. The state that should reset is local to Editor.|||Bạn xem ranh giới App và Editor trước. State cần đặt lại nằm riêng trong Editor.",
+        "The initial editor receives A. Typing creates a local note and opening help updates the parent without changing the booking.|||Trình sửa đầu nhận A. Gõ chữ tạo ghi chú cục bộ và mở trợ giúp cập nhật cha mà không đổi lịch."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Editor} from './components/Editor.jsx';\n\nexport default function App(){\n  const [id,choose]=React.useState('A');\n  const [help,toggle]=React.useState(false);\n  return <main>\n    <button onClick={()=>toggle(!help)}>Giúp</button>\n    {help && <p>Nhập ghi chú</p>}\n    <button onClick={()=>choose('B')}>Đổi</button>\n    <Editor id={id} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Editor.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Editor({id}){\n  const [note,set]=React.useState('');\n  return <label>{id}<input value={note} onChange={e=>set(e.target.value)} /></label>;\n}\n\nexport {Editor};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('independent lifetimes',async()=>{\n  render(<App />);\n  const u=user();\n  await u.type(screen.getByLabelText('A'),'Gấp');\n  await u.click(button('Giúp'));\n  expect(screen.getByLabelText('A').value).toBe('Gấp');\n  await u.click(button('Đổi'));\n  expect(screen.getByLabelText('B').value).toBe('');\n  expect(screen.getByText('Nhập ghi chú')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Editor} from './components/Editor.jsx';\n\nexport default function App(){\n  const [id,choose]=React.useState('A');\n  const [help,toggle]=React.useState(false);\n  return <main>\n    <button onClick={()=>toggle(!help)}>Giúp</button>\n    {help && <p>Nhập ghi chú</p>}\n    <button onClick={()=>choose('B')}>Đổi</button>\n    <Editor key={id} id={id} />\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/components/Editor.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Editor({id}){\n  const [note,set]=React.useState('');\n  return <label>{id}<input value={note} onChange={e=>set(e.target.value)} /></label>;\n}\n\nexport {Editor};\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('independent lifetimes',async()=>{\n  render(<App />);\n  const u=user();\n  await u.type(screen.getByLabelText('A'),'Gấp');\n  await u.click(button('Giúp'));\n  expect(screen.getByLabelText('A').value).toBe('Gấp');\n  await u.click(button('Đổi'));\n  expect(screen.getByLabelText('B').value).toBe('');\n  expect(screen.getByText('Nhập ghi chú')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Type \"Gấp\" for A and press \"Đổi\": the label becomes B and the text is still \"Gấp\". To React it is the same <code>Editor</code> with a new <code>id</code> prop, so <code>note</code> survives.</p><p>Put <code>key={id}</code> on <code>Editor</code>. Changing booking removes the old editor and a new empty one starts. <code>help</code> lives in <code>App</code>, outside <code>Editor</code>, and is unaffected.</p><pre><code>import React from 'react';\nimport {Editor} from './components/Editor.jsx';\n\nexport default function App(){\n  const [id,choose]=React.useState('A');\n  const [help,toggle]=React.useState(false);\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;toggle(!help)}&gt;Giúp&lt;/button&gt;\n    {help &amp;&amp; &lt;p&gt;Nhập ghi chú&lt;/p&gt;}\n    &lt;button onClick={()=&gt;choose('B')}&gt;Đổi&lt;/button&gt;\n    &lt;Editor key={id} id={id} /&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Trace it:</b> type \"Gấp\". \"Giúp\": <code>help</code> true, key still \"A\", text kept. \"Đổi\": key \"B\", box empty; the help line stays.</p><p><b>Wrong fix:</b> <code>key={String(help)}</code>. Exactly backwards: opening help wipes the note, and changing booking resets nothing.</p><p><code>key={id}</code> on <code>&lt;main&gt;</code> would also clear the draft but rebuild the whole page; <code>help</code> in <code>App</code> survives, yet all other child state goes. Put the key close to what must restart. A's draft is discarded for good; to keep one per booking, store drafts in <code>App</code> by code. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Gõ \"Gấp\" cho A, bấm \"Đổi\": nhãn thành B mà chữ vẫn là \"Gấp\". Với React đó vẫn là cùng một <code>Editor</code>, chỉ đổi prop <code>id</code>, nên <code>note</code> còn nguyên.</p><p>Đặt <code>key={id}</code> lên <code>Editor</code>. Đổi lịch thì trình sửa cũ bị gỡ, cái mới bắt đầu rỗng. <code>help</code> nằm ở <code>App</code>, ngoài <code>Editor</code>, nên không bị ảnh hưởng.</p><pre><code>import React from 'react';\nimport {Editor} from './components/Editor.jsx';\n\nexport default function App(){\n  const [id,choose]=React.useState('A');\n  const [help,toggle]=React.useState(false);\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;toggle(!help)}&gt;Giúp&lt;/button&gt;\n    {help &amp;&amp; &lt;p&gt;Nhập ghi chú&lt;/p&gt;}\n    &lt;button onClick={()=&gt;choose('B')}&gt;Đổi&lt;/button&gt;\n    &lt;Editor key={id} id={id} /&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> gõ \"Gấp\". \"Giúp\": <code>help</code> true, key vẫn \"A\", chữ còn. \"Đổi\": key \"B\", ô trống; dòng trợ giúp vẫn hiện.</p><p><b>Sửa nhầm:</b> <code>key={String(help)}</code>. Ngược hẳn: mở trợ giúp làm mất ghi chú, còn đổi lịch thì không đặt lại.</p><p>Gắn <code>key={id}</code> lên <code>&lt;main&gt;</code> cũng xoá được nháp nhưng dựng lại cả trang; <code>help</code> ở <code>App</code> vẫn còn, song mọi state con khác mất theo. Đặt key sát thứ cần làm mới. Nháp của A bị bỏ hẳn; muốn giữ từng lịch thì lưu ở <code>App</code> theo mã. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A key based on help clears the note on a help toggle. The first assertion checks that interaction.|||Key theo trợ giúp xóa ghi chú khi bật trợ giúp. Dòng kiểm đầu xét thao tác đó."
+        },
+        {
+          "loi": "Set the key on Editor alone. React replaces that subtree and keeps the parent help state untouched.|||Bạn đặt key riêng trên Editor. React thay cây con ấy và giữ state trợ giúp ở cha."
+        }
+      ]
+    }
+  ]
+}

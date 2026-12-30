@@ -1,0 +1,33 @@
+=== 1
+[vi]
+Có hai câu hỏi tách biệt: **đã đăng nhập chưa** (`Gate`) và **có quyền không** (`Manager`). Mã đầu làm sai cả hai chỗ nhỏ.
+
+`Gate` cất đích là chuỗi cứng `"/stock"`. Phải cất nơi khách thật sự định tới, `here.pathname`; `Login` đọc lại và `navigate(target, {replace:true})`. `Manager` chỉ kiểm có tài khoản, nên nhân viên cũng thấy nút duyệt: hỏi `canApprove(account)`.
+
+```
+return canApprove(account) ? <Outlet /> : <p role="alert">Từ chối</p>;
+```
+
+[code]
+
+**Chạy tay:** mở `/approve` → `/login` mang "/approve". "Quản lý": về đúng trang, có "Duyệt". "Đăng xuất": `account` null, `Gate` đẩy sang login, lại mang "/approve". "Nhân viên": "Từ chối", vẫn có liên kết "Kho".
+
+**Lỗi hay mắc:** cất đích cứng `"/approve"`: ca của quản lý đúng, ai mở `/stock` lại bị đưa sang trang duyệt. Thử cả hai liên kết trực tiếp.
+
+Đăng xuất ở đây chỉ cần `set(null)` vì phiên là state. Máy dùng chung trong đời thực còn phải xoá token, bộ đệm dữ liệu (ví dụ `queryClient.clear()`), và để máy chủ từ chối người không phải quản lý.
+[en]
+There are two separate questions: **are you signed in** (`Gate`) and **are you allowed** (`Manager`). The starter gets a small thing wrong in each.
+
+`Gate` stores the fixed string `"/stock"` as destination. It must store where the visitor was actually going, `here.pathname`; `Login` reads it back and calls `navigate(target, {replace:true})`. `Manager` only checks that an account exists, so staff see the approve button: ask `canApprove(account)`.
+
+```
+return canApprove(account) ? <Outlet /> : <p role="alert">Từ chối</p>;
+```
+
+[code]
+
+**Trace it:** open `/approve` → `/login` carrying "/approve". "Quản lý": back to the page, with "Duyệt". "Đăng xuất": `account` null, `Gate` sends you to login, again carrying "/approve". "Nhân viên": "Từ chối", with the "Kho" link.
+
+**Common mistake:** hardcoding `"/approve"`: the manager case works, but anyone opening `/stock` is taken to approvals. Test both direct links.
+
+Signing out here needs only `set(null)` because the session is state. A real shared machine must also drop tokens and cached data (say `queryClient.clear()`), and the server must refuse non-managers.

@@ -1,0 +1,129 @@
+=== 1
+[vi]
+Tiêu đề ghi "Khu asc". `query.get('sort')` đọc đúng cú pháp nhưng sai **tên tham số**; khu vực nằm ở `zone`.
+
+`URLSearchParams` tách chuỗi `?zone=B&sort=asc` thành các cặp tên, giá trị; `get('zone')` trả chuỗi "B". Không cần tự cắt chuỗi theo `&` và `=`.
+
+[code]
+
+**Chạy tay:** chuỗi có hai cặp: `zone=B`, `sort=asc`. `get('zone')` → "B" → "Khu B".
+
+**Sửa nhầm:** `get('area')`. Tham số không tồn tại thì `get` trả `null`, React không vẽ gì cho `null`, màn hình chỉ còn "Khu " mà không có lỗi nào.
+
+Vì thiếu tham số là chuyện thường (người ta gõ tay, cắt liên kết), mã đọc URL nên luôn nghĩ tới nhánh `null`. Trong ứng dụng React Router, bạn lấy object cùng loại này từ `useSearchParams()`, nên cách đọc giống hệt.
+[en]
+The heading says "Khu asc". `query.get('sort')` is valid syntax with the wrong **parameter name**; the area is in `zone`.
+
+`URLSearchParams` splits `?zone=B&sort=asc` into name/value pairs, and `get('zone')` returns "B". No manual splitting on `&` and `=`.
+
+[code]
+
+**Trace it:** two pairs: `zone=B`, `sort=asc`. `get('zone')` → "B" → "Khu B".
+
+**Wrong fix:** `get('area')`. For a missing parameter `get` returns `null`, React renders nothing for `null`, and the screen shows just "Khu " with no error.
+
+Missing parameters are normal (hand-typed or truncated links), so URL-reading code should always consider the `null` case. In a React Router app you get the same kind of object from `useSearchParams()`, so reading is identical.
+=== 2
+[vi]
+Câu 1: chuỗi có `zone` hai lần. `get` trả **giá trị khớp đầu tiên**: `A`. Muốn lấy đủ thì `getAll('zone')` → `['A','B']`.
+
+- "B" tưởng lần sau ghi đè lần trước như gán object.
+- "A,B" là kết quả của `getAll` khi in ra, không phải `get`.
+- "null" tưởng tham số lặp là không hợp lệ.
+
+Câu 2: `q=` nghĩa là khoá `q` **có mặt** với giá trị rỗng, nên `has('q')` là `true`. Không có `page` nào, `has('page')` là `false`. Đáp án `true, false`.
+
+- "false, false" coi chuỗi rỗng như không có.
+- "true, true" tưởng `has` luôn đúng.
+- "false, true" đảo hai khoá.
+
+Vì sao quan trọng: "người dùng đã xoá ô tìm" và "liên kết không nhắc gì tới ô tìm" có thể cần hành vi khác nhau. Dùng `get(...) || macDinh` sẽ gộp hai trường hợp lại; `??` thì giữ được chuỗi rỗng.
+[en]
+Question 1: `zone` appears twice. `get` returns the **first match**: `A`. To get all of them use `getAll('zone')` → `['A','B']`.
+
+- "B" assumes the later one overwrites, as object assignment would.
+- "A,B" is what a printed `getAll` looks like, not `get`.
+- "null" assumes a repeated parameter is invalid.
+
+Question 2: `q=` means key `q` is **present** with an empty value, so `has('q')` is `true`. There is no `page`, so `has('page')` is `false`. Answer `true, false`.
+
+- "false, false" treats an empty string as absent.
+- "true, true" assumes `has` is always true.
+- "false, true" swaps the keys.
+
+It matters because "the user cleared the search" and "the link says nothing about search" may need different behaviour. `get(...) || fallback` merges the two; `??` keeps the empty string.
+=== 3
+[vi]
+Liên kết `?zone=C` làm danh sách trống. `parse` trả thẳng những gì đọc được. "C" không khớp khu nào, `filter` loại hết.
+
+URL là **dữ liệu do người ngoài gửi vào**: phải kiểm trước khi dùng. Chỉ nhận giá trị nằm trong danh sách cho phép, còn lại (kể cả `null`) đều thành "Tất cả". `url` vẫn là state duy nhất; `zone` tính ra khi vẽ nên ô nhập giữ nguyên thứ người dùng dán.
+
+[code]
+
+**Chạy tay:** `?zone=B` → có trong `['A','B']` → chỉ B. `?zone=C` → "Tất cả" → A, B. `?sort=up` → `get` trả `null` → "Tất cả".
+
+**Sửa nhầm:** `zone || 'Tất cả'`. Bắt được trường hợp thiếu tham số nhưng "C" là chuỗi khác rỗng nên vẫn lọt. Kiểm **có giá trị** khác với kiểm **giá trị hợp lệ**.
+
+Đừng âm thầm viết lại ô nhập thành `?zone=A`: người dùng mất thứ họ dán và không hiểu chuyện gì. Ngoài đời, cùng phép kiểm này phải có ở máy chủ, vì ai cũng gọi API với `zone` tuỳ ý được.
+[en]
+The link `?zone=C` empties the list. `parse` returns whatever it reads. "C" matches no area, so `filter` removes everything.
+
+A URL is **input from outside**: check it before use. Accept only values on an allow-list; everything else, `null` included, becomes "Tất cả". `url` remains the only state; `zone` is computed while rendering, so the box keeps what the user pasted.
+
+[code]
+
+**Trace it:** `?zone=B` → in `['A','B']` → only B. `?zone=C` → "Tất cả" → A, B. `?sort=up` → `get` returns `null` → "Tất cả".
+
+**Wrong fix:** `zone || 'Tất cả'`. It catches a missing parameter, but "C" is a non-empty string and gets through. Checking that a value **exists** differs from checking that it is **valid**.
+
+Do not silently rewrite the box to `?zone=A`: users lose what they pasted and cannot tell why. In a real system the server needs the same check, since anyone can call the API with any `zone`.
+=== 4
+[vi]
+Chọn B rồi A, chuỗi thành `zone=A&page=2&zone=B&zone=A`, và khu đọc ra vẫn là A cũ. `append` **thêm** một cặp mới, không thay.
+
+`set` thay giá trị của khoá tại chỗ nó đang đứng, xoá các bản trùng; khoá khác giữ nguyên. Tạo `URLSearchParams` mới từ chuỗi cũ rồi trả `toString()`, không sửa gì tại chỗ trong state.
+
+[code]
+
+**Chạy tay:** `zone=A&page=2`. B: `set` → `zone=B&page=2`. A: → `zone=A&page=2`. `zone` vẫn đứng trước `page`.
+
+**Sửa nhầm:** `delete('page')` rồi `set`. Nhiều ứng dụng đúng là đưa về trang 1 khi đổi bộ lọc, nhưng đề yêu cầu giữ số trang. Cách `delete('zone')` rồi `append` thì đủ giá trị nhưng đảo thứ tự, ra `page=2&zone=B`.
+
+Người mới hay ghép chuỗi: `'zone=' + zone`, mất sạch tham số khác và không mã hoá ký tự như `&` hay dấu cách. Để `URLSearchParams` làm việc đó.
+[en]
+Choose B then A and the string becomes `zone=A&page=2&zone=B&zone=A`, and reading still gives the old A. `append` **adds** a pair; it does not replace.
+
+`set` replaces the key's value where it sits and drops duplicates; other keys stay. Build a new `URLSearchParams` from the old string and return `toString()`, changing nothing in state in place.
+
+[code]
+
+**Trace it:** `zone=A&page=2`. B: `set` → `zone=B&page=2`. A: → `zone=A&page=2`. `zone` stays ahead of `page`.
+
+**Wrong fix:** `delete('page')` before `set`. Many apps do reset to page 1 on a new filter, but this task asks to keep the page. `delete('zone')` then `append` keeps the values yet reorders to `page=2&zone=B`.
+
+Beginners often concatenate `'zone=' + zone`, losing other parameters and leaving `&` or spaces unencoded. Let `URLSearchParams` handle that.
+=== 5
+[vi]
+Bấm "Quay lại", địa chỉ lùi nhưng dòng trạng thái vẫn ghi khu vừa rời. `back` cắt mục cuối của `history` mà quên `zone`.
+
+Sau khi cắt, đọc khu từ mục cuối mới và đặt lại: `setZone(read(previous.at(-1)))`. Phải đọc từ `previous`, mảng vừa tính, không đọc `history` vì biến đó vẫn là bản cũ trong lần xử lý này.
+
+[code]
+
+**Chạy tay:** `['?zone=A']`. B, C: ba mục, khu C. "Quay lại": hai mục, mục cuối `?zone=B`, khu B. Lại: A. Lại nữa: độ dài 1, dừng.
+
+**Sửa nhầm:** `setZone('A')`. Lùi một bước từ B thì tình cờ đúng; phải đi hai bước B, C rồi lùi mới lộ.
+
+Bài này cho thấy cái giá của việc giữ **hai state cùng một sự thật**. Bỏ `zone` đi và tính `read(history.at(-1))` khi vẽ thì không thể lệch. Với router thật cũng vậy: URL là nguồn, khu đang chọn đọc từ URL, và nút lùi của trình duyệt tự đúng.
+[en]
+Press "Quay lại": the address steps back while the status still shows the area just left. `back` removes the last `history` entry and forgets `zone`.
+
+After trimming, read the area from the new last entry: `setZone(read(previous.at(-1)))`. Read from `previous`, the array just computed, not from `history`, which is still the old value in this handler.
+
+[code]
+
+**Trace it:** `['?zone=A']`. B, C: three entries, area C. Back: two entries, last `?zone=B`, area B. Back: A. Once more: length 1, stop.
+
+**Wrong fix:** `setZone('A')`. Going back one step from B happens to work; you need B, C, then back to expose it.
+
+This shows the price of keeping **two states for one fact**. Drop `zone`, compute `read(history.at(-1))` while rendering, and they cannot drift. Same with a real router: the URL is the source, the selected area is read from it, and the browser's back button just works.

@@ -171,5 +171,6 @@ export default {
     'fer202-fe7-2-chua-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/18-fe7-sp2025-phan-2-20f520c2.mp4' }, defaultVideoTrack: 'VI'},
     'fer202-fe7-3-chua-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/19-fe7-sp2025-phan-3-1b59541c.mp4' }, defaultVideoTrack: 'VI'},
     'fer202-fe7-4-chua-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/20-fe7-sp2025-phan-4-e92be196.mp4' }, defaultVideoTrack: 'VI'},
+    'fer202-11-6-json-server-sang-spring': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-08-json-server-sang-spring-f80ac1ac.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

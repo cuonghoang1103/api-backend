@@ -1,0 +1,117 @@
+=== 1
+[vi]
+Phiếu K7 không ghi tầng và màn hình in "Tủ K7 tầng " rồi bỏ lửng. Mã khởi đầu đặt thẳng `{undefined}` vào chỗ số tầng, mà React không vẽ gì cho `undefined`.
+
+`floor?: number` nói rằng người gọi được phép bỏ trống. Cho phép bỏ trống thì component phải quyết định dùng gì thay: viết `floor = 1` ngay trong danh sách tham số, rồi hiện `{floor}`.
+
+[code]
+
+**Chạy tay** ba lời gọi: K7 không truyền `floor`, nhận 1. T9 truyền `0`, giữ 0. B5 truyền 3, giữ 3.
+
+**Lỗi rất hay mắc:** `floor || 1`. Với K7 đúng, với B5 đúng, riêng T9 thành "tầng 1" vì `||` coi số 0 là "sai" và lấy vế phải. Tầng trệt biến mất. Chỉ ca kiểm ẩn đọc dòng thứ hai mới lộ ra. Giá trị mặc định ở tham số chỉ dùng khi nhận đúng `undefined`, nên 0 an toàn. `??` cũng giữ được 0, nhưng khác một điểm: nó thay cả `null`, còn mặc định ở tham số thì không.
+
+`interface` của TypeScript giúp bắt lỗi truyền `floor="3"` lúc viết mã; lúc chạy nó không còn nữa, nên đừng mong nó kiểm dữ liệu từ máy chủ.
+[en]
+Ticket K7 has no floor and the screen prints "Tủ K7 tầng " and stops. The starter puts `{undefined}` where the number belongs, and React renders nothing for `undefined`.
+
+`floor?: number` says the caller may leave it out. If it may be left out, the component has to decide what to use instead: write `floor = 1` in the parameter list and render `{floor}`.
+
+[code]
+
+**Trace** the three calls: K7 passes no `floor` and gets 1. T9 passes `0` and keeps 0. B5 passes 3 and keeps 3.
+
+**A very common mistake:** `floor || 1`. K7 is right and B5 is right, but T9 becomes "tầng 1" because `||` treats 0 as falsy and takes the right side. The ground floor disappears. Only the hidden check on the second line exposes it. A parameter default applies only when the value is `undefined`, so 0 is safe. `??` also keeps 0, with one difference: it replaces `null` too, while a parameter default does not.
+
+The TypeScript `interface` catches `floor="3"` while you write; it is gone at runtime, so do not expect it to validate server data.
+=== 2
+[vi]
+Câu 1 hỏi: sắp xếp trong component có làm hỏng mảng của người gọi không? Nhìn `[...stops].sort()`: dấu `...` chép các phần tử sang mảng **mới**, rồi `sort` sắp ngay trên mảng mới đó. `view` thấy `A/B`, `route` còn nguyên `B/A`.
+
+- "A/B và A/B" đúng nếu viết `stops.sort()`, vì `sort` sửa chính mảng được gọi, mà `stops` và `route` là một.
+- "B/A và B/A": props không ngăn gì cả, React không tự sao chép hay khoá mảng.
+- "B/A và A/B": spread giữ nguyên thứ tự khi chép.
+
+Câu 2: `level = 2` chỉ thay khi giá trị là `undefined`. `floor({})` cho 2; truyền `0` giữ 0; truyền `null` giữ `null`, vì `null` là "có đưa, và đưa cái rỗng". Kết quả `2, 0, null`. Phương án "2, 0, 2" nhầm mặc định với toán tử `??`.
+
+Props là thứ component **đọc**, không sửa. Cần đổi thứ tự để hiển thị thì làm trên bản sao. Lưu ý bản sao này nông: nếu mảng chứa object, sửa một object vẫn ảnh hưởng tới bản gốc.
+[en]
+Question 1 asks whether sorting inside the component damages the caller's array. Look at `[...stops].sort()`: the `...` copies the items into a **new** array, and `sort` reorders that new one in place. `view` sees `A/B`; `route` stays `B/A`.
+
+- "A/B and A/B" would be right for `stops.sort()`, because `sort` mutates the array it is called on, and `stops` is the same array as `route`.
+- "B/A and B/A": props block nothing; React neither copies nor freezes your array.
+- "B/A and A/B": spreading keeps the order.
+
+Question 2: `level = 2` applies only when the value is `undefined`. `floor({})` gives 2; passing `0` keeps 0; passing `null` keeps `null`, because `null` means "I did pass something, and it is empty". Result `2, 0, null`. "2, 0, 2" confuses the default with the `??` operator.
+
+A component **reads** its props and does not modify them. To display a different order, work on a copy. The copy is shallow: if the array held objects, changing one would still affect the original.
+=== 3
+[vi]
+Người dùng khung viết nội dung giữa hai thẻ `<Evidence>...</Evidence>`, nhưng màn hình chỉ có tiêu đề. Nội dung đó đi đâu? React gói nó vào một prop tên `children` và đưa cho component. Component không đặt `children` vào đâu thì nó không hiện. Mã khởi đầu để `null` đúng chỗ đó.
+
+[code]
+
+**Chạy tay:** "Độ ẩm" nhận `children` là thẻ `p`, hiện dưới `h2`. "Nhiệt" nhận thẻ `a`, hiện đúng là liên kết. "Ánh sáng" tự đóng, `children` là `undefined`, `article` chỉ còn mỗi `h2`. Không cần câu `if` nào.
+
+**Sửa nhầm:** `<p>{children}</p>`. Với "Độ ẩm" thành `p` lồng trong `p`, HTML không cho phép; "Nhiệt" thì liên kết bị bọc thêm một lớp; "Ánh sáng" thừa một đoạn rỗng. Khung chung không nên đoán người dùng sẽ đưa gì vào, cứ đặt nguyên.
+
+**Đi làm:** `children` là cách làm khung (thẻ, hộp thoại, bố cục) mà không phải biết trước ruột. Nếu thấy mình thêm dần prop `linkText`, `linkHref`, `note`… cho một khung, thường nên đổi sang `children`.
+[en]
+Whoever uses this frame writes content between `<Evidence>...</Evidence>`, yet only the title shows. Where did the content go? React packs it into a prop called `children` and hands it to the component. If the component never places `children`, it never appears. The starter has `null` in exactly that spot.
+
+[code]
+
+**Trace it:** "Độ ẩm" receives a `p` as `children`, shown under the `h2`. "Nhiệt" receives an `a` and it stays a real link. "Ánh sáng" is self-closing, `children` is `undefined`, and the `article` has just the `h2`. No `if` is needed.
+
+**Wrong fix:** `<p>{children}</p>`. For "Độ ẩm" that nests a `p` inside a `p`, which HTML forbids; the "Nhiệt" link gets an extra wrapper; "Ánh sáng" gets an empty paragraph. A shared frame should not guess what goes inside; place it as is.
+
+**At work,** `children` is how you build cards, dialogs and layouts without knowing the contents in advance. If a frame keeps growing props such as `linkText`, `linkHref` and `note`, switching to `children` is usually better.
+=== 4
+[vi]
+Thu ngân đổi cách in tiền mà chỉ dòng "Cọc" đổi. Vì dòng "Còn lại" không dùng `Amount`: chữ `12.00 EUR` được gõ thẳng vào JSX. Nó trông đúng, cho tới khi số dư khác 1200.
+
+Cho dòng thứ hai dùng cùng component, và truyền **biến** `balance`. `Amount` nhận số xu nguyên, chia 100 rồi `toFixed(2)` để luôn có hai chữ số thập phân.
+
+[code]
+
+**Chạy tay:** `deposit` 75 xu → 0.75 → "0.75 EUR". `balance` 1200 → 12 → `toFixed(2)` cho "12.00" chứ không phải "12". Đổi `balance` thành 5 thì ra "0.05 EUR", không cần sửa gì thêm.
+
+**Sửa nhầm:** chép dòng trên rồi quên đổi tên biến: `<Amount cents={deposit} />`. Số dư hiện bằng tiền cọc. Phép kiểm đọc mã tìm `cents={balance}` và phép kiểm ẩn so cả hai số trong `strong` đều bắt được.
+
+Vì sao giữ tiền ở dạng xu nguyên? Số thực trong JavaScript cộng không chính xác (`0.1 + 0.2` ra `0.30000000000000004`). Cộng trừ bằng số nguyên, chỉ đổi sang euro lúc hiển thị. Đây là câu phỏng vấn gặp thường xuyên khi làm phần thanh toán.
+[en]
+The cashier changed the money format and only the "Cọc" line changed. The "Còn lại" line does not use `Amount`: `12.00 EUR` is typed straight into the JSX. It looks right until the balance stops being 1200.
+
+Make the second line use the same component and pass the **variable** `balance`. `Amount` takes whole cents, divides by 100 and calls `toFixed(2)` so there are always two decimals.
+
+[code]
+
+**Trace it:** `deposit` 75 cents → 0.75 → "0.75 EUR". `balance` 1200 → 12 → `toFixed(2)` gives "12.00", not "12". Set `balance` to 5 and you get "0.05 EUR" with no other change.
+
+**Wrong fix:** copying the line above and forgetting to rename the variable: `<Amount cents={deposit} />`. The balance then shows the deposit. The source check for `cents={balance}` and the hidden check on both `strong` values catch it.
+
+Why keep money as whole cents? JavaScript decimals do not add exactly (`0.1 + 0.2` is `0.30000000000000004`). Do the arithmetic in integers and convert only for display. Interviewers often ask this about payment code.
+=== 5
+[vi]
+Trạm ngang mực nước biển phải hiện "0 m", trạm chưa đo phải hiện "Chưa đo". Mã khởi đầu làm `meters + ' m'`, nên hai trạm thiếu số ra "null m" và "undefined m".
+
+Câu hỏi then chốt: điều kiện nào tách được "không có số" khỏi "số bằng 0"? `meters == null` (hai dấu bằng) đúng với cả `null` lẫn `undefined`, và chỉ hai giá trị đó.
+
+[code]
+
+**Chạy tay:** 15 → "15 m". 0 → `0 == null` là sai → "0 m". `null` → "Chưa đo". `<Altitude />` không truyền gì, `meters` là `undefined` → "Chưa đo".
+
+**Cạm bẫy:** `meters ? meters + ' m' : 'Chưa đo'`. Ba dòng đúng, riêng trạm 0 m bị báo chưa đo vì số 0 là falsy. Chỉ đầu vào bằng 0 mới làm lộ.
+
+**Cách trả lời khi phỏng vấn:** hỏi trước "số 0 có nghĩa thật không?", nói rằng ở mực nước biển thì có; rồi nêu bốn trường hợp bạn sẽ thử: dương, 0, `null`, thiếu prop. Nếu bị hỏi tiếp về số âm: giữ nguyên dấu, vì điều kiện không đụng tới nó. Nếu về sau cần phân biệt "cảm biến hỏng" với "chưa đo", đó là thông tin khác, nên thêm một prop trạng thái thay vì mã hoá vào một con số đặc biệt như -1.
+[en]
+A station at sea level must show "0 m"; one without a reading must show "Chưa đo". The starter does `meters + ' m'`, so the two missing cases print "null m" and "undefined m".
+
+The key question: which condition separates "no number" from "the number zero"? `meters == null` (two equals signs) is true for `null` and `undefined`, and nothing else.
+
+[code]
+
+**Trace it:** 15 → "15 m". 0 → `0 == null` is false → "0 m". `null` → "Chưa đo". `<Altitude />` passes nothing, so `meters` is `undefined` → "Chưa đo".
+
+**The trap:** `meters ? meters + ' m' : 'Chưa đo'`. Three lines are right, but the 0 m station is reported as unmeasured because 0 is falsy. Only a zero input reveals it.
+
+**In an interview,** first ask whether zero is a real value, note that at sea level it is, then list the four cases you would try: positive, 0, `null`, prop omitted. If asked about negative numbers: the sign stays, since the condition does not touch it. If "broken sensor" later has to differ from "not measured", that is separate information: add a status prop rather than encoding it as a magic number such as -1.

@@ -89,8 +89,8 @@ export default {
         'Kiểm tra tiến độ 3 — Chương 8–11 (CRDT, WebSocket thuần, sách công thức chẩn đoán, cái sống qua đo lường)',
       ),
       description: B(
-        'The last third of the Socket.IO course: where socket.io is the wrong tool, collaborative editing with CRDTs, raw WebSocket for microcontrollers, the four-question diagnosis tree, and the closing audit of which claims held up. 30 multiple-choice questions plus 2 coding questions you write here in the exam room. Two questions test claims the course states as always-true and the machine disagrees with.',
-        'Một phần ba cuối của khoá Socket.IO: chỗ socket.io là công cụ sai, soạn thảo cộng tác bằng CRDT, WebSocket thuần cho vi điều khiển, cây chẩn đoán bốn câu hỏi, và bản kiểm kê cuối xem khẳng định nào đứng vững. 30 câu trắc nghiệm và 2 câu lập trình viết ngay trong phòng thi. Có hai câu kiểm tra đúng những khẳng định giáo trình xếp vào nhóm luôn đúng mà máy lại nói khác.',
+        'The last third of the Socket.IO course: where socket.io is the wrong tool, collaborative editing with CRDTs, raw WebSocket for microcontrollers, the four-question diagnosis tree, and the closing audit of which claims held up. 30 multiple-choice questions plus 2 coding questions you write here in the exam room. Two questions test claims that are widely repeated and that the machine disagrees with.',
+        'Một phần ba cuối của khoá Socket.IO: chỗ socket.io là công cụ sai, soạn thảo cộng tác bằng CRDT, WebSocket thuần cho vi điều khiển, cây chẩn đoán bốn câu hỏi, và bản kiểm kê cuối xem khẳng định nào đứng vững. 30 câu trắc nghiệm và 2 câu lập trình viết ngay trong phòng thi. Có hai câu kiểm tra đúng những khẳng định được nhắc lại khắp nơi mà máy lại nói khác.',
       ),
       durationMinutes: 75,
       totalPoints: 10,
@@ -108,7 +108,7 @@ export default {
           ),
           options: [
             B('Each one listens on its own port internally and nginx maps the three paths onto them', 'Mỗi cái nghe một cổng riêng bên trong và nginx ánh xạ ba đường dẫn vào chúng'),
-            B('Each handler subscribes to the HTTP server\'s <code>upgrade</code> event and returns early unless the URL is its own', 'Mỗi handler lắng nghe sự kiện <code>upgrade</code> của máy chủ HTTP và thoát sớm trừ khi URL là của chính nó'),
+            B('Each handler listens for <code>upgrade</code> and ignores URLs that are not its own', 'Mỗi handler nghe <code>upgrade</code> và bỏ qua URL không phải của nó'),
             B('socket.io owns the upgrade and forwards the other two over its own namespaces', 'socket.io sở hữu cú upgrade rồi chuyển tiếp hai cái kia qua namespace của nó'),
             B('Node routes the upgrade automatically by matching the <code>Sec-WebSocket-Protocol</code> header', 'Node tự định tuyến cú upgrade bằng cách so header <code>Sec-WebSocket-Protocol</code>'),
           ],
@@ -146,7 +146,7 @@ export default {
             B('It is merged like the text, but with a last-write-wins rule per field', 'Nó được hợp nhất như phần chữ, nhưng theo quy tắc ghi-sau-thắng cho từng trường'),
             B('It is part of the CRDT, so cursor history is replayable from the document state', 'Nó là một phần của CRDT, nên lịch sử con trỏ phát lại được từ trạng thái tài liệu'),
             B('It is persisted with the document so a returning user sees where everyone was', 'Nó được lưu cùng tài liệu để người quay lại thấy mọi người đã ở đâu'),
-            B('It is ephemeral: broadcast only, never merged, never persisted — the presence pattern of chapter 4 in another costume', 'Nó phù du: chỉ broadcast, không hợp nhất, không lưu — chính là lối presence của chương 4 khoác bộ áo khác'),
+            B('It is ephemeral: broadcast only, never merged and never stored, like presence', 'Nó phù du: chỉ broadcast, không hợp nhất, không lưu, giống presence'),
           ],
           correct: 3,
           explanation: EX(
@@ -164,7 +164,7 @@ export default {
             B('The full document, so the server can diff it — the first load is expensive because the client uploads everything', 'Toàn bộ tài liệu để máy chủ so sai khác — lần đầu tốn vì client tải lên tất cả'),
             B('The list of characters the client wants, so the server can page the document in', 'Danh sách ký tự client muốn, để máy chủ phân trang tài liệu gửi dần'),
             B('An auth token only; the document is pushed by the server on a timer afterwards', 'Chỉ một token xác thực; tài liệu được máy chủ đẩy xuống theo bộ đếm giờ sau đó'),
-            B('A state vector saying how far the client has seen per author; the server then answers with everything it is missing', 'Một vector trạng thái nói client đã thấy tới đâu theo từng tác giả; máy chủ sau đó gửi về mọi thứ nó còn thiếu'),
+            B('A state vector: how far the client has seen per author; the server sends whatever is missing', 'Một vector trạng thái: client đã thấy tới đâu; máy chủ gửi phần còn thiếu'),
           ],
           correct: 3,
           explanation: EX(
@@ -181,7 +181,7 @@ export default {
           options: [
             B('No cache is the only safe choice; any TTL means a revoked user can keep editing', 'Không cache là lựa chọn an toàn duy nhất; mọi TTL đều nghĩa là người bị thu quyền vẫn sửa được'),
             B('A 60-second TTL is strictly better: fewer queries, and the revoke still lands eventually', 'TTL 60 giây tốt hơn hẳn: ít truy vấn hơn, mà việc thu quyền rồi cũng có hiệu lực'),
-            B('No cache means one query per update, which drains the connection pool; the TTL bounds how long a revoke lags', 'Không cache nghĩa là một truy vấn mỗi bản cập nhật, làm cạn nguồn kết nối; TTL chặn trên độ trễ của việc thu quyền'),
+            B('It avoids one query per update, and the TTL bounds how long a revoke lags', 'Nó tránh một truy vấn mỗi bản cập nhật, còn TTL chặn trên độ trễ thu quyền'),
             B('The TTL is irrelevant because Hocuspocus re-runs <code>onAuthenticate</code> for every message', 'TTL không liên quan vì Hocuspocus chạy lại <code>onAuthenticate</code> cho từng thông điệp'),
           ],
           correct: 2,
@@ -205,7 +205,7 @@ export default {
             ) + 'Sai ở chỗ nào?',
           ),
           options: [
-            B('<code>onChange</code> is on the hot path of every keystroke, so a database write stalls the sync for everyone in the document', '<code>onChange</code> nằm trên đường găng của từng phím gõ, nên một lệnh ghi cơ sở dữ liệu làm nghẽn việc đồng bộ cho mọi người trong tài liệu'),
+            B('<code>onChange</code> runs on every keystroke, so a database write there stalls everyone', '<code>onChange</code> chạy theo từng phím gõ, nên ghi DB ở đó làm nghẽn mọi người'),
             B('<code>onChange</code> may not be async; the handler must be synchronous or Hocuspocus drops the update', '<code>onChange</code> không được là async; handler phải đồng bộ nếu không Hocuspocus sẽ bỏ bản cập nhật'),
             B('The <code>document</code> argument is not safe to read there — it is only complete in <code>onStoreDocument</code>', 'Tham số <code>document</code> ở đó đọc không an toàn — nó chỉ đầy đủ trong <code>onStoreDocument</code>'),
             B('Nothing is wrong: awaiting the write is what guarantees no keystroke is lost', 'Không sai gì: chờ lệnh ghi xong chính là thứ bảo đảm không mất phím nào'),
@@ -225,7 +225,7 @@ export default {
           options: [
             B('It doubles the storage, which is why most teams drop full-text search on collaborative documents', 'Nó nhân đôi dung lượng lưu trữ, nên phần lớn các nhóm bỏ hẳn tìm kiếm toàn văn trên tài liệu cộng tác'),
             B('It cannot represent formatting, so search results lose their context', 'Nó không biểu diễn được định dạng, nên kết quả tìm kiếm mất ngữ cảnh'),
-            B('It is written on the same debounce as the state, so the search index lags the document by that window', 'Nó được ghi theo cùng nhịp debounce với phần trạng thái, nên chỉ mục tìm kiếm chậm hơn tài liệu đúng bằng khoảng đó'),
+            B('It is written on the same debounce, so search lags the document by that window', 'Nó ghi theo cùng nhịp debounce, nên tìm kiếm chậm hơn tài liệu một khoảng đó'),
             B('Regenerating it requires loading the CRDT, so it can only be produced offline in a batch job', 'Tái tạo nó đòi phải nạp CRDT, nên chỉ sinh được ngoại tuyến bằng một job chạy theo lô'),
           ],
           correct: 2,
@@ -297,7 +297,7 @@ export default {
           ),
           options: [
             B('Nothing: the cap already spreads the load, since devices reach it at different times', 'Không hỏng gì: cái trần đã dàn tải rồi, vì các thiết bị chạm trần vào những lúc khác nhau'),
-            B('They stay synchronised: all thousand wait the same delay and arrive together at every step of the ramp', 'Chúng vẫn đồng pha: cả nghìn cái chờ cùng một khoảng và cùng ập tới ở mọi bậc của thang'),
+            B('They stay synchronised and arrive together at every step of the ramp', 'Chúng vẫn đồng pha và cùng ập tới ở mỗi bậc của thang'),
             B('The cap is too low; with 1000 devices it needs to be several minutes', 'Trần quá thấp; với 1000 thiết bị nó cần tới vài phút'),
             B('Exponential backoff is the wrong shape here; a constant five-second delay would spread them out', 'Backoff hàm mũ sai hình dạng ở đây; một khoảng cố định năm giây sẽ dàn chúng ra'),
           ],
@@ -316,7 +316,7 @@ export default {
           options: [
             B('Nothing measurable: binary is smaller and faster to parse on both sides', 'Không có gì đáng kể: nhị phân vừa nhỏ hơn vừa phân tích nhanh hơn ở cả hai phía'),
             B('Binary cannot travel over WebSocket without base64, so the saving disappears', 'Nhị phân không đi được qua WebSocket nếu không base64, nên phần tiết kiệm biến mất'),
-            B('You lose readability, so every wire capture now needs the decoder — and the layout becomes an undocumented contract between two codebases', 'Bạn mất tính đọc được, nên mọi bản bắt gói giờ cần bộ giải mã — và bố cục byte thành một hợp đồng không giấy tờ giữa hai kho mã'),
+            B('You lose readability: every capture needs a decoder that matches the layout', 'Mất tính đọc được: mọi bản bắt gói đều cần bộ giải mã đúng bố cục'),
             B('The server must now run a schema registry, which is a new service to operate', 'Máy chủ giờ phải chạy một sổ đăng ký schema, tức thêm một dịch vụ phải vận hành'),
           ],
           correct: 2,
@@ -353,7 +353,7 @@ export default {
             B('The JSON one is cheaper because it reuses the text frame the device is already sending', 'Cái JSON rẻ hơn vì nó tái dùng khung text mà thiết bị vốn đã gửi'),
             B('The native frame is not supported by most browsers, so the JSON one is the only portable choice', 'Khung nguyên bản phần lớn trình duyệt không hỗ trợ, nên cái JSON là lựa chọn khả chuyển duy nhất'),
             B('They are identical on the wire; the difference is only in which library method you call', 'Chúng giống hệt nhau trên dây; khác biệt chỉ là bạn gọi phương thức nào của thư viện'),
-            B('The native frame is cheaper and is handled by the library; the JSON one is visible to your own code and to any log you already have', 'Khung nguyên bản rẻ hơn và do thư viện lo; cái JSON thì mã của chính bạn nhìn thấy được, và mọi bản log bạn đã có cũng vậy'),
+            B('The native frame is cheaper and automatic; the JSON one shows up in your code and logs', 'Khung nguyên bản rẻ và tự động hơn; cái JSON thì mã và log của bạn thấy được'),
           ],
           correct: 3,
           explanation: EX(
@@ -369,7 +369,7 @@ export default {
           ),
           options: [
             B('Yes — any content the server refuses to process is a protocol error by definition', 'Đúng — mọi nội dung máy chủ từ chối xử lý đều là lỗi giao thức theo định nghĩa'),
-            B('No — 1002 means the WebSocket framing itself was broken; bad JSON inside a valid text frame is 1007 or 1003', 'Không — 1002 nghĩa là bản thân việc đóng khung WebSocket bị hỏng; JSON hỏng bên trong một khung text hợp lệ là 1007 hoặc 1003'),
+            B('No — 1002 means broken framing; bad JSON in a valid frame is 1007', 'Không — 1002 là hỏng khung; JSON sai trong khung hợp lệ là 1007'),
             B('No — a server may only send 1000 or 1001; the 1002-1015 range is reserved for the client', 'Không — máy chủ chỉ được gửi 1000 hoặc 1001; dải 1002-1015 dành riêng cho client'),
             B('It does not matter: close codes are advisory and no client library exposes them', 'Không quan trọng: mã đóng chỉ mang tính tham khảo và không thư viện client nào phơi chúng ra'),
           ],
@@ -388,7 +388,7 @@ export default {
           options: [
             B('A raw WebSocket, so the reading arrives the instant it is taken', 'Một WebSocket thuần, để số đọc tới ngay khoảnh khắc nó được lấy'),
             B('socket.io with <code>volatile.emit</code>, since a missed reading does not matter', 'socket.io với <code>volatile.emit</code>, vì lỡ một số đọc cũng không sao'),
-            B('An HTTP POST every five minutes: no connection to keep alive, no reconnect logic, no heartbeat', 'Một lệnh HTTP POST mỗi năm phút: không có kết nối phải giữ sống, không logic nối lại, không nhịp tim'),
+            B('An HTTP POST every five minutes: no connection to keep alive or restore', 'Một HTTP POST mỗi năm phút: không có kết nối nào phải giữ hay nối lại'),
             B('Server-Sent Events, which is the standard answer for low-frequency device telemetry', 'Server-Sent Events, vốn là câu trả lời chuẩn cho dữ liệu đo tần suất thấp của thiết bị'),
           ],
           correct: 2,
@@ -423,7 +423,7 @@ export default {
             'Một công cụ hỗ trợ quyết định một người dùng có online hay không bằng cách đọc <code>socket.connected</code> ở phía client rồi báo về. Vì sao cách đó không đáng tin?',
           ),
           options: [
-            B('It reflects the client\'s own belief, which stays <code>true</code> after a silent network loss until the heartbeat expires', 'Nó phản ánh niềm tin của chính client, vốn giữ <code>true</code> sau một cú mất mạng âm thầm cho tới khi nhịp tim hết hạn'),
+            B('It is the client\'s own belief, still <code>true</code> until the heartbeat expires', 'Đó là niềm tin của client, còn <code>true</code> tới khi nhịp tim hết hạn'),
             B('It is <code>undefined</code> until the first event is received, so early reads are meaningless', 'Nó là <code>undefined</code> cho tới khi nhận được sự kiện đầu tiên, nên đọc sớm thì vô nghĩa'),
             B('It counts all tabs, so a user with three tabs reports as three separate connections', 'Nó đếm tất cả các tab, nên một người dùng ba tab báo về thành ba kết nối riêng'),
             B('It is only maintained on the server; the client copy is always <code>false</code> outside a handler', 'Nó chỉ được duy trì ở máy chủ; bản sao phía client luôn là <code>false</code> khi ở ngoài handler'),
@@ -462,7 +462,7 @@ export default {
             B('At a payload larger than <code>maxHttpBufferSize</code> during the handshake', 'Chỉ vào một payload lớn hơn <code>maxHttpBufferSize</code> trong lúc bắt tay'),
             B('At the same thing: both are how socket.io reports a rejected token', 'Chỉ vào cùng một thứ: cả hai đều là cách socket.io báo một token bị từ chối'),
             B('At a namespace that does not exist on the server', 'Chỉ vào một namespace không tồn tại trên máy chủ'),
-            B('At CORS or the network — the polling request itself failed, so nothing your middleware did is involved', 'Chỉ vào CORS hoặc mạng — chính request polling đã hỏng, nên chẳng liên quan gì tới việc middleware của bạn làm'),
+            B('At CORS or the network: the polling request itself failed', 'Chỉ vào CORS hoặc mạng: chính request polling đã hỏng'),
           ],
           correct: 3,
           explanation: EX(
@@ -500,7 +500,7 @@ export default {
           ),
           options: [
             B('Because socket.io retries the handler automatically, so the side effect happens twice', 'Vì socket.io tự động chạy lại handler, nên hệ quả phụ xảy ra hai lần'),
-            B('Because nothing awaits the handler, so the failure produces no response, no ack and often no visible log', 'Vì không có gì await cái handler đó, nên thất bại không sinh ra phản hồi, không sinh ra ack và thường cũng không có log nào nhìn thấy'),
+            B('Because nothing awaits the handler: no response, no ack, often no log', 'Vì không gì await handler: không phản hồi, không ack, thường không log'),
             B('Because an async handler is not allowed and socket.io ignores its return value', 'Vì handler async không được phép và socket.io bỏ qua giá trị trả về của nó'),
             B('Because the rejection propagates to the client as a <code>connect_error</code>', 'Vì cú từ chối lan tới client dưới dạng một <code>connect_error</code>'),
           ],
@@ -517,7 +517,7 @@ export default {
             'Bạn chạy <code>redis-cli PSUBSCRIBE "socket.io#*"</code> trong lúc tái hiện một lỗi cụm. Ghép điều bạn thấy với kết luận.',
           ),
           options: [
-            B('No messages at all = the adapter is not publishing; messages present but the client got nothing = the receiving worker or the room is wrong', 'Không có thông điệp nào = adapter không publish; có thông điệp mà client không nhận gì = sai worker nhận hoặc sai room'),
+            B('No messages = the adapter is not publishing; messages but no delivery = wrong worker or room', 'Không có thông điệp = adapter không publish; có mà không giao = sai worker hoặc room'),
             B('No messages at all = Redis is healthy and the broadcast went direct; messages present = the adapter is broken', 'Không có thông điệp nào = Redis khoẻ và broadcast đi thẳng; có thông điệp = adapter hỏng'),
             B('The output is unreadable because the adapter encodes with msgpack, so this command is useless', 'Đầu ra không đọc được vì adapter mã hoá bằng msgpack, nên lệnh này vô dụng'),
             B('Messages appear only for <code>io.emit</code>; room broadcasts use a direct socket and never touch Redis', 'Thông điệp chỉ xuất hiện với <code>io.emit</code>; broadcast theo room dùng một socket trực tiếp và không bao giờ chạm tới Redis'),
@@ -555,7 +555,7 @@ export default {
           ),
           options: [
             B('Column A, because the fan-out cost of presence is a property of the algorithm', 'Cột A, vì chi phí toả gói của presence là thuộc tính của thuật toán'),
-            B('Column B: the number is a fact about this social graph; the rule "send to the audience, not to everyone" is the column-A part', 'Cột B: con số là sự thật về đồ thị xã hội này; quy tắc "gửi tới khán giả, đừng gửi tới tất cả" mới là phần thuộc cột A'),
+            B('Column B: the number describes this social graph; the rule goes in A', 'Cột B: con số mô tả đồ thị xã hội này; còn quy tắc thì thuộc A'),
             B('Column C, because it was later shown to be an over-simplification', 'Cột C, vì sau đó nó được chứng minh là một sự đơn giản hoá quá mức'),
             B('None of them: it is an implementation detail, not a finding', 'Không cột nào: đó là chi tiết hiện thực, không phải một phát hiện'),
           ],
@@ -575,7 +575,7 @@ export default {
             B('It showed the overhead is identical, so the choice of transport is purely about proxies', 'Nó cho thấy chi phí phụ trội y hệt nhau, nên chọn transport chỉ là chuyện proxy'),
             B('It reversed the direction: polling turned out to be cheaper for small messages', 'Nó lật ngược chiều: hoá ra polling rẻ hơn với thông điệp nhỏ'),
             B('It confirmed 133 exactly, which is why the number is still quoted', 'Nó xác nhận đúng con số 133, nên con số đó vẫn được trích dẫn'),
-            B('It kept the direction but destroyed the single number: the ratio depends on how many messages fit into one poll', 'Nó giữ nguyên chiều nhưng phá bỏ con số duy nhất: tỷ lệ phụ thuộc vào bao nhiêu thông điệp lọt vào một lượt poll'),
+            B('It kept the direction but not the number: that depends on messages per poll', 'Nó giữ chiều nhưng bỏ con số: tỷ lệ tuỳ số thông điệp mỗi lượt poll'),
           ],
           correct: 3,
           explanation: EX(
@@ -590,7 +590,7 @@ export default {
             'Một đồng nghiệp trích "WebSocket nhẹ hơn polling 40 lần" từ một phép đo nội bộ để biện minh cho việc tắt polling. Phản đối mạnh nhất là gì?',
           ),
           options: [
-            B('The ratio came with conditions — message size and poll cadence — and those conditions are not stated, so the number cannot be transferred', 'Tỷ lệ đó đi kèm điều kiện — kích thước thông điệp và nhịp poll — mà các điều kiện ấy không được nêu, nên con số không mang đi chỗ khác được'),
+            B('Its conditions, message size and poll cadence, are missing, so it does not transfer', 'Nó thiếu điều kiện đo, cỡ thông điệp và nhịp poll, nên không mang đi được'),
             B('Benchmarks are always wrong, so no measurement should influence an architecture decision', 'Phép đo bao giờ cũng sai, nên không số đo nào được ảnh hưởng tới một quyết định kiến trúc'),
             B('The real figure is 133, so the colleague is understating the case', 'Con số thật là 133, nên đồng nghiệp đó đang nói giảm đi'),
             B('Bandwidth is never the reason to choose a transport; only latency is', 'Băng thông không bao giờ là lý do chọn transport; chỉ độ trễ mới là'),
@@ -604,37 +604,37 @@ export default {
 
         mcq({
           prompt: B(
-            'Column A of the summary states that <code>io.to("A").to("B")</code> is an intersection. Three sockets are set up to check it — X in A only, Y in A and B, Z in B only — and the line is run against a real socket.io 4.8.3 server. What is measured?',
-            'Cột A của phần tổng kết khẳng định <code>io.to("A").to("B")</code> là phép giao. Ba socket được dựng lên để kiểm — X chỉ ở A, Y ở cả A và B, Z chỉ ở B — và dòng lệnh đó được chạy trên một máy chủ socket.io 4.8.3 thật. Đo ra gì?',
+            'A colleague\'s cheat sheet states that <code>io.to("A").to("B")</code> is an intersection. Three sockets are set up to check it — X in A only, Y in A and B, Z in B only — and the line is run against a real socket.io 4.8.3 server. What is measured?',
+            'Tờ ghi nhớ của một đồng nghiệp khẳng định <code>io.to("A").to("B")</code> là phép giao. Ba socket được dựng lên để kiểm — X chỉ ở A, Y ở cả A và B, Z chỉ ở B — và dòng lệnh đó được chạy trên một máy chủ socket.io 4.8.3 thật. Đo ra gì?',
           ),
           options: [
-            B('Only Y receives it, confirming the summary', 'Chỉ Y nhận được, xác nhận phần tổng kết'),
+            B('Only Y receives it, confirming the cheat sheet', 'Chỉ Y nhận được, xác nhận tờ ghi nhớ'),
             B('Nobody receives it, because chaining <code>to()</code> twice is a no-op', 'Không ai nhận được, vì nối hai lần <code>to()</code> là vô tác dụng'),
-            B('X, Y and Z all receive it, and Y receives one copy — it is a union, so the summary is wrong', 'X, Y và Z đều nhận được, và Y nhận một bản — đó là phép hợp, nên phần tổng kết SAI'),
+            B('X, Y and Z all receive it, and Y receives one copy — it is a union, so the sheet is wrong', 'X, Y và Z đều nhận được, và Y nhận một bản — đó là phép hợp, nên tờ ghi nhớ SAI'),
             B('X and Z receive it and Y does not, because Y is deduplicated out of both rooms', 'X và Z nhận được còn Y thì không, vì Y bị khử trùng ra khỏi cả hai room'),
           ],
           correct: 2,
           explanation: EX(
-            'Measured with three real clients counting arrivals. Chaining <code>.to()</code> ADDS a room to the target set, exactly as passing an array does, and the adapter deduplicates by socket id so nobody gets two copies. This is the most consequential error in the course, because it sits in the column labelled "true in any repo" and it is repeated as the answer to a final-exam question — and because the mistake is silent in the direction that leaks: code written believing in an intersection will reach strictly MORE people than intended. If you want a genuine intersection, filter it yourself with <code>fetchSockets()</code> or check <code>socket.rooms</code> in the handler.',
-            'Đo bằng ba client thật cùng đếm thứ đã tới. Nối thêm <code>.to()</code> là THÊM một room vào tập đích, đúng như truyền vào một mảng, và adapter khử trùng theo id socket nên không ai nhận hai bản. Đây là sai sót nặng hậu quả nhất của khoá học, vì nó nằm trong cột dán nhãn "đúng ở mọi kho" và còn được nhắc lại làm đáp án của một câu trong đề thi cuối — và vì cái sai này âm thầm theo đúng chiều gây rò rỉ: mã viết ra với niềm tin đây là phép giao sẽ tới được NHIỀU người hơn dự định. Muốn một phép giao thật thì hãy tự lọc bằng <code>fetchSockets()</code> hoặc kiểm <code>socket.rooms</code> ngay trong handler.',
+            'Measured with three real clients counting arrivals. Chaining <code>.to()</code> ADDS a room to the target set, exactly as passing an array does, and the adapter deduplicates by socket id so nobody gets two copies. This mistake is worth testing because it is silent in the direction that leaks: code written believing in an intersection will reach strictly MORE people than intended. If you want a genuine intersection, filter it yourself with <code>fetchSockets()</code> or check <code>socket.rooms</code> in the handler.',
+            'Đo bằng ba client thật cùng đếm thứ đã tới. Nối thêm <code>.to()</code> là THÊM một room vào tập đích, đúng như truyền vào một mảng, và adapter khử trùng theo id socket nên không ai nhận hai bản. Cái sai này đáng kiểm vì nó âm thầm theo đúng chiều gây rò rỉ: mã viết ra với niềm tin đây là phép giao sẽ tới được NHIỀU người hơn dự định. Muốn một phép giao thật thì hãy tự lọc bằng <code>fetchSockets()</code> hoặc kiểm <code>socket.rooms</code> ngay trong handler.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Column A also states that the client always begins on polling and that <code>transports</code> is only a permission list. Under what condition is that statement true?',
-            'Cột A cũng khẳng định client luôn bắt đầu bằng polling và <code>transports</code> chỉ là danh sách được phép. Khẳng định đó đúng trong điều kiện nào?',
+            'The same sheet says that the client always begins on polling and that <code>transports</code> is only a permission list. Under what condition is that statement true?',
+            'Tờ đó cũng ghi rằng client luôn bắt đầu bằng polling và <code>transports</code> chỉ là danh sách được phép. Khẳng định đó đúng trong điều kiện nào?',
           ),
           options: [
             B('It is true only for the browser client; a Node client starts on WebSocket', 'Nó chỉ đúng với client trình duyệt; client Node bắt đầu bằng WebSocket'),
             B('It is true always, in every version of Socket.IO', 'Nó luôn đúng, ở mọi phiên bản Socket.IO'),
             B('It is true only when the client is behind a proxy that strips the <code>Upgrade</code> header', 'Nó chỉ đúng khi client đứng sau một proxy cắt header <code>Upgrade</code>'),
-            B('It is true of the SERVER-side option of the same name; on the client the array is the order it tries them in', 'Nó đúng với tuỳ chọn PHÍA SERVER cùng tên; ở phía client thì mảng đó chính là thứ tự nó thử'),
+            B('It is true of the server option; on the client the array is the try order', 'Nó đúng với tuỳ chọn phía server; ở client, mảng là thứ tự thử'),
           ],
           correct: 3,
           explanation: EX(
-            'Measured by reading <code>engine.transport.name</code> at the <code>open</code> event: <code>["websocket","polling"]</code> opened on websocket and <code>["polling","websocket"]</code> opened on polling, on the same server, with the same library. The server option genuinely is a permission list — the server does not choose, it only allows — and the summary collapsed the two into one sentence. The practical consequence is worth remembering: putting <code>["websocket"]</code> on the client is not an optimisation, it is a decision to exclude every user whose network will not carry an upgrade.',
-            'Đo bằng cách đọc <code>engine.transport.name</code> tại sự kiện <code>open</code>: <code>["websocket","polling"]</code> mở ra ở websocket còn <code>["polling","websocket"]</code> mở ra ở polling, trên cùng máy chủ, cùng thư viện. Tuỳ chọn phía server đúng là một danh sách được phép — máy chủ không chọn, nó chỉ cho phép — và phần tổng kết đã gộp hai thứ vào một câu. Hệ quả thực tế đáng nhớ: đặt <code>["websocket"]</code> ở phía client không phải một phép tối ưu, đó là quyết định loại bỏ mọi người dùng có mạng không chở nổi một cú upgrade.',
+            'Measured by reading <code>engine.transport.name</code> at the <code>open</code> event: <code>["websocket","polling"]</code> opened on websocket and <code>["polling","websocket"]</code> opened on polling, on the same server, with the same library. The server option genuinely is a permission list — the server does not choose, it only allows — and the sheet collapsed the two into one sentence. The practical consequence is worth remembering: putting <code>["websocket"]</code> on the client is not an optimisation, it is a decision to exclude every user whose network will not carry an upgrade.',
+            'Đo bằng cách đọc <code>engine.transport.name</code> tại sự kiện <code>open</code>: <code>["websocket","polling"]</code> mở ra ở websocket còn <code>["polling","websocket"]</code> mở ra ở polling, trên cùng máy chủ, cùng thư viện. Tuỳ chọn phía server đúng là một danh sách được phép — máy chủ không chọn, nó chỉ cho phép — và tờ ghi nhớ đã gộp hai thứ vào một câu. Hệ quả thực tế đáng nhớ: đặt <code>["websocket"]</code> ở phía client không phải một phép tối ưu, đó là quyết định loại bỏ mọi người dùng có mạng không chở nổi một cú upgrade.',
           ),
         }),
 

@@ -2896,9 +2896,9 @@ preflight() {
 build_and_push() {
   local image="\$REGISTRY/myapp:\$tag"
   info "building \$image"
-  run docker build -t "\$image" "\$SCRIPT_DIR"
+  run docker build -t "\$image" "\$SCRIPT_DIR" &gt;&amp;2 || return 1
   info "pushing \$image"
-  run docker push "\$image"
+  run docker push "\$image" &gt;&amp;2 || return 1
   printf '%s\\n' "\$image"
 }
 
@@ -2972,6 +2972,7 @@ ${slide('lx-07', 25, 'stdout carries the value, stderr carries the log, so $(…
 <pre><code>image=\$(build_and_push)      <span class="tok-comment"># captures ONLY the printf on the last line</span>
 release "\$image"</code></pre>
 <p><code>build_and_push</code> writes its progress with <code>info</code> — which goes to stderr — and prints the image name to stdout. So the caller captures a clean value while the human still sees the log. That separation (Lesson 6.5) is what makes shell functions composable; a function that logs to stdout can never have its output captured.</p>
+<div class="pitfall"><strong>Pitfall:</strong> <code>set -e</code> is switched off inside <code>\$( )</code>. Without <code>|| return 1</code>, a failed build carries on to the push and the final <code>printf</code>, the function exits 0, and the script reports "deployed" for an image that was never built. We ran both versions on Ubuntu 26.04: exit code 0 without it, 1 with it. The <code>&gt;&amp;2</code> matters too: <code>docker push</code> writes its progress to stdout, and that text would end up inside <code>\$image</code>.</div>
 
 <h3>When to stop using bash</h3>
 ${slide('lx-07', 27, 'When to stop using bash, and 7 checks before you commit')}
@@ -3245,9 +3246,9 @@ preflight() {
 build_and_push() {
   local image="\$REGISTRY/myapp:\$tag"
   info "đang dựng \$image"
-  run docker build -t "\$image" "\$SCRIPT_DIR"
+  run docker build -t "\$image" "\$SCRIPT_DIR" &gt;&amp;2 || return 1
   info "đang đẩy \$image"
-  run docker push "\$image"
+  run docker push "\$image" &gt;&amp;2 || return 1
   printf '%s\\n' "\$image"
 }
 
@@ -3321,6 +3322,7 @@ ${slide('lx-07', 25, 'stdout mang giá trị, stderr mang log — nên $(…) h�
 <pre><code>image=\$(build_and_push)      <span class="tok-comment"># chỉ hứng đúng lệnh printf ở dòng cuối</span>
 release "\$image"</code></pre>
 <p><code>build_and_push</code> ghi tiến độ bằng <code>info</code> — thứ đi ra stderr — và in tên ảnh ra stdout. Nên người gọi hứng được một giá trị sạch trong khi con người vẫn nhìn thấy phần log. Chính sự tách bạch đó (Bài 6.5) làm cho hàm shell ghép nối được với nhau; một hàm ghi log ra stdout thì không bao giờ hứng được output của nó.</p>
+<div class="pitfall"><strong>Bẫy:</strong> <code>set -e</code> bị tắt bên trong <code>\$( )</code>. Thiếu <code>|| return 1</code> thì build hỏng vẫn chạy tiếp tới lệnh push rồi <code>printf</code>, hàm trả mã 0, và script báo "đã deploy" cho một ảnh chưa từng dựng được. Đã chạy cả hai bản trên Ubuntu 26.04: thiếu thì mã thoát 0, có thì mã thoát 1. Phần <code>&gt;&amp;2</code> cũng cần: <code>docker push</code> in tiến độ ra stdout, chữ đó sẽ lọt vào <code>\$image</code>.</div>
 
 <h3>Khi nào nên thôi dùng bash</h3>
 ${slide('lx-07', 27, 'Khi nào thôi dùng bash — và 7 mục kiểm trước khi commit')}

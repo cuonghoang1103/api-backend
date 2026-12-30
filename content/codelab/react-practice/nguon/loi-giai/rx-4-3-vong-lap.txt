@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Gõ tên, bộ đếm kết nối tăng theo từng phím. Effect đếm số lần "thiết lập kênh" nhưng phụ thuộc vào `name`, một thứ nó không hề đọc và không liên quan tới kênh.
+
+Phụ thuộc trả lời câu "kết nối này được dựng từ những gì?". Từ kênh. Nên là `[channel]`.
+
+[code]
+
+**Chạy tay:** mở trang, effect chạy một lần, `runs` = 1, màn hình " · 1". Gõ "An": `name` đổi, component vẽ lại, nhưng `channel` vẫn "A" nên effect đứng yên, "An · 1".
+
+**Sửa nhầm:** `[name, channel]`. Đã thêm đúng thứ nhưng chưa bỏ thứ thừa, mỗi phím vẫn dựng lại kết nối. Ngoài đời đó là ngắt và nối lại máy chủ mỗi khi người dùng gõ một chữ.
+
+Trong bài, `channel` là hằng số nên effect chỉ chạy lúc đầu. Nếu dự án bật Strict Mode, ở chế độ phát triển bạn sẽ thấy 2: React cố tình chạy effect thêm một lần để lộ những effect thiếu dọn dẹp. Đó không phải lỗi của mảng phụ thuộc.
+[en]
+Typing a name raises the connection counter with every key. The effect counts channel setups but depends on `name`, which it never reads and which has nothing to do with the channel.
+
+Dependencies answer "what is this connection built from?". From the channel. So: `[channel]`.
+
+[code]
+
+**Trace it:** on load the effect runs once, `runs` = 1, screen " · 1". Type "An": `name` changes and the component renders, but `channel` is still "A", so the effect stays put: "An · 1".
+
+**Wrong fix:** `[name, channel]`. You added the right thing without removing the extra one, so every key still rebuilds the connection. In a real app that means disconnecting and reconnecting to a server on each letter.
+
+Here `channel` is a constant, so the effect runs only at the start. With Strict Mode on you would see 2 in development: React deliberately runs effects an extra time to expose missing cleanup. That is not a dependency bug.
+=== 2
+[vi]
+Câu 1: `make('A')` và `make('B')` là hai lần gọi, mỗi lần có biến `id` riêng. Hàm trả ra "nhớ" biến của lần gọi tạo ra nó (closure). `old()` là `A`, `current()` là `B`, ghép `AB`.
+
+- "BB" tưởng `id` là một biến chung bị ghi đè.
+- "AA" tưởng hàm sau dùng lại giá trị cũ.
+- "BA" đảo thứ tự ghép.
+
+Câu 2: mỗi lần `make()` chạy, dấu `{}` tạo một object mới. `a` và `b` cùng nội dung nhưng khác tham chiếu, nên `Object.is` là `false`.
+
+Ghép lại thành hai lỗi quen của effect. Thứ nhất, hàm đăng ký ở lần vẽ cũ vẫn giữ giá trị cũ (như `old()` cứ trả `A`), nên effect phải chạy lại khi giá trị đổi. Thứ hai, đặt object vừa tạo vào phụ thuộc thì lần nào cũng "đã đổi" (như `a` khác `b`), effect chạy mãi.
+[en]
+Question 1: `make('A')` and `make('B')` are two calls, each with its own `id`. The returned function remembers the variable of the call that made it (a closure). `old()` gives `A`, `current()` gives `B`, joined `AB`.
+
+- "BB" assumes `id` is one shared variable that gets overwritten.
+- "AA" assumes the second function reuses the old value.
+- "BA" reverses the join.
+
+Question 2: every run of `make()` creates a new object with `{}`. `a` and `b` have equal contents but different references, so `Object.is` is `false`.
+
+Together these are the two classic effect bugs. A function registered during an old render keeps old values (as `old()` keeps returning `A`), so the effect must rerun when they change. And an object created during render, used as a dependency, always counts as changed (as `a` differs from `b`), so the effect never stops rerunning.
+=== 3
+[vi]
+Ô mã đã là B, bấm "Lưu" lại ra A. Hàm `save` được tạo trong effect lúc mở trang, và effect chỉ phụ thuộc `[bus]`, mà `bus` không bao giờ đổi. Bộ nghe đó sẽ cầm `code = 'A'` mãi mãi (**stale closure**, hàm giữ giá trị cũ).
+
+Effect đọc `code` thì phải khai `code`: `[bus, code]`. Mỗi khi mã đổi, React gỡ bộ nghe cũ rồi gắn bộ mới đọc mã hiện tại. Hàm dọn đã viết đúng.
+
+[code]
+
+**Chạy tay:** mở: nghe với "A". Gõ "B": gỡ, gắn bộ nghe "B". Chưa bấm thì `saved` rỗng, "Chưa lưu". "Lưu": "B". Gõ "C" rồi "Lưu": "C".
+
+**Sửa nhầm:** `[bus, saved]`. Effect chỉ dựng lại sau mỗi lần lưu, nên cú bấm đầu vẫn lưu "A"; cần gõ hai mã khác nhau mới thấy nó luôn chậm một nhịp.
+
+Trong ví dụ này lưu thẳng trong `onClick` là đơn giản nhất, không cần sự kiện hay effect. Mẫu `EventTarget` mô phỏng nguồn bên ngoài (socket, thư viện), nơi bạn không có lựa chọn đó.
+[en]
+The box says B, "Lưu" records A. `save` was created inside an effect on load, and the effect depends only on `[bus]`, which never changes. That listener holds `code = 'A'` forever (a **stale closure**).
+
+An effect that reads `code` must declare `code`: `[bus, code]`. Whenever the code changes, React removes the old listener and adds one reading the current value. The cleanup is already correct.
+
+[code]
+
+**Trace it:** on load it listens with "A". Type "B": remove, add a listener holding "B". Before pressing, `saved` is empty, "Chưa lưu". "Lưu": "B". Type "C" and save: "C".
+
+**Wrong fix:** `[bus, saved]`. The effect rebuilds only after a save, so the first press still stores "A"; you need two different codes to see it lagging by one.
+
+In this small example saving directly in `onClick` is simplest, with no event or effect. The `EventTarget` stands in for an outside source (a socket, a library) where you do not have that choice.
+=== 4
+[vi]
+Chưa đổi phòng mà nhật ký đã đầy sáu chữ A. Mảng phụ thuộc là `[{room}]`: một object **mới** ở mỗi lần vẽ. Effect chạy, ghi lịch sử, state đổi, vẽ lại, object lại mới, chạy tiếp. Vòng lặp; chỉ giới hạn 6 của bài mới dừng nó.
+
+Phụ thuộc vào giá trị nguyên thuỷ mà effect thật sự cần: `[room]`. Object `options` vẫn có thể tạo, nhưng tạo **bên trong** effect.
+
+[code]
+
+**Chạy tay:** mở: ghi "A", vẽ lại, `room` không đổi, dừng. "Chuyển": ghi B, "A, B". Gõ ghi chú: vẽ lại nhưng `room` y nguyên, không ghi. "Chuyển" lần nữa: "A, B, A".
+
+**Sửa nhầm:** `[]`. Hết vòng lặp nhưng đổi phòng không còn được ghi. Sửa vòng lặp bằng cách bịt phụ thuộc chỉ đổi lỗi này lấy lỗi khác.
+
+Không có giới hạn 6 thì React sẽ báo "Maximum update depth exceeded" hoặc trang treo. Thấy lỗi đó, tìm effect có `setState` rồi soi mảng phụ thuộc: object, mảng, hàm tạo trong thân component là nghi phạm đầu tiên.
+[en]
+The room has not changed and the log already holds six As. The dependency array is `[{room}]`: a **new** object on every render. The effect runs, appends to history, state changes, re-render, a new object, run again. A loop, stopped only by the exercise's limit of 6.
+
+Depend on the primitive the effect actually needs: `[room]`. An `options` object may still be created, but **inside** the effect.
+
+[code]
+
+**Trace it:** on load it records "A", re-renders, `room` is unchanged, stop. "Chuyển": records B, "A, B". Typing a note re-renders but `room` is the same, nothing recorded. "Chuyển" again: "A, B, A".
+
+**Wrong fix:** `[]`. The loop is gone but room changes are no longer recorded. Silencing a loop by dropping dependencies trades one bug for another.
+
+Without the limit React would report "Maximum update depth exceeded" or the page would hang. On that error, find the effect that sets state and inspect its dependencies: objects, arrays and functions created in the component body are the first suspects.
+=== 5
+[vi]
+Hai tin liên tiếp mà chỉ đếm một. Bộ nghe được gắn khi `total` là 0 và chỉ gắn lại khi đổi nguồn, nên nó luôn tính `0 + 1`.
+
+Effect không cần **biết** tổng, nó chỉ cần cộng thêm. Dùng dạng hàm `setTotal(n => n + 1)`: React đưa giá trị mới nhất. Nhờ vậy `total` không phải phụ thuộc, bộ nghe không bị gỡ gắn sau mỗi tin.
+
+[code]
+
+**Chạy tay** nguồn A: "Tin A" hai lần: 0 → 1 → 2, "A · 2". "Tin B": không ai nghe sự kiện B, giữ nguyên. "Đổi nguồn": gỡ bộ nghe A, gắn B, tổng vẫn 2. "Tin B": "B · 3". "Tin A" lúc này bị bỏ qua.
+
+**Sửa nhầm:** `setTotal(1)`, khớp đúng ví dụ một tin rồi đứng mãi ở 1. Thêm `total` vào phụ thuộc thì cho kết quả đúng, nhưng đăng ký lại sau mỗi tin; với socket thật, khoảng hở đó có thể làm rơi tin.
+
+Hàm dọn ở đây giữ cho chỉ nguồn đang chọn được đếm. Thử bỏ nó đi: đổi nguồn vài lần rồi bấm một tin, số nhảy nhiều đơn vị.
+[en]
+Two messages in a row count as one. The listener was added when `total` was 0 and is re-added only when the feed changes, so it always computes `0 + 1`.
+
+The effect does not need to **know** the total; it only needs to add one. Use the function form `setTotal(n => n + 1)`: React supplies the latest value. So `total` need not be a dependency and the listener is not torn down after every message.
+
+[code]
+
+**Trace** feed A: "Tin A" twice: 0 → 1 → 2, "A · 2". "Tin B": nobody listens for B, unchanged. "Đổi nguồn": remove A's listener, add B's, total still 2. "Tin B": "B · 3". "Tin A" is now ignored.
+
+**Wrong fix:** `setTotal(1)`, matching the one-message example and then stuck at 1. Adding `total` to the dependencies gives right numbers but resubscribes after each message; with a real socket that gap can drop messages.
+
+The cleanup is what keeps only the chosen feed counted. Try removing it: switch feeds a few times, send one message, and the number jumps by several.

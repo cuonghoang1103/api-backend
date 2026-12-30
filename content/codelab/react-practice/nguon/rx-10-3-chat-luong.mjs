@@ -1,0 +1,33 @@
+import {create} from './_bo.mjs';
+
+export default create('10-3-chat-luong','4 6 20','M',[
+"Announce the number of available slots~Thông báo số giờ còn trống",
+"A keyboard user changes days. The page still announces the previous number of times.~Người dùng bàn phím đổi ngày. Trang vẫn báo số giờ của ngày trước.",
+"slots",
+[3,0],
+"slots ? 'Còn '+slots : 'Hết giờ'",
+"'Còn 3'",
+"'Còn '+slots",
+"Show the count or Hết giờ when no slots remain.~Hiện số giờ hoặc “Hết giờ” khi không còn chỗ.",
+"The visible count and the announcement should share the same source. Zero needs a clear phrase for the user.~Số hiển thị và lời thông báo nên dùng chung nguồn. Khi số bằng 0, khách cần câu rõ nghĩa.",
+"The generic count produces Còn 0 and fails the empty case.~Cách đếm chung cho “Còn 0” nên trượt ca rỗng.",
+"Use a persistent status region for changes announced without moving focus.~Bạn dùng vùng status cố định để báo thay đổi mà không chuyển tiêu điểm.",
+"Focus after an unavailable slot~Đọc tiêu điểm sau khi giờ đã hết",
+"Inspect which element survives the update. Removing the focused button can leave keyboard users without a useful next target.~Bạn xem phần tử nào còn sau cập nhật. Xóa nút đang giữ tiêu điểm có thể khiến người dùng bàn phím mất chỗ thao tác tiếp.",
+["const times=['9','11'];\ntimes.filter(t=>t!=='9')[0]","Which slot can receive focus next?~Giờ nào có thể nhận tiêu điểm tiếp?","11|9|0|undefined","The remaining slot is eleven. Moving focus there lets the user choose again immediately.~Giờ còn lại là 11. Chuyển tiêu điểm đến đó giúp khách chọn lại ngay."],
+["const times=[];\ntimes[0] ?? 'Ngày'","What is the fallback target?~Điểm đến dự phòng là gì?","Ngày|11|undefined|0","With no slots the day chooser provides a way to recover. The empty array has no first button.~Khi hết giờ, bộ chọn ngày giúp khách tiếp tục. Mảng rỗng không có nút đầu."],
+"e",
+"Restore keyboard focus after a rejected booking~Khôi phục tiêu điểm sau khi đặt lịch bị từ chối",
+"A booking rejection removes the selected button. A keyboard user must start tabbing from the top again.~Lượt đặt bị từ chối làm mất nút đã chọn. Khách dùng bàn phím phải nhấn Tab lại từ đầu.",
+["Focus the next time after removing a rejected slot.~Đưa tiêu điểm đến giờ tiếp theo sau khi bỏ giờ lỗi.","Focus the day chooser if no slot remains.~Đưa tiêu điểm tới bộ chọn ngày khi hết giờ."],
+["The patient rejects both available times in order.~Khách lần lượt thử hai giờ đều bị từ chối.","Focus moves to 11:00 and then to Ngày.~Tiêu điểm chuyển sang 11:00 rồi “Ngày”."],
+"Inspect the effect after the slot list changes. The next DOM node only exists after React commits the new list.~Bạn xem effect sau lúc danh sách đổi. Nút tiếp theo chỉ tồn tại sau khi React cập nhật danh sách vào DOM.",
+"The first render should leave focus alone. The first rejection removes 09:00 and leaves the button for 11:00.~Lượt đầu nên để nguyên tiêu điểm. Lần từ chối đầu bỏ 09:00 và giữ nút 11:00.",
+"React updates the refs during commit. The effect can then focus the new first button, or the day chooser if the list is empty.~React cập nhật ref khi commit. Effect có thể đưa tiêu điểm tới nút đầu mới hoặc bộ chọn ngày nếu danh sách rỗng.",
+"Guard the focus change using the rejection count. This avoids stealing focus on the initial page load.~Bạn dùng số lần từ chối để giới hạn việc đổi tiêu điểm. Nhờ vậy trang đầu không tự lấy tiêu điểm.",
+"Always focusing the day chooser fails the first rejection. Always reading the first ref fails the empty case.~Luôn chọn ngày trượt lần từ chối đầu. Luôn đọc ref đầu trượt khi hết giờ.",
+"If an error opens a modal, move focus into the modal and restore it when the modal closes.~Nếu lỗi mở hộp thoại, bạn chuyển tiêu điểm vào đó rồi trả lại khi hộp đóng.",
+"import React from 'react';\nexport default function App(){\n  const [times,set]=React.useState(['09:00','11:00']);\n  const day=React.useRef(null);\n  const first=React.useRef(null);\n  React.useEffect(()=>{\n    if(times.length<2) (first.current ?? day.current).focus();\n  },[times]);\n  return <main>\n    <button ref={day}>Ngày</button>\n    {times.map((time,i)=><button key={time} ref={i===0?first:null}\n      onClick={()=>set(old=>old.filter(t=>t!==time))}>{time}</button>)}\n    <p role=\"status\">{times.length<2?'Giờ đã hết':''}</p>\n  </main>;\n}",
+"test('focus after rejection',async()=>{\n  render(<App />);\n  const u=user();\n  expect(document.activeElement).toBe(document.body);\n  await u.click(button('09:00'));\n  expect(document.activeElement).toBe(button('11:00'));\n  await u.keyboard('{Enter}');\n  expect(document.activeElement).toBe(button('Ngày'));\n});",
+["(first.current ?? day.current).focus()","void 0","day.current.focus()"]
+]);

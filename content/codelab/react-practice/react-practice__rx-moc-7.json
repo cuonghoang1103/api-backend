@@ -1,0 +1,118 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-7",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-7"
+  },
+  "exercises": [
+    {
+      "title": "Admin console with role checks and return links",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 55,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Admin console with role checks and return links</b> · Local lab</p><h4>Situation</h4>\n<p>The warehouse team shares links to the approval queue. Guests need to sign in first, and viewers must never see approval controls. The team also needs a safe way to switch accounts on a shared terminal.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/accounts.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/components/Access.jsx</code> Renders the controls and messages.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li><b>Stage 1</b> · Route guests to login and remember the original path. Return there after either sample account signs in.</li><li><b>Stage 2</b> · Allow both roles to view inventory. Restrict approvals to the manager even on direct links.</li><li><b>Stage 3</b> · Clear the session on logout. Check that a second account cannot inherit the first user’s controls.</li><li><b>Stage 4</b> · Keep the missing page outside the protected area and pass the route tests.</li></ol>\n<h4>Example action and result</h4>\n<p>A guest opens /approve and chooses Nhân viên. The screen shows Từ chối and offers Kho. A manager instead sees Duyệt.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Bảng quản trị có đăng nhập, phân quyền và quay lại đúng trang</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Nhóm kho chia sẻ liên kết đến hàng chờ duyệt. Khách phải đăng nhập trước, người chỉ xem không được thấy nút duyệt. Nhóm còn cần đổi tài khoản an toàn trên máy dùng chung.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/accounts.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/components/Access.jsx</code> Hiện nút bấm và thông báo.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li><b>Chặng 1</b> · Chuyển khách tới trang đăng nhập và nhớ đường dẫn gốc. Sau khi đăng nhập bằng một trong hai tài khoản mẫu, quay lại đúng trang.</li><li><b>Chặng 2</b> · Cho cả hai vai trò xem tồn kho. Chỉ quản lý được mở trang duyệt, kể cả khi dùng liên kết trực tiếp.</li><li><b>Chặng 3</b> · Xóa phiên khi đăng xuất. Kiểm tra tài khoản thứ hai không thừa hưởng nút của người trước.</li><li><b>Chặng 4</b> · Giữ trang báo thiếu ngoài vùng bảo vệ và chạy đạt bộ kiểm route.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách mở /approve rồi chọn “Nhân viên”. Trang hiện “Từ chối” và liên kết “Kho”. Quản lý thấy nút “Duyệt”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "A guest opens /approve and chooses Nhân viên.|||Khách mở /approve rồi chọn “Nhân viên”.",
+      "outputSpec": "The screen shows Từ chối and offers Kho. A manager instead sees Duyệt.|||Trang hiện “Từ chối” và liên kết “Kho”. Quản lý thấy nút “Duyệt”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "A guest opens /approve and chooses Nhân viên.|||Khách mở /approve rồi chọn “Nhân viên”.",
+          "output": "The screen shows Từ chối and offers Kho. A manager instead sees Duyệt.|||Trang hiện “Từ chối” và liên kết “Kho”. Quản lý thấy nút “Duyệt”.",
+          "explanation": "Choosing viewer makes Gate render the shell. The nested guard then rejects /approve. A manager reaches the same guard with a different role and gets the approval button.|||Chọn viewer khiến Gate hiện khung chung. Cổng con từ chối /approve. Quản lý đi qua cùng cổng với vai trò khác và nhận nút duyệt."
+        }
+      ],
+      "hintsJson": [
+        "Read Gate before the menu. Hiding a link cannot prevent a direct visit, so the route itself must decide whether to render its child.|||Bạn xem Gate trước menu. Ẩn liên kết vẫn cho phép mở trực tiếp, nên chính route phải quyết định có render trang con không.",
+        "On the first render account is null. The gate redirects to /login with the requested pathname. Login can read that state before it changes the session.|||Lần render đầu account là null. Cổng chuyển sang /login kèm đường dẫn khách yêu cầu. Login đọc được giá trị đó trước khi đổi phiên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter,Routes,Route,Link} from 'react-router';\nimport {Gate,Manager,Login} from './components/Access.jsx';\n\nexport default function App({path='/approve'}){\n  const [account,set]=React.useState(null);\n  return <MemoryRouter initialEntries={[path]}>\n    <Routes>\n      <Route path=\"/login\" element={<Login signIn={set} />} />\n      <Route element={<Gate account={account} exit={()=>set(null)} />}>\n        <Route path=\"/stock\" element={<h1>Tồn kho</h1>} />\n        <Route element={<Manager account={account} />}>\n          <Route path=\"/approve\" element={<button>Duyệt</button>} />\n        </Route>\n      </Route>\n      <Route path=\"*\" element={<Link to=\"/stock\">Không tìm thấy</Link>} />\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/lib/accounts.js",
+          "language": "javascript",
+          "code": "export const users=[\n  {role:'viewer',name:'Nhân viên'},\n  {role:'manager',name:'Quản lý'}\n];\nexport function canApprove(account){\n  return account?.role === 'manager';\n}\n"
+        },
+        {
+          "name": "src/components/Access.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Navigate,Outlet,Link,useNavigate,useLocation} from 'react-router';\nimport {users,canApprove} from '../lib/accounts.js';\n\nexport function Gate({account,exit}){\n  const here=useLocation();\n  if(!account) return <Navigate to=\"/login\" state=\"/stock\" replace />;\n  return <main>\n    <nav>\n      <Link to=\"/stock\">Kho</Link>\n      {canApprove(account) && <Link to=\"/approve\">Hàng chờ</Link>}\n      <button onClick={exit}>Đăng xuất</button>\n    </nav>\n    <Outlet />\n  </main>;\n}\n\nexport function Manager({account}){\n  return account ? <Outlet /> : <p role=\"alert\">Từ chối</p>;\n}\n\nexport function Login({signIn}){\n  const navigate=useNavigate();\n  const target=useLocation().state ?? '/stock';\n  function choose(account){\n    signIn(account);\n    navigate(target,{replace:true});\n  }\n  return <section>\n    <h1>Đăng nhập</h1>\n    {users.map(u=><button key={u.role} onClick={()=>choose(u)}>{u.name}</button>)}\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('switch roles on the same terminal',async()=>{\n  render(<App />);\n  const u=user();\n  await u.click(await screen.findByRole('button',{name:'Quản lý'}));\n  expect(button('Duyệt')).toBeTruthy();\n  await u.click(button('Đăng xuất'));\n  await u.click(await screen.findByRole('button',{name:'Nhân viên'}));\n  expect(screen.getByRole('alert').textContent).toBe('Từ chối');\n  expect(screen.queryByRole('button',{name:'Duyệt'})).toBeNull();\n  await u.click(screen.getByRole('link',{name:'Kho'}));\n  expect(screen.getByText('Tồn kho')).toBeTruthy();\n});\ntest('direct inventory link',async()=>{\n  render(<App path=\"/stock\" />);\n  await user().click(await screen.findByRole('button',{name:'Quản lý'}));\n  expect(screen.getByText('Tồn kho')).toBeTruthy();\n});\ntest('unknown page',()=>{\n  render(<App path=\"/old\" />);\n  expect(screen.getByText('Không tìm thấy')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\",\n    \"react-router\": \"8.4.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {MemoryRouter,Routes,Route,Link} from 'react-router';\nimport {Gate,Manager,Login} from './components/Access.jsx';\n\nexport default function App({path='/approve'}){\n  const [account,set]=React.useState(null);\n  return <MemoryRouter initialEntries={[path]}>\n    <Routes>\n      <Route path=\"/login\" element={<Login signIn={set} />} />\n      <Route element={<Gate account={account} exit={()=>set(null)} />}>\n        <Route path=\"/stock\" element={<h1>Tồn kho</h1>} />\n        <Route element={<Manager account={account} />}>\n          <Route path=\"/approve\" element={<button>Duyệt</button>} />\n        </Route>\n      </Route>\n      <Route path=\"*\" element={<Link to=\"/stock\">Không tìm thấy</Link>} />\n    </Routes>\n  </MemoryRouter>;\n}\n"
+        },
+        {
+          "name": "src/lib/accounts.js",
+          "language": "javascript",
+          "code": "export const users=[\n  {role:'viewer',name:'Nhân viên'},\n  {role:'manager',name:'Quản lý'}\n];\nexport function canApprove(account){\n  return account?.role === 'manager';\n}\n"
+        },
+        {
+          "name": "src/components/Access.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {Navigate,Outlet,Link,useNavigate,useLocation} from 'react-router';\nimport {users,canApprove} from '../lib/accounts.js';\n\nexport function Gate({account,exit}){\n  const here=useLocation();\n  if(!account) return <Navigate to=\"/login\" state={here.pathname} replace />;\n  return <main>\n    <nav>\n      <Link to=\"/stock\">Kho</Link>\n      {canApprove(account) && <Link to=\"/approve\">Hàng chờ</Link>}\n      <button onClick={exit}>Đăng xuất</button>\n    </nav>\n    <Outlet />\n  </main>;\n}\n\nexport function Manager({account}){\n  return canApprove(account) ? <Outlet /> : <p role=\"alert\">Từ chối</p>;\n}\n\nexport function Login({signIn}){\n  const navigate=useNavigate();\n  const target=useLocation().state ?? '/stock';\n  function choose(account){\n    signIn(account);\n    navigate(target,{replace:true});\n  }\n  return <section>\n    <h1>Đăng nhập</h1>\n    {users.map(u=><button key={u.role} onClick={()=>choose(u)}>{u.name}</button>)}\n  </section>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('switch roles on the same terminal',async()=>{\n  render(<App />);\n  const u=user();\n  await u.click(await screen.findByRole('button',{name:'Quản lý'}));\n  expect(button('Duyệt')).toBeTruthy();\n  await u.click(button('Đăng xuất'));\n  await u.click(await screen.findByRole('button',{name:'Nhân viên'}));\n  expect(screen.getByRole('alert').textContent).toBe('Từ chối');\n  expect(screen.queryByRole('button',{name:'Duyệt'})).toBeNull();\n  await u.click(screen.getByRole('link',{name:'Kho'}));\n  expect(screen.getByText('Tồn kho')).toBeTruthy();\n});\ntest('direct inventory link',async()=>{\n  render(<App path=\"/stock\" />);\n  await user().click(await screen.findByRole('button',{name:'Quản lý'}));\n  expect(screen.getByText('Tồn kho')).toBeTruthy();\n});\ntest('unknown page',()=>{\n  render(<App path=\"/old\" />);\n  expect(screen.getByText('Không tìm thấy')).toBeTruthy();\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>There are two separate questions: <b>are you signed in</b> (<code>Gate</code>) and <b>are you allowed</b> (<code>Manager</code>). The starter gets a small thing wrong in each.</p><p><code>Gate</code> stores the fixed string <code>\"/stock\"</code> as destination. It must store where the visitor was actually going, <code>here.pathname</code>; <code>Login</code> reads it back and calls <code>navigate(target, {replace:true})</code>. <code>Manager</code> only checks that an account exists, so staff see the approve button: ask <code>canApprove(account)</code>.</p><pre><code>return canApprove(account) ? &lt;Outlet /&gt; : &lt;p role=\"alert\"&gt;Từ chối&lt;/p&gt;;</code></pre><pre><code>import React from 'react';\nimport {Navigate,Outlet,Link,useNavigate,useLocation} from 'react-router';\nimport {users,canApprove} from '../lib/accounts.js';\n\nexport function Gate({account,exit}){\n  const here=useLocation();\n  if(!account) return &lt;Navigate to=\"/login\" state={here.pathname} replace /&gt;;\n  return &lt;main&gt;\n    &lt;nav&gt;\n      &lt;Link to=\"/stock\"&gt;Kho&lt;/Link&gt;\n      {canApprove(account) &amp;&amp; &lt;Link to=\"/approve\"&gt;Hàng chờ&lt;/Link&gt;}\n      &lt;button onClick={exit}&gt;Đăng xuất&lt;/button&gt;\n    &lt;/nav&gt;\n    &lt;Outlet /&gt;\n  &lt;/main&gt;;\n}\n\nexport function Manager({account}){\n  return canApprove(account) ? &lt;Outlet /&gt; : &lt;p role=\"alert\"&gt;Từ chối&lt;/p&gt;;\n}\n\nexport function Login({signIn}){\n  const navigate=useNavigate();\n  const target=useLocation().state ?? '/stock';\n  function choose(account){\n    signIn(account);\n    navigate(target,{replace:true});\n  }\n  return &lt;section&gt;\n    &lt;h1&gt;Đăng nhập&lt;/h1&gt;\n    {users.map(u=&gt;&lt;button key={u.role} onClick={()=&gt;choose(u)}&gt;{u.name}&lt;/button&gt;)}\n  &lt;/section&gt;;\n}</code></pre><p><b>Trace it:</b> open <code>/approve</code> → <code>/login</code> carrying \"/approve\". \"Quản lý\": back to the page, with \"Duyệt\". \"Đăng xuất\": <code>account</code> null, <code>Gate</code> sends you to login, again carrying \"/approve\". \"Nhân viên\": \"Từ chối\", with the \"Kho\" link.</p><p><b>Common mistake:</b> hardcoding <code>\"/approve\"</code>: the manager case works, but anyone opening <code>/stock</code> is taken to approvals. Test both direct links.</p><p>Signing out here needs only <code>set(null)</code> because the session is state. A real shared machine must also drop tokens and cached data (say <code>queryClient.clear()</code>), and the server must refuse non-managers.</p>",
+      "solutionExplanationHtmlVi": "<p>Có hai câu hỏi tách biệt: <b>đã đăng nhập chưa</b> (<code>Gate</code>) và <b>có quyền không</b> (<code>Manager</code>). Mã đầu làm sai cả hai chỗ nhỏ.</p><p><code>Gate</code> cất đích là chuỗi cứng <code>\"/stock\"</code>. Phải cất nơi khách thật sự định tới, <code>here.pathname</code>; <code>Login</code> đọc lại và <code>navigate(target, {replace:true})</code>. <code>Manager</code> chỉ kiểm có tài khoản, nên nhân viên cũng thấy nút duyệt: hỏi <code>canApprove(account)</code>.</p><pre><code>return canApprove(account) ? &lt;Outlet /&gt; : &lt;p role=\"alert\"&gt;Từ chối&lt;/p&gt;;</code></pre><pre><code>import React from 'react';\nimport {Navigate,Outlet,Link,useNavigate,useLocation} from 'react-router';\nimport {users,canApprove} from '../lib/accounts.js';\n\nexport function Gate({account,exit}){\n  const here=useLocation();\n  if(!account) return &lt;Navigate to=\"/login\" state={here.pathname} replace /&gt;;\n  return &lt;main&gt;\n    &lt;nav&gt;\n      &lt;Link to=\"/stock\"&gt;Kho&lt;/Link&gt;\n      {canApprove(account) &amp;&amp; &lt;Link to=\"/approve\"&gt;Hàng chờ&lt;/Link&gt;}\n      &lt;button onClick={exit}&gt;Đăng xuất&lt;/button&gt;\n    &lt;/nav&gt;\n    &lt;Outlet /&gt;\n  &lt;/main&gt;;\n}\n\nexport function Manager({account}){\n  return canApprove(account) ? &lt;Outlet /&gt; : &lt;p role=\"alert\"&gt;Từ chối&lt;/p&gt;;\n}\n\nexport function Login({signIn}){\n  const navigate=useNavigate();\n  const target=useLocation().state ?? '/stock';\n  function choose(account){\n    signIn(account);\n    navigate(target,{replace:true});\n  }\n  return &lt;section&gt;\n    &lt;h1&gt;Đăng nhập&lt;/h1&gt;\n    {users.map(u=&gt;&lt;button key={u.role} onClick={()=&gt;choose(u)}&gt;{u.name}&lt;/button&gt;)}\n  &lt;/section&gt;;\n}</code></pre><p><b>Chạy tay:</b> mở <code>/approve</code> → <code>/login</code> mang \"/approve\". \"Quản lý\": về đúng trang, có \"Duyệt\". \"Đăng xuất\": <code>account</code> null, <code>Gate</code> đẩy sang login, lại mang \"/approve\". \"Nhân viên\": \"Từ chối\", vẫn có liên kết \"Kho\".</p><p><b>Lỗi hay mắc:</b> cất đích cứng <code>\"/approve\"</code>: ca của quản lý đúng, ai mở <code>/stock</code> lại bị đưa sang trang duyệt. Thử cả hai liên kết trực tiếp.</p><p>Đăng xuất ở đây chỉ cần <code>set(null)</code> vì phiên là state. Máy dùng chung trong đời thực còn phải xoá token, bộ đệm dữ liệu (ví dụ <code>queryClient.clear()</code>), và để máy chủ từ chối người không phải quản lý.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Checking only the menu fails the direct URL test. Storing the previous role separately also fails when the operator switches accounts.|||Chỉ kiểm menu trượt ca mở URL trực tiếp. Lưu thêm vai trò cũ cũng trượt khi nhân viên đổi tài khoản."
+        },
+        {
+          "loi": "Logout clears the single account in App. Gate runs again and removes the protected subtree. A new login starts with a fresh role.|||Đăng xuất xóa tài khoản duy nhất trong App. Gate chạy lại và gỡ cây được bảo vệ. Lượt đăng nhập mới bắt đầu với vai trò mới."
+        }
+      ]
+    }
+  ]
+}

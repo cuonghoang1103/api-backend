@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Đã xoá trắng bản nháp, mở lại thì chữ "Mẫu" quay về. Hai tình huống khác nhau đang bị coi như một: **chưa từng lưu** và **đã lưu chuỗi rỗng**. `localStorage.getItem` phân biệt được: chưa có khoá trả `null`, đã lưu rỗng trả `''`.
+
+`??` chỉ thay khi vế trái là `null` hoặc `undefined`, đúng ý "chưa tồn tại". Hàm truyền vào `useState` chỉ chạy ở lần dựng đầu nên không đọc kho ở mỗi lần vẽ.
+
+[code]
+
+**Chạy tay:** kho trống: `null ?? 'Mẫu'` là "Mẫu". Kho có `''`: giữ `''`, ô trống, gõ tiếp được. Kho có "Tin": hiện "Tin".
+
+**Sửa nhầm:** `getItem('draft') || 'Mẫu'`. `''` là falsy nên chữ mẫu lại nhảy vào, đúng lỗi ban đầu. Chỉ dữ liệu là chuỗi rỗng mới làm lộ.
+
+Đặt tên hook bắt đầu bằng `use` để công cụ kiểm luật hook nhận ra. Hook ở bài này mới **đọc**; muốn chữ gõ còn lại sau khi tải trang thì cần thêm effect ghi, như bài tiếp theo trong mục.
+[en]
+You cleared the draft, reopened, and "Mẫu" came back. Two different situations are treated as one: **never saved** and **saved as empty**. `localStorage.getItem` tells them apart: a missing key returns `null`, a saved empty string returns `''`.
+
+`??` substitutes only when the left side is `null` or `undefined`, which is what "does not exist" means. The function passed to `useState` runs only on the first mount, so storage is not read on every render.
+
+[code]
+
+**Trace it:** empty storage: `null ?? 'Mẫu'` is "Mẫu". Storage holds `''`: kept, empty box, still editable. Storage holds "Tin": shows "Tin".
+
+**Wrong fix:** `getItem('draft') || 'Mẫu'`. `''` is falsy, so the sample text jumps back, the original bug. Only an empty-string record reveals it.
+
+Name hooks with a `use` prefix so the hook lint rules recognise them. This hook only **reads**; to keep typed text across reloads it also needs a writing effect, as in a later exercise of this lesson.
+=== 2
+[vi]
+Câu 1: `saved` là `''`. `'' ?? 'A'` giữ `''`, vì `??` chỉ thay `null`/`undefined`. `'' || 'A'` cho `'A'`, vì `||` thay mọi giá trị falsy. Mảng `['', 'A']`, rồi `map` đổi chuỗi rỗng thành chữ `empty` để nhìn thấy được. Kết quả `empty, A`.
+
+- "A, A" coi hai toán tử như nhau.
+- "null, A": không có `null` nào ở đây.
+- "empty, empty" nghĩ `||` cũng giữ chuỗi rỗng.
+
+Câu 2: mỗi vòng gán `pending` một hàm mới, hàm cũ bị thay trước khi kịp chạy. Gọi `pending()` chỉ chạy hàm cuối, và `term` của vòng đó là `moc`. Vì `const term` là biến riêng cho từng vòng nên không có chuyện lẫn.
+
+Đó là ý tưởng của **debounce** (trì hoãn): mỗi phím huỷ lịch cũ, đặt lịch mới, chỉ từ khoá sau cùng được gửi đi. Trong hook, việc "huỷ lịch cũ" là hàm dọn của effect.
+[en]
+Question 1: `saved` is `''`. `'' ?? 'A'` keeps `''` because `??` replaces only `null`/`undefined`. `'' || 'A'` gives `'A'` because `||` replaces any falsy value. The array is `['', 'A']`, and `map` turns the empty string into the word `empty` so you can see it. Result `empty, A`.
+
+- "A, A" treats the operators as equal.
+- "null, A": there is no `null` here.
+- "empty, empty" thinks `||` also keeps empty strings.
+
+Question 2: each loop turn assigns a new function to `pending`, replacing the old one before it runs. `pending()` runs only the last, whose `term` is `moc`. `const term` is a separate variable per turn, so nothing gets mixed.
+
+This is the idea of **debouncing**: each keystroke cancels the old schedule and sets a new one, so only the final term is sent. In a hook, "cancel the old schedule" is the effect's cleanup.
+=== 3
+[vi]
+Gõ tiêu đề và nội dung, tải lại thì một ô mất chữ. `useDraft(key)` nhận khoá và đọc đúng khoá đó, nhưng effect lại **ghi** vào khoá cố định `'draft'`. Đọc một nơi, ghi một nơi khác.
+
+Ghi cũng phải dùng `key`. Mỗi lần gọi `useDraft` có state riêng: hook dùng chung **logic**, không dùng chung dữ liệu. Dữ liệu trong `localStorage` tách được là nhờ hai khoá khác nhau.
+
+[code]
+
+**Chạy tay:** gõ "Tin" vào tiêu đề: ghi `title = 'Tin'`. Gõ "Mới" vào nội dung: ghi `body = 'Mới'`. Tải lại: mỗi hook đọc khoá của mình, hai ô giữ đúng.
+
+**Sửa nhầm:** ghi cố định `'title'`. Tiêu đề trông ổn, nhưng ô nội dung cũng ghi vào `title` và đè mất. Chỉ thử một ô thì không thấy; phải gõ cả hai rồi tải lại.
+
+`[key, value]` trong phụ thuộc là đủ: effect đọc đúng hai thứ đó. Ngoài đời nên đặt khoá có tiền tố theo tài liệu (`draft:42:title`) để hai bài viết không ghi đè nhau.
+[en]
+Type a title and a body, reload, and one box is empty. `useDraft(key)` receives a key and reads it, but the effect **writes** to the fixed key `'draft'`. Read in one place, written in another.
+
+Writing must use `key` too. Each `useDraft` call has its own state: a hook shares **logic**, not data. In `localStorage` the data stays apart thanks to two different keys.
+
+[code]
+
+**Trace it:** type "Tin" in the title: writes `title = 'Tin'`. Type "Mới" in the body: writes `body = 'Mới'`. Reload: each hook reads its own key and both boxes are restored.
+
+**Wrong fix:** writing to the fixed `'title'`. The title looks fine while the body also writes to `title` and overwrites it. Testing one box shows nothing; type in both and reload.
+
+`[key, value]` is the complete dependency list, since the effect reads exactly those. In real apps prefix keys by document (`draft:42:title`) so two articles cannot overwrite each other.
+=== 4
+[vi]
+Đóng xem trước mà tab vẫn ghi "Xem trước". `useTitle` đặt tiêu đề khi `Preview` xuất hiện, nhưng khi `Preview` biến mất không ai trả lại.
+
+Effect đổi thứ gì ở ngoài thì hàm dọn trả nó về như trước. Nhớ tiêu đề cũ **trước khi** ghi đè, rồi khôi phục trong hàm dọn. `previous` nằm trong closure của lần chạy đó, nên mỗi lần dọn biết đúng giá trị của mình.
+
+[code]
+
+**Chạy tay:** tiêu đề đang rỗng. Mở xem trước: `previous = ''`, tab "Xem trước". Đóng: `Preview` bị gỡ, hàm dọn chạy, tab về `''`. "Đọc tab" hiện "Trống".
+
+**Sửa nhầm:** `return () => { document.title = value; }`, "trả về" đúng giá trị mình vừa đặt. Không có gì khôi phục. Phải mở, **đóng**, rồi đọc mới lộ.
+
+Hook tự viết gói được cả cặp đặt và dọn, nên nơi dùng chỉ cần một dòng và không thể quên nửa sau. Nếu hai component cùng dùng `useTitle` và đóng không theo thứ tự ngược, tiêu đề khôi phục có thể sai; khi đó nên để một nơi duy nhất quyết định tiêu đề.
+[en]
+The preview is closed, yet the tab still says "Xem trước". `useTitle` sets the title when `Preview` appears, and nothing gives it back when `Preview` goes.
+
+An effect that changes something outside restores it in its cleanup. Remember the old title **before** overwriting, then put it back. `previous` lives in that run's closure, so each cleanup knows its own value.
+
+[code]
+
+**Trace it:** the title is empty. Open the preview: `previous = ''`, tab "Xem trước". Close: `Preview` unmounts, cleanup runs, tab back to `''`. "Đọc tab" shows "Trống".
+
+**Wrong fix:** `return () => { document.title = value; }`, "restoring" the value you just set. Nothing is undone. You must open, **close**, then read.
+
+A custom hook packages setup and cleanup together, so callers write one line and cannot forget the second half. If two components used `useTitle` and closed out of reverse order, the restored title could be wrong; then let a single place own the title.
+=== 5
+[vi]
+Gõ "A" rồi "An", cả hai lịch đều còn trong đồng hồ. Effect đặt lịch nhưng không huỷ lịch cũ khi `term` đổi.
+
+Trả về hàm dọn huỷ **đúng** lịch vừa tạo: giữ `id` mà `schedule` trả về, gọi `clock.cancel(id)`. Trước khi chạy effect cho từ mới, React dọn lần trước, nên trong đồng hồ chỉ còn lịch mới nhất.
+
+[code]
+
+**Chạy tay:** mở: lịch cho `''`. Gõ "A": huỷ lịch `''`, đặt "A". Gõ "An": huỷ "A", đặt "An". "Chạy": đặt `result = 'An'`, hiện "An".
+
+**Sửa nhầm:** `clock.cancel(id + 1)`. Huỷ một mã không tồn tại, không lỗi, lịch cũ còn nguyên. Vì lịch chạy theo thứ tự, kết quả cuối vẫn có thể đúng, nên bài đếm cả số lịch đang chờ.
+
+Một điều nên biết về dòng "Chờ N": `clock.count()` được đọc **trong lúc vẽ**, trước khi effect của lần vẽ đó chạy, và đồng hồ không phải state nên đổi nó không tự vẽ lại. Số trên màn hình vì thế chậm một nhịp (lúc mới mở ghi 0). Cần số luôn đúng thì phải đưa nó vào state.
+[en]
+Type "A" then "An" and both jobs are still in the clock. The effect schedules but never cancels the previous job when `term` changes.
+
+Return a cleanup that cancels **exactly** the job just created: keep the `id` from `schedule` and call `clock.cancel(id)`. Before running the effect for a new term React cleans up the previous one, so only the latest job remains.
+
+[code]
+
+**Trace it:** on load a job for `''`. Type "A": cancel `''`, schedule "A". Type "An": cancel "A", schedule "An". "Chạy" sets `result = 'An'`, shown.
+
+**Wrong fix:** `clock.cancel(id + 1)`. It cancels an id that does not exist, raises nothing, and old jobs remain. Since jobs run in order the final result can still look right, which is why the exercise also counts pending jobs.
+
+Worth knowing about the "Chờ N" line: `clock.count()` is read **during render**, before that render's effect runs, and the clock is not state, so changing it does not re-render. The number on screen therefore lags one step (it says 0 on load). An always-accurate count would need to live in state.

@@ -111,7 +111,7 @@ export default {
             'Giáo trình chia Socket.IO thành bốn tầng: dây, engine.io, socket.io, mã của bạn. Tầng nào sở hữu <b>room</b>, và tầng nào sở hữu <b>nhịp tim</b>?',
           ),
           options: [
-            B('Rooms belong to socket.io (layer 3); the heartbeat belongs to engine.io (layer 2)', 'Room thuộc socket.io (tầng 3); nhịp tim thuộc engine.io (tầng 2)'),
+            B('Rooms belong to socket.io; the heartbeat belongs to engine.io', 'Room thuộc socket.io; nhịp tim thuộc engine.io'),
             B('Both belong to engine.io — it manages the whole connection', 'Cả hai thuộc engine.io — nó quản lý toàn bộ connection'),
             B('Rooms belong to engine.io; the heartbeat is something you write at layer 4', 'Room thuộc engine.io; nhịp tim là thứ bạn tự viết ở tầng 4'),
             B('Both belong to socket.io — engine.io only picks the transport', 'Cả hai thuộc socket.io — engine.io chỉ chọn transport'),
@@ -544,14 +544,14 @@ export default {
           ),
           options: [
             B('<code>hash</code> only works on <code>$remote_addr</code>; cookies need the commercial <code>sticky</code> directive', '<code>hash</code> chỉ chạy với <code>$remote_addr</code>; cookie cần chỉ thị <code>sticky</code> bản thương mại'),
-            B('The <code>io</code> cookie is off by default in v4, so the variable is empty and every request hashes the same', 'Cookie <code>io</code> mặc định TẮT ở v4, nên biến đó rỗng và mọi request băm ra cùng một giá trị'),
+            B('The <code>io</code> cookie is off by default in v4, so the key is empty and nginx falls back to round-robin', 'Cookie <code>io</code> mặc định TẮT ở v4, nên khoá băm rỗng và nginx quay về chia luân phiên'),
             B('nginx cannot read cookies on a WebSocket upgrade request', 'nginx không đọc được cookie trên một request nâng cấp WebSocket'),
             B('The cookie is set by the client library, so it only exists after the first successful poll', 'Cookie do thư viện client đặt, nên nó chỉ tồn tại sau lượt poll thành công đầu tiên'),
           ],
           correct: 1,
           explanation: EX(
-            'The <code>io</code> cookie is issued by the engine.io SERVER, and since v3 the <code>cookie</code> option defaults to <code>false</code> — no cookie is sent at all. So <code>$cookie_io</code> is the empty string, the hash is constant, and every client piles onto one upstream, which looks like "sticky is working" right up until that worker is the only one with any load. Either turn the cookie back on server-side or hash on something that actually exists.',
-            'Cookie <code>io</code> do SERVER engine.io phát, và từ v3 thì tuỳ chọn <code>cookie</code> mặc định là <code>false</code> — không có cookie nào được gửi cả. Nên <code>$cookie_io</code> là chuỗi rỗng, giá trị băm là hằng số, và mọi client dồn hết vào một upstream, nhìn thì giống "sticky đang chạy" cho tới khi phát hiện đúng worker đó gánh toàn bộ tải. Hoặc bật lại cookie ở phía server, hoặc băm theo một thứ thực sự tồn tại.',
+            'The <code>io</code> cookie is issued by the engine.io SERVER, and since v3 the <code>cookie</code> option defaults to <code>false</code> — no cookie is sent at all. So <code>$cookie_io</code> is empty, and the nginx hash module hands a request with an empty key to plain round-robin: exactly the behaviour the team started with. Turning the cookie on does not save it either, because the handshake request still has no cookie, so it lands on one worker while the next request, hashed by the new cookie, lands on another. Measured with 20 polling clients: 7 connected with this config, 20 with <code>ip_hash</code>.',
+            'Cookie <code>io</code> do SERVER engine.io phát, và từ v3 thì tuỳ chọn <code>cookie</code> mặc định là <code>false</code> — không có cookie nào được gửi cả. Nên <code>$cookie_io</code> rỗng, và module băm của nginx giao request có khoá rỗng cho kiểu chia luân phiên thường: đúng y tình trạng ban đầu của nhóm. Bật cookie lên cũng không cứu được, vì request bắt tay vẫn chưa có cookie nên rơi vào một worker, còn request sau băm theo cookie mới lại rơi vào worker khác. Đo với 20 client polling: cấu hình này 7 cái nối được, <code>ip_hash</code> thì cả 20.',
           ),
         }),
 
@@ -587,14 +587,14 @@ export default {
           ),
           options: [
             B('The chained form is an intersection (B only); the array form is a union (A, B, C)', 'Dạng nối chuỗi là giao (chỉ B); dạng mảng là hợp (A, B, C)'),
-            B('They do not differ: both are a union and reach A, B and C, and B gets exactly one packet', 'Chúng không khác nhau: cả hai đều là hợp, tới A, B và C, và B nhận đúng một gói'),
+            B('They do not differ: both are a union, so A, B and C get one packet each', 'Chúng không khác nhau: đều là hợp, A, B và C mỗi bên một gói'),
             B('They do not differ: both are an intersection and reach only B', 'Chúng không khác nhau: cả hai đều là giao và chỉ tới B'),
             B('The chained form reaches A, B and C but delivers TWO packets to B', 'Dạng nối chuỗi tới A, B và C nhưng giao HAI gói cho B'),
           ],
           correct: 1,
           explanation: EX(
-            'Measured with three real clients counting what arrived: both lines reached A, B and C, and B received exactly one copy — chaining <code>.to()</code> ADDS a room to the target set and the adapter deduplicates by socket id. This contradicts the course, which calls the chained form an intersection in chapter 3.1 and repeats it in the chapter 11 summary. If you actually want "in r1 AND in r2", express it as <code>io.to("r1").except(…)</code> over a set you computed yourself, or check <code>socket.rooms</code> in the handler.',
-            'Đo bằng ba client thật cùng đếm thứ đã tới: cả hai dòng đều tới A, B và C, và B nhận đúng một bản — nối thêm <code>.to()</code> là THÊM một room vào tập đích và adapter khử trùng theo id socket. Điều này trái với giáo trình, vốn gọi dạng nối chuỗi là phép giao ở bài 3.1 và nhắc lại trong phần tổng kết chương 11. Nếu bạn thật sự muốn "ở r1 VÀ ở r2" thì hãy diễn đạt bằng <code>io.to("r1").except(…)</code> trên một tập bạn tự tính, hoặc kiểm <code>socket.rooms</code> ngay trong handler.',
+            'Measured with three real clients counting what arrived: both lines reached A, B and C, and B received exactly one copy — chaining <code>.to()</code> ADDS a room to the target set and the adapter deduplicates by socket id. There is no intersection operator. If you actually want "in r1 AND in r2", take <code>await io.in("r1").fetchSockets()</code> and keep the ones whose <code>rooms</code> also has <code>r2</code>.',
+            'Đo bằng ba client thật cùng đếm thứ đã tới: cả hai dòng đều tới A, B và C, và B nhận đúng một bản — nối thêm <code>.to()</code> là THÊM một room vào tập đích và adapter khử trùng theo id socket. Không có toán tử nào cho phép giao. Nếu bạn thật sự muốn "ở r1 VÀ ở r2" thì lấy <code>await io.in("r1").fetchSockets()</code> rồi giữ những socket có <code>rooms</code> chứa cả <code>r2</code>.',
           ),
         }),
 
@@ -695,14 +695,14 @@ export default {
           ),
           options: [
             B('The adapter drops the room when the last member leaves, but <code>hostBySid</code> keeps its entry forever', 'Adapter xoá room khi thành viên cuối rời đi, nhưng <code>hostBySid</code> giữ mục của nó mãi mãi'),
-            B('The adapter fires a <code>"room:deleted"</code> event you can subscribe to for cleanup', 'Adapter phát một sự kiện <code>"room:deleted"</code> mà bạn có thể lắng nghe để dọn dẹp'),
+            B('Closing the tab also closes the room, so every guest is disconnected with the host', 'Đóng tab cũng đóng luôn room, nên mọi khách bị ngắt kết nối theo chủ phòng'),
             B('Both the room and the Map entry are cleaned up, because the Map is keyed by a room name', 'Cả room lẫn mục trong Map đều được dọn, vì Map khoá theo tên room'),
             B('The room survives with size 0 until the server restarts, so <code>hostBySid</code> stays consistent with it', 'Room sống sót với size 0 cho tới khi máy chủ khởi động lại, nên <code>hostBySid</code> vẫn nhất quán với nó'),
           ],
           correct: 0,
           explanation: EX(
-            'Measured on a per-user room: with two tabs open the room had size 2, with one tab left it had size 1, and after the last one closed <code>adapter.rooms.has(...)</code> returned <code>false</code> — the key is gone, not left at zero. There is no deletion event to hook, so any Map of your own keyed by room or by sid must be swept in the <code>disconnect</code> handler by hand, or it grows one dead entry per session forever.',
-            'Đo trên một room theo người dùng: mở hai tab thì room có size 2, còn một tab thì size 1, và sau khi tab cuối đóng thì <code>adapter.rooms.has(...)</code> trả về <code>false</code> — khoá biến mất chứ không nằm lại ở 0. Không có sự kiện xoá nào để móc vào, nên mọi Map của riêng bạn khoá theo room hay theo sid đều phải tự quét trong handler <code>disconnect</code>, nếu không nó phình thêm một mục chết cho mỗi phiên, mãi mãi.',
+            'Measured on a per-user room: with two tabs open the room had size 2, with one tab left it had size 1, and after the last one closed <code>adapter.rooms.has(...)</code> returned <code>false</code> — the key is gone, not left at zero. Socket.IO never touches your own Map, so sweep it yourself in the <code>disconnecting</code> handler, or on the adapter event <code>delete-room</code> when only an empty room matters, or it grows one dead entry per session forever.',
+            'Đo trên một room theo người dùng: mở hai tab thì room có size 2, còn một tab thì size 1, và sau khi tab cuối đóng thì <code>adapter.rooms.has(...)</code> trả về <code>false</code> — khoá biến mất chứ không nằm lại ở 0. Socket.IO không bao giờ đụng tới Map của riêng bạn, nên phải tự quét nó trong handler <code>disconnecting</code>, hoặc ở sự kiện <code>delete-room</code> của adapter khi chỉ cần biết room đã rỗng, nếu không nó phình thêm một mục chết cho mỗi phiên, mãi mãi.',
           ),
         }),
 

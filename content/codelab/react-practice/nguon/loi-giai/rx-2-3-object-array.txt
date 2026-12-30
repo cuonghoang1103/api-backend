@@ -1,0 +1,121 @@
+=== 1
+[vi]
+Bấm "Chuyển" mà vẫn "Kệ 2". Hàm cập nhật đang trả `old`, chính object cũ. React so bằng `Object.is`: cùng một object thì coi như không có gì đổi và không vẽ lại.
+
+Phải trả một object **mới**. State object được thay trọn, không trộn tự động, nên chép mọi trường cũ bằng `...old` rồi ghi đè trường cần đổi.
+
+[code]
+
+**Chạy tay:** `old` là `{code:'M4', shelf:2}`. Kết quả mới `{code:'M4', shelf:3}`: `code` đến từ dấu trải, `shelf` bị dòng sau ghi đè. Bấm nữa ra 4.
+
+**Sửa nhầm:** `({shelf: old.shelf + 1})`. Số kệ tăng đúng, nhưng `code` biến mất, nhãn thành " · Kệ 3" và máy quét không còn mã. Lỗi ngược lại là `old.shelf++; return old`: dữ liệu đổi ngầm mà màn hình đứng yên.
+
+Thứ tự trong object có nghĩa: viết `{shelf: ..., ...old}` thì giá trị cũ lại đè giá trị mới. Trải trước, ghi đè sau.
+[en]
+Press "Chuyển" and it still says "Kệ 2". The updater returns `old`, the very same object. React compares with `Object.is`: same object means nothing changed, so no re-render.
+
+You must return a **new** object. Object state is replaced whole, never merged for you, so copy the old fields with `...old` and then override the one that changes.
+
+[code]
+
+**Trace it:** `old` is `{code:'M4', shelf:2}`. The new value is `{code:'M4', shelf:3}`: `code` comes from the spread, `shelf` is overridden by the later entry. Press again for 4.
+
+**Wrong fix:** `({shelf: old.shelf + 1})`. The shelf goes up, but `code` is gone, the label reads " · Kệ 3" and there is nothing to scan. The opposite mistake is `old.shelf++; return old`: data changes silently while the screen stands still.
+
+Order matters inside an object: with `{shelf: ..., ...old}` the old value overwrites the new one. Spread first, override after.
+=== 2
+[vi]
+Câu 1: `{...before}` chép **một tầng**. `id` là số nên được chép giá trị; `bin` là object nên chỉ chép **tham chiếu**, tức địa chỉ. `after.bin` và `before.bin` là cùng một object. Trừ qua đường nào thì cả hai cùng thấy: `3 và 3`.
+
+- "4 và 3" là điều người viết mong, và đúng nếu chép thêm `bin: {...before.bin}`.
+- "4 và 4": `const` chỉ cấm gán lại biến `before`, không khoá nội dung object.
+- "3 và 4": phép gán nhắm vào `after.bin`, không có lý do gì để riêng `after` giữ số cũ.
+
+Câu 2: `map` với `({...row})` tạo object mới cho **từng dòng**, mỗi dòng chỉ có trường số, nên chép một tầng là đủ. Sửa `next[0]` không đụng `old[0]`: `1, 2`.
+
+Trong React, lỗi này làm "bản gốc để đối soát" đổi theo bản nháp. Quy tắc: chép mọi tầng **nằm trên đường đi** tới chỗ sửa; nhánh không sửa thì dùng chung được.
+[en]
+Question 1: `{...before}` copies **one level**. `id` is a number, so its value is copied; `bin` is an object, so only the **reference** (its address) is copied. `after.bin` and `before.bin` are one object. Subtract through either and both see it: `3 and 3`.
+
+- "4 and 3" is what the author hoped, and would hold with `bin: {...before.bin}` as well.
+- "4 and 4": `const` only forbids reassigning `before`, it does not lock the object's contents.
+- "3 and 4": the assignment targets `after.bin`; nothing would leave only `after` with the old number.
+
+Question 2: `map` with `({...row})` makes a new object for **each row**, and each row holds just a number, so one level is enough. Changing `next[0]` leaves `old[0]` alone: `1, 2`.
+
+In React this bug makes the "original kept for checking" change along with the draft. The rule: copy every level **on the path** to what you change; untouched branches may be shared.
+=== 3
+[vi]
+Nhật ký ghi `Object.is(previous, next) true`: React được đưa lại đúng mảng cũ. Mã sửa `units` ngay trên bản ghi rồi `setItems(items)`. Dữ liệu trong bộ nhớ đã đổi, nhưng React không biết, nên tới khi có lý do khác để vẽ lại, số mới mới lộ ra.
+
+Cần hai thứ mới: **mảng** mới (để React thấy có thay đổi) và **bản ghi** mới cho đúng id được chọn. `map` làm cả hai: dòng khớp id trả object chép lại, dòng khác trả nguyên.
+
+[code]
+
+**Chạy tay** bấm "Lấy P": P khớp, thành `{id:'P', units:1}`; Q giữ nguyên object cũ. Màn hình "P còn 1", "Q còn 1". Bấm nữa P còn 0, nút khoá.
+
+**Sửa nhầm:** quên điều kiện, `old.map(item => ({...item, units: item.units - 1}))`: lấy P thì Q cũng mất một. Thử bấm nút của dòng **thứ hai** và nhìn dòng thứ nhất. Cách `setItems([...items])` sau khi vẫn sửa tại chỗ thì màn hình đổi, nhưng bản ghi cũ bị hỏng; component được `memo` hay lịch sử hoàn tác sẽ đọc sai.
+
+Khi "dữ liệu đúng mà màn hình không đổi", hãy nghi ngay tới sửa tại chỗ.
+[en]
+The log says `Object.is(previous, next) true`: React was handed the same old array. The code changes `units` on the record itself and calls `setItems(items)`. Memory changed, but React does not know, so the new number shows only when something else causes a render.
+
+Two new things are needed: a new **array** (so React sees a change) and a new **record** for the chosen id. `map` does both: the matching row returns a copy, the others are returned as they are.
+
+[code]
+
+**Trace** "Lấy P": P matches and becomes `{id:'P', units:1}`; Q keeps its old object. The screen shows "P còn 1", "Q còn 1". Again and P is 0 with its button disabled.
+
+**Wrong fix:** forgetting the condition, `old.map(item => ({...item, units: item.units - 1}))`: taking P also removes one from Q. Press the **second** row's button and watch the first. Calling `setItems([...items])` after mutating in place updates the screen but leaves the old record damaged; a memoised component or an undo history will read it wrongly.
+
+When the data is right but the screen does not change, suspect in-place mutation first.
+=== 4
+[vi]
+"Bỏ sửa" không khôi phục được vì không còn gì để khôi phục: `saved` và `draft` lúc đầu là **cùng một object**, `draft.address.house++` sửa thẳng vào nó. `{...draft}` sau đó chỉ tạo vỏ mới, bên trong vẫn chung `address`.
+
+Phải chép đúng con đường tới số nhà: object ngoài, rồi `address`, rồi mới ghi `house` mới. Bản gốc không bị ai chạm.
+
+[code]
+
+**Chạy tay** "Nhà kế": tạo `{address: {lane:'B', house:5}}`. `saved.address.house` vẫn 4, màn hình "Gốc B4", "Nháp B5". Bấm nữa: B6. "Bỏ sửa" đặt `draft` về `saved`: "Nháp B4".
+
+**Sửa nhầm:** `address: {house: old.address.house + 1}`. Quên `...old.address` thì mất `lane`, nháp hiện "Nháp 5". Mỗi tầng đều cần dấu trải của chính nó.
+
+Vì `setDraft(saved)` đưa lại đúng object gốc, từ lúc đó nháp và gốc lại chung nhau. Vẫn an toàn, vì mọi lần sửa sau đều chép mới. Cả hệ thống đứng trên một lời hứa: **không ai sửa tại chỗ**. Object lồng sâu quá thì cân nhắc làm phẳng state hoặc dùng thư viện Immer.
+[en]
+"Bỏ sửa" cannot restore anything because there is nothing left to restore: `saved` and `draft` start as **the same object**, and `draft.address.house++` writes straight into it. `{...draft}` then creates only a new shell that shares `address`.
+
+Copy exactly the path down to the house number: the outer object, then `address`, then write the new `house`. The original is never touched.
+
+[code]
+
+**Trace** "Nhà kế": you build `{address: {lane:'B', house:5}}`. `saved.address.house` is still 4: "Gốc B4", "Nháp B5". Again: B6. "Bỏ sửa" sets `draft` back to `saved`: "Nháp B4".
+
+**Wrong fix:** `address: {house: old.address.house + 1}`. Without `...old.address` the `lane` is lost and the draft reads "Nháp 5". Every level needs its own spread.
+
+Since `setDraft(saved)` hands back the original object, draft and saved share it again from then on. That stays safe because every later edit copies. The whole design rests on one promise: **nobody mutates**. If objects nest deeply, consider flattening the state or using Immer.
+=== 5
+[vi]
+Bấm xem theo ưu tiên, rồi dòng "Nhập đầu X" đổi thành Z: thứ tự đến đã bị ghi đè. `items.sort(...)` sắp ngay trên mảng được đưa vào, mà mảng đó chính là `stock` của cả trang.
+
+Chép trước rồi sắp: `[...items].sort(...)`. Bản gốc còn nguyên nên bấm lần hai chỉ cần hiện lại `items`, không phải "sắp ngược".
+
+[code]
+
+**Chạy tay:** đến: X(2), Z(1), Y(2). Sắp theo `rank` tăng: Z đứng đầu; X và Y cùng hạng 2, và `sort` của JavaScript là **ổn định** (stable): phần tử bằng nhau giữ thứ tự cũ, X trước Y. Ra Z, X, Y. Bấm nữa: X, Z, Y.
+
+**Sửa nhầm:** thêm `.reverse()` hay đảo trước khi sắp làm hỏng thứ tự giữa hai mục đồng hạng: ra Z, Y, X. Dữ liệu thử cần có hai mục bằng hạng thì mới thấy.
+
+Trang này tính `view` ngay khi vẽ, không lưu mảng đã sắp vào state; lưu riêng thì thêm hàng mới là hai bản lệch nhau. Trình duyệt mới có `toSorted()` trả sẵn bản sao, dùng được khi môi trường của bạn hỗ trợ.
+[en]
+View by priority and the line "Nhập đầu X" turns into Z: the arrival order has been overwritten. `items.sort(...)` sorts the array it is given, and that array is the page's own `stock`.
+
+Copy first, then sort: `[...items].sort(...)`. The original stays intact, so the second press simply shows `items` again; no "sorting back".
+
+[code]
+
+**Trace it:** arrivals X(2), Z(1), Y(2). Ascending `rank` puts Z first; X and Y tie at 2, and JavaScript's `sort` is **stable**: equal items keep their order, X before Y. Result Z, X, Y. Press again: X, Z, Y.
+
+**Wrong fix:** adding `.reverse()` or reversing before sorting disturbs the tied pair: Z, Y, X. You only see this if the test data contains a tie.
+
+The page computes `view` while rendering instead of storing the sorted array in state; a stored copy drifts as soon as stock changes. Newer environments offer `toSorted()`, which returns a copy, where your targets support it.

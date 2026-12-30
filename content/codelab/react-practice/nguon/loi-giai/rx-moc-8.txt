@@ -1,0 +1,29 @@
+=== 1
+[vi]
+Ba vấn đề, ba sửa đổi nhỏ. **Đo trước:** `Row` gọi `record(id)` mỗi lần render, nên lần đầu có đúng 200 mục.
+
+**Mở trợ giúp vẽ lại mọi dòng.** `help` nằm ở `App`, `App` vẽ lại kéo theo `Directory`. Props của `Directory` là `query` (chuỗi) và `record` (cùng một hàm), không đổi khi bật trợ giúp, nên `React.memo` bỏ qua được cả danh sách.
+
+**Ô tìm không tên, không báo kết quả.** Đặt chữ "Tìm" trong `label`, và thêm `<p role="status">` để số kết quả được đọc lên khi đổi.
+
+[code]
+
+**Chạy tay:** mở: 200. Tab, Enter mở trợ giúp: vẫn 200. Tab vào ô, gõ "B1": khớp B1, B10–B19, B100–B199, tức "111 kết quả". Thêm "X": "0 kết quả".
+
+**Lỗi hay mắc:** `React.memo(..., () => true)`. Bảo React là props luôn giống nhau: số render đẹp, nhưng gõ tìm không đổi gì. Một phép so tự viết phải so đủ mọi prop, tốt nhất là đừng viết.
+
+Với 200 dòng rẻ thế này, memo đem lại ít; bài dùng nó để tập quy trình đo, sửa, đo lại. `record` gọi trong render chỉ để đếm; mã thật không gây tác dụng phụ khi render, và Strict Mode sẽ làm số đếm gấp đôi. Đề chạy trên máy bạn.
+[en]
+Three problems, three small changes. **Measure first:** `Row` calls `record(id)` on every render, so the first render logs exactly 200.
+
+**Opening help re-renders every row.** `help` lives in `App`, and `App` rendering drags `Directory` along. `Directory`'s props are `query` (a string) and `record` (the same function), unchanged by toggling help, so `React.memo` can skip the whole list.
+
+**The search box has no name and results are silent.** Put the text "Tìm" in the `label`, and add `<p role="status">` so the count is announced when it changes.
+
+[code]
+
+**Trace it:** load: 200. Tab, Enter opens help: still 200. Tab to the box, type "B1": matches B1, B10–B19, B100–B199, "111 kết quả". Add "X": "0 kết quả".
+
+**Common mistake:** `React.memo(..., () => true)`. It tells React the props are always equal: lovely render counts, and typing changes nothing. A custom comparison must cover every prop; better not write one.
+
+With 200 cheap rows memo gains little; the exercise uses it to practise measure, fix, measure. `record` during render is only for counting; real code avoids side effects while rendering, and Strict Mode would double the count. This runs on your machine.

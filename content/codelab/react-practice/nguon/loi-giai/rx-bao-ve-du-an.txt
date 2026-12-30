@@ -1,0 +1,25 @@
+=== 1
+[vi]
+Danh sách bảo vệ có ba mục nhưng người duyệt chỉ thấy tên: mỗi mục là một `<span>`, không mở được, không Tab tới được, bằng chứng nằm lại trong tệp dữ liệu.
+
+`<details>` kèm `<summary>` là khối đóng mở có sẵn của HTML: trình duyệt cho `summary` nhận tiêu điểm, Enter hay Space mở ra, không cần state nào. Bên trong đặt đủ ba phần: thao tác, kết quả, đánh đổi.
+
+[code]
+
+**Chạy tay:** Tab: tiêu điểm vào "Quyền". Enter: mở, thấy lệnh, "Khách gặp trang đăng nhập" và đánh đổi. Tab tiếp sang "Xung đột".
+
+**Lỗi hay mắc:** `tabIndex={-1}` trên `summary` rút nó khỏi thứ tự Tab; người dùng bàn phím không mở được.
+
+Màn hình này chỉ **trình bày**. Lệnh và kết quả trong `evidence.js` là mẫu: test xanh không chứng minh dự án của bạn kiểm quyền hay xử lý xung đột. Thay bằng lệnh đã tự chạy và kết quả thật, rồi tập nói ba phút: vấn đề, một lỗi tái hiện được, cách khôi phục, điều bạn đã đánh đổi và còn chưa làm. Nói thẳng phần chưa làm đáng tin hơn là giấu. Đề chạy trên máy bạn.
+[en]
+The defence list has three items but the reviewer sees only titles: each is a `<span>`, cannot be opened or tabbed to, and the evidence stays in the data file.
+
+`<details>` with `<summary>` is HTML's built-in disclosure: the browser makes `summary` focusable, Enter or Space opens it, and no state is needed. Put all three parts inside: action, result, trade-off.
+
+[code]
+
+**Trace it:** Tab: focus on "Quyền". Enter: it opens showing the command, "Khách gặp trang đăng nhập" and the trade-off. Tab moves on to "Xung đột".
+
+**Common mistake:** `tabIndex={-1}` on `summary` removes it from the tab order; keyboard users cannot open it.
+
+This screen only **presents**. The commands and results in `evidence.js` are samples: a green test does not prove your project checks permissions or handles conflicts. Replace them with commands you ran and the real results, then rehearse three minutes: the problem, one reproducible failure, the recovery, what you traded away and what is still missing. Admitting the gap is more credible than hiding it. This runs on your machine.

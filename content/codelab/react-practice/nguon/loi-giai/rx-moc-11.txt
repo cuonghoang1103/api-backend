@@ -1,0 +1,37 @@
+=== 1
+[vi]
+Hồ sơ B ném lỗi khi render. Ranh giới đã có nên điều hướng còn, nhưng chọn lại A vẫn thấy cảnh báo: `Boundary` giữ `failed: true` và không có gì đặt lại. Đó là một nửa lỗi; nửa kia là `Editor` chưa nhận tiêu điểm.
+
+**Đặt lại theo mã:** `<Boundary key={id}>`. Đổi hồ sơ là dựng ranh giới mới, sạch.
+
+**Tiêu điểm:** effect chạy sau khi gắn, lúc ô đã có trong DOM.
+
+```
+React.useEffect(()=>{field.current?.focus();},[]);
+```
+
+[code]
+
+**Chạy tay:** mở A, ô được focus. B: `Editor` ném, ranh giới vẽ "Không đọc được hồ sơ", `nav` còn. A: key đổi, ranh giới mới, `Editor` mới gắn, focus vào "Ghi chú".
+
+**Lỗi hay mắc:** `key="fixed"`, ranh giới không bao giờ tỉnh lại. Hoặc đặt ranh giới quanh cả `main`, lỗi một hồ sơ cuốn luôn các nút chuyển.
+
+Ranh giới bắt lỗi khi render và trong effect của cây con, **không** bắt lỗi trong hàm xử lý sự kiện hay `setTimeout`; những chỗ đó vẫn cần `try/catch`. Ghi chú đang gõ mất khi đổi hồ sơ vì cả cây con làm lại. `componentDidCatch` là nơi gửi lỗi về hệ thống giám sát. Đề chạy trên máy bạn.
+[en]
+Record B throws during render. A boundary already exists so navigation survives, but returning to A still shows the alert: `Boundary` keeps `failed: true` and nothing resets it. That is half the bug; the other half is that `Editor` does not take focus.
+
+**Reset by code:** `<Boundary key={id}>`. Changing record builds a fresh boundary.
+
+**Focus:** an effect runs after mounting, when the input is in the DOM.
+
+```
+React.useEffect(()=>{field.current?.focus();},[]);
+```
+
+[code]
+
+**Trace it:** A loads, the box is focused. B: `Editor` throws, the boundary draws "Không đọc được hồ sơ", `nav` remains. A: the key changes, new boundary, new `Editor` mounts, focus on "Ghi chú".
+
+**Common mistakes:** `key="fixed"`, so the boundary never recovers. Or wrapping the whole `main`, so one bad record takes the switch buttons with it.
+
+A boundary catches errors during rendering and in effects of its subtree, **not** in event handlers or `setTimeout`; those still need `try/catch`. A typed note is lost on switching because the subtree restarts. `componentDidCatch` is where you would report to monitoring. This runs on your machine.

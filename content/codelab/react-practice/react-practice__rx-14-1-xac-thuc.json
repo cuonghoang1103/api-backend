@@ -1,0 +1,337 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-14-1-xac-thuc",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-14-1-xac-thuc"
+  },
+  "exercises": [
+    {
+      "title": "Distinguish expired sessions from missing permissions",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Distinguish expired sessions from missing permissions</b> · Warm-up</p><h4>Situation</h4>\n<p>An operator sees a login prompt for a forbidden report. Signing in again cannot grant access.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show Đăng nhập for 401 and Thiếu quyền for 403.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Xem lỗi 403 once. The paragraph changes from Đăng nhập to Thiếu quyền.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Phân biệt hết phiên và thiếu quyền</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên thấy yêu cầu đăng nhập khi mở báo cáo bị cấm. Đăng nhập lại không cấp thêm quyền.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện “Đăng nhập” cho 401 và “Thiếu quyền” cho 403.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Xem lỗi 403” một lần. Dòng chữ đổi từ Đăng nhập sang Thiếu quyền.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Xem lỗi 403 once.|||Người dùng bấm “Xem lỗi 403” một lần.",
+      "outputSpec": "The paragraph changes from Đăng nhập to Thiếu quyền.|||Dòng chữ đổi từ Đăng nhập sang Thiếu quyền.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Xem lỗi 403 once.|||Người dùng bấm “Xem lỗi 403” một lần.",
+          "output": "The paragraph changes from Đăng nhập to Thiếu quyền.|||Dòng chữ đổi từ Đăng nhập sang Thiếu quyền.",
+          "explanation": "On the first render code is 401. JavaScript evaluates the expression and React puts Đăng nhập in the paragraph. Clicking Xem lỗi 403 asks React to store 403.|||Lần render đầu, code bằng 401. JavaScript tính biểu thức rồi React đưa Đăng nhập vào đoạn văn. Khi người dùng bấm “Xem lỗi 403”, hàm xử lý yêu cầu React lưu 403."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Đăng nhập' is what the paragraph reads, so check whether changing code can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Đăng nhập', nên hãy xem đổi code có ảnh hưởng tới biểu thức ấy không.",
+        "The two statuses require different recovery paths. A fresh session cannot change an account’s role.|||Hai mã cần cách khôi phục khác nhau. Phiên mới không đổi vai trò của tài khoản."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [code, setValue] = React.useState(401);\n  const result = 'Đăng nhập';\n  return <main>\n    <button onClick={() => setValue(403)}>Xem lỗi 403</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [code, setValue] = React.useState(401);\n  const result = code===401?'Đăng nhập':'Thiếu quyền';\n  return <main>\n    <button onClick={() => setValue(403)}>Xem lỗi 403</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Already signed in, opening a forbidden report asks you to sign in, and doing so changes nothing. The label is fixed for every error code.</p><p><b>401</b> means the server does not know who you are; <b>403</b> means it knows and refuses. Two codes, two messages.</p><pre><code>export default function App() {\n  const [code, setValue] = React.useState(401);\n  const result = code===401?'Đăng nhập':'Thiếu quyền';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(403)}&gt;Xem lỗi 403&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>code</code> 401 → \"Đăng nhập\". \"Xem lỗi 403\": 403 → \"Thiếu quyền\".</p><p><b>Wrong fix:</b> always \"Thiếu quyền\". Someone whose session expired does not learn that signing in again fixes it.</p><p>The distinction drives the whole app's behaviour: on 401 try refreshing the session or go to sign-in; on 403 stay put, say which permission is missing and whom to ask. Sending a 403 user to sign-in often loops. Only two codes exist here, so two branches suffice; in reality there are also 500 and offline, which must not be lumped into \"Thiếu quyền\". Hiding a button never replaces the server's permission check.</p>",
+      "solutionExplanationHtmlVi": "<p>Đã đăng nhập mà mở báo cáo cấm lại bị bảo đăng nhập, làm xong vẫn không xem được. Nhãn viết cứng cho mọi mã lỗi.</p><p><b>401</b> nghĩa là máy chủ chưa biết bạn là ai; <b>403</b> là biết rồi nhưng không cho. Hai mã, hai câu.</p><pre><code>export default function App() {\n  const [code, setValue] = React.useState(401);\n  const result = code===401?'Đăng nhập':'Thiếu quyền';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(403)}&gt;Xem lỗi 403&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>code</code> 401 → \"Đăng nhập\". \"Xem lỗi 403\": 403 → \"Thiếu quyền\".</p><p><b>Sửa nhầm:</b> luôn \"Thiếu quyền\". Người hết phiên không biết rằng đăng nhập lại là xong.</p><p>Phân biệt này quyết định hành vi của cả app: 401 thì thử làm mới phiên hoặc đưa về trang đăng nhập; 403 thì giữ nguyên chỗ, giải thích thiếu quyền gì và hỏi ai. Đưa người bị 403 về đăng nhập thường thành vòng lặp. Bài này chỉ có hai mã nên phép chọn hai nhánh là đủ; thật ra còn 500, mất mạng, đừng gộp chúng vào \"Thiếu quyền\". Ẩn nút ở giao diện không thay được việc máy chủ kiểm quyền.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đăng nhập",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đăng nhập",
+              "vi": "Chữ p Đăng nhập"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Xem lỗi 403",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Xem lỗi 403",
+              "vi": "Chữ button Xem lỗi 403"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Thiếu quyền",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Thiếu quyền",
+              "vi": "Bấm button → Chữ p Thiếu quyền"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always requesting login fails the permission case.|||Luôn yêu cầu đăng nhập trượt ca thiếu quyền."
+        },
+        {
+          "loi": "When React calls App again, it reads 403 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Thiếu quyền.|||Khi React gọi lại App, hàm đọc 403 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Thiếu quyền."
+        }
+      ]
+    },
+    {
+      "title": "Concurrent 401 responses",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Concurrent 401 responses</b> · Code reading</p><h4>Situation</h4>\n<p>An operator sees a login prompt for a forbidden report. Signing in again cannot grant access.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>Two requests return 200. No refresh starts.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc nhiều phản hồi 401 đồng thời</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Nhân viên thấy yêu cầu đăng nhập khi mở báo cáo bị cấm. Đăng nhập lại không cấp thêm quyền.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Hai yêu cầu trả 200. Không bắt đầu lượt làm mới nào.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "Two requests return 200.|||Hai yêu cầu trả 200.",
+      "outputSpec": "No refresh starts.|||Không bắt đầu lượt làm mới nào.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "Two requests return 200.|||Hai yêu cầu trả 200.",
+          "output": "No refresh starts.|||Không bắt đầu lượt làm mới nào.",
+          "explanation": "A second 401 ends this attempt. Another refresh would risk an unbounded loop.|||Mã 401 thứ hai kết thúc lượt này. Làm mới tiếp có thể gây vòng lặp không giới hạn."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the shared refresh promise first. A request that finds a refresh already in flight should join it rather than start another one.|||Bạn xem promise làm mới dùng chung trước. Yêu cầu gặp lượt làm mới đang chạy nên tham gia lượt đó thay vì mở lượt khác.",
+        "The first 401 creates a shared value. The second observes it and skips the initializer.|||Mã 401 đầu tạo giá trị dùng chung. Mã sau thấy giá trị ấy nên bỏ qua bước khởi tạo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a 1 / 1\nq2 c false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: first 401: <code>flight</code> is unset so <code>??=</code> runs <code>++calls</code>, <code>flight</code> = 1. The next: <code>flight</code> exists so the right side <b>does not run</b>. <code>calls</code> is 1.</p><ul><li>\"2\" assumes each 401 refreshes.</li><li>\"0\" assumes no branch runs, \"401\" is the error code.</li></ul><p>Question 2: <code>retried</code> is true so <code>!retried</code> is false, and the whole expression <code>false</code>.</p><ul><li>\"true\" looks only at the 401.</li><li>\"401\", \"0\" are not what this <code>&amp;&amp;</code> yields.</li></ul><p>Two safety catches for session refresh. When several requests expire together they share <b>one</b> refresh, because many servers rotate the refresh token on use and a second attempt would be rejected. And each request is retried only <b>once</b>, otherwise a server that always answers 401 drags the app into a loop.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: mã 401 đầu: <code>flight</code> chưa có nên <code>??=</code> chạy <code>++calls</code>, <code>flight</code> = 1. Mã sau: <code>flight</code> đã có nên vế phải <b>không chạy</b>. <code>calls</code> là 1.</p><ul><li>\"2\" tưởng mỗi 401 làm mới một lần.</li><li>\"0\" tưởng không nhánh nào chạy, \"401\" là mã lỗi.</li></ul><p>Câu 2: <code>retried</code> true nên <code>!retried</code> false, cả biểu thức <code>false</code>.</p><ul><li>\"true\" chỉ nhìn mã 401.</li><li>\"401\", \"0\" không phải giá trị của phép <code>&amp;&amp;</code> ở đây.</li></ul><p>Hai cái chốt của việc làm mới phiên. Nhiều yêu cầu cùng hết hạn thì dùng <b>chung</b> một lượt làm mới, vì nhiều máy chủ đổi refresh token mỗi lần dùng và lượt thứ hai sẽ bị từ chối. Và mỗi yêu cầu chỉ được thử lại <b>một</b> lần, không thì một máy chủ luôn trả 401 sẽ kéo app vào vòng lặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>let calls=0,flight;\nfor(const code of [401,401]) if(code===401) flight??=++calls;\ncalls</code></pre><p>How many refreshes start? / Có bao nhiêu lượt làm mới bắt đầu?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "b",
+                "noiDung": "401 / 401"
+              },
+              {
+                "ma": "c",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "d",
+                "noiDung": "0 / 0"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The first 401 creates a shared value. The second observes it and skips the initializer. / Mã 401 đầu tạo giá trị dùng chung. Mã sau thấy giá trị ấy nên bỏ qua bước khởi tạo.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const status=401,retried=true;\nstatus===401 &amp;&amp; !retried</code></pre><p>Should the replay refresh again? / Lượt gửi lại có nên làm mới nữa không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "b",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "c",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "d",
+                "noiDung": "401 / 401"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>A second 401 ends this attempt. Another refresh would risk an unbounded loop. / Mã 401 thứ hai kết thúc lượt này. Làm mới tiếp có thể gây vòng lặp không giới hạn.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always requesting login fails the permission case.|||Luôn yêu cầu đăng nhập trượt ca thiếu quyền."
+        },
+        {
+          "loi": "Change the first input to check your prediction. Two requests return 200. No refresh starts. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Hai yêu cầu trả 200. Không bắt đầu lượt làm mới nào. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Share one refresh across expired requests",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Local lab",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Share one refresh across expired requests</b> · Local lab</p><h4>Situation</h4>\n<p>Two dashboard widgets receive 401 together. The session endpoint receives duplicate refresh calls.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/lib/client.js</code> Supplies the rules or test data used by the screen.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Share one in-flight refresh per client.</li><li>Retry each original request once and propagate failures.</li></ol>\n<h4>Example action and result</h4>\n<p>Both widget requests expire together. One refresh runs and both requests replay once.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Dùng chung một lượt làm mới cho các yêu cầu hết phiên</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Hai khung bảng điều khiển cùng nhận 401. Điểm làm mới phiên nhận hai lời gọi trùng.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/lib/client.js</code> Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dùng chung một lượt làm mới đang chạy cho mỗi client.</li><li>Thử lại mỗi yêu cầu gốc một lần và trả lỗi cho bên gọi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Hai yêu cầu khung cùng hết phiên. Một lượt làm mới chạy và hai yêu cầu đều được gửi lại một lần.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "Both widget requests expire together.|||Hai yêu cầu khung cùng hết phiên.",
+      "outputSpec": "One refresh runs and both requests replay once.|||Một lượt làm mới chạy và hai yêu cầu đều được gửi lại một lần.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "Both widget requests expire together.|||Hai yêu cầu khung cùng hết phiên.",
+          "output": "One refresh runs and both requests replay once.|||Một lượt làm mới chạy và hai yêu cầu đều được gửi lại một lần.",
+          "explanation": "Once refresh finishes, each caller replays its own request. Returning the second response directly prevents another refresh loop.|||Khi làm mới xong, mỗi bên gửi lại yêu cầu riêng. Trả thẳng phản hồi thứ hai giúp tránh vòng làm mới tiếp."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the lifetime of flight first. A variable inside request would give each widget a different promise.|||Bạn xem vòng đời flight trước. Biến bên trong request sẽ cấp mỗi khung một promise khác.",
+        "Both initial requests return 401. The first starts refresh and stores its promise before awaiting it. The second can read that reference.|||Cả hai yêu cầu đầu trả 401. Yêu cầu đầu khởi động làm mới và lưu promise trước khi đợi. Yêu cầu sau đọc được tham chiếu này."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {client} from './lib/client.js';\nexport default function App({send,refresh}){\n  const api=React.useMemo(()=>client(send,refresh),[send,refresh]);\n  const [label,set]=React.useState('Chờ');\n  async function load(){\n    try{\n      const codes=await Promise.all(['A','B'].map(api));\n      set(codes.join(', '));\n    }catch{set('Đăng nhập');}\n  }\n  return <main><button onClick={load}>Tải</button><p role=\"status\">{label}</p></main>;\n}\n"
+        },
+        {
+          "name": "src/lib/client.js",
+          "language": "javascript",
+          "code": "export function client(send,refresh){\n  let flight;\n  return async function request(id){\n    const status=await send(id);\n    if(status!==401) return status;\n    flight=refresh();\n    await flight;\n    return send(id);\n  };\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {client} from './lib/client.js';\ntest('share then reset',async()=>{\n  let refreshes=0;\n  const counts={A:0,B:0};\n  const api=client(async id=>++counts[id]%2?401:200,async()=>{refreshes++;});\n  for(const round of [1,2]){\n    expect(await Promise.all(['A','B'].map(api))).toEqual([200,200]);\n    expect(refreshes).toBe(round);\n  }\n});\ntest('no loop and no refresh for forbidden',async()=>{\n  let calls=0;\n  const api=client(async id=>id==='A'?401:403,async()=>{calls++;});\n  expect(await api('A')).toBe(401);\n  expect(await api('B')).toBe(403);\n  expect(calls).toBe(1);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {client} from './lib/client.js';\nexport default function App({send,refresh}){\n  const api=React.useMemo(()=>client(send,refresh),[send,refresh]);\n  const [label,set]=React.useState('Chờ');\n  async function load(){\n    try{\n      const codes=await Promise.all(['A','B'].map(api));\n      set(codes.join(', '));\n    }catch{set('Đăng nhập');}\n  }\n  return <main><button onClick={load}>Tải</button><p role=\"status\">{label}</p></main>;\n}\n"
+        },
+        {
+          "name": "src/lib/client.js",
+          "language": "javascript",
+          "code": "export function client(send,refresh){\n  let flight;\n  return async function request(id){\n    const status=await send(id);\n    if(status!==401) return status;\n    flight ??= refresh().finally(()=>{flight=null;});\n    await flight;\n    return send(id);\n  };\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {client} from './lib/client.js';\ntest('share then reset',async()=>{\n  let refreshes=0;\n  const counts={A:0,B:0};\n  const api=client(async id=>++counts[id]%2?401:200,async()=>{refreshes++;});\n  for(const round of [1,2]){\n    expect(await Promise.all(['A','B'].map(api))).toEqual([200,200]);\n    expect(refreshes).toBe(round);\n  }\n});\ntest('no loop and no refresh for forbidden',async()=>{\n  let calls=0;\n  const api=client(async id=>id==='A'?401:403,async()=>{calls++;});\n  expect(await api('A')).toBe(401);\n  expect(await api('B')).toBe(403);\n  expect(calls).toBe(1);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two panels both get 401 and both call <code>refresh</code>. The code assigns <code>flight=refresh()</code>, overwriting the one in progress.</p><p><code>??=</code> starts one only when none exists; <code>finally</code> clears <code>flight</code> on completion, success or failure, so a later expiry can refresh again.</p><pre><code>flight ??= refresh().finally(()=&gt;{flight=null;});</code></pre><pre><code>export function client(send,refresh){\n  let flight;\n  return async function request(id){\n    const status=await send(id);\n    if(status!==401) return status;\n    flight ??= refresh().finally(()=&gt;{flight=null;});\n    await flight;\n    return send(id);\n  };\n}</code></pre><p><b>Trace it:</b> A gets 401 and creates <code>flight</code>. B gets 401, finds it, awaits the same one. One refresh, two resends: 200, 200. Next round <code>flight</code> is <code>null</code>: a second refresh. With A always 401: one retry, then 401 is returned. B's 403 refreshes nothing.</p><p><b>Wrong fix:</b> <code>flight ??= refresh()</code> without clearing. Next time you await a finished promise and resend with the old session.</p><p><code>flight</code> lives in each client's closure, so <code>useMemo</code> in <code>App</code> keeps the client stable. If <code>refresh</code> rejects, both requests throw and <code>App</code> shows \"Đăng nhập\". A 401 arriving late, after <code>flight</code> was cleared, refreshes once more; acceptable, or compare token versions. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai khung cùng nhận 401 và cùng gọi <code>refresh</code>. Mã gán <code>flight=refresh()</code> đè lên lượt đang chạy.</p><p><code>??=</code> chỉ khởi động khi chưa có lượt nào; <code>finally</code> xoá <code>flight</code> khi xong, dù thành hay bại, để lần hết hạn sau làm mới được.</p><pre><code>flight ??= refresh().finally(()=&gt;{flight=null;});</code></pre><pre><code>export function client(send,refresh){\n  let flight;\n  return async function request(id){\n    const status=await send(id);\n    if(status!==401) return status;\n    flight ??= refresh().finally(()=&gt;{flight=null;});\n    await flight;\n    return send(id);\n  };\n}</code></pre><p><b>Chạy tay:</b> A nhận 401, tạo <code>flight</code>. B nhận 401, thấy sẵn, cùng <code>await</code>. Một lần refresh, hai lần <code>send</code> lại: 200, 200. Vòng sau <code>flight</code> đã <code>null</code>: refresh lần hai. Riêng A luôn 401: thử lại một lần rồi trả 401. B nhận 403: không refresh.</p><p><b>Sửa nhầm:</b> <code>flight ??= refresh()</code> không xoá. Lần sau chờ một promise đã xong và gửi lại bằng phiên cũ.</p><p><code>flight</code> nằm trong closure của từng client, nên <code>useMemo</code> trong <code>App</code> giữ client ổn định. <code>refresh</code> bị từ chối thì cả hai yêu cầu cùng ném, <code>App</code> hiện \"Đăng nhập\". Một 401 về muộn sau khi <code>flight</code> đã xoá sẽ làm mới thêm lượt nữa; chấp nhận được, hoặc so phiên bản token. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A promise cached forever passes the first pair but fails a later expiry. The test checks both rounds.|||Lưu promise mãi qua cặp đầu nhưng trượt khi hết phiên lần sau. Test kiểm cả hai đợt."
+        },
+        {
+          "loi": "Clear the shared promise in finally so a rejected refresh cannot poison later sessions.|||Bạn xóa promise chung trong finally để lỗi làm mới không ảnh hưởng các phiên sau."
+        }
+      ]
+    }
+  ]
+}

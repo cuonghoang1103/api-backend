@@ -134,7 +134,7 @@ const svgEncoding = () => `<svg viewBox="0 0 1110 176" width="1110" height="176"
 /* SVG 4 — Giải mã 5 mã trả về (-2, -1, 0, 1, 2). */
 const svgCodes = () => {
   const rows = [
-    ['-2', '#c0392b', '#fdf0ee', 'No such field', 'Field not in hash (note: missing KEY throws ERR no such key)'],
+    ['-2', '#c0392b', '#fdf0ee', 'No such field', 'Field not in hash — a missing KEY gives the same -2 for each field'],
     ['-1', '#336791', '#eef4fa', 'Exists, no TTL', 'From HTTL / HPERSIST — field lives forever, NOT missing'],
     ['0',  '#b85a2b', '#fff7ef', 'Condition refused', 'NX / XX / GT / LT guard rejected change — not an error'],
     ['1',  '#2f7d4f', '#f1f9f4', 'TTL set / cleared', 'Expiry applied by HEXPIRE, or removed by HPERSIST'],
@@ -175,7 +175,7 @@ const svgLastField = () => `<svg viewBox="0 0 1110 278" width="1110" height="278
   <text x="413" y="94" text-anchor="middle" font-size="19" font-weight="700" fill="#b85a2b">Field only expires</text>
   <rect x="309" y="114" width="208" height="58" rx="9" fill="#fff" stroke="#e08a1e" stroke-width="2"/>
   <text x="413" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#b85a2b">Event #1 fired:</text>
-  <text x="413" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#333" font-family="Menlo,monospace">hexpired only</text>
+  <text x="413" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#333" font-family="Menlo,monospace">hexpired tiny</text>
   <text x="413" y="218" text-anchor="middle" font-size="17" fill="#555">Hash now has</text>
   <text x="413" y="242" text-anchor="middle" font-size="18" font-weight="800" fill="#c0392b">0 fields left</text>
 
@@ -381,7 +381,7 @@ ${bang(
   { crit: true, co: 18 },
 )}
 ${two(
-  box('Conditions: NX · XX · GT · LT', `Same flags as ${c('EXPIRE')} (Lesson 2.2). ${c('HEXPIRE k 60 XX GT FIELDS 1 f')} extends a TTL only if one exists and the new one is longer — safe refresh.`, 'lam'),
+  box('Conditions: NX · XX · GT · LT', `Same flags as ${c('EXPIRE')} (Lesson 2.2), but <b>one flag per call</b>: ${c('XX GT')} together is a syntax error. ${c('HEXPIRE k 60 GT FIELDS 1 f')} only ever makes a TTL longer — safe refresh.`, 'lam'),
   box('HGETEX & HGETDEL came later', `<b>Redis 8.0</b> added read-and-expire and read-and-delete in one command. Check server version — <b>7.4</b> has the family above, not these two.`, ''),
 )}`,
   },
@@ -395,13 +395,13 @@ redis-cli HEXPIRE sess:abc 0 FIELDS 1 theme            # 0 seconds
 redis-cli HEXISTS sess:abc theme
 redis-cli HEXPIRE sess:abc 60 NX FIELDS 1 token        # token already has a TTL
 redis-cli HTTL sess:abc FIELDS 1 user                  # exists, no TTL`, `1) (integer) -2
-(error) ERR no such key
+1) (integer) -2
 1) (integer) 2
 (integer) 0
 1) (integer) 0
 1) (integer) -1`, { hl: [1, 2, 3, 5], hlOut: [1, 2, 3, 5, 6] }), 0.96)}
 ${two(
-  box('Asymmetry that surprises everyone once', `Missing <b>field</b> → quiet ${c('-2')} in the array.<br>Missing <b>key</b> → hard ${c('(error) ERR no such key')}.`, 'do2'),
+  box('-2 has two meanings', `Missing <b>field</b> → ${c('-2')}. Missing <b>key</b> → also ${c('-2')} per field, <b>no error</b>. Use ${c('EXISTS')} if you must tell them apart.`, 'do2'),
   box('0 seconds deletes on the spot', `${c('HEXPIRE sess:abc 0 FIELDS 1 theme')} returned ${c('2')} and deleted ${c('theme')} immediately (${c('HEXISTS')} → ${c('0')}).`, 'lam'),
 )}`,
   },
@@ -429,9 +429,9 @@ redis-cli --timeout 2 PSUBSCRIBE '__keyevent@0__:*' &`, `1) (integer) 1
 (integer) 1
 (integer) 0
 none
-pmessage __keyevent@0__:* __keyevent@0__:hexpired only
+pmessage __keyevent@0__:* __keyevent@0__:hexpired tiny
 pmessage __keyevent@0__:* __keyevent@0__:del tiny`, { hl: [3, 9, 10], hlOut: [3, 4, 5, 6] }), 0.92)}
-${box('Empty hash cannot exist → key disappears too', `Expiring the last field auto-deletes the key. Redis 7.4 fires <b>both</b> ${c('hexpired only')} (per-field) and <span style="white-space:nowrap">${c('del tiny')}</span>.`, 'xanh')}`,
+${box('Empty hash cannot exist → key disappears too', `Expiring the last field auto-deletes the key. Redis 7.4 fires <b>both</b> ${c('hexpired tiny')} and <span style="white-space:nowrap">${c('del tiny')}</span>.`, 'xanh')}`,
   },
 
   {
@@ -440,7 +440,7 @@ ${box('Empty hash cannot exist → key disappears too', `Expiring the last field
 ${svgLastField()}
 ${two(
   box('Self-deleting key for free', `A hash whose every field has a TTL is a <b>self-deleting key</b> — no ${c('EXPIRE')} on the key itself is required.`, 'xanh'),
-  box('Per-field keyspace event (7.4)', `The new ${c('hexpired')} notification carries the <b>field name</b>, so listeners react to one field expiring instead of only whole-key deletion (Lesson 2.4).`, 'lam'),
+  box('Per-field keyspace event (7.4)', `The new ${c('hexpired')} notification carries the <b>key name</b>, not the field. A listener learns that some field of ${c('tiny')} expired and must read the hash to see which (Lesson 2.4).`, 'lam'),
 )}`,
   },
 
@@ -453,7 +453,7 @@ ${icards([
   [icoDb, 'RDB & AOF keep TTLs', `Both persist field deadlines. RDB format was bumped in 7.4 — <b>older Redis cannot load a 7.4 RDB with field TTLs</b> (Ch. 9).`],
   [icoTrash, 'Key deletion wipes all', `${c('DEL')}, ${c('RENAME')} onto the key, or ${c('maxmemory')} eviction removes the hash and all field deadlines with it.`],
 ], 2, { fs: 19 })}
-${box('Use HPERSIST, never HEXPIRE … -1', `A negative TTL does <b>not</b> mean “remove expiry” — ${c('HEXPIRE')} with a past deadline <b>deletes the field immediately</b> (code ${c('2')}). Call ${c('HPERSIST')} to make a field permanent again.`, 'do2')}`,
+${box('Use HPERSIST, never HEXPIRE … -1', `A negative TTL does <b>not</b> mean “remove expiry” — ${c('HEXPIRE … -1')} is refused (${c('ERR invalid expire time')}), while ${c('0')} or a past ${c('HEXPIREAT')} <b>deletes the field</b> (code ${c('2')}). Call ${c('HPERSIST')} to make a field permanent again.`, 'do2')}`,
   },
 
   {
@@ -462,7 +462,7 @@ ${box('Use HPERSIST, never HEXPIRE … -1', `A negative TTL does <b>not</b> mean
     body: vsd(
       `<ul style="font-size:20px;gap:10px;padding-left:24px;margin:0">
 <li><b>Omitting FIELDS:</b><br>${c('HEXPIRE sess:abc 60 token')} → syntax error!</li>
-<li><b>Negative TTL to persist:</b><br>${c('HEXPIRE sess:abc -1 FIELDS 1 csrf')} → <b>deletes</b> ${c('csrf')} (code ${c('2')})!</li>
+<li><b>Negative TTL to persist:</b><br>${c('HEXPIRE sess:abc -1 FIELDS 1 csrf')} → <b>error</b>, the TTL stays; ${c('0')} would delete ${c('csrf')}!</li>
 <li><b>Treating &lt; 0 as missing:</b><br>${c('if (ttl < 0)')} mixes up permanent (${c('-1')}) and absent (${c('-2')})!</li>
 <li><b>Ignoring return code 0:</b><br>Assuming ${c('HEXPIRE … NX')} set a TTL when the guard refused it.</li>
 </ul>`,
@@ -524,7 +524,7 @@ ${steps([
   `Make ${c('csrf')} in ${c('sess:abc')} <b>permanent again</b> — why is ${c('HEXPIRE … -1')} wrong, and which command works?`,
   `Before shipping to production, which command verifies that the server supports ${c('HEXPIRE')}?`,
 ])}
-${box('Solution', `<div style="line-height:1.52">1) ${c('HINCRBY rl:user:1042 "min:29281583" 1')} then ${c('HEXPIRE rl:user:1042 120 NX FIELDS 1 "min:29281583"')} (check ${c('1')} vs ${c('0')}).<br>2) ${c('token')} has 1800 s left · ${c('user')} exists permanently (no TTL) · ${c('missing')} is not in the hash.<br>3) Negative TTL <b>deletes</b> the field (code ${c('2')}) — run ${c('HPERSIST sess:abc FIELDS 1 csrf')} instead (returns ${c('1')}).<br>4) ${c('redis-cli INFO server | grep redis_version')} — must be <b>≥ 7.4</b> (≥ 8.0 for ${c('HGETEX')}/${c('HGETDEL')}).</div>`, 'xanh')}`,
+${box('Solution', `<div style="line-height:1.52">1) ${c('HINCRBY rl:user:1042 "min:29281583" 1')} then ${c('HEXPIRE rl:user:1042 120 NX FIELDS 1 "min:29281583"')} (check ${c('1')} vs ${c('0')}).<br>2) ${c('token')} has 1800 s left · ${c('user')} exists permanently (no TTL) · ${c('missing')} is not in the hash.<br>3) A negative TTL is <b>refused</b> with an error — run ${c('HPERSIST sess:abc FIELDS 1 csrf')} instead (returns ${c('1')}).<br>4) ${c('redis-cli INFO server | grep redis_version')} — must be <b>≥ 7.4</b> (≥ 8.0 for ${c('HGETEX')}/${c('HGETDEL')}).</div>`, 'xanh')}`,
   },
 
   {
@@ -533,11 +533,11 @@ ${box('Solution', `<div style="line-height:1.52">1) ${c('HINCRBY rl:user:1042 "m
     giua: true,
     body: `
 <ol>
-<li>Why does ${c('HEXPIRE sess:abc 60 token')} fail — and how does a missing <b>key</b> differ from a missing <b>field</b>?</li>
+<li>Why does ${c('HEXPIRE sess:abc 60 token')} fail — and what do you get for a missing <b>field</b> or a missing <b>key</b>?</li>
 <li>What happens when a hash’s <b>last field</b> expires, and how can a listener react to a single field expiring?</li>
 <li>Why can deploying ${c('HEXPIRE')} onto an older managed Redis cause a <b>security bug</b> instead of just an error?</li>
 </ol>
-${box('Answers', `1) Missing mandatory ${c('FIELDS numfields')} clause. Missing key throws ${c('ERR no such key')}; missing field returns ${c('-2')} inside the array. 2) Empty hashes cannot exist, so the key auto-deletes; Redis fires ${c('hexpired')} (carrying the field name) then ${c('del')}. 3) ${c('HSET')} succeeds before ${c('HEXPIRE')} fails with ${c('ERR unknown command')} — failing open leaves the token alive forever.`, 'xanh')}`,
+${box('Answers', `1) Missing mandatory ${c('FIELDS numfields')} clause. Missing field and missing key both return ${c('-2')} inside the array. 2) Empty hashes cannot exist, so the key auto-deletes; Redis fires ${c('hexpired')} (carrying the key name) then ${c('del')}. 3) ${c('HSET')} succeeds before ${c('HEXPIRE')} fails with ${c('ERR unknown command')} — failing open leaves the token alive forever.`, 'xanh')}`,
   },
 
   {

@@ -127,7 +127,7 @@ ${bang([t('Station', 'Trạm'), t('Its job', 'Việc của nó'), t('Not its job
 ${bang([t('What you see', 'Bạn thấy'), t('Look here first', 'Xem chỗ này trước')], [
     [t('"Connection refused"', '"Connection refused"'), t('The app is not running, or the port is wrong. No station was reached.', 'Ứng dụng chưa chạy, hoặc sai cổng. Chưa tới trạm nào.')],
     ['401 / 403', t('Filter (Spring Security)', 'Filter (Spring Security)')],
-    [t('404 and nothing printed by the controller', '404 mà controller không in gì'), t('DispatcherServlet found no method: check the address and the verb.', 'DispatcherServlet không tìm ra phương thức: kiểm địa chỉ và phương thức HTTP.')],
+    [t('404 and nothing printed by the controller', '404 mà controller không in gì'), t('DispatcherServlet found no method for that address: check the path. A right path with the wrong verb gives 405 instead.', 'DispatcherServlet không tìm ra phương thức nào cho địa chỉ đó: kiểm lại đường dẫn. Đúng đường dẫn mà sai phương thức HTTP thì là 405.')],
     ['400', t('The input could not be read or is not valid.', 'Không đọc được đầu vào hoặc đầu vào không hợp lệ.')],
     ['500', t('Your code threw something nobody handled. Read the log, from the last "Caused by".', 'Mã của bạn ném ra lỗi mà không ai xử lý. Đọc log, từ dòng "Caused by" cuối cùng.')],
   ])}

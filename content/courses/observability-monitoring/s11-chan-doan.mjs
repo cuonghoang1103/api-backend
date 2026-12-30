@@ -86,6 +86,10 @@ curl returns 502         → nginx reached, backend did not
 
 /health/live OK but      → Postgres. The app is fine and
 /health 503                waiting on its dependency.
+                           (Needs pool.on('error', ...). Without
+                           that handler a dropped connection kills
+                           the Node process: both curls fail and
+                           docker ps shows it gone or restarting.)
 
 uptime keeps resetting   → restart loop. Read lesson 8.2
                            BEFORE assuming the database
@@ -244,6 +248,10 @@ curl trả 502             → nginx với tới được, backend thì không
 
 /health/live OK mà       → Postgres. Ứng dụng vẫn ổn và đang chờ
 /health 503                cái phụ thuộc của nó.
+                           (Cần có pool.on('error', ...). Thiếu nó,
+                           kết nối bị cắt sẽ giết tiến trình Node:
+                           cả hai curl đều hỏng, docker ps thấy
+                           container mất hoặc đang khởi động lại.)
 
 uptime cứ về không       → vòng lặp khởi động lại. Hãy đọc bài 8.2
                            TRƯỚC KHI giả định cơ sở dữ liệu là vấn

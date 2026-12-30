@@ -94,7 +94,7 @@ export default {
             'Một máy chủ production có một triệu khoá đứng hình vài giây mỗi khi một script quản trị chạy <code>KEYS *</code>. Cơ chế của chuyện đó là gì?',
           ),
           options: [
-            B('Redis executes commands on one thread, and <code>KEYS</code> walks the whole keyspace in a single uninterruptible operation, so every other client waits behind it', 'Redis chạy lệnh trên một luồng, và <code>KEYS</code> duyệt cả keyspace trong một thao tác không thể ngắt, nên mọi client khác phải xếp hàng chờ phía sau'),
+            B('<code>KEYS</code> walks the whole keyspace on the single command thread, so everyone waits', '<code>KEYS</code> duyệt cả keyspace trên luồng chạy lệnh duy nhất, nên ai cũng phải chờ'),
             B('<code>KEYS</code> takes a global lock that <code>GET</code> and <code>SET</code> also need', '<code>KEYS</code> giữ một khoá toàn cục mà <code>GET</code> và <code>SET</code> cũng cần'),
             B('The reply is large enough to exceed <code>proto-max-bulk-len</code> and the server retries it', 'Kết quả trả về lớn tới mức vượt <code>proto-max-bulk-len</code> nên máy chủ phải thử lại'),
             B('The keyspace is paged to disk and <code>KEYS</code> forces it back into memory', 'Keyspace bị đẩy ra đĩa và <code>KEYS</code> buộc nó phải nạp lại vào bộ nhớ'),
@@ -115,7 +115,7 @@ export default {
             B('Into hashing the key and looking it up in the keyspace dictionary', 'Vào việc băm tên khoá và tra nó trong từ điển keyspace'),
             B('Into serialising the value into RESP', 'Vào việc tuần tự hoá giá trị thành RESP'),
             B('Into the periodic active-expiration cycle running between commands', 'Vào chu kỳ hết hạn chủ động chạy xen giữa các lệnh'),
-            B('Into the round trip — syscalls, the TCP stack and the scheduler — not into Redis&#x27;s own work', 'Vào lượt đi về — syscall, tầng TCP và bộ lập lịch — chứ không phải vào phần việc của chính Redis'),
+            B('Into the round trip — syscalls, TCP and the scheduler, not Redis', 'Vào lượt đi về: syscall, tầng TCP, bộ lập lịch'),
           ],
           correct: 3,
           explanation: EX(
@@ -127,19 +127,19 @@ export default {
         // ── Chương 1 — Mô hình thực thi ─────────────────────────────────
         mcq({
           prompt: B(
-            'A client sends <code>SET user:1 "Cường"</code>. On the wire the value arrives as <code>$7</code>, and <code>STRLEN user:1</code> later returns 7. Why 7?',
-            'Một client gửi <code>SET user:1 "Cường"</code>. Trên đường truyền, giá trị tới dưới dạng <code>$7</code>, và về sau <code>STRLEN user:1</code> trả về 7. Vì sao lại là 7?',
+            'A client sends <code>SET user:1 "Cường"</code>. On the wire the value arrives as <code>$8</code>, and <code>STRLEN user:1</code> later returns 8. Why 8?',
+            'Một client gửi <code>SET user:1 "Cường"</code>. Trên đường truyền, giá trị tới dưới dạng <code>$8</code>, và về sau <code>STRLEN user:1</code> trả về 8. Vì sao lại là 8?',
           ),
           options: [
             B('RESP adds a two-byte <code>\\r\\n</code> terminator to the five characters', 'RESP thêm hai byte <code>\\r\\n</code> vào sau năm ký tự'),
-            B('The RESP bulk-string prefix counts <b>bytes</b>, and "Cường" is 5 characters but 7 bytes in UTF-8', 'Tiền tố bulk string của RESP đếm <b>byte</b>, mà "Cường" là 5 ký tự nhưng 7 byte trong UTF-8'),
+            B('RESP counts <b>bytes</b>, and "Cường" is 5 characters but 8 bytes', 'RESP đếm <b>byte</b>, mà "Cường" là 5 ký tự nhưng 8 byte'),
             B('Redis stores strings as UTF-16, so five characters take more space', 'Redis lưu chuỗi dưới dạng UTF-16 nên năm ký tự chiếm nhiều chỗ hơn'),
             B('The quotation marks are stored as part of the value', 'Hai dấu nháy được lưu như một phần của giá trị'),
           ],
           correct: 1,
           explanation: EX(
             'Redis stores <b>bytes</b> and knows nothing about character encodings. In UTF-8, <code>ư</code> and <code>ờ</code> take two and three bytes respectively, so "Cường" is C(1) + ư(2) + ờ... in total 7 bytes, and the bulk-string header <code>$7</code> announces exactly that. The practical consequences are everywhere in this course: <code>STRLEN</code>, <code>GETRANGE</code>, <code>SETRANGE</code> and <code>BITCOUNT</code> all work in bytes, so slicing a Vietnamese string by character index will cut a character in half. Option 1 is wrong because the <code>\\r\\n</code> follows the payload and is not counted in the length. Option 3 invents a storage format. Option 4 is a shell-quoting artefact that never reaches the server.',
-            'Redis lưu <b>byte</b> và không biết gì về bảng mã ký tự. Trong UTF-8, <code>ư</code> và <code>ờ</code> lần lượt chiếm hai và ba byte, nên "Cường" tổng cộng là 7 byte, và phần đầu bulk string <code>$7</code> khai báo đúng con số ấy. Hệ quả thực tế trải khắp khoá học này: <code>STRLEN</code>, <code>GETRANGE</code>, <code>SETRANGE</code> và <code>BITCOUNT</code> đều làm việc theo byte, nên cắt một chuỗi tiếng Việt theo chỉ số ký tự sẽ chặt đôi một chữ. Phương án 1 sai vì <code>\\r\\n</code> nằm SAU phần dữ liệu và không được tính vào độ dài. Phương án 3 bịa ra một định dạng lưu trữ. Phương án 4 là dấu nháy của shell, nó không bao giờ tới được máy chủ.',
+            'Redis lưu <b>byte</b> và không biết gì về bảng mã ký tự. Trong UTF-8, <code>ư</code> và <code>ờ</code> lần lượt chiếm hai và ba byte, nên "Cường" là C(1) + ư(2) + ờ(3) + n(1) + g(1) = 8 byte, và phần đầu bulk string <code>$8</code> khai báo đúng con số ấy. Hệ quả thực tế trải khắp khoá học này: <code>STRLEN</code>, <code>GETRANGE</code>, <code>SETRANGE</code> và <code>BITCOUNT</code> đều làm việc theo byte, nên cắt một chuỗi tiếng Việt theo chỉ số ký tự sẽ chặt đôi một chữ. Phương án 1 sai vì <code>\\r\\n</code> nằm SAU phần dữ liệu và không được tính vào độ dài. Phương án 3 bịa ra một định dạng lưu trữ. Phương án 4 là dấu nháy của shell, nó không bao giờ tới được máy chủ.',
           ),
         }),
 
@@ -150,7 +150,7 @@ export default {
           ),
           options: [
             B('Nothing — the pipelined version skipped the durability guarantees the sequential one had', 'Chẳng được gì — bản gộp lệnh đã bỏ qua những bảo đảm về độ bền mà bản tuần tự có'),
-            B('A thousand network round trips, one per command, each waiting for the previous reply', 'Một nghìn lượt đi về trên mạng, mỗi lệnh một lượt, và lượt sau phải chờ kết quả của lượt trước'),
+            B('A thousand network round trips, one per command, each waiting for the previous reply', 'Một nghìn lượt đi về trên mạng, lượt sau phải chờ kết quả của lượt trước'),
             B('A thousand separate TCP connections being opened and closed', 'Một nghìn kết nối TCP riêng lẻ được mở ra rồi đóng lại'),
             B('The server parsing each command individually instead of in a batch', 'Máy chủ phải phân tích từng lệnh một thay vì phân tích cả lô'),
           ],
@@ -170,7 +170,7 @@ export default {
             B('None — a pipeline is just the shorthand syntax for a transaction', 'Không khác gì — pipeline chỉ là cách viết tắt của một giao dịch'),
             B('A pipeline is atomic; <code>MULTI</code> merely groups commands for readability', 'Pipeline mới là nguyên tử; <code>MULTI</code> chỉ gom lệnh lại cho dễ đọc'),
             B('A pipeline rolls back on error; <code>MULTI</code> does not', 'Pipeline sẽ quay lui khi có lỗi; <code>MULTI</code> thì không'),
-            B('In a pipeline another client&#x27;s commands can run between yours; inside <code>MULTI</code>…<code>EXEC</code> nothing can', 'Trong một pipeline, lệnh của client khác có thể chạy xen giữa các lệnh của bạn; bên trong <code>MULTI</code>…<code>EXEC</code> thì không gì chen vào được'),
+            B('Other clients can cut into a pipeline, but not into <code>MULTI</code>…<code>EXEC</code>', 'Client khác chen được vào giữa pipeline, còn <code>MULTI</code>…<code>EXEC</code> thì không'),
           ],
           correct: 3,
           explanation: EX(
@@ -185,7 +185,7 @@ export default {
             'Client của bạn gửi <code>SET order:9001 confirmed</code> và nhận về <code>+OK</code>. Chữ <code>OK</code> đó thật ra bảo đảm được điều gì?',
           ),
           options: [
-            B('That the write is applied in the primary&#x27;s memory — not that it is on disk, and not that any replica has it', 'Rằng phép ghi đã áp dụng trong bộ nhớ của máy chính — chứ không phải nó đã nằm trên đĩa, cũng không phải bản sao nào đã nhận được nó'),
+            B('That the primary applied it in memory; nothing about disk or replicas', 'Rằng máy chính đã áp dụng nó trong bộ nhớ; chưa nói gì về đĩa hay bản sao'),
             B('That the write is in memory and in the AOF file on disk', 'Rằng phép ghi đã nằm trong bộ nhớ và trong tệp AOF trên đĩa'),
             B('That the write is in memory, on disk, and acknowledged by every connected replica', 'Rằng phép ghi đã nằm trong bộ nhớ, trên đĩa, và đã được mọi bản sao đang kết nối xác nhận'),
             B('That the write survives a restart, because Redis fsyncs before replying', 'Rằng phép ghi sống sót qua một lần khởi động lại, vì Redis fsync trước khi trả lời'),
@@ -288,7 +288,7 @@ export default {
           options: [
             B('<code>COUNT 500</code> is too large; <code>SCAN</code> silently truncates the iteration above 100', '<code>COUNT 500</code> quá lớn; <code>SCAN</code> âm thầm cắt ngắn vòng lặp khi vượt quá 100'),
             B('<code>UNLINK</code> deletes keys asynchronously, which invalidates the cursor', '<code>UNLINK</code> xoá khoá bất đồng bộ nên nó làm hỏng con trỏ'),
-            B('The loop ends on an empty batch, but <code>MATCH</code> filters <i>after</i> fetching, so a batch can legitimately be empty mid-scan — only a cursor of <code>0</code> means finished', 'Vòng lặp dừng khi gặp một lô rỗng, nhưng <code>MATCH</code> lọc SAU khi đã lấy dữ liệu, nên một lô hoàn toàn có thể rỗng giữa chừng — chỉ con trỏ bằng <code>0</code> mới nghĩa là đã xong'),
+            B('A batch can be empty mid-scan; only a cursor of <code>0</code> means finished', 'Lô có thể rỗng giữa chừng; chỉ con trỏ bằng <code>0</code> mới là xong'),
             B('The cursor must be reset to <code>&#x27;0&#x27;</code> at the start of every iteration', 'Con trỏ phải được đặt lại về <code>&#x27;0&#x27;</code> ở đầu mỗi vòng lặp'),
           ],
           correct: 2,
@@ -305,7 +305,7 @@ export default {
           ),
           options: [
             B('<code>UNLINK</code> only removes the key name and leaves the value to be overwritten later, so the memory is never actually returned', '<code>UNLINK</code> chỉ gỡ tên khoá và để cái giá trị đó bị ghi đè sau này, nên bộ nhớ không bao giờ thật sự được trả lại'),
-            B('<code>UNLINK</code> unlinks the key from the keyspace immediately and frees the memory on a background thread, so the 412 ms of freeing still happens — just not on the thread that serves your other clients', '<code>UNLINK</code> gỡ khoá khỏi keyspace ngay lập tức rồi giải phóng bộ nhớ trên một luồng nền, nên 412 mili giây giải phóng ấy vẫn xảy ra — chỉ là không nằm trên luồng đang phục vụ các client khác'),
+            B('It removes the key at once and frees memory on a background thread, so the 412 ms still happens, elsewhere', 'Nó gỡ khoá ngay rồi giải phóng bộ nhớ trên luồng nền, nên 412 mili giây ấy vẫn xảy ra, chỉ là ở luồng khác'),
             B('<code>UNLINK</code> is faster because it skips the keyspace notification that <code>DEL</code> emits', '<code>UNLINK</code> nhanh hơn vì nó bỏ qua thông báo keyspace mà <code>DEL</code> phát ra'),
             B('<code>DEL</code> was slower only because the set was on disk; both are O(1) once it is in memory', '<code>DEL</code> chậm hơn chỉ vì cái set nằm trên đĩa; cả hai đều O(1) một khi nó đã ở trong bộ nhớ'),
           ],
@@ -374,7 +374,7 @@ export default {
           ),
           options: [
             B('The count will converge to the exact value once the sparse encoding is promoted to dense', 'Con số sẽ hội tụ về giá trị đúng khi bản mã hoá thưa được nâng lên bản dày'),
-            B('It costs about 12 KB no matter how many uniques it holds, with roughly 0.81% standard error, and it can never tell you whether a specific ID is in it', 'Nó tốn khoảng 12 KB bất kể chứa bao nhiêu giá trị khác nhau, sai số chuẩn khoảng 0,81%, và nó không bao giờ cho bạn biết một ID cụ thể có nằm trong đó hay không'),
+            B('It costs about 12 KB for any number of uniques, and can never tell whether an ID is in it', 'Nó tốn khoảng 12 KB dù đếm bao nhiêu, và không trả lời được ID nào đã vào'),
             B('The 8 missing IDs can be recovered with <code>PFDEBUG GETREG</code> and re-added', 'Tám ID bị thiếu có thể lấy lại bằng <code>PFDEBUG GETREG</code> rồi thêm lại'),
             B('The error is random, so running the same <code>PFCOUNT</code> again may return 1004', 'Sai số là ngẫu nhiên, nên chạy lại đúng lệnh <code>PFCOUNT</code> ấy có thể ra 1004'),
           ],
@@ -393,7 +393,7 @@ export default {
           options: [
             B('Shorten the window to ten seconds so fewer requests can accumulate inside it', 'Rút cửa sổ xuống mười giây để ít yêu cầu tích lại bên trong nó hơn'),
             B('Wrap the read and the increment in <code>MULTI</code> … <code>EXEC</code>', 'Bọc phép đọc và phép tăng vào <code>MULTI</code> … <code>EXEC</code>'),
-            B('Make the increment <i>be</i> the check: <code>INCR</code> first and compare the value it returns, or put the whole sequence in one Lua script', 'Biến phép tăng THÀNH phép kiểm: <code>INCR</code> trước rồi so chính giá trị nó trả về, hoặc đưa cả chuỗi thao tác vào một kịch bản Lua'),
+            B('Make the increment the check: <code>INCR</code> first, then compare its reply, or use one Lua script', 'Cho <code>INCR</code> chạy trước rồi so giá trị nó trả về, hoặc dùng một script Lua'),
             B('Add a distributed lock around the check so only one worker evaluates the limit at a time', 'Thêm một khoá phân tán quanh phép kiểm để mỗi lúc chỉ một worker xét hạn mức'),
           ],
           correct: 2,
@@ -498,7 +498,7 @@ export default {
             'Một bảng xếp hạng chỉ được ghi nhận điểm CAO NHẤT của người chơi, không bao giờ ghi điểm thấp hơn. Hai worker có thể nộp cho cùng một người chơi trong cùng một khoảnh khắc. Lệnh đơn nào làm được, và vì sao nó hơn cách đọc-so-ghi?',
           ),
           options: [
-            B('<code>ZADD board GT score member</code> — the comparison happens inside the server, so two concurrent submissions cannot both read the old score and both win', '<code>ZADD board GT score member</code> — phép so sánh xảy ra bên trong máy chủ, nên hai lượt nộp đồng thời không thể cùng đọc điểm cũ rồi cùng thắng'),
+            B('<code>ZADD board GT score member</code> — compared inside the server, so nothing can race', '<code>ZADD board GT score member</code> — so sánh ngay trong máy chủ nên không đua'),
             B('<code>ZADD board NX score member</code> — <code>NX</code> refuses to lower an existing score', '<code>ZADD board NX score member</code> — <code>NX</code> từ chối hạ điểm của một thành viên đã có'),
             B('<code>ZINCRBY board score member</code> — incrementing can only ever move the score up', '<code>ZINCRBY board score member</code> — phép cộng dồn chỉ có thể đẩy điểm đi lên'),
             B('<code>ZADD board CH score member</code> — <code>CH</code> makes the write conditional on a change', '<code>ZADD board CH score member</code> — <code>CH</code> làm phép ghi trở thành có điều kiện'),
@@ -517,7 +517,7 @@ export default {
           ),
           options: [
             B('Staging had a smaller <code>maxmemory</code>, so Redis compressed the values', 'Môi trường thử có <code>maxmemory</code> nhỏ hơn nên Redis đã nén các giá trị lại'),
-            B('Below the listpack thresholds all three are one flat listpack; each converts to its real structure only after crossing a limit', 'Dưới ngưỡng listpack thì cả ba đều là một listpack phẳng; mỗi loại chỉ chuyển sang cấu trúc thật sau khi vượt một ngưỡng'),
+            B('Small ones are all one flat listpack; each converts only after crossing a limit', 'Khi còn nhỏ cả ba đều là listpack phẳng; vượt ngưỡng mới chuyển sang cấu trúc thật'),
             B('<code>MEMORY USAGE</code> samples nested values, so small collections are reported inaccurately', '<code>MEMORY USAGE</code> lấy mẫu các giá trị lồng nhau, nên collection nhỏ bị báo sai'),
             B('Sorted sets only allocate their skip list when a range query is first issued against them', 'Sorted set chỉ cấp phát skip list của nó khi lần đầu có một truy vấn theo khoảng chạy trên nó'),
           ],
@@ -536,14 +536,14 @@ export default {
           ),
           options: [
             B('Because <code>HSET</code> always creates a hashtable and only a rewrite can compact it', 'Vì <code>HSET</code> luôn tạo ra hashtable, và chỉ một lần ghi lại mới nén nó xuống được'),
-            B('Because <b>either</b> threshold flips it, and the value exceeds <code>hash-max-listpack-value</code> (64 bytes)', 'Vì <b>một trong hai</b> ngưỡng đủ để lật nó, và giá trị này vượt <code>hash-max-listpack-value</code> (64 byte)'),
+            B('<b>Either</b> threshold flips it, and 100 bytes exceeds <code>hash-max-listpack-value</code>', '<b>Một</b> ngưỡng là đủ lật, và 100 byte vượt <code>hash-max-listpack-value</code>'),
             B('Because a listpack can only hold integer values', 'Vì listpack chỉ chứa được giá trị kiểu số nguyên'),
             B('Because the hash was created before <code>hash-max-listpack-entries</code> was configured', 'Vì cái hash này được tạo trước khi <code>hash-max-listpack-entries</code> được cấu hình'),
           ],
           correct: 1,
           explanation: EX(
-            'There are two thresholds and they are an OR, not an AND: <code>hash-max-listpack-entries</code> (128 fields) and <code>hash-max-listpack-value</code> (64 bytes for any single value). Crossing either one rebuilds the hash as a hashtable, and — as everywhere else in Redis — <b>the conversion never reverses</b>: shorten the value back to 10 bytes and the encoding stays <code>hashtable</code>. The cost is real, roughly 60 to 100 bytes of overhead per field before your data, which is why the same 1,000,000 objects cost 89 MB as top-level keys and 26 MB bucketed 100-per-hash. It is also why <code>OBJECT ENCODING</code> is the fastest memory diagnosis you have: one command tells you whether a key is paying the compact price or the dictionary price.',
-            'Có hai ngưỡng và chúng là quan hệ HOẶC, không phải VÀ: <code>hash-max-listpack-entries</code> (128 trường) và <code>hash-max-listpack-value</code> (64 byte cho bất kỳ một giá trị nào). Vượt một trong hai là cái hash được dựng lại thành hashtable, và — như mọi chỗ khác trong Redis — <b>phép chuyển đổi không bao giờ đảo ngược</b>: rút giá trị xuống còn 10 byte thì cách mã hoá vẫn là <code>hashtable</code>. Cái giá là thật, khoảng 60 đến 100 byte phụ trội cho mỗi trường trước cả phần dữ liệu của bạn, và đó là lý do cùng 1.000.000 đối tượng tốn 89 MB khi làm khoá cấp cao nhất và chỉ 26 MB khi gom 100 cái vào một hash. Nó cũng là lý do <code>OBJECT ENCODING</code> là phép chẩn đoán bộ nhớ nhanh nhất bạn có: một câu lệnh cho biết một khoá đang trả giá gọn hay giá từ điển.',
+            'There are two thresholds and they are an OR, not an AND: <code>hash-max-listpack-entries</code> (512 fields by default) and <code>hash-max-listpack-value</code> (64 bytes for any single value). Crossing either one rebuilds the hash as a hashtable, and — as everywhere else in Redis — <b>the conversion never reverses</b>: shorten the value back to 10 bytes and the encoding stays <code>hashtable</code>. The cost is real, roughly 60 to 100 bytes of overhead per field before your data, which is why the same 1,000,000 objects cost 89 MB as top-level keys and 26 MB bucketed 100-per-hash. It is also why <code>OBJECT ENCODING</code> is the fastest memory diagnosis you have: one command tells you whether a key is paying the compact price or the dictionary price.',
+            'Có hai ngưỡng và chúng là quan hệ HOẶC, không phải VÀ: <code>hash-max-listpack-entries</code> (mặc định 512 trường) và <code>hash-max-listpack-value</code> (64 byte cho bất kỳ một giá trị nào). Vượt một trong hai là cái hash được dựng lại thành hashtable, và — như mọi chỗ khác trong Redis — <b>phép chuyển đổi không bao giờ đảo ngược</b>: rút giá trị xuống còn 10 byte thì cách mã hoá vẫn là <code>hashtable</code>. Cái giá là thật, khoảng 60 đến 100 byte phụ trội cho mỗi trường trước cả phần dữ liệu của bạn, và đó là lý do cùng 1.000.000 đối tượng tốn 89 MB khi làm khoá cấp cao nhất và chỉ 26 MB khi gom 100 cái vào một hash. Nó cũng là lý do <code>OBJECT ENCODING</code> là phép chẩn đoán bộ nhớ nhanh nhất bạn có: một câu lệnh cho biết một khoá đang trả giá gọn hay giá từ điển.',
           ),
         }),
 
@@ -611,7 +611,7 @@ export default {
           options: [
             B('<code>HGETALL</code> returns fields in an unspecified order, so the value was matched to the wrong field', '<code>HGETALL</code> trả về các trường theo thứ tự không xác định nên giá trị đã bị ghép nhầm trường'),
             B('The write silently failed because <code>false</code> is not a valid hash value', 'Phép ghi thất bại âm thầm vì <code>false</code> không phải một giá trị hash hợp lệ'),
-            B('Redis stores only bytes, so the field comes back as the <b>string</b> <code>"false"</code>, which is truthy in JavaScript — the value must be coerced explicitly', 'Redis chỉ lưu byte, nên trường ấy trở về dưới dạng <b>chuỗi</b> <code>"false"</code>, mà chuỗi đó là truthy trong JavaScript — giá trị phải được ép kiểu tường minh'),
+            B('The field comes back as the <b>string</b> <code>"false"</code>, which is truthy in JavaScript', 'Trường ấy trở về là <b>chuỗi</b> <code>"false"</code>, mà chuỗi đó là truthy trong JavaScript'),
             B('The flag needed <code>HSETNX</code>; <code>HSET</code> does not overwrite an existing field', 'Cờ này cần dùng <code>HSETNX</code>; <code>HSET</code> không ghi đè một trường đã có'),
           ],
           correct: 2,
@@ -628,7 +628,7 @@ export default {
             'Thứ tự nào giữa phép ghi cơ sở dữ liệu và thao tác bộ đệm là đúng, và vì sao?',
           ),
           options: [
-            B('Commit the database transaction, <b>then delete</b> the cache key — deleting is idempotent and self-correcting, and the TTL is the backstop if the delete fails', 'Commit giao dịch cơ sở dữ liệu, <b>rồi XOÁ</b> khoá bộ đệm — phép xoá là luỹ đẳng và tự sửa được, còn TTL là lưới đỡ nếu phép xoá thất bại'),
+            B('Commit, <b>then delete</b> the cache key: a repeated delete is harmless, and the TTL covers a failed one', 'Commit, <b>rồi XOÁ</b> khoá bộ đệm: xoá lại cũng vô hại, và TTL đỡ được lúc phép xoá thất bại'),
             B('Delete the cache key first, then commit the database transaction, so no reader can see the old value', 'Xoá khoá bộ đệm trước, rồi mới commit giao dịch cơ sở dữ liệu, để không người đọc nào thấy được giá trị cũ'),
             B('Commit the database transaction, then <b>write the new value into</b> the cache, saving the next reader a database round trip', 'Commit giao dịch cơ sở dữ liệu, rồi <b>GHI giá trị mới vào</b> bộ đệm, tiết kiệm cho người đọc kế tiếp một lượt đi về cơ sở dữ liệu'),
             B('Wrap both in <code>MULTI</code> … <code>EXEC</code> so the cache and the database change together', 'Bọc cả hai vào <code>MULTI</code> … <code>EXEC</code> để bộ đệm và cơ sở dữ liệu đổi cùng nhau'),
@@ -649,7 +649,7 @@ export default {
             B('More jitter — spreading the expiry over a wider window', 'Thêm nhiễu nữa — trải thời điểm hết hạn ra một cửa sổ rộng hơn'),
             B('A shorter TTL, so the key is refreshed before the traffic peak', 'Một TTL ngắn hơn, để khoá được làm mới trước khi lưu lượng lên đỉnh'),
             B('Raising <code>maxmemory</code> so the key is never evicted', 'Nâng <code>maxmemory</code> để khoá không bao giờ bị đẩy đi'),
-            B('Single-flight: one miss takes <code>SET lock:key token NX EX 10</code> and recomputes; the rest wait and re-read', 'Gộp lượt: một lượt trượt giành <code>SET lock:key token NX EX 10</code> rồi tính lại; số còn lại chờ rồi đọc lại'),
+            B('One miss locks with <code>SET NX EX</code> and recomputes; others wait', 'Một lượt trượt giữ khoá <code>SET NX EX</code> rồi tính lại; số còn lại chờ'),
           ],
           correct: 3,
           explanation: EX(
@@ -666,7 +666,7 @@ export default {
           options: [
             B('Cache A — a 99% hit ratio is the healthier cache by any standard', 'Bộ đệm A — tỉ lệ trúng 99% là bộ đệm khoẻ hơn theo mọi tiêu chuẩn'),
             B('They are equivalent; hit ratio is the only comparable measure across caches', 'Hai cái tương đương; tỉ lệ trúng là thước đo duy nhất so sánh được giữa các bộ đệm'),
-            B('Cache B — work avoided is hits × cost per miss, so B saves about 150 hours a day against A&#x27;s 400 seconds', 'Bộ đệm B — công sức tiết kiệm được bằng số lượt trúng nhân chi phí một lượt trượt, nên B tiết kiệm khoảng 150 giờ mỗi ngày so với 400 giây của A'),
+            B('Cache B — it saves about 150 hours of work a day, against 400 seconds for A', 'Bộ đệm B — mỗi ngày nó tiết kiệm khoảng 150 giờ, còn A chỉ 400 giây'),
             B('Cache A — B&#x27;s 40% miss rate means it is actively harming latency', 'Bộ đệm A — tỉ lệ trượt 40% của B nghĩa là nó đang làm hại độ trễ'),
           ],
           correct: 2,
@@ -683,7 +683,7 @@ export default {
           ),
           options: [
             B('A cold cache that has not warmed up; increase the TTL and wait', 'Một bộ đệm nguội chưa kịp ấm lên; hãy tăng TTL rồi chờ'),
-            B('Cache penetration — nothing ever caches "not found", so cache that answer too, as a short-TTL sentinel', 'Cache penetration — chẳng có gì đi đệm cái "không có", nên hãy đệm cả câu trả lời ấy bằng một chuỗi mốc TTL ngắn'),
+            B('Cache penetration — "not found" is never cached; store a short-TTL sentinel for it', 'Cache penetration — kết quả "không có" chưa hề được đệm; hãy đệm nó với TTL ngắn'),
             B('Eviction under memory pressure; raise <code>maxmemory</code>', 'Bị đẩy khoá do sức ép bộ nhớ; hãy nâng <code>maxmemory</code>'),
             B('A stampede caused by synchronised expiry; adding jitter to the TTLs will spread the herd out', 'Giẫm đạp do các khoá cùng hết hạn một nhịp; thêm nhiễu vào các TTL sẽ trải đám đông ra'),
           ],
@@ -829,7 +829,7 @@ export default {
             ),
           ),
           options: [
-            B('The <code>GET</code> happens <b>before</b> the <code>WATCH</code>, so a change in that window is never detected and <code>EXEC</code> happily commits a decision made on a stale value', 'Lệnh <code>GET</code> chạy <b>TRƯỚC</b> <code>WATCH</code>, nên một thay đổi rơi vào cửa sổ đó không bao giờ bị phát hiện, và <code>EXEC</code> vui vẻ commit một quyết định dựa trên giá trị đã cũ'),
+            B('<code>GET</code> runs <b>before</b> <code>WATCH</code>, so a change in between goes undetected', '<code>GET</code> chạy <b>TRƯỚC</b> <code>WATCH</code>, nên thay đổi xen giữa không bị phát hiện'),
             B('<code>UNWATCH</code> should not be called on the early-out path; <code>EXEC</code> would have cleared the watch anyway', 'Không nên gọi <code>UNWATCH</code> ở nhánh thoát sớm; đằng nào <code>EXEC</code> cũng đã xoá phép canh rồi'),
             B('<code>DECRBY</code> cannot be queued inside <code>MULTI</code> when the key is watched', 'Không thể xếp <code>DECRBY</code> vào trong <code>MULTI</code> khi khoá đang bị canh'),
             B('<code>res !== null</code> is wrong; an aborted <code>EXEC</code> returns an empty array', '<code>res !== null</code> là sai; một <code>EXEC</code> bị huỷ sẽ trả về mảng rỗng'),
@@ -849,7 +849,7 @@ export default {
           options: [
             B('Redis lost the lock; enabling AOF with <code>appendfsync always</code> would have prevented it', 'Redis đã làm mất cái khoá; bật AOF với <code>appendfsync always</code> thì đã ngăn được'),
             B('The TTL was too short; setting <code>PX 60000</code> makes the lock correct', 'TTL quá ngắn; đặt <code>PX 60000</code> là cái khoá trở nên đúng'),
-            B('This is inherent — a lock with a TTL is a <b>lease</b>; correctness must come from fencing tokens or an idempotent operation', 'Đây là chuyện cố hữu — một cái khoá có TTL là một hợp đồng thuê CÓ HẠN; tính đúng đắn phải đến từ token hàng rào hoặc một thao tác luỹ đẳng'),
+            B('A lock with a TTL is a <b>lease</b>; correctness needs fencing tokens or idempotency', 'Khoá có TTL là hợp đồng thuê; cần token hàng rào hoặc thao tác luỹ đẳng'),
             B('Redlock across five independent masters removes the problem', 'Redlock trên năm máy chính độc lập sẽ xoá bỏ vấn đề này'),
           ],
           correct: 2,
@@ -867,7 +867,7 @@ export default {
           ),
           options: [
             B('The message was queued and will be delivered when a subscriber connects', 'Thông điệp đã được xếp hàng và sẽ được giao khi có một subscriber kết nối'),
-            B('No connection was subscribed to that channel, so the message was written to nobody and is gone permanently', 'Không kết nối nào đang đăng ký kênh đó, nên thông điệp không được ghi tới ai cả và mất vĩnh viễn'),
+            B('Nobody was subscribed to that channel, so the message is gone for good', 'Không ai đang đăng ký kênh đó, nên thông điệp mất vĩnh viễn'),
             B('The publish failed and should be retried', 'Phép phát đã thất bại và cần được thử lại'),
             B('Zero <b>new</b> subscribers received it; existing ones still did', 'Không có subscriber <b>MỚI</b> nào nhận được nó; những subscriber đang có thì vẫn nhận'),
           ],
@@ -937,7 +937,7 @@ export default {
           ),
           options: [
             B('<code>XDEL</code> is asynchronous; the memory returns on the next background cycle', '<code>XDEL</code> là bất đồng bộ; bộ nhớ sẽ về ở chu kỳ nền kế tiếp'),
-            B('A stream packs entries into macro nodes, so <code>XDEL</code> only marks one deleted; bound it at write time with <code>MAXLEN ~</code> or <code>MINID</code>', 'Stream gói các mục vào những nút lớn nên <code>XDEL</code> chỉ đánh dấu là đã xoá; hãy chặn ngay lúc ghi bằng <code>MAXLEN ~</code> hoặc <code>MINID</code>'),
+            B('<code>XDEL</code> only marks entries in packed nodes; bound it with <code>MAXLEN ~</code> or <code>MINID</code>', '<code>XDEL</code> chỉ đánh dấu mục trong nút lớn; hãy chặn trần bằng <code>MAXLEN ~</code> hoặc <code>MINID</code>'),
             B('<code>MEMORY USAGE</code> samples nested values and is simply inaccurate for streams', '<code>MEMORY USAGE</code> lấy mẫu các giá trị lồng nhau nên với stream thì nó đơn giản là không chính xác'),
             B('The consumer group&#x27;s pending list still references the entries, so they cannot be freed', 'Danh sách chờ của nhóm tiêu thụ vẫn còn tham chiếu tới các mục đó nên chúng không thể được giải phóng'),
           ],
@@ -956,7 +956,7 @@ export default {
           options: [
             B('Nothing — <code>XAUTOCLAIM</code> checks whether the owning consumer is still connected before taking anything', 'Không sao cả — <code>XAUTOCLAIM</code> có kiểm xem consumer đang giữ còn kết nối hay không trước khi lấy đi thứ gì'),
             B('The sweeper will keep returning an empty list, because a consumer that is still working resets the idle clock on every command it sends', 'Sweeper sẽ liên tục trả về danh sách rỗng, vì một consumer còn đang làm việc sẽ đặt lại đồng hồ chờ mỗi lần nó gửi một lệnh'),
-            B('It claims work from consumers that are still doing it, so the job runs twice concurrently — and because the second run also takes 45 seconds, the problem amplifies itself', 'Nó giành việc từ những consumer vẫn đang làm dở, nên công việc chạy hai lần cùng lúc — và vì lần chạy thứ hai cũng mất 45 giây, vấn đề tự khuếch đại lên'),
+            B('It claims jobs still being worked on, so they run twice at once, and the extra load makes it worse', 'Nó giành cả việc đang làm dở, nên việc chạy hai lần cùng lúc, và tải thêm ấy làm tình hình tệ hơn'),
             B('The claim is rejected with <code>BUSYGROUP</code> until the original consumer acknowledges', 'Phép giành bị từ chối với lỗi <code>BUSYGROUP</code> cho tới khi consumer gốc ack'),
           ],
           correct: 2,
@@ -976,7 +976,7 @@ export default {
             B('<code>MISCONF</code> under <code>allkeys-lru</code> — evictions could not keep up', '<code>MISCONF</code> dưới chính sách <code>allkeys-lru</code> — việc đẩy khoá không theo kịp'),
             B('<code>NOREPLICAS</code> under <code>volatile-ttl</code>', '<code>NOREPLICAS</code> dưới chính sách <code>volatile-ttl</code>'),
             B('<code>READONLY</code> — the instance demoted itself to a replica to protect the data', '<code>READONLY</code> — máy chủ tự hạ mình thành bản sao để bảo vệ dữ liệu'),
-            B('<code>OOM command not allowed when used memory &gt; &#x27;maxmemory&#x27;.</code> under <code>noeviction</code>, which is the default', '<code>OOM command not allowed when used memory &gt; &#x27;maxmemory&#x27;.</code> dưới chính sách <code>noeviction</code>, vốn là mặc định'),
+            B('<code>OOM command not allowed</code> under <code>noeviction</code>, the default', '<code>OOM command not allowed</code> dưới <code>noeviction</code>, mặc định'),
           ],
           correct: 3,
           explanation: EX(
@@ -991,7 +991,7 @@ export default {
             'Một máy chủ duy nhất chứa bộ đệm sản phẩm, một hàng đợi đơn hàng dựng trên Stream, phiên đăng nhập của người dùng và một khoá phân tán. Chính sách là <code>allkeys-lru</code>. Nguy hiểm cụ thể ở đây là gì?',
           ),
           options: [
-            B('Eviction does not know what a key is <b>for</b>, so it can silently delete the order stream, a live session or a held lock', 'Việc đẩy khoá không biết một khoá <b>dùng để làm gì</b>, nên nó có thể âm thầm xoá stream đơn hàng, một phiên đang sống hay một khoá đang được giữ'),
+            B('Eviction ignores what a key is <b>for</b>: the order stream or a lock can silently vanish', 'Nó không biết khoá <b>dùng làm gì</b>: stream đơn hàng hay khoá đang giữ có thể mất'),
             B('Nothing serious — Redis will not evict a Stream or a key without a TTL', 'Không có gì nghiêm trọng — Redis sẽ không đẩy một Stream hay một khoá không có TTL'),
             B('Eviction will fail with <code>OOM</code> once it reaches a key type it cannot evict', 'Việc đẩy khoá sẽ hỏng với lỗi <code>OOM</code> khi nó chạm tới một kiểu khoá mà nó không đẩy được'),
             B('The LRU approximation samples only five keys, so it will evict the cache first by construction', 'Phép xấp xỉ LRU chỉ lấy mẫu năm khoá, nên theo thiết kế nó sẽ đẩy bộ đệm đi trước'),
@@ -1009,7 +1009,7 @@ export default {
             'Một máy chủ giữ 1,2 GB có RSS leo lên 2,28 GB trong hai giây mỗi lần <code>BGSAVE</code>, trong khi <code>used_memory</code> không hề nhúc nhích. Trên một máy chủ mới dựng, cũng lần lưu ấy gây ra những cú vọt độ trễ hàng trăm mili giây. Hai chuyện đang xảy ra là gì?',
           ),
           options: [
-            B('Copy-on-write during the fork, which <code>used_memory</code> cannot see, plus Transparent Huge Pages making each copy 2 MB', 'Sao-khi-ghi trong lúc fork, thứ mà <code>used_memory</code> không nhìn thấy, cộng với Transparent Huge Pages làm mỗi lần sao chép tốn 2 MB'),
+            B('Copy-on-write during the fork, made worse by 2 MB Transparent Huge Pages', 'Sao-khi-ghi trong lúc fork, nặng thêm vì Transparent Huge Pages 2 MB'),
             B('Memory fragmentation, which <code>activedefrag yes</code> would remove', 'Phân mảnh bộ nhớ, thứ mà <code>activedefrag yes</code> sẽ dọn được'),
             B('The RDB file being buffered in memory before being written, and slow disk I/O', 'Tệp RDB được đệm trong bộ nhớ trước khi ghi ra, cộng với đĩa vào-ra chậm'),
             B('The replication backlog being allocated for the duration of the save', 'Vùng đệm nhân bản được cấp phát trong suốt thời gian lưu'),
@@ -1028,7 +1028,7 @@ export default {
           ),
           options: [
             B('At most one second, because the last rule saves every 60 seconds regardless of load', 'Nhiều nhất một giây, vì luật cuối cùng lưu mỗi 60 giây bất kể tải'),
-            B('Up to about a minute — the three rules are ORed, and on a busy instance "10,000 changes in 60 s" is the one that fires', 'Tới khoảng một phút — ba luật là quan hệ HOẶC, và trên máy bận thì luật "10.000 thay đổi trong 60 giây" mới là luật nổ'),
+            B('About a minute: the rules are ORed, and "10,000 changes in 60 s" fires first', 'Khoảng một phút: các luật là HOẶC, và luật 60 giây nổ trước'),
             B('Nothing — <code>BGSAVE</code> runs after every write once the first rule is satisfied', 'Không mất gì — <code>BGSAVE</code> chạy sau mỗi phép ghi một khi luật đầu tiên được thoả'),
             B('Up to an hour, because the first rule is the only one that applies to a single change', 'Tới một giờ, vì luật đầu tiên là luật duy nhất áp cho một thay đổi đơn lẻ'),
           ],
@@ -1048,7 +1048,7 @@ export default {
           options: [
             B('The config must be mounted read-write so Redis can rewrite it at startup', 'Tệp cấu hình phải được gắn ở chế độ ghi được để Redis viết lại nó lúc khởi động'),
             B('<code>protected-mode</code> overrides a mounted config file and must be disabled first', '<code>protected-mode</code> ghi đè lên tệp cấu hình được gắn vào và phải bị tắt trước'),
-            B('Two independent problems: the image ignores a mounted config unless you pass its path, and <code>-p 6379:6379</code> publishes past UFW', 'Hai vấn đề độc lập: ảnh bỏ qua tệp cấu hình được gắn vào trừ khi bạn truyền đường dẫn, và <code>-p 6379:6379</code> công bố cổng vượt qua UFW'),
+            B('The image ignores a mounted config without its path, and <code>-p</code> bypasses UFW', 'Ảnh bỏ qua tệp cấu hình nếu không truyền đường dẫn, và <code>-p</code> vượt qua UFW'),
             B('Alpine images ship without the config parser, so all directives are silently skipped', 'Ảnh nền Alpine không kèm bộ phân tích cấu hình nên mọi chỉ thị đều bị bỏ qua âm thầm'),
           ],
           correct: 2,
@@ -1067,7 +1067,7 @@ export default {
             B('Only read and write keys; administrative commands need a separate ACL user', 'Chỉ đọc và ghi khoá; các lệnh quản trị cần một người dùng ACL riêng'),
             B('Read and write, plus <code>CONFIG GET</code>, but not <code>CONFIG SET</code> or <code>FLUSHALL</code>', 'Đọc và ghi, cộng thêm <code>CONFIG GET</code>, nhưng không được <code>CONFIG SET</code> hay <code>FLUSHALL</code>'),
             B('Whatever the <code>redis.conf</code> <code>rename-command</code> directives leave available', 'Bất cứ thứ gì mà các chỉ thị <code>rename-command</code> trong <code>redis.conf</code> còn để lại'),
-            B('Everything — <code>requirepass</code> only adds a password to the <code>default</code> user, which keeps <code>+@all ~* &amp;*</code>', 'Mọi thứ — <code>requirepass</code> chỉ thêm mật khẩu cho người dùng <code>default</code>, mà người dùng ấy vẫn giữ <code>+@all ~* &amp;*</code>'),
+            B('Everything: it only puts a password on <code>default</code>, still <code>+@all ~*</code>', 'Mọi thứ: nó chỉ thêm mật khẩu cho <code>default</code>, vẫn <code>+@all ~*</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -1085,7 +1085,7 @@ export default {
             B('<code>tcp-backlog</code> defaults to 511 and caps the number of established connections', '<code>tcp-backlog</code> mặc định là 511 và nó chặn số kết nối đã thiết lập'),
             B('<code>timeout 0</code> means idle connections are never closed, so the pool exhausts itself', '<code>timeout 0</code> nghĩa là kết nối nhàn rỗi không bao giờ bị đóng, nên pool tự làm cạn chính nó'),
             B('<code>maxmemory-clients</code> is evicting client connections before the limit is reached', '<code>maxmemory-clients</code> đang đẩy các kết nối client đi trước khi chạm hạn mức'),
-            B('The process file-descriptor limit is 1024, and Redis silently lowers <code>maxclients</code> to fit — it logs the reduction at startup', 'Giới hạn số file descriptor của tiến trình là 1024, và Redis âm thầm hạ <code>maxclients</code> xuống cho vừa — nó có ghi log lần hạ ấy lúc khởi động'),
+            B('The process has 1024 file descriptors, so Redis lowered <code>maxclients</code> at startup', 'Tiến trình chỉ có 1024 file descriptor, nên Redis tự hạ <code>maxclients</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -1101,7 +1101,7 @@ export default {
             'Một client ghi <code>SET order:9001 confirmed</code>, nhận về <code>+OK</code>, và một giây sau thì máy chứa bản chính chết. Một bản sao được đề bạt lên. Bạn nói gì được về đơn hàng đó?',
           ),
           options: [
-            B('It may be gone — replication is asynchronous, so the reply was sent before any replica had the write', 'Nó có thể đã mất — nhân bản là bất đồng bộ, nên kết quả trả về đã được gửi trước khi bất kỳ bản sao nào có được phép ghi ấy'),
+            B('It may be gone — replication is asynchronous and the reply waited for no replica', 'Nó có thể đã mất — phản hồi được gửi đi mà không chờ bản sao nào'),
             B('It is safe — a primary does not acknowledge a write until at least one replica has it', 'Nó an toàn — bản chính không xác nhận một phép ghi cho tới khi ít nhất một bản sao đã nhận'),
             B('It is safe if <code>appendfsync everysec</code> is enabled, because the AOF is replicated', 'Nó an toàn nếu bật <code>appendfsync everysec</code>, vì tệp AOF được nhân bản'),
             B('It is safe as long as <code>min-replicas-to-write 1</code> is set, which makes the write synchronous', 'Nó an toàn miễn là có đặt <code>min-replicas-to-write 1</code>, vì thiết lập đó làm phép ghi trở thành đồng bộ'),
@@ -1120,7 +1120,7 @@ export default {
           ),
           options: [
             B('Yes — <code>quorum 1</code> means a single Sentinel is authorised to fail over alone', 'Có — <code>quorum 1</code> nghĩa là một Sentinel đơn lẻ được phép tự chuyển đổi dự phòng'),
-            B('No — the quorum only declares the primary objectively down; the failover itself still needs a <b>majority</b>, 2 of 3', 'Không — quorum chỉ tuyên bản chính là chết khách quan; bản thân phép chuyển đổi vẫn cần <b>đa số</b>, tức 2 trong 3'),
+            B('No — the quorum only marks it down; failing over needs a <b>majority</b>', 'Không — quorum chỉ đánh dấu là chết; chuyển đổi cần <b>đa số</b>'),
             B('No — a failover requires all three Sentinels to agree', 'Không — chuyển đổi dự phòng đòi cả ba Sentinel phải đồng ý'),
             B('Yes, but only after <code>failover-timeout</code> has elapsed twice', 'Có, nhưng chỉ sau khi <code>failover-timeout</code> đã trôi qua hai lần'),
           ],
@@ -1139,7 +1139,7 @@ export default {
           options: [
             B('Enable <code>cluster-require-full-coverage no</code>, which lets multi-key commands span slots', 'Bật <code>cluster-require-full-coverage no</code> để các lệnh nhiều khoá được trải qua nhiều slot'),
             B('Send the commands through <code>redis-cli -c</code>, which follows the redirects and reassembles the reply', 'Gửi lệnh qua <code>redis-cli -c</code>, nó sẽ đi theo các chỉ dẫn chuyển hướng rồi ráp lại kết quả'),
-            B('Give the keys a hash tag like <code>{u1042}:profile</code> — only the first braces are hashed; the cost is that every key with that tag lives on one node', 'Đặt cho khoá một nhãn băm như <code>{u1042}:profile</code> — chỉ cặp ngoặc đầu tiên được băm; cái giá là mọi khoá mang nhãn ấy đều nằm trên một nút'),
+            B('Use a hash tag like <code>{u1042}:profile</code>; all keys with that tag then share one node', 'Dùng nhãn băm như <code>{u1042}:profile</code>; đổi lại mọi khoá cùng nhãn nằm trên một nút'),
             B('Wrap the writes in <code>MULTI</code> … <code>EXEC</code>, which routes the whole block to one node', 'Bọc các phép ghi vào <code>MULTI</code> … <code>EXEC</code>, cả khối sẽ được định tuyến về một nút'),
           ],
           correct: 2,
@@ -1158,7 +1158,7 @@ export default {
           options: [
             B('Genuine overload — the instance is saturated and needs more capacity', 'Quá tải thật sự — máy chủ đã bão hoà và cần thêm năng lực'),
             B('A network problem between the client and the server', 'Một vấn đề mạng giữa client và máy chủ'),
-            B('One slow O(N) command blocking the single thread — <b>falling</b> throughput with rising latency is the fingerprint', 'Một lệnh O(N) chậm đang chặn cái luồng duy nhất — thông lượng <b>TỤT</b> mà độ trễ tăng chính là dấu vân tay'),
+            B('One slow O(N) command is holding the single command thread', 'Một lệnh O(N) chậm đang giữ luồng chạy lệnh duy nhất'),
             B('Memory pressure — evictions are consuming the command thread', 'Sức ép bộ nhớ — việc đẩy khoá đang ngốn hết luồng lệnh'),
           ],
           correct: 2,
@@ -1175,7 +1175,7 @@ export default {
           ),
           options: [
             B('<code>redis-cli --latency-history -i 10</code> from your laptop, compared against the production graph', '<code>redis-cli --latency-history -i 10</code> chạy từ máy tính của bạn, đem so với đồ thị trên production'),
-            B('<code>redis-cli --intrinsic-latency 30</code>, run <b>on the Redis host</b> — it measures the machine&#x27;s own scheduling floor, with no Redis involved', '<code>redis-cli --intrinsic-latency 30</code>, chạy <b>TRÊN CHÍNH MÁY CHỦ REDIS</b> — nó đo cái sàn lập lịch của bản thân cái máy, không dính gì tới Redis'),
+            B('<code>redis-cli --intrinsic-latency 30</code>, run <b>on the Redis host</b>; it measures the machine alone', '<code>redis-cli --intrinsic-latency 30</code>, chạy <b>ngay trên máy chủ Redis</b>; nó chỉ đo riêng cái máy'),
             B('<code>MONITOR</code> piped through <code>grep</code>, to see which commands arrive during the spikes', '<code>MONITOR</code> đẩy qua <code>grep</code>, để xem những lệnh nào tới trong lúc có cú vọt'),
             B('<code>MEMORY DOCTOR</code>, which reports whether the host is under memory pressure', '<code>MEMORY DOCTOR</code>, nó báo xem máy có đang chịu sức ép bộ nhớ hay không'),
           ],

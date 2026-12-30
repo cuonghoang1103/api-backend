@@ -86,7 +86,7 @@ export default {
           options: [
             B('React counts elements and throws past a limit', 'React đếm phần tử và báo lỗi khi vượt giới hạn'),
             B('CSS cannot target more than one root element', 'CSS không thể nhắm tới quá một phần tử gốc'),
-            B('A function returns one value, and each JSX root compiles to one createElement call', 'Một hàm trả về một giá trị, và mỗi gốc JSX biên dịch thành một lời gọi createElement'),
+            B('A function returns one value, so one createElement', 'Hàm trả về một giá trị, nên chỉ một createElement'),
             B('The browser only accepts one element per component file', 'Trình duyệt chỉ chấp nhận một phần tử cho mỗi file component'),
           ],
           correct: 2,
@@ -105,7 +105,7 @@ export default {
           options: [
             B('The child imports the parent and calls its method', 'Con import cha và gọi phương thức của cha'),
             B('The child writes to a global variable the parent polls', 'Con ghi vào một biến toàn cục để cha thăm dò'),
-            B('The parent passes a callback prop and the child calls it on click', 'Cha truyền một prop callback và con gọi nó khi click'),
+            B('The parent passes a callback; the child calls it on click', 'Cha truyền callback, con gọi nó khi click'),
             B('The child mutates a shared props object the parent reads', 'Con sửa một object props dùng chung để cha đọc'),
           ],
           correct: 2,
@@ -123,7 +123,7 @@ export default {
             B('Creates a copy of the Button component', 'Tạo một bản sao của component Button'),
             B('Merges Button into the parent&#x27;s scope', 'Trộn Button vào phạm vi của cha'),
             B('Freezes the props so they cannot change', 'Đóng băng props để chúng không đổi được'),
-            B('Passes every key of the props object as an individual prop', 'Truyền từng khoá của object props thành một prop riêng'),
+            B('Passes every key as its own prop', 'Truyền từng khoá thành prop riêng'),
           ],
           correct: 3,
           explanation: EX(
@@ -139,7 +139,7 @@ export default {
           options: [
             B('It is written entirely without JSX, using createElement', 'Nó được viết hoàn toàn không dùng JSX, chỉ dùng createElement'),
             B('It never accepts children and takes no props from a parent', 'Nó không bao giờ nhận children và không lấy prop từ cha'),
-            B('Given the same props and state, it always renders the same output with no side effects', 'Với cùng props và state, nó luôn render cùng kết quả, không gây hiệu ứng phụ'),
+            B('The same input always renders the same output', 'Cùng đầu vào thì luôn render ra cùng kết quả'),
             B('It contains no hooks at all and never holds any state', 'Nó hoàn toàn không chứa hook nào và không giữ state'),
           ],
           correct: 2,
@@ -201,7 +201,7 @@ export default {
           ),
           options: [
             B('In the child that changes it most often', 'Trong đứa con thay đổi nó thường xuyên nhất'),
-            B('In their nearest common parent, passed down as props', 'Ở component cha chung gần nhất, truyền xuống làm props'),
+            B('In their closest common parent, as props', 'Ở cha chung gần nhất, truyền làm props'),
             B('Duplicated in each sibling and kept in sync', 'Nhân đôi trong mỗi anh em rồi giữ đồng bộ'),
             B('In a module-level variable outside React', 'Trong một biến cấp module bên ngoài React'),
           ],
@@ -220,7 +220,7 @@ export default {
           ),
           options: [
             B('It throws an error on the first keystroke', 'Nó ném lỗi ngay phím đầu tiên'),
-            B('It is read-only — typing does nothing, and React warns about it', 'Nó chỉ đọc — gõ không có tác dụng, và React cảnh báo về việc này'),
+            B('It is read-only, and React warns you', 'Nó chỉ đọc, và React cảnh báo'),
             B('It works normally and updates on its own', 'Nó chạy bình thường và tự cập nhật'),
             B('It becomes an uncontrolled input', 'Nó trở thành ô không kiểm soát'),
           ],
@@ -258,12 +258,12 @@ export default {
             B('Omitting the array entirely', 'Bỏ hẳn mảng đi'),
             B('An empty array []', 'Một mảng rỗng []'),
             B('[someValue]', '[someValue]'),
-            B('null as the second argument', 'null làm đối số thứ hai'),
+            B('[null] as the second argument', '[null] làm đối số thứ hai'),
           ],
           correct: 0,
           explanation: EX(
-            'No dependency array → the effect runs after every render. <code>[]</code> → only after mount. <code>[dep]</code> → after mount and whenever <code>dep</code> changes. Passing <code>null</code> is not the API and behaves like a missing/invalid array.',
-            'Không có mảng dependency → effect chạy sau mọi lần render. <code>[]</code> → chỉ sau mount. <code>[dep]</code> → sau mount và mỗi khi <code>dep</code> đổi. Truyền <code>null</code> không phải API và hành xử như một mảng thiếu/không hợp lệ.',
+            'No dependency array → the effect runs after every render. <code>[]</code> → only after mount. <code>[dep]</code> → after mount and whenever <code>dep</code> changes. <code>[null]</code> is a one-item array whose value never changes, so it also runs only after mount.',
+            'Không có mảng dependency → effect chạy sau mọi lần render. <code>[]</code> → chỉ sau mount. <code>[dep]</code> → sau mount và mỗi khi <code>dep</code> đổi. <code>[null]</code> là mảng một phần tử không bao giờ đổi, nên cũng chỉ chạy sau mount.',
           ),
         }),
         mcq({
@@ -289,7 +289,7 @@ export default {
             'Bạn tính một danh sách đã lọc từ <code>items</code> và <code>query</code>. Việc này có nên là một effect ghi vào state không?',
           ),
           options: [
-            B('No — compute it during render (optionally useMemo); it is derived data', 'Không — hãy tính lúc render (có thể useMemo); đó là dữ liệu suy ra'),
+            B('No — compute it during render instead', 'Không — hãy tính ngay lúc render'),
             B('Yes — always store computed lists in state', 'Có — luôn lưu danh sách đã tính vào state'),
             B('Yes — an effect is required for any filtering', 'Có — mọi việc lọc đều cần một effect'),
             B('No — filtering must happen on the server only', 'Không — việc lọc chỉ được làm trên server'),
@@ -327,7 +327,7 @@ export default {
           options: [
             B('They can only ever use useState and nothing else', 'Chúng chỉ được dùng useState chứ không dùng hook nào khác'),
             B('They must be defined as methods of a class component', 'Chúng phải được định nghĩa là phương thức của một class component'),
-            B('Their name starts with "use" and they call hooks only at the top level', 'Tên bắt đầu bằng "use" và chỉ gọi hook ở cấp cao nhất'),
+            B('Start with "use" and call hooks at the top level', 'Tên bắt đầu bằng "use" và chỉ gọi hook ở cấp cao nhất'),
             B('They must return JSX markup like a normal component', 'Chúng phải trả về JSX như một component bình thường'),
           ],
           correct: 2,
@@ -346,7 +346,7 @@ export default {
           options: [
             B('Math.random() at render time', 'Math.random() lúc render'),
             B('The record&#x27;s title text', 'Chuỗi tiêu đề của bản ghi'),
-            B('The record&#x27;s stable unique id from the data', 'Id duy nhất ổn định của bản ghi lấy từ dữ liệu'),
+            B('The record\'s own unique id', 'Id duy nhất của bản ghi'),
             B('The array index', 'Chỉ số mảng'),
           ],
           correct: 2,
@@ -362,7 +362,7 @@ export default {
           ),
           options: [
             B('The list keys are missing on the child element', 'Các key của danh sách bị thiếu trên phần tử con'),
-            B('A new inline object or function prop is created on each parent render', 'Một prop object hoặc hàm inline mới được tạo mỗi lần cha render'),
+            B('A new object or function prop on each parent render', 'Prop object hoặc hàm được tạo mới mỗi lần cha render'),
             B('React.memo only works on the very first render of the child', 'React.memo chỉ hiệu nghiệm ở lần render đầu tiên của con'),
             B('The child simply has too many DOM nodes to skip', 'Con đơn giản là có quá nhiều nút DOM nên không bỏ qua được'),
           ],
@@ -416,7 +416,7 @@ export default {
           options: [
             B('Caches API responses on the client', 'Cache phản hồi API phía client'),
             B('Delays navigation by a fixed time', 'Trì hoãn điều hướng một khoảng thời gian cố định'),
-            B('Streams a Suspense fallback while that segment&#x27;s async data loads', 'Stream một màn dự phòng Suspense trong khi dữ liệu async của đoạn đó tải'),
+            B('Streams a fallback while data loads', 'Stream màn dự phòng trong khi dữ liệu tải'),
             B('Preloads all images on the page', 'Tải trước mọi ảnh trên trang'),
           ],
           correct: 2,
@@ -434,7 +434,7 @@ export default {
           ),
           options: [
             B('It cannot render other components', 'Nó không thể render component khác'),
-            B('It is a Server Component and can be async and fetch data directly', 'Nó là Server Component, có thể async và tải dữ liệu trực tiếp'),
+            B('It is a Server Component and may be async', 'Nó là Server Component và có thể async'),
             B('It runs in the browser and can use useState', 'Nó chạy trong trình duyệt và dùng được useState'),
             B('It is compiled to a static HTML file', 'Nó được biên dịch thành file HTML tĩnh'),
           ],
@@ -451,7 +451,7 @@ export default {
           ),
           options: [
             B('The Client Component must become a Server Component', 'Client Component phải trở thành Server Component'),
-            B('Plain functions are not serializable across the boundary — pass a Server Action or move state down', 'Hàm thường không tuần tự hoá được qua ranh giới — hãy truyền một Server Action hoặc chuyển state xuống'),
+            B('Functions do not serialize — pass a Server Action instead', 'Hàm không tuần tự hoá được — hãy truyền một Server Action'),
             B('Nothing at all — any function can be passed freely across it', 'Không gì cả — hàm nào cũng truyền tự do qua ranh giới được'),
             B('Handlers must first be serialized and passed as JSON strings', 'Handler phải được tuần tự hoá trước và truyền dưới dạng chuỗi JSON'),
           ],
@@ -470,7 +470,7 @@ export default {
             B('Add "use client" to the whole page so it all runs in the browser', 'Thêm "use client" cho cả trang để mọi thứ chạy trong trình duyệt'),
             B('Fetch the count via useEffect running on the server', 'Tải số đếm qua useEffect chạy ở phía server'),
             B('Convert the entire page back to the old Pages Router', 'Chuyển cả trang về lại Pages Router cũ'),
-            B('Extract the counter into its own "use client" component and render it in the server page', 'Tách bộ đếm thành component "use client" riêng và render nó trong trang server'),
+            B('Extract it into a small "use client" component of its own', 'Tách nó thành một component "use client" nhỏ riêng'),
           ],
           correct: 3,
           explanation: EX(
@@ -506,7 +506,7 @@ export default {
             B('The database itself was corrupted and lost recent rows', 'Cơ sở dữ liệu bị hỏng và mất các dòng gần đây'),
             B('The API permanently lost the last minute of writes', 'API mất vĩnh viễn số ghi của phút cuối cùng'),
             B('The client&#x27;s system clock was set incorrectly', 'Đồng hồ hệ thống của client bị đặt sai giờ'),
-            B('Time-based revalidation caches the render for ~60s; the DB is the source of truth', 'Làm mới theo thời gian cache bản render ~60 giây; DB là nguồn sự thật'),
+            B('The page is cached for ~60s; the DB is the truth', 'Trang được cache ~60 giây; DB là sự thật'),
           ],
           correct: 3,
           explanation: EX(
@@ -520,7 +520,7 @@ export default {
             '<code>generateStaticParams</code> trả về gì?',
           ),
           options: [
-            B('The list of param values to pre-render a dynamic route at build time', 'Danh sách các giá trị tham số để dựng sẵn một route động lúc build'),
+            B('The param values to pre-render', 'Các giá trị tham số để dựng sẵn'),
             B('The current request&#x27;s query string', 'Chuỗi truy vấn của request hiện tại'),
             B('A set of React keys for a list', 'Một tập key React cho một danh sách'),
             B('The metadata for the page head', 'Metadata cho phần head của trang'),
@@ -628,7 +628,7 @@ export default {
             'Class theme tối toàn cục của cuongthai.com là…',
           ),
           options: [
-            B('theme-dark — because dark is reserved for the Notes Tailwind wrapper', 'theme-dark — vì dark dành riêng cho vỏ Tailwind của Notes'),
+            B('theme-dark — dark belongs to the Notes wrapper', 'theme-dark — vì dark dành riêng cho Notes'),
             B('dark — applied directly to the root html element', 'dark — đặt trực tiếp lên phần tử html gốc'),
             B('mode-dark — a built-in Tailwind theme class', 'mode-dark — một class theme có sẵn của Tailwind'),
             B('night — a custom variant defined in the config', 'night — một biến thể tuỳ chỉnh khai báo trong config'),
@@ -717,7 +717,7 @@ export default {
             'Phiên trên cuongthai.com chết sau 24 giờ dù cookie sống 7 ngày. Cách sửa hai phần là…',
           ),
           options: [
-            B('A working /auth/refresh plus an axios 401 interceptor that refreshes once and retries', 'Một /auth/refresh hoạt động cộng một interceptor axios 401 tự refresh một lần rồi thử lại'),
+            B('A working /auth/refresh plus a retrying interceptor', '/auth/refresh hoạt động cộng interceptor thử lại'),
             B('Extending the cookie&#x27;s Max-Age to thirty days', 'Kéo dài Max-Age của cookie lên ba mươi ngày'),
             B('Removing the HttpOnly flag from the session cookie', 'Bỏ cờ HttpOnly khỏi cookie phiên'),
             B('Switching from cookies to localStorage tokens', 'Chuyển từ cookie sang token trong localStorage'),
@@ -734,7 +734,7 @@ export default {
             'Để bảo vệ mọi route dưới <code>/admin</code> ở một chỗ, dùng…',
           ),
           options: [
-            B('middleware.ts with a matcher for /admin/:path*', 'middleware.ts với matcher cho /admin/:path*'),
+            B('middleware.ts with a matcher', 'middleware.ts kèm một matcher'),
             B('A useEffect in each admin page', 'Một useEffect trong từng trang admin'),
             B('A try/catch in the layout', 'Một try/catch trong layout'),
             B('A robots.txt rule', 'Một luật trong robots.txt'),
@@ -755,7 +755,7 @@ export default {
           options: [
             B('Nowhere — storage validates it', 'Không đâu cả — kho lưu trữ tự kiểm'),
             B('Only via the file extension', 'Chỉ qua phần mở rộng của file'),
-            B('On the server (client checks are UX only and can be bypassed)', 'Trên server (kiểm ở client chỉ để trải nghiệm và có thể bị đi vòng)'),
+            B('On the server, every time', 'Trên server, ở mọi lần upload'),
             B('On the client only, for speed', 'Chỉ trên client, cho nhanh'),
           ],
           correct: 2,
@@ -807,7 +807,7 @@ export default {
           ),
           options: [
             B('next.config.js', 'next.config.js'),
-            B('An exported metadata object or generateMetadata', 'Một object metadata được export hoặc generateMetadata'),
+            B('Exported metadata object', 'Object metadata được export'),
             B('document.title set in useEffect', 'document.title đặt trong useEffect'),
             B('A &lt;title&gt; in the component body', 'Một &lt;title&gt; trong thân component'),
           ],
@@ -826,7 +826,7 @@ export default {
           ),
           options: [
             B('It converts images to inline SVG', 'Nó đổi ảnh thành SVG nội tuyến'),
-            B('It reserves space and lazy-loads/optimizes, reducing layout shift and bytes', 'Nó giữ chỗ và tải lười/tối ưu, giảm xô lệch bố cục và số byte'),
+            B('It reserves space and optimizes the bytes', 'Nó giữ chỗ và tối ưu số byte'),
             B('It loads every image eagerly and synchronously', 'Nó tải mọi ảnh sốt sắng và đồng bộ'),
             B('It disables caching to always be fresh', 'Nó tắt cache để luôn tươi'),
           ],
@@ -864,7 +864,7 @@ export default {
             B('CSS class names on the rendered elements', 'Tên class CSS trên các phần tử đã render'),
             B('The component&#x27;s internal state values', 'Các giá trị state nội bộ của component'),
             B('The ids of the underlying DOM elements', 'Id của các phần tử DOM bên dưới'),
-            B('Role, label and visible text — what the user perceives', 'Vai trò, nhãn và văn bản hiển thị — thứ người dùng cảm nhận'),
+            B('Role, label and the visible text', 'Vai trò, nhãn và chữ hiển thị'),
           ],
           correct: 3,
           explanation: EX(
@@ -880,7 +880,7 @@ export default {
           options: [
             B('Remove TypeScript from the project entirely', 'Gỡ hẳn TypeScript ra khỏi dự án'),
             B('Production databases simply cannot be seeded', 'Cơ sở dữ liệu production đơn giản là không seed được'),
-            B('Run the code (the seed) — type-checking alone misses runtime breakage', 'Hãy chạy mã (seed) — chỉ kiểm kiểu sẽ bỏ sót hỏng lúc chạy'),
+            B('Run the seed — types alone miss breakage', 'Hãy chạy seed — chỉ kiểm kiểu là bỏ sót'),
             B('Enum values must never be renamed once shipped', 'Giá trị enum không bao giờ được đổi tên khi đã ship'),
           ],
           correct: 2,
@@ -898,7 +898,7 @@ export default {
           ),
           options: [
             B('Clear the CDN cache and wait a while', 'Xoá cache CDN rồi chờ một lúc'),
-            B('Rebuild the app — the value is baked into the bundle at build time', 'Build lại ứng dụng — giá trị được nướng vào bundle lúc build'),
+            B('Rebuild — it is baked into the bundle', 'Build lại — nó nằm sẵn trong bundle'),
             B('Restart the container with the same image', 'Restart container với đúng image cũ'),
             B('Edit the value directly in the database', 'Sửa giá trị trực tiếp trong cơ sở dữ liệu'),
           ],
@@ -933,7 +933,7 @@ export default {
           options: [
             B('The deploy process wiped the production database', 'Quá trình deploy đã xoá sạch cơ sở dữ liệu production'),
             B('Production content always lags one deploy behind', 'Nội dung production luôn trễ một lần deploy'),
-            B('Deploy ships code, not your local data — content must be seeded on prod', 'Deploy đẩy mã, không đẩy dữ liệu local — nội dung phải được seed trên prod'),
+            B('Deploy ships code, not data — seed it on prod', 'Deploy chỉ đẩy mã — nội dung phải seed trên prod'),
             B('The production build must have failed silently', 'Bản build production hẳn đã thất bại âm thầm'),
           ],
           correct: 2,

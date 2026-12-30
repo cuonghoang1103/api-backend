@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-11-3-strict-mode-ref",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-11-3-strict-mode-ref"
+  },
+  "exercises": [
+    {
+      "title": "Count active subscriptions",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Count active subscriptions</b> · Warm-up</p><h4>Situation</h4>\n<p>A developer counts every setup as active. The diagnostic panel overstates the number of listeners.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>There are two subscriptions at first and Dọn removes one. Show how many are still active.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Dọn once. The paragraph changes from 2 to 1.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Đếm số đăng ký đang hoạt động</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Lập trình viên tính mọi lần đăng ký là đang hoạt động. Bảng chẩn đoán đếm thừa bộ lắng nghe.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Lúc đầu có 2 lượt đăng ký, nút “Dọn” gỡ một lượt. Hiện số lượt còn đang hoạt động.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Dọn” một lần. Dòng chữ đổi từ 2 sang 1.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Dọn once.|||Người dùng bấm “Dọn” một lần.",
+      "outputSpec": "The paragraph changes from 2 to 1.|||Dòng chữ đổi từ 2 sang 1.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Dọn once.|||Người dùng bấm “Dọn” một lần.",
+          "output": "The paragraph changes from 2 to 1.|||Dòng chữ đổi từ 2 sang 1.",
+          "explanation": "On the first render removed is 0. JavaScript evaluates the expression and React puts 2 in the paragraph. Clicking Dọn asks React to store 1.|||Lần render đầu, removed bằng 0. JavaScript tính biểu thức rồi React đưa 2 vào đoạn văn. Khi người dùng bấm “Dọn”, hàm xử lý yêu cầu React lưu 1."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 2 is what the paragraph reads, so check whether changing removed can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 2, nên hãy xem đổi removed có ảnh hưởng tới biểu thức ấy không.",
+        "A cleanup removes a listener added earlier. The useful measurement is the number still attached when the page is ready.|||Hàm dọn gỡ bộ lắng nghe đã thêm. Số cần đo là số còn gắn khi trang sẵn sàng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [removed, setValue] = React.useState(0);\n  const result = 2;\n  return <main>\n    <button onClick={() => setValue(1)}>Dọn</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [removed, setValue] = React.useState(0);\n  const result = 2-removed;\n  return <main>\n    <button onClick={() => setValue(1)}>Dọn</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One subscription was cleaned up and the panel still counts 2. <code>result</code> is a fixed number that ignores what was removed.</p><p>Live subscriptions equal registrations minus cleanups: <code>2 - removed</code>.</p><pre><code>export default function App() {\n  const [removed, setValue] = React.useState(0);\n  const result = 2-removed;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(1)}&gt;Dọn&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>removed</code> 0 → \"2\". \"Dọn\": 1 → \"1\". Pressing again stays 1, since <code>setValue(1)</code> sets 1 rather than adding.</p><p><b>Wrong fix:</b> showing <code>removed</code>. That is the number removed, the opposite question, and it reads 0 on load.</p><p>\"Ever registered\" and \"currently registered\" differ by exactly the number of cleanups. This is what to watch under Strict Mode: in development React mounts an effect, cleans it up, then mounts it again. Counting <b>setups</b> shows 2 and looks like a leak; counting what is still <b>alive</b> tells you whether there is one. With proper cleanup it is 1.</p>",
+      "solutionExplanationHtmlVi": "<p>Đã dọn một đăng ký mà bảng vẫn đếm 2. <code>result</code> là số cứng, không trừ phần đã gỡ.</p><p>Số đang hoạt động bằng số đã đăng ký trừ số đã dọn: <code>2 - removed</code>.</p><pre><code>export default function App() {\n  const [removed, setValue] = React.useState(0);\n  const result = 2-removed;\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(1)}&gt;Dọn&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>removed</code> 0 → \"2\". \"Dọn\": 1 → \"1\". Bấm nữa vẫn 1, vì <code>setValue(1)</code> đặt đúng 1 chứ không cộng thêm.</p><p><b>Sửa nhầm:</b> in <code>removed</code>. Đó là số đã gỡ, ngược với câu hỏi, và mở trang hiện 0.</p><p>Con số \"đã từng đăng ký\" và \"đang đăng ký\" khác nhau đúng bằng số lần dọn. Đây là thứ cần nhìn khi gặp Strict Mode: ở chế độ phát triển, React gắn effect, gỡ, rồi gắn lại. Đếm số lần <b>gắn</b> sẽ thấy 2 và tưởng rò rỉ; đếm số còn <b>sống</b> mới biết có rò hay không. Có đủ hàm dọn thì còn 1.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p 2",
+              "vi": "Chữ p 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Dọn",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Dọn",
+              "vi": "Chữ button Dọn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p 1",
+              "vi": "Bấm button → Chữ p 1"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting setups alone fails when the first listener has been removed.|||Chỉ đếm lượt đăng ký sẽ trượt khi bộ đầu đã gỡ."
+        },
+        {
+          "loi": "When React calls App again, it reads 1 from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives 1.|||Khi React gọi lại App, hàm đọc 1 từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho 1."
+        }
+      ]
+    },
+    {
+      "title": "Strict Mode and ref writes",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Strict Mode and ref writes</b> · Code reading</p><h4>Situation</h4>\n<p>A developer counts every setup as active. The diagnostic panel overstates the number of listeners.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The first setup adds one callback and cleanup removes it. No callback remains at that point.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc Strict Mode và thao tác ghi ref</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Lập trình viên tính mọi lần đăng ký là đang hoạt động. Bảng chẩn đoán đếm thừa bộ lắng nghe.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Lượt đăng ký đầu thêm một callback rồi hàm dọn gỡ nó. Lúc đó không còn callback nào.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The first setup adds one callback and cleanup removes it.|||Lượt đăng ký đầu thêm một callback rồi hàm dọn gỡ nó.",
+      "outputSpec": "No callback remains at that point.|||Lúc đó không còn callback nào.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The first setup adds one callback and cleanup removes it.|||Lượt đăng ký đầu thêm một callback rồi hàm dọn gỡ nó.",
+          "output": "No callback remains at that point.|||Lúc đó không còn callback nào.",
+          "explanation": "The label captured zero. A ref write alone does not schedule another render.|||Nhãn đã giữ 0. Chỉ ghi ref không lên lịch render mới."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the cleanup between setups. React 19.3.0 StrictMode at the root adds a development-only effect cycle. The examples model its consequences.|||Bạn xem bước dọn giữa hai lần đăng ký. React 19.3.0 StrictMode ở gốc thêm một chu kỳ effect khi phát triển. Ví dụ mô phỏng hệ quả.",
+        "Setup adds one, cleanup removes it and setup adds one again. The net count is one.|||Đăng ký thêm 1, dọn bỏ 1 rồi đăng ký lại 1. Tổng còn 1."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 c 1 / 1\nq2 a 0 / 0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: summing <code>1 + (-1) + 1</code> from 0 gives <code>1</code>. That is the Strict Mode sequence: mount, clean, mount again.</p><ul><li>\"2\" counts two mounts and forgets the cleanup.</li><li>\"3\" counts events.</li><li>\"0\" assumes the cleanup was last.</li></ul><p>Question 2: <code>label</code> copied the <b>value</b> 0 before <code>ref.current</code> increased. A number is a primitive, so <code>label</code> does not follow: <code>0</code>.</p><ul><li>\"1\" assumes <code>label</code> points live into the ref.</li><li>\"2\", \"undefined\" come from nowhere.</li></ul><p>In React, changing <code>ref.current</code> schedules no render, so the screen keeps the old number until something else reruns the component. What the user must see goes in state; refs are for things to remember that do not affect the interface, such as timer ids or DOM nodes. And do not write a ref in the component body during render.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: cộng dồn <code>1 + (-1) + 1</code> từ 0 được <code>1</code>. Đó là chuỗi Strict Mode tạo ra: gắn, dọn, gắn lại.</p><ul><li>\"2\" đếm hai lần gắn mà quên lần dọn.</li><li>\"3\" đếm số sự kiện.</li><li>\"0\" tưởng lần dọn là cuối cùng.</li></ul><p>Câu 2: <code>label</code> chép <b>giá trị</b> 0 ra trước khi <code>ref.current</code> tăng. Số là kiểu nguyên thuỷ nên <code>label</code> không đi theo: <code>0</code>.</p><ul><li>\"1\" tưởng <code>label</code> trỏ sống vào ref.</li><li>\"2\", \"undefined\" không có gì tạo ra.</li></ul><p>Trong React, sửa <code>ref.current</code> không lên lịch vẽ lại, nên màn hình giữ số cũ cho tới khi có lý do khác làm component chạy. Cái gì người dùng cần thấy thì đặt trong state; ref dành cho thứ cần nhớ mà không ảnh hưởng giao diện, như mã hẹn giờ hay nút DOM. Và đừng ghi ref trong thân component khi đang render.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const events=[1,-1,1];\nevents.reduce((a,b)=&gt;a+b,0)</code></pre><p>How many live listeners remain? / Còn bao nhiêu bộ lắng nghe?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "3 / 3"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1 / 1"
+              },
+              {
+                "ma": "d",
+                "noiDung": "2 / 2"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Setup adds one, cleanup removes it and setup adds one again. The net count is one. / Đăng ký thêm 1, dọn bỏ 1 rồi đăng ký lại 1. Tổng còn 1.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const ref={current:0};\nconst label=ref.current;\nref.current++;\nlabel</code></pre><p>Does the displayed snapshot change immediately? / Giá trị đã hiển thị đổi ngay không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "0 / 0"
+              },
+              {
+                "ma": "b",
+                "noiDung": "2 / 2"
+              },
+              {
+                "ma": "c",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1 / 1"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The label captured zero. A ref write alone does not schedule another render. / Nhãn đã giữ 0. Chỉ ghi ref không lên lịch render mới.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting setups alone fails when the first listener has been removed.|||Chỉ đếm lượt đăng ký sẽ trượt khi bộ đầu đã gỡ."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The first setup adds one callback and cleanup removes it. No callback remains at that point. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Lượt đăng ký đầu thêm một callback rồi hàm dọn gỡ nó. Lúc đó không còn callback nào. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "A notification arrives twice under Strict Mode",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A notification arrives twice under Strict Mode</b> · Local lab</p><h4>Situation</h4>\n<p>The developer receives two notifications per event in development. A listener also survives closing the panel.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Unsubscribe the exact listener on cleanup.</li><li>Keep one listener after mounting and zero after unmounting.</li></ol>\n<h4>Example action and result</h4>\n<p>The panel mounts and a message arrives. The counter increases once.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Thông báo đến hai lần khi bật Strict Mode</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Lập trình viên nhận hai thông báo cho mỗi sự kiện khi phát triển. Đóng bảng vẫn còn bộ lắng nghe.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Gỡ đúng bộ lắng nghe khi dọn.</li><li>Giữ một bộ sau khi gắn và không còn bộ nào sau khi gỡ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bảng được gắn rồi có tin đến. Bộ đếm tăng một lần.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The panel mounts and a message arrives.|||Bảng được gắn rồi có tin đến.",
+      "outputSpec": "The counter increases once.|||Bộ đếm tăng một lần.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The panel mounts and a message arrives.|||Bảng được gắn rồi có tin đến.",
+          "output": "The counter increases once.|||Bộ đếm tăng một lần.",
+          "explanation": "One event now queues two increments. The functional updater uses both values, exposing the duplicate subscription.|||Một sự kiện đưa hai lần tăng vào hàng đợi. Hàm cập nhật dùng cả hai giá trị nên lộ đăng ký trùng."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the function returned by useEffect. The subscription itself works, so the missing operation is likely at cleanup.|||Bạn xem hàm useEffect trả về. Đăng ký vẫn hoạt động nên thao tác thiếu có thể nằm lúc dọn.",
+        "The first setup adds receive. Strict Mode immediately runs cleanup and repeats setup during development. A missing cleanup leaves two different functions.|||Lần đầu thêm receive. Strict Mode chạy dọn ngay rồi đăng ký lại khi phát triển. Thiếu hàm dọn sẽ để lại hai hàm khác nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({listeners}){\n  const [count,set]=React.useState(0);\n  React.useEffect(()=>{\n    const receive=()=>set(n=>n+1);\n    listeners.add(receive);\n    // no cleanup\n  },[listeners]);\n  return <p role=\"status\">{count}</p>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('one live callback',()=>{\n  const listeners=new Set();\n  const view=render(<React.StrictMode><App listeners={listeners} /></React.StrictMode>);\n  expect(listeners.size).toBe(1);\n  act(()=>listeners.forEach(fn=>fn()));\n  expect(screen.getByRole('status').textContent).toBe('1');\n  view.unmount();\n  expect(listeners.size).toBe(0);\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({listeners}){\n  const [count,set]=React.useState(0);\n  React.useEffect(()=>{\n    const receive=()=>set(n=>n+1);\n    listeners.add(receive);\n    return ()=>listeners.delete(receive);\n  },[listeners]);\n  return <p role=\"status\">{count}</p>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('one live callback',()=>{\n  const listeners=new Set();\n  const view=render(<React.StrictMode><App listeners={listeners} /></React.StrictMode>);\n  expect(listeners.size).toBe(1);\n  act(()=>listeners.forEach(fn=>fn()));\n  expect(screen.getByRole('status').textContent).toBe('1');\n  view.unmount();\n  expect(listeners.size).toBe(0);\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each message counts twice, and after closing the panel listeners remain. The effect calls <code>add</code> with no <code>delete</code>. Strict Mode runs mount, clean, mount: without a cleanup that leaves two.</p><p>Return a function removing <b>the very function added</b>, kept in <code>receive</code>.</p><pre><code>return ()=&gt;listeners.delete(receive);</code></pre><pre><code>import React from 'react';\nexport default function App({listeners}){\n  const [count,set]=React.useState(0);\n  React.useEffect(()=&gt;{\n    const receive=()=&gt;set(n=&gt;n+1);\n    listeners.add(receive);\n    return ()=&gt;listeners.delete(receive);\n  },[listeners]);\n  return &lt;p role=\"status\"&gt;{count}&lt;/p&gt;;\n}\n</code></pre><p><b>Trace it:</b> mount: <code>add(receive1)</code>. Strict Mode cleanup: <code>delete(receive1)</code>. Mount again: <code>add(receive2)</code>, size 1. A message counts 1. Unmount: cleanup, size 0.</p><p><b>Wrong fix:</b> <code>delete(()=&gt;receive())</code>. A new function is not in the <code>Set</code>; <code>delete</code> returns <code>false</code> in silence.</p><p>Strict Mode is not a bug to switch off; it shows this effect would leak when a real user opens and closes the panel a few times. <code>n =&gt; n + 1</code> lets the listener avoid reading <code>count</code> and resubscribing. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi tin đếm hai lần, đóng bảng rồi bộ lắng nghe vẫn còn. Effect <code>add</code> mà không <code>delete</code>. Strict Mode chạy gắn, dọn, gắn: không có hàm dọn thì thành hai bộ.</p><p>Trả về hàm gỡ <b>đúng hàm đã thêm</b>, giữ nó trong biến <code>receive</code>.</p><pre><code>return ()=&gt;listeners.delete(receive);</code></pre><pre><code>import React from 'react';\nexport default function App({listeners}){\n  const [count,set]=React.useState(0);\n  React.useEffect(()=&gt;{\n    const receive=()=&gt;set(n=&gt;n+1);\n    listeners.add(receive);\n    return ()=&gt;listeners.delete(receive);\n  },[listeners]);\n  return &lt;p role=\"status\"&gt;{count}&lt;/p&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> gắn: <code>add(receive1)</code>. Strict Mode dọn: <code>delete(receive1)</code>. Gắn lại: <code>add(receive2)</code>, size 1. Phát tin: đếm 1. Gỡ bảng: dọn, size 0.</p><p><b>Sửa nhầm:</b> <code>delete(()=&gt;receive())</code>. Một hàm mới không nằm trong <code>Set</code>, <code>delete</code> trả <code>false</code> và im lặng.</p><p>Strict Mode không phải lỗi cần tắt; nó đang chỉ ra rằng effect này sẽ rò khi người dùng mở, đóng bảng vài lần trên bản thật. <code>n =&gt; n + 1</code> để bộ lắng nghe không cần đọc <code>count</code> và không phải đăng ký lại. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A new anonymous function cannot remove the registered callback. The test checks the size after unmounting.|||Hàm vô danh mới không gỡ được callback cũ. Test kiểm kích thước sau khi tháo."
+        },
+        {
+          "loi": "Return a closure that removes the same function. The last cleanup also runs when the panel closes.|||Bạn trả hàm gỡ đúng tham chiếu đã đăng ký. Lần dọn cuối cũng chạy khi đóng bảng."
+        }
+      ]
+    }
+  ]
+}

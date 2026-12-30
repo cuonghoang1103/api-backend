@@ -1,0 +1,83 @@
+=== 1
+[vi]
+Gửi lại thanh toán mà thành đơn mới. Dòng chữ (và mã gửi đi) lấy `attempt.number`, thứ đổi theo từng lượt.
+
+Cái định danh một **thao tác** là `attempt.id`, giữ nguyên qua mọi lần thử: `'Đơn ' + attempt.id`.
+
+[code]
+
+**Chạy tay:** `{id:'A', number:1}` → "Đơn A". "Thử lại": `{id:'A', number:2}` → vẫn "Đơn A".
+
+**Sửa nhầm:** ghép cả hai, `id + number`, ra "Đơn A1" rồi "Đơn A2": máy chủ coi là hai đơn khác nhau.
+
+Hết thời gian chờ **không** có nghĩa là thất bại: có thể máy chủ đã trừ tiền và chỉ câu trả lời bị mất. Vì thế lượt gửi lại phải mang cùng một khoá (idempotency key) để máy chủ nhận ra "đơn này tôi làm rồi". Khoá sinh một lần khi người dùng bắt đầu thao tác, không sinh lại khi thử lại. Màn hình trông không đổi sau khi bấm là đúng ý bài.
+[en]
+Resending a payment creates a new order. The line (and the code sent) uses `attempt.number`, which changes on every try.
+
+What identifies an **operation** is `attempt.id`, unchanged across attempts: `'Đơn ' + attempt.id`.
+
+[code]
+
+**Trace it:** `{id:'A', number:1}` → "Đơn A". "Thử lại": `{id:'A', number:2}` → still "Đơn A".
+
+**Wrong fix:** joining both, `id + number`, giving "Đơn A1" then "Đơn A2": the server sees two different orders.
+
+A timeout does **not** mean failure: the server may have charged the money and only the reply was lost. So a retry must carry the same key (an idempotency key) so the server recognises "I already did this one". The key is made once when the user starts the operation, not again on retry. A screen that looks unchanged after pressing is exactly the point.
+=== 2
+[vi]
+Câu 1: `status === 503` đúng và `1 < 2` đúng: `true`.
+
+- "false" tưởng lỗi nào cũng dừng ngay.
+- "503", "2" trả số thay vì kết quả điều kiện.
+
+Câu 2: `online` false nên chọn `'wait'`.
+
+- "send" bỏ qua trạng thái mạng.
+- "error" tưởng mất mạng là phải báo hỏng, "false" trả cờ.
+
+Thử lại cần ba giới hạn. **Lỗi nào:** 503 hay hết giờ là tạm thời; 400, 403 gửi lại cũng y nguyên. **Mấy lần:** có trần, và giãn cách tăng dần để không dồn thêm vào máy chủ đang quá tải. **Khi nào:** mất mạng thì chờ; chú ý `navigator.onLine` bằng true không bảo đảm tới được máy chủ. Thao tác ghi còn cần khoá chống trùng trước khi được phép tự thử lại.
+[en]
+Question 1: `status === 503` is true and `1 < 2` is true: `true`.
+
+- "false" assumes any error stops at once.
+- "503", "2" return numbers instead of the condition's result.
+
+Question 2: `online` is false, so `'wait'`.
+
+- "send" ignores the network state.
+- "error" assumes being offline must be reported as failure, "false" returns the flag.
+
+Retrying needs three limits. **Which errors:** 503 or a timeout are temporary; 400 and 403 will answer the same. **How many:** capped, with growing delays so you do not pile onto an overloaded server. **When:** offline, wait; note that `navigator.onLine` being true does not guarantee the server is reachable. A write also needs a duplicate-protection key before it may be retried automatically.
+=== 3
+[vi]
+Lượt đầu gửi `A71`, lượt sau `A72`: máy chủ loại trùng theo khoá nên thấy hai đơn. Và điều kiện dừng phải rõ.
+
+Gửi đúng `key`. Trong `catch`, chỉ đi tiếp khi lỗi là `TimeoutError` **và** còn lượt; mọi trường hợp khác ném ra.
+
+```
+if(error.name!=='TimeoutError'||attempt===2) throw error;
+```
+
+[code]
+
+**Chạy tay:** lượt 1 hết giờ: `keys` = `['A7']`, lặp. Lượt 2 trả "Đã nhận": `['A7','A7']`. Hết giờ hai lần: ném, trang hiện "Lỗi". `AbortError`: ném ngay, 1 lần gọi.
+
+**Sửa nhầm:** `send(attempt)`, gửi số lượt làm khoá; hai khoá khác nhau.
+
+`App` dùng khoá cứng `'A7'` cho bài; app thật sinh khoá mới cho mỗi đơn mới (`crypto.randomUUID()`) và giữ nó tới khi biết chắc kết quả, kể cả khi người dùng bấm "Gửi" lại sau "Lỗi". Nút khoá lúc đang gửi chỉ chặn bấm đúp. Ở đây thử lại ngay; thật nên chờ một chút. Đề chạy trên máy bạn.
+[en]
+The first try sends `A71`, the second `A72`: the server de-duplicates by key and sees two orders. The stop condition also needs to be explicit.
+
+Send `key` as is. In `catch`, continue only if the error is `TimeoutError` **and** a try remains; throw in every other case.
+
+```
+if(error.name!=='TimeoutError'||attempt===2) throw error;
+```
+
+[code]
+
+**Trace it:** try 1 times out: `keys` = `['A7']`, loop. Try 2 returns "Đã nhận": `['A7','A7']`. Two timeouts: throws, the page shows "Lỗi". `AbortError`: thrown at once, 1 call.
+
+**Wrong fix:** `send(attempt)`, using the try number as the key: two different keys.
+
+`App` hardcodes `'A7'` for the exercise; a real app makes a new key per new order (`crypto.randomUUID()`) and keeps it until the outcome is known, including when the user presses "Gửi" again after "Lỗi". Disabling the button while sending only stops double clicks. The retry here is immediate; in practice wait a little. This runs on your machine.

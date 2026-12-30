@@ -1,0 +1,117 @@
+=== 1
+[vi]
+Cả hai xưởng chỉ hiện "Biên bản", không có số. `Heading` đã nhận `count` qua props (mở dòng khai báo ra là thấy), nhưng JSX không dùng tới. Thêm `{count}` sau chữ "Biên bản", có một dấu cách ở giữa.
+
+[code]
+
+**Chạy tay:** lời gọi đầu nhận `count={2}`, ra "Biên bản 2". Lời gọi sau nhận `count={0}`, ra "Biên bản 0". React vẽ số 0 như một con số bình thường; chỉ `false`, `null`, `undefined` mới bị bỏ qua.
+
+**Sửa nhầm:** `{count || 2}`, có lẽ vì nhìn ví dụ thấy số 2. Xưởng 1 đúng, xưởng 2 cũng thành "Biên bản 2": một xưởng chưa có biên bản nào bỗng có hai. Ca kiểm nhìn thấy chỉ đọc xưởng đầu nên vẫn xanh; ca ẩn đọc cả hai mới bắt được.
+
+Nhớ thói quen thử số 0 mỗi khi hiển thị số đếm. Còn một bẫy liên quan: `{count && <p/>}` với `count` bằng 0 sẽ in ra chữ "0" trơ trọi trên màn hình.
+[en]
+Both workshops show "Biên bản" with no number. `Heading` already receives `count` as a prop (see its signature), but the JSX never uses it. Add `{count}` after "Biên bản" with a space between.
+
+[code]
+
+**Trace it:** the first call gets `count={2}` and renders "Biên bản 2". The second gets `count={0}` and renders "Biên bản 0". React draws 0 like any number; only `false`, `null` and `undefined` are skipped.
+
+**Wrong fix:** `{count || 2}`, perhaps because the example shows 2. Workshop 1 is right and workshop 2 also says "Biên bản 2": a workshop with no records suddenly has two. The visible check reads only the first, so it passes; the hidden one reads both.
+
+Make a habit of trying 0 whenever you display a count. A related trap: `{count && <p/>}` with `count` equal to 0 prints a lone "0" on screen.
+=== 2
+[vi]
+Câu 1: `render` của Testing Library gắn kết quả vào `document.body`, và lần gọi thứ hai tạo **thêm** một chỗ chứa mới, không thay chỗ cũ. `screen` tìm trên cả `body`, nên thấy cả hai tiêu đề: `A, B`.
+
+- "Chỉ B" nhầm với `rerender`, thứ vẽ lại vào cùng một chỗ.
+- "Chỉ A": `render` không lưu đệm gì.
+- "A, A, B, B": Strict Mode có thể gọi hàm component hai lần nhưng không nhân đôi phần tử trên trang.
+
+Câu 2: `filter(card => card.note)` giữ phiếu có ghi chú khác rỗng, tức "Giấy"; `map` đổi phiếu thành `title`. Kết quả `Giấy`. "Khô" là ghi chú, còn `map` lấy tiêu đề.
+
+Vì sao chuyện này đáng nhớ? Test chạy riêng thì xanh, chạy cùng nhau thì "tìm thấy nhiều phần tử". Đó là rác của test trước còn lại. Gọi `cleanup()` sau mỗi test (Vitest cần khai `afterEach(cleanup)` nếu không bật `globals`), các bài VS Code trong bộ này đều làm vậy.
+[en]
+Question 1: Testing Library's `render` attaches output to `document.body`, and a second call **adds** another container instead of replacing the first. `screen` searches the whole `body`, so it finds both headings: `A, B`.
+
+- "Only B" confuses this with `rerender`, which draws into the same container.
+- "Only A": `render` caches nothing.
+- "A, A, B, B": Strict Mode may call a component twice but does not duplicate elements on the page.
+
+Question 2: `filter(card => card.note)` keeps cards with a non-empty note, that is "Giấy"; `map` turns the card into its `title`. Result `Giấy`. "Khô" is the note, while `map` takes the title.
+
+Why it matters: a test passes alone and fails beside others with "found multiple elements". That is leftover output from the previous test. Call `cleanup()` after each test (Vitest needs `afterEach(cleanup)` unless `globals` is on); the VS Code exercises in this set all do.
+=== 3
+[vi]
+Biên tập viên muốn dùng lại khối cảnh báo, nhưng nó đang được viết thẳng trong `Sheet`. `Caution` đã có sẵn với prop `text`; việc còn lại là để `Sheet` gọi nó.
+
+Điều quan trọng: điều kiện `item.caution &&` **ở lại** `Sheet`. `Sheet` quyết định có cảnh báo hay không, `Caution` chỉ lo vẽ. Tách component là đổi chỗ viết mã, không đổi thứ người dùng thấy.
+
+[code]
+
+**Chạy tay:** phiếu "Mực" có chuỗi "Tránh nắng", điều kiện đúng, `Caution` vẽ `aside`. Phiếu "Giấy" có `caution: ''`; `'' && ...` cho ra chính chuỗi rỗng, React không vẽ gì. Còn đúng một `aside`.
+
+**Sửa nhầm:** `<Caution text={item.name} />`. Số `aside` vẫn đúng, nhưng người đọc thấy "Mực" ở chỗ lời dặn. Ca ẩn đọc `aside p` của phiếu đầu để bắt. Lỗi khác là bỏ điều kiện: phiếu Giấy có khung "Chú ý" rỗng, máy in tốn giấy.
+
+Khi sắp lại mã (refactor), hãy kiểm cả hai nhánh, có và không có cảnh báo, vì nhánh vắng mặt là thứ dễ bị đánh rơi nhất.
+[en]
+The editor wants to reuse the warning block, but it is written inline in `Sheet`. `Caution` already exists with a `text` prop; what remains is for `Sheet` to call it.
+
+The important part: the `item.caution &&` condition **stays** in `Sheet`. `Sheet` decides whether there is a warning; `Caution` only draws it. Extracting a component moves code without changing what the user sees.
+
+[code]
+
+**Trace it:** "Mực" has the string "Tránh nắng", the condition passes and `Caution` draws an `aside`. "Giấy" has `caution: ''`; `'' && ...` evaluates to the empty string, which React does not render. Exactly one `aside` remains.
+
+**Wrong fix:** `<Caution text={item.name} />`. The `aside` count is still right, but the reader sees "Mực" where the instruction belongs. The hidden check reads `aside p` in the first card. Another mistake is dropping the condition: the paper card gets an empty warning box.
+
+When refactoring, check both branches, with and without the warning, because the absent branch is the easiest to lose.
+=== 4
+[vi]
+Khách đang thấy "Kệ 18", thông tin chỉ nhân viên cần. Cùng một `Record` được vẽ hai lần trong `Workspace`; bản cho khách có thêm `publicCopy` (viết không giá trị nghĩa là `true`). Nhưng `Record` chưa đọc cờ đó, lần nào cũng vẽ `small`.
+
+Phiếu việc nói bỏ hẳn, nên không vẽ phần tử, thay vì giấu bằng CSS.
+
+[code]
+
+**Chạy tay:** section "Nội bộ" không truyền `publicCopy`, nó là `undefined`, `!undefined` là `true`, có `small`. Section "Khách" truyền `true`, điều kiện sai, không có `small`. Tiêu đề và tóm tắt ở cả hai.
+
+**Sửa nhầm:** viết `{publicCopy && ...}`, đảo ngược: khách thấy kệ, nhân viên thì không. Đếm tổng số `small` vẫn là 1, nên phải đếm **trong từng section**.
+
+Đặt cờ theo hướng "thiếu thì là trang nhân viên" giữ được hành vi cũ cho mọi chỗ đang gọi. Nhưng ngoài đời, mặc định an toàn thường là ngược lại: quên truyền cờ thì **không** lộ. Và giao diện không bảo vệ được dữ liệu: nếu API gửi `internal` xuống máy khách, ai mở DevTools cũng đọc được. Máy chủ phải bỏ trường đó trước khi gửi.
+[en]
+Customers see "Kệ 18", information only staff need. The same `Record` is rendered twice in `Workspace`; the customer copy adds `publicCopy` (a prop with no value means `true`). `Record` never reads the flag and draws `small` every time.
+
+The ticket says remove it entirely, so do not render the element, rather than hiding it with CSS.
+
+[code]
+
+**Trace it:** the "Nội bộ" section passes no `publicCopy`, so it is `undefined`, `!undefined` is `true`, and `small` appears. The "Khách" section passes `true`, the condition fails, no `small`. Title and summary show in both.
+
+**Wrong fix:** `{publicCopy && ...}`, the inverse: customers see the shelf, staff do not. The total number of `small` elements is still 1, so you must count **per section**.
+
+"Missing means the staff page" keeps existing callers unchanged. In real systems the safer default is often the opposite: forgetting the flag should **not** leak. And the UI cannot protect data: if the API sends `internal` to the browser, anyone can read it in DevTools. The server has to drop the field.
+=== 5
+[vi]
+Phiếu "Trực kho" phải có liên kết "Quầy 3", nhưng cả hai phiếu đều báo "Chưa có kênh". Cha đã truyền nguyên một phần tử JSX qua prop `detail`; `Contact` thì viết cứng dòng thông báo và bỏ qua prop.
+
+Một phần tử JSX cũng là một giá trị, truyền qua prop như chuỗi hay số. `detail || <p>...</p>` nghĩa là: có thì đặt nó, không có thì đặt thông báo.
+
+[code]
+
+**Chạy tay:** phiếu đầu `detail` là phần tử `a` (object, truthy), hiện đúng liên kết, `href` còn nguyên. Phiếu sau không truyền, `undefined`, rơi sang vế phải.
+
+**Sửa nhầm:** chỉ viết `{detail}`. Phiếu kho đúng, phiếu sân im lặng, người nhận ca không biết là chưa có kênh hay trang bị lỗi.
+
+**Khi phỏng vấn:** nói rõ vì sao truyền phần tử thay vì truyền `href` và `label`: cha đổi sang số điện thoại hay hai liên kết thì `Contact` không phải sửa. Nêu luôn giới hạn của `||`: nếu `detail` có thể là số 0 thì 0 bị thay mất, khi đó dùng `??`. `<address>` là thẻ dành cho thông tin liên hệ, dùng đúng ở đây.
+[en]
+The "Trực kho" card should show the "Quầy 3" link, yet both cards say "Chưa có kênh". The parent already passes a whole JSX element through `detail`; `Contact` hardcodes the fallback text and ignores the prop.
+
+A JSX element is a value too, passed through props like a string or number. `detail || <p>...</p>` means: place it if there is one, otherwise the message.
+
+[code]
+
+**Trace it:** on the first card `detail` is an `a` element (an object, truthy), so the link appears with its `href` intact. The second passes nothing, `undefined`, and falls to the right side.
+
+**Wrong fix:** just `{detail}`. The warehouse card is right, the yard card says nothing, and the next shift cannot tell "no channel yet" from a broken page.
+
+**In an interview,** explain why you pass an element rather than `href` and `label`: if the parent switches to a phone number or two links, `Contact` needs no change. Mention the limit of `||`: if `detail` could be the number 0 it would be replaced, so use `??` there. `<address>` is the element meant for contact information, a good fit here.

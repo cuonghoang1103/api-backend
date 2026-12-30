@@ -26,8 +26,8 @@ export default {
 <h3>Column A — ALWAYS TRUE (no re-measurement needed)</h3>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">Tailwind is a CSS generator</span><span class="lz-lnote">It SCANS your source, emits CSS for the classes it finds, and emits nothing for the ones it does not. Lesson 0.1. As firm as a law of physics — every strange behaviour follows from it</span></div>
-<div class="lz-layer"><span class="lz-lname">Tailwind sorts utilities as STRINGS, not as NUMBERS</span><span class="lz-lnote">Lesson 3.1 measured this with CLI 3.4.14. <code>mt-8</code> comes last in <code>{mt-1, mt-10, mt-12, ..., mt-8}</code>, and therefore wins. This is the mechanism, not a bug</span></div>
-<div class="lz-layer"><span class="lz-lname">Layers do NOT change specificity</span><span class="lz-lnote">Lesson 10.4 · MDN. <code>@layer</code> only decides when specificity TIES. 93.5% of the <code>.rich-content</code> rules in this repo out-specify the utilities — the utility never reaches, and no layer saves it</span></div>
+<div class="lz-layer"><span class="lz-lname">Tailwind sorts utilities as STRINGS, not as NUMBERS</span><span class="lz-lnote">Lesson 3.1 measured this with CLI 3.4.14. <code>mt-8</code> comes last in <code>{mt-1, mt-10, mt-12, ..., mt-8}</code>, and therefore wins. This is the mechanism, not a bug. Tailwind 3 only: Tailwind 4 sorts them as numbers, so <code>mt-32</code> comes last</span></div>
+<div class="lz-layer"><span class="lz-lname">Layers do NOT change specificity</span><span class="lz-lnote">Lesson 10.4 · MDN. In Tailwind 3 <code>@layer</code> only decides when specificity TIES: 98.6% of the <code>.rich-content</code> selectors in this repo out-specify the utilities, and no layer changes that. In Tailwind 4 layers are real and are compared BEFORE specificity</span></div>
 <div class="lz-layer"><span class="lz-lname">Tailwind 3 STRIPS <code>@layer</code> from the output</span><span class="lz-lnote">Lesson 7.1 · grepping out.css returns 0 <code>@layer</code>. It is a build-time RELOCATION directive, NOT a CSS cascade layer. Saying &quot;layer&quot; in the CSS sense in a Tailwind 3 context is wrong</span></div>
 <div class="lz-layer"><span class="lz-lname">CSS variables INHERIT; utilities do not</span><span class="lz-lnote">Lesson 6.1 · MDN. Setting <code>--text-primary</code> on a parent makes it READABLE by every descendant, at any depth. This is where CSS variables beat utilities OUTRIGHT — it is not a matter of style preference</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>@apply</code> does NOT reduce CSS size</span><span class="lz-lnote">Lesson 4.2 · verified with a real build. It COPIES the declarations into your rule — 0% deduplication. This repo has 0 uses of <code>@apply</code> in globals.css. Hard evidence that the right tool was chosen</span></div>
@@ -48,7 +48,7 @@ export default {
 <div class="lz-layer"><span class="lz-lname">INTUITION: &quot;the larger number wins&quot;</span><span class="lz-lnote">FALSE. Lesson 3.1. <code>mt-32</code> does NOT beat <code>mt-8</code> in a chain of 11 classes; <code>mt-8</code> wins because &quot;8&quot; sorts last</span></div>
 <div class="lz-layer"><span class="lz-lname">INTUITION: &quot;<code>@layer utilities</code> guarantees a utility overrides&quot;</span><span class="lz-lnote">FALSE. Lesson 10.4. Layers only matter on a tie; a higher-specificity rival wins regardless of layer</span></div>
 <div class="lz-layer"><span class="lz-lname">INTUITION: &quot;<code>@apply</code> reduces duplicated code&quot;</span><span class="lz-lnote">FALSE. Lesson 4.2 · the measurement shows <code>@apply</code> COPIES declarations and never dedupes. The right approach is a React component with raw utilities</span></div>
-<div class="lz-layer"><span class="lz-lname">INTUITION: &quot;Tailwind does NOT respect prefers-reduced-motion&quot;</span><span class="lz-lnote">I GOT THIS WRONG. Lesson 9.5. My element-level measurement (grepping <code>motion-reduce:</code>) reported 10 uses. The truth: the repo suppresses centrally in 9 CSS @media blocks, covering all 7 ambient animations. Cross-check in the CSS, do not count utilities in JSX</span></div>
+<div class="lz-layer"><span class="lz-lname">INTUITION: &quot;Tailwind does NOT respect prefers-reduced-motion&quot;</span><span class="lz-lnote">I GOT THIS WRONG. Lesson 9.5. My element-level measurement (grepping <code>motion-reduce:</code>) reported 10 uses. The truth: the repo suppresses centrally in 9 CSS @media blocks, covering all 7 ambient animations declared in the config. A later audit from the other side found 18 infinite CSS animations with no block. Start from what runs, not from what is blocked</span></div>
 <div class="lz-layer"><span class="lz-lname">INTUITION: &quot;<code>outline-none</code> is always a bug&quot;</span><span class="lz-lnote">FALSE. Lesson 9.4. 86% of its uses DO draw a replacement focus ring matching the palette — which is the correct way to get good keyboard UX. Only 14% (72 places) are genuine bugs, most of them on input fields</span></div>
 </div>
 
@@ -87,6 +87,18 @@ export default {
 <p><strong>One sentence.</strong> The six items in column A are Tailwind laws that apply to any repo; the five in column B are this repo's measurements, which you must re-run on yours; the six in column C are intuitions that lost to measurement — including three false alarms of my own, kept as lessons — and the three columns give you three different ways in when you meet a new Tailwind question.</p>
 </div>
 
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Column A — always true</span><span class="v">Six Tailwind 3 laws that hold in any repo; string sort and layers change in Tailwind 4 (generation, string sort, layers, inheritance, <code>@apply</code>).</span></div>
+  <div class="kv"><span class="k">Column B — only once measured</span><span class="v">Five numbers that are properties of THIS repo — re-run the scripts on yours.</span></div>
+  <div class="kv"><span class="k">Column C — always false</span><span class="v">Six intuitions measurement disproved (last-written wins, larger wins, <code>@layer</code> guarantees override...).</span></div>
+  <div class="kv"><span class="k">Provenance note</span><span class="v">Every course claim is tagged A/B/C so you know whether to trust it or re-measure.</span></div>
+  <div class="kv"><span class="k">Three false alarms</span><span class="v">Measurement mistakes kept on purpose (line-offset, broken grep returning 0, motion-reduce) as lessons.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul><li>Sort every finding into three columns: A = Tailwind law, B = this repo's number, C = intuition that lost.</li><li>Column A transfers to your repo directly; column B must be re-measured on yours.</li><li>Column C is a checklist — if a mental model in a PR matches a line there, measure again before shipping.</li><li>Three measurement errors are kept as lessons: match braces not lines, check a 0 against a baseline, ask what other form a guard could take.</li></ul>
+
 <h3>Sources</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tailwind CSS documentation</span><span class="lc-sub">tailwindcss.com/docs — the main source for every statement in column A. Read &quot;Core concepts&quot; first, the rest when you need it.</span></span></div>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Chrome DevTools — Rendering pane</span><span class="lc-sub">developer.chrome.com/docs/devtools/rendering — the tool to emulate <code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code>, and other modes — it lets you check column B (palette, motion) on your repository without changing the operating system.</span></span></div>
@@ -101,8 +113,8 @@ export default {
 <h3>Cột A — LUÔN ĐÚNG (không cần đo lại)</h3>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-lname">Tailwind là một trình sinh CSS</span><span class="lz-lnote">Nó QUÉT mã nguồn, phát ra CSS cho các lớp tìm thấy, và không phát ra cho các lớp không thấy. Bài 0.1. Cứng như một quy luật vật lý — mọi hành vi lạ đều suy ra từ đây</span></div>
-<div class="lz-layer"><span class="lz-lname">Tailwind sắp utility theo CHUỖI ký tự, không theo SỐ</span><span class="lz-lnote">Bài 3.1 đo bằng CLI 3.4.14. <code>mt-8</code> đứng cuối trong <code>{mt-1, mt-10, mt-12, ..., mt-8}</code>, do đó thắng. Đây là cơ chế, không phải bug</span></div>
-<div class="lz-layer"><span class="lz-lname">Layer KHÔNG thay đổi độ đặc hiệu</span><span class="lz-lnote">Bài 10.4 · MDN. <code>@layer</code> chỉ quyết định khi độ đặc hiệu HOÀ. 93,5% quy tắc <code>.rich-content</code> ở kho này vượt utility về specificity — utility không tới được, layer không cứu</span></div>
+<div class="lz-layer"><span class="lz-lname">Tailwind sắp utility theo CHUỖI ký tự, không theo SỐ</span><span class="lz-lnote">Bài 3.1 đo bằng CLI 3.4.14. <code>mt-8</code> đứng cuối trong <code>{mt-1, mt-10, mt-12, ..., mt-8}</code>, do đó thắng. Đây là cơ chế, không phải bug. Chỉ đúng với Tailwind 3: Tailwind 4 sắp theo số, nên <code>mt-32</code> mới đứng cuối</span></div>
+<div class="lz-layer"><span class="lz-lname">Layer KHÔNG thay đổi độ đặc hiệu</span><span class="lz-lnote">Bài 10.4 · MDN. Ở Tailwind 3 <code>@layer</code> chỉ quyết định khi độ đặc hiệu HOÀ: 98,6% selector <code>.rich-content</code> ở kho này vượt utility, layer không đổi được điều đó. Ở Tailwind 4 layer là thật và được so TRƯỚC độ đặc hiệu</span></div>
 <div class="lz-layer"><span class="lz-lname">Tailwind 3 XOÁ <code>@layer</code> khỏi đầu ra</span><span class="lz-lnote">Bài 7.1 · grep out.css cho 0 <code>@layer</code>. Nó là chỉ thị DI DỜI lúc dựng, KHÔNG phải cascade layer của CSS. Nói &quot;layer&quot; ở nghĩa CSS trong bối cảnh Tailwind 3 là sai</span></div>
 <div class="lz-layer"><span class="lz-lname">CSS variable KẾ THỪA, utility không</span><span class="lz-lnote">Bài 6.1 · MDN. Đặt <code>--text-primary</code> trên một cha là mọi con cháu ĐỌC được, ở bất kỳ độ sâu. Đây là chỗ CSS variable thắng utility DỨT KHOÁT, không phải một lựa chọn phong cách</span></div>
 <div class="lz-layer"><span class="lz-lname"><code>@apply</code> KHÔNG giảm kích thước CSS</span><span class="lz-lnote">Bài 4.2 · kiểm bằng build thật. Nó CHÉP các declaration vào rule của bạn — 0% deduplication. Kho này có 0 lượt <code>@apply</code> trong globals.css. Bằng chứng cứng rằng công cụ đúng</span></div>
@@ -123,7 +135,7 @@ export default {
 <div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;số lớn hơn thắng&quot;</span><span class="lz-lnote">SAI. Bài 3.1. <code>mt-32</code> KHÔNG thắng <code>mt-8</code> trong chuỗi 11 lớp; <code>mt-8</code> thắng vì &quot;8&quot; đứng cuối alphabet</span></div>
 <div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;<code>@layer utilities</code> bảo đảm utility đè&quot;</span><span class="lz-lnote">SAI. Bài 10.4. Chỉ hoà mới cần layer; đối thủ specificity cao hơn thắng bất kể layer</span></div>
 <div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;<code>@apply</code> giảm code trùng lặp&quot;</span><span class="lz-lnote">SAI. Bài 4.2 · đo cho ra: <code>@apply</code> CHÉP declaration, không dedup. Cách đúng là dùng React component với utility raw</span></div>
-<div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;Tailwind KHÔNG tôn trọng prefers-reduced-motion&quot;</span><span class="lz-lnote">TÔI ĐÃ NÓI SAI. Bài 9.5. Phép đo cấp-phần-tử của tôi (grep <code>motion-reduce:</code>) chỉ ra 10 lượt. Sự thật: kho chặn tập trung ở 9 khối CSS @media, phủ đủ 7 animation ambient. Đối chiếu ở CSS, không đếm utility trên JSX</span></div>
+<div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;Tailwind KHÔNG tôn trọng prefers-reduced-motion&quot;</span><span class="lz-lnote">TÔI ĐÃ NÓI SAI. Bài 9.5. Phép đo cấp-phần-tử của tôi (grep <code>motion-reduce:</code>) chỉ ra 10 lượt. Sự thật: kho chặn tập trung ở 9 khối CSS @media, phủ đủ 7 animation ambient khai trong config. Lần soát sau đi từ phía ngược lại thấy 18 hoạt ảnh CSS vô hạn không có khối chặn. Hãy bắt đầu từ cái đang chạy</span></div>
 <div class="lz-layer"><span class="lz-lname">TRỰC GIÁC: &quot;<code>outline-none</code> luôn là bug&quot;</span><span class="lz-lnote">SAI. Bài 9.4. 86% chỗ dùng nó CÓ vẽ lại vòng focus khớp bảng màu — đó là cách đúng để có UX bàn phím đẹp. Chỉ 14% (72 chỗ) là bug thật, phần lớn ở các ô nhập</span></div>
 </div>
 
@@ -161,6 +173,18 @@ export default {
 <div class="callout">
 <p><strong>Một câu.</strong> Sáu điều trong cột A là quy luật của Tailwind áp cho mọi kho; năm điều trong cột B là phép đo của kho này mà bạn phải chạy lại trên kho của bạn; sáu điều trong cột C là trực giác thua đo lường — bao gồm ba báo động sai của chính tôi được giữ lại làm bài học — và cách dùng ba cột là ba lối vào khác nhau khi tiếp cận một câu hỏi Tailwind mới.</p>
 </div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Column A — luôn đúng</span><span class="v">Sáu quy luật Tailwind 3 áp cho mọi kho; phép sắp chuỗi và layer đổi ở Tailwind 4 (sinh CSS, sắp chuỗi, layer, kế thừa, <code>@apply</code>).</span></div>
+  <div class="kv"><span class="k">Column B — chỉ đúng khi đo</span><span class="v">Năm con số là thuộc tính của KHO NÀY — chạy lại script trên kho của bạn.</span></div>
+  <div class="kv"><span class="k">Column C — luôn sai</span><span class="v">Sáu trực giác bị đo lường bác (viết cuối thắng, số lớn thắng, <code>@layer</code> bảo đảm đè...).</span></div>
+  <div class="kv"><span class="k">Ghi chú xuất xứ</span><span class="v">Mọi phát biểu trong khoá gắn nhãn A/B/C để bạn biết nên tin hay đo lại.</span></div>
+  <div class="kv"><span class="k">Ba báo động sai</span><span class="v">Ba lỗi đo giữ lại cố ý (line-offset, grep hỏng trả 0, motion-reduce) làm bài học.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul><li>Sắp mọi phát hiện vào ba cột: A = quy luật Tailwind, B = con số của kho này, C = trực giác thua.</li><li>Cột A áp thẳng vào kho của bạn; cột B phải đo lại trên kho của bạn.</li><li>Cột C là danh sách kiểm — nếu một mô hình tinh thần trong PR khớp một dòng ở đó, đo lại trước khi gửi.</li><li>Ba lỗi đo được giữ làm bài học: khớp ngoặc chứ không đếm dòng, đối chiếu số 0 với baseline, tự hỏi lưới chắn còn hình thức nào khác.</li></ul>
 
 <h3>Nguồn</h3>
 <div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Tài liệu Tailwind CSS</span><span class="lc-sub">tailwindcss.com/docs — nguồn chính cho mọi câu ở cột A. Đọc &quot;Core concepts&quot; trước, phần khác đọc khi cần.</span></span></div>

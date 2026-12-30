@@ -1237,7 +1237,7 @@ await Promise.all(Array.from({ length: 100 }, async () =&gt; {
   const p = await prisma.post.findUniqueOrThrow({ where: { id: 1 } });
   await prisma.post.update({ where: { id: 1 }, data: { views: p.views + 1 } });
 }));
-console.log('doc-roi-write:', (await prisma.post.findUniqueOrThrow({ where: { id: 1 } })).views);
+console.log('doc-roi-ghi  :', (await prisma.post.findUniqueOrThrow({ where: { id: 1 } })).views);
 
 await prisma.post.update({ where: { id: 1 }, data: { views: 0 } });
 
@@ -1422,7 +1422,7 @@ await Promise.all(Array.from({ length: 100 }, async () =&gt; {
   const p = await prisma.post.findUniqueOrThrow({ where: { id: 1 } });
   await prisma.post.update({ where: { id: 1 }, data: { views: p.views + 1 } });
 }));
-console.log('doc-roi-write:', (await prisma.post.findUniqueOrThrow({ where: { id: 1 } })).views);
+console.log('doc-roi-ghi  :', (await prisma.post.findUniqueOrThrow({ where: { id: 1 } })).views);
 
 await prisma.post.update({ where: { id: 1 }, data: { views: 0 } });
 

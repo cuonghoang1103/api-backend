@@ -314,8 +314,8 @@ user id        Không phải id để ghép. Nó là dữ liệu cá nhân kèm
          await db.query()        ← survives
          setTimeout(fn, 100)     ← survives
          promise.then(fn)        ← survives
-         emitter.on('x', fn)     ← survives IF .on() was
-                                   registered inside run()
+         emitter.on('x', fn)     ← NOT captured: fn sees the
+                                   store of whoever EMITS
 
 Two concurrent requests each get their own store.
 Neither can see the other's. That is the whole point.</code></pre>
@@ -405,21 +405,23 @@ Compare the version that does NOT work:
   handle it with a job id instead:
       requestContext.run({ requestId: 'cron_' + nanoid(8) }, task)
 
-· Anything registered OUTSIDE a run() and fired inside it.
-  A module-level event listener has no context; the listener
-  was created before any request existed.
+· An event fired from OUTSIDE any run(). A listener runs
+  synchronously in the context of the code that calls emit().
+  Emitted by request B → it logs B's id. Emitted by a pool, a
+  socket or a timer nobody's request owns → undefined.
 
 · Worker threads and child processes. Separate isolates,
   separate async graphs. Pass the id explicitly across that
   boundary — lesson 3.3.
 
 · A promise stored in a module-level cache and awaited by a
-  DIFFERENT request. The context follows the code that CREATED
-  the promise, so the second request logs the first one's id.
-  Rare, and genuinely confusing when it happens.</code></pre>
+  DIFFERENT request. The work INSIDE the promise keeps the
+  context of the request that created it, so its log lines
+  carry the first id. After the await, the second request is
+  back on its own id. Rare, and confusing when it happens.</code></pre>
 
 <div class="pitfall">
-<p><strong>Trap — the context is captured when the callback is created, not when it runs.</strong> This is the one failure mode that produces wrong ids rather than missing ones, which makes it far worse. If you register a listener inside a request — <code>emitter.on('done', () =&gt; logger.info('finished'))</code> — that listener keeps request A's context forever, and every later firing logs A's id no matter which request actually triggered it. The same applies to a callback you put in a module-level array, a debounce timer stored outside the request, and any promise you cache and reuse. <strong>Missing context is visible in your logs; borrowed context is not — the line looks perfectly normal and points at the wrong request.</strong> The rule: anything whose lifetime outlives the request must not close over the context. Read the id out into a plain string at registration time if you need it later.</p>
+<p><strong>Trap — some callbacks are frozen to the request that created them.</strong> This is the one failure mode that produces wrong ids rather than missing ones, which makes it far worse. A shared <code>setInterval</code> or debounce timer that request A happens to start keeps A's context for as long as it runs, and so does anything wrapped in <code>AsyncLocalStorage.bind()</code> or <code>AsyncResource.bind()</code>: every later firing logs A's id no matter who triggered it. A plain listener is the opposite case — <code>emitter.on('done', () =&gt; logger.info('finished'))</code> registered inside request A logs the id of whichever request emits, or none at all. Same line of code to the eye, two different rules. <strong>Missing context is visible in your logs; borrowed context is not — the line looks perfectly normal and points at the wrong request.</strong> The rule: anything whose lifetime outlives the request must not rely on the ambient context. If you need A's id later, read it out into a plain string at registration time.</p>
 </div>
 
 <h3>🧪 Practice (15–20 min)</h3>
@@ -447,7 +449,7 @@ Compare the version that does NOT work:
   <li>Measured on Node 22: ALS adds ~677 ns per request (half a log line) and 0.034% of a core at 500 rps — the &quot;slow&quot; reputation predates Node 16.</li>
   <li><code>getStore()</code> is free; the cost is <code>run()</code>, so call it once per request in middleware.</li>
   <li>The whole fix is one 12-line file, passing <code>next</code> to <code>run()</code> in middleware, and one line in <code>emit()</code> — all 370 log calls gain a <code>requestId</code> untouched.</li>
-  <li>Context does not reach background jobs, module-level listeners, worker threads, or cached promises — and a callback that outlives the request must read the id into a string instead of closing over the store.</li>
+  <li>Context does not reach background jobs or worker threads; a listener sees the emitter's context, a shared timer keeps its creator's — so anything that outlives the request must read the id into a string.</li>
 </ul>
 
 <h3>📚 Learn deeper</h3>
@@ -484,8 +486,8 @@ Compare the version that does NOT work:
          await db.query()        ← sống sót
          setTimeout(fn, 100)     ← sống sót
          promise.then(fn)        ← sống sót
-         emitter.on('x', fn)     ← sống sót NẾU .on() được đăng ký
-                                   bên trong run()
+         emitter.on('x', fn)     ← KHÔNG được giữ lại: fn thấy
+                                   store của bên PHÁT sự kiện
 
 Hai request chạy đồng thời thì mỗi cái có store riêng.
 Không cái nào thấy được của cái kia. Đó là toàn bộ mấu chốt.</code></pre>
@@ -574,21 +576,23 @@ So với phiên bản KHÔNG chạy:
   một id công việc:
       requestContext.run({ requestId: 'cron_' + nanoid(8) }, task)
 
-· Bất cứ thứ gì đăng ký NGOÀI một run() rồi kích hoạt bên trong.
-  Một listener ở cấp module không có ngữ cảnh nào; listener ấy
-  được tạo ra trước khi có bất cứ request nào tồn tại.
+· Một sự kiện được phát từ NGOÀI mọi run(). Listener chạy đồng
+  bộ, trong ngữ cảnh của đoạn mã gọi emit(). Request B phát thì
+  nó log id của B. Một pool, một socket hay một bộ hẹn giờ không
+  thuộc request nào phát thì là undefined.
 
 · Worker thread và tiến trình con. Isolate riêng, đồ thị bất
   đồng bộ riêng. Truyền id qua ranh giới đó một cách tường
   minh — bài 3.3.
 
 · Một promise cất trong bộ nhớ đệm cấp module rồi được một
-  request KHÁC await. Ngữ cảnh bám theo đoạn mã ĐÃ TẠO RA cái
-  promise, nên request thứ hai log ra id của cái thứ nhất.
-  Hiếm, và thật sự khó hiểu khi nó xảy ra.</code></pre>
+  request KHÁC await. Phần việc BÊN TRONG promise giữ ngữ cảnh
+  của request đã tạo ra nó, nên các dòng log ở đó mang id thứ
+  nhất. Sau await, request thứ hai trở lại id của chính nó.
+  Hiếm, và khó hiểu khi nó xảy ra.</code></pre>
 
 <div class="pitfall">
-<p><strong>Bẫy — ngữ cảnh được chộp lại lúc callback được TẠO RA, không phải lúc nó chạy.</strong> Đây là kiểu hỏng duy nhất sinh ra id SAI thay vì id THIẾU, và điều đó làm nó tệ hơn nhiều. Nếu bạn đăng ký một listener bên trong một request — <code>emitter.on('done', () =&gt; logger.info('finished'))</code> — cái listener ấy giữ ngữ cảnh của request A mãi mãi, và mọi lần kích hoạt sau này đều log id của A bất kể request nào thật sự đã kích hoạt nó. Điều tương tự đúng với một callback bạn nhét vào một mảng cấp module, một bộ hẹn giờ debounce cất ngoài request, và bất cứ promise nào bạn đệm lại rồi dùng lại. <strong>Ngữ cảnh THIẾU thì nhìn thấy được trong log; ngữ cảnh MƯỢN thì không — dòng log trông hoàn toàn bình thường và trỏ vào sai request.</strong> Quy tắc: bất cứ thứ gì sống lâu hơn request thì không được bao lấy ngữ cảnh. Cần dùng về sau thì hãy đọc cái id ra thành một chuỗi thường ngay lúc đăng ký.</p>
+<p><strong>Bẫy — có những callback bị đóng cứng vào request đã tạo ra chúng.</strong> Đây là kiểu hỏng duy nhất sinh ra id SAI thay vì id THIẾU, và điều đó làm nó tệ hơn nhiều. Một <code>setInterval</code> dùng chung hay một bộ hẹn giờ debounce tình cờ do request A khởi động sẽ giữ ngữ cảnh của A chừng nào nó còn chạy, và mọi thứ bọc trong <code>AsyncLocalStorage.bind()</code> hay <code>AsyncResource.bind()</code> cũng vậy: mọi lần chạy sau đều log id của A bất kể ai kích hoạt. Listener thường thì ngược lại — <code>emitter.on('done', () =&gt; logger.info('finished'))</code> đăng ký trong request A sẽ log id của request nào PHÁT sự kiện, hoặc không có id nào. Nhìn mã thì giống nhau, luật thì khác hẳn. <strong>Ngữ cảnh THIẾU thì nhìn thấy được trong log; ngữ cảnh MƯỢN thì không — dòng log trông hoàn toàn bình thường và trỏ vào sai request.</strong> Quy tắc: bất cứ thứ gì sống lâu hơn request thì không được dựa vào ngữ cảnh ngầm. Cần id của A về sau thì hãy đọc nó ra thành một chuỗi thường ngay lúc đăng ký.</p>
 </div>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
@@ -616,7 +620,7 @@ So với phiên bản KHÔNG chạy:
   <li>Đo trên Node 22: ALS thêm ~677 ns mỗi request (nửa một dòng log) và 0,034% một nhân ở 500 rps — tiếng &quot;chậm&quot; có từ trước Node 16.</li>
   <li><code>getStore()</code> miễn phí; chi phí nằm ở <code>run()</code>, nên gọi một lần mỗi request trong middleware.</li>
   <li>Cả bản vá là một file 12 dòng, truyền <code>next</code> vào <code>run()</code> trong middleware, và một dòng trong <code>emit()</code> — cả 370 lời gọi log có <code>requestId</code> mà không bị đụng.</li>
-  <li>Ngữ cảnh không tới được job nền, listener mức module, worker thread, hay promise đã đệm — và một callback sống lâu hơn request phải đọc id ra thành chuỗi thay vì đóng bao quanh store.</li>
+  <li>Ngữ cảnh không tới được job nền hay worker thread; listener thấy ngữ cảnh của bên phát sự kiện, bộ hẹn giờ dùng chung thì giữ ngữ cảnh của bên tạo ra nó — nên thứ gì sống lâu hơn request phải đọc id ra thành chuỗi.</li>
 </ul>
 
 <h3>📚 Học sâu thêm</h3>
@@ -981,7 +985,8 @@ type Ctx = {
 };</code></pre>
 <pre><code class="language-typescript">// src/index.ts — extend the existing middleware, do not replace it
 const tp = req.headers['traceparent'] as string | undefined;
-const m = tp?.match(/^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/);
+// W3C: an all-zero trace-id or parent-id is invalid, so reject both
+const m = tp?.match(/^00-(?!0{32})([0-9a-f]{32})-(?!0{16})([0-9a-f]{16})-([0-9a-f]{2})$/);
 
 const traceId = m ? m[1] : randomBytes(16).toString('hex');
 const spanId  = randomBytes(8).toString('hex');
@@ -1124,7 +1129,8 @@ type Ctx = {
 };</code></pre>
 <pre><code class="language-typescript">// src/index.ts — mở rộng middleware sẵn có, đừng thay nó
 const tp = req.headers['traceparent'] as string | undefined;
-const m = tp?.match(/^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/);
+// W3C: trace-id hoặc parent-id toàn số 0 là không hợp lệ, phải từ chối
+const m = tp?.match(/^00-(?!0{32})([0-9a-f]{32})-(?!0{16})([0-9a-f]{16})-([0-9a-f]{2})$/);
 
 const traceId = m ? m[1] : randomBytes(16).toString('hex');
 const spanId  = randomBytes(8).toString('hex');
@@ -1237,7 +1243,7 @@ console.log(tp, /^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$/.test(tp));</code></
       title: '3.5 — What correlation buys: one incident, twice|||3.5 — Correlation mua được gì: một sự cố, kể hai lần',
       slug: 'obs-3-5-mot-su-co-ke-hai-lan',
       type: 'VIDEO',
-      description: 'Cùng một sự cố 502, gỡ hai lần: một lần không có id, một lần có. So sánh số truy vấn và thời gian.',
+      description: 'Cùng một sự cố 504, gỡ hai lần: một lần không có id, một lần có. So sánh số truy vấn và thời gian.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 3 · Lesson 3.5</span>
@@ -1246,7 +1252,7 @@ console.log(tp, /^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$/.test(tp));</code></
 
 <h3>The incident</h3>
 <pre><code>14:07  A user messages: "saving a note gave an error, I tried
-       three times." They attach a screenshot showing a 502
+       three times." They attach a screenshot showing a 504
        and the response headers, including:
 
            X-Request-ID: V1StGXR8_Z5j
@@ -1270,7 +1276,7 @@ console.log(tp, /^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$/.test(tp));</code></
 3. Try to filter by user.
    → You do not log userId on this path. Dead end.
 
-4. Search nginx's access log for 502.
+4. Search nginx's access log for 504.
    → 6 in that window. nginx logs $remote_addr, but the
      user is behind Cloudflare so every line shows a
      Cloudflare IP. Cannot match them to the user, and
@@ -1296,22 +1302,22 @@ The X-Request-ID in the screenshot was never searchable.</code></pre>
      from the Prisma slow-query log, from the worker.
 
 Elapsed: about 40 seconds, and you now have this:</code></pre>
-<div class="out">14:07:31.204  nginx     GET /api/v1/notes  upstream_response_time=30.001  status=502
+<div class="out">14:07:31.204  nginx     POST /api/v1/notes  upstream_response_time=30.001  status=504
 14:07:01.198  backend   request started            route=/api/v1/notes  method=POST
 14:07:01.203  backend   quota check ok             userId=u_8f3a  remaining=812
 14:07:01.204  backend   embedding requested        chars=4210
 14:07:01.207  backend   outbound call started      host=modelapi.vn
 14:07:31.209  backend   outbound call finished     host=modelapi.vn  status=200  ms=30002
 14:07:31.210  backend   Express error handler      msg="socket hang up"</div>
-<p>The cause is in the fifth and sixth lines, and it is not what any of the six steps above was heading toward. The LLM gateway took 30.002 seconds. nginx's <code>proxy_read_timeout</code> is 30 seconds. nginx gave up one millisecond before the answer arrived, returned 502, and the backend then failed writing to a socket that was already closed.</p>
+<p>The cause is in the fifth and sixth lines, and it is not what any of the six steps above was heading toward. The LLM gateway took 30.002 seconds. On this server nginx's <code>proxy_read_timeout</code> is set to 30 seconds (the nginx default is 60). nginx gave up a few milliseconds before the answer arrived, returned 504 Gateway Time-out, and the backend then failed writing to a socket that was already closed.</p>
 <p>Nothing in the backend was broken. No amount of reading the notes service would have found it, because the notes service is not where the time went.</p>
 
 <h3>What actually made the difference</h3>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">The id was searchable at all</span><span class="lz-d">The user's screenshot became an exact-match query instead of a starting timestamp. That alone collapsed steps 1–5.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">nginx and the backend shared the id</span><span class="lz-d">Lesson 3.3's <code>proxy_set_header</code>. Without it the 502 and the error are two unjoinable facts; with it they are one story with a timeline.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">nginx and the backend shared the id</span><span class="lz-d">Lesson 3.3's <code>proxy_set_header</code>. Without it the 504 and the error are two unjoinable facts; with it they are one story with a timeline.</span></div>
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">The outbound call was logged with a duration</span><span class="lz-d">Lesson 3.3's boundary 4. This is the line that names the culprit. Without it the story ends at &quot;socket hang up&quot;, which sounds like a network fault in your own service.</span></div>
-  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">The 1 ms margin was visible</span><span class="lz-d">30.002s against a 30s timeout is not a guess you would make. It is only obvious when both numbers appear in the same list, which is what correlation produces.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">The tiny margin was visible</span><span class="lz-d">30.002s against a 30s timeout is not a guess you would make. It is only obvious when both numbers appear in the same list, which is what correlation produces.</span></div>
 </div>
 
 <h3>The fix follows from the evidence, not from a hunch</h3>
@@ -1371,8 +1377,8 @@ the same 20 bytes that made the diagnosis possible.</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">Exact-match query</span><span class="v">Selecting lines by a shared id — what turns a user&#39;s screenshot into an instant lookup.</span></div>
   <div class="kv"><span class="k">Timeline / ordering</span><span class="v">The joined lines sorted by time, so cause precedes effect visibly.</span></div>
-  <div class="kv"><span class="k">proxy_read_timeout</span><span class="v">How long nginx waits for the upstream before returning 502 — 30s here.</span></div>
-  <div class="kv"><span class="k">502 (upstream timeout)</span><span class="v">nginx gave up on the backend; the cause is usually downstream, not in your handler.</span></div>
+  <div class="kv"><span class="k">proxy_read_timeout</span><span class="v">How long nginx waits between two reads from the upstream before returning 504 — 60s by default, set to 30s here.</span></div>
+  <div class="kv"><span class="k">504 (upstream timeout)</span><span class="v">nginx reached the backend but gave up waiting; the cause is usually downstream. A 502 is different: the backend refused or broke the connection.</span></div>
   <div class="kv"><span class="k">socket hang up</span><span class="v">Writing to a connection the proxy already closed — a symptom, not the root cause.</span></div>
   <div class="kv"><span class="k">Evidence-driven fix</span><span class="v">A fix that follows from a measured line (30.002s vs 30s), not from a hunch like &quot;add a retry&quot;.</span></div>
 </div>
@@ -1389,7 +1395,7 @@ the same 20 bytes that made the diagnosis possible.</code></pre>
 <div class="link-cards">
 <a class="link-card dl" href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout" target="_blank" rel="noopener">
   <span class="lc-ico">⏳</span>
-  <span class="lc-body"><span class="lc-title">nginx — proxy_read_timeout</span><span class="lc-sub">The 30-second default that produced the 502 in this incident, and why your application timeout must sit below it rather than above.</span></span>
+  <span class="lc-body"><span class="lc-title">nginx — proxy_read_timeout</span><span class="lc-sub">The setting behind the 504 in this incident (default 60s, 30s here), and why your application timeout must sit below it rather than above.</span></span>
 </a>
 <a class="link-card dl" href="https://sre.google/sre-book/effective-troubleshooting/" target="_blank" rel="noopener">
   <span class="lc-ico">🧭</span>
@@ -1405,7 +1411,7 @@ the same 20 bytes that made the diagnosis possible.</code></pre>
 
 <h3>Sự cố</h3>
 <pre><code>14:07  Một người dùng nhắn: "lưu ghi chú thì báo lỗi, tôi thử
-       ba lần rồi." Họ đính kèm ảnh chụp màn hình có mã 502
+       ba lần rồi." Họ đính kèm ảnh chụp màn hình có mã 504
        và các header phản hồi, trong đó có:
 
            X-Request-ID: V1StGXR8_Z5j
@@ -1430,7 +1436,7 @@ the same 20 bytes that made the diagnosis possible.</code></pre>
 3. Thử lọc theo người dùng.
    → Bạn không log userId trên đường này. Đường cụt.
 
-4. Tìm 502 trong log truy cập của nginx.
+4. Tìm 504 trong log truy cập của nginx.
    → 6 cái trong cửa sổ đó. nginx log $remote_addr, nhưng
      người dùng ở sau Cloudflare nên mọi dòng đều hiện một IP
      của Cloudflare. Không khớp được với người dùng, mà cũng
@@ -1456,20 +1462,20 @@ Cái X-Request-ID trong ảnh chụp màn hình chưa từng tìm được.</cod
      chậm của Prisma, từ worker.
 
 Thời gian trôi qua: khoảng 40 giây, và giờ bạn có cái này:</code></pre>
-<div class="out">14:07:31.204  nginx     GET /api/v1/notes  upstream_response_time=30.001  status=502
+<div class="out">14:07:31.204  nginx     POST /api/v1/notes  upstream_response_time=30.001  status=504
 14:07:01.198  backend   request started            route=/api/v1/notes  method=POST
 14:07:01.203  backend   quota check ok             userId=u_8f3a  remaining=812
 14:07:01.204  backend   embedding requested        chars=4210
 14:07:01.207  backend   outbound call started      host=modelapi.vn
 14:07:31.209  backend   outbound call finished     host=modelapi.vn  status=200  ms=30002
 14:07:31.210  backend   Express error handler      msg="socket hang up"</div>
-<p>Nguyên nhân nằm ở dòng thứ năm và thứ sáu, và nó không phải thứ mà bất cứ bước nào trong sáu bước trên đang tiến tới. Cổng LLM mất 30,002 giây. <code>proxy_read_timeout</code> của nginx là 30 giây. nginx bỏ cuộc trước khi câu trả lời tới đúng một mili giây, trả về 502, rồi backend hỏng khi ghi vào một socket đã đóng.</p>
+<p>Nguyên nhân nằm ở dòng thứ năm và thứ sáu, và nó không phải thứ mà bất cứ bước nào trong sáu bước trên đang tiến tới. Cổng LLM mất 30,002 giây. Trên máy chủ này <code>proxy_read_timeout</code> của nginx được đặt 30 giây (mặc định của nginx là 60). nginx bỏ cuộc trước khi câu trả lời tới vài mili giây, trả về 504 Gateway Time-out, rồi backend hỏng khi ghi vào một socket đã đóng.</p>
 <p>Không có gì trong backend bị hỏng cả. Đọc bao nhiêu mã của service ghi chú cũng không tìm ra được, vì service ghi chú không phải chỗ thời gian trôi mất.</p>
 
 <h3>Cái gì thật sự tạo ra khác biệt</h3>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Cái id tìm kiếm được, ngay từ đầu</span><span class="lz-d">Ảnh chụp màn hình của người dùng trở thành một truy vấn khớp chính xác thay vì một mốc thời gian để bắt đầu mò. Chỉ riêng điều đó đã gộp phăng các bước 1–5.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">nginx và backend dùng chung cái id</span><span class="lz-d"><code>proxy_set_header</code> của bài 3.3. Không có nó thì cái 502 và cái lỗi là hai sự thật không ghép được; có nó thì chúng là một câu chuyện có dòng thời gian.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">nginx và backend dùng chung cái id</span><span class="lz-d"><code>proxy_set_header</code> của bài 3.3. Không có nó thì cái 504 và cái lỗi là hai sự thật không ghép được; có nó thì chúng là một câu chuyện có dòng thời gian.</span></div>
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Lời gọi ra ngoài được log kèm thời lượng</span><span class="lz-d">Ranh giới 4 của bài 3.3. Đây là dòng gọi tên thủ phạm. Không có nó, câu chuyện dừng ở &quot;socket hang up&quot;, nghe như một lỗi mạng trong chính dịch vụ của bạn.</span></div>
   <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Cái biên 1 ms nhìn thấy được</span><span class="lz-d">30,002s so với ngưỡng 30s không phải một phỏng đoán bạn nghĩ ra được. Nó chỉ hiển nhiên khi cả hai con số cùng xuất hiện trong một danh sách, mà đó chính là thứ correlation tạo ra.</span></div>
 </div>
@@ -1530,8 +1536,8 @@ là 20 byte đã làm cho chẩn đoán kia khả thi.</code></pre>
 <div class="kv-grid">
   <div class="kv"><span class="k">Truy vấn khớp chính xác</span><span class="v">Chọn các dòng theo một id chung — thứ biến ảnh chụp của người dùng thành một lượt tra tức thì.</span></div>
   <div class="kv"><span class="k">Dòng thời gian / thứ tự</span><span class="v">Các dòng đã nối, sắp theo thời gian, để nhân đi trước quả một cách thấy được.</span></div>
-  <div class="kv"><span class="k">proxy_read_timeout</span><span class="v">nginx chờ upstream bao lâu trước khi trả 502 — 30s ở đây.</span></div>
-  <div class="kv"><span class="k">502 (upstream timeout)</span><span class="v">nginx bỏ cuộc với backend; nguyên nhân thường ở xuôi dòng, không ở handler của bạn.</span></div>
+  <div class="kv"><span class="k">proxy_read_timeout</span><span class="v">nginx chờ bao lâu giữa hai lần đọc từ upstream trước khi trả 504 — mặc định 60s, ở đây đặt 30s.</span></div>
+  <div class="kv"><span class="k">504 (upstream timeout)</span><span class="v">nginx nối được tới backend nhưng chờ quá lâu nên bỏ cuộc; nguyên nhân thường ở xuôi dòng. 502 thì khác: backend từ chối hoặc làm đứt kết nối.</span></div>
   <div class="kv"><span class="k">socket hang up</span><span class="v">Ghi vào một kết nối mà proxy đã đóng — một triệu chứng, không phải nguyên nhân gốc.</span></div>
   <div class="kv"><span class="k">Vá theo bằng chứng</span><span class="v">Một bản vá đi từ một dòng đo được (30.002s với 30s), không từ linh cảm như &quot;thêm retry&quot;.</span></div>
 </div>
@@ -1548,7 +1554,7 @@ là 20 byte đã làm cho chẩn đoán kia khả thi.</code></pre>
 <div class="link-cards">
 <a class="link-card dl" href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout" target="_blank" rel="noopener">
   <span class="lc-ico">⏳</span>
-  <span class="lc-body"><span class="lc-title">nginx — proxy_read_timeout</span><span class="lc-sub">Cái mặc định 30 giây đã sinh ra mã 502 trong sự cố này, và vì sao ngưỡng thời gian của ứng dụng phải nằm DƯỚI nó chứ không phải trên.</span></span>
+  <span class="lc-body"><span class="lc-title">nginx — proxy_read_timeout</span><span class="lc-sub">Thiết lập đứng sau mã 504 trong sự cố này (mặc định 60 giây, ở đây 30 giây), và vì sao ngưỡng thời gian của ứng dụng phải nằm DƯỚI nó chứ không phải trên.</span></span>
 </a>
 <a class="link-card dl" href="https://sre.google/sre-book/effective-troubleshooting/" target="_blank" rel="noopener">
   <span class="lc-ico">🧭</span>
@@ -1601,12 +1607,12 @@ là 20 byte đã làm cho chẩn đoán kia khả thi.</code></pre>
             points: 1,
           },
           {
-            question: 'You register `emitter.on(\'done\', () => logger.info(\'finished\'))` inside a request handler. What goes wrong?|||Bạn đăng ký `emitter.on(\'done\', () => logger.info(\'finished\'))` bên trong một handler request. Chuyện gì hỏng?',
+            question: 'Request A lazily starts one shared `setInterval(flush, 5000)` that lives for the whole process. `flush` logs with the id from AsyncLocalStorage. What goes wrong?|||Request A là bên đầu tiên khởi động một `setInterval(flush, 5000)` dùng chung, sống suốt tiến trình. `flush` log kèm id lấy từ AsyncLocalStorage. Chuyện gì hỏng?',
             options: [
-              'The listener captures request A\'s context at registration time and keeps it forever, so every later firing logs A\'s id regardless of which request actually triggered it. Missing context is visible in your logs; borrowed context is not — the line looks perfectly normal.|||Cái listener chộp lấy ngữ cảnh của request A ngay lúc đăng ký và giữ nó mãi mãi, nên mọi lần kích hoạt sau này đều log id của A bất kể request nào thật sự kích hoạt. Ngữ cảnh THIẾU thì nhìn thấy trong log; ngữ cảnh MƯỢN thì không — dòng log trông hoàn toàn bình thường.',
-              'The listener loses the context entirely and logs no id|||Cái listener mất sạch ngữ cảnh và không log id nào',
-              'Node throws because AsyncLocalStorage does not support event emitters|||Node ném lỗi vì AsyncLocalStorage không hỗ trợ event emitter',
-              'Nothing — event listeners always see the current request\'s context|||Không gì cả — listener sự kiện luôn thấy ngữ cảnh của request hiện tại',
+              'The timer keeps the context it was created in, so every flush logs A\'s id, even hours after A ended. A missing id is visible in your logs; a borrowed one looks perfectly normal.|||Bộ hẹn giờ giữ ngữ cảnh lúc nó được tạo ra, nên mọi lần flush đều log id của A, kể cả nhiều giờ sau khi A kết thúc. Id THIẾU thì nhìn thấy trong log; id MƯỢN thì trông hoàn toàn bình thường.',
+              'The store is cleared when A responds, so every flush after that logs an undefined id until another request restarts the timer|||Store bị xoá khi A trả lời xong, nên mọi lần flush sau đó log id undefined cho tới khi một request khác khởi động lại bộ hẹn giờ',
+              'Each flush picks up the id of whichever request is running at that moment, so the ids change at random from line to line|||Mỗi lần flush lấy id của request nào đang chạy đúng lúc đó, nên id thay đổi ngẫu nhiên từ dòng này sang dòng khác',
+              'Node throws on the second flush, because AsyncLocalStorage does not support timers that outlive the run() call|||Node ném lỗi ở lần flush thứ hai, vì AsyncLocalStorage không hỗ trợ bộ hẹn giờ sống lâu hơn lời gọi run()',
             ],
             correctIndex: 0,
             points: 1,

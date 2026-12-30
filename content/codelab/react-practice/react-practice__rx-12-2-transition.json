@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-12-2-transition",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-12-2-transition"
+  },
+  "exercises": [
+    {
+      "title": "Show when results trail the search input",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Show when results trail the search input</b> · Warm-up</p><h4>Situation</h4>\n<p>A buyer types a new query. The previous results still look current.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>The Kết quả box stands for the term the shown results belong to, Ca at first. Show Đang cập nhật while it is not exactly Cam, then show Mới.</li></ol>\n<h4>Example action and result</h4>\n<p>The user enters Cam in Kết quả. The paragraph changes from Đang cập nhật to Mới.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Báo khi kết quả chưa theo kịp ô tìm</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Khách gõ từ khóa mới. Kết quả cũ vẫn trông như mới.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Ô “Kết quả” đóng vai từ khoá mà danh sách đang hiện theo, lúc đầu là Ca. Khi ô chưa đúng “Cam”, hiện “Đang cập nhật”. Khi đã đúng, hiện “Mới”.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng nhập Cam vào ô “Kết quả”. Dòng chữ đổi từ Đang cập nhật sang Mới.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user enters Cam in Kết quả.|||Người dùng nhập Cam vào ô “Kết quả”.",
+      "outputSpec": "The paragraph changes from Đang cập nhật to Mới.|||Dòng chữ đổi từ Đang cập nhật sang Mới.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user enters Cam in Kết quả.|||Người dùng nhập Cam vào ô “Kết quả”.",
+          "output": "The paragraph changes from Đang cập nhật to Mới.|||Dòng chữ đổi từ Đang cập nhật sang Mới.",
+          "explanation": "Start with shown set to \"Ca\". The first calculation gives Đang cập nhật. When the user edits Kết quả, onChange reads the new text.|||Ban đầu shown bằng \"Ca\" nên phép tính đầu cho Đang cập nhật. Khi người dùng sửa ô “Kết quả”, onChange đọc chữ mới."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression 'Mới' is what the paragraph reads, so check whether changing shown can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức 'Mới', nên hãy xem đổi shown có ảnh hưởng tới biểu thức ấy không.",
+        "This preview fixes the input at Cam. The local exercise compares a live input with its deferred value.|||Bản xem trước cố định đầu vào là Cam. Bài trên máy so ô nhập hiện tại với giá trị được hoãn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [shown, setValue] = React.useState(\"Ca\");\n  const result = 'Mới';\n  return <main>\n    <label>Kết quả<input value={shown} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [shown, setValue] = React.useState(\"Ca\");\n  const result = shown==='Cam'?'Mới':'Đang cập nhật';\n  return <main>\n    <label>Kết quả<input value={shown} onChange={e=>setValue(e.target.value)} /></label>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The customer has typed \"Cam\", yet the results for \"Ca\" were labelled \"Mới\" all along. <code>result</code> is hardcoded and never admits to lagging.</p><p>Results are current only when they match the term: <code>shown === 'Cam' ? 'Mới' : 'Đang cập nhật'</code>.</p><pre><code>export default function App() {\n  const [shown, setValue] = React.useState(\"Ca\");\n  const result = shown==='Cam'?'Mới':'Đang cập nhật';\n  return &lt;main&gt;\n    &lt;label&gt;Kết quả&lt;input value={shown} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> \"Ca\" → \"Đang cập nhật\". Type \"m\": \"Cam\" → \"Mới\".</p><p><b>Wrong fix:</b> hardcoding \"Đang cập nhật\". The results have arrived and the indicator keeps spinning.</p><p>This is a miniature model: a fixed target term, with the input standing in for the results on screen. In a real app nobody knows the target in advance; you compare <b>the term being typed</b> with <b>the term the results belong to</b>, and if they differ the results are stale. The third exercise makes exactly that comparison with <code>useDeferredValue</code>. Mark stale results rather than blanking them: slightly old content beats a flashing screen.</p>",
+      "solutionExplanationHtmlVi": "<p>Khách đã gõ thành \"Cam\", nhưng trước đó kết quả của \"Ca\" vẫn mang nhãn \"Mới\". <code>result</code> viết cứng nên không bao giờ báo đang chậm.</p><p>Kết quả chỉ mới khi khớp từ cần tìm: <code>shown === 'Cam' ? 'Mới' : 'Đang cập nhật'</code>.</p><pre><code>export default function App() {\n  const [shown, setValue] = React.useState(\"Ca\");\n  const result = shown==='Cam'?'Mới':'Đang cập nhật';\n  return &lt;main&gt;\n    &lt;label&gt;Kết quả&lt;input value={shown} onChange={e=&gt;setValue(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> \"Ca\" → \"Đang cập nhật\". Gõ thêm \"m\": \"Cam\" → \"Mới\".</p><p><b>Sửa nhầm:</b> viết cứng \"Đang cập nhật\". Kết quả đã về mà vẫn quay, người dùng đợi mãi.</p><p>Đây là mô hình thu nhỏ: một từ đích cố định, ô nhập đóng vai kết quả đang hiển thị. Trong app thật không ai biết trước từ đích; bạn so <b>từ đang gõ</b> với <b>từ mà kết quả đang ứng với</b>, khác nhau thì kết quả đã cũ. Bài thứ ba làm đúng phép so đó bằng <code>useDeferredValue</code>. Nên đánh dấu kết quả cũ chứ đừng xoá trắng: đọc được thứ hơi cũ vẫn hơn màn hình chớp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang cập nhật",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đang cập nhật",
+              "vi": "Chữ p Đang cập nhật"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mới",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Cam"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Cam input → Text p Mới",
+              "vi": "Gõ Cam input → Chữ p Mới"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant status fails either the pending or the settled case.|||Trạng thái cố định trượt lúc chờ hoặc lúc đã cập nhật."
+        },
+        {
+          "loi": "When React calls App again, it reads \"Cam\" from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Mới.|||Khi React gọi lại App, hàm đọc \"Cam\" từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Mới."
+        }
+      ]
+    },
+    {
+      "title": "Urgent input and deferred results",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Urgent input and deferred results</b> · Code reading</p><h4>Situation</h4>\n<p>A buyer types a new query. The previous results still look current.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>The reader types m while the deferred value is empty. The field displays m immediately.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc ô nhập tức thời và kết quả hoãn</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Khách gõ từ khóa mới. Kết quả cũ vẫn trông như mới.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người đọc gõ m khi giá trị hoãn còn trống. Ô nhập hiện m ngay.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "The reader types m while the deferred value is empty.|||Người đọc gõ m khi giá trị hoãn còn trống.",
+      "outputSpec": "The field displays m immediately.|||Ô nhập hiện m ngay.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "The reader types m while the deferred value is empty.|||Người đọc gõ m khi giá trị hoãn còn trống.",
+          "output": "The field displays m immediately.|||Ô nhập hiện m ngay.",
+          "explanation": "The two values now match. The stale indicator can disappear without a separate state update.|||Hai giá trị đã khớp. Chỉ báo cũ có thể mất mà không cần cập nhật state khác."
+        }
+      ],
+      "hintsJson": [
+        "Inspect which state controls the field. React 19.3.0 transitions cannot control text inputs. These examples represent two snapshots.|||Bạn xem state nào điều khiển ô nhập. Transition trong React 19.3.0 không điều khiển ô chữ. Hai ví dụ biểu diễn hai ảnh chụp.",
+        "The field follows the latest keystroke. Only the expensive dependent view may lag behind.|||Ô nhập theo phím vừa gõ. Chỉ phần hiển thị tốn công phụ thuộc nó có thể chậm hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 b abc / abc\nq2 a false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: the text field is bound to <code>input</code>, <code>abc</code>. That is what the user just typed.</p><ul><li>\"ab\" takes the deferred value: the field would swallow keystrokes, the very bug to avoid.</li><li>\"a\", \"empty\" match no field.</li></ul><p>Question 2: <code>input !== deferred</code> with both <code>abc</code> is <code>false</code>, so the stale marker goes off.</p><ul><li>\"true\" assumes that having differed once keeps it on.</li><li>\"abc\", \"undefined\" return values instead of a boolean.</li></ul><p>The division of labour with <code>useDeferredValue</code>: what the user is <b>touching</b> gets the immediate value; the expensive part that is <b>only viewed</b> gets the deferred one. Stale or current is computed straight from the two during render, with no extra state or effect to toggle it, so it cannot drift.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: ô chữ gắn với <code>input</code>, là <code>abc</code>. Đó là thứ người dùng vừa gõ.</p><ul><li>\"ab\" lấy giá trị hoãn: ô nhập sẽ nuốt phím, chính là lỗi phải tránh.</li><li>\"a\", \"empty\" không ứng với trường nào.</li></ul><p>Câu 2: <code>input !== deferred</code> với hai chuỗi <code>abc</code> là <code>false</code>, chỉ báo \"đang cũ\" tắt.</p><ul><li>\"true\" tưởng từng khác thì còn đánh dấu.</li><li>\"abc\", \"undefined\" trả giá trị thay vì đúng sai.</li></ul><p>Quy tắc chia việc của <code>useDeferredValue</code>: phần người dùng <b>đang chạm vào</b> nhận giá trị tức thời; phần tốn công <b>chỉ để xem</b> nhận giá trị hoãn. Cờ cũ hay mới tính thẳng từ hai giá trị đó lúc render, không cần thêm state hay effect để bật tắt, nên không bao giờ lệch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const snap={input:'abc',deferred:'ab'};\nsnap.input</code></pre><p>What should the text field display? / Ô chữ nên hiện gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "a / a"
+              },
+              {
+                "ma": "b",
+                "noiDung": "abc / abc"
+              },
+              {
+                "ma": "c",
+                "noiDung": "ab / ab"
+              },
+              {
+                "ma": "d",
+                "noiDung": "empty / empty"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The field follows the latest keystroke. Only the expensive dependent view may lag behind. / Ô nhập theo phím vừa gõ. Chỉ phần hiển thị tốn công phụ thuộc nó có thể chậm hơn.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const snap={input:'abc',deferred:'abc'};\nsnap.input!==snap.deferred</code></pre><p>Should the stale indicator remain? / Chỉ báo cũ còn hiện không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "false / false"
+              },
+              {
+                "ma": "b",
+                "noiDung": "abc / abc"
+              },
+              {
+                "ma": "c",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "d",
+                "noiDung": "undefined / undefined"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The two values now match. The stale indicator can disappear without a separate state update. / Hai giá trị đã khớp. Chỉ báo cũ có thể mất mà không cần cập nhật state khác.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A constant status fails either the pending or the settled case.|||Trạng thái cố định trượt lúc chờ hoặc lúc đã cập nhật."
+        },
+        {
+          "loi": "Change the first input to check your prediction. The reader types m while the deferred value is empty. The field displays m immediately. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Người đọc gõ m khi giá trị hoãn còn trống. Ô nhập hiện m ngay. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Defer the result list without delaying typing",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 21,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Defer the result list without delaying typing</b> · Local lab</p><h4>Situation</h4>\n<p>A buyer types into a product filter. The developer placed the field itself behind a deferred value.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Bind the field to the immediate query.</li><li>Filter the list using the deferred query and mark stale results.</li></ol>\n<h4>Example action and result</h4>\n<p>The buyer types Cam. The field keeps the typed text and the list settles on Cam.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Hoãn danh sách kết quả mà vẫn gõ ngay</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Khách gõ vào bộ lọc. Lập trình viên gắn cả ô nhập với giá trị được hoãn.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Gắn ô nhập với từ khóa tức thời.</li><li>Lọc bằng từ khóa hoãn và đánh dấu kết quả cũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách gõ “Cam”. Ô giữ chữ đã gõ và danh sách cuối cùng còn “Cam”.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The buyer types Cam.|||Khách gõ “Cam”.",
+      "outputSpec": "The field keeps the typed text and the list settles on Cam.|||Ô giữ chữ đã gõ và danh sách cuối cùng còn “Cam”.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The buyer types Cam.|||Khách gõ “Cam”.",
+          "output": "The field keeps the typed text and the list settles on Cam.|||Ô giữ chữ đã gõ và danh sách cuối cùng còn “Cam”.",
+          "explanation": "A background render tries the newer list. Further typing can interrupt it, so the test checks the settled list instead of requiring a particular delay.|||Lượt render nền thử danh sách mới. Gõ tiếp có thể ngắt lượt này nên test kiểm danh sách cuối thay vì đòi độ trễ cụ thể."
+        }
+      ],
+      "hintsJson": [
+        "Check the value prop on input first. A delayed value can make the browser restore old text during typing.|||Bạn xem prop value của input trước. Giá trị chậm có thể khiến trình duyệt khôi phục chữ cũ khi đang gõ.",
+        "Initially query and deferred are empty. Typing C changes query immediately. React can render the field with C while keeping the list at the previous value.|||Ban đầu query và deferred đều rỗng. Gõ C đổi query ngay. React có thể hiện C trong ô khi danh sách vẫn dùng giá trị cũ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst items=['Cam','Táo','Mận'];\nexport default function App(){\n  const [query,set]=React.useState('');\n  const deferred=React.useDeferredValue(query);\n  const rows=items.filter(x=>x.includes(query));\n  return <main>\n    <label>Tìm<input value={query} onChange={e=>set(e.target.value)} /></label>\n    <p role=\"status\">{query===deferred?'Mới':'Đang cập nhật'}</p>\n    <ul>{rows.map(x=><li key={x}>{x}</li>)}</ul>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('filter',async()=>{\n  render(<App />);\n  await user().type(screen.getByLabelText('Tìm'),'Cam');\n  expect(screen.getByLabelText('Tìm').value).toBe('Cam');\n  expect(screen.getByRole('listitem').textContent).toBe('Cam');\n});\ntest('wiring',()=>{\n  const src=readFileSync('src/App.jsx','utf8');\n  expect(src).toContain('value={query}');\n  expect(src).toContain('includes(deferred)');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nconst items=['Cam','Táo','Mận'];\nexport default function App(){\n  const [query,set]=React.useState('');\n  const deferred=React.useDeferredValue(query);\n  const rows=items.filter(x=>x.includes(deferred));\n  return <main>\n    <label>Tìm<input value={query} onChange={e=>set(e.target.value)} /></label>\n    <p role=\"status\">{query===deferred?'Mới':'Đang cập nhật'}</p>\n    <ul>{rows.map(x=><li key={x}>{x}</li>)}</ul>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\nimport {readFileSync} from 'node:fs';\ntest('filter',async()=>{\n  render(<App />);\n  await user().type(screen.getByLabelText('Tìm'),'Cam');\n  expect(screen.getByLabelText('Tìm').value).toBe('Cam');\n  expect(screen.getByRole('listitem').textContent).toBe('Cam');\n});\ntest('wiring',()=>{\n  const src=readFileSync('src/App.jsx','utf8');\n  expect(src).toContain('value={query}');\n  expect(src).toContain('includes(deferred)');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The frame already has <code>deferred</code> and a status line, but the list still filters with <code>query</code>, so deferring defers nothing: <code>rows</code> is recomputed within the keystroke render.</p><p>Give each value one job: the input is <code>value={query}</code>, filtering uses <code>deferred</code>.</p><pre><code>const rows = items.filter(x =&gt; x.includes(deferred));</code></pre><pre><code>import React from 'react';\nconst items=['Cam','Táo','Mận'];\nexport default function App(){\n  const [query,set]=React.useState('');\n  const deferred=React.useDeferredValue(query);\n  const rows=items.filter(x=&gt;x.includes(deferred));\n  return &lt;main&gt;\n    &lt;label&gt;Tìm&lt;input value={query} onChange={e=&gt;set(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p role=\"status\"&gt;{query===deferred?'Mới':'Đang cập nhật'}&lt;/p&gt;\n    &lt;ul&gt;{rows.map(x=&gt;&lt;li key={x}&gt;{x}&lt;/li&gt;)}&lt;/ul&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Trace it:</b> type \"C\": the urgent render has <code>query</code> \"C\", <code>deferred</code> still empty: \"Đang cập nhật\", all three items. The next render has <code>deferred</code> \"C\": only \"Cam\", \"Mới\".</p><p><b>Wrong fix:</b> <code>includes(\"\")</code>. The empty string is in every string, so nothing is filtered.</p><p>The test also reads the source to confirm both wirings, since with three items you cannot see any lag. Deferring pays off only when drawing the list is heavy <b>and</b> it is split into a <code>memo</code>-wrapped component; it does not reduce work, it lets keystrokes go first. Matching is still case-sensitive. This runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Khung đã có <code>deferred</code> và dòng trạng thái, nhưng danh sách vẫn lọc theo <code>query</code>, nên việc hoãn chẳng hoãn gì: <code>rows</code> tính lại ngay trong lượt gõ.</p><p>Cho mỗi giá trị đúng một việc: ô nhập <code>value={query}</code>, phép lọc dùng <code>deferred</code>.</p><pre><code>const rows = items.filter(x =&gt; x.includes(deferred));</code></pre><pre><code>import React from 'react';\nconst items=['Cam','Táo','Mận'];\nexport default function App(){\n  const [query,set]=React.useState('');\n  const deferred=React.useDeferredValue(query);\n  const rows=items.filter(x=&gt;x.includes(deferred));\n  return &lt;main&gt;\n    &lt;label&gt;Tìm&lt;input value={query} onChange={e=&gt;set(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;p role=\"status\"&gt;{query===deferred?'Mới':'Đang cập nhật'}&lt;/p&gt;\n    &lt;ul&gt;{rows.map(x=&gt;&lt;li key={x}&gt;{x}&lt;/li&gt;)}&lt;/ul&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> gõ \"C\": lượt khẩn cấp có <code>query</code> \"C\", <code>deferred</code> còn rỗng: \"Đang cập nhật\", đủ ba mục. Lượt sau <code>deferred</code> \"C\": còn \"Cam\", \"Mới\".</p><p><b>Sửa nhầm:</b> <code>includes(\"\")</code>. Chuỗi rỗng nằm trong mọi chuỗi, danh sách không lọc gì.</p><p>Test đọc cả mã nguồn để chắc hai chỗ nối đúng, vì với ba mục bạn không thấy được độ trễ. Hoãn chỉ có lợi khi phần vẽ danh sách đủ nặng <b>và</b> được tách ra component bọc <code>memo</code>; nó không giảm số việc, chỉ cho phím gõ đi trước. Phân biệt hoa thường vẫn còn. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using query for both passes the final screen check but fails the wiring check in the source.|||Dùng query cho cả hai qua kiểm màn hình cuối nhưng trượt kiểm nối dữ liệu trong mã."
+        },
+        {
+          "loi": "Use query for the input and deferred for the list. Compare the two to mark stale results without a timer.|||Bạn dùng query cho ô nhập và deferred cho danh sách. So hai giá trị để báo kết quả cũ mà không dùng đồng hồ."
+        }
+      ]
+    }
+  ]
+}

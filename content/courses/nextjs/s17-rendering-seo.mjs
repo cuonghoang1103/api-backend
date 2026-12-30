@@ -813,6 +813,7 @@ curl -s https://&lt;your-site&gt;/ -A Googlebot | grep -c '&lt;h1' <span class="
 <li>Add per-page metadata (title, description) with the <code>metadata</code> export or <code>generateMetadata</code>, and verify it in the page source.</li>
 <li>Add a <code>sitemap.ts</code> and a <code>robots.ts</code> and confirm they serve at <code>/sitemap.xml</code> and <code>/robots.txt</code>.</li>
 <li>View source on an SSR page and confirm the content is in the HTML (not injected only by JS).</li>
+  <li>Solve “SEO 1–3” in the last modules of <a href="/code-lab/nextjs">Code Lab › Next.js</a>: title rules, canonical URLs, robots and sitemap, checked in the browser.</li>
 </ol>
 <p><strong>Done when:</strong> you can set per-page metadata and generate a sitemap and robots file.</p></div>
 
@@ -983,6 +984,7 @@ curl -s https://&lt;your-site&gt;/ -A Googlebot | grep -c '&lt;h1' <span class="
 <li>Thêm metadata theo trang (title, description) bằng export <code>metadata</code> hoặc <code>generateMetadata</code>, và kiểm nó trong source trang.</li>
 <li>Thêm một <code>sitemap.ts</code> và một <code>robots.ts</code> và xác nhận chúng phục vụ ở <code>/sitemap.xml</code> và <code>/robots.txt</code>.</li>
 <li>Xem source một trang SSR và xác nhận nội dung nằm trong HTML (không phải chỉ do JS chèn).</li>
+  <li>Giải “SEO 1–3” ở các module cuối của <a href="/code-lab/nextjs">Code Lab › Next.js</a>: luật title, canonical, robots và sitemap, chấm ngay trong trình duyệt.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn đặt được metadata theo trang và tạo sitemap cùng file robots.</p></div>
 
@@ -1131,6 +1133,7 @@ curl -s "$(curl -s localhost:3000/&lt;page&gt; | grep -oE 'og:image" content="[^
 <li>Add Open Graph tags (<code>openGraph</code> in metadata) with a title, description and image, and test the link in a card validator.</li>
 <li>Generate a dynamic OG image with <code>opengraph-image.tsx</code> (ImageResponse) for a content page.</li>
 <li>Paste the URL into a chat app and confirm the preview card renders.</li>
+  <li>Solve “Open Graph 1–2” in <a href="/code-lab/nextjs">Code Lab › Next.js</a>: predict the card, then audit the HTML like a scraper.</li>
 </ol>
 <p><strong>Done when:</strong> you can control how a shared link previews, including a generated OG image.</p></div>
 
@@ -1268,6 +1271,7 @@ curl -s "$(curl -s localhost:3000/&lt;page&gt; | grep -oE 'og:image" content="[^
 <li>Thêm thẻ Open Graph (<code>openGraph</code> trong metadata) với title, description và ảnh, và thử link trong một trình kiểm card.</li>
 <li>Tạo một ảnh OG động bằng <code>opengraph-image.tsx</code> (ImageResponse) cho một trang nội dung.</li>
 <li>Dán URL vào một app chat và xác nhận card preview hiện.</li>
+  <li>Giải “Open Graph 1–2” ở <a href="/code-lab/nextjs">Code Lab › Next.js</a>: đoán thẻ xem trước, rồi soát HTML như chương trình đọc thẻ.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn điều khiển được cách một link chia sẻ hiện preview, kể cả một ảnh OG được tạo.</p></div>
 

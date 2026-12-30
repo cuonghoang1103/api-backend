@@ -19,7 +19,8 @@
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/RDS';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'rds-05-1': 'v2' }. */
-const VER = {};
+// v2 (30/12/2026): số cũ (ngưỡng 128, WATCH bỏ qua hết hạn, slot gõ tay…) đã đo lại và dựng lại ảnh.
+const VER = Object.fromEntries(['00-3', '04-1', '04-4', '05-2', '05-3', '05-4', '05-5', '07-2', '09-2', '10-2', '11-4'].map((d) => [`rds-${d}`, 'v2']));
 
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');

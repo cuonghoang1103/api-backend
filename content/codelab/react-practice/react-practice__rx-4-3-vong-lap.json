@@ -1,0 +1,643 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-4-3-vong-lap",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-4-3-vong-lap"
+  },
+  "exercises": [
+    {
+      "title": "A channel effect runs after unrelated edits",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A channel effect runs after unrelated edits</b> · Warm-up</p><h4>Situation</h4>\n<p>A technician types a name while monitoring channel A. The connection counter increases on every edit.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Count the initial setup once and leave the count unchanged as the technician edits the name.</li></ol>\n<h4>Example action and result</h4>\n<p>The technician types An. The status reads An · 1.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Effect chạy lại khi sửa thông tin ngoài kênh</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên gõ tên khi theo dõi kênh A. Bộ đếm kết nối tăng mỗi lần sửa.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi mở trang, bộ đếm phải ghi một lần thiết lập. Việc sửa tên không được làm tăng số này.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên gõ “An”. Dòng trạng thái ghi “An · 1”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The technician types An.|||Kỹ thuật viên gõ “An”.",
+      "outputSpec": "The status reads An · 1.|||Dòng trạng thái ghi “An · 1”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The technician types An.|||Kỹ thuật viên gõ “An”.",
+          "output": "The status reads An · 1.|||Dòng trạng thái ghi “An · 1”.",
+          "explanation": "The first effect increments runs. That update also causes a render, but a stable dependency prevents a second increment from the same setup.|||Lần đầu effect tăng runs. React render lại sau cập nhật này, nhưng kênh vẫn giữ nguyên nên chương trình không đếm thêm một lần kết nối nữa."
+        }
+      ],
+      "hintsJson": [
+        "Identify the state change caused by the input. React calls the component again because the visible name now has a different value.|||Bạn tìm thay đổi do ô nhập tạo ra. React gọi lại component vì tên đang hiển thị vừa nhận một giá trị mới.",
+        "The channel remains the same literal string on every call. Only its identity should determine whether the connection setup needs another run.|||Kênh luôn là chuỗi A. Chỉ khi giá trị kênh thay đổi thì chương trình mới cần chạy lại bước thiết lập kết nối."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [name,setName] = React.useState('');\n  const [runs,setRuns] = React.useState(0);\n  const channel = 'A';\n  React.useEffect(()=>setRuns(n=>n+1),[name]);\n  return <main><input aria-label=\"Tên\" onChange={e=>setName(e.target.value)} />\n    <p>{name} · {runs}</p></main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [name,setName] = React.useState('');\n  const [runs,setRuns] = React.useState(0);\n  const channel = 'A';\n  React.useEffect(()=>setRuns(n=>n+1),[channel]);\n  return <main><input aria-label=\"Tên\" onChange={e=>setName(e.target.value)} />\n    <p>{name} · {runs}</p></main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Typing a name raises the connection counter with every key. The effect counts channel setups but depends on <code>name</code>, which it never reads and which has nothing to do with the channel.</p><p>Dependencies answer \"what is this connection built from?\". From the channel. So: <code>[channel]</code>.</p><pre><code>  React.useEffect(()=&gt;setRuns(n=&gt;n+1),[channel]);</code></pre><p><b>Trace it:</b> on load the effect runs once, <code>runs</code> = 1, screen \" · 1\". Type \"An\": <code>name</code> changes and the component renders, but <code>channel</code> is still \"A\", so the effect stays put: \"An · 1\".</p><p><b>Wrong fix:</b> <code>[name, channel]</code>. You added the right thing without removing the extra one, so every key still rebuilds the connection. In a real app that means disconnecting and reconnecting to a server on each letter.</p><p>Here <code>channel</code> is a constant, so the effect runs only at the start. With Strict Mode on you would see 2 in development: React deliberately runs effects an extra time to expose missing cleanup. That is not a dependency bug.</p>",
+      "solutionExplanationHtmlVi": "<p>Gõ tên, bộ đếm kết nối tăng theo từng phím. Effect đếm số lần \"thiết lập kênh\" nhưng phụ thuộc vào <code>name</code>, một thứ nó không hề đọc và không liên quan tới kênh.</p><p>Phụ thuộc trả lời câu \"kết nối này được dựng từ những gì?\". Từ kênh. Nên là <code>[channel]</code>.</p><pre><code>  React.useEffect(()=&gt;setRuns(n=&gt;n+1),[channel]);</code></pre><p><b>Chạy tay:</b> mở trang, effect chạy một lần, <code>runs</code> = 1, màn hình \" · 1\". Gõ \"An\": <code>name</code> đổi, component vẽ lại, nhưng <code>channel</code> vẫn \"A\" nên effect đứng yên, \"An · 1\".</p><p><b>Sửa nhầm:</b> <code>[name, channel]</code>. Đã thêm đúng thứ nhưng chưa bỏ thứ thừa, mỗi phím vẫn dựng lại kết nối. Ngoài đời đó là ngắt và nối lại máy chủ mỗi khi người dùng gõ một chữ.</p><p>Trong bài, <code>channel</code> là hằng số nên effect chỉ chạy lúc đầu. Nếu dự án bật Strict Mode, ở chế độ phát triển bạn sẽ thấy 2: React cố tình chạy effect thêm một lần để lộ những effect thiếu dọn dẹp. Đó không phải lỗi của mảng phụ thuộc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "An · 1",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "An"
+              }
+            ],
+            "moTa": {
+              "en": "Type An input → Text p An · 1",
+              "vi": "Gõ An input → Chữ p An · 1"
+            }
+          },
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "B · 1",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "A"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type A input → Type B input → Text p B · 1",
+              "vi": "Gõ A input → Gõ B input → Chữ p B · 1"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keeping name in the dependency array causes the hidden two-edit check to see three setups instead of one in the production preview.|||Nếu vẫn theo dõi name, ca ẩn sửa tên hai lần sẽ thấy ba lần thiết lập thay vì một trong bản chạy production."
+        },
+        {
+          "loi": "The next two edits should change the name independently of the count. The existing input already supplies the complete string on every change.|||Sau hai lần sửa tiếp theo, màn hình phải hiện tên mới nhất và giữ nguyên số đếm. Ô nhập đã truyền toàn bộ chuỗi trong mỗi sự kiện thay đổi."
+        }
+      ]
+    },
+    {
+      "title": "Closure values and dependency identity",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Closure values and dependency identity</b> · Code reading</p><h4>Situation</h4>\n<p>A monitoring page keeps refreshing the same channel. A technician wants to know which value changed between renders.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>A technician calls a stored handler after a change. The answer depends on what the function captured.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Giá trị trong closure và tham chiếu phụ thuộc</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Trang giám sát liên tục làm mới cùng một kênh. Kỹ thuật viên cần biết giá trị nào đổi giữa hai lần render.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Kỹ thuật viên gọi hàm đã lưu sau khi đổi kênh. Kết quả phụ thuộc vào giá trị hàm đã giữ.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "A technician calls a stored handler after a change.|||Kỹ thuật viên gọi hàm đã lưu sau khi đổi kênh.",
+      "outputSpec": "The answer depends on what the function captured.|||Kết quả phụ thuộc vào giá trị hàm đã giữ.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "A technician calls a stored handler after a change.|||Kỹ thuật viên gọi hàm đã lưu sau khi đổi kênh.",
+          "output": "The answer depends on what the function captured.|||Kết quả phụ thuộc vào giá trị hàm đã giữ.",
+          "explanation": "Follow the object factory in the second snippet. It returns matching properties but allocates a distinct object every time the caller invokes it.|||Bạn theo dõi hàm tạo object trong đoạn thứ hai. Mỗi lần gọi, hàm trả về một object riêng dù các thuộc tính đều giống nhau."
+        }
+      ],
+      "hintsJson": [
+        "Identify the function that makes the callbacks. Each call to make receives a fresh parameter binding that remains available to the returned function.|||Bạn tìm hàm tạo các callback. Mỗi lần gọi make tạo một biến tham số mới. Hàm trả về vẫn đọc được biến đó sau khi make kết thúc.",
+        "When the program calls old, its closure still sees A. Creating another function for B does not change the first function’s captured value.|||Khi chương trình gọi old, hàm vẫn đọc A từ phạm vi ban đầu. Việc tạo thêm hàm cho B không thay đổi giá trị mà hàm đầu giữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 a AB / AB\nq2 d false / false\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>make('A')</code> and <code>make('B')</code> are two calls, each with its own <code>id</code>. The returned function remembers the variable of the call that made it (a closure). <code>old()</code> gives <code>A</code>, <code>current()</code> gives <code>B</code>, joined <code>AB</code>.</p><ul><li>\"BB\" assumes <code>id</code> is one shared variable that gets overwritten.</li><li>\"AA\" assumes the second function reuses the old value.</li><li>\"BA\" reverses the join.</li></ul><p>Question 2: every run of <code>make()</code> creates a new object with <code>{}</code>. <code>a</code> and <code>b</code> have equal contents but different references, so <code>Object.is</code> is <code>false</code>.</p><p>Together these are the two classic effect bugs. A function registered during an old render keeps old values (as <code>old()</code> keeps returning <code>A</code>), so the effect must rerun when they change. And an object created during render, used as a dependency, always counts as changed (as <code>a</code> differs from <code>b</code>), so the effect never stops rerunning.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>make('A')</code> và <code>make('B')</code> là hai lần gọi, mỗi lần có biến <code>id</code> riêng. Hàm trả ra \"nhớ\" biến của lần gọi tạo ra nó (closure). <code>old()</code> là <code>A</code>, <code>current()</code> là <code>B</code>, ghép <code>AB</code>.</p><ul><li>\"BB\" tưởng <code>id</code> là một biến chung bị ghi đè.</li><li>\"AA\" tưởng hàm sau dùng lại giá trị cũ.</li><li>\"BA\" đảo thứ tự ghép.</li></ul><p>Câu 2: mỗi lần <code>make()</code> chạy, dấu <code>{}</code> tạo một object mới. <code>a</code> và <code>b</code> cùng nội dung nhưng khác tham chiếu, nên <code>Object.is</code> là <code>false</code>.</p><p>Ghép lại thành hai lỗi quen của effect. Thứ nhất, hàm đăng ký ở lần vẽ cũ vẫn giữ giá trị cũ (như <code>old()</code> cứ trả <code>A</code>), nên effect phải chạy lại khi giá trị đổi. Thứ hai, đặt object vừa tạo vào phụ thuộc thì lần nào cũng \"đã đổi\" (như <code>a</code> khác <code>b</code>), effect chạy mãi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>function make(id){return ()=&gt;id}\nconst old=make('A');\nconst current=make('B');\nold()+current()</code></pre><p>Which ids do the functions return? / Hai hàm trả về mã nào?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "AB / AB"
+              },
+              {
+                "ma": "b",
+                "noiDung": "BB / BB"
+              },
+              {
+                "ma": "c",
+                "noiDung": "BA / BA"
+              },
+              {
+                "ma": "d",
+                "noiDung": "AA / AA"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Each invocation of make gives its callback a separate binding. / Mỗi lần gọi make tạo một biến id riêng cho hàm bên trong.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const make=()=&gt;({channel:2});\nconst a=make(), b=make();\nString(Object.is(a,b))</code></pre><p>Does the object dependency stay equal? / Hai giá trị phụ thuộc dạng object có bằng nhau không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "undefined / undefined"
+              },
+              {
+                "ma": "b",
+                "noiDung": "true / true"
+              },
+              {
+                "ma": "c",
+                "noiDung": "null / null"
+              },
+              {
+                "ma": "d",
+                "noiDung": "false / false"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Each call allocates a new object, so Object.is compares different references. / Mỗi lời gọi tạo object mới, nên Object.is so sánh hai tham chiếu khác nhau.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing BB assumes that assigning current changes old. The first function and the second function keep separate bindings throughout the test.|||Nếu chọn BB, bạn đã giả định việc tạo current làm đổi old. Trong suốt phép thử, hai hàm giữ hai biến riêng."
+        },
+        {
+          "loi": "React uses Object.is on each dependency. Rebuilding the same options on every render can trigger a new setup even when the channel is unchanged.|||React dùng Object.is cho từng giá trị phụ thuộc. Nếu mỗi lần render đều tạo lại tùy chọn, effect có thể chạy lại dù kênh không đổi."
+        }
+      ]
+    },
+    {
+      "title": "A saved callback reports the previous code",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A saved callback reports the previous code</b> · Investigation</p><h4>Situation</h4>\n<p>The operator edits a code and presses Save. The log still records the original code A.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the last saved value until the next click. Save the current code through the event listener.</li><li>Release the old listener whenever its captured code changes.</li></ol>\n<h4>Example action and result</h4>\n<p>The operator types B then saves. The paragraph reads B.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Hàm đã đăng ký báo mã cũ</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Nhân viên sửa mã rồi bấm lưu. Nhật ký vẫn ghi mã A lúc mở trang.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ mã đã lưu tới lần bấm tiếp theo. Bộ nghe sự kiện phải nhận mã hiện tại khi người dùng bấm “Lưu”.</li><li>Khi mã thay đổi, chương trình phải gỡ bộ nghe cũ.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhân viên gõ B rồi bấm “Lưu”. Dòng kết quả hiện B.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The operator types B then saves.|||Nhân viên gõ B rồi bấm “Lưu”.",
+      "outputSpec": "The paragraph reads B.|||Dòng kết quả hiện B.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The operator types B then saves.|||Nhân viên gõ B rồi bấm “Lưu”.",
+          "output": "The paragraph reads B.|||Dòng kết quả hiện B.",
+          "explanation": "Track the changing code along with the stable bus. React removes the previous listener before installing the one that knows the latest value.|||Bạn theo dõi code cùng với bus cố định. React gỡ bộ nghe trước rồi mới đăng ký hàm có thể đọc mã mới nhất."
+        }
+      ],
+      "hintsJson": [
+        "Locate where the click dispatches its event. The button does not pass any text, so only the registered listener can decide what gets saved.|||Bạn tìm nơi nút phát sự kiện. Nút không truyền nội dung nên bộ nghe đã đăng ký quyết định chương trình sẽ lưu chuỗi nào.",
+        "The listener closes over the code from its setup render. Without a new setup, later input changes leave that function reading the original A.|||Bộ nghe giữ mã của lần render đã tạo ra nó. Nếu không thiết lập lại, dù người dùng sửa ô nhập, hàm cũ vẫn đọc giá trị A."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [code,setCode] = React.useState('A');\n  const [saved,setSaved] = React.useState('');\n  const [bus] = React.useState(()=>new EventTarget());\n  React.useEffect(()=>{\n    const save = () => setSaved(code);\n    bus.addEventListener('save',save);\n    return ()=>bus.removeEventListener('save',save);\n  },[bus]);\n  return <main>\n    <input aria-label=\"Mã\" value={code} onChange={e=>setCode(e.target.value)} />\n    <button onClick={()=>bus.dispatchEvent(new Event('save'))}>Lưu</button>\n    <p>{saved || 'Chưa lưu'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [code,setCode] = React.useState('A');\n  const [saved,setSaved] = React.useState('');\n  const [bus] = React.useState(()=>new EventTarget());\n  React.useEffect(()=>{\n    const save = () => setSaved(code);\n    bus.addEventListener('save',save);\n    return ()=>bus.removeEventListener('save',save);\n  },[bus,code]);\n  return <main>\n    <input aria-label=\"Mã\" value={code} onChange={e=>setCode(e.target.value)} />\n    <button onClick={()=>bus.dispatchEvent(new Event('save'))}>Lưu</button>\n    <p>{saved || 'Chưa lưu'}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The box says B, \"Lưu\" records A. <code>save</code> was created inside an effect on load, and the effect depends only on <code>[bus]</code>, which never changes. That listener holds <code>code = 'A'</code> forever (a <b>stale closure</b>).</p><p>An effect that reads <code>code</code> must declare <code>code</code>: <code>[bus, code]</code>. Whenever the code changes, React removes the old listener and adds one reading the current value. The cleanup is already correct.</p><pre><code>  React.useEffect(()=&gt;{\n    const save = () =&gt; setSaved(code);\n    bus.addEventListener('save',save);\n    return ()=&gt;bus.removeEventListener('save',save);\n  },[bus,code]);</code></pre><p><b>Trace it:</b> on load it listens with \"A\". Type \"B\": remove, add a listener holding \"B\". Before pressing, <code>saved</code> is empty, \"Chưa lưu\". \"Lưu\": \"B\". Type \"C\" and save: \"C\".</p><p><b>Wrong fix:</b> <code>[bus, saved]</code>. The effect rebuilds only after a save, so the first press still stores \"A\"; you need two different codes to see it lagging by one.</p><p>In this small example saving directly in <code>onClick</code> is simplest, with no event or effect. The <code>EventTarget</code> stands in for an outside source (a socket, a library) where you do not have that choice.</p>",
+      "solutionExplanationHtmlVi": "<p>Ô mã đã là B, bấm \"Lưu\" lại ra A. Hàm <code>save</code> được tạo trong effect lúc mở trang, và effect chỉ phụ thuộc <code>[bus]</code>, mà <code>bus</code> không bao giờ đổi. Bộ nghe đó sẽ cầm <code>code = 'A'</code> mãi mãi (<b>stale closure</b>, hàm giữ giá trị cũ).</p><p>Effect đọc <code>code</code> thì phải khai <code>code</code>: <code>[bus, code]</code>. Mỗi khi mã đổi, React gỡ bộ nghe cũ rồi gắn bộ mới đọc mã hiện tại. Hàm dọn đã viết đúng.</p><pre><code>  React.useEffect(()=&gt;{\n    const save = () =&gt; setSaved(code);\n    bus.addEventListener('save',save);\n    return ()=&gt;bus.removeEventListener('save',save);\n  },[bus,code]);</code></pre><p><b>Chạy tay:</b> mở: nghe với \"A\". Gõ \"B\": gỡ, gắn bộ nghe \"B\". Chưa bấm thì <code>saved</code> rỗng, \"Chưa lưu\". \"Lưu\": \"B\". Gõ \"C\" rồi \"Lưu\": \"C\".</p><p><b>Sửa nhầm:</b> <code>[bus, saved]</code>. Effect chỉ dựng lại sau mỗi lần lưu, nên cú bấm đầu vẫn lưu \"A\"; cần gõ hai mã khác nhau mới thấy nó luôn chậm một nhịp.</p><p>Trong ví dụ này lưu thẳng trong <code>onClick</code> là đơn giản nhất, không cần sự kiện hay effect. Mẫu <code>EventTarget</code> mô phỏng nguồn bên ngoài (socket, thư viện), nơi bạn không có lựa chọn đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chưa lưu",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B"
+              }
+            ],
+            "moTa": {
+              "en": "Type B input → Text p Chưa lưu",
+              "vi": "Gõ B input → Chữ p Chưa lưu"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "B",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Type B input → Click button → Text p B",
+              "vi": "Gõ B input → Bấm button → Chữ p B"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "C",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "B"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "C"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type B input → Type C input → Click button → Text p C",
+              "vi": "Gõ B input → Gõ C input → Bấm button → Chữ p C"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Depending on saved misses the first edit. The hidden check changes the code twice before dispatching and expects only the final text.|||Nếu theo dõi saved, chương trình bỏ sót lần sửa đầu. Ca ẩn đổi mã hai lần rồi mới phát sự kiện và mong đợi chữ cuối cùng."
+        },
+        {
+          "loi": "The saved value is separate from the draft. Editing after a successful save should leave the paragraph unchanged until another save event arrives.|||Mã đã lưu và bản nháp có hai vai trò riêng. Nếu nhân viên gõ tiếp sau lần lưu thành công, dòng kết quả phải giữ mã trước tới lần lưu sau."
+        }
+      ]
+    },
+    {
+      "title": "Avoiding a new dependency object on every render",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Avoiding a new dependency object on every render</b> · Refactoring</p><h4>Situation</h4>\n<p>A monitoring dashboard records six joins without a single room change. The sample stops recording after six to keep the editor responsive.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Record A on mount and record only real changes of room. Preserve previous entries.</li><li>Keep the safety limit of six entries and allow unrelated note edits.</li></ol>\n<h4>Example action and result</h4>\n<p>The user switches rooms and types a note. The log reads A, B.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Tránh tạo giá trị phụ thuộc mới mỗi lần render</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Bảng giám sát ghi sáu lần vào phòng dù người dùng chưa đổi phòng. Mã mẫu dừng ghi sau sáu lần để trình soạn thảo vẫn hoạt động.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Khi mở trang, nhật ký phải ghi A. Sau đó chương trình chỉ ghi thêm khi đổi phòng và giữ các mục cũ.</li><li>Giữ giới hạn sáu mục. Người dùng vẫn phải sửa được ghi chú.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Chuyển” rồi sửa ghi chú. Nhật ký ghi “A, B”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user switches rooms and types a note.|||Người dùng bấm “Chuyển” rồi sửa ghi chú.",
+      "outputSpec": "The log reads A, B.|||Nhật ký ghi “A, B”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user switches rooms and types a note.|||Người dùng bấm “Chuyển” rồi sửa ghi chú.",
+          "output": "The log reads A, B.|||Nhật ký ghi “A, B”.",
+          "explanation": "Keep object construction inside the setup and track the primitive room value. Adding a log entry no longer creates a reason to run setup again.|||Bạn tạo object trong hàm thiết lập và theo dõi chuỗi room. Khi nhật ký tăng thêm một mục, React không tìm thấy lý do để chạy lại effect."
+        }
+      ],
+      "hintsJson": [
+        "Find the update inside the effect. Adding a history entry causes another render, which immediately evaluates the dependency list again.|||Bạn tìm cập nhật bên trong effect. Khi chương trình thêm mục vào nhật ký, React render lại và tính lại danh sách phụ thuộc ngay sau đó.",
+        "The old array contains an object literal. Every render creates a distinct reference even though the room field remains equal to its previous value.|||Mảng cũ chứa một object viết trực tiếp. Mỗi lần render tạo một tham chiếu mới dù trường room vẫn có cùng giá trị như trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [room,setRoom]=React.useState('A');\n  const [note,setNote]=React.useState('');\n  const [history,setHistory]=React.useState([]);\n  React.useEffect(()=>{\n    const options={room};\n    setHistory(old=>old.length<6?[...old,options.room]:old);\n  },[{room}]);\n  return <main>\n    <button onClick={()=>setRoom(room==='A'?'B':'A')}>Chuyển</button>\n    <input aria-label=\"Ghi chú\" value={note} onChange={e=>setNote(e.target.value)} />\n    <p>{history.join(', ')}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [room,setRoom]=React.useState('A');\n  const [note,setNote]=React.useState('');\n  const [history,setHistory]=React.useState([]);\n  React.useEffect(()=>{\n    const options={room};\n    setHistory(old=>old.length<6?[...old,options.room]:old);\n  },[room]);\n  return <main>\n    <button onClick={()=>setRoom(room==='A'?'B':'A')}>Chuyển</button>\n    <input aria-label=\"Ghi chú\" value={note} onChange={e=>setNote(e.target.value)} />\n    <p>{history.join(', ')}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The room has not changed and the log already holds six As. The dependency array is <code>[{room}]</code>: a <b>new</b> object on every render. The effect runs, appends to history, state changes, re-render, a new object, run again. A loop, stopped only by the exercise's limit of 6.</p><p>Depend on the primitive the effect actually needs: <code>[room]</code>. An <code>options</code> object may still be created, but <b>inside</b> the effect.</p><pre><code>  React.useEffect(()=&gt;{\n    const options={room};\n    setHistory(old=&gt;old.length&lt;6?[...old,options.room]:old);\n  },[room]);</code></pre><p><b>Trace it:</b> on load it records \"A\", re-renders, <code>room</code> is unchanged, stop. \"Chuyển\": records B, \"A, B\". Typing a note re-renders but <code>room</code> is the same, nothing recorded. \"Chuyển\" again: \"A, B, A\".</p><p><b>Wrong fix:</b> <code>[]</code>. The loop is gone but room changes are no longer recorded. Silencing a loop by dropping dependencies trades one bug for another.</p><p>Without the limit React would report \"Maximum update depth exceeded\" or the page would hang. On that error, find the effect that sets state and inspect its dependencies: objects, arrays and functions created in the component body are the first suspects.</p>",
+      "solutionExplanationHtmlVi": "<p>Chưa đổi phòng mà nhật ký đã đầy sáu chữ A. Mảng phụ thuộc là <code>[{room}]</code>: một object <b>mới</b> ở mỗi lần vẽ. Effect chạy, ghi lịch sử, state đổi, vẽ lại, object lại mới, chạy tiếp. Vòng lặp; chỉ giới hạn 6 của bài mới dừng nó.</p><p>Phụ thuộc vào giá trị nguyên thuỷ mà effect thật sự cần: <code>[room]</code>. Object <code>options</code> vẫn có thể tạo, nhưng tạo <b>bên trong</b> effect.</p><pre><code>  React.useEffect(()=&gt;{\n    const options={room};\n    setHistory(old=&gt;old.length&lt;6?[...old,options.room]:old);\n  },[room]);</code></pre><p><b>Chạy tay:</b> mở: ghi \"A\", vẽ lại, <code>room</code> không đổi, dừng. \"Chuyển\": ghi B, \"A, B\". Gõ ghi chú: vẽ lại nhưng <code>room</code> y nguyên, không ghi. \"Chuyển\" lần nữa: \"A, B, A\".</p><p><b>Sửa nhầm:</b> <code>[]</code>. Hết vòng lặp nhưng đổi phòng không còn được ghi. Sửa vòng lặp bằng cách bịt phụ thuộc chỉ đổi lỗi này lấy lỗi khác.</p><p>Không có giới hạn 6 thì React sẽ báo \"Maximum update depth exceeded\" hoặc trang treo. Thấy lỗi đó, tìm effect có <code>setState</code> rồi soi mảng phụ thuộc: object, mảng, hàm tạo trong thân component là nghi phạm đầu tiên.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p A",
+              "vi": "Chữ p A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A, B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Gõ"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Type Gõ input → Text p A, B",
+              "vi": "Bấm button → Gõ Gõ input → Chữ p A, B"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A, B, A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p A, B, A",
+              "vi": "Bấm button → Bấm button → Chữ p A, B, A"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An empty array stops the loop but skips all later changes. The hidden return to A would show only the first entry.|||Mảng rỗng dừng vòng lặp nhưng cũng bỏ qua mọi lần đổi phòng sau đó. Ca ẩn quay về A sẽ chỉ thấy mục đầu tiên."
+        },
+        {
+          "loi": "Changing the room from A to B still triggers the effect. A subsequent note edit changes the component without changing its active room.|||Khi người dùng đổi A sang B, effect vẫn chạy. Lần sửa ghi chú tiếp theo làm component render lại nhưng không làm phòng đang chọn thay đổi."
+        }
+      ]
+    },
+    {
+      "title": "Live message count after switching feeds",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 21,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Live message count after switching feeds</b> · Screen design</p><h4>Situation</h4>\n<p>A dispatcher listens to one feed at a time. Two successive messages from the active feed still show a count of one.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Count incoming messages from the active source only. Keep a running total across switches.</li><li>Announce the active feed and total in the status region.</li></ol>\n<h4>Example action and result</h4>\n<p>The dispatcher clicks Tin A twice. The status reads A · 2.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Đếm tin mới sau khi đổi nguồn</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Điều phối viên nghe từng nguồn tin. Khi nguồn đang chọn gửi hai tin liên tiếp, màn hình vẫn chỉ đếm một tin.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ đếm tin từ nguồn đang chọn. Khi đổi nguồn, tổng số tin phải giữ nguyên.</li><li>Vùng status phải báo tên nguồn đang chọn và tổng số tin đã nhận.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Điều phối viên bấm “Tin A” hai lần. Dòng trạng thái hiện “A · 2”.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The dispatcher clicks Tin A twice.|||Điều phối viên bấm “Tin A” hai lần.",
+      "outputSpec": "The status reads A · 2.|||Dòng trạng thái hiện “A · 2”.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The dispatcher clicks Tin A twice.|||Điều phối viên bấm “Tin A” hai lần.",
+          "output": "The status reads A · 2.|||Dòng trạng thái hiện “A · 2”.",
+          "explanation": "Give React an updater that receives the pending count. Each incoming event contributes one even if two events reach the same callback before another render.|||Bạn truyền hàm cập nhật để React đưa vào số đếm mới nhất trong hàng đợi. Mỗi sự kiện cộng một, kể cả khi hai tin tới cùng hàm trước lần render tiếp theo."
+        }
+      ],
+      "hintsJson": [
+        "Follow the subscription from the active feed to the message handler. It stays registered between pulses until the selected feed changes.|||Bạn theo dõi việc đăng ký bộ nghe của nguồn đang chọn. Bộ nghe này tiếp tục hoạt động giữa các lần nhận tin cho tới khi người dùng đổi nguồn.",
+        "The old closure reads the count from the setup render. A second message therefore requests the same result as the first message.|||Hàm cũ giữ số đếm của lần render đã đăng ký nó. Vì vậy, khi có tin thứ hai, hàm vẫn yêu cầu React đặt lại cùng kết quả như lần đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [feed,setFeed] = React.useState('A');\n  const [total,setTotal] = React.useState(0);\n  React.useEffect(()=>{\n    const receive = () => setTotal(total+1);\n    window.addEventListener(feed,receive);\n    return ()=>window.removeEventListener(feed,receive);\n  },[feed]);\n  return <main>\n    <button onClick={()=>setFeed(feed==='A'?'B':'A')}>Đổi nguồn</button>\n    <button onClick={()=>window.dispatchEvent(new Event('A'))}>Tin A</button>\n    <button onClick={()=>window.dispatchEvent(new Event('B'))}>Tin B</button>\n    <p role=\"status\">{feed} · {total}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [feed,setFeed] = React.useState('A');\n  const [total,setTotal] = React.useState(0);\n  React.useEffect(()=>{\n    const receive = () => setTotal(n=>n+1);\n    window.addEventListener(feed,receive);\n    return ()=>window.removeEventListener(feed,receive);\n  },[feed]);\n  return <main>\n    <button onClick={()=>setFeed(feed==='A'?'B':'A')}>Đổi nguồn</button>\n    <button onClick={()=>window.dispatchEvent(new Event('A'))}>Tin A</button>\n    <button onClick={()=>window.dispatchEvent(new Event('B'))}>Tin B</button>\n    <p role=\"status\">{feed} · {total}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two messages in a row count as one. The listener was added when <code>total</code> was 0 and is re-added only when the feed changes, so it always computes <code>0 + 1</code>.</p><p>The effect does not need to <b>know</b> the total; it only needs to add one. Use the function form <code>setTotal(n =&gt; n + 1)</code>: React supplies the latest value. So <code>total</code> need not be a dependency and the listener is not torn down after every message.</p><pre><code>  React.useEffect(()=&gt;{\n    const receive = () =&gt; setTotal(n=&gt;n+1);\n    window.addEventListener(feed,receive);\n    return ()=&gt;window.removeEventListener(feed,receive);\n  },[feed]);</code></pre><p><b>Trace</b> feed A: \"Tin A\" twice: 0 → 1 → 2, \"A · 2\". \"Tin B\": nobody listens for B, unchanged. \"Đổi nguồn\": remove A's listener, add B's, total still 2. \"Tin B\": \"B · 3\". \"Tin A\" is now ignored.</p><p><b>Wrong fix:</b> <code>setTotal(1)</code>, matching the one-message example and then stuck at 1. Adding <code>total</code> to the dependencies gives right numbers but resubscribes after each message; with a real socket that gap can drop messages.</p><p>The cleanup is what keeps only the chosen feed counted. Try removing it: switch feeds a few times, send one message, and the number jumps by several.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai tin liên tiếp mà chỉ đếm một. Bộ nghe được gắn khi <code>total</code> là 0 và chỉ gắn lại khi đổi nguồn, nên nó luôn tính <code>0 + 1</code>.</p><p>Effect không cần <b>biết</b> tổng, nó chỉ cần cộng thêm. Dùng dạng hàm <code>setTotal(n =&gt; n + 1)</code>: React đưa giá trị mới nhất. Nhờ vậy <code>total</code> không phải phụ thuộc, bộ nghe không bị gỡ gắn sau mỗi tin.</p><pre><code>  React.useEffect(()=&gt;{\n    const receive = () =&gt; setTotal(n=&gt;n+1);\n    window.addEventListener(feed,receive);\n    return ()=&gt;window.removeEventListener(feed,receive);\n  },[feed]);</code></pre><p><b>Chạy tay</b> nguồn A: \"Tin A\" hai lần: 0 → 1 → 2, \"A · 2\". \"Tin B\": không ai nghe sự kiện B, giữ nguyên. \"Đổi nguồn\": gỡ bộ nghe A, gắn B, tổng vẫn 2. \"Tin B\": \"B · 3\". \"Tin A\" lúc này bị bỏ qua.</p><p><b>Sửa nhầm:</b> <code>setTotal(1)</code>, khớp đúng ví dụ một tin rồi đứng mãi ở 1. Thêm <code>total</code> vào phụ thuộc thì cho kết quả đúng, nhưng đăng ký lại sau mỗi tin; với socket thật, khoảng hở đó có thể làm rơi tin.</p><p>Hàm dọn ở đây giữ cho chỉ nguồn đang chọn được đếm. Thử bỏ nó đi: đổi nguồn vài lần rồi bấm một tin, số nhảy nhiều đơn vị.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A · 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text p A · 1",
+              "vi": "Bấm button #2 → Chữ p A · 1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "A · 0",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Click button #3 → Text p A · 0",
+              "vi": "Bấm button #3 → Chữ p A · 0"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "B · 3",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #2 → Click button → Click button #2 → Click button #3 → Text p B · 3",
+              "vi": "Bấm button #2 → Bấm button #2 → Bấm button → Bấm button #2 → Bấm button #3 → Chữ p B · 3"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Setting one directly passes a single pulse but fails the hidden mixed sequence. That sequence accepts two A messages and one B message.|||Nếu luôn đặt số đếm thành một, ca gửi một tin vẫn qua. Ca ẩn gửi hai tin A và một tin B sẽ phát hiện số đếm sai."
+        },
+        {
+          "loi": "After a switch, the cleanup removes the listener for the previous feed. Inactive messages cannot affect the count accumulated earlier.|||Khi người dùng đổi nguồn, hàm dọn dẹp gỡ bộ nghe của nguồn trước. Tin từ nguồn không hoạt động sẽ không làm đổi số đếm đã tích lũy."
+        }
+      ]
+    }
+  ]
+}

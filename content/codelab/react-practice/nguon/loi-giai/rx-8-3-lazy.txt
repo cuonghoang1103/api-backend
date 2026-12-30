@@ -1,0 +1,75 @@
+=== 1
+[vi]
+Trong lúc chờ báo cáo, trang để trắng. `result` là chuỗi rỗng, người đọc không biết đang tải hay đã hỏng.
+
+Có hai trạng thái nên có hai câu: `ready ? 'Báo cáo' : 'Đang tải'`.
+
+[code]
+
+**Chạy tay:** `ready` false → "Đang tải". "Nhận báo cáo" → true → "Báo cáo".
+
+**Sửa nhầm:** viết cứng "Đang tải". Mở trang đúng, báo cáo về rồi vẫn bảo đợi, người dùng tải lại trang.
+
+Bài này mô phỏng bằng một nút thứ mà `Suspense` làm tự động: khi component tải lười chưa có mã, React vẽ `fallback`; có rồi thì thay bằng nội dung thật. Vì vậy `fallback` nên là thứ có nghĩa và chiếm chỗ gần bằng nội dung sắp đến, để trang không nhảy. Nên thêm `role="status"` để trình đọc màn hình thông báo trạng thái chờ. Và nhớ rằng tải có thể **thất bại**: trường hợp đó cần error boundary, `Suspense` không lo.
+[en]
+While the report is coming, the page is blank. `result` is an empty string, so the reader cannot tell loading from broken.
+
+Two states, two messages: `ready ? 'Báo cáo' : 'Đang tải'`.
+
+[code]
+
+**Trace it:** `ready` false → "Đang tải". "Nhận báo cáo" → true → "Báo cáo".
+
+**Wrong fix:** hardcoding "Đang tải". Right on load, but it still asks you to wait after the report arrives, and users reload.
+
+The button imitates what `Suspense` does automatically: while a lazy component's code is missing, React draws the `fallback`; once it arrives, the real content replaces it. So a fallback should be meaningful and roughly as large as the coming content, to avoid layout jumps. Adding `role="status"` lets screen readers announce the wait. And loading can **fail**: that needs an error boundary, which `Suspense` does not provide.
+=== 2
+[vi]
+Câu 1: `open` là `false`, nhánh được chọn là `'skip'`. `React.lazy` chỉ gọi `import()` khi component **được render lần đầu**; khai báo nó ở đầu tệp chưa tải gì.
+
+- "load" tưởng khai báo lazy là tải ngay.
+- "both", "error" không nhánh nào cho ra.
+
+Câu 2: mảng `['Menu','Chờ']` nối bằng dấu cách: `Menu Chờ`. `Menu` đứng ngoài ranh giới nên không bị thay; chỉ phần trong `Suspense` thành fallback.
+
+- "Chờ" tưởng fallback chiếm cả trang.
+- "Bảng", "Menu Bảng" tưởng nội dung đã sẵn dù `waiting` đang đúng.
+
+Hai ý này quyết định cách bạn tổ chức trang: chỗ đặt `lazy` quyết định **khi nào** mã được tải, chỗ đặt `Suspense` quyết định **phần nào** màn hình biến mất trong lúc đó. Một ranh giới quá cao khiến cả menu nhấp nháy chỉ vì một biểu đồ.
+[en]
+Question 1: `open` is `false`, so the branch is `'skip'`. `React.lazy` calls `import()` only when the component **first renders**; declaring it at the top of a file loads nothing.
+
+- "load" assumes declaring lazy loads at once.
+- "both", "error" come from no branch.
+
+Question 2: `['Menu','Chờ']` joined by a space: `Menu Chờ`. `Menu` sits outside the boundary and is not replaced; only what is inside `Suspense` becomes the fallback.
+
+- "Chờ" assumes the fallback takes over the page.
+- "Bảng", "Menu Bảng" assume content is ready although `waiting` is true.
+
+These two ideas shape a page: where `lazy` is rendered decides **when** code loads, where `Suspense` sits decides **which part** of the screen disappears meanwhile. A boundary placed too high makes the whole menu flash for one chart.
+=== 3
+[vi]
+Bấm "Mở", cả menu biến mất tới khi biểu đồ về. Nút nằm **bên trong** `Suspense`, nên khi `Chart` chưa có mã, toàn bộ con của ranh giới bị thay bằng fallback, kể cả nút.
+
+Đưa nút ra ngoài, để `Suspense` chỉ ôm phần cần chờ.
+
+[code]
+
+**Chạy tay:** mở: chỉ có nút. "Mở": `open` true, React gặp `Chart` lười, hiện "Đang tải" **bên cạnh** nút. Test gọi `release`: biểu đồ thay chữ chờ, nút vẫn còn.
+
+**Sửa nhầm:** `fallback={null}`. Không còn chữ chờ, và nếu nút vẫn ở trong thì màn hình trắng hẳn. Vị trí ranh giới và nội dung fallback là hai việc khác nhau.
+
+`Chart` được truyền qua prop để test điều khiển lúc nó về; ứng dụng thật viết `const Chart = React.lazy(() => import('./Chart.jsx'))` **ngoài** component. Đặt trong thân component thì mỗi lần vẽ tạo một loại mới và biểu đồ tải lại liên tục. Đề chạy trên máy bạn.
+[en]
+Press "Mở" and the whole menu disappears until the chart arrives. The button is **inside** `Suspense`, so while `Chart` has no code every child of the boundary is replaced by the fallback, button included.
+
+Move the button out so `Suspense` wraps only what waits.
+
+[code]
+
+**Trace it:** load: just the button. "Mở": `open` true, React meets the lazy `Chart` and shows "Đang tải" **beside** the button. The test calls `release`: the chart replaces the wait text, the button remains.
+
+**Wrong fix:** `fallback={null}`. The wait message goes, and with the button still inside the screen is completely blank. Boundary placement and fallback content are separate matters.
+
+`Chart` arrives as a prop so the test controls when it resolves; a real app writes `const Chart = React.lazy(() => import('./Chart.jsx'))` **outside** components. Inside a component body it creates a new type on each render and reloads endlessly. This one runs on your machine.

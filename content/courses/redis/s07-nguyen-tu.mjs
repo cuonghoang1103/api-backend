@@ -344,7 +344,7 @@ QUEUED
       title: '7.2 — WATCH: optimistic concurrency without a lock|||7.2 — WATCH: kiểm soát đồng thời lạc quan mà không cần khoá',
       slug: 'rd-7-2-watch',
       type: 'LESSON',
-      description: 'WATCH biến EXEC thành so-sánh-rồi-đặt: nếu khoá được canh đã đổi thì cả khối bị huỷ và bạn thử lại. Vòng lặp thử lại đúng cách, cái gì tính là "đã đổi", vì sao khoá tự hết hạn lại không tính, và điểm mà nó suy sụp khi tranh chấp cao.',
+      description: 'WATCH biến EXEC thành so-sánh-rồi-đặt: nếu khoá được canh đã đổi thì cả khối bị huỷ và bạn thử lại. Vòng lặp thử lại đúng cách, cái gì tính là "đã đổi", khoá hết hạn lúc nào thì tính là đổi, và điểm mà nó suy sụp khi tranh chấp cao.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.2</span>
@@ -435,7 +435,7 @@ QUEUED
 (nil)</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Any write touches it, even a no-op write</span><span class="v"><code>SET k "same"</code> aborts the transaction. Redis tracks that the key was <em>modified</em>, not that its value differs. This causes surprising aborts when something rewrites a key on a timer.</span></div>
-  <div class="kv"><span class="k">Natural expiry does not count</span><span class="v">Since Redis 6.0.9, a watched key expiring on its own does <em>not</em> abort <code>EXEC</code>. An explicit <code>DEL</code> or <code>UNLINK</code> does. The distinction exists because otherwise every transaction watching a TTL'd key would abort at random.</span></div>
+  <div class="kv"><span class="k">Expiry: it depends on when</span><span class="v">Measured on Redis 7.4 and 8.2: a key that expires <em>after</em> you <code>WATCH</code> it does abort <code>EXEC</code>, because the value you read is gone. A key that had <em>already</em> expired when you called <code>WATCH</code> does not. (Before 6.0.9 expiry never aborted a transaction, which is why old articles say so.) So a transaction on a short-TTL key needs the retry loop too.</span></div>
   <div class="kv"><span class="k">The watch is per-connection</span><span class="v">Not per-client-object, not global. Two connections watching the same key do not interact. In a pool, "which connection am I on" becomes a correctness question — most libraries handle this, but check.</span></div>
   <div class="kv"><span class="k"><code>EXEC</code> and <code>DISCARD</code> always clear all watches</span><span class="v">Even a failed <code>EXEC</code>. So a retry must call <code>WATCH</code> again from the top; re-running only the <code>MULTI</code> part watches nothing and silently loses the protection.</span></div>
   <div class="kv"><span class="k">You can watch several keys</span><span class="v"><code>WATCH a b c</code> aborts if <em>any</em> of them changes. Useful for a transfer between two accounts — and in Cluster, all of them must live in the same hash slot (Chapter 11).</span></div>
@@ -475,7 +475,7 @@ LUA:   wall 4.1s · 12195 ops/s</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/commands/watch/" target="_blank" rel="noopener">
   <span class="lc-ico">👁️</span>
-  <span class="lc-body"><span class="lc-title">WATCH</span><span class="lc-sub">The command reference, including the exact rules for what invalidates a watch and the note about expired keys not aborting since 6.0.9.</span></span>
+  <span class="lc-body"><span class="lc-title">WATCH</span><span class="lc-sub">The command reference, including the exact rules for what invalidates a watch and what changed about expired keys in 6.0.9.</span></span>
 </a>
 <a class="link-card" href="https://redis.io/docs/latest/develop/using-commands/transactions/#optimistic-locking-using-check-and-set" target="_blank" rel="noopener">
   <span class="lc-ico">🔁</span>
@@ -593,7 +593,7 @@ QUEUED
 (nil)</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Mọi lượt ghi đều chạm vào nó, kể cả lượt ghi vô nghĩa</span><span class="v"><code>SET k "same"</code> huỷ giao dịch. Redis theo dõi việc khoá <em>bị sửa</em>, không theo dõi việc giá trị có khác đi hay không. Điều này gây ra những lần huỷ bất ngờ khi có thứ gì đó ghi đè một khoá theo hẹn giờ.</span></div>
-  <div class="kv"><span class="k">Hết hạn tự nhiên thì không tính</span><span class="v">Từ Redis 6.0.9, một khoá đang được canh mà tự hết hạn thì <em>không</em> huỷ <code>EXEC</code>. Một lệnh <code>DEL</code> hay <code>UNLINK</code> tường minh thì có. Sự phân biệt này tồn tại vì nếu không thì mọi giao dịch canh một khoá có TTL đều sẽ bị huỷ một cách ngẫu nhiên.</span></div>
+  <div class="kv"><span class="k">Hết hạn: tuỳ vào lúc nào</span><span class="v">Đo trên Redis 7.4 và 8.2: khoá hết hạn <em>sau khi</em> bạn <code>WATCH</code> nó thì <code>EXEC</code> bị huỷ, vì giá trị bạn đã đọc không còn nữa. Khoá <em>đã</em> hết hạn từ trước lúc gọi <code>WATCH</code> thì không. (Trước bản 6.0.9, hết hạn không bao giờ huỷ giao dịch, nên bài viết cũ vẫn nói thế.) Nên giao dịch trên một khoá TTL ngắn cũng cần vòng lặp thử lại.</span></div>
   <div class="kv"><span class="k">Phép canh là theo từng kết nối</span><span class="v">Không phải theo đối tượng khách, không phải toàn cục. Hai kết nối cùng canh một khoá thì không tương tác với nhau. Trong một gáo kết nối thì "tôi đang ở kết nối nào" trở thành một câu hỏi về tính đúng đắn — phần lớn thư viện lo được, nhưng hãy kiểm.</span></div>
   <div class="kv"><span class="k"><code>EXEC</code> và <code>DISCARD</code> luôn dọn hết mọi phép canh</span><span class="v">Kể cả một lệnh <code>EXEC</code> thất bại. Nên một lần thử lại phải gọi <code>WATCH</code> lại từ đầu; chạy lại mỗi phần <code>MULTI</code> thì chẳng canh gì cả và âm thầm mất luôn sự bảo vệ.</span></div>
   <div class="kv"><span class="k">Bạn canh được nhiều khoá</span><span class="v"><code>WATCH a b c</code> huỷ nếu <em>bất kỳ</em> cái nào đổi. Có ích cho một lần chuyển khoản giữa hai tài khoản — và trong Cluster thì tất cả chúng phải nằm trong cùng một ô băm (Chương 11).</span></div>
@@ -633,7 +633,7 @@ LUA:   wall 4.1s · 12195 ops/s</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/commands/watch/" target="_blank" rel="noopener">
   <span class="lc-ico">👁️</span>
-  <span class="lc-body"><span class="lc-title">WATCH</span><span class="lc-sub">Tài liệu tra cứu của lệnh, gồm cả luật chính xác về cái gì làm mất hiệu lực một phép canh và ghi chú về việc khoá hết hạn không huỷ giao dịch kể từ bản 6.0.9.</span></span>
+  <span class="lc-body"><span class="lc-title">WATCH</span><span class="lc-sub">Tài liệu tra cứu của lệnh, gồm cả luật chính xác về cái gì làm mất hiệu lực một phép canh và thay đổi về khoá hết hạn ở bản 6.0.9.</span></span>
 </a>
 <a class="link-card" href="https://redis.io/docs/latest/develop/using-commands/transactions/#optimistic-locking-using-check-and-set" target="_blank" rel="noopener">
   <span class="lc-ico">🔁</span>
@@ -774,7 +774,7 @@ redis-cli EVALSHA "$SHA" 1 mykey
 redis-cli SCRIPT EXISTS "$SHA"</code></pre>
 <div class="out">(error) ERR value is not an integer or out of range script: 6c8a…, on @user_script:1.
 "handled: ERR value is not an integer or out of range"
-c1e5c0e9a1a94e5bd1e0b1ba64ee0cbbb84d4064
+d3c21d0c2b9ca22f82737626a27bcaf5d288f99f
 "myvalue"
 1) (integer) 1</div>
 <div class="kv-grid">
@@ -957,7 +957,7 @@ redis-cli EVALSHA "$SHA" 1 mykey
 redis-cli SCRIPT EXISTS "$SHA"</code></pre>
 <div class="out">(error) ERR value is not an integer or out of range script: 6c8a…, on @user_script:1.
 "handled: ERR value is not an integer or out of range"
-c1e5c0e9a1a94e5bd1e0b1ba64ee0cbbb84d4064
+d3c21d0c2b9ca22f82737626a27bcaf5d288f99f
 "myvalue"
 1) (integer) 1</div>
 <div class="kv-grid">

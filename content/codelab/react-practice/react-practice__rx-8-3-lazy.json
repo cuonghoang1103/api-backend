@@ -1,0 +1,327 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-8-3-lazy",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-8-3-lazy"
+  },
+  "exercises": [
+    {
+      "title": "Choose the loading message",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Choose the loading message</b> · Warm-up</p><h4>Situation</h4>\n<p>A reader opens a report. The page shows a blank panel until the report arrives.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Show a waiting message until the report is ready.</li></ol>\n<h4>Example action and result</h4>\n<p>The user clicks Nhận báo cáo once. The paragraph changes from Đang tải to Báo cáo.</p>\n<h4>Notes</h4>\n<p>Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.</p>",
+      "problemHtmlVi": "<p><b>Chọn thông báo khi đang tải</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Người đọc mở báo cáo. Trang để khung trống đến khi báo cáo về.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Hiện lời nhắc đợi đến khi báo cáo sẵn sàng.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người dùng bấm “Nhận báo cáo” một lần. Dòng chữ đổi từ Đang tải sang Báo cáo.</p>\n<h4>Lưu ý</h4>\n<p>Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.</p>",
+      "inputSpec": "The user clicks Nhận báo cáo once.|||Người dùng bấm “Nhận báo cáo” một lần.",
+      "outputSpec": "The paragraph changes from Đang tải to Báo cáo.|||Dòng chữ đổi từ Đang tải sang Báo cáo.",
+      "constraints": "Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.|||Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.",
+      "examplesJson": [
+        {
+          "input": "The user clicks Nhận báo cáo once.|||Người dùng bấm “Nhận báo cáo” một lần.",
+          "output": "The paragraph changes from Đang tải to Báo cáo.|||Dòng chữ đổi từ Đang tải sang Báo cáo.",
+          "explanation": "On the first render ready is false. JavaScript evaluates the expression and React puts Đang tải in the paragraph. Clicking Nhận báo cáo asks React to store true.|||Lần render đầu, ready bằng false. JavaScript tính biểu thức rồi React đưa Đang tải vào đoạn văn. Khi người dùng bấm “Nhận báo cáo”, hàm xử lý yêu cầu React lưu true."
+        }
+      ],
+      "hintsJson": [
+        "Start at result. The initial expression '' is what the paragraph reads, so check whether changing ready can affect that expression.|||Bạn xem result trước. Đoạn văn đang đọc biểu thức '', nên hãy xem đổi ready có ảnh hưởng tới biểu thức ấy không.",
+        "The flag describes whether data is available. A blank panel gives no feedback while it is false.|||Cờ này cho biết có dữ liệu chưa. Khung trống không báo gì khi cờ là false."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [ready, setValue] = React.useState(false);\n  const result = '';\n  return <main>\n    <button onClick={() => setValue(true)}>Nhận báo cáo</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App() {\n  const [ready, setValue] = React.useState(false);\n  const result = ready ? 'Báo cáo' : 'Đang tải';\n  return <main>\n    <button onClick={() => setValue(true)}>Nhận báo cáo</button>\n    <p>{String(result)}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>While the report is coming, the page is blank. <code>result</code> is an empty string, so the reader cannot tell loading from broken.</p><p>Two states, two messages: <code>ready ? 'Báo cáo' : 'Đang tải'</code>.</p><pre><code>export default function App() {\n  const [ready, setValue] = React.useState(false);\n  const result = ready ? 'Báo cáo' : 'Đang tải';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Nhận báo cáo&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Trace it:</b> <code>ready</code> false → \"Đang tải\". \"Nhận báo cáo\" → true → \"Báo cáo\".</p><p><b>Wrong fix:</b> hardcoding \"Đang tải\". Right on load, but it still asks you to wait after the report arrives, and users reload.</p><p>The button imitates what <code>Suspense</code> does automatically: while a lazy component's code is missing, React draws the <code>fallback</code>; once it arrives, the real content replaces it. So a fallback should be meaningful and roughly as large as the coming content, to avoid layout jumps. Adding <code>role=\"status\"</code> lets screen readers announce the wait. And loading can <b>fail</b>: that needs an error boundary, which <code>Suspense</code> does not provide.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong lúc chờ báo cáo, trang để trắng. <code>result</code> là chuỗi rỗng, người đọc không biết đang tải hay đã hỏng.</p><p>Có hai trạng thái nên có hai câu: <code>ready ? 'Báo cáo' : 'Đang tải'</code>.</p><pre><code>export default function App() {\n  const [ready, setValue] = React.useState(false);\n  const result = ready ? 'Báo cáo' : 'Đang tải';\n  return &lt;main&gt;\n    &lt;button onClick={() =&gt; setValue(true)}&gt;Nhận báo cáo&lt;/button&gt;\n    &lt;p&gt;{String(result)}&lt;/p&gt;\n  &lt;/main&gt;;\n}</code></pre><p><b>Chạy tay:</b> <code>ready</code> false → \"Đang tải\". \"Nhận báo cáo\" → true → \"Báo cáo\".</p><p><b>Sửa nhầm:</b> viết cứng \"Đang tải\". Mở trang đúng, báo cáo về rồi vẫn bảo đợi, người dùng tải lại trang.</p><p>Bài này mô phỏng bằng một nút thứ mà <code>Suspense</code> làm tự động: khi component tải lười chưa có mã, React vẽ <code>fallback</code>; có rồi thì thay bằng nội dung thật. Vì vậy <code>fallback</code> nên là thứ có nghĩa và chiếm chỗ gần bằng nội dung sắp đến, để trang không nhảy. Nên thêm <code>role=\"status\"</code> để trình đọc màn hình thông báo trạng thái chờ. Và nhớ rằng tải có thể <b>thất bại</b>: trường hợp đó cần error boundary, <code>Suspense</code> không lo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang tải",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Đang tải",
+              "vi": "Chữ p Đang tải"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Nhận báo cáo",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Nhận báo cáo",
+              "vi": "Chữ button Nhận báo cáo"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Báo cáo",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Báo cáo",
+              "vi": "Bấm button → Chữ p Báo cáo"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A permanent loading label never yields to the report. The second check catches that.|||Nhãn chờ cố định không nhường chỗ cho báo cáo. Ca thứ hai phát hiện lỗi đó."
+        },
+        {
+          "loi": "When React calls App again, it reads true from state. Compute the new result there so the paragraph reflects the latest input. The expression now gives Báo cáo.|||Khi React gọi lại App, hàm đọc true từ state. Bạn tính lại ngay trong App để đoạn văn phản ánh đầu vào mới nhất. Lần này biểu thức cho Báo cáo."
+        }
+      ]
+    },
+    {
+      "title": "Dynamic imports and fallback regions",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 5,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code reading",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>Dynamic imports and fallback regions</b> · Code reading</p><h4>Situation</h4>\n<p>A reader opens a report. The page shows a blank panel until the report arrives.</p>\n<h4>Existing code</h4>\n<p><code>answers.md</code> Choose in the answer panel.</p>\n\n<h4>What to do</h4>\n<ol><li>Run each snippet separately and select one result per question.</li></ol>\n<h4>Example action and result</h4>\n<p>A user opens the lazy panel for the first time. React requests the module.</p>\n<h4>Notes</h4>\n<p>Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.</p>",
+      "problemHtmlVi": "<p><b>Đọc import động và vùng chờ</b> · Đọc mã</p><h4>Tình huống</h4>\n<p>Người đọc mở báo cáo. Trang để khung trống đến khi báo cáo về.</p>\n<h4>Mã đang có</h4>\n<p><code>answers.md</code> Bạn chọn đáp án trong bảng trả lời.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Khách mở bảng tải lười lần đầu. React yêu cầu module.</p>\n<h4>Lưu ý</h4>\n<p>Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.</p>",
+      "inputSpec": "A user opens the lazy panel for the first time.|||Khách mở bảng tải lười lần đầu.",
+      "outputSpec": "React requests the module.|||React yêu cầu module.",
+      "constraints": "Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.|||Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.",
+      "examplesJson": [
+        {
+          "input": "A user opens the lazy panel for the first time.|||Khách mở bảng tải lười lần đầu.",
+          "output": "React requests the module.|||React yêu cầu module.",
+          "explanation": "The menu is outside the waiting region. Only its sibling is replaced by the fallback.|||Menu nằm ngoài vùng chờ. Fallback chỉ thay phần bên cạnh."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the import site first. React 19.3.0 lazy calls its loader when the component first renders. The JavaScript examples model the request and visible regions.|||Bạn xem chỗ import trước. React 19.3.0 lazy gọi hàm tải khi component render lần đầu. Hai ví dụ mô phỏng yêu cầu và vùng hiển thị.",
+        "The branch never renders the panel. Declaring the lazy component alone does not request the module.|||Nhánh này chưa render khung. Chỉ khai báo component lazy chưa gửi yêu cầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "1. ____\n2. ____\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "q1 d skip / skip\nq2 c Menu Chờ / Menu Chờ\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Question 1: <code>open</code> is <code>false</code>, so the branch is <code>'skip'</code>. <code>React.lazy</code> calls <code>import()</code> only when the component <b>first renders</b>; declaring it at the top of a file loads nothing.</p><ul><li>\"load\" assumes declaring lazy loads at once.</li><li>\"both\", \"error\" come from no branch.</li></ul><p>Question 2: <code>['Menu','Chờ']</code> joined by a space: <code>Menu Chờ</code>. <code>Menu</code> sits outside the boundary and is not replaced; only what is inside <code>Suspense</code> becomes the fallback.</p><ul><li>\"Chờ\" assumes the fallback takes over the page.</li><li>\"Bảng\", \"Menu Bảng\" assume content is ready although <code>waiting</code> is true.</li></ul><p>These two ideas shape a page: where <code>lazy</code> is rendered decides <b>when</b> code loads, where <code>Suspense</code> sits decides <b>which part</b> of the screen disappears meanwhile. A boundary placed too high makes the whole menu flash for one chart.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu 1: <code>open</code> là <code>false</code>, nhánh được chọn là <code>'skip'</code>. <code>React.lazy</code> chỉ gọi <code>import()</code> khi component <b>được render lần đầu</b>; khai báo nó ở đầu tệp chưa tải gì.</p><ul><li>\"load\" tưởng khai báo lazy là tải ngay.</li><li>\"both\", \"error\" không nhánh nào cho ra.</li></ul><p>Câu 2: mảng <code>['Menu','Chờ']</code> nối bằng dấu cách: <code>Menu Chờ</code>. <code>Menu</code> đứng ngoài ranh giới nên không bị thay; chỉ phần trong <code>Suspense</code> thành fallback.</p><ul><li>\"Chờ\" tưởng fallback chiếm cả trang.</li><li>\"Bảng\", \"Menu Bảng\" tưởng nội dung đã sẵn dù <code>waiting</code> đang đúng.</li></ul><p>Hai ý này quyết định cách bạn tổ chức trang: chỗ đặt <code>lazy</code> quyết định <b>khi nào</b> mã được tải, chỗ đặt <code>Suspense</code> quyết định <b>phần nào</b> màn hình biến mất trong lúc đó. Một ranh giới quá cao khiến cả menu nhấp nháy chỉ vì một biểu đồ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "<pre><code>const open=false;\nopen ? 'load' : 'skip'</code></pre><p>Does a closed lazy panel request its module? / Khung tải lười đang đóng có yêu cầu module không?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "load / load"
+              },
+              {
+                "ma": "b",
+                "noiDung": "error / error"
+              },
+              {
+                "ma": "c",
+                "noiDung": "both / both"
+              },
+              {
+                "ma": "d",
+                "noiDung": "skip / skip"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The branch never renders the panel. Declaring the lazy component alone does not request the module. / Nhánh này chưa render khung. Chỉ khai báo component lazy chưa gửi yêu cầu.</p>"
+          },
+          {
+            "ma": "q2",
+            "de": "<pre><code>const waiting=true;\n['Menu', waiting?'Chờ':'Bảng'].join(' ')</code></pre><p>What remains outside the boundary? / Ngoài ranh giới còn thấy gì?</p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Bảng / Bảng"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Chờ / Chờ"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Menu Chờ / Menu Chờ"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Menu Bảng / Menu Bảng"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The menu is outside the waiting region. Only its sibling is replaced by the fallback. / Menu nằm ngoài vùng chờ. Fallback chỉ thay phần bên cạnh.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A permanent loading label never yields to the report. The second check catches that.|||Nhãn chờ cố định không nhường chỗ cho báo cáo. Ca thứ hai phát hiện lỗi đó."
+        },
+        {
+          "loi": "Change the first input to check your prediction. A user opens the lazy panel for the first time. React requests the module. Compare that case with the first snippet. Keep the operation fixed and follow the changed value through to the last expression. Now check the second snippet independently, starting with its own declarations. A value left over from the first example would give you a different starting point.|||Bạn đổi đầu vào đầu tiên để kiểm dự đoán. Khách mở bảng tải lười lần đầu. React yêu cầu module. Bạn so trường hợp đó với đoạn mã đầu. Giữ phép tính rồi lần theo giá trị vừa thay đến biểu thức cuối. Sau đó bạn xét đoạn thứ hai riêng, bắt đầu từ các khai báo trong chính đoạn ấy. Nếu dùng giá trị còn lại ở ví dụ đầu, bạn sẽ xuất phát từ dữ liệu khác."
+        }
+      ]
+    },
+    {
+      "title": "Keep the menu visible during lazy loading",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Local lab",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Keep the menu visible during lazy loading</b> · Local lab</p><h4>Situation</h4>\n<p>A reader opens a chart. The menu disappears until the chart code arrives.</p>\n<h4>Existing code</h4>\n<p><code>package.json</code> Pins dependencies and defines the test command.</p>\n<p><code>src/App.jsx</code> Connects the screen to its inputs.</p>\n<p><code>src/App.test.jsx</code> Runs the acceptance cases.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the menu available during loading.</li><li>Show Đang tải before the chart appears.</li></ol>\n<h4>Example action and result</h4>\n<p>The reader opens the chart. The menu stays available beside the waiting message.</p>\n<h4>Notes</h4>\n<p>Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.</p>",
+      "problemHtmlVi": "<p><b>Giữ menu khi tải lười</b> · Thực hành trên máy</p><h4>Tình huống</h4>\n<p>Người đọc mở biểu đồ. Menu biến mất đến khi mã biểu đồ về.</p>\n<h4>Mã đang có</h4>\n<p><code>package.json</code> Ghim phiên bản thư viện và khai lệnh kiểm.</p>\n<p><code>src/App.jsx</code> Nối màn hình với dữ liệu đầu vào.</p>\n<p><code>src/App.test.jsx</code> Chạy các ca nghiệm thu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ menu dùng được khi tải.</li><li>Hiện “Đang tải” trước khi biểu đồ xuất hiện.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Người đọc mở biểu đồ. Menu vẫn dùng được bên cạnh thông báo chờ.</p>\n<h4>Lưu ý</h4>\n<p>Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.</p>",
+      "inputSpec": "The reader opens the chart.|||Người đọc mở biểu đồ.",
+      "outputSpec": "The menu stays available beside the waiting message.|||Menu vẫn dùng được bên cạnh thông báo chờ.",
+      "constraints": "Use a fresh folder in VS Code with Node 22.22 or newer. Run npm install once, then npm test. All tests must pass. The web editor cannot run this suite.|||Bạn mở thư mục mới trong VS Code với Node 22.22 trở lên. Chạy npm install một lần rồi chạy npm test. Mọi phép kiểm phải đạt. Trình soạn thảo web không chạy được bộ kiểm này.",
+      "examplesJson": [
+        {
+          "input": "The reader opens the chart.|||Người đọc mở biểu đồ.",
+          "output": "The menu stays available beside the waiting message.|||Menu vẫn dùng được bên cạnh thông báo chờ.",
+          "explanation": "The test holds the promise until it has inspected the menu. It releases the module explicitly, so no timing assumption is needed.|||Ca kiểm giữ promise đến lúc xem xong menu. Nó chủ động trả module nên không cần đoán thời gian."
+        }
+      ],
+      "hintsJson": [
+        "Inspect the Suspense children first. Everything inside this boundary can be replaced while a child waits.|||Bạn xem con của Suspense trước. Mọi thứ bên trong ranh giới có thể bị thay khi một con chờ.",
+        "Initially open is false. Clicking the button mounts Chart, so lazy calls the loader. The pending promise makes React use the nearest fallback.|||Ban đầu open là false. Bấm nút gắn Chart nên lazy gọi hàm tải. Promise đang chờ khiến React dùng fallback gần nhất."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({Chart}){\n  const [open,set]=React.useState(false);\n  return <main>\n    <React.Suspense fallback={<p>Đang tải</p>}>\n      <button onClick={()=>set(true)}>Mở</button>\n      {open && <Chart />}\n    </React.Suspense>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('waiting and ready',async()=>{\n  let release;\n  const Chart=React.lazy(()=>new Promise(resolve=>{release=resolve;}));\n  render(<App Chart={Chart} />);\n  await user().click(button('Mở'));\n  expect(screen.getByText('Đang tải')).toBeTruthy();\n  expect(button('Mở')).toBeTruthy();\n  await act(async()=>release({default:()=> <h1>Biểu đồ</h1>}));\n  expect(screen.getByRole('heading').textContent).toBe('Biểu đồ');\n});\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "package.json",
+          "language": "json",
+          "code": "{\n  \"name\": \"react-practice\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"vitest run --environment jsdom\"\n  },\n  \"dependencies\": {\n    \"react\": \"19.3.0\",\n    \"react-dom\": \"19.3.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"3.2.4\",\n    \"jsdom\": \"26.1.0\",\n    \"@testing-library/react\": \"16.3.0\",\n    \"@testing-library/dom\": \"10.4.1\",\n    \"@testing-library/user-event\": \"14.6.1\"\n  }\n}\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport default function App({Chart}){\n  const [open,set]=React.useState(false);\n  return <main>\n    <button onClick={()=>set(true)}>Mở</button>\n    <React.Suspense fallback={<p>Đang tải</p>}>\n      {open && <Chart />}\n    </React.Suspense>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/App.test.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {test, expect, afterEach} from 'vitest';\nimport {render, screen, cleanup, act} from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport App from './App.jsx';\n\nafterEach(cleanup);\nconst button = name => screen.getByRole('button', {name});\nconst user = () => userEvent.setup();\ntest('waiting and ready',async()=>{\n  let release;\n  const Chart=React.lazy(()=>new Promise(resolve=>{release=resolve;}));\n  render(<App Chart={Chart} />);\n  await user().click(button('Mở'));\n  expect(screen.getByText('Đang tải')).toBeTruthy();\n  expect(button('Mở')).toBeTruthy();\n  await act(async()=>release({default:()=> <h1>Biểu đồ</h1>}));\n  expect(screen.getByRole('heading').textContent).toBe('Biểu đồ');\n});\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Press \"Mở\" and the whole menu disappears until the chart arrives. The button is <b>inside</b> <code>Suspense</code>, so while <code>Chart</code> has no code every child of the boundary is replaced by the fallback, button included.</p><p>Move the button out so <code>Suspense</code> wraps only what waits.</p><pre><code>import React from 'react';\nexport default function App({Chart}){\n  const [open,set]=React.useState(false);\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;set(true)}&gt;Mở&lt;/button&gt;\n    &lt;React.Suspense fallback={&lt;p&gt;Đang tải&lt;/p&gt;}&gt;\n      {open &amp;&amp; &lt;Chart /&gt;}\n    &lt;/React.Suspense&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Trace it:</b> load: just the button. \"Mở\": <code>open</code> true, React meets the lazy <code>Chart</code> and shows \"Đang tải\" <b>beside</b> the button. The test calls <code>release</code>: the chart replaces the wait text, the button remains.</p><p><b>Wrong fix:</b> <code>fallback={null}</code>. The wait message goes, and with the button still inside the screen is completely blank. Boundary placement and fallback content are separate matters.</p><p><code>Chart</code> arrives as a prop so the test controls when it resolves; a real app writes <code>const Chart = React.lazy(() =&gt; import('./Chart.jsx'))</code> <b>outside</b> components. Inside a component body it creates a new type on each render and reloads endlessly. This one runs on your machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Bấm \"Mở\", cả menu biến mất tới khi biểu đồ về. Nút nằm <b>bên trong</b> <code>Suspense</code>, nên khi <code>Chart</code> chưa có mã, toàn bộ con của ranh giới bị thay bằng fallback, kể cả nút.</p><p>Đưa nút ra ngoài, để <code>Suspense</code> chỉ ôm phần cần chờ.</p><pre><code>import React from 'react';\nexport default function App({Chart}){\n  const [open,set]=React.useState(false);\n  return &lt;main&gt;\n    &lt;button onClick={()=&gt;set(true)}&gt;Mở&lt;/button&gt;\n    &lt;React.Suspense fallback={&lt;p&gt;Đang tải&lt;/p&gt;}&gt;\n      {open &amp;&amp; &lt;Chart /&gt;}\n    &lt;/React.Suspense&gt;\n  &lt;/main&gt;;\n}\n</code></pre><p><b>Chạy tay:</b> mở: chỉ có nút. \"Mở\": <code>open</code> true, React gặp <code>Chart</code> lười, hiện \"Đang tải\" <b>bên cạnh</b> nút. Test gọi <code>release</code>: biểu đồ thay chữ chờ, nút vẫn còn.</p><p><b>Sửa nhầm:</b> <code>fallback={null}</code>. Không còn chữ chờ, và nếu nút vẫn ở trong thì màn hình trắng hẳn. Vị trí ranh giới và nội dung fallback là hai việc khác nhau.</p><p><code>Chart</code> được truyền qua prop để test điều khiển lúc nó về; ứng dụng thật viết <code>const Chart = React.lazy(() =&gt; import('./Chart.jsx'))</code> <b>ngoài</b> component. Đặt trong thân component thì mỗi lần vẽ tạo một loại mới và biểu đồ tải lại liên tục. Đề chạy trên máy bạn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An empty fallback preserves the menu but leaves a blank region. The waiting assertion catches it.|||Fallback rỗng giữ menu nhưng để trống khung. Dòng kiểm lúc chờ bắt được lỗi."
+        },
+        {
+          "loi": "Move the button outside Suspense and keep Chart inside. On resolution the default export replaces the waiting text.|||Bạn chuyển nút ra ngoài Suspense và giữ Chart bên trong. Khi hoàn tất, export mặc định thay chữ chờ."
+        }
+      ]
+    }
+  ]
+}

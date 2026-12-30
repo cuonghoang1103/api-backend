@@ -83,7 +83,7 @@ export default {
             ),
           ),
           options: [
-            B('One span shows "0", one shows "Y", the rest are empty', 'Một span hiện "0", một span hiện "Y", các span còn lại rỗng'),
+            B('One span shows "0", one "Y", the rest empty', 'Một span "0", một span "Y", còn lại rỗng'),
             B('The first span shows "false", the last shows "Y"', 'Span đầu hiện "false", span cuối hiện "Y"'),
             B('Every span shows "Y" because they are truthy', 'Mọi span đều hiện "Y" vì đều truthy'),
             B('All five spans are empty', 'Cả năm span đều rỗng'),
@@ -154,7 +154,7 @@ export default {
           ),
           options: [
             B('A reserved list of every child component in the app', 'Một danh sách dành riêng chứa mọi component con của ứng dụng'),
-            B('Whatever JSX you nest between a component&#x27;s opening and closing tags', 'Bất cứ JSX nào bạn lồng giữa thẻ mở và thẻ đóng của component'),
+            B('Whatever JSX you nest between its open and close tags', 'JSX bạn lồng giữa thẻ mở và thẻ đóng của nó'),
             B('The DOM nodes React has already mounted', 'Các nút DOM mà React đã gắn xong'),
             B('An array of the component&#x27;s internal state values', 'Một mảng các giá trị state nội bộ của component'),
           ],
@@ -173,7 +173,7 @@ export default {
             B('The compiler renames it to Greeting automatically', 'Trình biên dịch tự đổi tên thành Greeting'),
             B('It works the same — casing does not matter in JSX', 'Vẫn chạy như thường — JSX không phân biệt hoa thường'),
             B('React throws "component not found" at build time', 'React báo "không tìm thấy component" lúc build'),
-            B('React treats it as a built-in HTML tag named "greeting", not your component', 'React coi nó là thẻ HTML tên "greeting", không phải component của bạn'),
+            B('React renders a plain "greeting" HTML tag', 'React dựng một thẻ HTML tên "greeting"'),
           ],
           correct: 3,
           explanation: EX(
@@ -194,7 +194,7 @@ export default {
             B('It forces tone to always be "info" regardless of the parent', 'Nó ép tone luôn là "info" bất kể cha truyền gì'),
             B('It makes tone a piece of internal state', 'Nó biến tone thành một mẩu state nội bộ'),
             B('It throws if the parent does not pass tone', 'Nó báo lỗi nếu cha không truyền tone'),
-            B('If the parent omits tone, it becomes "info"; otherwise the parent&#x27;s value is used', 'Nếu cha không truyền tone thì nó thành "info"; ngược lại dùng giá trị của cha'),
+            B('tone falls back to "info" when the parent omits it', 'tone thành "info" khi cha không truyền gì'),
           ],
           correct: 3,
           explanation: EX(
@@ -245,7 +245,7 @@ export default {
           ),
           options: [
             B('Nothing — mirroring values into state is the recommended pattern', 'Không sao — sao chép giá trị vào state là mẫu được khuyến nghị'),
-            B('fullName is derived — compute it during render instead of storing it', 'fullName là dữ liệu suy ra — hãy tính lúc render thay vì lưu vào state'),
+            B('fullName is derived — compute it during render instead', 'fullName là dữ liệu suy ra — hãy tính lúc render'),
             B('fullName should be a prop passed from the parent', 'fullName phải là prop truyền từ cha xuống'),
             B('You must store it in a ref, not state', 'Bạn phải lưu nó trong ref, không phải state'),
           ],
@@ -263,7 +263,7 @@ export default {
           options: [
             B('Call hooks only inside loops, and only in class components', 'Chỉ gọi hooks trong vòng lặp, và chỉ trong class component'),
             B('Call hooks inside conditions, and only in effects', 'Gọi hooks trong điều kiện, và chỉ trong effect'),
-            B('Only call hooks at the top level, and only from React functions/custom hooks', 'Chỉ gọi hooks ở cấp cao nhất, và chỉ từ hàm React hoặc custom hook'),
+            B('At the top level of a component or a custom hook only', 'Chỉ ở cấp cao nhất của component hoặc custom hook'),
             B('Call hooks anywhere, as long as you memoize them', 'Gọi hooks ở đâu cũng được, miễn là có memo'),
           ],
           correct: 2,
@@ -333,7 +333,7 @@ export default {
           options: [
             B('Use onInput instead of onKeyDown', 'Dùng onInput thay cho onKeyDown'),
             B('Add a setTimeout before submitting', 'Thêm setTimeout trước khi submit'),
-            B('Ignore the key when e.nativeEvent.isComposing is true', 'Bỏ qua phím khi e.nativeEvent.isComposing là true'),
+            B('Skip Enter while isComposing', 'Bỏ qua Enter khi isComposing'),
             B('Switch the input to uncontrolled', 'Chuyển ô sang không kiểm soát'),
           ],
           correct: 2,
@@ -348,7 +348,7 @@ export default {
             'Ô nhập có kiểm soát và không kiểm soát khác nhau ở đâu?',
           ),
           options: [
-            B('Controlled keeps the value in state; uncontrolled keeps it in the DOM, read via a ref', 'Có kiểm soát giữ giá trị trong state; không kiểm soát giữ trong DOM, đọc qua ref'),
+            B('Controlled keeps the value in state, uncontrolled in the DOM', 'Có kiểm soát giữ giá trị trong state, kia giữ trong DOM'),
             B('Controlled uses onChange; uncontrolled cannot have any handler', 'Có kiểm soát dùng onChange; không kiểm soát không được có handler nào'),
             B('Uncontrolled inputs cannot be used inside a form', 'Ô không kiểm soát không dùng được trong form'),
             B('They are two names for the same thing', 'Đó là hai tên gọi của cùng một thứ'),
@@ -368,7 +368,7 @@ export default {
           ),
           options: [
             B('Only once, immediately after the first render', 'Chỉ một lần, ngay sau lần render đầu'),
-            B('Before the next effect run, and once when the component unmounts', 'Trước lần chạy effect kế tiếp, và một lần khi component bị gỡ'),
+            B('Before the next run, and on unmount', 'Trước lần chạy kế tiếp và khi bị gỡ'),
             B('Never — cleanup is optional and ignored', 'Không bao giờ — dọn dẹp là tuỳ chọn và bị bỏ qua'),
             B('On every render, before the render happens', 'Ở mọi lần render, trước khi render diễn ra'),
           ],
@@ -387,7 +387,7 @@ export default {
             B('The dependency array is wrong', 'Mảng dependency bị sai'),
             B('Production also always runs effects twice', 'Bản production cũng luôn chạy effect hai lần'),
             B('It is a bug in React that you should ignore', 'Đó là lỗi của React, cứ bỏ qua'),
-            B('StrictMode mounts, cleans up, and remounts once to surface missing cleanup', 'StrictMode mount, dọn dẹp, rồi mount lại một lần để lộ ra chỗ thiếu dọn dẹp'),
+            B('StrictMode remounts to expose bad cleanup', 'StrictMode mount lại để lộ chỗ thiếu dọn dẹp'),
           ],
           correct: 3,
           explanation: EX(
@@ -401,7 +401,7 @@ export default {
             'Một effect log <code>count</code> mỗi giây: <code>useEffect(() =&gt; { const id = setInterval(() =&gt; console.log(count), 1000); return () =&gt; clearInterval(id); }, [])</code>. Vì sao nó luôn log 0?',
           ),
           options: [
-            B('The interval closes over count from the first render — a stale closure', 'Interval bắt giữ count của lần render đầu — một closure cũ (stale)'),
+            B('It captured count from the first render', 'Nó giữ count của lần render đầu tiên'),
             B('setInterval cannot read state at all', 'setInterval không đọc được state'),
             B('The empty deps array disables the effect', 'Mảng deps rỗng làm effect ngừng hoạt động'),
             B('clearInterval resets count to 0', 'clearInterval đặt lại count về 0'),
@@ -421,7 +421,7 @@ export default {
             B('Removing the dependency array', 'Bỏ mảng dependency đi'),
             B('Wrapping the fetch in a try/catch', 'Bọc lời gọi fetch trong try/catch'),
             B('Using JSON.parse on the response', 'Dùng JSON.parse cho phản hồi'),
-            B('A cleanup that sets an "ignore" flag or aborts the request', 'Một hàm dọn dẹp đặt cờ "bỏ qua" hoặc huỷ request'),
+            B('A cleanup ignoring the old reply', 'Cleanup bỏ qua phản hồi cũ'),
           ],
           correct: 3,
           explanation: EX(
@@ -454,7 +454,7 @@ export default {
             'Khác biệt hành vi cốt lõi giữa <code>useRef</code> và <code>useState</code> là gì?',
           ),
           options: [
-            B('Changing a ref&#x27;s .current does NOT trigger a re-render; changing state does', 'Đổi .current của ref KHÔNG kích hoạt render lại; đổi state thì có'),
+            B('A ref change does not re-render; state does', 'Đổi ref không render lại; đổi state thì có'),
             B('A ref triggers a re-render but state does not', 'Ref kích hoạt render lại còn state thì không'),
             B('Both trigger re-renders identically', 'Cả hai đều kích hoạt render lại như nhau'),
             B('Refs can only hold DOM nodes, never plain values', 'Ref chỉ giữ được nút DOM, không giữ giá trị thường'),
@@ -472,7 +472,7 @@ export default {
           ),
           options: [
             B('On every single derived value, always, just to be on the safe side', 'Cho từng giá trị suy ra một, luôn luôn, chỉ để cho chắc ăn'),
-            B('When a computation is genuinely expensive, or its result must be a stable reference', 'Khi một phép tính thật sự nặng, hoặc kết quả cần là một tham chiếu ổn định'),
+            B('When a computation is heavy or its reference must be stable', 'Khi phép tính nặng, hoặc tham chiếu phải ổn định'),
             B('To store values that should trigger a re-render when they change', 'Để lưu những giá trị cần kích hoạt render lại khi chúng đổi'),
             B('Only inside class components, never in function components', 'Chỉ trong class component, không bao giờ trong function component'),
           ],
@@ -506,7 +506,7 @@ export default {
           ),
           options: [
             B('Never — useReducer is deprecated', 'Không bao giờ — useReducer đã bị loại bỏ'),
-            B('When the next state depends on the previous state and updates come in several related types', 'Khi state kế tiếp phụ thuộc state trước, và các cập nhật đến theo nhiều kiểu liên quan nhau'),
+            B('When the next state builds on the previous state', 'Khi state kế tiếp dựa vào state trước đó'),
             B('Only for state that must persist to a database', 'Chỉ cho state cần lưu xuống cơ sở dữ liệu'),
             B('Whenever a component has more than one piece of state', 'Bất cứ khi nào component có nhiều hơn một mẩu state'),
           ],
@@ -524,7 +524,7 @@ export default {
             'Vì sao chỉ số mảng là <code>key</code> tồi cho danh sách có thể sắp xếp lại, chèn hoặc xoá?',
           ),
           options: [
-            B('An item&#x27;s index shifts when the list changes, so React binds it to the wrong state/DOM', 'Chỉ số của phần tử xê dịch khi danh sách đổi, nên React gắn nó với state/DOM sai'),
+            B('The index shifts when the list changes, so state ends up misplaced', 'Chỉ số xê dịch khi danh sách đổi, nên state gắn sai chỗ'),
             B('React forbids numeric keys and only accepts string identifiers', 'React cấm key kiểu số và chỉ chấp nhận định danh dạng chuỗi'),
             B('Using indexes makes every list render measurably slower in all cases', 'Dùng chỉ số làm mọi danh sách render chậm thấy rõ trong mọi trường hợp'),
             B('Array indexes are strings, whereas React keys are required to be numbers', 'Chỉ số mảng là chuỗi, trong khi key của React bắt buộc phải là số'),
@@ -543,7 +543,7 @@ export default {
           options: [
             B('Caches the component&#x27;s state to localStorage', 'Lưu state của component vào localStorage'),
             B('Memoizes an expensive value inside the component', 'Lưu tạm một giá trị nặng bên trong component'),
-            B('Skips re-rendering it when its props are shallow-equal to the previous props', 'Bỏ qua render lại khi props của nó nông-bằng với props lần trước'),
+            B('Skips re-rendering when its props are equal', 'Bỏ qua render lại khi props không đổi'),
             B('Prevents the component from ever re-rendering', 'Ngăn component render lại vĩnh viễn'),
           ],
           correct: 2,
@@ -575,7 +575,7 @@ export default {
             'Bạn muốn một component form đặt lại hoàn toàn state nội bộ khi người dùng được chọn đổi. Mẹo gọn là…',
           ),
           options: [
-            B('Give it key={userId} so React remounts it on a new id', 'Đặt cho nó key={userId} để React mount lại khi id đổi'),
+            B('Give it key={userId} to remount it', 'Đặt key={userId} để nó mount lại'),
             B('Wrap it in React.memo', 'Bọc nó trong React.memo'),
             B('Add a useEffect with no dependencies', 'Thêm một useEffect không có dependency'),
             B('Call setState in the render body', 'Gọi setState ngay trong thân render'),
@@ -595,7 +595,7 @@ export default {
             B('React.memo does not compare function props', 'React.memo không so sánh prop kiểu hàm'),
             B('memo only works on the very first render', 'memo chỉ hiệu nghiệm ở lần render đầu tiên'),
             B('The child has its own state that changes', 'Con có state riêng đang thay đổi'),
-            B('A new arrow function is created each render, so the prop is never shallow-equal', 'Một hàm mũi tên mới được tạo mỗi lần render, nên prop không bao giờ nông-bằng'),
+            B('The arrow function is new on each render', 'Hàm mũi tên là hàm mới ở mỗi lần render'),
           ],
           correct: 3,
           explanation: EX(
@@ -611,7 +611,7 @@ export default {
           options: [
             B('Storing state in the browser&#x27;s global scope', 'Lưu state vào phạm vi toàn cục của trình duyệt'),
             B('Copying state into every child that needs it', 'Sao chép state vào mọi con cần dùng'),
-            B('Moving shared state to the closest common parent, which passes it down as props', 'Chuyển state dùng chung lên component cha chung gần nhất, rồi truyền xuống làm props'),
+            B('Moving shared state to the closest parent', 'Chuyển state chung lên cha chung gần nhất'),
             B('Moving state into a useEffect', 'Chuyển state vào một useEffect'),
           ],
           correct: 2,

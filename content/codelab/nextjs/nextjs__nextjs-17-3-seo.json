@@ -1,0 +1,550 @@
+{
+  "trackSlug": "nextjs",
+  "moduleSlug": "nextjs-17-3-seo",
+  "lesson": {
+    "course": "nextjs",
+    "slug": "nextjs-17-3-seo"
+  },
+  "exercises": [
+    {
+      "title": "SEO 1: Which title does Google see?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "metadata",
+        "title template"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "nextjs",
+        "seo"
+      ],
+      "problemHtml": "<p>The blue line in a search result is the page's <code>&lt;title&gt;</code>. In the App Router it comes from two <code>metadata</code> objects: the root layout's and the page's. Write <code>pageHead(layout, page)</code> and return the <code>{ title, description }</code> that ends up in the HTML.</p><ul>\n<li><code>layout.title</code> is a string, or <code>{ default, template }</code>, or missing.</li>\n<li>Page title is a <b>string</b>: put it into the template at every <code>%s</code>. No template: use it unchanged.</li>\n<li>Page title is <code>{ absolute }</code>: use that text and ignore the template.</li>\n<li>Page has <b>no title</b>: use the layout's string or its <code>default</code>.</li>\n<li>Description: the page's, otherwise the layout's. Anything still missing is <code>null</code>.</li></ul>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dòng chữ xanh trong kết quả tìm kiếm là <code>&lt;title&gt;</code> của trang. Ở App Router nó đến từ hai object <code>metadata</code>: của layout gốc và của trang. Viết <code>pageHead(layout, page)</code>, trả về <code>{ title, description }</code> cuối cùng nằm trong HTML.</p><ul>\n<li><code>layout.title</code> là chuỗi, hoặc <code>{ default, template }</code>, hoặc không có.</li>\n<li>Title của trang là <b>chuỗi</b>: đặt vào template ở mọi chỗ <code>%s</code>. Không có template: giữ nguyên.</li>\n<li>Title của trang là <code>{ absolute }</code>: dùng đúng chữ đó, bỏ qua template.</li>\n<li>Trang <b>không có title</b>: dùng chuỗi của layout, hoặc <code>default</code> của nó.</li>\n<li>Description: của trang, không có thì của layout. Vẫn thiếu thì trả <code>null</code>.</li></ul>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": "layout, page: two metadata objects.|||layout, page: hai object metadata.",
+      "outputSpec": "{ title, description }: strings or null.|||{ title, description }: chuỗi hoặc null.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pageHead({\"title\":{\"default\":\"CT Lab\",\"template\":\"%s | CT Lab\"},\"description\":\"Book a lab room online.\"}, {\"title\":\"Room A1\",\"description\":\"12 seats, projector.\"})",
+          "output": "{\"title\":\"Room A1 | CT Lab\",\"description\":\"12 seats, projector.\"}",
+          "explanation": "The page title goes into the layout template.|||Title của trang được đặt vào template của layout."
+        }
+      ],
+      "hintsJson": [
+        "Look at the type of page.title first: object, string or missing. Each type has one rule.|||Xét kiểu của page.title trước: object, chuỗi hay không có. Mỗi kiểu một luật.",
+        "template.replace(\"%s\", x) replaces only the first %s. replaceAll replaces every one.|||template.replace(\"%s\", x) chỉ thay %s đầu tiên. replaceAll thay hết."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "// layout.title: 'text' | { default, template } | undefined\n// page.title:   'text' | { absolute } | undefined\nfunction pageHead(layout, page) {\n  // Write your solution here\n  return { title: page.title, description: page.description };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function pageHead(layout, page) {\n  const cha = layout.title;\n  const con = page.title;\n  let title;\n  if (con && typeof con === 'object') title = con.absolute; // { absolute } thoát khỏi template\n  else if (typeof con === 'string') {\n    const mau = cha && typeof cha === 'object' ? cha.template : undefined;\n    title = mau ? mau.replaceAll('%s', con) : con;\n  } else title = typeof cha === 'string' ? cha : cha && cha.default; // trang không khai title: dùng của layout\n  return {\n    title: title || null,\n    description: page.description || layout.description || null,\n  };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A template keeps the brand on every page while each page only writes its own words. If a page forgets its title, it inherits the default, and a hundred such pages share one title in Google. That is why a unique title per route is the first thing to check.</p>",
+      "solutionExplanationHtmlVi": "<p>Template giữ tên thương hiệu ở mọi trang, còn mỗi trang chỉ viết phần của mình. Trang quên khai title sẽ nhận default, và một trăm trang như thế có chung một title trên Google. Vì vậy việc đầu tiên cần kiểm là mỗi route có title riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A page title goes into the template",
+              "vi": "Title của trang vào template"
+            },
+            "goi": "pageHead({\"title\":{\"default\":\"CT Lab\",\"template\":\"%s | CT Lab\"},\"description\":\"Book a lab room online.\"}, {\"title\":\"Room A1\",\"description\":\"12 seats, projector.\"})",
+            "mongDoi": {
+              "title": "Room A1 | CT Lab",
+              "description": "12 seats, projector."
+            }
+          },
+          {
+            "moTa": {
+              "en": "A page without metadata uses the defaults",
+              "vi": "Trang không khai metadata dùng mặc định"
+            },
+            "goi": "pageHead({\"title\":{\"default\":\"CT Lab\",\"template\":\"%s | CT Lab\"},\"description\":\"Book a lab room online.\"}, {})",
+            "mongDoi": {
+              "title": "CT Lab",
+              "description": "Book a lab room online."
+            }
+          },
+          {
+            "moTa": {
+              "en": "absolute ignores the template",
+              "vi": "absolute bỏ qua template"
+            },
+            "goi": "pageHead({\"title\":{\"default\":\"CT Lab\",\"template\":\"%s | CT Lab\"},\"description\":\"Book a lab room online.\"}, {\"title\":{\"absolute\":\"Welcome to CT Lab\"}})",
+            "mongDoi": {
+              "title": "Welcome to CT Lab",
+              "description": "Book a lab room online."
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "pageHead({\"title\":\"CT Lab\"}, {\"title\":\"Room A1\"})",
+            "mongDoi": {
+              "title": "Room A1",
+              "description": null
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "pageHead({\"title\":\"CT Lab\"}, {})",
+            "mongDoi": {
+              "title": "CT Lab",
+              "description": null
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "pageHead({}, {})",
+            "mongDoi": {
+              "title": null,
+              "description": null
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "pageHead({\"title\":{\"default\":\"D\",\"template\":\"%s - book %s\"}}, {\"title\":\"A1\"})",
+            "mongDoi": {
+              "title": "A1 - book A1",
+              "description": null
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "pageHead({\"title\":{\"default\":\"D\"}}, {\"title\":\"Only page\",\"description\":\"x\"})",
+            "mongDoi": {
+              "title": "Only page",
+              "description": "x"
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Putting the default title through the template: the home page becomes “CT Lab | CT Lab”.|||Đưa cả title mặc định qua template: trang chủ thành \"CT Lab | CT Lab\"."
+        },
+        {
+          "loi": "Applying the template to { absolute }, which exists exactly to escape it.|||Áp template lên { absolute }, trong khi nó sinh ra để thoát khỏi template."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "title template",
+          "vi": "khuôn tiêu đề"
+        },
+        {
+          "en": "crawler",
+          "vi": "chương trình thu thập trang"
+        }
+      ]
+    },
+    {
+      "title": "SEO 2: One page, one canonical URL",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "canonical",
+        "duplicate content"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "nextjs",
+        "seo"
+      ],
+      "problemHtml": "<p>The same course page is reached through many addresses: a Facebook link adds <code>fbclid</code>, a newsletter adds <code>utm_source</code>, a preview deployment has its own domain. Google may treat them as copies of one page. The value of <code>alternates.canonical</code> names the original.</p><p>Write <code>canonicalUrl(base, rawUrl)</code>:</p><ol>\n<li>The origin is always <code>base</code>'s, whatever host <code>rawUrl</code> has. <code>rawUrl</code> can also be a path such as <code>/courses</code>.</li>\n<li>Remove the <code>#hash</code> and every trailing <code>/</code>. The home page is the bare origin.</li>\n<li>Remove the parameters <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>ref</code>, and <code>page=1</code> (it shows the same content as no page number).</li>\n<li>Keep every other parameter, sorted by name.</li></ol>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cùng một trang khoá học được mở bằng nhiều địa chỉ: link Facebook thêm <code>fbclid</code>, thư tin thêm <code>utm_source</code>, bản xem trước có tên miền riêng. Google có thể coi chúng là các bản sao của một trang. Giá trị của <code>alternates.canonical</code> chỉ ra bản gốc.</p><p>Viết <code>canonicalUrl(base, rawUrl)</code>:</p><ol>\n<li>Origin luôn là của <code>base</code>, bất kể <code>rawUrl</code> ở tên miền nào. <code>rawUrl</code> cũng có thể chỉ là đường dẫn như <code>/courses</code>.</li>\n<li>Bỏ <code>#hash</code> và mọi dấu <code>/</code> ở cuối. Trang chủ là origin trần.</li>\n<li>Bỏ các tham số <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>ref</code>, và <code>page=1</code> (nội dung giống hệt khi không có số trang).</li>\n<li>Giữ mọi tham số khác, sắp theo tên.</li></ol>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": "base: the production address. rawUrl: a full URL or a path.|||base: địa chỉ bản chính. rawUrl: URL đầy đủ hoặc đường dẫn.",
+      "outputSpec": "The canonical URL as a string.|||URL canonical, dạng chuỗi.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "canonicalUrl(\"https://ctlab.example\", \"https://ctlab.example/courses/nextjs/?utm_source=mail&fbclid=x1\")",
+          "output": "\"https://ctlab.example/courses/nextjs\"",
+          "explanation": "Tracking parameters and the slash at the end do not make a new page.|||Tham số theo dõi và dấu gạch chéo cuối không tạo ra trang mới."
+        }
+      ],
+      "hintsJson": [
+        "new URL(rawUrl, base) reads both forms. Then take pathname and searchParams from it, but origin from base.|||new URL(rawUrl, base) đọc được cả hai dạng. Sau đó lấy pathname và searchParams từ nó, còn origin lấy từ base.",
+        "Spread searchParams into an array of [name, value], filter it, sort it, then give it to new URLSearchParams(...).|||Trải searchParams thành mảng [tên, giá trị], lọc, sắp xếp, rồi đưa vào new URLSearchParams(...)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "// canonicalUrl('https://ctlab.example', '/courses/?utm_source=mail') => 'https://ctlab.example/courses'\nfunction canonicalUrl(base, rawUrl) {\n  // Write your solution here\n  return rawUrl.split('?')[0];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function canonicalUrl(base, rawUrl) {\n  const goc = new URL(base);\n  const u = new URL(rawUrl, goc);\n  // Chỉ giữ tham số làm đổi NỘI DUNG; tham số theo dõi không tạo ra trang mới\n  const giu = [...u.searchParams]\n    .filter(([k, v]) => !/^utm_/i.test(k) && !['fbclid', 'gclid', 'ref'].includes(k) && !(k === 'page' && v === '1'))\n    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));\n  const duong = u.pathname.replace(/\\/+$/, '');\n  const q = new URLSearchParams(giu).toString();\n  return goc.origin + duong + (q ? '?' + q : '');\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A canonical answers one question: which address is this content filed under? So the host comes from configuration, not from the request, and a parameter stays only when it changes what the reader sees. Never put one fixed canonical in the root layout: every page inherits it and tells Google it is a copy of the home page.</p>",
+      "solutionExplanationHtmlVi": "<p>Canonical trả lời một câu hỏi: nội dung này được ghi dưới địa chỉ nào? Vì vậy tên miền lấy từ cấu hình chứ không từ lượt truy cập, và một tham số chỉ được giữ khi nó làm đổi thứ người đọc nhìn thấy. Đừng đặt một canonical cố định ở layout gốc: mọi trang sẽ thừa hưởng và báo với Google rằng mình là bản sao của trang chủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Tracking parameters and the trailing slash go",
+              "vi": "Bỏ tham số theo dõi và dấu / cuối"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"https://ctlab.example/courses/nextjs/?utm_source=mail&fbclid=x1\")",
+            "mongDoi": "https://ctlab.example/courses/nextjs"
+          },
+          {
+            "moTa": {
+              "en": "Page 2 is a different page",
+              "vi": "Trang 2 là một trang khác"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"/courses?page=2&ref=home\")",
+            "mongDoi": "https://ctlab.example/courses?page=2"
+          },
+          {
+            "moTa": {
+              "en": "A preview host is replaced",
+              "vi": "Tên miền xem trước bị thay"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"https://ctlab-git-dev.vercel.app/rooms/a1#map\")",
+            "mongDoi": "https://ctlab.example/rooms/a1"
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"https://www.ctlab.example/\")",
+            "mongDoi": "https://ctlab.example",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example/\", \"/courses?page=1\")",
+            "mongDoi": "https://ctlab.example/courses",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"/rooms?sort=price&floor=2&UTM_Campaign=t\")",
+            "mongDoi": "https://ctlab.example/rooms?floor=2&sort=price",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"/rooms?page=10\")",
+            "mongDoi": "https://ctlab.example/rooms?page=10",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"/search?q=may%20chieu&gclid=9\")",
+            "mongDoi": "https://ctlab.example/search?q=may+chieu",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "canonicalUrl(\"https://ctlab.example\", \"?utm_medium=qr\")",
+            "mongDoi": "https://ctlab.example",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dropping the whole query string: page 2 of a list then claims to be page 1 and drops out of the index.|||Bỏ sạch phần truy vấn: trang 2 của danh sách tự nhận là trang 1 rồi biến mất khỏi chỉ mục."
+        },
+        {
+          "loi": "Keeping the host of the request: a preview deployment then names itself as the original.|||Giữ tên miền của lượt truy cập: bản xem trước tự nhận mình là bản gốc."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "canonical URL",
+          "vi": "địa chỉ gốc của trang"
+        },
+        {
+          "en": "tracking parameter",
+          "vi": "tham số theo dõi"
+        }
+      ]
+    },
+    {
+      "title": "SEO 3: robots and sitemap for each environment",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "robots.ts",
+        "sitemap.ts",
+        "fail closed"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "nextjs",
+        "seo"
+      ],
+      "problemHtml": "<p><code>app/robots.ts</code> and <code>app/sitemap.ts</code> only return plain objects; Next writes the files. Write the two functions they would call.</p><p><code>robotsFor(env, base)</code></p><ul>\n<li><code>env</code> is exactly <code>'production'</code>: return <code>{ rules: { userAgent: '*', allow: '/', disallow: ['/admin/', '/api/'] }, sitemap: base + '/sitemap.xml' }</code>.</li>\n<li>Any other value, <b>including a missing one</b>: return <code>{ rules: { userAgent: '*', disallow: '/' } }</code>, with no sitemap.</li></ul>\n<p><code>sitemapFor(base, courses)</code> returns an array of <code>{ url, lastModified }</code>:</p><ul>\n<li>First the home page, <code>base</code>. Its <code>lastModified</code> is the newest date among the listed courses. With no course listed, leave the key out.</li>\n<li>Then <code>base/courses/&lt;slug&gt;</code> for each course that is <code>PUBLISHED</code> and not <code>noindex</code>, in the given order. Encode the slug with <code>encodeURIComponent</code>.</li></ul>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the objects; do not build the text of the files yourself.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>app/robots.ts</code> và <code>app/sitemap.ts</code> chỉ trả về object thường; Next viết ra tệp. Viết hai hàm mà chúng sẽ gọi.</p><p><code>robotsFor(env, base)</code></p><ul>\n<li><code>env</code> đúng bằng <code>'production'</code>: trả <code>{ rules: { userAgent: '*', allow: '/', disallow: ['/admin/', '/api/'] }, sitemap: base + '/sitemap.xml' }</code>.</li>\n<li>Mọi giá trị khác, <b>kể cả khi thiếu biến</b>: trả <code>{ rules: { userAgent: '*', disallow: '/' } }</code>, không có sitemap.</li></ul>\n<p><code>sitemapFor(base, courses)</code> trả mảng <code>{ url, lastModified }</code>:</p><ul>\n<li>Đầu tiên là trang chủ, <code>base</code>. <code>lastModified</code> của nó là ngày mới nhất trong các khoá được liệt kê. Không có khoá nào thì bỏ hẳn khoá này.</li>\n<li>Sau đó là <code>base/courses/&lt;slug&gt;</code> cho mỗi khoá có trạng thái <code>PUBLISHED</code> và không bật <code>noindex</code>, giữ thứ tự đầu vào. Mã hoá slug bằng <code>encodeURIComponent</code>.</li></ul>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về object; không tự ghép chữ của tệp.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": "env: string or undefined. courses: { slug, status, updatedAt, noindex? }[], dates as YYYY-MM-DD.|||env: chuỗi hoặc undefined. courses: { slug, status, updatedAt, noindex? }[], ngày dạng YYYY-MM-DD.",
+      "outputSpec": "The object for robots.ts and the array for sitemap.ts.|||Object cho robots.ts và mảng cho sitemap.ts.",
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "robotsFor(\"staging\", \"https://ctlab.example\")",
+          "output": "{\"rules\":{\"userAgent\":\"*\",\"disallow\":\"/\"}}",
+          "explanation": "A staging site closes the whole site to crawlers.|||Bản thử đóng toàn bộ trang với chương trình thu thập."
+        }
+      ],
+      "hintsJson": [
+        "Test for the one safe value (=== \"production\"), not for the list of unsafe ones.|||So với đúng một giá trị an toàn (=== \"production\"), đừng liệt kê các giá trị không an toàn.",
+        "Dates written YYYY-MM-DD sort correctly as plain strings.|||Ngày viết YYYY-MM-DD thì sắp như chuỗi thường là đúng thứ tự."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function robotsFor(env, base) {\n  // Write your solution here\n  return { rules: { userAgent: '*', allow: '/' }, sitemap: base + '/sitemap.xml' };\n}\n\nfunction sitemapFor(base, courses) {\n  // Write your solution here\n  return courses.map((c) => ({ url: base + '/courses/' + c.slug, lastModified: c.updatedAt }));\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function robotsFor(env, base) {\n  // Chỉ mở khi CHẮC CHẮN là bản chính; thiếu biến thì đóng\n  if (env !== 'production') return { rules: { userAgent: '*', disallow: '/' } };\n  return {\n    rules: { userAgent: '*', allow: '/', disallow: ['/admin/', '/api/'] },\n    sitemap: base + '/sitemap.xml',\n  };\n}\n\nfunction sitemapFor(base, courses) {\n  const muc = courses\n    .filter((c) => c.status === 'PUBLISHED' && !c.noindex)\n    .map((c) => ({ url: base + '/courses/' + encodeURIComponent(c.slug), lastModified: c.updatedAt }));\n  const moiNhat = muc.map((m) => m.lastModified).sort().at(-1);\n  return [moiNhat ? { url: base, lastModified: moiNhat } : { url: base }, ...muc];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both files are produced at build time from your own data, so they cannot drift from the real routes. The robots rule fails closed: forgetting the variable costs a hidden preview, while failing open costs a copy of your site in the index. robots.txt is a request to polite crawlers, not a lock: private pages still need a login. A page that must never appear in results needs noindex and must stay crawlable, or Google cannot read that tag.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai tệp được tạo lúc build từ dữ liệu của bạn nên không lệch khỏi các route thật. Luật robots đóng khi nghi ngờ: quên khai biến thì chỉ mất một bản xem trước bị ẩn, còn mở nhầm thì cả một bản sao của trang lọt vào chỉ mục. robots.txt là lời đề nghị với chương trình thu thập lịch sự, không phải ổ khoá: trang riêng tư vẫn cần đăng nhập. Trang không bao giờ được hiện trong kết quả thì cần noindex và vẫn phải cho thu thập, nếu không Google không đọc được thẻ đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Staging is closed",
+              "vi": "Bản thử thì đóng"
+            },
+            "goi": "robotsFor(\"staging\", \"https://ctlab.example\")",
+            "mongDoi": {
+              "rules": {
+                "userAgent": "*",
+                "disallow": "/"
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Production is open, except private paths",
+              "vi": "Bản chính mở, trừ đường riêng"
+            },
+            "goi": "robotsFor(\"production\", \"https://ctlab.example\")",
+            "mongDoi": {
+              "rules": {
+                "userAgent": "*",
+                "allow": "/",
+                "disallow": [
+                  "/admin/",
+                  "/api/"
+                ]
+              },
+              "sitemap": "https://ctlab.example/sitemap.xml"
+            }
+          },
+          {
+            "moTa": {
+              "en": "The sitemap skips drafts",
+              "vi": "Sitemap bỏ qua bản nháp"
+            },
+            "goi": "sitemapFor(\"https://ctlab.example\", [{\"slug\":\"nextjs\",\"status\":\"PUBLISHED\",\"updatedAt\":\"2026-12-01\"},{\"slug\":\"rust\",\"status\":\"DRAFT\",\"updatedAt\":\"2026-12-20\"},{\"slug\":\"redis\",\"status\":\"PUBLISHED\",\"updatedAt\":\"2026-12-12\"}])",
+            "mongDoi": [
+              {
+                "url": "https://ctlab.example",
+                "lastModified": "2026-12-12"
+              },
+              {
+                "url": "https://ctlab.example/courses/nextjs",
+                "lastModified": "2026-12-01"
+              },
+              {
+                "url": "https://ctlab.example/courses/redis",
+                "lastModified": "2026-12-12"
+              }
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "robotsFor(undefined, \"https://ctlab.example\")",
+            "mongDoi": {
+              "rules": {
+                "userAgent": "*",
+                "disallow": "/"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "robotsFor(\"Production\", \"https://ctlab.example\")",
+            "mongDoi": {
+              "rules": {
+                "userAgent": "*",
+                "disallow": "/"
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "sitemapFor(\"https://ctlab.example\", [])",
+            "mongDoi": [
+              {
+                "url": "https://ctlab.example"
+              }
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "sitemapFor(\"https://ctlab.example\", [{\"slug\":\"rust\",\"status\":\"DRAFT\",\"updatedAt\":\"2026-12-20\"}])",
+            "mongDoi": [
+              {
+                "url": "https://ctlab.example"
+              }
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "sitemapFor(\"https://ctlab.example\", [{\"slug\":\"nextjs\",\"status\":\"PUBLISHED\",\"updatedAt\":\"2026-12-01\",\"noindex\":true},{\"slug\":\"c & c++\",\"status\":\"PUBLISHED\",\"updatedAt\":\"2026-11-02\"}])",
+            "mongDoi": [
+              {
+                "url": "https://ctlab.example",
+                "lastModified": "2026-11-02"
+              },
+              {
+                "url": "https://ctlab.example/courses/c%20%26%20c%2B%2B",
+                "lastModified": "2026-11-02"
+              }
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing env === \"staging\" ? closed : open. A preview build that forgot the variable is then open to Google.|||Viết env === \"staging\" ? đóng : mở. Bản xem trước quên khai biến thì mở toang cho Google."
+        },
+        {
+          "loi": "Listing drafts in the sitemap: crawlers get 404s and unreleased courses become public.|||Đưa bài nháp vào sitemap: chương trình thu thập gặp 404, còn khoá chưa ra mắt thì lộ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "sitemap",
+          "vi": "sơ đồ trang web"
+        },
+        {
+          "en": "fail closed",
+          "vi": "nghi ngờ thì đóng"
+        },
+        {
+          "en": "staging",
+          "vi": "bản chạy thử"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+=== 102-1
+[vi]
+Hai người ở hai phòng đều có phiếu số 7. Vậy số 7 đứng một mình chưa chỉ ra được phiếu nào. Cần thêm một mảnh nữa, và mảnh đó phải là người đang đăng nhập: `id AND owner`.
+
+- `id only`: trong trường hợp đối chiếu, nó khớp cả `7 U1` lẫn `7 U2`, tức 2 dòng. Xui thì U1 đọc trúng phiếu của U2.
+- `owner only`: không lộ của ai, nhưng trả về mọi phiếu của U1 thay vì phiếu số 7.
+- `id OR owner`: nghe như "kiểm cả hai" nhưng ngược hẳn. `OR` nới rộng: phiếu số 7 của ai cũng khớp, cộng thêm mọi phiếu của U1.
+
+Giá trị `owner` phải lấy từ phiên đăng nhập (`Principal`), đừng nhận từ URL hay thân yêu cầu, vì người gọi muốn điền ai cũng được. Trong Spring Data bạn sẽ thấy nó dưới tên `findByIdAndOwner`. Nếu `id` là duy nhất toàn bảng thì khỏi trùng, nhưng vẫn phải kiểm chủ.
+
+[en]
+Two people in two rooms both have ticket number 7. So 7 on its own does not identify a ticket. One more piece is needed, and it must be the signed-in user: `id AND owner`.
+
+- `id only` matches both `7 U1` and `7 U2` in the comparison case, 2 rows. On a bad day U1 reads U2's ticket.
+- `owner only` leaks nobody's data, but returns every ticket U1 has instead of number 7.
+- `id OR owner` sounds like "check both" and does the opposite. `OR` widens the match: anyone's ticket 7, plus everything U1 owns.
+
+Take `owner` from the login (`Principal`), never from the URL or the body, where callers can write any name they like. In Spring Data this is `findByIdAndOwner`. A globally unique `id` removes the collision, but ownership still has to be checked.
+
+=== 102-2
+[vi]
+Bản đầu in `01` thay vì `1`: có ai đó gắn thừa chữ `"0"` phía trước. Bỏ nó đi là xong lỗi hiển thị, nhưng hãy nhìn kỹ điều kiện lọc, vì đó mới là phần đáng học.
+
+Mỗi cặp có dạng `chủ:trạng thái`. Ô đầu tiên là người gọi, nên `skip(1)` để không đếm nhầm chính nó. Với `U1`, thứ cần đếm là các ô bằng đúng `U1:O`.
+[code]
+**Chạy tay** `U1 U1:O U2:O U1:R`: ô `U1:O` khớp; `U2:O` sai chủ; `U1:R` đã trả. Đếm được 1.
+
+**Hai cách lọc gần đúng**
+- `endsWith(":O")`: quên chủ, ca trên ra 2. Con số trông hợp lý nên rất khó nghi ngờ.
+- `startsWith("U1")` kèm kiểm `O`: qua được ca mẫu, nhưng `U1 U10:O` sẽ ra 1 trong khi U1 không có phiếu nào. So *cả ô* bằng `equals` thì `U10` không bao giờ lẫn với `U1`.
+
+Ở dự án thật, đừng kéo cả bảng về rồi lọc bằng Java. Để cơ sở dữ liệu làm: `count(*) ... where owner = ? and state = 'O'`. Vừa nhẹ, vừa không có lúc nào dữ liệu người khác nằm trong bộ nhớ của ứng dụng.
+
+[en]
+The starter prints `01` instead of `1`: somebody glued a stray `"0"` in front. Removing it fixes the display, but look at the filter too, since that is the part worth learning.
+
+Each pair reads `owner:state`. The first cell is the caller, so `skip(1)` keeps it out of the count. For `U1`, count the cells equal to exactly `U1:O`.
+[code]
+**Trace** `U1 U1:O U2:O U1:R`: `U1:O` matches; `U2:O` has the wrong owner; `U1:R` is returned. The count is 1.
+
+**Two filters that almost work**
+- `endsWith(":O")` forgets the owner and gives 2 above. The number looks plausible, so nobody questions it.
+- `startsWith("U1")` plus an `O` check passes the sample, but `U1 U10:O` gives 1 although U1 has nothing. Comparing the *whole cell* with `equals` never confuses `U10` with `U1`.
+
+In a real project do not load the table and filter in Java. Let the database do it: `count(*) ... where owner = ? and state = 'O'`. It is lighter, and other people's rows never enter your application's memory.
+
+=== 102-3
+[vi]
+Đặt mình vào người tò mò, thử lần lượt `/loans/1`, `/loans/2`, `/loans/3`... Nếu phiếu không có thì nhận 404, phiếu của người khác thì nhận 403, họ sẽ biết chính xác số nào đang tồn tại. Chính sách của quầy là giấu điều đó, nên hai trường hợp phải trông y hệt nhau: **404**.
+
+- **403**: đúng nghĩa "biết bạn là ai nhưng không cho". Nhiều API nội bộ dùng nó và không sai. Ở đây nó lộ rằng phiếu 9 có thật.
+- **401**: bảo người ta đăng nhập, mà họ đăng nhập rồi.
+- **200**: trao luôn phiếu của người khác.
+
+"Trông y hệt" gồm cả phần thân. Trả 404 kèm câu "phiếu này thuộc về U2" thì coi như chưa giấu gì. Cách đơn giản để không lỡ tay: tìm bằng cả mã lẫn chủ, không thấy thì trả 404. Khi đó code cũng không biết phiếu thiếu hay phiếu của người khác, nên không thể nói hớ.
+
+[en]
+Put yourself in the place of someone curious who tries `/loans/1`, `/loans/2`, `/loans/3` and so on. If a missing ticket gives 404 and a foreign one gives 403, they learn exactly which numbers exist. The desk's policy is to hide that, so the two cases must look identical: **404**.
+
+- **403** correctly means "I know you, but no". Many internal APIs use it and are not wrong. Here it reveals that ticket 9 is real.
+- **401** asks for a login the caller has already completed.
+- **200** hands over someone else's ticket.
+
+Looking identical includes the body. A 404 that says "this ticket belongs to U2" hides nothing. A simple way to stay safe is to search by ID and owner together and answer 404 when nothing is found. Then your own code cannot tell missing from foreign, so it cannot blurt it out.
+
+=== 102-4
+[vi]
+Huỷ cả nhóm chỉ hợp lệ khi *mọi* phiếu đều của người gọi. Một phiếu lạc vào là phải trả `NO`. Từ "mọi" trong đề dịch thẳng sang `allMatch`.
+
+Bản đầu viết `noneMatch`, tức "không ai trùng". Với `A A A` nó trả `NO`, còn mọi dòng đều có ít nhất ô đầu trùng với chính nó, nên bản này không bao giờ in `YES`.
+[code]
+**Chạy tay** `A A B`: ô 0 so với chính nó, đúng; ô 1 là `A`, đúng; ô 2 là `B`, sai, ra `NO`. Ô đầu tự so với mình luôn đúng nên không cần `skip(1)`; thêm vào cũng không sao.
+
+**Sửa nhầm đáng sợ nhất:** `anyMatch`, "có phiếu nào của tôi là được". `A A B` thành `YES`, và phiếu của B bị huỷ theo. Kiểu tương tự là chỉ kiểm phiếu đầu tiên rồi tin cả nhóm. Muốn bắt được, dữ liệu thử phải có phiếu lạ nằm ở *cuối*.
+
+Ngoài đời, API nhận danh sách mã là chỗ hay hở quyền: người viết nhớ kiểm ở API sửa một phiếu, rồi quên ở API sửa nhiều phiếu. Cũng nên quyết định trước: có một phiếu sai thì từ chối cả nhóm (như bài này), hay chỉ bỏ qua phiếu đó.
+
+[en]
+Cancelling a batch is valid only if *every* ticket belongs to the caller. One stray ticket means `NO`. The word "every" translates straight into `allMatch`.
+
+The starter says `noneMatch`, "nobody matches". The first cell always equals itself, so this version can never print `YES`, not even for `A A A`.
+[code]
+**Trace** `A A B`: cell 0 against itself, true; cell 1 is `A`, true; cell 2 is `B`, false, so `NO`. Because the first cell always matches itself, `skip(1)` is not needed; adding it does no harm.
+
+**The scariest wrong fix** is `anyMatch`, "one of them is mine, good enough". `A A B` becomes `YES` and B's ticket is cancelled along with the rest. Checking just the first ticket and trusting the others is the same mistake. To catch it, your test data needs the foreign ticket at the *end*.
+
+In practice, endpoints that take a list of IDs are where permission checks go missing: people remember the check when editing one record and forget it when editing many. Decide the policy up front too: does one bad ticket reject the whole batch, as here, or is it just skipped?
+
+=== 102-5
+[vi]
+Màn hình xem trước đã lọc đúng người, vậy lỗ hổng ở đâu? Ở câu ghi: `UPDATE loan WHERE id=?`. Câu này không biết gì về bước xem trước. Ai gửi thẳng yêu cầu lưu với mã phiếu của người khác thì nó cũng sửa. Phải để chính lệnh ghi mang điều kiện: thêm `AND owner=?`.
+
+- **Bỏ kiểm chủ**: hai bước khớp nhau thật, cùng hở như nhau.
+- **Đổi tên hàm**: người đọc dễ hiểu hơn, câu SQL vẫn vậy.
+- **Chỉ kiểm giao diện**: giấu nút bấm không ngăn được người gọi API trực tiếp bằng `curl`.
+
+Sau khi thêm điều kiện, đừng quên đọc *số dòng bị sửa*. Trường hợp đối chiếu cho `0 rows`: câu lệnh chạy êm, không lỗi gì, chỉ là chẳng sửa gì cả. Nếu bỏ qua con số đó và trả 200, người dùng tưởng đã lưu. 0 dòng thì nên trả 404.
+
+Viết điều kiện ngay trong câu lệnh còn tránh được khoảng hở giữa "kiểm" và "ghi", lúc phiếu có thể đổi chủ.
+
+[en]
+The preview already filters by the right person, so where is the hole? In the write: `UPDATE loan WHERE id=?`. It knows nothing about the preview. Anyone who sends the save request directly with another person's ticket ID gets their edit through. The write itself has to carry the condition: add `AND owner=?`.
+
+- **Remove ownership check** does make both steps match, equally open.
+- **Rename method** helps readers; the SQL is unchanged.
+- **Check UI only**: hiding a button does not stop someone calling the API with `curl`.
+
+After adding the condition, read the *number of rows changed*. The comparison case gives `0 rows`: the statement runs without complaint and simply edits nothing. Ignore that number, answer 200, and the user believes it was saved. Zero rows should become a 404.
+
+Putting the condition inside the statement also closes the gap between checking and writing, during which a ticket could change owner.

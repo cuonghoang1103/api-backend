@@ -1,0 +1,116 @@
+=== 105-1
+[vi]
+Lượt thứ tư đến trong khi hạn mức là ba. Yêu cầu này không sai định dạng, người gọi cũng không thiếu quyền. Nó chỉ đến *quá nhanh*. HTTP có mã riêng cho việc đó: **429 Too Many Requests**.
+
+- **403**: nói "bạn không được phép". Giao diện sẽ hiện "không có quyền" và người dùng đi xin quyền, trong khi chỉ cần chờ một phút.
+- **409**: xung đột với trạng thái hiện tại, như mượn một máy đã có người mượn.
+- **422**: hiểu được dữ liệu nhưng nội dung không hợp lệ. Gửi lại y nguyên sau một phút vẫn lỗi, còn ở đây thì sẽ được.
+
+Câu hỏi giúp phân biệt: "gửi lại đúng yêu cầu này sau ít phút có thành công không?". Có thì nghĩ tới 429 (hoặc 503 nếu máy chủ mệt). Kèm header `Retry-After: 20` để máy quầy biết chờ bao lâu, nếu không nó sẽ thử lại liên tục và làm tình hình tệ hơn.
+
+Chỗ cần giới hạn đầu tiên trong một dự án: đường đăng nhập, để không ai thử hàng nghìn mật khẩu.
+
+[en]
+The fourth call arrives when the quota is three. The request is well formed and the caller has permission. It is simply *too soon*. HTTP has a code for that: **429 Too Many Requests**.
+
+- **403** says "you are not allowed". The UI shows "no permission" and the user goes asking for rights when waiting a minute was enough.
+- **409** is a conflict with current state, like borrowing a device that is already out.
+- **422** means the data was understood but its content is invalid. Resend it unchanged in a minute and it fails again, whereas here it would succeed.
+
+A question that separates them: "would this exact request work in a few minutes?" If yes, think 429 (or 503 when the server itself is struggling). Add `Retry-After: 20` so the kiosk knows how long to wait; otherwise it retries nonstop and makes things worse.
+
+The first place to limit in any project is the login route, so nobody can try thousands of passwords.
+
+=== 105-2
+[vi]
+Tách dòng thành ba phần trước đã: `3` là hạn mức, `A` là người đang hỏi, phần còn lại `A B` là nhật ký các lượt đã gọi. Chỗ dễ nhầm là chữ `A` đầu tiên: nó *hỏi*, chưa phải một lượt đã dùng. Bản đầu dùng `skip(1)` nên đếm luôn chữ ấy, ai cũng bị trừ oan một lượt.
+[code]
+**Chạy tay** `3 A A B`: bỏ hai ô đầu, còn `A B`; có một `A`; `3 - 1 = 2`. Dòng `4 A B`: A chưa gọi lần nào, còn đủ 4.
+
+**Hai lỗi khác nên thử**
+- Quên lọc theo người: `3 A A B` ra 1. A mất lượt vì B gọi nhiều. Ngoài đời đó là một bộ đếm chung cho cả hệ thống, một máy nghịch là cả quầy bị chặn.
+- Quên `Math.max(0, ...)`: dòng `1 B B B` có hai lượt đã gọi trên hạn mức một, sẽ in -1. Không ai muốn thấy "còn âm một lượt" trên màn hình.
+
+**Đi làm** người ta không giữ cả danh sách mà giữ một con số cho mỗi người trong mỗi phút, ví dụ khoá `rate:A:09:15` trong Redis rồi tăng dần, đặt cho khoá tự hết hạn. Chạy nhiều máy chủ thì số đếm phải nằm ở kho chung như vậy, vì mỗi máy đếm riêng sẽ cho mỗi người gấp mấy lần hạn mức.
+
+[en]
+First split the line into three parts: `3` is the quota, `A` is who is asking, and the rest, `A B`, is the log of calls already made. The confusing bit is the first `A`: it *asks*, it is not a used call. The starter uses `skip(1)`, counts it anyway, and everyone loses one call unfairly.
+[code]
+**Trace** `3 A A B`: drop two cells, leaving `A B`; one `A`; `3 - 1 = 2`. For `4 A B`, A has made no calls and keeps all 4.
+
+**Two more mistakes to try**
+- Not filtering by person: `3 A A B` gives 1. A is charged for B's calls. In real life that is one counter for the whole system, where a single noisy client blocks the desk.
+- Leaving out `Math.max(0, ...)`: `1 B B B` has two calls against a quota of one and would print -1. Nobody wants to read "minus one calls left" on a screen.
+
+**On the job** you do not keep the whole list but one number per person per minute, for example a Redis key `rate:A:09:15` that you increment and let expire. With several servers the count has to live in such a shared store, because separate counters would give each person several times the quota.
+
+=== 105-3
+[vi]
+Quầy đổi mật khẩu dịch vụ mỗi tháng và không muốn sửa mã Java. Nghĩa là giá trị phải đến từ *bên ngoài*, vào lúc ứng dụng chạy, và chỉ ứng dụng được đọc: kho bí mật (secret store).
+
+- **Java constant**: đổi giá trị là phải sửa mã, dựng lại, triển khai lại. Giá trị cũ còn nằm trong file JAR của mọi bản trước.
+- **Git config file**: có vẻ tách khỏi mã, nhưng ai xem được kho Git đều đọc được. Xoá ở commit sau cũng không mất, vì lịch sử vẫn giữ.
+- **Client bundle**: mọi người mở trang đều tải về máy, coi như công khai.
+
+Trong Spring, mã chỉ nhắc tới *tên*: `@Value("${SERVICE_TOKEN}")`. Giá trị do môi trường cấp. Dự án nhỏ dùng biến môi trường là chấp nhận được, miễn đừng in chúng ra log.
+
+Lỡ commit một khoá thật thì việc đầu tiên là *thu hồi và cấp khoá mới*, rồi mới dọn lịch sử. Làm ngược lại là để khoá sống tiếp trong tay người đã kịp chép.
+
+[en]
+The desk rotates a service credential every month and does not want to edit Java. So the value must come from *outside*, at run time, readable only by the application: a secret store.
+
+- **Java constant**: a new value means editing, rebuilding and redeploying. The old one also stays inside every earlier JAR.
+- **Git config file** looks separate from the code, but everyone with repository access can read it. Deleting it in a later commit does not help, since history keeps it.
+- **Client bundle** is downloaded by everyone who opens the page, so it is public.
+
+In Spring the code mentions only a *name*: `@Value("${SERVICE_TOKEN}")`. The environment supplies the value. For a small project an environment variable is acceptable, as long as you never print it to a log.
+
+If you ever commit a real key, first *revoke it and issue a new one*, then clean the history. The other way round leaves the key alive in the hands of whoever copied it.
+
+=== 105-4
+[vi]
+Lúc nửa đêm có lỗi 500, người trực cần gì? Mã yêu cầu để lần ra đúng lượt gọi, và trạng thái để biết hỏng kiểu nào. Mã người mượn không giúp tìm nhanh hơn, mà lại nằm trong file log nhiều người đọc được.
+
+Bản đầu in nguyên dòng. Ta chọn ô 0 và ô 2, ngăn bằng dấu cách.
+[code]
+**Chạy tay** `R7 U1 500`: giữ `R7` và `500`, ra `R7 500`.
+
+**Lấy nhầm ô giữa** thì ra `R7 U1`: mất trạng thái mà vẫn lộ người. Lỗi này hai lần thiệt nhưng dòng log trông vẫn gọn gàng, nên đừng nghiệm thu bằng cảm giác.
+
+**Cách nghĩ dùng được lâu:** hãy hỏi "ghi những trường nào?", đừng hỏi "xoá những trường nào?". Mai kia dòng log có thêm số điện thoại ở cuối, cách chọn trường vẫn an toàn, còn cách xoá sẽ bỏ sót. Vì cùng lý do đó, tránh `log.info("nhận {}", request)`: câu này gọi `toString()` và record in ra *mọi* trường, có cả mật khẩu nếu đó là form đăng nhập.
+
+Cần điều tra theo người thì tra mã yêu cầu trong hệ thống có phân quyền, thay vì rải mã người dùng khắp file log.
+
+[en]
+A 500 at midnight: what does the person on call need? The request ID to find that exact call, and the status to know how it failed. The borrower ID does not make the search faster, and it sits in a log file many people can open.
+
+The starter prints the whole line. Take cells 0 and 2 with a space between them.
+[code]
+**Trace** `R7 U1 500`: keep `R7` and `500`, giving `R7 500`.
+
+**Grabbing the middle cell** prints `R7 U1`: the status is gone and the person is still exposed. You lose twice while the log line still looks tidy, so do not judge it by feel.
+
+**A habit that lasts:** ask "which fields do I write?" rather than "which do I remove?". If a phone number is appended to the line tomorrow, picking fields stays safe while removing them misses it. For the same reason avoid `log.info("received {}", request)`: it calls `toString()`, and a record prints *every* field, passwords included if it is a login form.
+
+When you need to investigate by person, look the request ID up in a system with access control instead of scattering user IDs through log files.
+
+=== 105-5
+[vi]
+Phản hồi lỗi có hai người đọc với hai nhu cầu. Người đứng quầy cần biết "không phải tại bạn" và có một mã để báo lại. Nhóm trực cần toàn bộ chi tiết. Đừng trả lời cả hai bằng một văn bản: khách nhận **Lỗi hệ thống R7**, còn chi tiết nằm trong log, cũng gắn R7.
+
+- **Tên bảng**, **SQL đầy đủ**: khách không sửa được gì, còn người tò mò biết thêm cấu trúc kho.
+- **Stack trace**: tiện lúc học vì thấy ngay trên trình duyệt. Trên hệ thống thật nó bày ra tên lớp, thư viện, có khi cả phiên bản.
+
+Mã R7 là phần không được bỏ. Trả mỗi câu "Đã có lỗi" thì an toàn nhưng vô dụng, vì nhóm trực không biết tìm dòng log nào giữa hàng nghìn dòng.
+
+Trong Spring: một `@RestControllerAdvice` bắt `Exception`, ghi log đầy đủ kèm mã, rồi trả thân ngắn với mã 500. Nhớ ghi log ở đó; quên thì lỗi biến mất không dấu vết.
+
+[en]
+An error response has two readers with different needs. The person at the desk needs to hear "it is not your fault" and get a code to report. The support team needs every detail. Do not serve both with one text: the client receives **System error R7**, and the details go to the log, tagged R7 as well.
+
+- **Table name** and **Full SQL**: the client can fix nothing with them, while someone curious learns your schema.
+- **Stack trace** is handy while studying because it shows up in the browser. In production it displays class names, libraries and sometimes versions.
+
+The R7 is the part you must keep. A bare "Something went wrong" is safe but useless, since support cannot tell which of a thousand log lines to open.
+
+In Spring, a `@RestControllerAdvice` catches `Exception`, logs it in full with the ID, and returns a short body with status 500. Remember the logging there; forget it and the error vanishes without a trace.

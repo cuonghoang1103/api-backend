@@ -1,0 +1,106 @@
+=== 104-1
+[vi]
+Origin (nguồn) là bộ ba *giao thức, tên máy, cổng*. Đường dẫn không tính. Trang đang mở ở `https://desk.test:8443/list`, bỏ `/list` đi còn `https://desk.test:8443`. Đó là chuỗi trình duyệt sẽ gửi trong header `Origin`, và cũng là chuỗi máy chủ phải duyệt.
+
+- `https://desk.test`: tên máy quen mắt nên dễ chọn. Nhưng không ghi cổng nghĩa là 443, khác 8443.
+- `http://desk.test:8443`: sai giao thức.
+- `https://desk.test:8443/list`: chép từ thanh địa chỉ, dư đường dẫn. So khớp là so nguyên chuỗi nên không bao giờ trúng.
+
+Một hiểu nhầm nên gỡ sớm: CORS không phải tường lửa của máy chủ. Khi chưa cấu hình gì, Spring vẫn chạy hàm và vẫn trả 200 (đã thử bằng MockMvc với một `Origin` lạ). Chính *trình duyệt* thấy thiếu `Access-Control-Allow-Origin` rồi không đưa phản hồi cho JavaScript. Vì thế gọi bằng `curl` thì được, mở trang thì hỏng.
+
+[en]
+An origin is a triple: *scheme, host, port*. The path is not part of it. The page is open at `https://desk.test:8443/list`; drop `/list` and you have `https://desk.test:8443`. That is the string the browser sends in the `Origin` header and the one the server must approve.
+
+- `https://desk.test` looks familiar and tempting. No port means 443, which is not 8443.
+- `http://desk.test:8443` has the wrong scheme.
+- `https://desk.test:8443/list` is copied from the address bar with the path still on. The comparison is on the whole string, so it never matches.
+
+Clear up one misunderstanding early: CORS is not a server firewall. With nothing configured, Spring still runs the handler and still answers 200 (tried in MockMvc with a foreign `Origin`). It is the *browser* that sees no `Access-Control-Allow-Origin` and withholds the response from JavaScript. That is why `curl` works while the page fails.
+
+=== 104-2
+[vi]
+Đề cho đúng hai nguồn được duyệt. Vậy câu hỏi là "chuỗi này có *là* một trong hai không?", tức so nguyên chuỗi. `Set.contains` làm đúng việc đó.
+
+Bản đầu gọi `isEmpty()`. Tập có sẵn hai phần tử nên câu này luôn sai và mọi nguồn đều bị `NO`, kể cả hai nguồn hợp lệ.
+[code]
+**Chạy tay** `https://desk.test:8443`: khác `https://desk.test` ở phần cổng, không có trong tập, `NO`. `http://lab.test` khác giao thức, cũng `NO`.
+
+**Vì sao không so phần đầu chuỗi?** Đồng nghiệp trong đề dùng `startsWith`, và cổng 8443 lọt qua. Tệ hơn, `https://desk.test.evil.example` cũng bắt đầu bằng `https://desk.test`, mà tên miền đó ai cũng đăng ký được. `contains` trên chuỗi hay một biểu thức chính quy thiếu dấu neo cuối đều dính cùng lỗi. Khi viết test cho đoạn này, luôn thêm một ca "tên gần giống".
+
+**Trong Spring** bạn không tự viết phép so. Khai `allowedOrigins("https://desk.test", "https://lab.test")`, khung sẽ so nguyên chuỗi giúp. Chỉ khi cần nhiều tên miền con mới dùng `allowedOriginPatterns`, và viết mẫu càng hẹp càng tốt.
+
+[en]
+The task names exactly two approved origins. So the question is "*is* this string one of the two?", a whole-string comparison, and `Set.contains` does just that.
+
+The starter calls `isEmpty()`. The set always holds two items, so the test is always false and every origin gets `NO`, the valid ones included.
+[code]
+**Trace** `https://desk.test:8443`: it differs from `https://desk.test` in the port, is not in the set, `NO`. `http://lab.test` differs in scheme, also `NO`.
+
+**Why not compare the beginning?** The colleague in the story used `startsWith`, and port 8443 slipped through. Worse, `https://desk.test.evil.example` also starts with `https://desk.test`, and anyone can register that domain. A string `contains`, or a regular expression without an end anchor, has the same hole. When you test such code, always add a "looks almost the same" case.
+
+**In Spring** you do not write the comparison. Declare `allowedOrigins("https://desk.test", "https://lab.test")` and the framework compares whole strings. Reach for `allowedOriginPatterns` only when you need many subdomains, and keep the pattern as narrow as you can.
+
+=== 104-3
+[vi]
+Trang muốn gửi `PATCH` sang nguồn khác. Đây là loại yêu cầu có thể sửa dữ liệu mà một form HTML thường không gửi được, nên trình duyệt không gửi liền. Nó hỏi trước bằng một yêu cầu **OPTIONS**, kèm dòng `Access-Control-Request-Method: PATCH`, nghĩa là "tôi định gọi PATCH, được không?". Yêu cầu hỏi trước này gọi là preflight.
+
+- **PATCH**: là phương thức *được hỏi đến*, chưa phải phương thức đang gửi.
+- **HEAD**: xin riêng phần header của một GET, không dùng để hỏi quyền.
+- **POST**: loại có thể gửi thẳng nếu kiểu nội dung thuộc nhóm đơn giản; nó không phải câu hỏi.
+
+Khi nào có preflight? Khi phương thức khác GET, HEAD, POST, hoặc có header tự đặt, hoặc `Content-Type: application/json`. Vì vậy hầu hết lời gọi ghi của một trang React đều có.
+
+Dấu hiệu nhận biết lúc gỡ lỗi: tab Network có một dòng OPTIONS đỏ, còn log trong hàm `PATCH` của bạn trống trơn. Khi đó sửa cấu hình CORS, đừng sửa hàm.
+
+[en]
+The page wants to send `PATCH` to another origin. That kind of request can change data and an ordinary HTML form cannot send it, so the browser does not fire it straight away. It asks first with an **OPTIONS** request carrying `Access-Control-Request-Method: PATCH`, meaning "I intend to call PATCH, may I?". This question is the preflight.
+
+- **PATCH** is the method being *asked about*, not the one being sent.
+- **HEAD** fetches only the headers of a GET; it asks no permission.
+- **POST** can go out directly when its content type is one of the simple ones; it is not a question.
+
+When is there a preflight? When the method is not GET, HEAD or POST, when you set a custom header, or when `Content-Type` is `application/json`. So almost every write from a React page has one.
+
+The sign while debugging: a red OPTIONS row in the Network tab, and not a single log line from your `PATCH` handler. Fix the CORS configuration, not the handler.
+
+=== 104-4
+[vi]
+Máy chủ có gửi header `Trace`, trình duyệt có nhận, nhưng JavaScript đọc ra `null`. Lý do: với lời gọi khác nguồn, trình duyệt chỉ cho đọc sẵn vài header cơ bản. Header tự đặt phải được máy chủ công khai qua `Access-Control-Expose-Headers`. Bài này mô phỏng đúng bước kiểm đó.
+
+Ô đầu là tên cần đọc, các ô sau là danh sách công khai. Bản đầu dùng `skip(0)`, tức tìm cả trong ô đầu. Tên nào cũng bằng chính nó, nên nó in `READ` cho mọi dòng.
+[code]
+**Chạy tay** `Id trace`: bỏ ô đầu, còn `trace`; khác `Id`, ra `HIDE`. `X a B x`: tìm thấy `x` ở cuối, ra `READ`.
+
+**Lỗi thứ hai hay mắc:** so bằng `equals`. `Trace trace` thành `HIDE`, trong khi tên header HTTP không phân biệt hoa thường. Phải là `equalsIgnoreCase`. Giá trị của header thì khác, đừng áp luật này cho giá trị.
+
+**Đi làm:** bạn mở tab Network thấy `X-Trace` rõ ràng mà `res.headers.get("X-Trace")` vẫn là `null`. Đừng sửa JavaScript. Thêm `exposedHeaders("X-Trace")` vào cấu hình CORS của Spring.
+
+[en]
+The server sends a `Trace` header, the browser receives it, yet JavaScript reads `null`. For cross-origin calls the browser lets scripts read only a few basic headers. Custom ones must be announced by the server in `Access-Control-Expose-Headers`. This exercise models that check.
+
+The first cell is the name wanted, the rest is the announced list. The starter uses `skip(0)`, so it also searches the first cell. Every name equals itself, hence `READ` for every line.
+[code]
+**Trace** `Id trace`: drop the first cell, leaving `trace`; it is not `Id`, so `HIDE`. `X a B x`: the final `x` matches, `READ`.
+
+**The second usual slip** is `equals`. `Trace trace` becomes `HIDE`, although HTTP header names ignore case. Use `equalsIgnoreCase`. Header *values* are another matter; do not apply this rule to them.
+
+**On the job** you see `X-Trace` plainly in the Network tab while `res.headers.get("X-Trace")` stays `null`. Leave the JavaScript alone and add `exposedHeaders("X-Trace")` to Spring's CORS configuration.
+
+=== 104-5
+[vi]
+`credentials: include` nghĩa là trang xin gửi kèm cookie. Trình duyệt chỉ cho đọc phản hồi khi máy chủ trả lời rõ *hai* điều: tin đúng nguồn nào, và có chấp nhận cookie không. Cặp đúng: `https://desk.test` và `true`.
+
+- `* + true`: "nguồn nào cũng tin, kèm cả cookie". Quá nguy hiểm nên tiêu chuẩn cấm. Spring cũng ném lỗi ngay nếu bạn cấu hình như vậy.
+- `https://desk.test + false`: đúng nguồn nhưng không đồng ý cookie.
+- `* + false`: hợp với API công khai không cần đăng nhập.
+
+**Đừng lẫn với CSRF.** CORS quyết định trang lạ có *đọc* được phản hồi không. CSRF là trang lạ khiến trình duyệt của bạn *gửi* một yêu cầu có tác dụng. Nó làm được vì cookie được trình duyệt tự đính kèm. Do đó đăng nhập bằng cookie thì cần chống CSRF (token CSRF, `SameSite`). Nếu JWT do JavaScript tự gắn vào header `Authorization`, trang lạ không có gì được đính kèm hộ, nên kiểu tấn công này không áp dụng. Cất JWT *trong cookie* thì lại cần chống như thường.
+
+[en]
+`credentials: include` means the page asks to send cookies. The browser releases the response only if the server states *two* things plainly: which origin it trusts, and that cookies are accepted. The right pair is `https://desk.test` and `true`.
+
+- `* + true` says "trust anyone, cookies included". That is so risky the standard forbids it, and Spring throws an error if you configure it.
+- `https://desk.test + false` has the right origin but refuses cookies.
+- `* + false` suits a public API with no login.
+
+**Do not mix this up with CSRF.** CORS decides whether a foreign page may *read* a response. CSRF is a foreign page making your browser *send* a request that has an effect. It works because the browser attaches cookies by itself. So cookie logins need CSRF protection (a CSRF token, `SameSite`). If your JavaScript puts a JWT into the `Authorization` header, nothing is attached on a foreign page's behalf and this attack does not apply. Store that JWT *in a cookie* and you need the protection again.

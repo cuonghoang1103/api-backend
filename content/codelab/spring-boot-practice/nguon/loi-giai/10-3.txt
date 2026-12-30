@@ -1,0 +1,114 @@
+=== 103-1
+[vi]
+Tên bộ dây là `Kit A's`. Khi ghép vào câu SQL bằng dấu cộng, cơ sở dữ liệu nhận được `label = 'Kit A's'`. Dấu nháy trong tên đóng chuỗi quá sớm, chữ `s'` thừa ra và câu lệnh hỏng. Chạy thử trên H2: ghép chuỗi thì ném `BadSqlGrammarException`, còn truyền riêng qua dấu `?` thì tìm thấy đúng dòng.
+
+Lỗi hiển thị chỉ là phần nổi. Nếu một dấu nháy vô tình làm *đổi cú pháp*, thì một chuỗi cố ý cũng làm được. Đó là SQL injection. Truyền label riêng nghĩa là câu lệnh giữ nguyên, tên đi theo như một giá trị và không bao giờ được đọc như SQL.
+
+- **Ghép label vào SQL**: chính là cách đang hỏng.
+- **Cắt tên**: tên ngắn vẫn có thể chứa dấu nháy.
+- **Bỏ dấu nháy**: hết lỗi cú pháp nhưng tìm `Kit As`, tức sai tên.
+
+Dạng cần nhớ: `db.queryForList("SELECT id FROM gear WHERE label = ?", Integer.class, label)`. Với JPQL cũng vậy, dùng `:label` thay vì nối chuỗi.
+
+[en]
+The cable set is called `Kit A's`. Glue it into the SQL with a plus sign and the database receives `label = 'Kit A's'`. The apostrophe closes the string too early, a stray `s'` is left over, and the statement breaks. We tried it on H2: concatenation throws `BadSqlGrammarException`, while passing the value through `?` finds the right row.
+
+The visible error is only the tip. If an accidental apostrophe can *change the syntax*, a deliberate string can too. That is SQL injection. Binding the label separately keeps the statement fixed; the name travels as a value and is never read as SQL.
+
+- **Append label to SQL** is what is failing now.
+- **Truncate name**: a short name can still hold an apostrophe.
+- **Remove apostrophes** ends the syntax error but searches for `Kit As`, the wrong name.
+
+The shape to remember is `db.queryForList("SELECT id FROM gear WHERE label = ?", Integer.class, label)`. JPQL is the same: use `:label`, not string concatenation.
+
+=== 103-2
+[vi]
+Mỗi dấu `?` là một chỗ trống phải điền. Đếm đúng số chỗ trống thì mới biết cần truyền mấy giá trị. Bản đầu đếm đúng rồi lại cộng thêm 1, nên `id = ?` báo 2 và câu không có chỗ trống nào báo 1.
+[code]
+**Chạy tay** `id = ? AND owner = ?`: cắt theo dấu cách được 7 từ, trong đó hai từ bằng đúng `?`. Kết quả 2. Dòng `true` không có từ nào khớp, `count()` trả 0, không cần nhánh riêng.
+
+**Viết ngược điều kiện** thành `!x.equals("?")` là đếm phần còn lại: 7 trừ 2 ra 5. Nếu bạn thấy con số to bất thường, hãy in danh sách từ đã lọc ra xem mình đang giữ phía nào.
+
+Vì sao đề dặn "không có chuỗi trích dẫn"? Trong SQL thật, câu `label = 'sao?'` có dấu hỏi nằm *trong* chuỗi, nó không phải chỗ trống. Cách đếm này chịu thua, phải nhờ driver phân tích câu lệnh.
+
+**Đi làm:** truyền thiếu hay thừa giá trị là lỗi hay gặp khi bộ lọc được ghép từng phần. Giữ một danh sách `args`, và cứ thêm một điều kiện có `?` thì thêm ngay một giá trị vào danh sách ở dòng kế bên. Làm vậy thì không cần đếm nữa.
+
+[en]
+Each `?` is a blank to fill. Count the blanks and you know how many values to pass. The starter counts correctly and then adds 1, so `id = ?` reports 2 and a statement with no blanks reports 1.
+[code]
+**Trace** `id = ? AND owner = ?`: splitting on spaces gives 7 words, two of which are exactly `?`. The result is 2. For `true` nothing matches and `count()` returns 0, with no special branch.
+
+**Writing the condition backwards**, `!x.equals("?")`, counts everything else: 7 minus 2 is 5. When a number looks oddly large, print the filtered words to see which side you kept.
+
+Why does the task say "no quoted strings"? In real SQL, `label = 'why?'` has a question mark *inside* a string, and that is not a blank. This counting trick cannot tell, so you would let the driver parse the statement.
+
+**On the job**, passing too few or too many values is a common slip when a filter is assembled piece by piece. Keep an `args` list, and whenever you add a condition containing `?`, add its value on the very next line. Then nobody has to count.
+
+=== 103-3
+[vi]
+Dấu `?` chỉ nhận **giá trị**. Truyền `"due_at"` vào `ORDER BY ?`, cơ sở dữ liệu hiểu là "sắp theo dòng chữ due_at", mà dòng chữ ấy giống nhau ở mọi hàng nên chẳng có gì để sắp. Chạy thử trên PostgreSQL 14, thứ tự không đổi và không báo lỗi, đúng như người trực mô tả. H2 thì từ chối luôn câu này.
+
+Tên cột là một phần của câu lệnh, nên phải do *mã của bạn* viết ra. Người dùng chỉ gửi khoá, bạn tra bảng cố định: `due` thành `due_at`, `title` thành `label`.
+
+- **Bind chuỗi**: cách đang im lặng không chạy.
+- **Ghép nguyên văn**: có sắp thật, và mở luôn cửa cho người ngoài viết SQL.
+- **Bỏ ORDER BY**: an toàn nhưng mất tính năng, thứ tự trả về cũng không được bảo đảm.
+
+Với `JpaRepository`, bảng tra này nằm ngay trước chỗ tạo `Sort.by(...)`. Khoá lạ thì trả 400 thay vì âm thầm bỏ qua.
+
+[en]
+A `?` accepts **values** only. Pass `"due_at"` to `ORDER BY ?` and the database sorts by the text "due_at", which is the same on every row, so there is nothing to sort. On PostgreSQL 14 the order stayed put with no error, just as the staff reported. H2 refuses the statement outright.
+
+A column name is part of the statement, so *your code* must write it. The user sends a key and you look it up in a fixed table: `due` becomes `due_at`, `title` becomes `label`.
+
+- **Bind string** is the version that silently does nothing.
+- **Append raw input** really sorts, and also lets strangers write SQL.
+- **Remove ORDER BY** is safe but drops the feature, and row order is then not guaranteed at all.
+
+With `JpaRepository` the lookup sits right before you build `Sort.by(...)`. Answer an unknown key with 400 instead of quietly ignoring it.
+
+=== 103-4
+[vi]
+Câu SQL của đồng nghiệp viết trạng thái trước, chủ sau, đại loại `WHERE state = ? AND owner = ?`. Tham số theo vị trí không biết tên, nó chỉ đếm: giá trị thứ nhất vào dấu hỏi thứ nhất. Form thì đưa chủ trước. Muốn khớp, bạn phải đảo lại.
+[code]
+**Chạy tay** `U1 OPEN`: `p[0]` là `U1`, `p[1]` là `OPEN`; in `OPEN,U1`.
+
+Bản đầu lấy `p[0]` ở cả hai chỗ nên ra `U1,U1`. Lấy `p[1]` hai lần thì ra `OPEN,OPEN`. Cả hai đều là lỗi chép dòng rồi quên đổi chỉ số, nên khi sửa một vế hãy đọc luôn vế kia.
+
+**Vì sao lỗi này khó chịu ngoài đời?** Hai giá trị cùng là chuỗi, đảo nhầm thì câu lệnh vẫn hợp lệ: đi tìm chủ tên `OPEN` có trạng thái `U1`. Không ngoại lệ, chỉ có danh sách rỗng. Thấy truy vấn "đúng mà không ra gì", hãy in giá trị theo từng vị trí trước khi nghi dữ liệu.
+
+**Cách tránh:** dùng tham số có tên, ví dụ `:state` và `:owner`, qua `NamedParameterJdbcTemplate` hoặc `@Param` trong Spring Data. Khi đó thứ tự hết quan trọng, đổi lại tên phải viết đúng ở cả hai nơi.
+
+[en]
+The colleague's SQL puts state before owner, something like `WHERE state = ? AND owner = ?`. Positional parameters know no names, they only count: the first value goes into the first question mark. The form supplies the owner first, so you have to swap them.
+[code]
+**Trace** `U1 OPEN`: `p[0]` is `U1`, `p[1]` is `OPEN`; print `OPEN,U1`.
+
+The starter uses `p[0]` in both places and prints `U1,U1`. Using `p[1]` twice prints `OPEN,OPEN`. Both are copy-the-line-and-forget-the-index slips, so when you fix one half, read the other half too.
+
+**Why is this nasty in real life?** Both values are strings, so a wrong swap is still a valid statement: it looks for an owner named `OPEN` with state `U1`. No exception, just an empty list. When a query is "correct but finds nothing", print the values by position before blaming the data.
+
+**Avoiding it:** use named parameters such as `:state` and `:owner`, through `NamedParameterJdbcTemplate` or `@Param` in Spring Data. Order stops mattering; in exchange the names must match in both places.
+
+=== 103-5
+[vi]
+Bỏ trống ô trạng thái có nghĩa "trạng thái nào cũng được". Nhưng câu lệnh vẫn còn `AND state=?`, và giá trị gửi vào là NULL. Trong SQL, NULL nghĩa là "không biết". Hỏi "OPEN có bằng cái-không-biết không?" thì câu trả lời cũng là "không biết", và `WHERE` chỉ giữ dòng nào *đúng*. Kết quả: rỗng, kể cả khi người đó có phiếu (đã thử trên cả H2 lẫn PostgreSQL).
+
+Vậy khi không có state thì đừng viết điều kiện đó nữa, còn `owner=?` giữ nguyên.
+
+- **Đặt state=NULL**: chính là tình trạng hiện tại.
+- **Bỏ WHERE**: danh sách hết trống, vì giờ hiện phiếu của tất cả mọi người.
+- **Đổi owner**: xem phiếu người khác không trả lời được câu hỏi nào.
+
+Phương án "bỏ WHERE" là lỗi có thật khi người ta ghép bộ lọc động: gom mọi điều kiện vào một chỗ, rồi lúc trống thì bỏ cả cụm. Mẹo: để điều kiện quyền (`owner`) viết cứng trong câu gốc, chỉ phần tuỳ chọn mới được thêm bớt.
+
+[en]
+Leaving the state box empty means "any state". But the statement still contains `AND state=?`, and the value sent is NULL. In SQL, NULL means "unknown". Ask "does OPEN equal unknown?" and the answer is again unknown, and `WHERE` keeps only rows that are *true*. The result is empty even if the person has tickets (checked on both H2 and PostgreSQL).
+
+So when there is no state, leave that condition out and keep `owner=?`.
+
+- **Bind NULL** is the current situation.
+- **Remove WHERE** does fill the list, with everybody's tickets.
+- **Change owner**: reading someone else's list answers nobody's question.
+
+"Remove WHERE" is a real bug in dynamic filters: all conditions are collected in one place, and when it is empty the whole clause disappears. Keep the permission condition (`owner`) hard-coded in the base statement and let only the optional part come and go.

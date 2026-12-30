@@ -8,7 +8,7 @@ export function quiz(title,context,examples,questions,steps) {
     roles:{'answers.md':'Choose in the answer panel.~Bạn chọn đáp án trong bảng trả lời.'}};
   const ex = build('g',title,files,context,
     ['Run each snippet separately and select one result per question.~Bạn chạy riêng từng đoạn mã rồi chọn kết quả cho mỗi câu.'],
-    examples,'The snippets use plain JavaScript to isolate one rule.~Hai đoạn JavaScript mô phỏng riêng quy tắc đang học.',steps,[],{quiz:true,lead:'The first snippet shows the operation under review.~Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.'});
+    examples,'Both snippets are plain JavaScript, each shrinking one rule from the lesson. You do not need React to run them.~Hai đoạn mã là JavaScript thường, mỗi đoạn thu nhỏ một quy tắc của bài. Bạn không cần React để chạy chúng.',steps,[],{quiz:true,lead:'The first snippet shows the operation under review.~Đoạn mã đầu cho thấy thao tác mà người duyệt đang xem xét.'});
   const original = ex.giaiThich;
   addQuestions(ex,questions.map(([code,ask,answers,why],i)=>question(code,ask,answers,why,'q'+(i+1))));
   ex.giaiThich = both(l=>steps.includes(questions[1][3])?original[l]:original[l].replace('</ol>','<li>'+p(questions[1][3],l)+'</li></ol>'));
@@ -16,7 +16,7 @@ export function quiz(title,context,examples,questions,steps) {
   return ex;
 }
 export function exercise(kind,title,code,patch,story,requirements,examples,steps,checks,extra={}) {
-  const limit = extra.limit ?? 'Keep the sample data and the existing control labels. The checks use the visible text and accessible names.~Bạn giữ dữ liệu mẫu và nhãn của các nút. Máy chấm tìm phần tử qua chữ hiển thị và tên trợ năng.';
+  const limit = extra.limit ?? 'Do not change the sample data or the text on buttons and fields. The checks find each element by its visible text or accessible name, the name a screen reader reads out.~Đừng đổi dữ liệu mẫu và chữ trên nút hay ô nhập. Máy chấm tìm từng phần tử theo chữ hiển thị hoặc tên trợ năng, tức tên mà trình đọc màn hình đọc lên.';
   return task(kind,title,code,patch,story,requirements,examples,limit,steps,checks,{intro:kind==='a',...extra});
 }
 export function project(title,code,patch,story,requirements,examples,steps,checks,files,extra={}) {

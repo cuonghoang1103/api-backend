@@ -8,7 +8,7 @@ export default create('14-2-api-that','5 6 22','H',[
 "'Đơn '+attempt.id",
 "'Đơn '+attempt.number",
 "'Đơn '+attempt.id+attempt.number",
-"Show the same order key Đơn A for both attempts.~Hiện cùng mã “Đơn A” cho cả hai lượt.",
+"The line must read Đơn A on the first attempt and still read Đơn A after the retry.~Dòng chữ phải ghi “Đơn A” ở lượt đầu và vẫn ghi “Đơn A” sau khi thử lại.",
 "The idempotency key identifies one logical operation. The server can use it to recognize a repeated request.~Khóa chống lặp xác định một thao tác. Máy chủ có thể dùng nó để nhận ra yêu cầu gửi lại.",
 "A key based on the attempt changes precisely when the service needs to recognize the duplicate.~Khóa theo số lượt đổi đúng lúc dịch vụ cần nhận ra yêu cầu trùng.",
 "Generate a new key for a genuinely new order, even if its contents match.~Bạn tạo khóa mới cho đơn mới thật sự dù nội dung trùng.",

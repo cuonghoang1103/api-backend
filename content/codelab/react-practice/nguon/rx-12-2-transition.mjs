@@ -8,7 +8,7 @@ export default create('12-2-transition','4 6 21','M',[
 "shown==='Cam'?'Mới':'Đang cập nhật'",
 "'Mới'",
 "'Đang cập nhật'",
-"Show Đang cập nhật until the results match Cam.~Hiện “Đang cập nhật” đến khi kết quả khớp “Cam”.",
+"The Kết quả box stands for the term the shown results belong to, Ca at first. Show Đang cập nhật while it is not exactly Cam, then show Mới.~Ô “Kết quả” đóng vai từ khoá mà danh sách đang hiện theo, lúc đầu là Ca. Khi ô chưa đúng “Cam”, hiện “Đang cập nhật”. Khi đã đúng, hiện “Mới”.",
 "This preview fixes the input at Cam. The local exercise compares a live input with its deferred value.~Bản xem trước cố định đầu vào là Cam. Bài trên máy so ô nhập hiện tại với giá trị được hoãn.",
 "A constant status fails either the pending or the settled case.~Trạng thái cố định trượt lúc chờ hoặc lúc đã cập nhật.",
 "Use an explicit pending indicator when the user starts a transition with a button.~Bạn dùng chỉ báo chờ riêng khi khách bấm nút khởi động transition.",

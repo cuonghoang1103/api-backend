@@ -8,7 +8,7 @@ export default create('9-3-hook','5 6 17','M',[
 "Math.min(requested,5)",
 "requested",
 "5",
-"Display at most five seats from the requested count.~Hiện tối đa năm chỗ từ số chỗ yêu cầu.",
+"Show the accepted number of seats: the number entered, but never more than 5.~Hiện số chỗ được nhận: bằng số đã nhập, nhưng không quá 5.",
 "The smaller value is the accepted count. The hook can then use this rule without depending on a screen.~Số nhỏ hơn là số được nhận. Hook có thể dùng quy tắc này độc lập với màn hình.",
 "Always showing five fails when only two seats are requested.~Luôn hiện năm sẽ trượt khi khách chỉ yêu cầu hai chỗ.",
 "For a variable limit pass capacity as a hook argument and test it separately.~Khi giới hạn thay đổi, bạn truyền sức chứa vào hook và kiểm riêng.",

@@ -151,7 +151,9 @@ export function organize(ex,slug) {
     const desc = Object.keys(ex.khoiDau).map(name=>{
       const what = name===app ? (vi?'Điểm vào của trang.':'Page entry point.') :
         name.endsWith('.js') ? (vi?'Nội dung hướng dẫn của ca trực.':'Shift instructions.') :
-        (vi?'Phần giao diện hoặc dữ liệu của ':'UI or data for ')+name.split('/').at(-1).split('.')[0]+'.';
+        (name.includes('components')
+          ? (vi?'Component ':'The ')+name.split('/').at(-1).split('.')[0]+(vi?', một phần của giao diện.':' component, part of the screen.')
+          : (vi?'Dữ liệu hoặc hàm mà màn hình dùng.':'Data or functions the screen uses.'));
       return '<p><code>'+name+'</code> '+what+'</p>';
     }).join('\n');
     ex.moTa[lang] = ex.moTa[lang].replace(/<p><code>src\/App.jsx<\/code>.*?<\/p>/,desc);

@@ -8,7 +8,7 @@ export default create('14-4-phong-van','5 6 21','M',[
 "saved?'Đóng':'Thử lại'",
 "'Đóng'",
 "'Thử lại'",
-"Offer a retry on failure and close only after success.~Cho thử lại khi lỗi và chỉ đóng sau khi thành công.",
+"While the draft is not saved the line reads Thử lại. Xác nhận stands for a successful save, and only then the line reads Đóng.~Khi chưa lưu được, dòng chữ ghi “Thử lại”. Nút “Xác nhận” giả làm lần lưu thành công, sau đó dòng chữ mới ghi “Đóng”.",
 "A recovery action should reflect whether the server confirmed the write. An unsuccessful write leaves the draft useful.~Thao tác khôi phục cần theo xác nhận của máy chủ. Ghi lỗi thì nháp vẫn hữu ích.",
 "A permanent retry action fails the confirmed case.~Nút thử lại cố định trượt ca đã xác nhận.",
 "Offer an explicit discard action if the user needs to abandon the draft.~Bạn thêm thao tác bỏ nháp rõ ràng nếu khách cần bỏ bản nháp.",

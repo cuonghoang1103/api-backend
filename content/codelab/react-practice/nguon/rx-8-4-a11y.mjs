@@ -8,7 +8,7 @@ export default create('8-4-a11y','4 7 19','M',[
 "muted ? 'Bật tiếng' : 'Tắt tiếng'",
 "'Tắt tiếng'",
 "muted ? 'Tắt tiếng' : 'Bật tiếng'",
-"Name the next action, first Tắt tiếng and then Bật tiếng.~Ghi hành động tiếp theo, đầu tiên là “Tắt tiếng” rồi “Bật tiếng”.",
+"The line of text names the next action: Tắt tiếng at first, Bật tiếng after the button is clicked. The button keeps its name.~Dòng chữ ghi hành động tiếp theo: lúc đầu là “Tắt tiếng”, sau khi bấm nút là “Bật tiếng”. Tên nút giữ nguyên.",
 "The action is the opposite of the current sound state. Ask what the next activation should do before choosing the label.~Hành động ngược với trạng thái âm thanh hiện tại. Bạn hỏi lần bấm sau cần làm gì trước khi chọn nhãn.",
 "Reversing the labels fails at the first check. Keeping a fixed label fails after the toggle.~Đảo nhãn trượt ca đầu. Giữ nhãn cố định trượt sau khi đổi.",
 "Use a fixed name and aria-pressed for a toggle whose name stays the same.~Bạn dùng tên cố định và aria-pressed cho nút bật tắt có tên không đổi.",

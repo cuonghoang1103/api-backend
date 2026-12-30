@@ -8,7 +8,7 @@ export default create('13-3-danh-sach-dai','4 6 19','M',[
 "Math.floor(offset/20)",
 "0",
 "Math.ceil(offset/20)",
-"Return the zero-based index for a row height of twenty.~Trả chỉ số từ 0 với chiều cao dòng là 20.",
+"Rows are 20 pixels tall and numbered from 0. Show the number of the row at the top of the view, even if only part of it is visible.~Mỗi dòng cao 20 pixel, dòng đầu tiên đánh số 0. Hiện số của dòng đang nằm trên cùng khung nhìn, kể cả khi nó chỉ còn lộ một phần.",
 "A partial row still occupies the top of the viewport. Dividing by height tells you how many complete rows have passed.~Dòng hiện một phần vẫn nằm trên đầu khung. Chia cho chiều cao cho biết bao nhiêu dòng đã qua hẳn.",
 "Rounding up skips the row that contains pixel 65.~Làm tròn lên bỏ qua dòng chứa pixel 65.",
 "Use measured positions if rows can have different heights.~Bạn dùng vị trí đo được nếu các dòng có chiều cao khác nhau.",

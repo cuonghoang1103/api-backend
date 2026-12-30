@@ -8,7 +8,7 @@ export default create('11-3-strict-mode-ref','5 6 20','M',[
 "2-removed",
 "2",
 "removed",
-"Show the number left after cleanup from two setups.~Hiện số còn lại sau khi dọn từ hai lượt đăng ký.",
+"There are two subscriptions at first and Dọn removes one. Show how many are still active.~Lúc đầu có 2 lượt đăng ký, nút “Dọn” gỡ một lượt. Hiện số lượt còn đang hoạt động.",
 "A cleanup removes a listener added earlier. The useful measurement is the number still attached when the page is ready.~Hàm dọn gỡ bộ lắng nghe đã thêm. Số cần đo là số còn gắn khi trang sẵn sàng.",
 "Counting setups alone fails when the first listener has been removed.~Chỉ đếm lượt đăng ký sẽ trượt khi bộ đầu đã gỡ.",
 "Use a Set of live callbacks to detect duplicate subscriptions in a fixture.~Bạn dùng Set chứa callback còn hoạt động để phát hiện đăng ký trùng trong dữ liệu thử.",

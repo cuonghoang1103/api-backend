@@ -28,6 +28,7 @@ const role = path=>path==='check.mjs'?'Runs the normal and deliberately faulty v
   path==='package.json'?'Pins dependencies and defines the test command.~Ghim phiên bản thư viện và khai lệnh kiểm.':
   path===app?'Connects the screen to its inputs.~Nối màn hình với dữ liệu đầu vào.':
   path.includes('components')?'Renders the controls and messages.~Hiện nút bấm và thông báo.':
+  path==='index.html'?'The HTML page that loads the app.~Trang HTML nạp mã của ứng dụng.':
   'Supplies the rules or test data used by the screen.~Cung cấp quy tắc hoặc dữ liệu thử cho màn hình.';
 export function lab({title,kind='b',story,goals,example,steps,lead,src,test,files={},change,changes=[],deps,scripts,extra,roles={},limit=local}) {
   const suite='src/App.test.jsx';
@@ -114,7 +115,7 @@ function warm([title,story,variable,values,expr,initial,bad,goal,first,reason,tr
   const example=[field
     ? `The user enters ${b} in ${name}.~Người dùng nhập ${b} vào ô “${name}”.`
     : `The user clicks ${name} once.~Người dùng bấm “${name}” một lần.`,
-    `The paragraph changes from ${x} to ${y}.~Dòng chữ đổi từ ${x} sang ${y}.`];
+    x===y ? `The paragraph still reads ${x}.~Dòng chữ vẫn là ${x}.` : `The paragraph changes from ${x} to ${y}.~Dòng chữ đổi từ ${x} sang ${y}.`];
   const trace=field
     ? `Start with ${variable} set to ${JSON.stringify(a)}. The first calculation gives ${x}. When the user edits ${name}, onChange reads the new text${isNumber?' and converts it to a number':''}.~Ban đầu ${variable} bằng ${JSON.stringify(a)} nên phép tính đầu cho ${x}. Khi người dùng sửa ô “${name}”, onChange đọc chữ mới${isNumber?' rồi đổi sang số':''}.`
     : `On the first render ${variable} is ${JSON.stringify(a)}. JavaScript evaluates the expression and React puts ${x} in the paragraph. Clicking ${name} asks React to store ${JSON.stringify(b)}.~Lần render đầu, ${variable} bằng ${JSON.stringify(a)}. JavaScript tính biểu thức rồi React đưa ${x} vào đoạn văn. Khi người dùng bấm “${name}”, hàm xử lý yêu cầu React lưu ${JSON.stringify(b)}.`;

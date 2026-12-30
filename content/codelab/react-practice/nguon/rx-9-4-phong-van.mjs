@@ -8,7 +8,7 @@ export default create('9-4-phong-van','4 6 17','M',[
 "covered + '/2'",
 "'2/2'",
 "covered + '/1'",
-"Show how many of two branches ran.~Hiện đã chạy bao nhiêu trong hai nhánh.",
+"Show tested branches out of the two branches, written like 1/2.~Hiện số nhánh đã kiểm trên tổng hai nhánh, viết dạng “1/2”.",
 "The condition can be true or false. Both outcomes matter even when the expression fits on one line.~Điều kiện có thể đúng hoặc sai. Cả hai kết quả đều quan trọng dù biểu thức chỉ nằm trên một dòng.",
 "A fixed total hides the missing outcome in the first sample.~Tổng cố định che mất trường hợp thiếu trong mẫu đầu.",
 "Use a coverage report to locate an untested path, then choose an assertion for its visible effect.~Bạn dùng báo cáo độ phủ để tìm nhánh chưa thử rồi chọn điều kiện kiểm tác động nhìn thấy.",

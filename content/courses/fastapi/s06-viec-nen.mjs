@@ -24,7 +24,7 @@ def received() -> list[str]:
 `;
 
 const B1 = bai({
-  so: '6.1', slug: 'fa-6-1-background-tasks', ten: ['FastAPI’s BackgroundTasks', 'BackgroundTasks có sẵn trong FastAPI'],
+  so: '6.1', slug: 'fa-6-1-background-tasks', ten: ['BackgroundTasks built into FastAPI', 'BackgroundTasks có sẵn của FastAPI'],
   h2: ['Answer first, post the letter afterwards', 'Trả lời trước, gửi thư sau'],
   moTa: 'Một lá thư mất một giây thì đừng bắt tài xế đứng chờ: đo trước và sau khi dùng BackgroundTasks; nhìn thứ tự thật của route, việc nền và phần đóng của dependency; một việc hỏng thì các việc sau biến mất mà người gọi vẫn nhận 200; và tám mươi lá thư chiếm hết luồng khiến cả máy chủ đứng im.',
   lead: ['A driver hands over a parcel and presses “delivered”. We save that and send the shop a mail. The mail server takes a second. Should the driver stand in the rain for that second? The letter has nothing to do with them. So: answer first, then go to the post office. FastAPI has something built in for this, and it is good, as long as you know exactly what it does **not** promise.', 'Tài xế giao xong đơn, bấm “đã giao”. Ta lưu lại rồi gửi cho tiệm một lá thư. Máy chủ thư mất một giây. Tài xế có phải đứng dưới mưa chờ một giây đó không? Lá thư chẳng liên quan gì tới họ. Vậy: trả lời trước, rồi mới ra bưu điện. FastAPI có sẵn thứ cho việc này, và nó tốt, miễn là bạn biết rõ nó **không** hứa điều gì.'],
@@ -288,7 +288,7 @@ class Job(Base):
 `.replace('DateTime, func, create_engine', 'DateTime, create_engine, func');
 
 const B2 = bai({
-  so: '6.2', slug: 'fa-6-2-khi-can-queue', ten: ['When you need a real queue', 'Khi nào phải dùng hàng đợi thật'],
+  so: '6.2', slug: 'fa-6-2-khi-can-queue', ten: ['When you need a real queue', 'Khi nào cần hàng đợi thật'],
   h2: ['A list that survives a power cut', 'Danh sách sống sót qua cúp điện'],
   moTa: 'Hai mươi lần “đã giao”, rồi rút phích máy chủ: đếm xem bao nhiêu lá thư mất, khi tắt tử tế và khi bị giết; cũng vụ đó với danh sách việc nằm trong một bảng PostgreSQL và một worker dùng SKIP LOCKED; bảng chọn giữa BackgroundTasks, bảng việc và Celery; trả 202 kèm địa chỉ để hỏi thăm.',
   lead: ['`BackgroundTasks` keeps its list in memory. Memory is a blackboard: when the light goes out, somebody wipes it. In this lesson we pull the plug on purpose and count what is missing. Then we write the list somewhere else, into a place that has been surviving power cuts for thirty years.', '`BackgroundTasks` giữ danh sách trong bộ nhớ. Bộ nhớ là cái bảng phấn: tắt đèn là có người lau sạch. Trong bài này ta cố ý rút phích và đếm xem thiếu những gì. Rồi ta ghi danh sách đó vào một chỗ khác, nơi đã sống sót qua cúp điện suốt ba mươi năm nay.'],

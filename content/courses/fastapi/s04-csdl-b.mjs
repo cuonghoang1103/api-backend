@@ -65,7 +65,7 @@ def counting(engine):
 `;
 
 export const B3 = bai({
-  so: '4.3', slug: 'fa-4-3-quan-he', ten: ['Relations, N+1 and transactions', 'Quan hệ, N+1 và giao dịch'],
+  so: '4.3', slug: 'fa-4-3-quan-he', ten: ['Relationships and queries', 'Quan hệ dữ liệu và truy vấn'],
   h2: ['One hundred and twenty-one questions', 'Một trăm hai mươi mốt câu hỏi'],
   moTa: 'Khoá ngoài giữ luật, relationship cho tiện tay: một dòng parcel.events trông vô hại mà gửi 121 câu hỏi cho 120 đơn; tự viết bộ đếm câu SQL rồi đưa về 2; để cơ sở dữ liệu tự đếm thay vì kéo hết về; giao dịch: một đơn đổi trạng thái mà nhật ký không có gì, vì commit hai lần; đổi lỗi của PostgreSQL thành 404 và 409; và một dòng ghi nhật ký khiến email của người gửi lọt vào câu trả lời.',
   lead: ['A page that lists 120 parcels with their last event needs two questions. The first version that almost everybody writes needs 121. It is correct, every test is green, and on your own computer you do not even notice. In the office of the customer it then takes six seconds.', 'Một trang liệt kê 120 đơn kèm sự kiện mới nhất cần hai câu hỏi. Bản đầu tiên mà gần như ai cũng viết thì cần 121. Nó đúng, bài test nào cũng xanh, và trên máy mình bạn còn không để ý. Tới văn phòng của khách thì nó mất sáu giây.'],
@@ -420,7 +420,7 @@ const TU_VIET = 'if [ -d da-go/versions ]; then cp da-go/versions/*.py migration
 const sauHai = [...DUNG_LAI, 'cp da-go/versions/0002_recipient.py migrations/versions/ && uv run alembic upgrade head'];
 
 export const B4 = bai({
-  so: '4.4', slug: 'fa-4-4-alembic', ten: ['Alembic: migrations you have read yourself', 'Alembic: migration đã tự đọc lại'],
+  so: '4.4', slug: 'fa-4-4-alembic', ten: ['Migrations with Alembic', 'Migration với Alembic'],
   h2: ['The renovation while people live in the house', 'Sửa nhà khi người vẫn đang ở'],
   moTa: 'create_all không bao giờ sửa bảng đã có, và im lặng về chuyện đó; Alembic ghi mỗi lần đổi bảng thành một tệp có số thứ tự; đổi tên một cột thì máy hiểu thành xoá cột cũ, và tên khách mất sạch nếu bạn không đọc; thêm cột bắt buộc vào bảng đã có dữ liệu bằng ba bước; những thứ autogenerate bỏ sót; đổi bản khi bản cũ còn đang chạy; và vì sao tài khoản của web không được có quyền xoá bảng.',
   lead: ['Your program is easy to replace: stop the old one, start the new one. The table is not. It holds the parcels of three years, and there is only one of it. So whoever changes a table is renovating a house in which people live. For that you need a plan with numbered steps, and somebody who reads it before the first wall comes down.', 'Chương trình thì dễ thay: tắt bản cũ, bật bản mới. Cái bảng thì không. Nó giữ đơn hàng của ba năm, và chỉ có một. Vậy ai đổi một cái bảng là đang sửa căn nhà có người ở. Việc đó cần một bản kế hoạch đánh số từng bước, và một người đọc nó trước khi bức tường đầu tiên bị đập.'],

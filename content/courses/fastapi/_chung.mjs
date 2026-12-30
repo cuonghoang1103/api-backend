@@ -77,7 +77,7 @@ const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code cl
  * `motLan: true` ⇒ khối ĐO GIỜ: chỉ chạy một lần, bản EN và VI dùng chung một bộ số.
  * `may: 'linux-nha'` ⇒ chạy ở máy đó qua ssh (chỉ thư viện chuẩn), dùng cho bài cần Docker.
  * `win` = lệnh tương ứng trên Windows, bắt buộc khi lệnh không chỉ là `python3 …` (0.2 dặn: Windows gõ `python`).
- * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()).
+ * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()). Tệp tên `try_it.py` là phần thử, luôn hiện đủ.
  */
 export const KHOI = [];
 /** Thư mục của người học: tệp nào trang đã cho gõ vào thư mục đó thì khối sau trong cùng thư mục có sẵn. Không còn tệp ẩn. */
@@ -103,7 +103,7 @@ export function chay({ id, o: tm = id, tep = {}, co = [], truoc, lenh, go, chiMa
       const t = Object.entries(tep).map(([a, b]) => (gon(b).trim() ? tepHtml(a, tach(b).join(''), n) : `<p><code>${esc(a)}</code> (${n ? 'tệp trống' : 'empty file'})</p>`)).join('\n');
       return `${dongTm(n)}${t}${t ? '\n' : ''}${chiMa ? '' : kq(n)}${nhac(n)}`;
     },
-    thu: (n) => `${dongTm(n)}${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([a, b], _, ds) => `${/\.py$/.test(a) && ds.length < 2 ? '' : `<p><code>${esc(a)}</code></p>\n`}<pre><code class="language-${LANG[a.split('.').pop()]}">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kin ? `<details><summary>${n ? 'Kết quả (mở sau khi bạn đã ghi ra dự đoán của mình)' : 'The output (open it after you have written down your guess)'}</summary>\n${kq(n)}\n</details>` : kq(n)}${nhac(n)}`,
+    thu: (n) => `${dongTm(n)}${Object.entries(tep).filter(([a, b]) => a === 'try_it.py' || /^#---$/m.test(b)).map(([a, b], _, ds) => `${/\.py$/.test(a) && a !== 'try_it.py' && ds.length < 2 ? '' : `<p><code>${esc(a)}</code></p>\n`}<pre><code class="language-${LANG[a.split('.').pop()]}">${esc(chon(tach(b)[1] ?? tach(b)[0], n).trim())}</code></pre>\n`).join('')}${kin ? `<details><summary>${n ? 'Kết quả (mở sau khi bạn đã ghi ra dự đoán của mình)' : 'The output (open it after you have written down your guess)'}</summary>\n${kq(n)}\n</details>` : kq(n)}${nhac(n)}`,
   };
 }
 /** Đề lab: kết quả phải ra, đóng sẵn để người học tự chạy trước. */
@@ -125,6 +125,8 @@ export function vet(id, src, { bien } = {}) {
 /** Chỗ cần câu trả lời thật của mô hình mà CHƯA ghi được (chờ duyệt tiền cổng). Hiện rõ trong bài; _kiem.mjs đếm và liệt kê, bài còn khối này thì chưa được gộp. */
 export const THIEU = [];
 export const thieu = (id, en, vi) => (THIEU.push({ id, vi }), k((n) => `<div class="callout warn"><p><strong>${n ? 'CHƯA CÓ SỐ THẬT.' : 'NO REAL NUMBERS YET.'}</strong> ${md(n ? vi : en)}</p></div>`));
+/** Hộp đóng sẵn, tự đặt tên: người học trả lời xong mới mở. */
+export const gap = (ten, ...khoi) => k((n) => `<details><summary>${md(L(ten, n))}</summary>\n${khoi.flat().map((x) => x.ve(n)).join('\n')}\n</details>`);
 /** Lời giải đóng sẵn. */
 export const giai = (...khoi) => k((n) => `<details><summary>${n ? 'Lời giải (chạy thật)' : 'Solution (really run)'}</summary>\n${khoi.flat().map((x) => x.ve(n)).join('\n')}\n</details>`);
 

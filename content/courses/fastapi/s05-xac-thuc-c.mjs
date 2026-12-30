@@ -219,7 +219,7 @@ print("wrong:", bad)
 `;
 
 const B5 = bai({
-  so: '5.5', slug: 'fa-5-5-bola-idor', ten: ['Blocking access to someone else’s data (BOLA)', 'Chặn truy cập dữ liệu của người khác (BOLA)'],
+  so: '5.5', slug: 'fa-5-5-bola-idor', ten: ['Broken object-level authorization (BOLA/IDOR): the most common API vulnerability', 'Lỗi phân quyền cấp đối tượng (BOLA/IDOR): lỗ hổng API phổ biến nhất'],
   h2: ['The right key, the wrong room', 'Đúng chìa, sai phòng'],
   moTa: 'Đăng nhập đàng hoàng rồi đổi một con số trên đường dẫn: đọc được ghi chú nội bộ về tiệm hàng xóm, và một tài xế sửa tiền thu hộ của mình về 0; luật ai thấy đơn nào nằm ngay trong câu truy vấn, một chỗ cho mọi đường; quyền theo từng trường; một bảng ma trận tám vai thử mọi đường lấy từ OpenAPI; và một tệp có sẵn lỗ để vá.',
   lead: ['Everybody is logged in now, everybody has a role, no door stands open. And still the owner of “Đồ da Thợ Hai” can read tonight what we write internally about the shop next door. They need no tool for it. They change one digit in the address. This is the most common serious mistake in APIs, number 1 on the OWASP list, and no library protects you from it, because no library knows whose parcel that is.', 'Giờ ai cũng đã đăng nhập, ai cũng có vai trò, không cửa nào để ngỏ. Vậy mà tối nay chủ tiệm “Đồ da Thợ Hai” vẫn đọc được điều ta ghi nội bộ về tiệm bên cạnh. Chẳng cần công cụ gì. Họ sửa một chữ số trên đường dẫn. Đây là lỗi nặng thường gặp nhất trong API, đứng số 1 trong danh sách của OWASP, và không thư viện nào che cho bạn, vì không thư viện nào biết đơn đó là của ai.'],

@@ -43,7 +43,8 @@ def chay(v):
             shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "_du-lieu", v["bo"][0], d), GOC, dirs_exist_ok=True)
     else:
         shutil.copytree(os.path.join(BO, "data"), os.path.join(GOC, "data"))
-        shutil.copy(os.path.join(BO, "pyproject.toml"), GOC)
+        for t in ("pyproject.toml", "uv.lock"):
+            shutil.copy(os.path.join(BO, t), GOC)
     # tệp mồi: không chương trình nào của khoá được đọc, đổi hay chép hai tệp này của người học
     for t in MOI:
         os.makedirs(os.path.dirname(t), exist_ok=True)

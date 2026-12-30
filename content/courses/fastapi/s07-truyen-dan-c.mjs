@@ -4,7 +4,7 @@ import { bai, h, p, ul, bang, bay, kexau, chay } from './_chung.mjs';
 const DOC = 'https://fastapi.tiangolo.com';
 
 const B5 = bai({
-  so: '7.5', slug: 'fa-7-5-websocket', ten: ['WebSocket: when both sides talk', 'WebSocket: khi hai chiều cùng nói'],
+  so: '7.5', slug: 'fa-7-5-websocket', ten: ['WebSockets in FastAPI: two-way streaming, connection management and when SSE is enough', 'WebSocket trong FastAPI: truyền hai chiều, quản lý kết nối và khi nào SSE là đủ'],
   h2: ['The radio set in the truck', 'Bộ đàm trên xe tải'],
   moTa: 'Một đường dây để mở, hai bên cùng nói. Kiểm tra từng tin bằng Pydantic, phòng nhiều người và một người nghe chậm làm kẹt cả phòng, hai worker không nghe thấy nhau, và trang web lạ mượn cookie để mở bộ đàm của bạn. Kèm bảng chọn giữa hỏi lại, SSE và WebSocket.',
   lead: ['With SSE the server speaks and the page listens. A driver on the road needs more: report the position, receive a new order, ask back, all at the same time. For that there is the WebSocket: a line that stays open and on which **both sides** may speak whenever they like. It can do more than SSE, and it also gives you more to worry about. This lesson shows both.', 'Với SSE thì máy chủ nói, trang web nghe. Tài xế trên đường cần nhiều hơn: báo vị trí, nhận đơn mới, hỏi lại, tất cả cùng lúc. Vì thế có WebSocket: một đường dây để mở, trên đó **cả hai bên** muốn nói lúc nào cũng được. Nó làm được nhiều hơn SSE, và cũng bắt bạn lo nhiều hơn. Bài này cho thấy cả hai mặt.'],

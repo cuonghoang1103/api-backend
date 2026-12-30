@@ -36,8 +36,20 @@ const terms = [
  [/hunk|khối sửa/i,'Hunk · a group of nearby changed lines','Khối sửa (hunk) · nhóm dòng thay đổi gần nhau'],
  [/diff/i,'Diff · the difference between two versions','Diff · phần chênh lệch giữa hai bản']
 ]
+const lastTerms = [
+ [/CRLF|\bLF\b/i,'CRLF and LF · Windows and Unix-style line endings','CRLF và LF · hai kiểu xuống dòng trên Windows và Unix'],
+ [/includeIf/i,'includeIf · load another config file when a condition matches','includeIf · nạp tệp cấu hình khác khi điều kiện khớp'],
+ [/--show-origin/i,'Origin · where a setting was read from','nguồn cấu hình (origin) · nơi Git đọc giá trị'],
+ [/\.gitattributes/i,'Attributes · rules applied to matching paths','thuộc tính (attributes) · quy tắc cho đường dẫn khớp mẫu'],
+ [/\bUU\b/i,'UU · both sides edited a file and Git needs a resolution','UU · cả hai bên sửa tệp và Git cần bản giải quyết'],
+ [/\bXML\b/i,'XML · text organised with opening and closing tags','XML · văn bản có cấu trúc bằng thẻ mở và thẻ đóng'],
+ [/\bservlet\b/i,'Servlet · Java component handling a web request','servlet · thành phần Java xử lý yêu cầu web'],
+ [/sign-off|signed-off/i,'Sign-off · a contributor’s declaration in the commit message','xác nhận đóng góp (sign-off) · lời xác nhận trong thông điệp commit'],
+ [/\bZIP\b/i,'ZIP · an archive of files','ZIP · tệp nén chứa các tệp'],
+ [/\bCI\b/i,'CI · automated checks on a change','tích hợp liên tục (CI) · kiểm tra tự động thay đổi']
+]
 export function definitions(d,i,chapter) {
  const words=[d.title,d.story,d.ask,d.show,d.solve,...d.why].join(' ')
  const familiar = /^(Index|Tree|HEAD|Tip|Fast-forward|Backup branch|Remote|Diff|Pull request)\b/
- return terms.filter(([key,en])=>key.test(words) && (chapter<7 || !familiar.test(en))).slice(0,3).map(row=>row[i+1])
+ return (chapter>=14 ? [...lastTerms,...terms] : terms).filter(([key,en])=>key.test(words) && (chapter<7 || !familiar.test(en))).slice(0,3).map(row=>row[i+1])
 }

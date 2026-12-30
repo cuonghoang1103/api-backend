@@ -7,7 +7,9 @@ import next from './_tiep.mjs'
 import { polish } from './_chu.mjs'
 import advanced from './_nang-cao.mjs'
 
-export const lessons = course.sections.slice(2,15).flatMap((s, i) =>
+import {last} from './_cuoi.mjs'
+
+const earlier = course.sections.slice(2,15).flatMap((s, i) =>
   s.lessons.filter(l => ['LESSON','EXERCISE'].includes(l.type)).map((l,j) => {
     const lab = l.type === 'EXERCISE'
     const number = (i+1) + '.' + (j+1)
@@ -17,3 +19,5 @@ export const lessons = course.sections.slice(2,15).flatMap((s, i) =>
     if (i<3) polish(number,tasks)
     return {slug:l.slug, number, ten, lab, tasks, topic:ten.replace(/^\d+\.\d+ /,'')}
   }))
+
+export const lessons = [...earlier,...last]

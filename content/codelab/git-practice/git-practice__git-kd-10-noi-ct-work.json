@@ -1,0 +1,35 @@
+{
+  "trackSlug": "git-practice",
+  "moduleSlug": "git-kd-10-noi-ct-work",
+  "lesson": {"course":"git","slug":"git-kd-10-noi-ct-work"},
+  "exercises": [
+    {
+      "title": "17.10 · A linked card",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 4,
+      "points": 10,
+      "concepts": ["Connecting GitHub to CT Work: webhook, card keys, Development and Contributions","Read the evidence","Git"],
+      "prerequisites": ["Bash"],
+      "tags": ["git","read","Làm quen"],
+      "problemHtml": "<h4>A linked card</h4><p>Rin searched the recorded lesson log for NT-21. She sees a merge and a regular commit and wants to explain why the merge matches the card key.</p><p>Recorded lesson log · Quick start</p><pre>a1999ac Merge pull request #2 from vale/nt-21-trang-chu\n5f8fa56 NT-21 trang chủ + bảng Users + driver SQL Server</pre><p>Where does the merge message contain the key?</p>",
+      "problemHtmlVi": "<h4>Thẻ được liên kết</h4><p>Rin tìm NT-21 trong log đã ghi ở bài học. Bạn ấy thấy một commit nhập nhánh và một commit thường nên muốn giải thích vì sao lần nhập cũng khớp mã thẻ.</p><p>Log đã ghi trong bài học · Khởi động nhanh</p><pre>a1999ac Merge pull request #2 from vale/nt-21-trang-chu\n5f8fa56 NT-21 trang chủ + bảng Users + driver SQL Server</pre><p>Mã thẻ nằm ở đâu trong lời nhắn nhập nhánh?</p>",
+      "inputSpec": "Rin searched the recorded lesson log for NT-21. She sees a merge and a regular commit and wants to explain why the merge matches the card key.|||Rin tìm NT-21 trong log đã ghi ở bài học. Bạn ấy thấy một commit nhập nhánh và một commit thường nên muốn giải thích vì sao lần nhập cũng khớp mã thẻ.",
+      "outputSpec": "Where does the merge message contain the key?|||Mã thẻ nằm ở đâu trong lời nhắn nhập nhánh?",
+      "constraints": "Use the repository state shown.|||Dựa vào trạng thái kho đã cho.",
+      "examplesJson": [{"input":"git status -sb","output":"## nt-21-trang-chu\n","explanation":"Starting state before the commands in the question.|||Trạng thái ban đầu trước các lệnh trong câu hỏi."}],
+      "hintsJson": ["Look at the paths and branch names in the output.|||Xem đường dẫn và tên nhánh trong kết quả.","Compare the result with git log --oneline -i --grep=nt-21.|||Đối chiếu kết quả bằng git log --oneline -i --grep=nt-21."],
+      "starterCodeJson": [{"name":"answers.md","language":"text","code":"Rin searched the recorded lesson log for NT-21. She sees a merge and a regular commit and wants to explain why the merge matches the card key.|||Rin tìm NT-21 trong log đã ghi ở bài học. Bạn ấy thấy một commit nhập nhánh và một commit thường nên muốn giải thích vì sao lần nhập cũng khớp mã thẻ.\na1999ac Merge pull request #2 from vale/nt-21-trang-chu\n5f8fa56 NT-21 trang chủ + bảng Users + driver SQL Server\nWhere does the merge message contain the key?|||Mã thẻ nằm ở đâu trong lời nhắn nhập nhánh?\n"}],
+      "solutionCodeJson": [{"name":"answers.md","language":"text","code":"In the branch name|||Trong tên nhánh\nThe branch contains nt-21.|||Tên nhánh chứa nt-21.\nThe PR number is 2.|||Số PR là 2.\nThe hash is a1999ac.|||Mã băm là a1999ac.\nThe owner is vale.|||Tên chủ kho là vale.\ngit log --oneline -i --grep=nt-21\n5f03f27 NT-21 Home\n"}],
+      "solutionExplanationHtml": "<pre>In the branch name</pre><p>The branch contains nt-21. The PR number is 2. The hash is a1999ac. The owner is vale.</p><p>Check against the sample repository</p><pre>git log --oneline -i --grep=nt-21\n5f03f27 NT-21 Home</pre>",
+      "solutionExplanationHtmlVi": "<pre>Trong tên nhánh</pre><p>Tên nhánh chứa nt-21. Số PR là 2. Mã băm là a1999ac. Tên chủ kho là vale.</p><p>Đối chiếu trên kho mẫu</p><pre>git log --oneline -i --grep=nt-21\n5f03f27 NT-21 Home</pre>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {"loai":"choice","cauHoi":[{"ma":"q1","de":"<p>Where does the merge message contain the key?</p><p style=\"opacity:.75;font-size:.92em\"><i>Mã thẻ nằm ở đâu trong lời nhắn nhập nhánh?</i></p>","luaChon":[{"ma":"a","noiDung":"In the owner name|||Trong tên chủ kho"},{"ma":"b","noiDung":"In the hash|||Trong mã băm"},{"ma":"c","noiDung":"In the branch name|||Trong tên nhánh"},{"ma":"d","noiDung":"In the PR number|||Trong số PR"}],"dapAn":["c"],"giaiThich":"<p>The branch contains nt-21. The PR number is 2. The hash is a1999ac. The owner is vale.</p><p>Check against the sample repository</p><pre>git log --oneline -i --grep=nt-21\n5f03f27 NT-21 Home</pre>|||<p>Tên nhánh chứa nt-21. Số PR là 2. Mã băm là a1999ac. Tên chủ kho là vale.</p><p>Đối chiếu trên kho mẫu</p><pre>git log --oneline -i --grep=nt-21\n5f03f27 NT-21 Home</pre>"}]},
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [{"loi":"You ran git log --grep=2 because you thought the PR number was the card number. In fact, the PR was numbered 2.|||Bạn chạy git log --grep=2 vì nghĩ số PR là số thẻ. Thật ra PR có số 2."},{"loi":"You ran git log --grep=a1999ac because you thought the hash encoded the card. In fact, the key occurred in the message.|||Bạn chạy git log --grep=a1999ac vì nghĩ mã băm chứa mã thẻ. Thật ra mã thẻ nằm trong lời nhắn."}],
+      "glossaryJson": []
+    }
+  ]
+}

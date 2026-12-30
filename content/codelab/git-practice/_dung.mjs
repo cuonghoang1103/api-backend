@@ -8,6 +8,7 @@ import { xaoTheoKhoa } from '../_chung/tracNghiem.mjs'
 
 const { data, version } = JSON.parse(readFileSync(new URL('nguon/_mau.json', import.meta.url)))
 const extraData = JSON.parse(readFileSync(new URL('nguon/_mau-7-13.json',import.meta.url))).data
+Object.assign(extraData,JSON.parse(readFileSync(new URL('nguon/_mau-cuoi.json',import.meta.url))).data)
 const pair = s => s.split('|||')
 const local = (s,i) => pair(s)[i] ?? s
 const both = fn => bi(fn(0), fn(1))
@@ -19,7 +20,8 @@ const label = {
 const level = ['Warm-up|||Làm quen','Fluent|||Vững','On the job|||Như đi làm','Interview|||Phỏng vấn']
 const choices = lessons.flatMap(m => m.tasks.filter(t => t.options))
 const positions = [...xaoTheoKhoa(choices.slice(0,84).map((_,i)=>i%4),'git-practice-v112'),
-  ...xaoTheoKhoa(choices.slice(84).map((_,i)=>i%4),'git-practice-v4')]
+  ...xaoTheoKhoa(choices.slice(84,136).map((_,i)=>i%4),'git-practice-v4'),
+  ...xaoTheoKhoa(choices.slice(136).map((_,i)=>i%4),'git-practice-v20')]
 const rubric = (d,i) => '<ol>'+d.rubric.map(r => '<li>'+esc(local(r,i))+'</li>').join('')+'</ol>'
 const stepsHtml = (ask,i) => {
   const parts = local(ask,i).split(/(?<=\.) (?=[A-ZÀ-Ỹ])/u)
@@ -41,10 +43,11 @@ function build(m, d, n) {
     const extra = context[m.number+'/'+(n+1)]
     const newer = Number(m.number.split('.')[0])>=7
     const start = newer && !show?.includes('git status -sb') && !d.excerpt && kind!=='manual'
-      ? pre(lines('git status -sb',initial.trimEnd())) : ''
+      ? pre(lines(d.initial ?? 'git status -sb',initial.trimEnd())) : ''
+    const clones = d.initial ? para(i?'Rin làm trong bản sao a, Teo làm trong bản sao b. Cả hai dùng kho chung cục bộ hub.git.':'Rin works in clone a and Teo works in clone b. Both use the local shared repository hub.git.') : ''
     const taskTitle = newer ? '<h4>'+esc(text(title,i))+'</h4>' : ''
-    const source = d.excerpt ? para(i?'Log đã ghi trong bài học · Mốc 12':'Recorded lesson log · Milestone 12')+pre(d.excerpt) : ''
-    return taskTitle + (glossary.length?'<h4>'+(i?'Từ dùng trong bài':'Terms in this exercise')+'</h4><ul>\n'+glossary.join('\n')+'\n</ul>':'') + para(text(story,i)) + (extra?para(text(extra,i)):'') + source + start + (show ? pre(lines(show, seen)) : '')
+    const source = d.excerpt ? para(d.logSource ? text(d.logSource,i) : i?'Log đã ghi trong bài học · Mốc 12':'Recorded lesson log · Milestone 12')+pre(d.excerpt) : ''
+    return taskTitle + (glossary.length?'<h4>'+(i?'Từ dùng trong bài':'Terms in this exercise')+'</h4><ul>\n'+glossary.join('\n')+'\n</ul>':'') + para(text(story,i)) + (extra?para(text(extra,i)):'') + clones + source + start + (show ? pre(lines(show, seen)) : '')
   })
   const report = both(i => para(why.map(w => text(w,i)).join(' ')))
   const sample = both(i => para(i ? 'Đối chiếu trên kho mẫu' : 'Check against the sample repository') + pre(lines(check,result)))
@@ -56,7 +59,7 @@ function build(m, d, n) {
     rangBuoc:['Use the repository state shown.|||Dựa vào trạng thái kho đã cho.'],
     goiY:hints, loiHayGap:d.mistakes,
     yeuCau:[], moTa:prompt,
-    viDu:[{input:'git status -sb', output:initial, explanation:'Starting state before the commands in the question.|||Trạng thái ban đầu trước các lệnh trong câu hỏi.'}]
+    viDu:[{input:d.initial ?? 'git status -sb', output:initial, explanation:'Starting state before the commands in the question.|||Trạng thái ban đầu trước các lệnh trong câu hỏi.'}]
   }
   if (options || steps) {
     const explain = both(i => text(report,i) + text(sample,i))
@@ -94,11 +97,12 @@ function build(m, d, n) {
   }
   const start = setup(d.repo)
   const note = 'Open a new Bash terminal with Git 2.30 or later. On Windows use Git Bash. Continue only when setup.sh prints Lab and the new path. Stay there and close the session when finished.|||Mở phiên Bash mới với Git từ 2.30. Trên Windows dùng Git Bash. Chỉ làm tiếp khi setup.sh in Lab và đường dẫn mới. Ở lại thư mục đó và đóng phiên khi xong.'
+  const toolsNote = check.includes('xmllint') ? para('Check that xmllint is available with command -v xmllint before starting.') : ''
   const setupNote = 'This block only builds a sample repository in a temporary directory. Copy the entire block. You can study individual lines later.|||Khối này chỉ dựng kho mẫu trong thư mục tạm. Chép nguyên khối, chưa cần hiểu từng dòng.'
   const compare = 'Run check.sh in the same session. Compare paths, contents and branch names. Hashes, timestamps, machine paths and spacing may differ.|||Chạy check.sh trong cùng phiên. So đường dẫn, nội dung và tên nhánh. Mã băm, giờ, đường dẫn trên máy và khoảng trắng có thể khác.'
   return {...meta, tests:{loai:'manual'}, rangBuoc:[note,compare],
     viDu:[{input:check,output:result,explanation:compare}],
-    moTa:both(i => text(prompt,i)+para(text(note,i))+para(text(setupNote,i))+pre(start)+stepsHtml(ask,i)+para(text(compare,i))+pre(check)+
+    moTa:both(i => text(prompt,i)+para(text(note,i))+(i && toolsNote?para('Trước khi bắt đầu, dùng command -v xmllint để kiểm tra máy có xmllint.'):toolsNote)+para(text(setupNote,i))+pre(start)+stepsHtml(ask,i)+para(text(compare,i))+pre(check)+
       para((i?'Kết quả mẫu · ':'Sample output · ')+version)+pre(result)),
     khoiDau:{'setup.sh':start,'check.sh':check}, loiGiai:{'solution.sh':solve},
     giaiThich:both(i => pre(solve)+text(report,i)+text(sample,i))}
@@ -114,7 +118,7 @@ if (process.argv[1] === import.meta.filename) {
   const track = {
     groupSlug:'cuongthai',slug:'git-practice',name:'Git & GitHub · Luyện tập',language:'text',color:'#E65331',
     status:'PUBLISHED',capNhatMoTa:true,level:'BEGINNER',
-    description:'Chương 1–13. Từ commit đầu tiên đến quy trình nhóm, phát hành, kho lớn, tự động hoá và cứu hộ. Thực hành cục bộ và đọc log bài học.',
+    description:'Khởi động nhanh và Chương 1–16, 18. Từ commit đầu tiên đến phát hành, đóng góp mã nguồn mở và cứu hộ nhóm. Thực hành cục bộ và đọc log bài học.',
     modules:lessons.map(m => ({slug:m.slug,name:m.ten,level:'BEGINNER',description:m.tasks.length+' đề · '+m.tasks.map(t=>pair(t.title)[1]).join(' · ')}))
   }
   for (const m of lessons) {

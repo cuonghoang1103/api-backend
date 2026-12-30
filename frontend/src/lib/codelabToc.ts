@@ -65,6 +65,11 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 11() { return dich('Nền tảng GitHub', 'The GitHub platform'); },
     get 12() { return dich('Hook, ký commit & tự động hoá', 'Hooks, signing & automation'); },
     get 13() { return dich('Cứu hộ & Git trong quy trình thật', 'Disaster recovery & Git in a real workflow'); },
+    get 14() { return dich('Git trong công cụ hằng ngày', 'Git in everyday tools'); },
+    get 15() { return dich('Hồ sơ, portfolio & mã nguồn mở', 'Profile, portfolio & open source'); },
+    get 16() { return dich('Vận hành dự án nhóm', 'Running a team project'); },
+    get 17() { return dich('Khởi động nhanh trên Windows & Mac', 'Quick start on Windows & Mac'); },
+    get 18() { return dich('Tai nạn nhóm & cách cứu hộ', 'Team accidents & recovery'); },
   },
   'spring-boot-practice': {
     get 3() { return dich('Lõi Spring, nhìn từ bên trong', 'Spring core, from the inside'); },

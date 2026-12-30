@@ -1,0 +1,110 @@
+import {relative,Q,M,O,lines,put,add} from './_nhom.mjs'
+import {conflict,base,edit,log} from './_kho.mjs'
+const changed=lines(add('lich.js','day=1\nzone=E','Plan'),put('lich.js','day=2\nzone=W'))
+const two=lines(base,edit('api.txt','port=81','Move port'))
+const scope=lines(base,'git config --file profile.cfg user.email rin@vale.example',
+ 'export GIT_CONFIG_GLOBAL="$lab/global.cfg"','git config --global user.email teo@lume.example',
+ 'git config --global "includeIf.gitdir:**/work/.path" profile.cfg','git init -qb main work','git init -qb main play')
+const origins=lines(relative('git -C work config --show-origin user.email'),relative('git -C play config --show-origin user.email'))
+const crlf="printf 'red\\r\\nblue\\r\\n' > colors.txt"
+const eol='git ls-files --eol'
+const attrs=put('.gitattributes','*.txt text eol=lf')
+const casing=lines(add('Book.java','class Book {}','Add book'),'git config core.ignorecase true')
+export default [[
+ Q(changed,'git diff','git diff --stat','One selected line|Một dòng được chọn',
+ 'Lio changed two lines in lich.js on his Mac. He selected only the day change in VS Code and wants to stage it.|Lio sửa hai dòng trong lich.js trên máy Mac. Bạn ấy chỉ bôi đen dòng đổi ngày trong VS Code và muốn đưa dòng đó vào vùng chờ.',
+ 'Which interactive command corresponds to Stage Selected Ranges?|Lệnh tương tác nào tương ứng với Stage Selected Ranges?',
+ 'git add -p~git add lich.js~git diff --cached~git restore lich.js',
+ 'The patch prompt lets Lio select part of a file.|Chế độ tương tác cho Lio chọn một phần tệp.~Adding the path stages both lines.|Thêm cả đường dẫn sẽ chọn hai dòng.~The cached diff only displays staged edits.|Lệnh diff với --cached chỉ xem phần đã chọn.~Restore discards unstaged edits.|Restore bỏ phần sửa chưa chọn.',
+ ['the selection would limit Git|Git sẽ theo vùng bôi đen~both edits entered the index|cả hai dòng đã vào vùng chờ','the diff would stage the day|lệnh diff sẽ chọn ngày~it only displayed the index|lệnh chỉ hiện vùng chờ'],'read'),
+ Q(lines(conflict,put('api.txt','port=443')),'git status -s','git ls-files -u','The result pane|Ô kết quả',
+ 'Mia was merging tls into main when Git stopped at api.txt. She used the VS Code merge editor to keep port 443 and saved the result. Git still lists the file as unmerged, so she wants to mark just that file as resolved.|Mia đang nhập tls vào main thì Git dừng ở api.txt. Bạn ấy dùng trình xử lý xung đột của VS Code để giữ cổng 443 rồi lưu kết quả. Git vẫn báo tệp đang xung đột nên Mia muốn đánh dấu riêng tệp này đã xử lý.',
+ 'Which command matches Complete Merge for this file?|Lệnh nào tương ứng với Complete Merge cho tệp này?',
+ 'git add api.txt~git merge --continue~git commit -am "Fix"~git diff api.txt',
+ 'Adding the file records the resolution.|Lệnh add ghi nhận bản đã giải quyết.~Continue requires resolved paths first.|Continue cần xử lý các đường dẫn trước.~A commit would try to finish the merge before the file is staged.|Commit sẽ thử kết thúc lần nhập nhánh khi tệp chưa được chọn.~Diff only compares versions.|Diff chỉ so sánh các bản.',
+ ['saving was enough|lưu tệp là đủ~Git still saw an unresolved entry|Git vẫn thấy mục chưa giải quyết','the button made a commit|nút này tạo commit~the button only stages the file|nút này chỉ chọn tệp']),
+ Q(two,log,'git log -1 --oneline','Before clicking Sync|Trước khi bấm Sync',
+ 'Nia opened Source Control on Windows after committing a fix. She sees Sync Changes and wants to know which operations it starts on a branch with an upstream.|Nia mở Source Control trên Windows sau khi commit bản sửa. Bạn ấy thấy Sync Changes và muốn biết nút này chạy gì trên nhánh đã có nhánh theo dõi.',
+ 'Which sequence does the lesson describe?|Bài học mô tả thứ tự nào?',
+ 'git pull → git push~git fetch → git push~git push → git pull~git add → git commit',
+ 'Sync pulls before pushing.|Sync kéo về trước khi đẩy.~Fetch alone skips integration.|Fetch riêng lẻ bỏ qua bước nhập thay đổi.~Pushing first reverses the sequence.|Đẩy trước là đảo thứ tự.~Adding and committing are local operations.|Add và commit là thao tác cục bộ.',
+ ['fetch would integrate the remote changes|fetch sẽ nhập thay đổi từ xa~the current branch stayed put|nhánh hiện tại vẫn đứng yên','the server would get her work first|máy chủ sẽ nhận bài trước~Sync starts with a pull|Sync bắt đầu bằng pull'],'predict'),
+ M(changed,['git add lich.js','git restore --staged lich.js'],'git status -s','Undo staging|Bỏ chọn tệp',
+ 'Nia clicked the plus beside lich.js and saw both edits move to Staged Changes. She wants to keep both edits on disk and return them to Changes.|Nia bấm dấu cộng cạnh lich.js và thấy cả hai sửa đổi sang Staged Changes. Bạn ấy muốn giữ nguyên nội dung trên đĩa và đưa cả hai về Changes.',
+ 'Stage lich.js. Unstage only lich.js. Check that the working copy remains modified.|Đưa lich.js vào vùng chờ. Bỏ chọn riêng lich.js. Kiểm tra bản trên đĩa vẫn có thay đổi.',
+ 'Restore with --staged resets the index entry.|Restore với --staged trả mục trong vùng chờ về bản đã commit.~The second status column marks the edits on disk.|Cột trạng thái thứ hai đánh dấu phần sửa trên đĩa.',
+ ['git restore lich.js~it would unstage the file|lệnh sẽ bỏ chọn tệp~it targets the working copy|lệnh tác động lên bản trên đĩa','git add .~it would clear the index|lệnh sẽ làm trống vùng chờ~it selected changes for commit|lệnh chọn thay đổi để commit'])
+],[
+ Q(two,'git blame -L 1,1 api.txt',log,'A line in GitLens|Một dòng trong GitLens',
+ 'Rin found port 81 in api.txt while checking a failed request. She wants the last edit of that line, like the annotation in GitLens.|Rin thấy cổng 81 trong api.txt khi kiểm tra một yêu cầu lỗi. Bạn ấy muốn tìm lần sửa cuối của dòng đó như chú thích trong GitLens.',
+ 'Which command directly annotates the line?|Lệnh nào chú thích trực tiếp dòng này?',
+ 'git blame api.txt~git log --oneline~git branch -v~git status -s',
+ 'Blame ties the line to a commit.|Blame gắn dòng với một commit.~Log lists commits for the branch.|Log liệt kê commit của nhánh.~Branch lists branch tips.|Branch liệt kê đầu nhánh.~Status reports current edits.|Status báo thay đổi hiện tại.',
+ ['every commit touched the port|commit nào cũng sửa cổng~the log included unrelated work|log có cả việc khác','the branch name identified the editor|tên nhánh cho biết người sửa~the list only showed pointers|danh sách chỉ hiện con trỏ'],'read'),
+ Q(two,'git log --graph --oneline --all --decorate','git log -1 --format=%s','A shared screen|Chia sẻ màn hình',
+ 'Teo opened Git Graph to explain the last two commits to his partner. His teammate is using a terminal on a remote machine without the extension. Teo wants a command that displays branch labels and connecting lines for the whole repository.|Teo mở Git Graph để giải thích hai commit gần nhất cho bạn cùng nhóm. Bạn kia đang dùng terminal trên máy từ xa chưa có tiện ích đó. Teo muốn một lệnh hiện đường nối và nhãn nhánh cho cả kho.',
+ 'Which command draws that view?|Lệnh nào vẽ được hình đó?',
+ 'git log --graph --oneline --all~git log --oneline --stat~git diff --name-status HEAD^~git branch --all --verbose',
+ 'Graph draws ancestry across refs.|Graph vẽ quan hệ tổ tiên giữa các nhánh.~Stat reports file counts.|Stat báo số dòng thay đổi.~Diff compares snapshots.|Diff so hai bản chụp.~Branch lists names and tips.|Branch liệt kê tên và đầu nhánh.',
+ ['statistics would show ancestry|thống kê sẽ hiện quan hệ tổ tiên~they counted changed lines|chúng đếm dòng sửa','a diff would draw branches|diff sẽ vẽ nhánh~it only compared files|lệnh chỉ so tệp'],'read'),
+ M(two,['git log -p -- api.txt','git blame -L 1,1 api.txt'],'git log -1 --format=%s -- api.txt','A port audit|Kiểm tra cổng',
+ 'Mia saw a new port in GitHub Desktop after switching branches. She wants to trace that file in the terminal and identify the last commit that touched it.|Mia thấy cổng mới trong GitHub Desktop sau khi đổi nhánh. Bạn ấy muốn lần theo tệp này trong terminal và tìm commit cuối đã sửa tệp.',
+ 'Read the patches for api.txt. Trace its first line. Verify the subject of the last change.|Đọc các bản sửa của api.txt. Truy nguồn dòng đầu. Kiểm tra tiêu đề lần sửa cuối.',
+ 'The path filter limits history to api.txt.|Bộ lọc đường dẫn giới hạn lịch sử ở api.txt.~Blame identifies the edit that set 81.|Blame chỉ ra lần sửa đặt cổng 81.',
+ ['git log~the latest commit always edited the file|commit mới nhất luôn sửa tệp~the log covered the whole branch|log bao gồm cả nhánh','git diff~it would show committed edits|lệnh sẽ hiện sửa đổi đã commit~the working copy was clean|bản làm việc đang sạch']),
+ O(base,'git status -sb',['git switch -c docs',put('guide','Read the manual'),'git add guide','git commit -m "Guide"'],'git log -1 --oneline','A Desktop rehearsal|Tập thao tác trên Desktop',
+ 'Rin opened GitHub Desktop and noticed the group has no setup guide. Her teammate is working on main and asked her to keep the documentation separate. She wants to rehearse creating a docs branch and committing a new guide file there in the terminal.|Rin mở GitHub Desktop và thấy nhóm chưa có hướng dẫn cài đặt. Bạn cùng nhóm đang làm trên main và nhờ Rin tách riêng phần tài liệu. Rin muốn tập tạo nhánh docs và commit tệp guide mới trên nhánh đó trong terminal.',
+ 'How do you create the branch before writing and committing the file?|Bạn tạo nhánh trước khi viết và commit tệp theo thứ tự nào?',
+ 'Switch creates docs before the edit.|Switch tạo docs trước khi sửa.~The new path must be added before committing.|Tệp mới cần được chọn trước khi commit.',
+ ['git commit -am Guide~it would capture new files|lệnh sẽ lấy cả tệp mới~untracked files were skipped|tệp chưa theo dõi bị bỏ qua','git add guide~Git would create the file|Git sẽ tạo tệp~the path did not exist yet|đường dẫn chưa tồn tại'])
+],[
+ Q(lines(scope,'git -C work config user.email local@vale.example'),relative('git -C work config --show-origin --get-all user.email'),'git -C work config user.email','Three addresses|Ba địa chỉ',
+ 'Rin added a work profile on her Mac. She sees three addresses for the same setting and wants to know which one a normal commit uses without an override.|Rin thêm hồ sơ công việc trên Mac. Bạn ấy thấy ba địa chỉ cho cùng một cấu hình và muốn biết commit thường dùng địa chỉ nào khi không có ghi đè.',
+ 'Which address wins in work?|Địa chỉ nào được ưu tiên trong work?',
+ 'local@vale.example~rin@vale.example~teo@lume.example~mira@vell.example',
+ 'The repository setting has highest precedence here.|Cấu hình của kho được ưu tiên cao nhất ở đây.~The included profile is global.|Hồ sơ được nạp thuộc cấp toàn cục.~The default global address comes first.|Địa chỉ toàn cục mặc định đứng đầu.~Mira belongs to the outer lab.|Mira thuộc kho ngoài của bài tập.',
+ ['the profile always won|hồ sơ luôn thắng~the local address took priority|địa chỉ trong kho được ưu tiên','the first value won|giá trị đầu tiên thắng~Git used the last applicable value|Git dùng giá trị áp dụng sau cùng'],'read'),
+ M(scope,['git -C work config user.email local@vale.example','git -C work config --unset user.email'],origins,'Two directories|Hai thư mục',
+ 'Teo added a local email in work while testing includeIf. He wants to remove that override so work uses the profile and play keeps the default.|Teo thêm email riêng ở work khi thử includeIf. Bạn ấy muốn bỏ phần ghi đè để work dùng hồ sơ riêng còn play giữ mặc định.',
+ 'Set local@vale.example in work. Remove the local email in work. Check the source of both addresses.|Đặt local@vale.example trong work. Bỏ email cục bộ trong work. Kiểm tra nguồn của cả hai địa chỉ.',
+ 'The conditional include matches the Git directory in work.|Điều kiện nạp khớp thư mục Git trong work.~Play keeps the global default.|Play giữ mặc định toàn cục.',
+ ['git config --global --unset user.email~only work would change|chỉ work sẽ đổi~play lost its default|play mất mặc định','git config --show-origin user.email~it would inspect work|lệnh sẽ xem work~it inspected the outer repository|lệnh xem kho bên ngoài']),
+ M(base,["git config alias.lg 'log --oneline -1'",'git lg'],'git config --show-origin alias.lg','A local shortcut|Lối tắt riêng',
+ 'Lio types the same long log command every morning. He wants lg to print one commit in this repository only.|Lio gõ cùng một lệnh log dài mỗi sáng. Bạn ấy muốn lg in một commit riêng trong kho này.',
+ 'Define lg as log --oneline -1 locally. Run git lg. Check where the alias is stored.|Đặt lg thành log --oneline -1 ở cấp kho. Chạy git lg. Kiểm tra nơi lưu bí danh.',
+ 'The local alias lives in .git/config.|Bí danh cục bộ nằm trong .git/config.~Git expands lg before invoking log.|Git mở rộng lg trước khi gọi log.',
+ ['git config --global alias.lg log~the shortcut would stay local|lối tắt chỉ ở kho này~the setting applied across repositories|cấu hình áp dụng cho nhiều kho','git lg~Git shipped that shortcut|Git có sẵn lối tắt đó~the alias needed a definition|bí danh cần được khai báo']),
+ O(scope,origins,['git -C play config user.email test@vale.example','git -C play config --local --show-origin user.email','git -C play config --unset user.email','git -C play config --show-origin user.email'],origins,
+ 'A temporary override|Ghi đè tạm thời','Mia has a personal address in play. She wants to test a temporary address there, inspect the local source and then confirm the effective default is back.|Mia đang dùng địa chỉ cá nhân ở play. Bạn ấy muốn thử địa chỉ tạm, xem nguồn cục bộ rồi xác nhận mặc định đã có hiệu lực trở lại.',
+ 'Which order shows the local override first and the effective setting after removal?|Thứ tự nào hiện phần ghi đè cục bộ trước rồi hiện cấu hình có hiệu lực sau khi xoá?',
+ 'The local value masks the default.|Giá trị cục bộ che mặc định.~Removing it exposes the global source again.|Bỏ nó sẽ hiện lại nguồn toàn cục.',
+ ['git config --unset user.email~it would clear play|lệnh sẽ xoá ở play~the outer repository changed|kho ngoài bị đổi','git config --global user.email test@vale.example~only play would change|chỉ play sẽ đổi~the default changed for other projects|mặc định của dự án khác cũng đổi'])
+],[
+ Q(lines(base,attrs,crlf,'git add colors.txt'),eol,'git check-attr text eol -- colors.txt','Two line endings|Hai kiểu xuống dòng',
+ 'Rin saved colors.txt with Windows line endings and staged it. She sees two different endings in the output and wants to know what will be committed.|Rin lưu colors.txt với kiểu xuống dòng Windows rồi đưa vào vùng chờ. Bạn ấy thấy hai kiểu trong kết quả và muốn biết commit sẽ chứa kiểu nào.',
+ 'Which ending is in the index?|Kiểu nào nằm trong vùng chờ?',
+ 'LF~CRLF~CR~Mixed|Trộn',
+ 'The i column reports LF after normalization.|Cột i báo LF sau chuẩn hoá.~CRLF describes the working copy.|CRLF mô tả bản trên đĩa.~CR alone is absent.|Không có CR đứng riêng.~Neither column reports mixed endings.|Không cột nào báo trộn kiểu.',
+ ['the disk copy was the staged copy|bản trên đĩa là bản đã chọn~the index had LF|vùng chờ chứa LF','the file contained lone returns|tệp chứa CR đơn~the disk had paired endings|bản trên đĩa có cặp CRLF'],'read'),
+ M(lines(base,crlf,'git add colors.txt','git commit -qm Colors'),[attrs,'git add .gitattributes','git add --renormalize colors.txt','git commit -m Normalize'],eol,
+ 'Normalize an old file|Chuẩn hoá tệp cũ','Teo received a Windows file committed with CRLF. He wants every tracked text file matching *.txt to use LF, including the existing colors.txt.|Teo nhận tệp Windows đã commit với CRLF. Bạn ấy muốn mọi tệp *.txt được theo dõi dùng LF, kể cả colors.txt đã có.',
+ 'Write *.txt text eol=lf to .gitattributes. Stage the rule. Renormalize colors.txt. Commit both changes.|Ghi *.txt text eol=lf vào .gitattributes. Chọn tệp quy tắc. Chuẩn hoá lại colors.txt. Commit cả hai thay đổi.',
+ 'The rule applies across machines.|Quy tắc áp dụng trên các máy.~Renormalization updates the tracked copy.|Chuẩn hoá lại cập nhật bản Git theo dõi.',
+ ['git add .gitattributes~the existing blob would change|nội dung cũ sẽ đổi~the old CRLF bytes stayed staged|bản cũ vẫn chứa CRLF','git config core.autocrlf true~everyone would inherit it|cả nhóm sẽ nhận cấu hình~the setting was local|cấu hình chỉ ở kho này']),
+ M(casing,['git mv Book.java temp.java','git mv temp.java book.java','git commit -m Rename'],'git ls-files','A case-only rename|Đổi riêng chữ hoa',
+ 'Lio renamed Book.java in a Mac editor and Git showed no change. He wants the tracked name to be book.java on both Windows and Mac.|Lio đổi tên Book.java trong trình soạn thảo trên Mac nhưng Git không báo thay đổi. Bạn ấy muốn Git ghi tên book.java trên cả Windows và Mac.',
+ 'Rename Book.java to temp.java with Git. Rename temp.java to book.java with Git. Commit the rename.|Dùng Git đổi Book.java thành temp.java. Dùng Git đổi temp.java thành book.java. Commit lần đổi tên.',
+ 'An intermediate name works with case-insensitive lookup.|Tên trung gian dùng được khi hệ thống bỏ qua hoa thường.~The tracked path now has a lowercase b.|Đường dẫn Git theo dõi giờ có chữ b thường.',
+ ['git status~it would record the new spelling|lệnh sẽ ghi cách viết mới~it only inspected the repository|lệnh chỉ xem kho','git config core.ignorecase false~the filesystem would change|hệ tệp sẽ đổi~only Git configuration changed|chỉ cấu hình Git đổi']),
+ M(add('run.sh','echo Ready','Script'),['git update-index --chmod=+x run.sh','git commit -m Executable'],'git ls-tree HEAD run.sh',
+ 'A script from Windows|Script từ Windows','Mia sent run.sh from Windows and her Mac partner saw a nonexecutable file after checkout. She wants Git to record the executable bit.|Mia gửi run.sh từ Windows và bạn dùng Mac nhận tệp chưa có quyền chạy sau khi checkout. Mia muốn Git ghi nhận quyền chạy.',
+ 'Set the executable bit in the index for run.sh. Commit the mode change. Verify mode 100755.|Đặt quyền chạy cho run.sh trong vùng chờ. Commit thay đổi quyền. Kiểm tra chế độ 100755.',
+ 'The index stores the executable flag.|Vùng chờ lưu cờ thực thi.~The committed tree reports 100755.|Cây đã commit báo 100755.',
+ ['git add run.sh~it would force executable mode|lệnh sẽ ép quyền chạy~the recorded mode could remain unchanged|quyền ghi nhận có thể giữ nguyên','git config core.filemode false~it would grant execution|lệnh sẽ cấp quyền chạy~it only changed detection|lệnh chỉ đổi cách phát hiện'])
+],[
+ M(lines(casing,crlf,'git add colors.txt','git commit -qm Colors'),[attrs,'git add .gitattributes','git add --renormalize colors.txt','git mv Book.java temp.java','git mv temp.java book.java','git commit -m Portable'],lines(eol,'git ls-files'),
+ 'A portable checkout|Bản mở trên hai hệ','Rin compared two laptops after a build failed. She found CRLF in colors.txt and an uppercase B in Book.java, and wants a single portability commit.|Rin so hai máy sau khi bản dựng lỗi. Bạn ấy thấy CRLF trong colors.txt và chữ B hoa trong Book.java nên muốn sửa cả hai trong một commit.',
+ 'Create .gitattributes with *.txt text eol=lf. Stage the rule. Renormalize colors.txt. Rename Book.java to temp.java with Git. Rename temp.java to book.java with Git. Commit the changes.|Tạo .gitattributes với *.txt text eol=lf. Chọn tệp quy tắc. Chuẩn hoá lại colors.txt. Dùng Git đổi Book.java thành temp.java. Dùng Git đổi temp.java thành book.java. Commit các thay đổi.',
+ 'The index has LF for colors.txt.|Vùng chờ có LF cho colors.txt.~The tracked spelling now matches book.java.|Tên được theo dõi giờ khớp book.java.',
+ ['git add colors.txt~it would create a shared rule|lệnh sẽ tạo quy tắc chung~no attributes were written|không có thuộc tính nào được ghi','git mv Book.java temp.java~the rename was complete|đổi tên đã xong~the tracked name was still temporary|tên được theo dõi vẫn là tên tạm'])
+]]

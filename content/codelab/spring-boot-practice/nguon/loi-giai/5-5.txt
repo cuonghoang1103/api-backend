@@ -1,0 +1,22 @@
+=== 55-1
+[vi]
+`Form` đã có `@NotBlank`, `@Min`, `@Max`, `Errors` đã có handler. Vậy mà tên rỗng và ngày 0 vẫn được **201**. Đủ luật, đủ người xử lý, thiếu người **ra lệnh kiểm**: tham số chỉ có `@RequestBody`. Annotation trên record tự nó không chạy.
+
+Thêm `@Valid` trước `@RequestBody`. Spring kiểm ngay sau khi đọc JSON; vi phạm thì ném `MethodArgumentNotValidException`, advice biến nó thành `ProblemDetail`.
+[code]
+**Chạy tay trên phiên mới:** gửi 15 ngày: `errors.days = Max`, 400. Gửi tên rỗng và 0 ngày: `device = NotBlank`, `days = Min`, cả hai trong một phản hồi. `issue` không hề chạy, nên `GET /loans/1` vẫn 404 và id chưa bị tiêu. Phiếu hợp lệ sau đó vẫn 201 với `Location`.
+
+**Sửa nhầm:** tự viết `if (days > 14) throw …` trong `issue`. Chặn được ngày nhưng quên tên, lỗi mỗi nơi một kiểu, và nếu kiểm sau `put` thì dữ liệu sai đã nằm trong kho.
+
+**Đi làm:** luật định dạng đặt ở DTO; luật cần dữ liệu (thiết bị còn không, người này được mượn mấy cái) đặt ở service. Chỉ gắn annotation mà quên `@Valid` là lỗi review rất hay gặp, nên mỗi luật cần một test gửi dữ liệu sai thật.
+
+[en]
+`Form` already has `@NotBlank`, `@Min`, `@Max`, and `Errors` has a handler. Yet a blank name with zero days gets **201**. The rules exist, the handler exists, but nobody **orders the check**: the parameter only has `@RequestBody`. Annotations on a record do not run by themselves.
+
+Add `@Valid` before `@RequestBody`. Spring validates right after reading the JSON; a violation throws `MethodArgumentNotValidException`, which the advice turns into a `ProblemDetail`.
+[code]
+**Trace on a fresh start:** send 15 days: `errors.days = Max`, 400. Send a blank name and 0 days: `device = NotBlank` and `days = Min` in one response. `issue` never runs, so `GET /loans/1` is still 404 and no id is used up. A later valid ticket is still 201 with `Location`.
+
+**Wrong fix:** writing `if (days > 14) throw …` inside `issue`. It blocks the days but forgets the name, errors take different shapes, and if you check after `put`, bad data is already stored.
+
+**At work,** put format rules on the DTO and rules that need data (is the device free, how many may this person borrow) in the service. Annotating and forgetting `@Valid` is a very common review finding, so give each rule a test that sends bad data.

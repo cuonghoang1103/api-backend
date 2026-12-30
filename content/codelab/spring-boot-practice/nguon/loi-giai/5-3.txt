@@ -1,0 +1,132 @@
+=== 53-1
+[vi]
+Ca dài 0 phút: `start=8, end=8`. Đừng đoán theo ý nghĩa, hãy tính: `isOrdered()` trả `end >= start`, tức `8 >= 8`, là `true`. `@AssertTrue` hài lòng và request được **200**.
+
+- **400**: đúng nếu viết `>`. Đây là đáp án theo ý định "phải kết thúc sau".
+- **422**: nghe hợp nghĩa "dữ liệu đúng cú pháp nhưng sai luật", nhưng Spring trả 400 cho lỗi validation của `@RequestBody` trừ khi bạn đổi.
+- **500**: dễ nghĩ annotation trên phương thức `isOrdered` sẽ lỗi; thực ra validator kiểm getter như một thuộc tính boolean.
+
+Đầu vào `end=7` không lộ lỗi vì `>=` cũng từ chối nó. Chỉ **đúng điểm bằng nhau** mới lộ.
+
+[en]
+A zero-minute shift: `start=8, end=8`. Do not guess from intent, compute: `isOrdered()` returns `end >= start`, that is `8 >= 8`, which is `true`. `@AssertTrue` is satisfied and the request gets **200**.
+
+- **400** would be right with `>`. It answers the intention "it must end later".
+- **422** sounds apt for "well-formed but against the rules", but Spring returns 400 for `@RequestBody` validation failures unless you change it.
+- **500**: one may think an annotation on `isOrdered` breaks; in fact the validator checks the getter as a boolean property.
+
+`end=7` hides the bug because `>=` rejects it as well. Only the **exact point of equality** shows it.
+
+=== 53-2
+[vi]
+Trả máy lúc 10, người sau nhận lúc 10: có trùng không? Không, vì khoảng `[a, b)` lấy đầu mà **không lấy cuối**. Đó là ý nghĩa của ngoặc vuông và ngoặc tròn.
+
+Phần chung của hai khoảng bắt đầu ở điểm bắt đầu **muộn hơn** và kết thúc ở điểm kết thúc **sớm hơn**. Phần chung có thật khi `max(a,c) < min(b,d)`. Trước đó phải chắc mỗi khoảng có độ dài dương.
+[code]
+**Chạy tay** `8 10 9 12`: `max = 9`, `min = 10`, `9 < 10`, `BUSY`. `8 10 10 12`: `10 < 10` sai, `FREE`. `4 4 0 9`: khoảng đầu rỗng, `INVALID`.
+
+Dòng `8 10 10 12` phân biệt ba cách viết:
+- Đúng: `FREE`.
+- `<=`: `BUSY`, quầy từ chối lịch nối đuôi.
+- `Math.min(a,c)` (bản đầu): `8 < 10`, cũng `BUSY`, và còn báo trùng cho nhiều khoảng rời hẳn nhau.
+
+Hãy thử cả khi khoảng này nằm trọn trong khoảng kia, chứ không chỉ lệch nhau một phần.
+
+**Phỏng vấn:** bài "hai cuộc họp có trùng không" rất quen. Viết `a < d && c < b` cũng đúng; chọn cách bạn giải thích được. Một hệ đặt lịch thật còn phải chặn hai người đặt cùng lúc ở database, validator trong Java không làm được.
+
+[en]
+One borrower returns at 10, the next collects at 10: is that a clash? No, because `[a, b)` includes its start and **excludes its end**. That is what the square and round brackets mean.
+
+The shared part of two intervals begins at the **later** start and ends at the **earlier** end. It exists when `max(a,c) < min(b,d)`. First make sure each interval has positive length.
+[code]
+**Trace** `8 10 9 12`: `max = 9`, `min = 10`, `9 < 10`, `BUSY`. `8 10 10 12`: `10 < 10` is false, `FREE`. `4 4 0 9`: the first interval is empty, `INVALID`.
+
+The line `8 10 10 12` separates three versions:
+- Correct: `FREE`.
+- `<=`: `BUSY`, so back-to-back bookings are refused.
+- `Math.min(a,c)` (the starter): `8 < 10`, also `BUSY`, and it reports clashes for many fully separate intervals.
+
+Also try one interval entirely inside the other, not only partial overlap.
+
+**Interview:** "do two meetings overlap?" is very common. `a < d && c < b` is equally correct; pick the one you can explain. A real booking system must also block two simultaneous bookings in the database, which a Java validator cannot.
+
+=== 53-3
+[vi]
+Ba test, chỉ `empty` đỏ: ca 8–8 được nhận. `later` (8–9) và `reversed` (8–7) đã đúng. Vậy phép so sánh gần đúng, chỉ sai **đúng tại điểm bằng**: `end >= start` cho phép dài 0 phút.
+
+Sửa thành `end > start`. Tên phương thức bắt đầu bằng `is` để validator coi nó là một thuộc tính.
+[code]
+**Chạy tay:** `end=8`: `8 > 8` sai, `@AssertTrue` vi phạm, 400 trước khi vào `save`. `end=9` đúng, 200. `end=7` sai, 400.
+
+**Sửa nhầm:** `end != start`. `empty` và `later` xanh, nhưng `end=7` giờ lọt qua, ca trực dài âm một phút. Đây là lý do phải chạy **cả ba** test sau khi sửa, không chỉ test vừa đỏ.
+
+**Cách khác:** ràng buộc cấp lớp (annotation riêng kèm `ConstraintValidator<..., Window>`) cho phép gắn lỗi vào đúng trường `end`, giao diện tô đúng ô. Với `isOrdered`, lỗi mang tên thuộc tính `ordered`, client không biết đó là ô nào. Đổi lại phải viết thêm hai kiểu. Dự án nhỏ dùng `@AssertTrue` là hợp lý.
+
+[en]
+Three tests, only `empty` fails: the 8–8 shift is accepted. `later` (8–9) and `reversed` (8–7) already behave. So the comparison is nearly right and wrong **exactly at equality**: `end >= start` allows zero minutes.
+
+Change it to `end > start`. The method name starts with `is` so the validator treats it as a property.
+[code]
+**Trace:** `end=8`: `8 > 8` is false, `@AssertTrue` is violated, 400 before `save`. `end=9` holds, 200. `end=7` is false, 400.
+
+**Wrong fix:** `end != start`. `empty` and `later` pass, but `end=7` now slips through, a shift of minus one minute. Hence run **all three** tests after a fix, not just the one that was red.
+
+**Alternative:** a class-level constraint (your own annotation with a `ConstraintValidator<..., Window>`) can attach the error to `end`, so the UI highlights the right box. With `isOrdered` the error is named after the property `ordered`, and the client cannot tell which box that is. The price is two extra types. For a small project `@AssertTrue` is reasonable.
+
+=== 53-4
+[vi]
+Cần các khoảng bảo dưỡng **đụng vào** `[10, 12)`. Đừng chỉ nhìn giờ bắt đầu: khoảng 9–13 bắt đầu trước 10 mà vẫn bao trùm cả mục tiêu.
+
+Hai khoảng giao nhau khi mỗi khoảng bắt đầu **trước khi khoảng kia kết thúc**: `start_at < 12` và `finish > 10`. Thêm `start_at < finish` để loại dữ liệu rỗng hoặc đảo ngược.
+[code]
+**Chạy tay:** dòng 1 (8–10): `10 > 10` sai, chỉ chạm mép. Dòng 2 (9–13): cả ba đúng. Dòng 3 (11–11): rỗng, loại. Dòng 4 (12–13): `12 < 12` sai. Chỉ còn id 2.
+
+`BETWEEN 10 AND 12` trên `start_at` sai theo cả hai hướng: bỏ sót 9–13 và lấy nhầm 12–13 (vì `BETWEEN` gồm hai đầu). Dòng 3 cũng lọt vào.
+
+Dùng dấu nghiêm ngặt `<`, `>` vì khoảng không tính điểm cuối; đổi thành `<=` là hai lịch nối đuôi bị báo trùng.
+
+PostgreSQL có kiểu `int4range` với toán tử `&&`, và ràng buộc `EXCLUDE` để **cấm** chèn khoảng trùng, chắc hơn kiểm trong ứng dụng. Cần nhớ tạo range từ cận đảo ngược sẽ báo lỗi.
+
+[en]
+You need maintenance windows that **touch** `[10, 12)`. Do not look only at start times: the window 9–13 starts before 10 yet covers the whole target.
+
+Two intervals overlap when each starts **before the other ends**: `start_at < 12` and `finish > 10`. Add `start_at < finish` to drop empty or reversed data.
+[code]
+**Trace:** row 1 (8–10): `10 > 10` is false, they only meet. Row 2 (9–13): all three hold. Row 3 (11–11): empty, dropped. Row 4 (12–13): `12 < 12` is false. Only id 2 remains.
+
+`BETWEEN 10 AND 12` on `start_at` is wrong both ways: it misses 9–13 and wrongly takes 12–13 (`BETWEEN` includes its ends). Row 3 gets in too.
+
+Use strict `<` and `>` because intervals exclude their end; with `<=` back-to-back slots count as clashes.
+
+PostgreSQL offers `int4range` with the `&&` operator, and `EXCLUDE` constraints that **forbid** inserting overlaps, which is stronger than checking in the application. Note that building a range with reversed bounds raises an error.
+
+=== 53-5
+[vi]
+Chữ số kiểm tra giúp bắt lỗi gõ: số cuối phải bằng **hàng đơn vị** của tổng ba số đầu. "Hàng đơn vị" là `sum % 10`.
+
+Làm hai chặng và đừng đảo: trước hết chuỗi có đúng bốn chữ số ASCII không (`FORMAT`), sau đó mới tính (`CHECK` hay `OK`). `charAt(i) - '0'` đổi ký tự thành số.
+[code]
+**Chạy tay** `7894`: khớp mẫu; `7+8+9 = 24`, `24 % 10 = 4`, bằng ký tự cuối, `OK`. `1237`: tổng 6, cuối 7, `CHECK`. `A234` và `123` dừng ở `FORMAT`.
+
+Lỗi quên `% 10` rất đánh lừa: mọi mã có tổng nhỏ hơn 10, như `0000`, vẫn đúng. Phải thử một mã có tổng từ hai chữ số, như `7894`, mới thấy `CHECK` sai.
+
+Nếu bỏ kiểm định dạng, `123` làm `charAt(3)` nổ, còn `A234` tính ra một con số vô nghĩa rồi trả `CHECK`, đổ lỗi sai chỗ.
+
+`[0-9]` rõ hơn `Character.isDigit`, vốn nhận cả chữ số của hệ chữ khác.
+
+Trong Spring, đây là ruột của một `ConstraintValidator`. Thông lệ là trả `true` khi giá trị `null` và để `@NotNull` lo chuyện thiếu.
+
+[en]
+A check digit catches typing errors: the last digit must equal the **units digit** of the sum of the first three. "Units digit" is `sum % 10`.
+
+Two stages, in this order: is the string exactly four ASCII digits (`FORMAT`), and only then compute (`CHECK` or `OK`). `charAt(i) - '0'` turns a character into a number.
+[code]
+**Trace** `7894`: matches; `7+8+9 = 24`, `24 % 10 = 4`, equal to the last digit, `OK`. `1237`: sum 6, last 7, `CHECK`. `A234` and `123` stop at `FORMAT`.
+
+Forgetting `% 10` is deceptive: every code whose sum is below 10, like `0000`, still works. You need a two-digit sum such as `7894` to see the wrong `CHECK`.
+
+Without the format check, `123` crashes on `charAt(3)`, and `A234` computes a meaningless number and returns `CHECK`, blaming the wrong thing.
+
+`[0-9]` is clearer than `Character.isDigit`, which also accepts digits from other scripts.
+
+In Spring this is the core of a `ConstraintValidator`. The convention is to return `true` for `null` and let `@NotNull` handle absence.

@@ -1,0 +1,126 @@
+=== 54-1
+[vi]
+`Form` có `@NotBlank(groups = Create.class)` trên `name`, còn `@Min(1)` trên `days` không ghi nhóm nào, tức thuộc nhóm `Default`. Controller viết `@Validated(Create.class)`: **chỉ** kiểm nhóm `Create`. `name = "B"` hợp lệ, `days = 0` không ai hỏi tới. Kết quả **200**.
+
+- **400**: nhìn thấy `@Min(1)` và giá trị 0 thì rất muốn chọn, nhưng ràng buộc đó đang tắt.
+- **409**: xung đột với dữ liệu đang có, như trùng khoá; không liên quan validation.
+- **422**: hợp nghĩa "sai luật", nhưng Spring không tự dùng mã này ở đây.
+
+Bẫy chính: đã chỉ định nhóm thì `Default` **không** tự đi kèm.
+
+[en]
+`Form` has `@NotBlank(groups = Create.class)` on `name`, while `@Min(1)` on `days` names no group, so it belongs to `Default`. The controller says `@Validated(Create.class)`: check the `Create` group **only**. `name = "B"` is fine and nobody asks about `days = 0`. The result is **200**.
+
+- **400** is very tempting when you see `@Min(1)` and a 0, but that constraint is switched off.
+- **409** means a conflict with existing data, such as a duplicate key; not validation.
+- **422** fits "breaks a rule", but Spring does not use it here on its own.
+
+The trap: once you name a group, `Default` does **not** come along.
+
+=== 54-2
+[vi]
+Khi sửa một phần (PATCH), "không gửi ghi chú" và "xoá ghi chú" là hai ý khác nhau, mà một chuỗi `null` không phân biệt được. Vì vậy đầu vào tách riêng **lệnh**: `KEEP`, `CLEAR`, `SET:…`.
+
+Đọc lệnh trước, giá trị sau: `KEEP` trả ghi chú cũ, `CLEAR` trả `-`, còn lại cắt bốn ký tự `SET:`.
+[code]
+**Chạy tay** `blue CLEAR`: lệnh không phải `KEEP`, khớp `CLEAR`, trả `-`. `blue KEEP` trả `blue`. `- SET:new` trả `new`: ghi chú đang rỗng vẫn gán được.
+
+Lỗi hay mắc là gộp `CLEAR` vào nhánh giữ nguyên: người dùng bấm xoá, màn hình báo thành công, ghi chú vẫn đó. Đầu vào `- CLEAR` không lộ được gì vì cũ và mới đều là `-`; phải xoá một ghi chú **đang có chữ**. Bản đầu thì `SET` không có tác dụng.
+
+Trong Java thật, record `Patch(String note)` cho `null` cả khi JSON vắng khoá lẫn khi ghi `"note": null`. Muốn phân biệt, phải theo dõi khoá **có xuất hiện không**: đọc thành `JsonNode`/`Map`, hoặc DTO có setter đánh dấu. Đây là câu hỏi thiết kế PATCH đáng nói khi phỏng vấn.
+
+[en]
+In a partial update (PATCH), "did not send a note" and "delete the note" are different intentions, and a `null` string cannot tell them apart. So the input carries a separate **command**: `KEEP`, `CLEAR`, `SET:…`.
+
+Read the command first, the value second: `KEEP` returns the old note, `CLEAR` returns `-`, otherwise cut off the four characters `SET:`.
+[code]
+**Trace** `blue CLEAR`: not `KEEP`, matches `CLEAR`, returns `-`. `blue KEEP` returns `blue`. `- SET:new` returns `new`: an empty note can be set.
+
+The common mistake is folding `CLEAR` into the keep branch: the user presses delete, the screen reports success, the note stays. `- CLEAR` reveals nothing since old and new are both `-`; delete a note **that has text**. In the starter, `SET` has no effect.
+
+In real Java, a record `Patch(String note)` gets `null` both when the key is absent and when the JSON says `"note": null`. To distinguish them, track whether the key **appeared**: read a `JsonNode`/`Map`, or a DTO whose setter records the fact. A good PATCH design point to raise in interviews.
+
+=== 54-3
+[vi]
+`blank` đỏ đúng cách (400), còn `zero` gửi `days: 0` lại được 200. Hai ràng buộc cùng nằm trên một record mà một cái chạy, một cái không. Khác nhau: `@NotBlank` khai `groups = Create.class`, `@Min(1)` không khai nên thuộc `Default`. Endpoint chỉ kích hoạt `Create`.
+
+Liệt kê cả hai nhóm: `@Validated({Create.class, Default.class})`. `Default` ở đây là `jakarta.validation.groups.Default`.
+[code]
+**Chạy tay:** `zero`: nhóm `Default` bật, `0 < 1`, 400. `blank`: nhóm `Create` vẫn bật, 400. `valid`: qua cả hai, 200.
+
+**Sửa nhầm:**
+- Thay bằng `@Valid`: chỉ còn `Default`. `zero` xanh, `blank` đỏ. Đổi lỗi này lấy lỗi kia.
+- Chuyển `@Min` vào nhóm `Create`: test xanh, nhưng đề bảo giữ ràng buộc; và luồng khác đang dùng `Default` sẽ mất kiểm `days`.
+
+**Cách khác:** `interface Create extends Default` để chọn `Create` là kéo theo `Default`. Hoặc tách hai DTO cho tạo và sửa; lặp vài trường nhưng người đọc không phải suy nhóm. Nhiều đội chọn cách tách.
+
+[en]
+`blank` behaves (400), while `zero` sends `days: 0` and gets 200. Two constraints on one record, one runs and one does not. The difference: `@NotBlank` declares `groups = Create.class`; `@Min(1)` declares none, so it is in `Default`. The endpoint activates only `Create`.
+
+List both: `@Validated({Create.class, Default.class})`, where `Default` is `jakarta.validation.groups.Default`.
+[code]
+**Trace:** `zero`: `Default` is active, `0 < 1`, 400. `blank`: `Create` is still active, 400. `valid`: passes both, 200.
+
+**Wrong fixes:**
+- Replacing it with `@Valid` leaves only `Default`. `zero` passes and `blank` fails, one bug traded for another.
+- Moving `@Min` into `Create` turns tests green, but the task says to keep the constraints, and any other flow using `Default` loses the `days` check.
+
+**Alternatives:** `interface Create extends Default`, so choosing `Create` brings `Default` along. Or two DTOs for create and update: a few repeated fields, but no reader has to work out groups. Many teams prefer that.
+
+=== 54-4
+[vi]
+Ba dòng, ba tình huống: patch `{}`, patch `{"note": null}`, patch `{"note": "new"}`. Câu hỏi quyết định là **khoá `note` có mặt không**, không phải giá trị của nó có `NULL` không.
+
+Toán tử `?` của `jsonb` trả lời "có khoá không"; `->>` lấy giá trị dạng text, và cho `NULL` trong cả hai trường hợp vắng khoá lẫn JSON `null`.
+[code]
+**Chạy tay:** dòng 1: `?` sai, giữ `old`. Dòng 2: `?` đúng, `->>` ra `NULL`, ghi chú bị xoá. Dòng 3: ra `new`.
+
+`coalesce(patch->>'note', note)` ngắn và nghe hợp lý, nhưng nó không thấy khác biệt giữa dòng 1 và 2: dòng 2 vẫn còn `old`, yêu cầu xoá bị nuốt. Dữ liệu chỉ có dòng 1 và 3 sẽ không lộ.
+
+Chuỗi rỗng `""` là một giá trị thật, khác `NULL`: truy vấn trả chuỗi rỗng, đúng ý người gửi.
+
+Đây là câu `SELECT` xem trước kết quả; muốn lưu thì dùng cùng `CASE` trong `UPDATE`. Khi dùng `?` qua JDBC, dấu hỏi bị hiểu là tham số; dùng `jsonb_exists(patch, 'note')` hoặc viết `??` với driver PostgreSQL.
+
+[en]
+Three rows, three situations: patch `{}`, patch `{"note": null}`, patch `{"note": "new"}`. The deciding question is **whether the key `note` is present**, not whether its value is `NULL`.
+
+The `jsonb` operator `?` answers "is there such a key"; `->>` extracts text and gives `NULL` both for a missing key and for JSON `null`.
+[code]
+**Trace:** row 1: `?` is false, keep `old`. Row 2: `?` is true, `->>` gives `NULL`, the note is cleared. Row 3: `new`.
+
+`coalesce(patch->>'note', note)` is short and sounds right, but it cannot tell row 1 from row 2: row 2 keeps `old` and the delete request is swallowed. Data with only rows 1 and 3 will not expose it.
+
+An empty string `""` is a real value, unlike `NULL`: the query returns it, which is what the sender meant.
+
+This `SELECT` previews the result; to persist it, use the same `CASE` in an `UPDATE`. Through JDBC the `?` is read as a parameter; use `jsonb_exists(patch, 'note')`, or `??` with the PostgreSQL driver.
+
+=== 54-5
+[vi]
+Ticket ghi "tên bắt buộc khi sửa", nhưng "sửa" có hai kiểu. **PUT** thay cả đối tượng, nên thiếu tên là sai. **PATCH** chỉ gửi phần muốn đổi, nên thiếu tên nghĩa là giữ nguyên. Cả hai đều không được đặt tên **rỗng**.
+
+Viết điều kiện từ chối thành một biểu thức: rỗng, hoặc (PUT và thiếu). `&&` được tính trước `||`, đúng ý này.
+[code]
+**Chạy tay** `PATCH -`: không rỗng; không phải PUT, `OK`. `PUT -`: thiếu và là PUT, `NAME`. `PATCH _`: rỗng, `NAME`.
+
+Hai cách viết lệch:
+- Bỏ điều kiện PUT (thiếu là từ chối): `PATCH -` thành `NAME`, client chỉ muốn đổi ghi chú bị buộc gửi lại tên.
+- "PATCH thì khỏi kiểm": `PATCH _` được `OK` và tên bị xoá trắng trong dữ liệu.
+
+Bản đầu luôn trả `NAME`.
+
+Spring không suy nhóm validation từ động từ HTTP. Bạn phải chọn nhóm (hoặc DTO) riêng cho từng endpoint. Lưu ý `@NotBlank` coi `null` là vi phạm, nên không dùng được cho trường được phép vắng trong PATCH.
+
+[en]
+The ticket says "name required on edit", but there are two kinds of edit. **PUT** replaces the whole object, so a missing name is wrong. **PATCH** sends only what should change, so a missing name means keep it. Neither may set an **empty** name.
+
+Write the rejection as one expression: empty, or (PUT and missing). `&&` binds tighter than `||`, which is what you want.
+[code]
+**Trace** `PATCH -`: not empty, not PUT, `OK`. `PUT -`: missing and PUT, `NAME`. `PATCH _`: empty, `NAME`.
+
+Two skewed versions:
+- Dropping the PUT condition (missing is always rejected): `PATCH -` gives `NAME`, so a client changing only a note must resend the name.
+- "PATCH needs no checks": `PATCH _` gets `OK` and the stored name is wiped.
+
+The starter always returns `NAME`.
+
+Spring does not infer validation groups from the HTTP verb. You choose a group (or DTO) per endpoint. Note that `@NotBlank` treats `null` as a violation, so it cannot guard a field that PATCH may omit.

@@ -1,0 +1,30 @@
+=== 46-1
+[vi]
+`preview` đã đúng ngày, `fetch` đọc lại được phiếu. Hai test đỏ nói về **hợp đồng HTTP**, không về nghiệp vụ.
+
+`location`: POST tạo phiếu nhưng trả 200 và `Location=null`. Client nhận được dữ liệu mà không biết địa chỉ của thứ vừa tạo. Dùng `ResponseEntity.created(URI.create("/loans/" + id)).body(ticket)`: mã 201 kèm `Location`.
+
+`missing`: `GET /loans/3` chưa có phiếu mà trả **200 thân rỗng**, vì `ResponseEntity.ok(null)` vẫn là "thành công". `ResponseEntity.of(Optional.ofNullable(issued.get(id)))` cho 200 khi có giá trị và 404 khi rỗng.
+
+Sau khi sửa, các dòng 201, 404 và `Location` phải khớp:
+[code]
+**Chạy tay trên phiên mới:** POST lần đầu, `issued` rỗng nên id 1, trả 201, `Location: /loans/1`. GET đúng địa chỉ đó trả phiếu. GET `/loans/3` tra không thấy, 404.
+
+**Bẫy:** chỉ đổi mã thành 201 mà quên `Location`, hoặc ghi `Location: /loans` chung chung. Một bẫy khác: `ResponseEntity.ok(issued.get(id))` kèm `if (ticket == null) throw new RuntimeException()` cho 500, tức đổ lỗi cho server trong khi client hỏi một thứ không tồn tại.
+
+**Đi làm:** `Location` tương đối là đủ cho client cùng hệ thống. Muốn địa chỉ tuyệt đối sau reverse proxy thì phải cấu hình để ứng dụng biết tên miền thật.
+
+[en]
+`preview` already gets the date right and `fetch` reads a ticket back. The two failing tests are about the **HTTP contract**, not the business rule.
+
+`location`: POST creates a ticket but returns 200 with `Location=null`. The client gets data without knowing the address of what it just created. Use `ResponseEntity.created(URI.create("/loans/" + id)).body(ticket)`: status 201 plus `Location`.
+
+`missing`: `GET /loans/3` has no ticket yet returns **200 with an empty body**, because `ResponseEntity.ok(null)` is still "success". `ResponseEntity.of(Optional.ofNullable(issued.get(id)))` gives 200 with a value and 404 when empty.
+
+After the fix, the 201, 404 and `Location` lines must match:
+[code]
+**Trace on a fresh start:** first POST, `issued` is empty so id 1, returns 201 with `Location: /loans/1`. GET that address returns the ticket. GET `/loans/3` finds nothing, 404.
+
+**Traps:** changing only the status to 201 and forgetting `Location`, or writing a generic `Location: /loans`. Another: keeping `ok` and adding `throw new RuntimeException()` for a missing ticket gives 500, blaming the server when the client asked for something that does not exist.
+
+**At work,** a relative `Location` is enough for clients in the same system. Absolute addresses behind a reverse proxy need the application to be told the real host name.

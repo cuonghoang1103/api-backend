@@ -1,0 +1,128 @@
+=== 45-1
+[vi]
+Xoá xong, không còn gì để gửi lại. Mã nào nói "làm được rồi, và **không có nội dung**"? Đó là **204 No Content**, tạo bằng `ResponseEntity.noContent().build()`.
+
+- **200**: cũng là thành công, và `ok().build()` cũng cho thân rỗng, nên nhìn thân không phân biệt được. Nhưng hợp đồng đòi 204.
+- **201**: dành cho việc **tạo mới**, thường kèm header `Location`.
+- **404**: nghĩa là không tìm thấy thẻ. Một số người nghĩ "xoá rồi thì không còn", nhưng 404 báo thất bại của chính yêu cầu này.
+
+`ResponseEntity<Void>` chỉ nói kiểu thân trong Java; mã trạng thái do builder bạn gọi quyết định.
+
+[en]
+After a delete there is nothing to send back. Which code says "done, and there is **no content**"? **204 No Content**, built with `ResponseEntity.noContent().build()`.
+
+- **200** also means success, and `ok().build()` has an empty body too, so the body cannot tell them apart. The contract asks for 204.
+- **201** is for **creating** something, usually with a `Location` header.
+- **404** means the tag was not found. Some think "it is deleted, so it is gone", but 404 reports the failure of this very request.
+
+`ResponseEntity<Void>` only describes the body type in Java; the builder you call decides the status.
+
+=== 45-2
+[vi]
+Người dùng đếm trang từ 1, database đếm số dòng **bỏ qua** từ 0. Trang 1 bỏ 0 dòng, trang 3 cỡ 5 bỏ hai trang trước, tức `(3 - 1) * 5 = 10`.
+
+Kiểm biên đầu vào trước, rồi tính `offset`, rồi `count` là số dòng còn lại nhưng không quá `size` và không âm.
+[code]
+**Chạy tay** `3 5 12`: offset 10, còn 2 dòng, `min(5, 2) = 2`, `10 + 2 < 12` sai: `10:2:false`. Với `4 5 1`, offset 15 đã vượt tổng 1, `total - offset` âm nên `max(0, ...)` giữ `count = 0`.
+
+Ba chỗ dễ sai:
+- `page * size` thay cho `(page - 1) * size`: dòng đầu ra `15:0:false`, trang cuối "biến mất".
+- Quên `L`: `2147483647 50 10` làm phép nhân `int` tràn thành số vô nghĩa. `(page - 1L)` ép cả phép tính sang `long`.
+- Không chặn `size`: client xin một triệu dòng một lần.
+
+Trong Spring Data, `PageRequest.of(page - 1, size)` nhận số trang **từ 0**, nên chỗ trừ 1 vẫn là việc của bạn. Trần 50 cũng không tự có.
+
+[en]
+Users count pages from 1; the database counts rows to **skip** from 0. Page 1 skips 0 rows; page 3 of size 5 skips the two earlier pages, `(3 - 1) * 5 = 10`.
+
+Check the bounds first, then compute `offset`, then `count`: the rows left, capped at `size` and never negative.
+[code]
+**Trace** `3 5 12`: offset 10, 2 rows left, `min(5, 2) = 2`, `10 + 2 < 12` is false: `10:2:false`. For `4 5 1`, offset 15 is beyond the total of 1, so `total - offset` is negative and `max(0, ...)` keeps `count = 0`.
+
+Three easy mistakes:
+- `page * size` instead of `(page - 1) * size`: the first line gives `15:0:false` and the last page "disappears".
+- Dropping the `L`: `2147483647 50 10` overflows the `int` multiplication into nonsense. `(page - 1L)` makes the whole calculation `long`.
+- No cap on `size`: a client asks for a million rows at once.
+
+In Spring Data, `PageRequest.of(page - 1, size)` takes a **zero-based** page, so subtracting 1 is still your job. The cap of 50 is not built in either.
+
+=== 45-3
+[vi]
+Client đợi 204 nhưng nhận 200. Thân cả hai đều rỗng nên nhìn bằng mắt không thấy gì sai; test `remove` thì so mã trạng thái. Nguyên nhân ở dòng `ResponseEntity.ok().build()`.
+
+Đổi thành `ResponseEntity.noContent().build()`. Kiểu trả `ResponseEntity<Void>` giữ nguyên.
+[code]
+**Chạy tay:** `DELETE /tags/8` đổi `"8"` thành `int`, hàm chạy, trả 204 không thân. `DELETE /tags/oops` không đổi được sang `int`, Spring trả 400 trước khi vào hàm; hành vi này vốn đúng, đừng phá.
+
+**Sửa nhầm:** thêm `@ResponseStatus(HttpStatus.NO_CONTENT)` lên phương thức mà vẫn trả `ResponseEntity.ok()`. Mã nằm trong `ResponseEntity` được dùng, nên có thể vẫn là 200.
+
+**Cách khác:** khai `void` kèm `@ResponseStatus(NO_CONTENT)`. Gọn khi luôn chỉ có một kết cục. Khi cần "không có thẻ 8 thì 404", `ResponseEntity` cho bạn rẽ nhánh.
+
+**Phỏng vấn:** `DELETE` được coi là idempotent, gọi nhiều lần thì trạng thái server như nhau. Lần thứ hai trả 204 hay 404 đều có người chọn; quan trọng là ghi rõ trong hợp đồng.
+
+[en]
+The client expects 204 and gets 200. Both bodies are empty, so nothing looks wrong by eye; the `remove` test compares the status. The cause is `ResponseEntity.ok().build()`.
+
+Change it to `ResponseEntity.noContent().build()`. The return type `ResponseEntity<Void>` stays.
+[code]
+**Trace:** `DELETE /tags/8` converts `"8"` to `int`, the method runs and returns 204 with no body. `DELETE /tags/oops` cannot be converted, so Spring answers 400 before the method; that behaviour is already right, keep it.
+
+**Wrong fix:** adding `@ResponseStatus(HttpStatus.NO_CONTENT)` to the method while still returning `ResponseEntity.ok()`. The status inside the `ResponseEntity` is used, so you may still get 200.
+
+**Alternative:** declare `void` with `@ResponseStatus(NO_CONTENT)`. Compact when there is only one outcome. When you need "no tag 8 means 404", `ResponseEntity` lets you branch.
+
+**Interview:** `DELETE` is considered idempotent: repeating it leaves the server in the same state. Whether the second call returns 204 or 404 is a choice; what matters is documenting it.
+
+=== 45-4
+[vi]
+"Cho tôi hai dòng **đứng sau** `(Mic, 1)`." Đứng sau theo thứ tự nào? Theo `label`, rồi `id`. Vậy điều kiện lọc phải so đúng theo cặp đó: nhãn lớn hơn `Mic`, **hoặc** nhãn bằng `Mic` và id lớn hơn 1. PostgreSQL viết gọn thành `(label, id) > ('Mic', 1)`.
+
+`ORDER BY label, id` cùng thứ tự ấy, rồi `LIMIT 2`.
+[code]
+**Chạy tay** thứ tự toàn bảng: `(Lens,2)`, `(Mic,1)`, `(Mic,4)`, `(Tripod,3)`. Những dòng sau `(Mic,1)` là `Mic 4` và `Tripod 3`.
+
+Câu `WHERE label > 'Mic'` chỉ trả `Tripod`: nó nhảy cóc qua `Mic 4`, người dùng không bao giờ thấy thiết bị đó ở trang nào. Lỗi chỉ lộ khi **hai dòng trùng tên nằm đúng ranh giới trang**.
+
+Thêm `(5, 'Mic')`: kết quả là `Mic 4`, `Mic 5`. Thêm `(0, 'Mic')`: nó đứng trước con trỏ nên không đổi gì.
+
+So với `OFFSET`, con trỏ không bị xê dịch khi có dòng mới chèn phía trước và không phải đọc rồi bỏ hàng nghìn dòng (khi có chỉ mục phù hợp). Đổi lại, không nhảy thẳng tới "trang 37" được.
+
+[en]
+"Give me two rows **after** `(Mic, 1)`." After in what order? By `label`, then `id`. So the filter must compare that same pair: a label greater than `Mic`, **or** equal to `Mic` with an id above 1. PostgreSQL writes it as `(label, id) > ('Mic', 1)`.
+
+`ORDER BY label, id` uses the same order, then `LIMIT 2`.
+[code]
+**Trace** the full order: `(Lens,2)`, `(Mic,1)`, `(Mic,4)`, `(Tripod,3)`. The rows after `(Mic,1)` are `Mic 4` and `Tripod 3`.
+
+`WHERE label > 'Mic'` returns only `Tripod`: it leaps over `Mic 4`, and the user never sees that device on any page. The bug shows only when **rows with equal names straddle a page boundary**.
+
+Add `(5, 'Mic')`: the result is `Mic 4`, `Mic 5`. Add `(0, 'Mic')`: it sorts before the cursor, so nothing changes.
+
+Compared with `OFFSET`, a cursor does not shift when rows are inserted earlier and need not read and discard thousands of rows (given a suitable index). The price: you cannot jump straight to "page 37".
+
+=== 45-5
+[vi]
+Máy quét mất mạng ngay sau khi gửi. Nó không biết server đã ghi phiếu hay chưa, nên gửi lại. Không nhận ra bản gửi lại thì một lần mượn thành hai. Cách giải: client kèm một **khoá** (idempotency key), server nhớ khoá đó đã cho ra gì.
+
+Phải nhớ cả **thiết bị** lẫn **id**. Khoá mới: cấp id. Khoá cũ, cùng thiết bị: trả id cũ. Khoá cũ, thiết bị khác: `409`, vì đó không phải bản gửi lại.
+[code]
+**Chạy tay** `x:A x:A x:B y:A`: `x` mới, id 1. `x:A` lặp, trả 1. `x:B` cùng khoá khác nội dung, `409`. `y` mới, `map` đang có một mục nên id 2. Ra `1,1,409,2`.
+
+`computeIfAbsent` chỉ tạo mục khi khoá chưa có, nên lần `409` không ghi đè dữ liệu gốc. Nếu dùng `put`, lượt `x:A` tiếp theo lại nhận `409`.
+
+Lỗi hay mắc là chỉ lưu id: dòng trên ra `1,1,1,2`, client tưởng đã mượn được B.
+
+`HashMap` ở đây đủ cho bài tuần tự. Ngoài thực tế, hai bản gửi có thể tới **cùng lúc** và server có nhiều bản chạy, nên thường dùng ràng buộc `UNIQUE` trên khoá trong database. Đây là câu thiết kế API hay gặp với thanh toán.
+
+[en]
+The scanner loses the network right after sending. It cannot know whether the loan was saved, so it sends again. If the server does not recognise the retry, one loan becomes two. The remedy: the client attaches a **key** (idempotency key) and the server remembers what that key produced.
+
+Remember both **device** and **id**. New key: assign an id. Known key, same device: return the old id. Known key, different device: `409`, because that is not a retry.
+[code]
+**Trace** `x:A x:A x:B y:A`: `x` is new, id 1. `x:A` repeats, 1. `x:B` reuses the key with different content, `409`. `y` is new and the map holds one entry, so id 2. Output `1,1,409,2`.
+
+`computeIfAbsent` creates an entry only for a missing key, so the `409` attempt does not overwrite the original. With `put`, the next `x:A` would get `409`.
+
+The common mistake is storing only the id: the line gives `1,1,1,2`, and the client believes it borrowed B.
+
+A `HashMap` is enough for this sequential exercise. In reality two copies can arrive **at once** and the server has several instances, so a `UNIQUE` constraint on the key in the database is typical. A common API design question around payments.

@@ -1,0 +1,116 @@
+=== 42-1
+[vi]
+`read()` trả thẳng `device`, mà record `Device` có ba thành phần: `id`, `label`, `locker`. Jackson (thư viện đổi đối tượng thành JSON) ghi **mọi** thành phần nó thấy lúc chạy, nên `locker: "B1"` ra ngoài.
+
+- `label`, `id`: cũng xuất hiện, nhưng đó là thông tin khách được xem, không phải rò rỉ.
+- **Không có trường nào**: dễ tin vì kiểu trả về là `Object`, tưởng Spring không biết bên trong có gì. Jackson nhìn **đối tượng thật**, không nhìn kiểu khai trên chữ ký.
+
+Cách chữa bền là trả một record riêng cho bên ngoài (DTO). `@JsonIgnore` trên `locker` cũng giấu được, nhưng giấu ở mọi nơi, kể cả màn hình nội bộ cần nó.
+
+[en]
+`read()` returns `device` itself, and the `Device` record has three components: `id`, `label`, `locker`. Jackson (the library that turns objects into JSON) writes **every** component it finds at runtime, so `locker: "B1"` goes out.
+
+- `label` and `id` also appear, but the customer is meant to see them; that is no leak.
+- **No internal field** is tempting because the return type is `Object`, as if Spring could not see inside. Jackson looks at the **actual object**, not the declared type.
+
+The durable fix is a separate record for outsiders (a DTO). `@JsonIgnore` on `locker` also hides it, but everywhere, including internal screens that need it.
+
+=== 42-2
+[vi]
+Đầu vào có bốn phần: id, tên, tủ, số lượt. Đầu ra chỉ có ba, và thứ bị bỏ chính là tủ. Nghĩa là bạn **chọn từng trường được phép ra**, chứ không lấy tất rồi xoá bớt.
+
+Tách theo dấu cách rồi ghép `p[0]`, `p[1]` viết thường, `p[3]`. Dùng `toLowerCase(Locale.ROOT)` để kết quả không đổi theo ngôn ngữ của máy.
+[code]
+**Chạy tay** `7 MIC B1 3`: `p = [7, MIC, B1, 3]`, ghép thành `7:mic:3`. `B1` không xuất hiện ở đâu.
+
+Lỗi hay mắc là lấy "ba phần đầu" `p[0..2]`: ra `7:mic:B1`, lộ đúng thứ cần giấu. Bản đầu thì đưa `p[2]` vào chỗ id. Khi số lượt trùng tình cờ với mã tủ, cả hai lỗi đều có thể lọt, nên dùng dữ liệu khác hẳn nhau khi thử.
+
+`Locale.ROOT` không phải chuyện làm cho đẹp: trên máy đặt tiếng Thổ Nhĩ Kỳ, `I` viết thường thành `ı` không chấm.
+
+Còn `USB MIC`? Tách theo dấu cách sẽ cắt tên làm đôi và đẩy lệch mọi trường. Khi tên nhiều từ, hãy nhận một đối tượng JSON có trường `label` riêng, như Spring làm với `@RequestBody`.
+
+[en]
+The input has four parts: id, name, locker, count. The output has three, and the missing one is the locker. So you **pick each field that may leave**, instead of taking everything and deleting some.
+
+Split on spaces and join `p[0]`, lowercased `p[1]`, and `p[3]`. `toLowerCase(Locale.ROOT)` keeps the result independent of the machine's language.
+[code]
+**Trace** `7 MIC B1 3`: `p = [7, MIC, B1, 3]`, giving `7:mic:3`. `B1` appears nowhere.
+
+A common mistake is taking "the first three" `p[0..2]`: that yields `7:mic:B1`, leaking exactly what must stay hidden. The starter puts `p[2]` where the id belongs. If a count happened to equal a locker code, such bugs could slip through, so test with clearly different values.
+
+`Locale.ROOT` is not cosmetic: on a machine set to Turkish, lowercase `I` becomes a dotless `ı`.
+
+And `USB MIC`? Splitting on spaces cuts the name in two and shifts every field. For multiword names, accept a JSON object with its own `label` field, as Spring does with `@RequestBody`.
+
+=== 42-3
+[vi]
+Test `publicView` in ra `{"id":7,"label":"Mic","locker":"B1"}` và đỏ ở `$.locker` không được tồn tại. Record `View(id, label)` đã khai sẵn mà chưa ai dùng: `read()` vẫn trả `device`.
+
+Trả `new View(device.id(), device.label())`. Jackson chỉ thấy hai thành phần của `View`, còn `Device` giữ nguyên cho phần nội bộ.
+[code]
+**Chạy tay:** `read` dựng `Device(7, "Mic", "B1")`, chép hai giá trị sang `View`, JSON ra hai trường. Test `identity` vẫn đạt vì `id` và `label` không đổi.
+
+**Sửa nhầm:**
+- Truyền `locker` rỗng: tên trường vẫn nằm trong JSON và `doesNotExist` đỏ. Truyền `null` còn nguy hơn: phép kiểm này có thể cho qua, trong khi hợp đồng vẫn nói rằng có tủ.
+- Xoá `locker` khỏi `Device`: JSON sạch nhưng kho mất thông tin.
+
+**Phỏng vấn:** "sao không trả thẳng entity?". Ba ý: lộ trường nội bộ, hợp đồng API đổi mỗi khi bảng đổi, và với JPA còn dễ vướng tải quan hệ lười (lazy loading) lúc ghi JSON.
+
+[en]
+`publicView` prints `{"id":7,"label":"Mic","locker":"B1"}` and fails because `$.locker` must not exist. The `View(id, label)` record is already declared but unused: `read()` still returns `device`.
+
+Return `new View(device.id(), device.label())`. Jackson sees only the two components of `View`, while `Device` stays intact for internal code.
+[code]
+**Trace:** `read` builds `Device(7, "Mic", "B1")`, copies two values into `View`, and the JSON has two fields. `identity` still passes because `id` and `label` are unchanged.
+
+**Wrong fixes:**
+- Passing an empty locker: the field name stays in the JSON and `doesNotExist` fails. Passing `null` is worse: that assertion may let it through while the contract still says a locker exists.
+- Removing `locker` from `Device`: the JSON is clean, but the store loses information.
+
+**Interview:** "why not return the entity directly?" Three points: internal fields leak, the API contract changes whenever the table does, and with JPA you also risk lazy loading while writing JSON.
+
+=== 42-4
+[vi]
+Danh mục phải có **cả thiết bị chưa ai mượn**. `JOIN` thường sẽ làm Tripod biến mất, vì nó không có dòng `loan` nào để ghép. Vậy dùng `LEFT JOIN` từ `device`.
+
+Rồi đếm gì? Với Tripod, `LEFT JOIN` vẫn cho **một dòng**, trong đó mọi cột của `loan` là `NULL`. `count(*)` đếm dòng nên ra 1. `count(l.id)` bỏ qua `NULL` nên ra 0.
+[code]
+**Chạy tay** dữ liệu mẫu: thiết bị 1 có phiếu 10, 11 nên `uses = 2`; thiết bị 2 có 12, `1`; thiết bị 3 không có, `0`; thiết bị 4 có 13, `1`. Sắp theo `id`.
+
+`GROUP BY d.id` là đủ để chọn thêm `d.label`, vì PostgreSQL biết `id` là khoá chính nên mỗi nhóm chỉ có một nhãn. Đừng gộp theo `label`: có hai thiết bị cùng tên `Mic` ở hai phòng, số lượt của chúng sẽ bị cộng chung.
+
+Muốn chỉ đếm phiếu chưa trả, đặt điều kiện trong `ON`, không đặt trong `WHERE`; ở `WHERE` nó lại loại Tripod. Đây là câu hỏi SQL phỏng vấn rất quen.
+
+[en]
+The catalogue must include **devices nobody has borrowed**. A plain `JOIN` makes Tripod vanish, since it has no `loan` row to pair with. So `LEFT JOIN` from `device`.
+
+Then what do you count? For Tripod, `LEFT JOIN` still yields **one row**, with every `loan` column `NULL`. `count(*)` counts rows and returns 1. `count(l.id)` ignores `NULL` and returns 0.
+[code]
+**Trace** the sample data: device 1 has loans 10 and 11, so `uses = 2`; device 2 has 12, `1`; device 3 has none, `0`; device 4 has 13, `1`. Sorted by `id`.
+
+`GROUP BY d.id` is enough to also select `d.label`, because PostgreSQL knows `id` is the primary key, so each group has one label. Do not group by `label`: two devices are called `Mic` in different rooms, and their counts would merge.
+
+To count only unreturned loans, put that condition in `ON`, not `WHERE`; in `WHERE` it would drop Tripod again. A very familiar SQL interview question.
+
+=== 42-5
+[vi]
+Phiếu ghi "nhận mọi trường từ form". Câu nên hỏi lại: người đổi tên có được đổi **tủ** không? Câu trả lời là chỉ `label`. Đã chỉ cho một trường thì nguyên tắc là **danh sách cho phép** (allowlist): thấy gì ngoài nó, từ chối cả yêu cầu.
+
+Ba trường hợp: không có cặp nào, giữ tên cũ; đúng một cặp `label=`, trả tên mới; còn lại `REJECT`. `substring(6)` cắt bỏ đúng sáu ký tự `label=`.
+[code]
+**Chạy tay** `Mic label=New locker=B2`: độ dài 3, khác 2, trả `REJECT`. `Mic label=New`: đúng một cặp, trả `New`. `Mic`: trả `Mic`.
+
+Lỗi hay mắc là kiểm `p.length < 2` rồi đọc `p[1]`: dòng đầu ra `New`, nhìn như thành công trong khi người gửi còn đòi đổi tủ. `Mic label=A label=B` cũng bị nhận thành `A`. Bản đầu trả `p[0]`, tức lặng lẽ không đổi gì.
+
+Trong Spring, đây là **mass assignment**: gắn thẳng form vào entity thì người ngoài sửa được cả `locker`, `role`, `price`. Chữa bằng DTO chỉ có những trường được sửa. Bỏ qua trường lạ thì dễ tương thích hơn, nhưng phía khách không biết yêu cầu của mình bị vứt đi một nửa.
+
+[en]
+The ticket says "accept every form field". Ask back: may whoever renames also change the **locker**? The answer is `label` only. With one permitted field, use an **allowlist**: anything else rejects the whole request.
+
+Three cases: no pairs keeps the old name; exactly one `label=` pair returns the new name; everything else is `REJECT`. `substring(6)` removes the six characters of `label=`.
+[code]
+**Trace** `Mic label=New locker=B2`: length 3, not 2, so `REJECT`. `Mic label=New`: one pair, returns `New`. `Mic`: returns `Mic`.
+
+A common mistake is checking `p.length < 2` and then reading `p[1]`: the first line yields `New`, looking successful while the sender also asked to move the locker. `Mic label=A label=B` is accepted as `A`. The starter returns `p[0]`, silently changing nothing.
+
+In Spring this is **mass assignment**: binding a form straight to an entity lets outsiders set `locker`, `role` or `price`. Fix it with a DTO holding only editable fields. Ignoring unknown fields is friendlier to clients, but they never learn half their request was thrown away.

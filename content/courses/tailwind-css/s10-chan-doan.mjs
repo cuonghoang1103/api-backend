@@ -1,3 +1,8 @@
+import G10_1 from './giang/twc-10-1.mjs';
+import G10_2 from './giang/twc-10-2.mjs';
+import G10_3 from './giang/twc-10-3.mjs';
+import G10_4 from './giang/twc-10-4.mjs';
+import G10_5 from './giang/twc-10-5.mjs';
 const REF = '?ref=%2Fcourses%2Ftailwind-css%2Flearn&reflabel=Tailwind%20CSS';
 /**
  * Tailwind CSS — Chương 10: Sách công thức CHẨN ĐOÁN.
@@ -19,6 +24,7 @@ export default {
       type: 'VIDEO',
       description: 'Một bảng bốn cột. Cột trái là &quot;lớp không ăn&quot; — cột phải là nguyên nhân. Bốn cột giữa là các câu hỏi Y/N. Không có câu hỏi nào là &quot;thử thêm !important&quot;.',
       content: `
+${G10_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.1</span>
 <h2>The decision tree, and the reflex it replaces</h2>
@@ -167,6 +173,7 @@ export default {
       type: 'VIDEO',
       description: 'Ba phép kiểm cho câu hỏi đầu tiên, bằng thứ có sẵn trong terminal. Chạy trên hai chỗ hỏng thật: 91 lớp alpha chết của Chương 6 và 76 lượt `bg-bg-elevated` của Chương 9.',
       content: `
+${G10_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.2</span>
 <h2>Q1: was the rule generated at all?</h2>
@@ -381,6 +388,7 @@ color: rgb(138, 141, 145)     &lt;- MAU DAY, khong phai 70% alpha
       type: 'VIDEO',
       description: 'Khi quy tắc TỒN TẠI nhưng KHÔNG áp, DevTools kẻ gạch lên nó và hiển thị cái đang thắng ngay trên đó. Bài này đọc dòng gạch của mười một `mt-*` từ Chương 3 và trả lời tại sao `mt-8` thắng.',
       content: `
+${G10_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.3</span>
 <h2>Q2: DevTools tells you the winner</h2>
@@ -581,6 +589,7 @@ Thu tu PHAT SINH: mt-1 mt-10 mt-12 mt-16 mt-2 mt-20 mt-24 mt-3 mt-32 mt-4 mt-8
       type: 'VIDEO',
       description: 'Bốn cách phá hoà — theo thứ tự chi phí: sắp lại nguồn, wrap `@layer`, tăng độ đặc hiệu, `!important`. Áp dụng vào ba tình huống thật, và chỉ ra chỗ mỗi cách hỏng.',
       content: `
+${G10_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.4</span>
 <h2>Q3 and Q4: specificity, then source order</h2>
@@ -787,6 +796,7 @@ root.walkRules(rule => {
       type: 'VIDEO',
       description: 'Ba loại lớp mà máy sinh mã AI hay ra và tại sao mỗi loại đều dính ba lỗi khác nhau — đo trên 633 chuỗi mẫu và 197 lượt `cn()` của kho này.',
       content: `
+${G10_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.5</span>
 <h2>Dynamic classes and the AI trap</h2>

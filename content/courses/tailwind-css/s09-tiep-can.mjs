@@ -1,3 +1,8 @@
+import G09_1 from './giang/twc-09-1.mjs';
+import G09_2 from './giang/twc-09-2.mjs';
+import G09_3 from './giang/twc-09-3.mjs';
+import G09_4 from './giang/twc-09-4.mjs';
+import G09_5 from './giang/twc-09-5.mjs';
 const REF = '?ref=%2Fcourses%2Ftailwind-css%2Flearn&reflabel=Tailwind%20CSS';
 /**
  * Tailwind CSS — Chương 9: Khả năng tiếp cận, ĐO THẬT.
@@ -21,6 +26,7 @@ export default {
       type: 'VIDEO',
       description: 'Mười hai tổ hợp chữ-trên-nền từ chính biến CSS của kho này. Chín cái đạt AA, ba cái trượt — và cả ba đều là `--text-muted`, token DUY NHẤT giữ NGUYÊN một mã hex ở cả hai theme. 2.537 lượt dùng, 694 trong số đó ở cỡ 12px.',
       content: `
+${G09_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.1</span>
 <h2>Auditing the real palette for contrast</h2>
@@ -323,6 +329,7 @@ hien tai #8a8d91:  tren #f0f2f5 = 2,97      tren #303031 = 3,95
       type: 'VIDEO',
       description: 'Ngày 08/08/2026 kho này có chữ tỉ số 1,16 trên production — chữ gần-đen trên nền gần-đen, 142 file / 622 lượt. Bản vá là một quy tắc CSS TỰ THI HÀNH. Bài này đo lại lưới chắn ấy hôm nay: 51 mã hex, KHÔNG chỗ hở.',
       content: `
+${G09_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.2</span>
 <h2>The 1.16 incident, and the guard that held</h2>
@@ -559,6 +566,7 @@ hex duoc chan nhung khong con dung nua : 0
       type: 'VIDEO',
       description: 'Chương 6 tìm được 91 lớp opacity chết. Bài này quét lại HẾT: 118.511 lớp tĩnh, 326 lượt (0,28%) không có quy tắc nào. Phân theo LOẠI: 81 alpha trên var(), 76 lượt token `bg-elevated` chưa từng tồn tại, 13 lớp cần plugin, 18 lớp ngoài thang, 25 giá trị tuỳ ý viết sai, và 113 chỗ CÒN LẠI đáng nhìn.',
       content: `
+${G09_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.3</span>
 <h2>The wider hunt: 326 classes that resolve to nothing</h2>
@@ -811,6 +819,7 @@ placeholder:text-text-muted/60     7  &lt;- variant placeholder: chay chuong 6
       type: 'VIDEO',
       description: '526 chuỗi className có `outline-none`. Trong đó 454 (86%) có sẵn `focus:*` hoặc `focus-visible:*` thay thế. 72 cái CÒN LẠI thì không — và 58 trong 72 là `<input>` hoặc `<textarea>`, đúng chỗ bàn phím cần thấy để dùng.',
       content: `
+${G09_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.4</span>
 <h2>Focus rings: 72 outlines removed with nothing put back</h2>
@@ -1019,6 +1028,7 @@ focus-visible:    211 luot   (chi hien khi vao BANG BAN PHIM)
       type: 'VIDEO',
       description: 'Chín khối `prefers-reduced-motion: reduce` trong globals.css chắn từng animation ambient một. Bài này đọc từng khối, đối chiếu với 675 lượt `animate-*` trong .tsx, và tìm ra cái duy nhất còn hở — trong Notes, nơi Chương 2 cho biết luật khác.',
       content: `
+${G09_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.5</span>
 <h2>Motion: is the guard actually complete?</h2>

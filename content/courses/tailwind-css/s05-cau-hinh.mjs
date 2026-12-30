@@ -1,3 +1,8 @@
+import G05_1 from './giang/twc-05-1.mjs';
+import G05_2 from './giang/twc-05-2.mjs';
+import G05_3 from './giang/twc-05-3.mjs';
+import G05_4 from './giang/twc-05-4.mjs';
+import G05_5 from './giang/twc-05-5.mjs';
 const REF = '?ref=%2Fcourses%2Ftailwind-css%2Flearn&reflabel=Tailwind%20CSS';
 /**
  * Tailwind CSS — Chương 5: Mở rộng cấu hình.
@@ -19,6 +24,7 @@ export default {
       type: 'VIDEO',
       description: 'Cùng một cấu hình, khác đúng một từ khoá: có `extend` thì `p-4` và `text-red-500` còn sống, không có thì chúng BIẾN MẤT. Một cú thụt lề sai xoá sạch thang mặc định mà không báo lỗi nào.',
       content: `
+${G05_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.1</span>
 <h2>extend adds; theme replaces</h2>
@@ -264,6 +270,7 @@ B (thay the):   2 quy tac
       type: 'VIDEO',
       description: 'Config của kho này khai bốn màu "light theme (Facebook-like)". Đếm lượt dùng: `lightbg` 0, `lightcard` 0, `lightsurface` 0, `lightborder` 0. Trong khi bốn cái tối tương ứng dùng 2.677 lần. Số 0 ấy GIẢI THÍCH con bọ ở bài 4.5.',
       content: `
+${G05_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.2</span>
 <h2>Auditing what you added: four families used zero times</h2>
@@ -495,6 +502,7 @@ B (thay the):   2 quy tac
       type: 'VIDEO',
       description: '`darkbg` được dùng 641 lần và cái tên ấy chính là con bọ: nó gắn một VAI TRÒ ("nền thẻ") vào một THEME. Ba tầng đặt tên, và luật kiểm chứng được: nếu đổi thương hiệu làm cái tên SAI, thì cái tên ấy đã sai từ đầu.',
       content: `
+${G05_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.3</span>
 <h2>Naming by role, not by appearance</h2>
@@ -698,6 +706,7 @@ SAI — ten THEME, dong cung:
       type: 'VIDEO',
       description: '13 hoạt ảnh khai báo, 4 được dùng. Rồi tôi kiểm `motion-reduce:` trên từng thẻ và được "KHÔNG CÓ CHỐT" cho cả sáu — SAI. Chốt nằm trong CSS, theo lớp, ở dòng 2509. Một phép đo chỉ nhìn MỘT trong hai cơ chế báo ra một vấn đề KHÔNG có thật.',
       content: `
+${G05_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.4</span>
 <h2>Animations, and a measurement that lied</h2>
@@ -793,7 +802,7 @@ animation: {
 <p>All four used animations are named there explicitly. The repository is <em>correct</em> on this, and my audit reported a defect that does not exist.</p>
 
 <div class="callout ok">
-<p><strong>What the mistake teaches.</strong> A measurement that checks one of several possible mechanisms produces false negatives, and a false negative in an audit is worse than no audit — it manufactures work and, if acted on, adds a redundant guard that implies the CSS one is missing. Before reporting "X is not handled", enumerate the ways X <em>could</em> be handled and check each. Here there were two, and I checked one.</p>
+<p><strong>What the mistake teaches.</strong> A measurement that checks one of several possible mechanisms produces false alarms (false positives), and a false alarm in an audit is worse than no audit — it manufactures work and, if acted on, adds a redundant guard that implies the CSS one is missing. Before reporting "X is not handled", enumerate the ways X <em>could</em> be handled and check each. Here there were two, and I checked one.</p>
 </div>
 
 <h3>The two guarding mechanisms, and when each fits</h3>
@@ -941,7 +950,7 @@ animation: {
 <p>Cả bốn hoạt ảnh đang dùng đều được nêu TÊN TƯỜNG MINH ở đó. Kho này làm <em>ĐÚNG</em> chuyện này, và cuộc soát của tôi báo ra một khuyết tật KHÔNG tồn tại.</p>
 
 <div class="callout ok">
-<p><strong>Sai lầm ấy dạy gì.</strong> Một phép đo kiểm MỘT trong NHIỀU cơ chế khả dĩ thì đẻ ra ÂM TÍNH GIẢ, và một âm tính giả trong một cuộc soát còn TỆ HƠN không soát — nó CHẾ TẠO ra việc, và nếu hành động theo thì thêm một cái chốt THỪA hàm ý rằng cái chốt CSS đang thiếu. Trước khi báo cáo "X không được xử lý", hãy LIỆT KÊ những cách X <em>CÓ THỂ</em> được xử lý và kiểm từng cách. Ở đây có HAI, và tôi kiểm MỘT.</p>
+<p><strong>Sai lầm ấy dạy gì.</strong> Một phép đo kiểm MỘT trong NHIỀU cơ chế khả dĩ thì đẻ ra BÁO ĐỘNG GIẢ, và một báo động giả trong một cuộc soát còn TỆ HƠN không soát — nó CHẾ TẠO ra việc, và nếu hành động theo thì thêm một cái chốt THỪA hàm ý rằng cái chốt CSS đang thiếu. Trước khi báo cáo "X không được xử lý", hãy LIỆT KÊ những cách X <em>CÓ THỂ</em> được xử lý và kiểm từng cách. Ở đây có HAI, và tôi kiểm MỘT.</p>
 </div>
 
 <h3>Hai cơ chế chốt, và cái nào hợp khi nào</h3>
@@ -1003,6 +1012,7 @@ animation: {
       type: 'VIDEO',
       description: '`plugins: []` — và lý do được ghi ngay trong globals.css: `@tailwindcss/typography` sẽ ÉP các màu `.prose` mà theme tối không muốn. Cái giá của việc từ chối: khoảng 300 dòng CSS viết tay. Một cuộc đánh đổi có tài liệu.',
       content: `
+${G05_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 5 · Lesson 5.5</span>
 <h2>Plugins, and the cost of the one this repo refused</h2>

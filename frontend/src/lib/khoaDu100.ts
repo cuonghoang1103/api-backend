@@ -37,6 +37,7 @@
  * 26/12/2026 (đêm) GỠ sáu khoá vì thêm bài chưa có video, có video thì gắn lại ĐÚNG MÀU CŨ: front-end-web-development-with-react (xanh; bài 11.6),
  * object-oriented-programming (xanh; bài Java từ số 0), spring-boot (xanh; 3.0, 5.7, 8.7, 9.9, 14.8), introduction-to-databases (xanh; bài sang PostgreSQL),
  * software-requirements (xanh; A.11), software-development-project (đỏ; R.1 tới R.5).
+ * 30/12/2026 GỠ linux-bash (xanh): Chương 19, 21 và 22 còn 25 bài giảng chưa có video (19.1–19.7, 21.1–21.10, 22.1–22.8). Đủ video thì gắn lại xanh.
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -69,7 +70,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'forward-deployed-engineer': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '93/93 bài có video giọng mới · Code Lab 48 bài, 68 đề · quiz 13 chương · đề FE/PE/PT' },
   'docker': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '98/98 bài có video giọng mới · Code Lab 160 đề · quiz 17 chương · đề FE/PE/PT' },
   'github-actions': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '89/89 bài có video giọng mới · Code Lab 130 đề · quiz 16 chương · đề FE/PE/PT' },
-  'linux-bash': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '97/97 bài giảng có video giọng mới · Code Lab 180 đề · quiz 19 chương · đề FE/PE/PT' },
   'kubernetes-admin-cka': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '54/54 bài giảng có video giọng mới · Code Lab Kubernetes 160 đề · quiz 13 chương · đề FE/PE/PT' },
   'azure-devops': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
   'jenkins-gitlab-ci': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },

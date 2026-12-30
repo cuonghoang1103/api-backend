@@ -475,9 +475,9 @@ QUEUED
 )}
 ${two(
   box('Modified ≠ value differed', `${c('SET k "same"')} aborts ${c('EXEC')}. Redis tracks that the key was <b>touched by a write</b> — beware background timers rewriting keys.`, 'do2'),
-  box('Natural TTL expiry (Redis ≥ 6.0.9)', `A watched key expiring on its own does <b>not</b> abort ${c('EXEC')}. Explicit ${c('DEL')} or ${c('UNLINK')} does.`, 'xanh'),
+  box('TTL expiry counts too', `A key that expires <b>after</b> ${c('WATCH')} aborts ${c('EXEC')} (measured on 7.4 and 8.2). Only a key already expired <b>before</b> ${c('WATCH')} is ignored.`, 'xanh'),
 )}
-<p style="font-size:21px;margin:0">In short: <b>any write command</b> on a watched key marks it dirty; only natural TTL expiration is exempt.</p>`,
+<p style="font-size:21px;margin:0">In short: <b>any write, delete or expiry</b> after ${c('WATCH')} makes ${c('EXEC')} return ${c('(nil)')}.</p>`,
   },
 
   /* 13. Năm luật chính xác của WATCH */
@@ -488,7 +488,7 @@ ${bang(
   ['Rule', 'What Redis actually does', 'Practical impact'],
   [
     ['No-op write', `${c('SET k "same"')} marks key dirty → ${c('EXEC')} returns ${c('nil')}`, 'Timer rewrites cause surprise aborts'],
-    ['TTL expiry', 'Since <b>Redis 6.0.9</b>, natural expiry does <b>not</b> abort', `Explicit ${c('DEL')} / ${c('UNLINK')} still aborts`],
+    ['TTL expiry', `Expires <b>after</b> ${c('WATCH')} → abort; already expired <b>before</b> → ignored`, 'Short-TTL keys need the retry loop too'],
     ['Scope', '<b>Per-connection</b> — not per-client-object, not global', 'Verify connection affinity in pools'],
     ['Cleared on end', `${c('EXEC')} &amp; ${c('DISCARD')} clear all watches — even on failure`, `Retry must re-call ${c('WATCH')} from top`],
     ['Multiple keys', `${c('WATCH a b c')} aborts if <b>any</b> watched key changes`, 'Cluster: same hash slot needed (Ch 11)'],

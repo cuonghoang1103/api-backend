@@ -535,7 +535,7 @@ redis-cli OBJECT FREQ cold`,
 2) "10"
 3) "lfu-decay-time"
 4) "1"
-(integer) 8
+(integer) 10
 (integer) 5`,
     { sm: true, hl: [3, 5, 6, 7] },
   ),
@@ -543,14 +543,14 @@ redis-cli OBJECT FREQ cold`,
 )}
 ${icards(
   [
-    [icoChart, 'Logarithmic 8-bit (0–255)', `200 hits gave <b>8</b>, not 200. ${c('lfu-log-factor')} 10 bumps probabilistically so 10k and 1M hits rank close.`],
+    [icoChart, 'Logarithmic 8-bit (0–255)', `200 hits gave about <b>10</b>, not 200. ${c('lfu-log-factor')} 10 bumps probabilistically so 10k and 1M hits rank close.`],
     [icoSprout, 'New keys start at 5, not 0', `A grace period so brand-new keys (${c('cold')} → <b>5</b>) are not evicted immediately; decays down if untouched.`],
     [icoClock, 'lfu-decay-time forgets', 'Default <b>1 minute</b> per decrement. Yesterday’s hot key fades over time so ranking tracks the present.'],
   ],
   3,
   { fs: 18 },
 )}
-${box('Decay + live inspection', `Without decay, a key hot last Tuesday would stay protected forever — Redis halves-then-decrements counters over time. Use ${c('OBJECT FREQ')} (LFU) or ${c('OBJECT IDLETIME')} (LRU) to inspect any key.`, 'lam')}`,
+${box('Decay + live inspection', `Without decay, a key hot last Tuesday would stay protected forever — Redis takes 1 off the counter every ${c('lfu-decay-time')} minute. Use ${c('OBJECT FREQ')} (LFU) or ${c('OBJECT IDLETIME')} (LRU) to inspect any key.`, 'lam')}`,
   },
 
   /* 14. Production pitfall: eviction is blind */
@@ -607,7 +607,7 @@ ${box('Answers', `<b>1)</b> ${c('allkeys-lfu')} (resists one-off scans). <b>2)</
     body: `
 <ol>
 <li>Under the default ${c('noeviction')}, what happens to ${c('SET')} vs ${c('GET')} when RAM exceeds ${c('maxmemory')} — and why is that confusing?</li>
-<li>Under ${c('allkeys-lfu')}, why did 200 hits give ${c('OBJECT FREQ')} = 8 while a brand-new key started at 5?</li>
+<li>Under ${c('allkeys-lfu')}, why did 200 hits give ${c('OBJECT FREQ')} ≈ 10 while a brand-new key started at 5?</li>
 <li>Why is running ${c('allkeys-lru')} on a shared instance (cache + locks + queues) dangerous?</li>
 </ol>
 ${box('Answers', `<b>1)</b> Writes fail with ${c('OOM')} while reads keep working — the site half-works. <b>2)</b> LFU uses an 8-bit logarithmic counter (saturates ~255) and starts new keys at 5 as a grace period so they are not evicted immediately. <b>3)</b> Eviction is blind to purpose; held locks and pending jobs look idle and are deleted with no error or log.`, 'xanh')}`,

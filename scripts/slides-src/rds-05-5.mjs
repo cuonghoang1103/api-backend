@@ -169,7 +169,7 @@ const unboundedSvg = () => `<svg viewBox="0 0 1110 284" width="1110" height="284
   <text x="171" y="48" text-anchor="middle" font-size="21" font-weight="800" fill="#1f6b40">In testing (6 paths)</text>
   <rect x="38" y="68" width="266" height="80" rx="10" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
   <text x="171" y="101" text-anchor="middle" font-size="19" font-weight="800" font-family="Menlo,monospace" fill="#1f6b40">listpack</text>
-  <text x="171" y="131" text-anchor="middle" font-size="17" fill="#555">10 fields (&lt; 128)</text>
+  <text x="171" y="131" text-anchor="middle" font-size="17" fill="#555">10 fields (&lt; 512)</text>
   <text x="171" y="190" text-anchor="middle" font-size="19" font-weight="700" fill="#1f6b40">HGETALL every 10s</text>
   <text x="171" y="220" text-anchor="middle" font-size="17" fill="#404040">compact · fast</text>
   <text x="171" y="250" text-anchor="middle" font-size="16" fill="#666">looks completely safe ✓</text>
@@ -179,7 +179,7 @@ const unboundedSvg = () => `<svg viewBox="0 0 1110 284" width="1110" height="284
   <text x="534" y="88" text-anchor="middle" font-size="16" font-family="Menlo,monospace" fill="#404040">path:  referrer:  query:  ua:</text>
 
   <line x1="342" y1="142" x2="726" y2="142" stroke="#c0392b" stroke-width="5" marker-end="url(#ubA)"/>
-  <text x="534" y="182" text-anchor="middle" font-size="18" font-weight="800" fill="#c0392b">Crosses 128 fields in 1 hour</text>
+  <text x="534" y="182" text-anchor="middle" font-size="18" font-weight="800" fill="#c0392b">Crosses 512 fields in 1 hour</text>
   <text x="534" y="210" text-anchor="middle" font-size="17" fill="#555">grows with traffic, not features</text>
 
   <rect x="742" y="12" width="356" height="258" rx="14" fill="#fdf0ee" stroke="#c0392b" stroke-width="3"/>

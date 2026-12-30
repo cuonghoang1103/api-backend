@@ -56,32 +56,33 @@ const filingSvg = () => `<svg viewBox="0 0 1110 286" width="1110" height="286" f
   </g>
 </svg>`;
 
-/* SVG 2 — Biểu đồ thanh tỉ lệ đo byte thật: 168 B vs 224 B vs 56×5 = 280 B. */
+/* SVG 2 — Biểu đồ thanh tỉ lệ đo byte thật (Redis 7.4, đủ 6 trường): 176 B, 160 B, 400 B. */
 const memBars = () => `<svg viewBox="0 0 1110 262" width="1110" height="262" font-family="Arial">
   <!-- u:json -->
   <text x="0" y="46" font-size="21" font-weight="800" fill="#b85a2b" font-family="Menlo,monospace">u:json</text>
-  <text x="0" y="70" font-size="16" fill="#666">embstr · 1 key</text>
-  <rect x="210" y="24" width="336" height="46" rx="7" fill="#e08a1e"/>
-  <text x="378" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">168 bytes</text>
-  <text x="564" y="54" font-size="18" fill="#404040">smallest — 1 key, 1 allocation</text>
+  <text x="0" y="70" font-size="16" fill="#666">raw · 1 key</text>
+  <rect x="210" y="24" width="246" height="46" rx="7" fill="#e08a1e"/>
+  <text x="333" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">176 bytes</text>
+  <text x="474" y="54" font-size="18" fill="#404040">field names, quotes and braces stored as text</text>
   <!-- u:hash -->
   <text x="0" y="130" font-size="21" font-weight="800" fill="#1f6b40" font-family="Menlo,monospace">u:hash</text>
   <text x="0" y="154" font-size="16" fill="#666">listpack · 1 key</text>
-  <rect x="210" y="108" width="448" height="46" rx="7" fill="#2f7d4f"/>
-  <text x="434" y="138" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">224 bytes (+33%)</text>
-  <text x="676" y="138" font-size="18" font-weight="700" fill="#1f6b40">atomic field writes + HMGET</text>
+  <rect x="210" y="108" width="224" height="46" rx="7" fill="#2f7d4f"/>
+  <text x="322" y="138" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">160 bytes</text>
+  <text x="452" y="138" font-size="18" font-weight="700" fill="#1f6b40">smallest here, plus atomic field writes + HMGET</text>
   <!-- u:split:* -->
   <text x="0" y="214" font-size="21" font-weight="800" fill="#245077" font-family="Menlo,monospace">u:split:*</text>
-  <text x="0" y="238" font-size="16" fill="#666">5 × embstr</text>
+  <text x="0" y="238" font-size="16" fill="#666">6 keys</text>
   <g font-family="Menlo,monospace" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">
-    <rect x="210" y="192" width="108" height="46" rx="6" fill="#336791"/><text x="264" y="221">id</text>
-    <rect x="322" y="192" width="108" height="46" rx="6" fill="#336791"/><text x="376" y="221">name</text>
-    <rect x="434" y="192" width="108" height="46" rx="6" fill="#336791"/><text x="488" y="221">email</text>
-    <rect x="546" y="192" width="108" height="46" rx="6" fill="#336791"/><text x="600" y="221">plan</text>
-    <rect x="658" y="192" width="108" height="46" rx="6" fill="#336791"/><text x="712" y="221">logins</text>
+    <rect x="210" y="192" width="90" height="46" rx="6" fill="#336791"/><text x="255" y="221">id</text>
+    <rect x="304" y="192" width="90" height="46" rx="6" fill="#336791"/><text x="349" y="221">name</text>
+    <rect x="398" y="192" width="90" height="46" rx="6" fill="#336791"/><text x="443" y="221">email</text>
+    <rect x="492" y="192" width="90" height="46" rx="6" fill="#336791"/><text x="537" y="221">plan</text>
+    <rect x="586" y="192" width="90" height="46" rx="6" fill="#336791"/><text x="631" y="221">bio</text>
+    <rect x="680" y="192" width="90" height="46" rx="6" fill="#336791"/><text x="725" y="221">logins</text>
   </g>
-  <text x="784" y="213" font-size="19" font-weight="800" fill="#c0392b">280 bytes (56 × 5)</text>
-  <text x="784" y="236" font-size="16" fill="#666">5 key overheads (excl. bio)</text>
+  <text x="784" y="213" font-size="19" font-weight="800" fill="#c0392b">400 bytes in total</text>
+  <text x="784" y="236" font-size="16" fill="#666">6 key overheads, not 1</text>
 </svg>`;
 
 /* SVG 3 — Cây quyết định 3 câu hỏi. */
@@ -119,7 +120,7 @@ const decisionTree = () => `<svg viewBox="0 0 1110 360" width="1110" height="360
   <text x="536" y="235" text-anchor="middle" font-size="17" font-weight="800" fill="#b85a2b">YES</text>
   <rect x="615" y="212" width="485" height="66" rx="12" fill="#fff7ef" stroke="#e08a1e" stroke-width="3"/>
   <text x="857" y="240" text-anchor="middle" font-size="21" font-weight="800" fill="#b85a2b">JSON string</text>
-  <text x="857" y="264" text-anchor="middle" font-size="16" fill="#555">1 GET, 1 allocation, smallest RAM</text>
+  <text x="857" y="264" text-anchor="middle" font-size="16" fill="#555">1 GET, 1 allocation, natural nesting</text>
   <!-- NO arrow 3 -> Hash HMGET -->
   <line x1="237" y1="280" x2="237" y2="308" stroke="#b85a2b" stroke-width="3" marker-end="url(#dtA)"/>
   <text x="255" y="300" font-size="17" font-weight="700" fill="#666">NO (few fields)</text>
@@ -310,29 +311,28 @@ redis-cli SET u:json '{"id":1042,"name":"Cuong","email":"c@example.com",…,"log
 # B — one hash
 redis-cli HSET u:hash id 1042 name Cuong email c@example.com plan pro \\
   bio "Backend engineer in Hanoi" logins 37 >/dev/null
-# C — one key per field (5 keys)
-for f in id:1042 name:Cuong email:c@example.com plan:pro logins:37; do
+# C — one key per field (6 keys)
+for f in id:1042 name:Cuong email:c@example.com plan:pro 'bio:Backend…' logins:37; do
   redis-cli SET "u:split:\${f%%:*}" "\${f#*:}" >/dev/null
 done
-for k in u:json u:hash u:split:name; do
+for k in u:json u:hash; do
   printf "%-14s %-10s %s\\n" "$k" "$(redis-cli OBJECT ENCODING $k)" "$(redis-cli MEMORY USAGE $k)"
 done
-redis-cli MEMORY USAGE u:hash SAMPLES 0`,
-`u:json         embstr     168
-u:hash         listpack   224
-u:split:name   embstr     56
-224`,
-      { hlOut: [1, 2, 3] },
+# then add up MEMORY USAGE of the 6 u:split:* keys`,
+`u:json         raw        176
+u:hash         listpack   160
+400`,
+      { hlOut: [1, 2, 3], title: 'terminal · redis-cli · Redis 7.4' },
     )}
-<p style="font-size:19px;margin:0;color:#555">${c('SAMPLES 0')} tells Redis to measure <b>every field</b> in the hash rather than sampling the first few.</p>`,
+<p style="font-size:19px;margin:0;color:#555">A string over 44 bytes is stored as ${c('raw')}. For a big hash, add ${c('SAMPLES 0')} to measure <b>every field</b> instead of a sample.</p>`,
   },
 
   {
-    t: 'Memory measured: 168 B vs 224 B vs 280 B',
+    t: 'Memory measured on Redis 7.4',
     body: `${memBars()}
 ${two(
-  box('The numbers move with object size', 'At <b>6 short fields</b>, the gap is noise. At <b>60 fields</b>, the hash wins on network transfer (' + c('HMGET') + ') while the JSON string wins on raw storage.', 'lam'),
-  box('Watch the 64-byte threshold', 'When values exceed <b>64 bytes</b>, a hash converts from ' + c('listpack') + ' to ' + c('hashtable') + ' and the gap inverts (Lesson 5.2). <b>Measure your real objects.</b>', ''),
+  box('The numbers move with object size', 'At <b>6 short fields</b>, JSON and hash are close. At <b>60 fields</b>, the hash also wins on network transfer, because ' + c('HMGET') + ' sends only what you ask for.', 'lam'),
+  box('Watch the 64-byte threshold', 'When values exceed <b>64 bytes</b>, a hash converts from ' + c('listpack') + ' to ' + c('hashtable') + ' and the hash becomes the bigger one (Lesson 5.2). <b>Measure your real objects.</b>', ''),
 )}`,
   },
 
@@ -341,9 +341,9 @@ ${two(
     body: `${bang(
       ['Model', 'Measured size', 'What it gives you', 'Cost / limit'],
       [
-        ['A · JSON string', '<b>168 B</b> (embstr)', 'Smallest RAM, 1 ' + c('GET') + ', natural nesting', 'Partial write = read-modify-write race (5.1)'],
-        ['B · Hash', '<b>224 B</b> (listpack)', 'Atomic field writes, ' + c('HINCRBY') + ', selective ' + c('HMGET'), 'Flat only — no native nesting or arrays'],
-        ['C · Separate keys', '<b>280 B</b> (56 × 5)', 'Independent TTL per field', '5× key overhead, 5 round trips, leaky ' + c('DEL')],
+        ['A · JSON string', '<b>176 B</b> (raw)', '1 ' + c('GET') + ', natural nesting', 'Partial write = read-modify-write race (5.1)'],
+        ['B · Hash', '<b>160 B</b> (listpack)', 'Smallest while small, atomic field writes, ' + c('HINCRBY') + ', selective ' + c('HMGET'), 'Flat only — no native nesting or arrays'],
+        ['C · Separate keys', '<b>400 B</b> (6 keys)', 'Independent TTL per field', '6× key overhead, 6 round trips, leaky ' + c('DEL')],
         ['D · RedisJSON', '<i>module</i>', 'Real nesting, JSONPath, atomic sub-doc writes', 'Needs Redis Stack / module — absent on most hosts'],
       ],
       { crit: true, hl: [1], co: 20 },
@@ -413,10 +413,10 @@ ${two(
     t: 'Trap: splitting an object across keys “for flexibility”',
     giua: true,
     body: `${vsd(
-`<p style="font-size:21px;margin:0"><b>5 separate keys:</b> ${c('u:1042:name')}, ${c('u:1042:email')}, ${c('u:1042:plan')}…</p>
+`<p style="font-size:21px;margin:0"><b>6 separate keys:</b> ${c('u:1042:name')}, ${c('u:1042:email')}, ${c('u:1042:plan')}…</p>
 <ul style="font-size:21px;margin-top:10px">
-<li><b>5× key overhead</b> (280 B vs 224 B)</li>
-<li><b>5 round trips</b> (or a pipeline you must remember to write)</li>
+<li><b>6× key overhead</b> (400 B vs 160 B)</li>
+<li><b>6 round trips</b> (or a pipeline you must remember to write)</li>
 <li><b>No atomic multi-field write</b></li>
 <li>${c('DEL')} must name every field — <b>forgetting one leaks it forever</b></li>
 </ul>`,
@@ -495,7 +495,7 @@ ${box('Verify your pick', 'Always check ' + c('OBJECT ENCODING') + ' and ' + c('
     to: true,
     giua: true,
     body: `<ol>
-<li>The same user takes <b>168 B</b> as a JSON string and <b>224 B</b> as a Hash. Why is a <b>Hash</b> still the right default?</li>
+<li>The same user takes <b>176 B</b> as a JSON string and <b>160 B</b> as a Hash. Besides size, why is a <b>Hash</b> the right default?</li>
 <li>For a nested ${c('address')} inside a Hash, compare <b>dotted field names</b> vs a <b>JSON string field</b>.</li>
 <li>What is the <b>only</b> good reason to split fields into separate keys — and what changes in <b>Redis 7.4</b>?</li>
 </ol>
@@ -510,7 +510,7 @@ ${box('Answers', '<b>1)</b> Atomic per-field writes (no race), ' + c('HINCRBY') 
 <li>Partial writes → <b>Hash</b> · whole-object reads only → <b>JSON string</b></li>
 <li>Different field lifetimes → <b>separate keys</b> or ${c('HEXPIRE')} (Redis 7.4+)</li>
 <li>Nesting: dotted fields or JSON field · arrays → <b>separate Set/List</b></li>
-<li>Never split keys <b>“for flexibility”</b> (5× overhead, leaky ${c('DEL')})</li>
+<li>Never split keys <b>“for flexibility”</b> (6× overhead, leaky ${c('DEL')})</li>
 <li>Key naming on Day 1: ${c('type:id:aspect')}, ${c('v2')} prefix, ${c('tmp:')}/${c('job:')}</li>
 <li>Next: <b>5.4 — Per-field TTL (${c('HEXPIRE')})</b> · see <b>Node.js 12.3</b></li>
 </ul>

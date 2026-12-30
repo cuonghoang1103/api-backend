@@ -73,7 +73,7 @@ const svgQuicklist = () => `<svg viewBox="0 0 1110 185" width="1110" height="185
   </g>
   <text x="170" y="138" text-anchor="middle" font-size="17" fill="#555">one flat memory allocation</text>
   <text x="170" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#245077">O(1) at both ends</text>
-  <text x="390" y="72" text-anchor="middle" font-size="17" font-weight="800" fill="#b85a2b">&gt; 128 items</text>
+  <text x="390" y="72" text-anchor="middle" font-size="17" font-weight="800" fill="#b85a2b">&gt; 8 KB / node</text>
   <line x1="336" y1="92" x2="442" y2="92" stroke="#b85a2b" stroke-width="3.5" marker-end="url(#arQ)"/>
   <text x="390" y="118" text-anchor="middle" font-size="16" fill="#666">max-listpack</text>
   <rect x="450" y="10" width="650" height="165" rx="12" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="2.5"/>
@@ -87,7 +87,7 @@ const svgQuicklist = () => `<svg viewBox="0 0 1110 185" width="1110" height="185
   <rect x="920" y="58" width="156" height="50" rx="8" fill="#fff" stroke="#2f7d4f" stroke-width="2.5"/>
   <text x="998" y="90" text-anchor="middle" font-size="17" font-weight="700" fill="#1f6b40" font-family="Menlo,monospace">listpack k</text>
   <text x="775" y="140" text-anchor="middle" font-size="17" fill="#555">head &amp; tail stay O(1) — middle index must walk nodes one by one</text>
-  <text x="775" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#a52a1d">1M items: LPOP = 0.004s vs LINDEX 500000 = 0.031s (~8× slower)</text>
+  <text x="775" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#a52a1d">1M items: LINDEX 500000 = 9 µs, but LRANGE 0 -1 = 164 ms</text>
 </svg>`;
 
 /* Sơ đồ 3: BLPOP — kết nối chờ, máy chủ không bị chặn. */
@@ -346,14 +346,19 @@ python3 -c "
 for i in range(1_000_000): print(f'RPUSH big item:{i}')
 " | redis-cli --pipe >/dev/null
 redis-cli OBJECT ENCODING big
-time redis-cli LPOP big >/dev/null
-time redis-cli LINDEX big 500000 >/dev/null`, { sm: true, hl: [5, 6, 7] }),
+redis-cli CONFIG GET list-max-listpack-size
+redis-cli CONFIG SET slowlog-log-slower-than 0
+redis-cli LINDEX big 500000     # then LREM, LRANGE 0 -1
+redis-cli SLOWLOG GET 3         # time inside the server`, { sm: true, hl: [5, 6, 8, 9] }),
   term(`"quicklist"
-real	0m0.004s
-real	0m0.031s`, { sm: true, hl: [1, 3] }),
+1) "list-max-listpack-size"
+2) "-2"             # -2 = 8 KB per node
+LINDEX big 500000      9 µs
+LREM   big ...    18,000 µs
+LRANGE big 0 -1  164,000 µs`, { sm: true, hl: [1, 3, 6] }),
   'r64',
 )}
-${box('Real measurement on 1,000,000 items', `Past ${c('list-max-listpack-size')} (128), Redis switches from a single flat ${c('listpack')} to a ${c('quicklist')} (linked list of listpacks). Both keep ends O(1); middle ${c('LINDEX 500000')} already took <b>31 ms vs 4 ms</b>.`, 'lam')}`,
+${box('Real measurement on 1,000,000 items', `Past ${c('list-max-listpack-size')} (default <b>-2</b> = 8 KB per node), one flat ${c('listpack')} becomes a ${c('quicklist')}. Both keep ends O(1). A middle ${c('LINDEX')} skips whole nodes; ${c('LRANGE 0 -1')} holds the server for <b>164 ms</b>.`, 'lam')}`,
   },
 
   {

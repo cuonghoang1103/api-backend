@@ -58,7 +58,7 @@ const attackFlows = () => `<svg viewBox="0 0 1110 340" width="1110" height="340"
   <text x="271" y="38" text-anchor="middle" font-size="21" font-weight="800" fill="#a52a1d">1. CONFIG SET → arbitrary file write</text>
   <rect x="28" y="54" width="486" height="62" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
   <text x="271" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#262626" font-family="Menlo,monospace">CONFIG SET dir /path  &amp;  dbfilename ...</text>
-  <text x="271" y="104" text-anchor="middle" font-size="16" fill="#555">dir and dbfilename are runtime-settable</text>
+  <text x="271" y="104" text-anchor="middle" font-size="16" fill="#555">changeable at runtime before Redis 7</text>
   <line x1="271" y1="116" x2="271" y2="142" stroke="#c0392b" stroke-width="3" marker-end="url(#atR)"/>
   <rect x="28" y="146" width="486" height="62" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
   <text x="271" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#262626" font-family="Menlo,monospace">SET key "&lt;attacker data&gt;"  &amp;  SAVE</text>
@@ -264,7 +264,7 @@ ${box('Why Redis got attacked so often', 'That design makes Redis blazingly fast
     body: `
 ${icards([
   [icoKey, 'Read &amp; write every key', 'Sessions, auth tokens, cached personal data, queue payloads. Anyone connected has your app’s exact powers — including <b>FLUSHALL</b>.'],
-  [icoFile, 'CONFIG SET → file writes', `${c('dir')} and ${c('dbfilename')} are runtime-settable. Point a save at any writable path with attacker data — on root installs, that became <b>RCE</b>.`],
+  [icoFile, 'CONFIG SET → file writes', `Before Redis 7, ${c('dir')} and ${c('dbfilename')} were settable at runtime: save attacker data to any writable path, and on root installs that was <b>RCE</b>. Redis 7+ blocks it by default.`],
   [icoRadar, 'Found in minutes, not weeks', 'Port <b>6379</b> on public IPs is indexed continuously. Accidental exposure during a deploy is probed the <b>same hour</b> with automated payloads.'],
   [icoSync, 'REPLICAOF hijack', 'Runtime command tells your Redis to sync from an attacker’s server — <b>replacing your entire dataset</b> instantly (Chapter 11).'],
 ], 2, { fs: 19 })}
@@ -484,7 +484,7 @@ ${box('Why this order matters', 'Closing reachability stops automated scanners i
 <li>Your ${c('redis.conf')} has <span style="white-space:nowrap">${c('bind 127.0.0.1')}</span>, yet your Docker Redis answers on a public IP. Why — and how do you verify?</li>
 <li>Why must passwords come from <span style="white-space:nowrap">${c('ACL GENPASS')}</span>, and why avoid <span style="white-space:nowrap">${c('redis-cli -a')}</span>?</li>
 </ol>
-${box('Answers', `1) ${c('CONFIG SET dir/dbfilename')} + save allows arbitrary file writes (historically RCE as root), and ${c('REPLICAOF')} replaces the entire dataset. 2) <span style="white-space:nowrap">${c('-p 6379:6379')}</span> publishes on every host interface outside Redis; verify with <span style="white-space:nowrap">${c('ss -lntp')}</span>. 3) Redis processes ~158k ${c('AUTH')}/s with no lockout, and <span style="white-space:nowrap">${c('-a')}</span> leaks into ${c('ps')} and shell history.`, 'xanh')}`,
+${box('Answers', `1) ${c('CONFIG SET dir/dbfilename')} + save allowed arbitrary file writes before Redis 7 (RCE as root), and ${c('REPLICAOF')} replaces the entire dataset. 2) <span style="white-space:nowrap">${c('-p 6379:6379')}</span> publishes on every host interface outside Redis; verify with <span style="white-space:nowrap">${c('ss -lntp')}</span>. 3) Redis processes ~158k ${c('AUTH')}/s with no lockout, and <span style="white-space:nowrap">${c('-a')}</span> leaks into ${c('ps')} and shell history.`, 'xanh')}`,
   },
 
   /* 19 · Summary & key terms */

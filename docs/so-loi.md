@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Khoá Redis, 11 bộ slide — Ảnh slide in số cũ và dạy MULTI thay cho Lua khi chuyển việc quá hạn (RD-SLIDE-V2)
+- **Triệu chứng:** Bài chữ đã sửa ngưỡng hash 512, số byte, HEXPIRE, WATCH và số slot, nhưng ảnh slide ngay trên bài vẫn in 128, mã trả về cũ, slot tính nhẩm; slide 4.4 còn dạy ZREM và RPUSH bằng MULTI, cách làm có thể chạy một việc hai lần.
+- **Nguyên nhân:** scripts/slides-src/rds-*.mjs gõ tay các con số, không ai chạy lại trên máy thật; ảnh nằm ở R2 nên sửa bài chữ không đụng tới.
+- **Cách sửa:** Sửa 11 tệp nguồn theo số đo trên redis-server 8.2.2 và 7.4, dựng 212 ảnh, thêm lên R2 dưới images/academy/RDS/v2 rồi trỏ VER trong content/courses/redis/_slides.mjs; ảnh cũ giữ nguyên.
+- **Ảnh hưởng:** Người học thấy ảnh và chữ nói hai con số khác nhau trong cùng một bài.
+- **Bài học:** Kiến thức của một bài nằm ở năm nơi: chữ, lời giảng dưới slide, ảnh slide, video, đề. Sửa một nơi thì soát đủ năm.
+
+### 30/12/2026 — Khoá Redis bài 7.2, 0.3, 4.1 — Video nói khoá hết hạn không huỷ giao dịch và ngưỡng 128 (RD-VIDEO-WATCH)
+- **Triệu chứng:** Video 7.2 ở giây 188 và 407 nói từ bản 6.0.9 khoá tự hết hạn không huỷ EXEC; chạy thử trên 8.2.2 thì khoá hết hạn sau WATCH làm EXEC trả nil. Video 0.3 (359, 631) và 4.1 (100) nói ngưỡng 128 trường.
+- **Nguyên nhân:** Lời giảng nói ngược thay đổi của bản 6.0.9: chính các bản TRƯỚC 6.0.9 mới bỏ qua khoá hết hạn, từ 6.0.9 thì EXEC bị huỷ.
+- **Cách sửa:** Thêm dòng "Đính chính video" vào ba bài, hạ dấu DONE của khoá xuống đỏ tới khi quay lại ba video.
+- **Ảnh hưởng:** Người học tin rằng không cần xử lý EXEC trả nil khi khoá có hạn.
+- **Bài học:** Kiến thức gắn với số phiên bản phải chạy lại trên máy thật, vì nói lộn "trước" với "từ" là đổi hẳn kết luận.
+
+### 30/12/2026 — Khoá Next.js Chương 17 — Code Lab không có bài nào về SEO dù khoá được gắn DONE xanh (NX-CL-SEO)
+- **Triệu chứng:** Bộ `nextjs` 160 đề không có đề nào về title, canonical, robots, sitemap hay Open Graph.
+- **Nguyên nhân:** Bộ đề chia theo module của AI sinh ban đầu, không theo chương của khoá; đếm tổng số đề thì vẫn thấy đủ.
+- **Cách sửa:** Soạn 5 đề ở content/codelab/nextjs (chấm bằng JavaScript), đối chiếu 1.200 ca ngẫu nhiên với bộ giải metadata của Next.js 16.5.3; thêm thư mục này vào bước nạp Code Lab của deploy.sh.
+- **Ảnh hưởng:** Người học xong Chương 17 không có chỗ tập phần hay hỏng nhất khi chia sẻ link.
+- **Bài học:** Xét Code Lab theo từng chương, đừng chỉ nhìn tổng số đề.
+
 ### 30/12/2026 — Khoá Next.js đề FE-5, FE-1, PT2 — Ba câu nói sai điều gì qua được ranh giới Server/Client và `null` làm mảng phụ thuộc (NX-DE-BIEN)
 - **Triệu chứng:** Đề cuối khoá 5 câu 21 chấm "Map/Set không vượt được ranh giới Server sang Client" là đúng, trong khi bài 9.4 của chính khoá đo thấy Map và Set tới nơi nguyên vẹn; PT2 câu 9 nói Date không qua được; FE-1 câu 12 có hai đáp án đúng vì `useEffect(fn, null)` cũng chạy sau mọi render.
 - **Nguyên nhân:** content/exams/NEXTJS-FE5.mjs, NEXTJS-PT2.mjs, NEXTJS-FE.mjs soạn trước khi bài 9.4 được đo lại; phương án nhiễu `null` không ai chạy thử.

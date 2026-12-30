@@ -22,7 +22,7 @@ const postBoxes = () => `<svg viewBox="0 0 1110 270" width="1110" height="270" f
   <rect x="262" y="46" width="238" height="130" rx="12" fill="#fff7ef" stroke="#e08a1e" stroke-width="3"/>
   <text x="381" y="84" text-anchor="middle" font-size="19" font-weight="800" fill="#b85a2b" font-family="Menlo,monospace">CRC16(key)</text>
   <text x="381" y="116" text-anchor="middle" font-size="19" font-weight="800" fill="#b85a2b" font-family="Menlo,monospace">mod 16384</text>
-  <text x="381" y="156" text-anchor="middle" font-size="19" font-weight="800" fill="#1f6b40">= slot 9842</text>
+  <text x="381" y="156" text-anchor="middle" font-size="19" font-weight="800" fill="#1f6b40">= slot 10999</text>
   <line x1="502" y1="111" x2="550" y2="111" stroke="#b85a2b" stroke-width="3.5" marker-end="url(#pbA)"/>
 
   <rect x="556" y="10" width="544" height="204" rx="14" fill="#fafafa" stroke="#bfbfbf" stroke-width="2.5"/>
@@ -33,17 +33,17 @@ const postBoxes = () => `<svg viewBox="0 0 1110 270" width="1110" height="270" f
   <text x="653" y="114" text-anchor="middle" font-size="16" fill="#333" font-family="Menlo,monospace">0 – 5460</text>
   <text x="653" y="152" text-anchor="middle" font-size="16" fill="#555">~5,461 slots</text>
 
-  <rect x="747" y="54" width="162" height="146" rx="10" fill="#fff7ef" stroke="#e08a1e" stroke-width="3"/>
-  <text x="828" y="84" text-anchor="middle" font-size="19" font-weight="800" fill="#b85a2b">Node B</text>
-  <text x="828" y="112" text-anchor="middle" font-size="16" fill="#333" font-family="Menlo,monospace">5461 – 10922</text>
-  <rect x="759" y="126" width="138" height="62" rx="8" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="2.5"/>
-  <text x="828" y="152" text-anchor="middle" font-size="17" font-weight="800" fill="#1f6b40" font-family="Menlo,monospace">slot 9842</text>
-  <text x="828" y="177" text-anchor="middle" font-size="16" fill="#333" font-family="Menlo,monospace">user:1042</text>
+  <rect x="747" y="54" width="162" height="146" rx="10" fill="#eef4fa" stroke="#336791" stroke-width="2.5"/>
+  <text x="828" y="84" text-anchor="middle" font-size="19" font-weight="800" fill="#245077">Node B</text>
+  <text x="828" y="114" text-anchor="middle" font-size="16" fill="#333" font-family="Menlo,monospace">5461 – 10922</text>
+  <text x="828" y="152" text-anchor="middle" font-size="16" fill="#555">~5,461 slots</text>
 
-  <rect x="922" y="54" width="162" height="146" rx="10" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="2.5"/>
-  <text x="1003" y="84" text-anchor="middle" font-size="19" font-weight="800" fill="#1f6b40">Node C</text>
-  <text x="1003" y="114" text-anchor="middle" font-size="16" fill="#333" font-family="Menlo,monospace">10923 – 16383</text>
-  <text x="1003" y="152" text-anchor="middle" font-size="16" fill="#555">~5,461 slots</text>
+  <rect x="922" y="54" width="162" height="146" rx="10" fill="#fff7ef" stroke="#e08a1e" stroke-width="3"/>
+  <text x="1003" y="84" text-anchor="middle" font-size="19" font-weight="800" fill="#b85a2b">Node C</text>
+  <text x="1003" y="112" text-anchor="middle" font-size="16" fill="#333" font-family="Menlo,monospace">10923 – 16383</text>
+  <rect x="934" y="126" width="138" height="62" rx="8" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="2.5"/>
+  <text x="1003" y="152" text-anchor="middle" font-size="17" font-weight="800" fill="#1f6b40" font-family="Menlo,monospace">slot 10999</text>
+  <text x="1003" y="177" text-anchor="middle" font-size="16" fill="#333" font-family="Menlo,monospace">user:1042</text>
 
   <text x="555" y="252" text-anchor="middle" font-size="19" font-weight="700" fill="#404040">Move a block of slots to a new clerk anytime — the address formula never changes.</text>
 </svg>`;
@@ -105,12 +105,12 @@ const crcFlow = () => `<svg viewBox="0 0 1110 114" width="1110" height="114" fon
 
   <rect x="570" y="12" width="206" height="90" rx="12" fill="#fff7ef" stroke="#e08a1e" stroke-width="2.5"/>
   <text x="673" y="49" text-anchor="middle" font-size="20" font-weight="800" fill="#b85a2b" font-family="Menlo,monospace">mod 16384</text>
-  <text x="673" y="80" text-anchor="middle" font-size="19" font-weight="800" fill="#1f6b40" font-family="Menlo,monospace">= 9842</text>
+  <text x="673" y="80" text-anchor="middle" font-size="19" font-weight="800" fill="#1f6b40" font-family="Menlo,monospace">= 10999</text>
   <line x1="778" y1="57" x2="820" y2="57" stroke="#b85a2b" stroke-width="3" marker-end="url(#cfA)"/>
 
   <rect x="826" y="12" width="276" height="90" rx="12" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="2.5"/>
-  <text x="964" y="49" text-anchor="middle" font-size="20" font-weight="800" fill="#1f6b40" font-family="Menlo,monospace">10.0.1.6:6379</text>
-  <text x="964" y="80" text-anchor="middle" font-size="16" fill="#555">owns slots 5461 – 10922</text>
+  <text x="964" y="49" text-anchor="middle" font-size="20" font-weight="800" fill="#1f6b40" font-family="Menlo,monospace">10.0.1.7:6379</text>
+  <text x="964" y="80" text-anchor="middle" font-size="16" fill="#555">owns slots 10923 – 16383</text>
 </svg>`;
 
 /* SVG 4 — Resharding from 3 primaries (~5,461 slots each) to 4 primaries (~4,096 slots each). */
@@ -181,7 +181,7 @@ const movedVsAsk = () => `<svg viewBox="0 0 1110 222" width="1110" height="222" 
   <line x1="79" y1="114" x2="270" y2="114" stroke="#336791" stroke-width="2.5" marker-end="url(#maB)"/>
   <text x="176" y="106" text-anchor="middle" font-size="16" fill="#333">1. GET user:1042</text>
   <line x1="274" y1="150" x2="83" y2="150" stroke="#c0392b" stroke-width="2.5" marker-end="url(#maR)"/>
-  <text x="176" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b">2. MOVED 9842 Node B</text>
+  <text x="176" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b">2. MOVED 10999 B</text>
   <line x1="79" y1="190" x2="468" y2="190" stroke="#2f7d4f" stroke-width="3" marker-end="url(#maG)"/>
   <text x="276" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b40" paint-order="stroke" stroke="#f7fafd" stroke-width="6" stroke-linejoin="round">3. Refresh map, then GET</text>
 
@@ -200,7 +200,7 @@ const movedVsAsk = () => `<svg viewBox="0 0 1110 222" width="1110" height="222" 
   <line x1="637" y1="114" x2="828" y2="114" stroke="#b85a2b" stroke-width="2.5" marker-end="url(#maO)"/>
   <text x="734" y="106" text-anchor="middle" font-size="16" fill="#333">1. GET user:1042</text>
   <line x1="832" y1="150" x2="641" y2="150" stroke="#c0392b" stroke-width="2.5" marker-end="url(#maR)"/>
-  <text x="734" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b">2. ASK 9842 Node B</text>
+  <text x="734" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b">2. ASK 10999 B</text>
   <line x1="637" y1="190" x2="1026" y2="190" stroke="#2f7d4f" stroke-width="3" marker-end="url(#maG)"/>
   <text x="834" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b40" paint-order="stroke" stroke="#fffaf4" stroke-width="6" stroke-linejoin="round">3. ASKING + GET (keep map)</text>
 </svg>`;
@@ -227,22 +227,22 @@ const hashTagSvg = () => `<svg viewBox="0 0 1110 218" width="1110" height="218" 
   <rect x="562" y="4" width="544" height="210" rx="12" fill="#f1f9f4" stroke="#2f7d4f" stroke-width="2.5"/>
   <text x="834" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#1f6b40">✓ Narrow tag: one user / tenant</text>
   <text x="834" y="68" text-anchor="middle" font-size="18" fill="#262626" font-family="Menlo,monospace"><tspan font-weight="800" fill="#1f6b40">{u1042}</tspan>:profile <tspan fill="#888">·</tspan> <tspan font-weight="800" fill="#1f6b40">{u1042}</tspan>:sessions</text>
-  <text x="834" y="98" text-anchor="middle" font-size="16" fill="#555" font-family="Menlo,monospace">CRC16("u1042") mod 16384 = slot 4011</text>
+  <text x="834" y="98" text-anchor="middle" font-size="16" fill="#555" font-family="Menlo,monospace">CRC16("u1042") mod 16384 = slot 15977</text>
 
   <rect x="584" y="122" width="154" height="72" rx="8" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
   <rect x="586" y="156" width="150" height="36" rx="6" fill="#2f7d4f" opacity=".3"/>
   <text x="661" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b40">Shard 1</text>
-  <text x="661" y="180" text-anchor="middle" font-size="16" fill="#333">u1042 · u2009</text>
+  <text x="661" y="180" text-anchor="middle" font-size="16" fill="#333">u5012 · u6004</text>
 
   <rect x="757" y="122" width="154" height="72" rx="8" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
   <rect x="759" y="156" width="150" height="36" rx="6" fill="#2f7d4f" opacity=".3"/>
   <text x="834" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b40">Shard 2</text>
-  <text x="834" y="180" text-anchor="middle" font-size="16" fill="#333">u3001 · u4088</text>
+  <text x="834" y="180" text-anchor="middle" font-size="16" fill="#333">u2009 · u4088</text>
 
   <rect x="930" y="122" width="154" height="72" rx="8" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
   <rect x="932" y="156" width="150" height="36" rx="6" fill="#2f7d4f" opacity=".3"/>
   <text x="1007" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b40">Shard 3</text>
-  <text x="1007" y="180" text-anchor="middle" font-size="16" fill="#333">u5012 · u6004</text>
+  <text x="1007" y="180" text-anchor="middle" font-size="16" fill="#333">u1042 · u3001</text>
 </svg>`;
 
 /* SVG 7 — Classic PUBLISH broadcast vs Sharded SPUBLISH (Redis 7.0+). */
@@ -363,13 +363,13 @@ ${box('Three equal ranges', `With ${c('--cluster-replicas 1')}, Redis pairs 3 ma
     t: 'Mapping keys to slots with CRC16',
     body: `${crcFlow()}
 ${runRedis(`redis-cli -c -p 6379 CLUSTER KEYSLOT user:1042
-redis-cli -c -p 6379 CLUSTER KEYSLOT session:abc
-redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 9842`, `(integer) 9842
-(integer) 3009
+redis-cli -c -p 6379 CLUSTER KEYSLOT session:a1
+redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 10999`, `(integer) 10999
+(integer) 2407
 (integer) 1841`, { hlOut: [1, 3] })}
 ${two(
-  box('Deterministic & client-side', `Anyone computes ${c('CRC16(key) mod 16384')} locally without asking a server — ${c('user:1042')} is <b>always</b> slot 9842.`, 'xanh'),
-  box('Many keys share each slot', `Slots are buckets, not single keys: here slot 9842 alone holds <b>1,841 keys</b> on ${c('10.0.1.6')}, moving together if resharded.`, 'lam'),
+  box('Deterministic & client-side', `Anyone computes ${c('CRC16(key) mod 16384')} locally without asking a server — ${c('user:1042')} is <b>always</b> slot 10999.`, 'xanh'),
+  box('Many keys share each slot', `Slots are buckets, not single keys: here slot 10999 alone holds <b>1,841 keys</b> on ${c('10.0.1.7')}, moving together if resharded.`, 'lam'),
 )}`,
   },
 
@@ -383,14 +383,14 @@ ${box('How a cluster grows', 'Conceptually you migrate <b>slots</b>, and every k
     t: 'MOVED in action: why the client does the work',
     body: `${runRedis(`# Without -c: redis-cli does not follow redirects, so you see the mechanism
 redis-cli -p 6379 GET user:1042
-redis-cli -p 6379 GET session:abc
+redis-cli -p 6379 GET session:a1
 # With -c: it follows the redirect and reports it
-redis-cli -c -p 6379 GET user:1042`, `(error) MOVED 9842 10.0.1.6:6379
+redis-cli -c -p 6379 GET user:1042`, `(error) MOVED 10999 10.0.1.7:6379
 "cached-value"
--> Redirected to slot [9842] located at 10.0.1.6:6379
+-> Redirected to slot [10999] located at 10.0.1.7:6379
 "cached-value"`, { hl: [2, 5], hlOut: [1, 3] })}
 ${two(
-  box('Nodes never proxy requests', `Node ${c('10.0.1.5')} does <b>not</b> forward your ${c('GET')}. It replies ${c('MOVED 9842 10.0.1.6:6379')} and expects the client to reconnect directly.`, 'lam'),
+  box('Nodes never proxy requests', `Node ${c('10.0.1.5')} does <b>not</b> forward your ${c('GET')}. It replies ${c('MOVED 10999 10.0.1.7:6379')} and expects the client to reconnect directly.`, 'lam'),
   box('Steady state = zero redirects', `A cluster-aware client caches ${c('CLUSTER SHARDS')}, computes CRC16 locally, and connects straight to the owner. Redirects only repair stale maps.`, 'xanh'),
 )}`,
   },
@@ -436,8 +436,8 @@ redis-cli -c -p 6379 CLUSTER KEYSLOT '{u1042}:sessions'
 redis-cli -c -p 6379 MSET '{u1042}:profile' a '{u1042}:sessions' b
 redis-cli -c -p 6379 MGET '{u1042}:profile' '{u1042}:sessions'`, `(error) CROSSSLOT Keys in request don't hash to the same slot
 (error) CROSSSLOT Keys in request don't hash to the same slot
-(integer) 4011
-(integer) 4011
+(integer) 15977
+(integer) 15977
 OK
 1) "a"
 2) "b"`, { hl: [1, 2, 6, 7], hlOut: [1, 2, 3, 4] })}
@@ -480,7 +480,7 @@ ${bang(['cluster-require-full-coverage', 'If any slot is uncovered', 'What you t
     body: `${runRedis(`redis-cli --cluster check 10.0.1.5:6379 | tail -4
 redis-cli --cluster rebalance 10.0.1.5:6379 --cluster-use-empty-masters
 redis-cli --cluster call 10.0.1.5:6379 DBSIZE
-redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 9842`, `[OK] All nodes agree about slots configuration.
+redis-cli -c -p 6379 CLUSTER COUNTKEYSINSLOT 10999`, `[OK] All nodes agree about slots configuration.
 >>> Check for open slots...
 >>> Check slots coverage...
 [OK] All 16384 slots covered.
@@ -512,10 +512,10 @@ ${two(
     t: 'Exercise: hash tags, ASK, and the hot key',
     body: `${steps([
       `On a 3-primary cluster, ${c('MSET user:1 a user:2 b')} fails with ${c('CROSSSLOT')}. How should you name a user’s profile and sessions keys so ${c('MGET')} succeeds without creating a hot shard?`,
-      `Your client receives ${c('ASK 9842 10.0.1.6:6379')}. What exact steps must it take, and should it update its cached slot map?`,
+      `Your client receives ${c('ASK 10999 10.0.1.11:6379')}. What exact steps must it take, and should it update its cached slot map?`,
       `One hot key maxes out CPU on a single Redis server. Why will migrating to a 6-node Cluster fail to solve it?`,
     ])}
-${box('Solutions', `<b>1)</b> Add a narrow per-user hash tag: ${c('{u1042}:profile')} and ${c('{u1042}:sessions')} (both hash ${c('u1042')} → slot 4011). Never use a broad tag like ${c('{global}')}.<br><b>2)</b> Send ${c('ASKING')} first, then resend the command to ${c('10.0.1.6:6379')} — and do <b>not</b> update the slot map (the slot is still migrating).<br><b>3)</b> That hot key lives in <b>one slot on one node</b>; that node stays the bottleneck while the other five idle.`, 'xanh')}`,
+${box('Solutions', `<b>1)</b> Add a narrow per-user hash tag: ${c('{u1042}:profile')} and ${c('{u1042}:sessions')} (both hash ${c('u1042')} → slot 15977). Never use a broad tag like ${c('{global}')}.<br><b>2)</b> Send ${c('ASKING')} first, then resend the command to ${c('10.0.1.11:6379')} — and do <b>not</b> update the slot map (the slot is still migrating).<br><b>3)</b> That hot key lives in <b>one slot on one node</b>; that node stays the bottleneck while the other five idle.`, 'xanh')}`,
   },
 
   {

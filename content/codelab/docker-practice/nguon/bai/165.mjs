@@ -1,8 +1,8 @@
 // 16.5 Sáu ca trực
 export default [
 { kind:'incident', title:['The browser calls its own laptop','Trình duyệt gọi về chính máy mình'], terms:['NEXT_PUBLIC'],
-  story:['The clinic\'s web image was built in CI without any build arguments. In production, the container gets `NEXT_PUBLIC_API_URL=https://clinic.example/api` through `environment`, and `docker compose exec web printenv` shows it. Still, patients\' browsers call `http://localhost:3000`, and the list of free times stays empty.',
-    'Ảnh web của phòng khám được dựng trong CI, không truyền tham số nào. Lên máy chủ, container nhận `NEXT_PUBLIC_API_URL=https://clinic.example/api` qua `environment`, và `docker compose exec web printenv` có in ra. Vậy mà trình duyệt của bệnh nhân lại gọi `http://localhost:3000`, danh sách giờ trống thì không hiện gì.'],
+  story:['The clinic\'s web image was built in CI without any build arguments. The Dockerfile declares `ARG NEXT_PUBLIC_API_URL` and passes it to `next build`. In production, the container gets `NEXT_PUBLIC_API_URL=https://clinic.example/api` through `environment`, and `docker compose exec web printenv` shows it. Still, patients\' browsers call `http://localhost:3000`, and the list of free times stays empty.',
+    'Ảnh web của phòng khám được dựng trong CI, không truyền tham số nào. Dockerfile đã khai `ARG NEXT_PUBLIC_API_URL` và đưa giá trị đó vào lúc chạy `next build`. Lên máy chủ, container nhận `NEXT_PUBLIC_API_URL=https://clinic.example/api` qua `environment`, và `docker compose exec web printenv` có in ra. Vậy mà trình duyệt của bệnh nhân lại gọi `http://localhost:3000`, danh sách giờ trống thì không hiện gì.'],
   ask:['Which step really repairs this?','Bước nào mới thật sự chữa được?'],
   options:[['Build the image again with this value as a build argument','Dựng lại ảnh, đưa giá trị này vào làm build argument'],
     ['Recreate the container so that it reads the variable','Tạo lại container để nó đọc được biến'],

@@ -39,7 +39,7 @@ const modules=[];
 process.env.PRO192_DUNG='1';
 try{
   assert.match(run(work,'javac',['-version']),/^javac 21\./);
-  for(const section of course.sections.slice(3,7)){
+  for(const section of [3,4,5,6,7,8,9,11].map(i=>course.sections[i])){
     for(const item of section.lessons.filter(l=>l.type!=='QUIZ')){
       if(!fs.existsSync(path.join(dir,item.slug+'.mjs')))continue;
       const m=(await import('./'+item.slug+'.mjs')).default;
@@ -68,7 +68,7 @@ try{
   }
   const track={groupSlug:'cuongthai',slug:'spring-boot-practice',name:'Spring Boot · Quầy mượn thiết bị',
     language:'java',color:'#438b26',docsUrl:'https://docs.spring.io/spring-boot/',status:'DRAFT',level:'INTERMEDIATE',
-    description:'Chương 3–6 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.',modules};
+    description:'Chương 3–9 và 11 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.',modules};
   fs.writeFileSync(path.join(dir,'../_track.json'),JSON.stringify(track,null,2)+'\n');
 } finally{
   fs.rmSync(work,{recursive:true,force:true});

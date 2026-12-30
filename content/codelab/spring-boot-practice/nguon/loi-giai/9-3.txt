@@ -1,0 +1,98 @@
+=== 93-1
+[vi]
+Dịch vụ cần biết thẻ này nói về **ai**. Chuẩn JWT dành claim **`sub`** (subject, chủ thể) cho việc đó, ở đây `sub=U1`.
+
+- `exp`: trả lời "dùng được đến khi nào".
+- `iss`: trả lời "ai phát hành", như `lab` trong trường hợp đối chiếu. Nhầm hai cái này là mọi người mượn thành cùng một người.
+- `aud`: trả lời "thẻ dành cho dịch vụ nào".
+
+Đọc được `sub` chưa có nghĩa là tin được. Chỉ sau khi chữ ký, hạn dùng và bên phát hành đã được kiểm, tên đó mới đáng dùng để tra phiếu. Trong Spring resource server, sau bước đó `principal.getName()` mặc định lấy từ `sub`. Cũng nên nhớ `sub` chỉ duy nhất trong phạm vi một bên phát hành: hai hệ thống đăng nhập khác nhau có thể cùng có một `U1`.
+
+[en]
+The service needs to know **whom** the token is about. JWT reserves the **`sub`** (subject) claim for that, here `sub=U1`.
+
+- `exp` answers "usable until when".
+- `iss` answers "who issued it", like `lab` in the comparison case. Confusing the two makes every borrower the same person.
+- `aud` answers "which service is it meant for".
+
+Being able to read `sub` does not make it trustworthy. Only after signature, expiry and issuer have been checked should that name be used to look up tickets. In a Spring resource server, `principal.getName()` then comes from `sub` by default. Remember too that `sub` is unique only within one issuer: two identity systems may both have a `U1`.
+
+=== 93-2
+[vi]
+`exp` là một mốc thời gian, không phải khoảng thời gian. Mốc = lúc phát + số giây sống. Cái cần để ý là kiểu số: tổng có thể vượt `int`, đề bảo nằm trong `long`.
+[code]
+**Chạy tay** `100 30`: 130. `0 1`: 1. `2147483647 1`: ra 2147483648, lớn hơn giá trị `int` lớn nhất đúng một đơn vị. `9 60`: 69.
+
+Dùng `Integer.parseInt` thì ca thứ ba quay vòng thành số âm, và một token có hạn âm là hết hạn từ trước khi sinh ra. Ghi thẳng `p[1]` vào `exp` cũng là lỗi: token "hết hạn ở giây 30" của năm 1970. Nối hai chuỗi rồi in ra thì được những số kiểu `10030`.
+
+Trong JWT, `exp` và `iat` là số **giây** từ 01/01/1970 UTC. Java hay có sẵn mili giây (`System.currentTimeMillis()`), quên chia 1000 sẽ tạo token sống hàng chục nghìn năm. Dùng `Instant.now().plus(...)` khi viết thật cho rõ đơn vị. Hạn ngắn là để token bị lộ sớm vô dụng.
+
+[en]
+`exp` is a point in time, not a duration. The point is issue time plus lifetime. Watch the number type: the sum can exceed `int`, and the task says it fits in `long`.
+[code]
+**Trace** `100 30`: 130. `0 1`: 1. `2147483647 1`: gives 2147483648, one above the largest `int`. `9 60`: 69.
+
+With `Integer.parseInt` the third case wraps to a negative number, and a token with a negative expiry has expired before it was born. Writing `p[1]` alone into `exp` is also wrong: it "expires at second 30" of 1970. Concatenating the two strings prints numbers like `10030`.
+
+In JWT, `exp` and `iat` are **seconds** since 1 January 1970 UTC. Java often hands you milliseconds (`System.currentTimeMillis()`), and forgetting to divide by 1000 creates tokens that live for tens of thousands of years. Use `Instant.now().plus(...)` in real code so the unit is visible. Short lifetimes make a leaked token useless sooner.
+
+=== 93-3
+[vi]
+Hai API cùng tin một bên phát hành, nên chữ ký đúng chưa đủ: token xin cho API báo cáo cũng có chữ ký đúng. API mượn phải hỏi "thẻ này viết cho mình à?", và đó là claim **`aud`**.
+
+- `sub`: cho biết người nào, không cho biết dùng ở đâu.
+- `jti`: mã riêng của từng token, dùng khi cần thu hồi hoặc chống dùng lại.
+- `iat`: thời điểm phát hành.
+
+Bỏ kiểm `aud` thì một dịch vụ nhận được token của bạn có thể đem nó gọi sang dịch vụ khác. Lưu ý Spring Security mặc định **không** kiểm `aud`: bạn khai qua `spring.security.oauth2.resourceserver.jwt.audiences` hoặc thêm validator riêng. Test cần một token hợp lệ về mọi mặt nhưng sai nơi nhận, và mong 401.
+
+[en]
+Two APIs trust the same issuer, so a valid signature is not enough: a token obtained for the reporting API is validly signed too. The loan API must ask "was this written for me?", and that is the **`aud`** claim.
+
+- `sub` says which person, not where it may be used.
+- `jti` is a unique ID per token, for revocation or replay protection.
+- `iat` is the issue time.
+
+Skip the `aud` check and a service that receives your token can replay it against another. Note that Spring Security does **not** check `aud` by default: configure `spring.security.oauth2.resourceserver.jwt.audiences` or add a validator. Test with a token correct in every way except the audience, and expect 401.
+
+=== 93-4
+[vi]
+Phần thân JWT chỉ được mã hoá base64url, ai cầm token cũng giải ra đọc được. Chữ ký giúp phát hiện sửa đổi, không giấu nội dung. Nên cách an toàn là chỉ chép **đúng những trường được phép**, thay vì loại dần những trường nhạy cảm.
+
+Tập cho phép là `sub` và `role`. Lọc stream theo tập đó, giữ nguyên thứ tự nhập.
+[code]
+**Chạy tay** `sub note role`: `note` bị bỏ, in `sub,role`. `role sub` in `role,sub`: không sắp lại. `phone` không còn gì nên in `NONE`.
+
+Không lọc thì ca đầu in `sub,note,role`, đem ghi chú nội bộ ra ngoài. Lọc kiểu loại trừ ("bỏ `note`") qua được ca đầu nhưng để lọt `phone`, và lọt mọi trường mới ai đó thêm vào hồ sơ sau này. Đó là lý do allowlist (danh sách cho phép) bền hơn blocklist.
+
+Trong mã thật, hãy dựng claim từ từng giá trị đã xác minh ở máy chủ, đừng đổ cả đối tượng người dùng vào token. Muốn kiểm, dán token thử vào công cụ giải mã cục bộ và đọc phần thân.
+
+[en]
+A JWT payload is only base64url encoded; anyone holding the token can decode and read it. The signature detects tampering, it hides nothing. The safe approach is to copy **only the permitted fields**, rather than weeding out sensitive ones.
+
+The permitted set is `sub` and `role`. Filter the stream by it, keeping input order.
+[code]
+**Trace** `sub note role`: `note` is dropped, print `sub,role`. `role sub` prints `role,sub`: no reordering. `phone` leaves nothing, so print `NONE`.
+
+Without filtering, the first input prints `sub,note,role` and ships an internal note outside. Filtering by exclusion ("drop `note`") passes that case but lets `phone` through, along with every field someone adds to the profile later. That is why an allowlist outlasts a blocklist.
+
+In real code build each claim from a value verified on the server, and never pour the whole user object into the token. To check, decode a test token locally and read the payload.
+
+=== 93-5
+[vi]
+Vai trò quyết định người ta được làm gì, nên không thể để người xin tài khoản tự điền. **Máy chủ** gán vai trò cơ bản theo chính sách: đăng ký mới là `BORROWER`.
+
+- **Trình duyệt**: mọi thứ chạy ở trình duyệt người dùng đều sửa được.
+- **Form**: trường ẩn `role=BORROWER` vẫn chỉ là dữ liệu gửi lên; đổi thành `STAFF` bằng công cụ lập trình là xong.
+- **Tên khách**: tên gì cũng đặt được, không phải bằng chứng.
+
+Lỗi hay gặp trong Spring là bind thẳng request vào entity `User`, khiến trường `role` trong JSON được nhận luôn (mass assignment). Cách phòng: DTO đăng ký chỉ có email, tên, mật khẩu; service tự đặt vai trò. Nên có một test gửi kèm `"role":"STAFF"` và kiểm tài khoản tạo ra vẫn là người mượn. Nâng quyền là một thao tác riêng, chỉ người có thẩm quyền làm và được ghi lại.
+
+[en]
+A role decides what someone may do, so the applicant cannot fill it in. **The server** assigns the basic role by policy: a new sign-up is a `BORROWER`.
+
+- **The browser**: anything running on the user's side can be altered.
+- **The form**: a hidden `role=BORROWER` field is still just submitted data; change it to `STAFF` with developer tools.
+- **The customer's name**: anyone can choose any name, it proves nothing.
+
+A common Spring mistake binds the request straight to the `User` entity, so a `role` field in the JSON is accepted (mass assignment). The defence: a registration DTO with email, name and password only, and the service sets the role. Add a test that sends `"role":"STAFF"` and checks the new account is still a borrower. Promotion is a separate operation, done by someone authorised and recorded.

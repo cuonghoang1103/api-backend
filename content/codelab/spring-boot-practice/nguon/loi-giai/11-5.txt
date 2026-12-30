@@ -1,0 +1,92 @@
+=== 115-1
+[vi]
+`@WithMockUser` bỏ qua toàn bộ khâu đăng nhập và đặt sẵn một người dùng có `ROLE_STAFF` vào `SecurityContext`. Vậy test chỉ chứng minh: với người **đã được coi là** có quyền STAFF, quy tắc phân quyền phản ứng thế nào.
+
+- **Khóa ký**: không có khoá nào được đọc.
+- **Chữ ký**: không có token để kiểm.
+- **Hết hạn**: cũng không, người dùng giả không có hạn.
+
+Đó không phải điểm yếu mà là sự chia việc: test phân quyền cần nhanh và rõ, còn việc token được xác minh đúng thì kiểm ở test khác, dùng `JwtDecoder` thật với token sai chữ ký và token hết hạn. Lưu ý `roles="STAFF"` tự thêm `ROLE_`, còn `authorities=` thì giữ nguyên chuỗi; chọn nhầm sẽ gặp 403 khó hiểu.
+
+[en]
+`@WithMockUser` skips the whole login step and places a ready-made user with `ROLE_STAFF` into the `SecurityContext`. So the test proves only how authorization rules react to someone **already taken to have** STAFF.
+
+- **Signing key**: no key is ever read.
+- **Signature**: there is no token to verify.
+- **Expiry**: neither, the fake user has none.
+
+This is division of labour rather than weakness: authorization tests should be quick and clear, while token verification belongs to separate tests using the real `JwtDecoder` with a bad signature and an expired token. Note that `roles="STAFF"` adds `ROLE_` for you whereas `authorities=` keeps the string as written; mixing them up produces a puzzling 403.
+
+=== 115-2
+[vi]
+Một lời từ chối đạt yêu cầu phải thoả hai điều: máy khách nhận **403**, và phiếu **y nguyên**. Thiếu một là `FAIL`.
+[code]
+**Chạy tay** `403 OPEN OPEN`: `PASS`. `403 OPEN CLOSED`: nói "không được" nhưng vẫn huỷ, `FAIL`. `401 OPEN OPEN`: dữ liệu an toàn nhưng mã sai, `FAIL`. `200 CLOSED CLOSED`: không đổi gì nhưng trả thành công, `FAIL`.
+
+Chỉ xét mã trạng thái thì ca thứ hai lọt, mà đó là kịch bản có thật khi lệnh huỷ chạy **trước** câu kiểm quyền rồi ngoại lệ mới được ném ngoài giao dịch. Chỉ so hai trạng thái thì không phân biệt được 403 với 200.
+
+Trong test thật: gửi yêu cầu bằng người không phải chủ, `andExpect(status().isForbidden())`, rồi **đọc lại phiếu từ kho** và so với trạng thái trước đó. Đọc lại đối tượng đang giữ trong bộ nhớ có thể không phản ánh CSDL.
+
+[en]
+An acceptable refusal satisfies two things: the client receives **403** and the ticket is **unchanged**. Miss either and it is `FAIL`.
+[code]
+**Trace** `403 OPEN OPEN` passes. `403 OPEN CLOSED` says "not allowed" yet cancelled anyway, `FAIL`. `401 OPEN OPEN` keeps data safe but sends the wrong code, `FAIL`. `200 CLOSED CLOSED` changes nothing yet reports success, `FAIL`.
+
+Checking the status alone lets the second case through, and that happens for real when the cancel runs **before** the permission check and commits before the exception is thrown. Comparing the two states alone cannot tell 403 from 200.
+
+In a real test: send the request as a non-owner, `andExpect(status().isForbidden())`, then **reload the ticket from storage** and compare with its earlier state. Rereading an object held in memory may not reflect the database.
+
+=== 115-3
+[vi]
+`jwt()` đặt thẳng một đối tượng xác thực kiểu JWT vào yêu cầu thử. Không chuỗi token nào được gửi, `JwtDecoder` không được gọi, nên **chưa** kết luận được gì về chữ ký.
+
+- **Có** và **luôn luôn**: màn hình trả đúng vai trò chỉ vì test đã tự cấp vai trò đó.
+- **Chỉ khi 403**: mã trả về phản ánh quyền, không phản ánh việc kiểm chữ ký. Bước đó đã bị đi vòng ở mọi kết quả.
+
+Công cụ này rất hợp để kiểm quy tắc phân quyền với các scope và claim khác nhau. Muốn kiểm chuỗi xác thực thì gửi header `Authorization: Bearer ...` thật, dùng decoder thật với khoá thử: một token ký đúng, một ký bằng khoá khác, một hết hạn, một sai `aud`. Nhầm hai loại test này là lý do có dự án xanh hết mà cấu hình khoá trên production vẫn sai.
+
+[en]
+`jwt()` places a JWT-style authentication object straight into the test request. No token string is sent and `JwtDecoder` is not called, so **no**, nothing about signatures can be concluded yet.
+
+- **Yes** and **always**: the screen shows the right role only because the test granted that role itself.
+- **Only on 403**: the status reflects permissions, not signature checking. That step was bypassed whatever the outcome.
+
+The tool suits testing authorization rules across scopes and claims. To test the authentication chain, send a real `Authorization: Bearer ...` header through a real decoder with test keys: one properly signed token, one signed with another key, one expired, one with the wrong `aud`. Confusing the two kinds of test is how a project stays all green while production key settings are wrong.
+
+=== 115-4
+[vi]
+Một người dùng duy nhất không chứng minh được quyền sở hữu: API cho tất cả xem cũng trả 200 cho chủ. Cần cặp đối chứng trên **cùng phiếu**: chủ nhận `200`, người khác nhận `403`, đúng theo thứ tự đó.
+[code]
+**Chạy tay** `200 403`: `PASS`. `403 200`: ngược hoàn toàn, chủ bị chặn còn người lạ xem được, `FAIL`. `200 200`: không chặn ai, `FAIL`. `401 403`: chủ chưa được xác thực, `FAIL`.
+
+Nếu chỉ hỏi "trong hai kết quả có đủ 200 và 403 không" thì ca `403 200` thành `PASS`, trong khi nó là lỗi tệ nhất. Vị trí của mỗi mã gắn với một danh tính.
+
+Khi viết thật, đặt tên test theo người: `owner_can_read`, `other_user_is_forbidden`. Hai người phải khác nhau đúng ở điểm đang xét, cùng vai trò, cùng tài nguyên; khác thêm vai trò thì bạn không biết 403 đến từ đâu.
+
+[en]
+A single user proves nothing about ownership: an API open to everyone also returns 200 to the owner. You need a contrasting pair on the **same ticket**: the owner gets `200`, someone else gets `403`, in that order.
+[code]
+**Trace** `200 403` passes. `403 200` is completely reversed, the owner blocked and a stranger admitted, `FAIL`. `200 200` blocks nobody, `FAIL`. `401 403` means the owner was not even authenticated, `FAIL`.
+
+Asking merely whether both 200 and 403 appear turns `403 200` into `PASS`, although it is the worst bug of all. Each position belongs to an identity.
+
+In real code name tests by person: `owner_can_read`, `other_user_is_forbidden`. The two users should differ only in the thing under test, same role, same resource; if their roles differ too you cannot tell where the 403 came from.
+
+=== 115-5
+[vi]
+Token hợp lệ: quầy biết người gọi là ai. Thiếu quyền ghi: biết rồi mà vẫn không cho. Mã kỳ vọng là **403**.
+
+- **401**: dành cho yêu cầu không xác thực được, như trường hợp đối chiếu không gửi gì. Trả 401 ở đây khiến client đi đăng nhập lại vô ích, có khi lặp mãi.
+- **201**: nghĩa là phiếu đã được tạo bằng quyền chỉ đọc.
+- **204**: cũng là thành công, chỉ không có thân phản hồi.
+
+Một chi tiết khi viết test `POST` bằng MockMvc: nếu chuỗi filter bật CSRF mà yêu cầu không kèm token CSRF, bạn cũng nhận 403, và test "xanh" vì lý do hoàn toàn khác. Kèm `with(csrf())` khi cấu hình cần, và viết thêm ca đối chứng: cùng yêu cầu, người có quyền ghi, phải được 201. Ca đó chứng minh 403 đến từ quyền.
+
+[en]
+The token is valid, so the desk knows the caller. Write permission is missing, so the known caller is still refused. Expect **403**.
+
+- **401** is for a request that cannot be authenticated, like the comparison case sending nothing. Returning it here sends the client off to sign in again pointlessly, perhaps in a loop.
+- **201** would mean a loan was created with read-only permission.
+- **204** is also success, merely without a body.
+
+One detail when testing `POST` with MockMvc: if the filter chain enables CSRF and the request carries no CSRF token, you also get 403, and the test passes for an entirely different reason. Add `with(csrf())` where the configuration needs it, and write the control case: same request, a user with write permission, expecting 201. That proves the 403 came from permissions.

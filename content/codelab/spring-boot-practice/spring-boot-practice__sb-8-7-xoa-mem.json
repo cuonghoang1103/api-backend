@@ -1,0 +1,671 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-8-7-xoa-mem",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-8-7-xoa-mem"
+  },
+  "exercises": [
+    {
+      "title": "Reused label",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "Soft delete: hide a row, keep its history, restore it",
+        "Read code",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Làm quen",
+        "Đọc mã"
+      ],
+      "problemHtml": "<p>The desk hides old device M1. Its replacement needs the same code.</p><p>Soft deletion keeps history and records a deletion time. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Does a full-table UNIQUE permit a new M1?</li></ul><pre>M1 deleted_at=2030-01-01</pre><h4>Comparison case</h4><pre>M2 absent\nInsert succeeds</pre><p>No row uses M2, so the unique constraint allows the insert.</p>",
+      "problemHtmlVi": "<p>Quầy ẩn máy cũ mang mã M1. Máy thay thế muốn dùng lại mã đó.</p><p>Xóa mềm giữ dòng lịch sử và đánh dấu thời điểm xóa. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>UNIQUE toàn bảng có cho phép thêm M1 mới không?</li></ul><pre>M1 deleted_at=2030-01-01</pre><h4>Trường hợp đối chiếu</h4><pre>M2 absent\nInsert succeeds</pre><p>Chưa có dòng nào dùng M2 nên khóa duy nhất cho phép thêm.</p>",
+      "inputSpec": "The desk hides old device M1. Its replacement needs the same code.|||Quầy ẩn máy cũ mang mã M1. Máy thay thế muốn dùng lại mã đó.",
+      "outputSpec": "Does a full-table UNIQUE permit a new M1?|||UNIQUE toàn bảng có cho phép thêm M1 mới không?",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "M2 absent",
+          "output": "Insert succeeds",
+          "explanation": "No row uses M2, so the unique constraint allows the insert.|||Chưa có dòng nào dùng M2 nên khóa duy nhất cho phép thêm."
+        }
+      ],
+      "hintsJson": [
+        "Is the old row still present?|||Dòng cũ còn trong bảng không?",
+        "Check constraint scope.|||Xem phạm vi ràng buộc.",
+        "Distinguish visible and stored data.|||Tách dữ liệu nhìn thấy khỏi dữ liệu lưu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "M1 deleted_at=2030-01-01\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "M1 deleted_at=2030-01-01\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "No|||Không\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Soft delete moves no row anywhere. The old <code>M1</code> row is still in the table with a <code>deleted_at</code> added. <code>UNIQUE(code)</code> has no idea what that column means; it sees two rows with <code>M1</code> and refuses: <strong>No</strong>.</p><ul><li>Rename the code automatically: a database never edits your data to dodge a constraint.</li><li>Yes is the instinct \"but the old one is deleted\". True for the business, false for the constraint as declared.</li><li>Restore automatically: no such mechanism exists.</li></ul><p>To allow reuse, the rule must cover active rows only. In PostgreSQL that is a partial unique index: <code>CREATE UNIQUE INDEX ... ON gear(code) WHERE deleted_at IS NULL</code>. The price is that a code can appear several times in history, so every lookup of \"device M1\" must say which one it means.</p>",
+      "solutionExplanationHtmlVi": "<p>Xoá mềm không bỏ dòng đi đâu cả. Dòng <code>M1</code> cũ vẫn nằm trong bảng, chỉ có thêm <code>deleted_at</code>. <code>UNIQUE(code)</code> không biết cột đó nghĩa là gì, nó thấy hai dòng cùng <code>M1</code> và từ chối: <strong>Không</strong>.</p><ul><li>Tự đổi mã: CSDL không bao giờ sửa dữ liệu bạn gửi để né ràng buộc.</li><li>Có: là trực giác \"máy cũ xoá rồi mà\". Đúng với nghiệp vụ, sai với ràng buộc đang khai.</li><li>Tự khôi phục: không có cơ chế nào như vậy.</li></ul><p>Muốn cho dùng lại mã, ràng buộc phải chỉ áp cho dòng đang hoạt động. Trong PostgreSQL đó là chỉ mục unique một phần: <code>CREATE UNIQUE INDEX ... ON gear(code) WHERE deleted_at IS NULL</code>. Cái giá: một mã có thể xuất hiện nhiều lần trong lịch sử, nên mọi nơi tra \"máy M1\" phải nói rõ muốn máy nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Does a full-table UNIQUE permit a new M1?|||UNIQUE toàn bảng có cho phép thêm M1 mới không?",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "No|||Không"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Auto-renames|||Tự đổi mã"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Yes|||Có"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Auto-restores|||Tự khôi phục"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Soft delete moves no row anywhere. The old <code>M1</code> row is still in the table with a <code>deleted_at</code> added. <code>UNIQUE(code)</code> has no idea what that column means; it sees two rows with <code>M1</code> and refuses: <strong>No</strong>.</p><ul><li>Rename the code automatically: a database never edits your data to dodge a constraint.</li><li>Yes is the instinct \"but the old one is deleted\". True for the business, false for the constraint as declared.</li><li>Restore automatically: no such mechanism exists.</li></ul><p>To allow reuse, the rule must cover active rows only. In PostgreSQL that is a partial unique index: <code>CREATE UNIQUE INDEX ... ON gear(code) WHERE deleted_at IS NULL</code>. The price is that a code can appear several times in history, so every lookup of \"device M1\" must say which one it means.</p>|||<p>Xoá mềm không bỏ dòng đi đâu cả. Dòng <code>M1</code> cũ vẫn nằm trong bảng, chỉ có thêm <code>deleted_at</code>. <code>UNIQUE(code)</code> không biết cột đó nghĩa là gì, nó thấy hai dòng cùng <code>M1</code> và từ chối: <strong>Không</strong>.</p><ul><li>Tự đổi mã: CSDL không bao giờ sửa dữ liệu bạn gửi để né ràng buộc.</li><li>Có: là trực giác \"máy cũ xoá rồi mà\". Đúng với nghiệp vụ, sai với ràng buộc đang khai.</li><li>Tự khôi phục: không có cơ chế nào như vậy.</li></ul><p>Muốn cho dùng lại mã, ràng buộc phải chỉ áp cho dòng đang hoạt động. Trong PostgreSQL đó là chỉ mục unique một phần: <code>CREATE UNIQUE INDEX ... ON gear(code) WHERE deleted_at IS NULL</code>. Cái giá: một mã có thể xuất hiện nhiều lần trong lịch sử, nên mọi nơi tra \"máy M1\" phải nói rõ muốn máy nào.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Hiding a row does not release its unique key.|||Ẩn khỏi danh sách không giải phóng UNIQUE."
+        },
+        {
+          "loi": "Is the old row still present? Check constraint scope.|||Dòng cũ còn trong bảng không? Xem phạm vi ràng buộc."
+        }
+      ]
+    },
+    {
+      "title": "Restoring a code",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "Soft delete: hide a row, keep its history, restore it",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Làm quen",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>Staff want to restore an old device. Its code may now belong to a replacement.</p><p>Restoration must preserve active uniqueness. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read a code to restore and active codes.</li><li>Return BUSY on an exact match, otherwise RESTORE.</li></ul><h4>Try this input</h4><pre>M1 M10</pre><pre>RESTORE</pre><p>M1 M10 yields RESTORE because the codes differ.</p>",
+      "problemHtmlVi": "<p>Thủ kho muốn phục hồi máy cũ. Mã có thể đang thuộc về máy thay thế.</p><p>Khôi phục phải tôn trọng tính duy nhất của dòng đang hoạt động. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Đọc mã cần phục hồi và danh sách mã đang dùng.</li><li>Trả BUSY nếu có mã trùng, còn lại RESTORE.</li></ul><h4>Thử với dữ liệu này</h4><pre>M1 M10</pre><pre>RESTORE</pre><p>M1 M10 cho RESTORE vì hai mã khác nhau.</p>",
+      "inputSpec": "Read a code to restore and active codes.|||Đọc mã cần phục hồi và danh sách mã đang dùng.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "M1 M10",
+          "output": "RESTORE\n",
+          "explanation": "M1 M10 yields RESTORE because the codes differ.|||M1 M10 cho RESTORE vì hai mã khác nhau."
+        },
+        {
+          "input": "M1 M1",
+          "output": "BUSY\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Does M10 match M1?|||Mã M10 có trùng M1 không?",
+        "Inspect active codes only.|||Chỉ xét danh sách đang dùng.",
+        "Compare complete codes.|||So từng mã đầy đủ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        return \"?\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "M1 M10\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "RESTORE\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "M1 M1\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "BUSY\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-87-2 — Restoring a code\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-87-2\",\n \"title\": \"Restoring a code\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"M1 M10\\n\",\n   \"expected\": \"RESTORE\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"M1 M1\\n\",\n   \"expected\": \"BUSY\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiWFxuIiwiZXhwZWN0ZWQiOiJSRVNUT1JFXG4ifQ==\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiQSBCIEFcbiIsImV4cGVjdGVkIjoiQlVTWVxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        return Arrays.asList(p).subList(1,p.length).contains(p[0]) ? \"BUSY\" : \"RESTORE\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "M1 M10\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "RESTORE\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "M1 M1\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "BUSY\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-87-2 — Restoring a code\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-87-2\",\n \"title\": \"Restoring a code\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"M1 M10\\n\",\n   \"expected\": \"RESTORE\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"M1 M1\\n\",\n   \"expected\": \"BUSY\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiWFxuIiwiZXhwZWN0ZWQiOiJSRVNUT1JFXG4ifQ==\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiQSBCIEFcbiIsImV4cGVjdGVkIjoiQlVTWVxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Restoring an old device makes it active again. If the codes in use already include <strong>exactly</strong> that code, two devices would share it, so answer <code>BUSY</code>.</p><p>The first token is the code to restore, the rest are codes in use. <code>subList(1, ...)</code> followed by <code>contains</code> compares whole codes.</p><pre>var p = line.split(\" \");\nreturn Arrays.asList(p).subList(1,p.length).contains(p[0]) ? \"BUSY\" : \"RESTORE\";</pre><p><strong>Trace</strong> <code>M1 M10</code>: the list holds only <code>M10</code>, which differs from <code>M1</code>, print <code>RESTORE</code>. <code>M1 M1</code> prints <code>BUSY</code>. <code>X</code> has no codes in use, <code>RESTORE</code>. <code>A B A</code> finds <code>A</code> at the end, <code>BUSY</code>.</p><p><code>M1 M10</code> is chosen to catch substring matching: <code>\"M10\".contains(\"M1\")</code> is true, and device <code>M1</code> would stay locked away because of an unrelated one.</p><p>On a real database do not merely check and then update, since a replacement may be added in between. A partial unique index blocks <code>UPDATE ... SET deleted_at = NULL</code> with error 23505; catching it and returning 409 is the dependable way.</p>",
+      "solutionExplanationHtmlVi": "<p>Khôi phục máy cũ sẽ làm nó hoạt động trở lại. Nếu trong danh sách mã đang dùng đã có <strong>đúng</strong> mã đó, hai máy sẽ tranh một mã, phải trả <code>BUSY</code>.</p><p>Phần tử đầu là mã cần phục hồi, phần sau là mã đang dùng. <code>subList(1, ...)</code> rồi <code>contains</code> so từng mã trọn vẹn.</p><pre>var p = line.split(\" \");\nreturn Arrays.asList(p).subList(1,p.length).contains(p[0]) ? \"BUSY\" : \"RESTORE\";</pre><p><strong>Chạy tay</strong> <code>M1 M10</code>: danh sách chỉ có <code>M10</code>, khác <code>M1</code>, in <code>RESTORE</code>. <code>M1 M1</code> in <code>BUSY</code>. <code>X</code> không có mã nào đang dùng, <code>RESTORE</code>. <code>A B A</code> tìm thấy <code>A</code> ở cuối, <code>BUSY</code>.</p><p><code>M1 M10</code> được chọn để bắt cách so chuỗi con: <code>\"M10\".contains(\"M1\")</code> là đúng, và máy <code>M1</code> sẽ bị giữ trong kho mãi vì một máy không liên quan.</p><p>Trên CSDL thật, đừng chỉ kiểm rồi mới cập nhật: giữa hai bước một máy thay thế có thể được thêm vào. Chỉ mục unique một phần sẽ chặn câu <code>UPDATE ... SET deleted_at = NULL</code> bằng lỗi 23505; bắt lỗi đó và trả 409 là cách chắc chắn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "M1 M10\n",
+            "mongDoi": "RESTORE\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "M1 M1\n",
+            "mongDoi": "BUSY\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "X\n",
+            "mongDoi": "RESTORE\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "A B A\n",
+            "mongDoi": "BUSY\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Prefix matching gives a false BUSY.|||Tìm tiền tố báo BUSY sai."
+        },
+        {
+          "loi": "Does M10 match M1? Inspect active codes only.|||Mã M10 có trùng M1 không? Chỉ xét danh sách đang dùng."
+        }
+      ]
+    },
+    {
+      "title": "Active device code",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 15,
+      "concepts": [
+        "Soft delete: hide a row, keep its history, restore it",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Vững",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>Inventory keeps history. Two active devices cannot share a code.</p><p>A partial unique index covers only qualifying rows. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Open lesson</a></p><h4>Your task · query.sql</h4><ul><li>Create a unique index on code when deleted_at is NULL.</li><li>Allow multiple deleted records.</li></ul><pre>CREATE TABLE gear(code text,deleted_at date); INSERT INTO gear VALUES('M1','2030-01-01'),('M2',NULL)</pre><h4>Sample result</h4><pre>INSERT INTO gear VALUES('M1',NULL)</pre><pre>Accepted (the statement succeeds).</pre><p>A deleted M1 does not block a new M1.</p>",
+      "problemHtmlVi": "<p>Kho giữ lịch sử thiết bị. Hai máy đang hoạt động không được trùng mã.</p><p>Partial unique index chỉ áp dụng cho dòng thỏa điều kiện. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Xem bài học</a></p><h4>Việc của bạn · query.sql</h4><ul><li>Tạo chỉ mục duy nhất cho code khi deleted_at là NULL.</li><li>Cho phép lưu nhiều dòng đã xóa.</li></ul><pre>CREATE TABLE gear(code text,deleted_at date); INSERT INTO gear VALUES('M1','2030-01-01'),('M2',NULL)</pre><h4>Kết quả trên dữ liệu mẫu</h4><pre>INSERT INTO gear VALUES('M1',NULL)</pre><pre>Chạy được (câu lệnh thành công).</pre><p>Dòng M1 đã xóa không chặn thêm M1 mới.</p>",
+      "inputSpec": "Tables and rows in setup.sql.|||Bảng và dữ liệu trong setup.sql.",
+      "outputSpec": "Create a unique index on code when deleted_at is NULL. Allow multiple deleted records.|||Tạo chỉ mục duy nhất cho code khi deleted_at là NULL. Cho phép lưu nhiều dòng đã xóa.",
+      "constraints": "PostgreSQL. Leave setup.sql intact. Each run gets fresh data.|||PostgreSQL. Giữ nguyên setup.sql. Mỗi lần chạy có dữ liệu riêng.",
+      "examplesJson": [
+        {
+          "input": "INSERT INTO gear VALUES('M1',NULL)",
+          "output": "Accepted (the statement succeeds).|||Chạy được (câu lệnh thành công).",
+          "explanation": "A deleted M1 does not block a new M1.|||Dòng M1 đã xóa không chặn thêm M1 mới."
+        }
+      ],
+      "hintsJson": [
+        "Which rows must be unique?|||Dòng nào cần duy nhất?",
+        "Index only active rows.|||Chỉ giữ dòng chưa xóa trong chỉ mục.",
+        "Combine UNIQUE and WHERE.|||Kết hợp UNIQUE với WHERE."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "CREATE INDEX idx ON gear(code)\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE gear(code text,deleted_at date); INSERT INTO gear VALUES('M1','2030-01-01'),('M2',NULL)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "CREATE UNIQUE INDEX idx ON gear(code) WHERE deleted_at IS NULL\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE gear(code text,deleted_at date); INSERT INTO gear VALUES('M1','2030-01-01'),('M2',NULL)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rule needs a condition: \"unique, <strong>among rows not deleted</strong>\". PostgreSQL says exactly that with a unique index carrying a <code>WHERE</code>, called a partial index.</p><pre>CREATE UNIQUE INDEX idx ON gear(code) WHERE deleted_at IS NULL</pre><p><strong>Trace:</strong> the table holds a deleted <code>M1</code> and an active <code>M2</code>. The index contains <code>M2</code> only. Insert a new <code>M1</code>: nobody in the index has it, it works. Insert another active <code>M2</code>: duplicate, error 23505. Insert a deleted <code>M2</code>: outside the condition and allowed, so history can hold any number of deletions.</p><p>The starter builds an ordinary index, which forbids nothing, so the duplicate slips through. Adding <code>UNIQUE</code> without <code>WHERE</code> does the reverse: deleted codes still occupy their slot.</p><p>A common wrong idea is <code>UNIQUE(code, deleted_at)</code>. Active rows both have <code>NULL</code> in <code>deleted_at</code>, and by default PostgreSQL treats <code>NULL</code>s as distinct, so duplicates still get in.</p>",
+      "solutionExplanationHtmlVi": "<p>Ràng buộc cần có một điều kiện: \"duy nhất, <strong>trong số những dòng chưa xoá</strong>\". PostgreSQL diễn đạt đúng vậy bằng chỉ mục unique kèm <code>WHERE</code>, gọi là chỉ mục một phần.</p><pre>CREATE UNIQUE INDEX idx ON gear(code) WHERE deleted_at IS NULL</pre><p><strong>Chạy tay:</strong> bảng có <code>M1</code> đã xoá và <code>M2</code> đang dùng. Chỉ mục chỉ chứa <code>M2</code>. Chèn <code>M1</code> mới: chưa ai trong chỉ mục mang <code>M1</code>, chạy được. Chèn thêm <code>M2</code> đang hoạt động: trùng, lỗi 23505. Chèn <code>M2</code> đã xoá: không thuộc điều kiện, được phép, nhờ đó lịch sử chứa bao nhiêu lần xoá cũng được.</p><p>Bản đầu tạo chỉ mục thường, không cấm gì cả nên ca trùng vẫn lọt. Thêm <code>UNIQUE</code> mà quên <code>WHERE</code> thì ngược lại, mã đã xoá vẫn chiếm chỗ.</p><p>Cách nghĩ sai hay gặp: <code>UNIQUE(code, deleted_at)</code>. Hai dòng đang dùng đều có <code>deleted_at</code> là <code>NULL</code>, mà theo mặc định PostgreSQL coi các <code>NULL</code> là khác nhau, nên vẫn chèn trùng được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE gear(code text,deleted_at date); INSERT INTO gear VALUES('M1','2030-01-01'),('M2',NULL)",
+        "tepChinh": "query.sql",
+        "viDuVao": "CREATE TABLE gear(code text,deleted_at date); INSERT INTO gear VALUES('M1','2030-01-01'),('M2',NULL)",
+        "kiem": [
+          {
+            "kiem": "chay-duoc",
+            "moTa": "Reuse|||Tái dùng",
+            "thu": "INSERT INTO gear VALUES('M1',NULL)"
+          },
+          {
+            "kiem": "bi-chan",
+            "moTa": "Duplicate|||Trùng",
+            "thu": "INSERT INTO gear VALUES('M2',NULL)",
+            "maLoi": "23505"
+          },
+          {
+            "kiem": "chay-duoc",
+            "moTa": "History|||Lịch sử",
+            "thu": "INSERT INTO gear VALUES('M2','2030-01-01')"
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A nonunique index allows two active M2s.|||Chỉ mục thường không chặn hai M2 đang hoạt động."
+        },
+        {
+          "loi": "Which rows must be unique? Index only active rows.|||Dòng nào cần duy nhất? Chỉ giữ dòng chưa xóa trong chỉ mục."
+        }
+      ]
+    },
+    {
+      "title": "Historical report",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 15,
+      "points": 25,
+      "concepts": [
+        "Soft delete: hide a row, keep its history, restore it",
+        "Read code",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Đọc mã"
+      ],
+      "problemHtml": "<p>Inventory uses @SoftDelete. A report runs native SQL for historical records.</p><p>Native SQL runs directly against the database. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>How many rows does SELECT without WHERE return for one deleted and two active rows?</li></ul><pre>SELECT * FROM gear</pre><h4>Comparison case</h4><pre>WHERE deleted_at IS NULL\n2</pre><p>The condition excludes the one soft-deleted row.</p>",
+      "problemHtmlVi": "<p>Kho dùng @SoftDelete. Báo cáo chạy SQL trực tiếp để đọc cả lịch sử.</p><p>Native SQL là SQL viết trực tiếp cho cơ sở dữ liệu. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>SELECT không có WHERE trên bảng chứa một dòng đã xóa và hai dòng còn dùng trả mấy dòng?</li></ul><pre>SELECT * FROM gear</pre><h4>Trường hợp đối chiếu</h4><pre>WHERE deleted_at IS NULL\n2</pre><p>Điều kiện loại một dòng đã xóa mềm khỏi kết quả.</p>",
+      "inputSpec": "Inventory uses @SoftDelete. A report runs native SQL for historical records.|||Kho dùng @SoftDelete. Báo cáo chạy SQL trực tiếp để đọc cả lịch sử.",
+      "outputSpec": "How many rows does SELECT without WHERE return for one deleted and two active rows?|||SELECT không có WHERE trên bảng chứa một dòng đã xóa và hai dòng còn dùng trả mấy dòng?",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "WHERE deleted_at IS NULL",
+          "output": "2",
+          "explanation": "The condition excludes the one soft-deleted row.|||Điều kiện loại một dòng đã xóa mềm khỏi kết quả."
+        }
+      ],
+      "hintsJson": [
+        "Does the statement filter deleted_at?|||Câu lệnh có lọc deleted_at không?",
+        "Inspect the physical table.|||Xem bảng vật lý.",
+        "Count historical rows too.|||Đếm cả dòng lịch sử."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "SELECT * FROM gear\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "SELECT * FROM gear\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "3|||3\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>@SoftDelete</code> is Hibernate's job: it adds the condition to statements <strong>it generates</strong>. Your hand-written <code>SELECT * FROM gear</code> goes to the database verbatim, and the database knows nothing about Java annotations. All three rows come back: <strong>3</strong>.</p><ul><li><strong>2</strong> is the result with <code>WHERE deleted_at IS NULL</code>, as in the comparison case.</li><li><strong>0</strong> and <strong>1</strong>: nothing in the statement removes two or three rows.</li></ul><p>For a history report that is what you want. The danger is the other way round: a native query written for an ordinary screen that forgets the condition brings deleted devices back. In review, treat every native query on a soft-deleted table as a place to ask \"should this filter?\", and keep a deleted row in the test data.</p>",
+      "solutionExplanationHtmlVi": "<p><code>@SoftDelete</code> là việc của Hibernate: nó tự thêm điều kiện vào những câu <strong>do nó sinh ra</strong>. Câu <code>SELECT * FROM gear</code> do bạn viết tay được gửi nguyên văn xuống CSDL, mà CSDL không biết gì về annotation trong Java. Cả ba dòng trở về: <strong>3</strong>.</p><ul><li><strong>2</strong>: kết quả khi có <code>WHERE deleted_at IS NULL</code>, như trường hợp đối chiếu.</li><li><strong>0</strong> và <strong>1</strong>: không điều kiện nào trong câu loại đi hai hay ba dòng.</li></ul><p>Ở bài báo cáo lịch sử thì đó là điều mong muốn. Nguy hiểm là chiều ngược lại: một câu native viết cho màn hình thường mà quên điều kiện sẽ làm máy đã xoá hiện lại. Khi rà mã, hãy coi mỗi native query trên bảng xoá mềm là một chỗ phải tự hỏi \"có cần lọc không?\", và viết test có sẵn một dòng đã xoá.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "How many rows does SELECT without WHERE return for one deleted and two active rows?|||SELECT không có WHERE trên bảng chứa một dòng đã xóa và hai dòng còn dùng trả mấy dòng?",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "2|||2"
+              },
+              {
+                "ma": "b",
+                "noiDung": "0|||0"
+              },
+              {
+                "ma": "c",
+                "noiDung": "3|||3"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1|||1"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p><code>@SoftDelete</code> is Hibernate's job: it adds the condition to statements <strong>it generates</strong>. Your hand-written <code>SELECT * FROM gear</code> goes to the database verbatim, and the database knows nothing about Java annotations. All three rows come back: <strong>3</strong>.</p><ul><li><strong>2</strong> is the result with <code>WHERE deleted_at IS NULL</code>, as in the comparison case.</li><li><strong>0</strong> and <strong>1</strong>: nothing in the statement removes two or three rows.</li></ul><p>For a history report that is what you want. The danger is the other way round: a native query written for an ordinary screen that forgets the condition brings deleted devices back. In review, treat every native query on a soft-deleted table as a place to ask \"should this filter?\", and keep a deleted row in the test data.</p>|||<p><code>@SoftDelete</code> là việc của Hibernate: nó tự thêm điều kiện vào những câu <strong>do nó sinh ra</strong>. Câu <code>SELECT * FROM gear</code> do bạn viết tay được gửi nguyên văn xuống CSDL, mà CSDL không biết gì về annotation trong Java. Cả ba dòng trở về: <strong>3</strong>.</p><ul><li><strong>2</strong>: kết quả khi có <code>WHERE deleted_at IS NULL</code>, như trường hợp đối chiếu.</li><li><strong>0</strong> và <strong>1</strong>: không điều kiện nào trong câu loại đi hai hay ba dòng.</li></ul><p>Ở bài báo cáo lịch sử thì đó là điều mong muốn. Nguy hiểm là chiều ngược lại: một câu native viết cho màn hình thường mà quên điều kiện sẽ làm máy đã xoá hiện lại. Khi rà mã, hãy coi mỗi native query trên bảng xoá mềm là một chỗ phải tự hỏi \"có cần lọc không?\", và viết test có sẵn một dòng đã xoá.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting 2 assumes Hibernate rewrites native SQL.|||Đoán 2 vì nghĩ Hibernate sửa SQL trực tiếp."
+        },
+        {
+          "loi": "Does the statement filter deleted_at? Inspect the physical table.|||Câu lệnh có lọc deleted_at không? Xem bảng vật lý."
+        }
+      ]
+    },
+    {
+      "title": "Visible inventory count",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "Soft delete: hide a row, keep its history, restore it",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Phỏng vấn",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>The screen shows active devices only. Inventory needs a count for comparison.</p><p>Soft deletion changes status while retaining rows. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read A or D markers.</li><li>Return active and total counts as active/total.</li></ul><h4>Try this input</h4><pre>A D A</pre><pre>2/3</pre><p>A D A gives 2/3 because two remain active.</p>",
+      "problemHtmlVi": "<p>Màn hình chỉ hiển thị thiết bị đang dùng. Báo cáo kho cần đối chiếu với số dòng thật.</p><p>Xóa mềm thay đổi trạng thái thay vì bỏ dòng. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-8-7-xoa-mem\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Đọc các trạng thái A hoặc D.</li><li>Trả số dòng hoạt động và tổng số dòng theo dạng active/total.</li></ul><h4>Thử với dữ liệu này</h4><pre>A D A</pre><pre>2/3</pre><p>A D A cho 2/3 vì hai máy còn dùng.</p>",
+      "inputSpec": "Read A or D markers.|||Đọc các trạng thái A hoặc D.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "A D A",
+          "output": "2/3\n",
+          "explanation": "A D A gives 2/3 because two remain active.|||A D A cho 2/3 vì hai máy còn dùng."
+        },
+        {
+          "input": "D",
+          "output": "0/1\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Does D count toward the total?|||D có được tính vào tổng không?",
+        "Count A separately.|||Đếm A riêng.",
+        "Use array length for the total.|||Dùng độ dài mảng làm tổng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        return \"?\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "A D A\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "2/3\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "D\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "0/1\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-87-5 — Visible inventory count\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-87-5\",\n \"title\": \"Visible inventory count\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"A D A\\n\",\n   \"expected\": \"2/3\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"D\\n\",\n   \"expected\": \"0/1\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiQVxuIiwiZXhwZWN0ZWQiOiIxLzFcbiJ9\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiRCBEXG4iLCJleHBlY3RlZCI6IjAvMlxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        return Arrays.stream(p).filter(\"A\"::equals).count()+\"/\"+p.length;\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "A D A\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "2/3\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "D\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "0/1\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-87-5 — Visible inventory count\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-87-5\",\n \"title\": \"Visible inventory count\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"A D A\\n\",\n   \"expected\": \"2/3\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"D\\n\",\n   \"expected\": \"0/1\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiQVxuIiwiZXhwZWN0ZWQiOiIxLzFcbiJ9\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiRCBEXG4iLCJleHBlY3RlZCI6IjAvMlxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A soft-deleted row is still a row. So one table has two different numbers: devices in use (<code>A</code>) and all rows (including <code>D</code>). Filter to count the top number, and use the array length for the bottom one.</p><pre>var p = line.split(\" \");\nreturn Arrays.stream(p).filter(\"A\"::equals).count()+\"/\"+p.length;</pre><p><strong>Trace</strong> <code>A D A</code>: filtering <code>A</code> leaves two entries, the array length is 3, print <code>2/3</code>. <code>D</code> prints <code>0/1</code>, <code>A</code> prints <code>1/1</code>, <code>D D</code> prints <code>0/2</code>.</p><p>Printing <code>3/3</code> counts every row on both sides, just like a screen that forgot to hide deleted devices. Printing <code>2/2</code> does the opposite and filters the total too, so the report loses its history.</p><p>No division happens in Java here: <code>count() + \"/\" + p.length</code> is string concatenation, because one side of <code>+</code> is a <code>String</code>.</p><p><strong>At work:</strong> when the screen and the stock report disagree, first ask whether each side filters <code>deleted_at</code>. Labelling a figure \"in use\" or \"all\" avoids that argument.</p>",
+      "solutionExplanationHtmlVi": "<p>Một dòng xoá mềm vẫn là một dòng. Vì thế có hai con số khác nhau cho cùng một bảng: số máy đang dùng (<code>A</code>) và tổng số dòng (cả <code>D</code>). Lọc để đếm tử số, lấy độ dài mảng làm mẫu số.</p><pre>var p = line.split(\" \");\nreturn Arrays.stream(p).filter(\"A\"::equals).count()+\"/\"+p.length;</pre><p><strong>Chạy tay</strong> <code>A D A</code>: lọc <code>A</code> được hai phần tử, mảng dài 3, in <code>2/3</code>. <code>D</code> in <code>0/1</code>, <code>A</code> in <code>1/1</code>, <code>D D</code> in <code>0/2</code>.</p><p>In <code>3/3</code> là đếm mọi dòng cho cả hai phía, đúng kiểu màn hình quên lọc máy đã xoá. In <code>2/2</code> thì ngược lại, mẫu số cũng bị lọc, báo cáo mất dấu lịch sử.</p><p>Phép chia Java ở đây không xảy ra: <code>count() + \"/\" + p.length</code> là nối chuỗi, vì một vế của dấu <code>+</code> là <code>String</code>.</p><p><strong>Đi làm:</strong> khi số trên màn hình và số trong báo cáo kho lệch nhau, hỏi trước tiên mỗi bên có lọc <code>deleted_at</code> không. Ghi rõ nhãn \"đang dùng\" hay \"tất cả\" cạnh con số giúp tránh cuộc tranh cãi đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "A D A\n",
+            "mongDoi": "2/3\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "D\n",
+            "mongDoi": "0/1\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "A\n",
+            "mongDoi": "1/1\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "D D\n",
+            "mongDoi": "0/2\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating every row as active yields 3/3.|||Đếm mọi dòng là hoạt động cho 3/3."
+        },
+        {
+          "loi": "Does D count toward the total? Count A separately.|||D có được tính vào tổng không? Đếm A riêng."
+        }
+      ]
+    }
+  ]
+}

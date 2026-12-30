@@ -1,0 +1,45 @@
+=== 76-1
+[vi]
+Test in `[Mic, Lens] queries=3` trong khi đòi 1. Tên đúng, chỉ có số câu sai. Ba câu là: một lấy hai phiếu, rồi mỗi lần `l.device.label()` chạm một thiết bị chưa tải thì thêm một.
+
+Nhưng câu JPQL đã có `join` mà? `join` thường chỉ dùng bảng `device` để ghép và lọc, **không** đổ dữ liệu của nó vào đối tượng. `l.device` vẫn là proxy. Thêm chữ `fetch`, Hibernate chọn luôn cột của thiết bị trong cùng câu và khởi tạo liên kết. Chỉ sửa đúng `Loans.page`, phần còn lại giữ nguyên.
+[code]
+**Chạy tay:** test lưu Mic, Lens, Tripod, xoá bộ đếm rồi gọi `labels(2)`. Một câu `select` có nối bảng trả hai phiếu kèm máy; hai lần gọi `label()` không tốn gì thêm. `occupied` vẫn giữ 1 phiếu vì phần mượn không đổi.
+
+**Sửa nhầm:** có người chỉ chuyển `@ManyToOne` thành EAGER. Truy vấn JPQL vẫn lấy phiếu trước rồi phát câu phụ cho từng thiết bị, số câu không về 1.
+
+`Pageable` đi cùng `join fetch` ở đây an toàn vì quan hệ là nhiều-một: mỗi phiếu đúng một dòng. Với collection thì khác, giới hạn dòng sẽ cắt giữa phiếu.
+
+[en]
+The test prints `[Mic, Lens] queries=3` while demanding 1. The names are right, only the statement count is wrong. The three are: one to fetch two loans, then one more each time `l.device.label()` touches an unloaded device.
+
+But the JPQL already says `join`, doesn't it? A plain `join` uses the `device` table to match and filter, it does **not** put its data into the objects. `l.device` stays a proxy. Add the word `fetch` and Hibernate selects the device columns in the same statement and initialises the association. Only `Loans.page` changes.
+[code]
+**Trace:** the test saves Mic, Lens and Tripod, clears the counter and calls `labels(2)`. One joined `select` returns two loans with their devices; the two `label()` calls cost nothing more. `occupied` still keeps 1 loan because checkout is untouched.
+
+**Wrong fix:** changing the association to `FetchType.EAGER`. The JPQL query still fetches loans first and then issues extra statements for the devices, so the count does not drop to 1.
+
+Combining `Pageable` with `join fetch` is safe here because the relation is many-to-one: each loan is exactly one row. With a collection it differs, since limiting rows would cut a parent in half.
+
+=== m8-1
+[vi]
+Test `lockMode` in `mode=NONE` và trượt. Phương thức tên là `locked` nhưng annotation lại ghi `LockModeType.NONE`: tên nói một đằng, hành vi một nẻo. `page` và `occupied` vẫn xanh, vì chúng chạy lần lượt, không cần khoá cũng đúng.
+
+Đổi sang `PESSIMISTIC_WRITE`: Hibernate đọc thiết bị bằng câu `select` kèm mệnh đề khoá ghi (dạng `for update`, chữ chính xác tuỳ dialect), và khoá được giữ tới khi giao dịch của `issue` kết thúc. Người thứ hai đọc cùng máy phải chờ, rồi mới thấy `available = false`.
+[code]
+**Chạy tay** `lockMode`: mở giao dịch, `locked("Mic")`, hỏi `em.getLockMode(device)` được `PESSIMISTIC_WRITE`.
+
+`PESSIMISTIC_READ` là lựa chọn nhầm dễ nghĩ tới. Khoá đọc cho phép nhiều người cùng giữ, hai quầy cùng đọc "còn máy" rồi cùng muốn sửa.
+
+Đừng kết luận quá tay: các test này dùng H2 và chạy một luồng. Chúng kiểm bạn đã **khai** đúng khoá, chưa chứng minh hai kết nối thật chặn nhau. Muốn chứng minh cần test hai giao dịch song song trên đúng loại CSDL dùng thật.
+
+[en]
+The `lockMode` test prints `mode=NONE` and fails. The method is called `locked` yet its annotation says `LockModeType.NONE`: the name claims one thing, the behaviour another. `page` and `occupied` stay green because they run one after another and need no lock to be correct.
+
+Switch to `PESSIMISTIC_WRITE`: Hibernate reads the device with a write-locking `select` (a `for update` form, exact wording depends on the dialect), and the lock is held until the `issue` transaction ends. A second desk reading the same device waits, then sees `available = false`.
+[code]
+**Trace** `lockMode`: open a transaction, call `locked("Mic")`, ask `em.getLockMode(device)` and get `PESSIMISTIC_WRITE`.
+
+`PESSIMISTIC_READ` is the tempting wrong choice. A read lock can be shared, so both desks read "available" and then both try to change it.
+
+Do not conclude too much: these tests use H2 on a single thread. They check that you **declared** the right lock, not that two real connections block each other. Proving that takes two concurrent transactions on the same kind of database you deploy.

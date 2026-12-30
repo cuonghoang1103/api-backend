@@ -1,0 +1,92 @@
+=== 92-1
+[vi]
+BCrypt trộn một muối ngẫu nhiên vào mỗi lần băm, nên băm lại cùng mật khẩu ra chuỗi khác. Muối đó nằm sẵn trong chuỗi đã lưu. `matches` đọc muối từ đó, băm mật khẩu vừa nhập theo đúng muối ấy rồi so. Tham số đầu là chuỗi thô, sau là bản băm: **`matches(raw, stored)`**.
+
+- `raw.equals(stored)`: so mật khẩu với chuỗi băm, luôn sai nếu kho lưu đúng cách.
+- `matches(stored, raw)`: đảo tham số. Trình biên dịch không phát hiện vì cả hai đều là chuỗi, và mọi lần đăng nhập đều thất bại.
+- `encode(raw).equals(stored)`: muối mới mỗi lần, không bao giờ trùng.
+
+Phép thử nên có: mật khẩu đúng phải ra `true`, mật khẩu sai ra `false`. Chỉ thử ca sai thì cách viết đảo tham số vẫn xanh.
+
+[en]
+BCrypt mixes a random salt into every hash, so hashing the same password again gives a different string. That salt is stored inside the saved string. `matches` reads it, hashes the submitted password with the same salt and compares. Raw text first, stored hash second: **`matches(raw, stored)`**.
+
+- `raw.equals(stored)` compares a password with a hash and is always false if storage is done properly.
+- `matches(stored, raw)` swaps the arguments. The compiler cannot notice since both are strings, and every login fails.
+- `encode(raw).equals(stored)` uses a fresh salt each time and never matches.
+
+Test both directions: the right password must give `true` and a wrong one `false`. Testing only the wrong one leaves the swapped version green.
+
+=== 92-2
+[vi]
+Giới hạn của BCrypt tính bằng **byte**, không phải ký tự. Chữ `A` chiếm 1 byte trong UTF-8, mỗi mặt cười chiếm 4. Vậy phải đổi chuỗi sang byte rồi mới đếm.
+[code]
+**Chạy tay:** 19 mặt cười là 19 × 4 = 76 byte, vượt 72, `LONG`. 18 cái đúng 72, vẫn `OK` vì giới hạn tính cả biên. `Mic` là 3 byte.
+
+Bẫy là `line.length()`. Java đếm đơn vị UTF-16, mỗi mặt cười tính 2, nên 19 cái chỉ ra 38 và được báo `OK`. Mật khẩu toàn chữ Latin không dấu không bao giờ lộ lỗi này, vì ký tự và byte trùng nhau. Nhớ khai `StandardCharsets.UTF_8` để kết quả không phụ thuộc máy.
+
+BCrypt bỏ qua phần sau byte 72, nên các bản Spring Security mới từ chối băm mật khẩu dài hơn thay vì lặng lẽ cắt. Form đăng ký nên kiểm và báo lỗi dễ hiểu trước đó, đo bằng byte. Người gõ tiếng Việt có dấu chạm giới hạn sớm hơn họ tưởng.
+
+[en]
+BCrypt's limit is measured in **bytes**, not characters. The letter `A` takes 1 byte in UTF-8, each smiley takes 4. So convert the string to bytes before counting.
+[code]
+**Trace:** 19 smileys are 19 × 4 = 76 bytes, over 72, `LONG`. 18 are exactly 72 and still `OK` because the limit is inclusive. `Mic` is 3 bytes.
+
+The trap is `line.length()`. Java counts UTF-16 units, two per smiley, so 19 of them count as 38 and pass as `OK`. Plain Latin passwords never reveal the bug, since characters and bytes coincide. State `StandardCharsets.UTF_8` so the result does not depend on the machine.
+
+BCrypt ignores everything after byte 72, so recent Spring Security versions refuse to hash a longer password instead of truncating silently. A registration form should check first, in bytes, and give a clear message. People typing accented text reach the limit sooner than they expect.
+
+=== 92-3
+[vi]
+Không. Mỗi lần `encode`, BCrypt sinh một muối mới và đưa vào phép băm, nên cùng một mật khẩu cho ra hai chuỗi khác hẳn. Khác chuỗi không nói lên gì về mật khẩu. Đáp án: **Không**.
+
+- **Có**: đúng với hàm băm không muối, cùng đầu vào cùng đầu ra. BCrypt cố ý phá tính chất đó.
+- **Chỉ khi trùng ID** và **chỉ khi cùng tên**: ID hay tên người dùng không phải thứ quyết định hai mật khẩu giống hay khác.
+
+Muốn biết một mật khẩu có khớp bản lưu nào, phải gọi `matches` với từng bản; cả hai sẽ cho `true`, như trường hợp đối chiếu. Lợi ích: kẻ lấy được bảng người dùng không thể nhìn ra ai dùng chung mật khẩu, và không thể dùng một bảng băm tính sẵn cho tất cả.
+
+[en]
+No. On every `encode` BCrypt generates a new salt and feeds it into the hash, so one password produces two quite different strings. Different strings say nothing about the passwords. The answer is **No**.
+
+- **Yes** holds for an unsalted hash, where equal input gives equal output. BCrypt breaks that property on purpose.
+- **Only with the same ID** and **only with the same name**: neither an ID nor a username decides whether two passwords are equal.
+
+To learn whether a password fits a stored value you call `matches` on each; both return `true`, as the comparison case shows. The benefit: someone holding the user table cannot spot who shares a password, and cannot reuse one precomputed table against everyone.
+
+=== 92-4
+[vi]
+Chỉ lúc đăng nhập thành công, máy chủ mới cầm mật khẩu thô để băm lại. Đăng nhập thất bại thì tuyệt đối không ghi gì. Và chỉ cần nâng khi mức cũ **thấp hơn** mức mới. Hai điều kiện, nối bằng `&&`.
+[code]
+**Chạy tay** `OK 9 12`: thành công và 9 < 12, `UPGRADE`. `FAIL 8 12`: cũ thấp nhưng mật khẩu sai, `KEEP`. `OK 12 12` đã đúng mức. `OK 13 12` mạnh hơn cấu hình, không hạ xuống.
+
+Phải đổi sang số trước khi so. So chuỗi thì `"9"` đứng **sau** `"12"`, ca đầu in `KEEP`. Dùng `!=` thay cho `<` thì ca `13 12` in `UPGRADE`, tức hạ độ mạnh. Bỏ điều kiện `OK` là cho phép người gõ sai mật khẩu làm hệ thống ghi đè bản băm, nguy hiểm nhất trong ba lỗi.
+
+Spring Security có sẵn ý này: `PasswordEncoder.upgradeEncoding` cùng `UserDetailsPasswordService`. Tăng cost thêm 1 là gấp đôi công tính, nên đo thời gian đăng nhập trên máy chủ trước khi chọn.
+
+[en]
+Only during a successful login does the server hold the raw password needed to hash again. A failed login must write nothing at all. And an upgrade is needed only when the old cost is **lower** than the new one. Two conditions joined with `&&`.
+[code]
+**Trace** `OK 9 12`: success and 9 < 12, `UPGRADE`. `FAIL 8 12`: low cost but wrong password, `KEEP`. `OK 12 12` is already there. `OK 13 12` is stronger than configured and stays.
+
+Parse to numbers before comparing. As strings, `"9"` sorts **after** `"12"` and the first case prints `KEEP`. Using `!=` instead of `<` makes `13 12` print `UPGRADE`, weakening the hash. Dropping the `OK` condition lets someone who types a wrong password overwrite the stored hash, the worst of the three.
+
+Spring Security has this built in: `PasswordEncoder.upgradeEncoding` with `UserDetailsPasswordService`. One extra cost step doubles the work, so measure login time on the server before choosing.
+
+=== 92-5
+[vi]
+Nếu "tài khoản không tồn tại" và "sai mật khẩu" là hai câu khác nhau, ai cũng dò được email nào đã đăng ký: cứ thử và đọc thông báo. Trả chung **"thông tin đăng nhập sai"** thì không phân biệt được.
+
+- **Tài khoản vắng**: nói thẳng rằng tên này chưa đăng ký.
+- **Sai mật khẩu**: ngầm xác nhận tài khoản có thật, kẻ tấn công chỉ còn việc đoán mật khẩu.
+- **Tên đúng**: xác nhận còn rõ hơn nữa.
+
+Thông báo chỉ là một kênh. Mã HTTP, thân lỗi và cả thời gian phản hồi cũng phải giống nhau; `DaoAuthenticationProvider` của Spring Security vẫn băm một mật khẩu giả khi không tìm thấy người dùng vì lý do đó. Trang đăng ký và quên mật khẩu cũng dễ để lộ cùng thông tin. Log nội bộ thì vẫn ghi lý do thật để đội vận hành điều tra, và không ghi mật khẩu.
+
+[en]
+If "no such account" and "wrong password" are different messages, anyone can find which emails are registered by trying and reading. Answer both with **"invalid credentials"** and they cannot be told apart.
+
+- **Account missing** states outright that the name is not registered.
+- **Wrong password** silently confirms the account exists, leaving only the password to guess.
+- **Correct username** confirms it even more plainly.
+
+The message is only one channel. The HTTP status, error body and response time should match too; for that reason Spring Security's `DaoAuthenticationProvider` still hashes a dummy password when the user is not found. Sign-up and password-reset pages can leak the same fact. Internal logs may record the real reason for the operators, never the password.

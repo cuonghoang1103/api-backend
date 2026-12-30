@@ -82,12 +82,13 @@ const database = `
 `;
 export const projects = {};
 export function project(key, code, edits, checks, failed, options={}) {
-  const {data=false, props='', app='', testEdit} = options;
+  const {data=false, props='', app='', testEdit, dependencies='', resources={}, mutation} = options;
   const prefix = imports + (data ? extra : '') + '\n';
   const src = 'src/main/java/lab/Desk.java';
   const test = 'src/test/java/lab/DeskTest.java';
   const solved = {
-    'pom.xml':pom.replace('<!-- JPA -->',data ? jpa : ''),
+    'pom.xml':pom.replace('<!-- JPA -->',(data ? jpa : '')+dependencies),
+    ...resources,
     [src]:prefix+code.trim()+'\n',
     [test]:prefix+tests+(data && app ? database : '')+'\n'+checks.trimEnd()+'\n}\n',
     ...(props ? {'src/main/resources/application.properties':props+'\n'} : {}),
@@ -102,6 +103,6 @@ export function project(key, code, edits, checks, failed, options={}) {
     assert.ok(start[test].includes(testEdit[0]));
     start[test]=start[test].replace(...testEdit);
   }
-  projects[key] = {start,solved,failed:failed.split(' '),data};
+  projects[key] = {start,solved,failed:failed.split(' '),data,mutation};
 }
 export const java = String.raw;

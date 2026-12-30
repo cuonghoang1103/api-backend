@@ -1,3 +1,24 @@
+## Vòng 3
+
+| Chương | Chọn | Java | PostgreSQL | Maven | Tổng |
+|---|---:|---:|---:|---:|---:|
+| 7 | 10 | 10 | 5 | 2 | 27 |
+| 8 | 12 | 10 | 3 | 2 | 27 |
+| 9 | 21 | 14 | 0 | 2 | 37 |
+| 11 | 15 | 10 | 0 | 2 | 27 |
+
+118 đề mới, 241 đề toàn bộ. Bản nháp kỹ thuật ở `nguon/loi-giai-y/`. Từ gốc repo, chạy lần lượt các lệnh sau. PostgreSQL cần quyền tạo bộ nhớ chia sẻ và socket Unix trong thư mục làm việc.
+
+```sh
+node content/codelab/spring-boot-practice/nguon/_maven.mjs 76 m8 85 m9 97 m10 116 m12
+node content/codelab/spring-boot-practice/nguon/_dung.mjs --all
+node content/codelab/spring-boot-practice/nguon/_pg.mjs --track spring-boot-practice
+node --import tsx content/codelab/spring-boot-practice/nguon/_soat.mjs
+node content/codelab/spring-boot-practice/nguon/_chu.mjs
+```
+
+Java mới đạt 176 ca, Maven đạt 28 test, PostgreSQL 14.19 kiểm lại 90 ca toàn bộ. Các bản đầu và bản sai bị bắt. Mục lục và dịch vụ qua 40 test. Kho có Flyway 12.4.0, Spring Security 7.1.2, Testcontainers 2.0.5. H2 dùng 2.3.232 vì thiếu 2.4.240. Chưa chạy Docker hay PGlite. JWT dùng bộ đọc giả trong test.
+
 ## Vòng 2
 
 Đã viết lại 123 đề song ngữ. `node content/codelab/spring-boot-practice/nguon/_kiem.mjs` thoát 0. Java đạt 164 ca, PostgreSQL 14.19 đạt 66 kiểm, Maven đạt 86 test. Backend qua TypeScript, frontend thiếu Next.js. Chưa chạy PGlite.

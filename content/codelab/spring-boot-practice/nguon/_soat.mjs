@@ -6,6 +6,10 @@ import './_p3.mjs';
 import './_p4.mjs';
 import './_p5.mjs';
 import './_p6.mjs';
+import './_p7.mjs';
+import './_p8.mjs';
+import './_p9.mjs';
+import './_p11.mjs';
 import course from '../../../courses/spring-boot.mjs';
 import { practiceTrackSlugFor } from '../../../../src/services/codeLab.practice.ts';
 import { dungMucLuc, KHOA_CUA_TRACK } from '../../../../frontend/src/lib/codelabToc.ts';
@@ -14,13 +18,13 @@ import { docDe } from '../../../../scripts/lib/java-vao-ra.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const base=path.dirname(dir);
 const track=read(path.join(base,'_track.json'));
-const expected=course.sections.slice(3,7).flatMap(s=>s.lessons.filter(l=>l.type!=='QUIZ'));
+const expected=[3,4,5,6,7,8,9,11].map(i=>course.sections[i]).flatMap(s=>s.lessons.filter(l=>l.type!=='QUIZ'));
 assert.equal(track.status,'DRAFT');
 assert.deepEqual(track.modules.map(m=>m.slug),expected.map(l=>l.slug));
 assert.equal(practiceTrackSlugFor('spring-boot'),track.slug);
 assert.equal(KHOA_CUA_TRACK[track.slug],'spring-boot');
 const toc=dungMucLuc(track.slug,track.modules.map((m,i)=>({...m,id:i,sortOrder:i})));
-assert.deepEqual(toc.nhom.map(g=>g.so),[3,4,5,6]);
+assert.deepEqual(toc.nhom.map(g=>g.so),[3,4,5,6,7,8,9,11]);
 const names=new Set();
 const counts={choice:0,java:0,'sql-pg':0,manual:0};
 const norm=s=>s.normalize('NFC').trim().toLowerCase();
@@ -73,7 +77,7 @@ for(const m of track.modules){
   }
   report.push([m.slug,...Object.values(row),data.exercises.length]);
 }
-assert.deepEqual(counts,{choice:31,java:41,'sql-pg':20,manual:31});
+assert.deepEqual(counts,{choice:89,java:85,'sql-pg':28,manual:39});
 for(const d of fs.readdirSync(path.dirname(base),{withFileTypes:true})){
   if(!d.isDirectory()||d.name===track.slug)continue;
   const folder=path.join(path.dirname(base),d.name);

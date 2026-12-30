@@ -1,0 +1,94 @@
+=== 75-1
+[vi]
+Người sau cầm bản đọc lúc phiên bản còn 4. Khi ghi, Hibernate thêm điều kiện vào câu lệnh, đại ý `update ... where id = ? and version = 4`. Trong kho giờ là 5, không dòng nào khớp, 0 dòng được sửa, và Hibernate coi đó là **xung đột** (Spring gói thành `ObjectOptimisticLockingFailureException`).
+
+- **Ghi đè**: là thứ xảy ra khi entity không có `@Version`, người lưu sau thắng và không ai biết.
+- **Xóa phiếu**: kiểm phiên bản chỉ từ chối, không xoá gì.
+- **Tự gộp**: Hibernate không biết trộn hai ý định sửa; việc đó là của ứng dụng hoặc người dùng.
+
+Bẫy hay gặp khi làm API: nạp entity mới nhất (đã là 5), chép trường từ client vào rồi lưu. Phiên bản khớp với chính bản vừa nạp nên không có xung đột nào, dù client sửa từ bản 4. Gán lại version lên entity đang được quản lý cũng không cứu được. Hãy so phiên bản client gửi với bản vừa nạp và trả 409 khi lệch.
+
+[en]
+The second person holds what was read at version 4. When writing, Hibernate adds a condition, roughly `update ... where id = ? and version = 4`. The store now says 5, no row matches, 0 rows change, and Hibernate treats that as a **conflict** (Spring wraps it in `ObjectOptimisticLockingFailureException`).
+
+- **Overwrite** is what happens without `@Version`: the last writer wins and nobody notices.
+- **Delete the loan**: a version check only refuses, it removes nothing.
+- **Merge automatically**: Hibernate cannot blend two intentions; the application or the user has to.
+
+A common API trap: load the latest entity (already 5), copy the client's fields onto it and save. The version matches what you just loaded, so no conflict arises although the client edited version 4. Assigning the version onto a managed entity does not rescue this either. Compare the client's version with the loaded one and answer 409 when they differ.
+
+=== 75-2
+[vi]
+Máy quét mất mạng gửi lại một số phiên bản. Chỉ một giá trị được chấp nhận: đúng bằng phiên bản đang có. Nhỏ hơn là bản cũ. Lớn hơn thì càng đáng ngờ, vì kho chưa từng phát ra số đó. Vậy điều kiện là `==`, khớp thì in phiên bản mới `b + 1`.
+[code]
+**Chạy tay** `4 4`: khớp, in 5. `4 5`: lệch, `CONFLICT`. `0 0`: khớp, in 1. `6 5`: số gửi lớn hơn, vẫn `CONFLICT`.
+
+`6 5` là ca lật tẩy cách viết "chỉ chặn bản cũ": `a < b ? "CONFLICT" : ...`. Nó qua được `4 5` và `4 4`, nhưng in `6` cho `6 5`. Bản đầu thì từ chối tất cả, an toàn mà vô dụng.
+
+Phép so này giống điều kiện trong `UPDATE ... WHERE version = ?`. Điểm khác quan trọng: ở đây kiểm và ghi là hai bước trong bộ nhớ, còn CSDL gộp chúng thành một câu lệnh nên không ai chen vào giữa được. Đừng mang mô hình "đọc, so, rồi ghi" này ra làm cách chặn đồng thời thật.
+
+[en]
+A scanner that lost its network resends a version number. Only one value is acceptable: exactly the current version. A smaller one is stale. A larger one is even more suspicious, since the store never issued it. So the test is `==`, and on a match you print the new version `b + 1`.
+[code]
+**Trace** `4 4`: match, print 5. `4 5`: mismatch, `CONFLICT`. `0 0`: match, print 1. `6 5`: the sent number is larger, still `CONFLICT`.
+
+`6 5` unmasks the "reject only old data" version, `a < b ? "CONFLICT" : ...`. It passes `4 5` and `4 4` but prints `6` for `6 5`. The starter rejects everything, safe and useless.
+
+This comparison mirrors the condition in `UPDATE ... WHERE version = ?`. The important difference: here checking and writing are two steps in memory, while the database folds them into one statement so nobody can slip in between. Do not use this "read, compare, then write" model as real concurrency protection.
+
+=== 75-3
+[vi]
+Bản đầu đổi tên bất kể ai vừa sửa gì, và không tăng `rev`, nên người khác cũng không biết dòng đã đổi. Cần ba thứ trong **một** câu: đổi `label`, tăng `rev`, và chỉ làm khi `rev` còn đúng bằng 4.
+[code]
+**Chạy tay:** dòng 7 đang ở rev 4, khớp, thành `Lens` rev 5. Dòng 8 trùng tên và trùng rev nhưng sai id, giữ nguyên. Nếu ai đó đã nâng dòng 7 lên 5, điều kiện không khớp: 0 dòng đổi, câu lệnh không báo lỗi gì.
+
+Chính sự im lặng đó là chỗ hay sót. Ứng dụng phải đọc số dòng bị ảnh hưởng và coi 0 là xung đột, nếu không người dùng tưởng đã lưu.
+
+Vì sao không `SELECT rev` trước rồi mới `UPDATE`? Giữa hai câu, người khác chen vào được. Khi điều kiện nằm trong `WHERE`, PostgreSQL ở Read Committed cho câu thứ hai chờ câu thứ nhất commit rồi **kiểm lại điều kiện** trên dòng mới, nên chỉ một bên thắng. Đây là nền của `@Version`, và cũng là câu trả lời phỏng vấn cho "khoá lạc quan hoạt động ra sao".
+
+[en]
+The starter renames whatever happened in the meantime and leaves `rev` unchanged, so others cannot tell the row moved. You need three things in **one** statement: change `label`, increment `rev`, and act only while `rev` is still 4.
+[code]
+**Trace:** row 7 is at rev 4, it matches and becomes `Lens` rev 5. Row 8 shares the label and rev but not the id, so it stays. If someone already raised row 7 to 5, the condition fails: 0 rows change and no error is raised.
+
+That silence is the part people miss. The application must read the affected row count and treat 0 as a conflict, otherwise the user believes the change was saved.
+
+Why not `SELECT rev` first and `UPDATE` after? Another writer can slip between the two. With the condition inside `WHERE`, PostgreSQL under Read Committed makes the second update wait for the first to commit and then **rechecks the condition** on the new row, so only one wins. This is what `@Version` builds on, and your interview answer to "how does optimistic locking work".
+
+=== 75-4
+[vi]
+`FOR UPDATE` xin khoá dòng để sửa. Bình thường, ai đến sau sẽ đứng chờ. `NOWAIT` đổi luật: không lấy được ngay thì báo lỗi ngay, SQLSTATE **55P03** (`lock_not_available`).
+
+- **200**: mã HTTP, PostgreSQL không trả nó.
+- **40001**: lỗi tuần tự hoá ở Repeatable Read hoặc Serializable, khi dữ liệu đã bị người khác đổi, không phải khi đang bị giữ khoá.
+- **Không dòng**: đó là `SKIP LOCKED`, lặng lẽ bỏ qua dòng bị khoá. Hợp cho hàng đợi nhiều worker, không hợp khi bạn muốn đúng máy 7.
+
+Lưu ý sau lỗi này giao dịch của B trong PostgreSQL ở trạng thái hỏng, phải rollback rồi mới làm tiếp. Trên giao diện, hãy báo "máy đang được xử lý, thử lại sau". `SELECT` thường, không có `FOR UPDATE`, vẫn đọc được dòng bình thường.
+
+[en]
+`FOR UPDATE` requests a row lock for modification. Normally whoever arrives later waits. `NOWAIT` changes the rule: fail immediately if the lock is not free, with SQLSTATE **55P03** (`lock_not_available`).
+
+- **200** is an HTTP status, which PostgreSQL does not return.
+- **40001** is a serialization failure under Repeatable Read or Serializable, raised when data has been changed, not while it is merely held.
+- **No rows** is what `SKIP LOCKED` does, quietly passing over locked rows. Good for a queue with many workers, wrong when you want device 7 specifically.
+
+After this error B's transaction in PostgreSQL is in a failed state and must be rolled back before anything else. In the interface, say the device is being processed and ask to retry. A plain `SELECT` without `FOR UPDATE` still reads the row normally.
+
+=== 75-5
+[vi]
+Deadlock cần một vòng chờ: A giữ máy, đợi ống kính; B giữ ống kính, đợi máy. Nếu **mọi người xin khoá theo cùng một thứ tự**, vòng đó không khép được: ai cũng phải lấy mã nhỏ trước. Nên bài yêu cầu chuẩn hoá danh sách: bỏ trùng rồi sắp **theo số**.
+[code]
+**Chạy tay** `10 2 10`: đổi sang số 10, 2, 10; `distinct` còn 10, 2; `sorted` thành 2, 10; nối lại `2,10`.
+
+Vì sao phải `Integer::valueOf` trước? Sắp theo chuỗi thì `"10"` đứng trước `"2"`, vì so từng ký tự. Ca `1 11 2` cho thấy rõ: đúng là `1,2,11`, sắp chuỗi ra `1,11,2`. Chỉ `distinct` mà không `sorted` thì giữ thứ tự nhập, in `10,2`, tức hai người vẫn có thể xin khoá ngược nhau.
+
+**Đi làm:** sắp xong phải thật sự khoá theo thứ tự đó, và **mọi** đường mã trong hệ thống cùng theo một quy ước. PostgreSQL có phát hiện deadlock và huỷ một bên với 40P01, nên vẫn nên có thử lại; thứ tự khoá chỉ làm chuyện đó hiếm đi.
+
+[en]
+A deadlock needs a waiting cycle: A holds the camera and waits for the lens; B holds the lens and waits for the camera. If **everyone requests locks in the same order**, the cycle cannot close, since all must take the smaller ID first. Hence the task normalises the list: drop duplicates and sort **numerically**.
+[code]
+**Trace** `10 2 10`: parsed to 10, 2, 10; `distinct` leaves 10, 2; `sorted` gives 2, 10; joined as `2,10`.
+
+Why `Integer::valueOf` first? Sorting strings puts `"10"` before `"2"` because characters are compared one by one. The input `1 11 2` makes it plain: the answer is `1,2,11`, string sorting gives `1,11,2`. Using `distinct` without `sorted` keeps input order and prints `10,2`, so two users can still lock in opposite directions.
+
+**At work:** after sorting you must actually lock in that order, and **every** code path has to follow the same convention. PostgreSQL does detect deadlocks and aborts one side with 40P01, so keep a retry; lock ordering only makes it rare.

@@ -1,0 +1,94 @@
+=== 99-1
+[vi]
+Nhật ký chỉ có giá trị nếu người bị ghi không tự viết được tên mình. Form gửi `U2` là chữ máy quét đưa lên. Danh tính đã xác thực là U1, và trong ứng dụng Spring Security nó nằm ở **SecurityContext**.
+
+- **Body**: ai cũng ghi tên người khác vào được, rồi đổ lỗi cho họ.
+- **URL**: cũng là dữ liệu người gọi tự gõ.
+- **Cookie tuỳ ý**: một cookie không được ký và kiểm thì sửa dễ như sửa form.
+
+Trường hợp đối chiếu (hai nguồn cùng là U3) che mất lỗi, nên test audit phải cho form nói dối rồi kiểm dòng nhật ký vẫn ghi người đăng nhập. Với JPA auditing, một `AuditorAware` đọc `SecurityContext` sẽ điền `@LastModifiedBy`. Tác vụ chạy nền không có người dùng thì ghi một danh tính hệ thống rõ ràng, đừng để trống.
+
+[en]
+A log is worth something only if the person logged cannot write their own name into it. The `U2` in the form is text the scanner sent. The authenticated identity is U1, and in a Spring Security application it lives in the **SecurityContext**.
+
+- **Body**: anyone could enter another person's name and shift the blame.
+- **URL**: also data the caller types.
+- **Any cookie**: one that is not signed and verified is as easy to edit as a form.
+
+The comparison case (both sources say U3) hides the bug, so an audit test should let the form lie and check the row still names the signed-in user. With JPA auditing, an `AuditorAware` reading the `SecurityContext` fills `@LastModifiedBy`. A background job with no user should record an explicit system identity, not a blank.
+
+=== 99-2
+[vi]
+Mỗi cặp là giá trị trước và sau của một trường. Trường "đã đổi" khi hai giá trị **không bằng nhau**, và với tên thiết bị thì đổi chữ hoa cũng là đổi.
+[code]
+**Chạy tay** `A:A B:C`: cặp đầu giống hệt, bỏ; cặp sau khác, in 1. `A:B` in 1. `X:X` in 0. `ABC:abc` in 1.
+
+Dùng `equalsIgnoreCase` thì ca cuối in 0, và nhật ký im lặng về một lần sửa đã thật sự xảy ra. Đếm mọi cặp thì `X:X` in 1: nhật ký đầy những "thay đổi" không có gì đổi, người đọc mất lòng tin. So bằng `!=` giữa hai chuỗi là so tham chiếu, kết quả không đáng tin với chuỗi vừa tách ra, nên luôn dùng `equals`.
+
+Khi ghi thật, lấy snapshot (bản chụp) trước khi sửa thành giá trị riêng. Nếu chỉ giữ tham chiếu tới chính entity rồi sửa nó, "trước" và "sau" là một đối tượng và mọi so sánh đều ra giống nhau.
+
+[en]
+Each pair is the before and after value of one field. A field "changed" when the two are **not equal**, and for device names a change of letter case counts.
+[code]
+**Trace** `A:A B:C`: the first pair is identical and skipped, the second differs, print 1. `A:B` prints 1. `X:X` prints 0. `ABC:abc` prints 1.
+
+With `equalsIgnoreCase` the last case prints 0, and the log stays silent about an edit that really happened. Counting every pair makes `X:X` print 1: a log full of "changes" where nothing changed loses its readers' trust. Comparing strings with `!=` compares references and is unreliable for freshly split strings, so always use `equals`.
+
+In real code take the snapshot before editing as separate values. If you keep a reference to the entity itself and then modify it, "before" and "after" are one object and every comparison says identical.
+
+=== 99-3
+[vi]
+Một giao dịch là một khối: hoặc mọi câu lệnh được lưu, hoặc không câu nào. `UPDATE` và dòng audit nằm chung khối, rollback thì cả hai biến mất. Nhật ký **không** còn.
+
+- **Có**: là kết quả khi audit được ghi ở giao dịch riêng (`REQUIRES_NEW`), lúc đó báo cáo sẽ kể một thay đổi chưa từng được lưu.
+- **Tuỳ tên**: tên bảng hay tên hàm không làm dòng nào thoát rollback.
+- **Tự thử lại**: rollback không chạy lại việc gì.
+
+Đề chỉ muốn ghi thay đổi **thành công**, nên chung giao dịch đúng ý, và nó còn bảo đảm chiều ngược lại: ghi nhật ký thất bại thì việc sửa cũng không được lưu. Nếu yêu cầu là "ghi cả lần thử bị từ chối" thì thiết kế khác hẳn và cần giao dịch riêng. Hãy hỏi rõ nhật ký kể về cái đã xảy ra hay cái đã được thử.
+
+[en]
+A transaction is one block: either every statement is saved or none is. The `UPDATE` and the audit row share the block, so a rollback removes both. **No**, the log row is gone.
+
+- **Yes** is the result when the audit is written in its own transaction (`REQUIRES_NEW`), and then the report describes a change that was never saved.
+- **Depends on the name**: no table or method name lets a row escape a rollback.
+- **Retries itself**: a rollback reruns nothing.
+
+The task wants only **successful** changes recorded, so sharing the transaction fits, and it guarantees the reverse as well: if writing the log fails, the edit is not saved. A requirement to "record refused attempts too" calls for a different design with a separate transaction. Ask whether the log describes what happened or what was tried.
+
+=== 99-4
+[vi]
+Chỉ tên và phòng được theo dõi. Cách an toàn là kê đúng hai trường được duyệt rồi lọc theo đó; mọi trường khác, dù đã biết hay mới thêm, tự bị loại.
+[code]
+**Chạy tay** `room note label`: `note` rơi, còn `room,label`, giữ nguyên thứ tự nhập. `note` không còn gì, `NONE`. `label` in `label`, `room` in `room`.
+
+Trả cả dòng khi không lọc (`room,note,label`) là đem ghi chú riêng vào bảng lịch sử, nơi thường sống rất lâu và nhiều người đọc được. Lọc kiểu "bỏ `note`" qua ca mẫu nhưng ngày nào đó thêm trường `phone` là lọt. In theo thứ tự cố định `label,room` thì trượt ca đầu vì đề giữ thứ tự nhập.
+
+**Đi làm:** quyết định ghi trường nào là quyết định về dữ liệu cá nhân, không chỉ về kỹ thuật. Với Hibernate Envers, `@NotAudited` là kiểu loại trừ, nên mỗi khi entity có trường mới phải tự hỏi nó có được phép vào lịch sử không. Đừng bao giờ ghi mật khẩu hay token.
+
+[en]
+Only name and room are tracked. The safe way is to list exactly the two approved fields and filter by them; every other field, known or newly added, drops out by itself.
+[code]
+**Trace** `room note label`: `note` falls away, leaving `room,label` in input order. `note` leaves nothing, `NONE`. `label` prints `label`, `room` prints `room`.
+
+Returning the line unfiltered (`room,note,label`) puts a private note into history, which usually lives a long time and has many readers. Filtering by "drop `note`" passes the sample until someone adds a `phone` field. Printing in a fixed order `label,room` fails the first case because input order is required.
+
+**At work:** choosing what to record is a personal data decision, not only a technical one. With Hibernate Envers, `@NotAudited` works by exclusion, so every new entity field needs the question of whether it may enter history. Never record passwords or tokens.
+
+=== 99-5
+[vi]
+Ứng dụng ghi chỉ làm một việc: thêm sự kiện. Cấp đúng **`INSERT`** thôi. Khi đó dù mã có lỗi hay bị chiếm quyền, tài khoản này không sửa hay xoá được dấu vết cũ.
+
+- **UPDATE**: cho phép viết lại lịch sử.
+- **DELETE**: cho phép xoá bằng chứng.
+- **ALL**: gồm cả hai thứ trên và hơn nữa, chỉ tiện lúc cài đặt.
+
+Việc đọc thuộc tài khoản báo cáo (`SELECT`), như trường hợp đối chiếu. Hai điều cần nhớ khi làm trên PostgreSQL: tài khoản ứng dụng không được là chủ sở hữu bảng, vì chủ có thể tự cấp lại quyền; và `INSERT ... RETURNING`, mà thư viện có thể dùng để lấy id vừa sinh, còn đòi quyền `SELECT` trên cột được trả về. Hãy chạy thử câu chèn bằng đúng tài khoản đó trước khi triển khai.
+
+[en]
+The writing application does one thing: add events. Grant **`INSERT`** and nothing else. Then even buggy or hijacked code cannot alter or delete earlier traces through this account.
+
+- **UPDATE** allows rewriting history.
+- **DELETE** allows removing evidence.
+- **ALL** includes both and more, convenient only at setup time.
+
+Reading belongs to the reporting account (`SELECT`), as in the comparison case. Two things to remember on PostgreSQL: the application account must not own the table, since an owner can grant itself the rights back; and `INSERT ... RETURNING`, which a library may use to fetch a generated id, also needs `SELECT` on the returned columns. Try the insert with that very account before deploying.

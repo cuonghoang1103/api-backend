@@ -1,0 +1,41 @@
+=== 116-1
+[vi]
+Dòng `OBS atExpiry=true` là manh mối: đúng giây hết hạn mà phiếu vẫn được coi là còn dùng. Biểu thức hiện tại, `!now.isAfter(expiry)`, đọc là "chưa **qua** hạn", tức gồm cả lúc bằng hạn. Yêu cầu thì là "còn thời hạn": hiện tại phải **đứng trước** hạn. `isBefore` nói đúng câu đó.
+[code]
+**Chạy tay** với đồng hồ cố định tại `now`: hạn = `now`, `now.isBefore(now)` sai, từ chối. Hạn = `now + 1s`: đúng, nhận. Hạn = `now - 1s`: sai.
+
+**Sửa nhầm:** `!now.isAfter(expiry.minusSeconds(1))`. Ba test xanh, nhưng còn nửa giây nữa mới hết hạn thì đã bị từ chối, vì `Instant` chính xác hơn một giây nhiều.
+
+Nhờ `Clock` được truyền qua constructor, ca "đúng mốc" chạy giống nhau mọi lần, mọi máy. Gọi `Instant.now()` trong `active` thì test không còn điều khiển được thời gian. Ngoài đời đây là mẫu chuẩn: nhận `Clock` như một phụ thuộc, production đưa `Clock.systemUTC()`, test đưa `Clock.fixed`.
+
+[en]
+The line `OBS atExpiry=true` is the clue: at the exact expiry second the pass still counts as usable. The current expression, `!now.isAfter(expiry)`, reads "not **past** the deadline", which includes equality. The requirement is "still within time": now must **come before** expiry. `isBefore` says exactly that.
+[code]
+**Trace** with the clock fixed at `now`: expiry = `now`, `now.isBefore(now)` is false, rejected. Expiry = `now + 1s`: true, accepted. Expiry = `now - 1s`: false.
+
+**Wrong fix:** `!now.isAfter(expiry.minusSeconds(1))`. All three tests pass, yet a pass with half a second left is refused, since `Instant` is far finer than one second.
+
+Because the `Clock` arrives through the constructor, the on-the-mark case behaves the same every time on every machine. Call `Instant.now()` inside `active` and the test loses control of time. This is the standard pattern in real code: take a `Clock` as a dependency, give production `Clock.systemUTC()` and tests `Clock.fixed`.
+
+=== m12-1
+[vi]
+Hai test đỏ, `other` và `secondLookup`, cùng một gốc: yêu cầu tới phiếu 2 bằng danh tính U1 nhận 200. Trong `loan`, câu từ chối đang bị tắt bằng điều kiện `false`. Khôi phục nó thành phép so chủ phiếu với `user.getName()`.
+
+Vì sao cần thêm `secondLookup` khi đã có `other`? Nó hỏi: sau một lần bị từ chối, lần đọc hợp lệ ngay sau có còn đúng không.
+[code]
+**Chạy tay** `secondLookup`: gọi phiếu 2, chủ U2 khác U1, 403. Gọi phiếu 1, chủ U1, 200. `owner` là biến cục bộ, tính lại ở mỗi yêu cầu, nên lần trước không để lại gì.
+
+**Sửa nhầm:** ghi kết quả từ chối vào một field của `Api`, chẳng hạn cờ `blocked`. `Api` là singleton, cờ đó sống qua các yêu cầu: `other` vẫn xanh, `secondLookup` đỏ, và ngoài đời một người bị từ chối sẽ kéo mọi người khác bị từ chối theo.
+
+Quyết định phân quyền nên chỉ dựa vào yêu cầu hiện tại: ai đang gọi, xin cái gì, dữ liệu nói chủ là ai.
+
+[en]
+Two red tests, `other` and `secondLookup`, share one root: a request for ticket 2 under identity U1 gets 200. In `loan`, the refusal is switched off by a `false` condition. Restore it as a comparison of the ticket owner with `user.getName()`.
+
+Why have `secondLookup` when `other` exists? It asks whether a valid read right after a refusal still works.
+[code]
+**Trace** `secondLookup`: ask for ticket 2, owner U2 differs from U1, 403. Ask for ticket 1, owner U1, 200. `owner` is a local variable computed afresh per request, so the earlier call leaves nothing behind.
+
+**Wrong fix:** remembering the refusal in a field of `Api`, say a `blocked` flag. `Api` is a singleton, so the flag survives across requests: `other` stays green, `secondLookup` turns red, and in production one refused person would drag everyone else into refusal.
+
+An authorization decision should depend on the current request alone: who is calling, what they ask for, and whom the data names as owner.

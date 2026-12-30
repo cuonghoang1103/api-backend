@@ -1,0 +1,94 @@
+=== 96-1
+[vi]
+`hasRole` có một thói quen: tự ghép tiền tố `ROLE_` trước tên bạn đưa vào. Vậy `hasRole("STAFF")` đi tìm authority **`ROLE_STAFF`**.
+
+- `STAFF`: là thứ `hasAuthority("STAFF")` tìm, vì nó so nguyên văn.
+- `SCOPE_STAFF`: tiền tố dành cho scope lấy từ token OAuth2.
+- `ADMIN`: Spring không tự suy ra vai trò cao hơn; muốn có thứ bậc phải khai riêng.
+
+Đề nói "có quyền STAFF": nếu kho đưa vào authority tên đúng là `STAFF`, quy tắc `hasRole("STAFF")` sẽ trả 403 dù nhìn dữ liệu thấy đúng. Chọn một quy ước rồi giữ: lưu `ROLE_STAFF` và dùng `hasRole`, hoặc lưu `STAFF` và dùng `hasAuthority`. Trong filter chain, viết `hasRole("ROLE_STAFF")` cũng sai: Spring Security báo lỗi vì tiền tố đã được thêm sẵn.
+
+[en]
+`hasRole` has a habit: it prepends `ROLE_` to the name you give. So `hasRole("STAFF")` looks for the authority **`ROLE_STAFF`**.
+
+- `STAFF` is what `hasAuthority("STAFF")` looks for, since it compares literally.
+- `SCOPE_STAFF` carries the prefix used for scopes from OAuth2 tokens.
+- `ADMIN`: Spring infers no higher role by itself; a hierarchy must be declared.
+
+If the store supplies an authority named plainly `STAFF`, the rule `hasRole("STAFF")` answers 403 although the data looks right. Pick one convention and keep it: store `ROLE_STAFF` and use `hasRole`, or store `STAFF` and use `hasAuthority`. In a filter chain `hasRole("ROLE_STAFF")` is wrong too: Spring Security rejects it because the prefix is added for you.
+
+=== 96-2
+[vi]
+Có **hai** đường được vào: là nhân viên (xem hồ sơ nào cũng được), hoặc là chính chủ. Chỉ cần một, nên nối bằng `||`.
+[code]
+**Chạy tay** `USER U1 U2`: không phải STAFF, hai mã khác nhau, `DENY`. `USER U1 U1`: chính chủ, `ALLOW`. `STAFF U1 U2`: vế đầu đủ rồi, `ALLOW`. `STAFF U1 U1` cũng `ALLOW`.
+
+Viết `&&` thì quản lý không xem được hồ sơ người khác và người mượn không xem được của chính mình: `STAFF U1 U2` in `DENY`. Chỉ kiểm vai trò thì `USER U1 U1` bị từ chối. Chỉ kiểm đăng nhập thì `USER U1 U2` lọt, lỗi nguy hiểm nhất vì người dùng thật không phàn nàn gì.
+
+Trong Spring có thể đặt ý này ở `@PreAuthorize` hoặc trong câu truy vấn (`findByIdAndOwner`). Người gọi phải lấy từ danh tính đã xác thực, chủ sở hữu lấy từ CSDL; lấy cả hai từ request thì phép so vô nghĩa.
+
+[en]
+There are **two** ways in: being staff (any record) or being the owner. One is enough, so join them with `||`.
+[code]
+**Trace** `USER U1 U2`: not STAFF and the IDs differ, `DENY`. `USER U1 U1`: the owner, `ALLOW`. `STAFF U1 U2`: the first part suffices, `ALLOW`. `STAFF U1 U1` is `ALLOW` too.
+
+With `&&` a manager cannot see others' records and a borrower cannot see their own: `STAFF U1 U2` prints `DENY`. Checking the role only rejects `USER U1 U1`. Checking only that someone signed in lets `USER U1 U2` through, the most dangerous bug since legitimate users never complain.
+
+In Spring this can live in `@PreAuthorize` or in the query itself (`findByIdAndOwner`). Take the caller from the authenticated identity and the owner from the database; reading both from the request makes the comparison meaningless.
+
+=== 96-3
+[vi]
+Hai nguồn nói khác nhau, hỏi nguồn nào đã được kiểm. `Principal` do Spring lập sau khi xác minh đăng nhập. Body là chữ người gọi tự gõ. Chủ phiếu mới là **U1**.
+
+- **U2**: nghĩa là ai cũng tạo phiếu đứng tên người khác, chỉ cần sửa một trường JSON.
+- **Cả hai**: mô hình phiếu có một chủ, và ghép hai tên vẫn là tin vào body.
+- **Không ai**: từ chối yêu cầu mâu thuẫn cũng là một chính sách khả dĩ, nhưng câu hỏi là phiếu mới thuộc ai khi quầy nhận nó.
+
+Trường hợp đối chiếu (U3 và U3) không phân biệt được mã đúng với mã tin body, vì thế test phải cố ý cho hai nguồn **khác nhau**. Thiết kế gọn nhất là DTO tạo phiếu không có trường `owner`; service lấy `principal.getName()`.
+
+[en]
+Two sources disagree, so ask which one was verified. `Principal` is established by Spring after authentication. The body is text typed by the caller. The new loan belongs to **U1**.
+
+- **U2** would let anyone create loans in another's name by editing one JSON field.
+- **Both**: the model has a single owner, and combining names still trusts the body.
+- **Nobody**: refusing a contradictory request is a possible policy, but the question asks who owns the loan the desk accepts.
+
+The comparison case (U3 and U3) cannot tell correct code from body-trusting code, which is why a test must deliberately make the two sources **differ**. The cleanest design is a create DTO with no `owner` field, with the service using `principal.getName()`.
+
+=== 96-4
+[vi]
+`hasAuthority` không hiểu "gần giống" hay "bao gồm". `READ_ALL` có thể nghe rộng hơn `READ`, nhưng với bộ kiểm quyền chúng là hai chuỗi khác nhau, không cái nào kéo theo cái nào. Vậy phải tìm một phần tử **bằng đúng** quyền cần.
+[code]
+**Chạy tay** `READ READ_ALL`: danh sách hiện có chỉ là `READ_ALL`, không bằng `READ`, `NO`. `READ READ` thì `YES`. `A` không có quyền nào, `NO`. `B A B` tìm thấy `B` ở cuối, `YES`.
+
+Dùng `startsWith` hay `contains` trên chuỗi thì ca đầu cho `YES`, tức một quyền báo cáo mở luôn chức năng đọc phiếu. Quên `subList` thì quyền cần tìm tự khớp với chính nó và câu nào cũng `YES`.
+
+Nếu nghiệp vụ muốn một quyền bao gồm quyền khác, hãy nói ra: cấp cả hai, hoặc khai thứ bậc vai trò. Đừng để tên chuỗi ngầm quyết định. Test quyền luôn nên có một quyền tên gần giống và chờ bị từ chối.
+
+[en]
+`hasAuthority` understands neither "similar" nor "includes". `READ_ALL` may sound broader than `READ`, but to the check they are two different strings and neither implies the other. So look for an entry **exactly equal** to the required authority.
+[code]
+**Trace** `READ READ_ALL`: the held list is just `READ_ALL`, not equal to `READ`, `NO`. `READ READ` gives `YES`. `A` holds nothing, `NO`. `B A B` finds `B` at the end, `YES`.
+
+Using `startsWith` or `contains` on strings answers `YES` for the first input, so a reporting permission opens ticket reading. Forgetting `subList` lets the required authority match itself and everything is `YES`.
+
+If the business wants one permission to include another, say so: grant both or declare a role hierarchy. Never let spelling decide it implicitly. Permission tests should always include a look-alike authority and expect refusal.
+
+=== 96-5
+[vi]
+Có hai đường cùng dẫn tới một thao tác: controller và tác vụ nền. Đặt cổng ở controller thì đường thứ hai đi vòng qua. Chỗ cả hai cùng phải đi qua là **service**.
+
+- **Chỉ controller**: tác vụ gọi thẳng service, không gặp quy tắc nào.
+- **DTO**: chỉ là vật chở dữ liệu, không chạy khi có lời gọi.
+- **JSON**: là định dạng trên đường truyền, tác vụ nền còn chẳng dùng.
+
+Cách làm trong Spring: bật `@EnableMethodSecurity` và đặt `@PreAuthorize` lên phương thức service. Kiểm tra được thực hiện bởi proxy, nên chỉ có tác dụng với lời gọi đi qua bean, không với lời gọi nội bộ trong cùng lớp. Tác vụ nền không có người đăng nhập, lời gọi của nó sẽ bị từ chối cho tới khi bạn quyết định nó chạy dưới danh tính nào và đặt `SecurityContext` tương ứng. Đó là quyết định nên viết ra, đừng tắt kiểm tra cho xong.
+
+[en]
+Two roads lead to one operation: the controller and a background job. A gate on the controller lets the second road go around it. The point both must pass is the **service**.
+
+- **Controller only**: the job calls the service directly and meets no rule.
+- **DTO**: a data carrier, nothing runs when a method is called.
+- **JSON** is a wire format the job does not even use.
+
+In Spring, enable `@EnableMethodSecurity` and put `@PreAuthorize` on the service method. A proxy performs the check, so it applies to calls through the bean, not to internal calls within one class. A background job has no signed-in user and its call is refused until you decide which identity it runs as and set the `SecurityContext` accordingly. Write that decision down instead of switching the check off.

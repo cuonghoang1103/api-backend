@@ -1,0 +1,94 @@
+=== 114-1
+[vi]
+Câu cần chứng minh là "migration này chạy được trên **PostgreSQL**". Chỉ PostgreSQL trả lời được, và Testcontainers cho bạn một bản thật, dùng xong bỏ: **container PostgreSQL**.
+
+- H2: là CSDL khác, có bộ phân tích SQL riêng. Chế độ tương thích giả lập được một phần cú pháp, không phải hành vi.
+- List: không hiểu SQL.
+- Mock: không chạy gì, migration sai vẫn xanh.
+
+Chỉ mục riêng phần (`CREATE INDEX ... WHERE`) là đúng kiểu tính năng mà bản thay thế không bảo đảm. Chọn ảnh cùng phiên bản lớn với production, ví dụ `postgres:17` nếu máy thật chạy 17, đừng dùng `latest`. Cái giá là cần Docker và vài giây khởi động; có thể dùng chung một container cho nhiều lớp test. H2 vẫn tiện cho thử nghiệm không phụ thuộc đặc thù CSDL.
+
+[en]
+The claim to prove is "this migration runs on **PostgreSQL**". Only PostgreSQL can answer, and Testcontainers hands you a real, disposable one: a **PostgreSQL container**.
+
+- H2 is another database with its own SQL parser. Compatibility mode imitates some syntax, not behaviour.
+- A list understands no SQL.
+- A mock runs nothing, so a broken migration stays green.
+
+A partial index (`CREATE INDEX ... WHERE`) is just the kind of feature a substitute does not guarantee. Pick an image with the same major version as production, say `postgres:17` if that is what runs, not `latest`. The price is Docker and a few seconds of startup; one container can be shared across test classes. H2 remains handy for experiments that depend on nothing database-specific.
+
+=== 114-2
+[vi]
+Khoảng `[a,b)` chứa `a` nhưng không chứa `b`. Hai khoảng giao nhau khi mỗi khoảng **bắt đầu trước khi khoảng kia kết thúc**: `a < d` và `c < b`. Dùng `<` chặt, vì chạm đầu chạm đuôi không phải là chung ngày.
+[code]
+**Chạy tay** `1 3 3 5`: `1 < 5` đúng, `3 < 3` sai, `FREE`. `1 4 3 5`: cả hai đúng, `HIT`. `5 7 1 5`: `5 < 5` sai, `FREE`. `2 3 1 5` nằm lọt bên trong, `HIT`.
+
+Viết `<=` thì ca đầu thành `HIT`, lượt nối đuôi bị từ chối oan. Chỉ kiểm "`c` nằm giữa `a` và `b`" thì bỏ sót trường hợp khoảng thứ hai bắt đầu sớm hơn và trùm lên khoảng đầu.
+
+Trong SQL, điều kiện y hệt: `start_date < :end AND end_date > :start`. Ca đáng viết nhất cho test repository là đúng cặp nối đuôi theo cả hai chiều, vì đó là nơi `<` và `<=` cho hai đáp án khác nhau.
+
+[en]
+The range `[a,b)` contains `a` but not `b`. Two ranges overlap when each **starts before the other ends**: `a < d` and `c < b`. Strict `<`, because touching end to start shares no day.
+[code]
+**Trace** `1 3 3 5`: `1 < 5` holds, `3 < 3` does not, `FREE`. `1 4 3 5`: both hold, `HIT`. `5 7 1 5`: `5 < 5` fails, `FREE`. `2 3 1 5` sits inside, `HIT`.
+
+With `<=` the first case becomes `HIT` and a back-to-back booking is refused unfairly. Testing only "`c` lies between `a` and `b`" misses a second range that starts earlier and covers the first.
+
+SQL uses the same condition: `start_date < :end AND end_date > :start`. The most valuable repository test cases are the adjacent pairs in both directions, since that is where `<` and `<=` disagree.
+
+=== 114-3
+[vi]
+Cổng đổi mỗi lần chạy thì ghi cứng vào `application.properties` là hỏng. Cần ai đó đọc địa chỉ từ container rồi đưa cho `DataSource`. **`@ServiceConnection`** làm đúng việc đó: đặt lên field `PostgreSQLContainer`, Boot tự lấy URL, tài khoản, mật khẩu.
+
+- `@Mock`: tạo đồ giả, không nối với gì.
+- `@Entity`: ánh xạ lớp vào bảng.
+- `@Valid`: kiểm dữ liệu đầu vào.
+
+Trước khi có annotation này người ta dùng `@DynamicPropertySource` để khai ba thuộc tính bằng tay; cách đó vẫn chạy và còn hữu ích cho dịch vụ Boot chưa hỗ trợ. Cần module `spring-boot-testcontainers` trên classpath test. Nhớ khởi động container, thường bằng `@Testcontainers` và `@Container`, hoặc khai container như một bean. Đừng ép cổng cố định để né vấn đề: hai lượt CI song song sẽ tranh nhau.
+
+[en]
+If the port changes on every run, hardcoding it in `application.properties` cannot work. Something must read the address from the container and hand it to the `DataSource`. **`@ServiceConnection`** does exactly that: put it on the `PostgreSQLContainer` field and Boot takes URL, user and password.
+
+- `@Mock` creates a fake and connects nothing.
+- `@Entity` maps a class to a table.
+- `@Valid` validates input.
+
+Before this annotation people declared the three properties by hand with `@DynamicPropertySource`; that still works and helps with services Boot does not support. The `spring-boot-testcontainers` module must be on the test classpath. Remember to start the container, usually with `@Testcontainers` and `@Container`, or declare it as a bean. Do not force a fixed port to dodge the issue: two parallel CI runs would collide.
+
+=== 114-4
+[vi]
+Chỉ giao dịch được commit mới để lại dòng. Rollback thì như chưa từng thêm. Vậy bắt đầu từ số dòng ban đầu rồi cộng dồn đúng những sự kiện `COMMIT:n`.
+[code]
+**Chạy tay** `2 COMMIT:1 ROLLBACK:4`: 2 + 1 = 3, phần rollback bỏ qua. `0 ROLLBACK:1` in 0. `4` không có sự kiện, in 4. `1 COMMIT:2 COMMIT:3` in 6.
+
+`substring(7)` cắt đúng 7 ký tự của `COMMIT:` để lấy con số. Cộng cả `ROLLBACK` thì ca đầu in 7. Trừ đi khi rollback cũng sai: rollback không xoá dòng cũ, nó chỉ bỏ phần chưa commit của chính giao dịch đó.
+
+Liên hệ với test Spring: phương thức test có `@Transactional` mặc định rollback sau khi chạy, nên dữ liệu không dồn sang test sau. Nhưng mã chạy trong luồng khác hoặc giao dịch `REQUIRES_NEW` thì commit thật và ở lại. Giá trị sequence đã cấp cũng không quay lại, đừng khẳng định id bằng một số cố định.
+
+[en]
+Only committed transactions leave rows. A rollback is as if nothing was added. So start from the initial count and add up the `COMMIT:n` events only.
+[code]
+**Trace** `2 COMMIT:1 ROLLBACK:4`: 2 + 1 = 3, the rolled-back part is skipped. `0 ROLLBACK:1` prints 0. `4` has no events, print 4. `1 COMMIT:2 COMMIT:3` prints 6.
+
+`substring(7)` cuts off the 7 characters of `COMMIT:` to reach the number. Adding `ROLLBACK` amounts too prints 7 for the first case. Subtracting on rollback is also wrong: a rollback does not delete old rows, it only drops its own transaction's uncommitted work.
+
+In Spring tests, a `@Transactional` test method rolls back by default, so data does not pile into the next test. Code on another thread, or in a `REQUIRES_NEW` transaction, commits for real and stays. Sequence values already handed out do not return either, so never assert an id equals a fixed number.
+
+=== 114-5
+[vi]
+`<` và `<=` chỉ cho đáp án khác nhau khi có hai mốc **bằng nhau**. Trong bốn bộ, chỉ **1–3 và 3–5** có đầu này trùng cuối kia. Với `<`: không giao. Với `<=`: giao, đúng lỗi đang gặp.
+
+- **1–4 và 2–3**: khoảng sau nằm trong khoảng trước, hai phép so đều báo giao.
+- **1–5 và 2–4**: cũng lồng nhau, không phân biệt được.
+- **1–3 và 4–5**: cách nhau một quãng, hai phép so đều báo trống.
+
+Một bộ dữ liệu chỉ có giá trị khi nó làm mã đúng và mã sai **trả lời khác nhau**. Mock không giúp được ở đây vì nó trả danh sách soạn sẵn, không đánh giá điều kiện nào. Hãy chèn hai phiếu này vào CSDL thật và chạy chính truy vấn; thêm cả chiều ngược lại (phiếu mới đứng trước) để kiểm mốc đầu.
+
+[en]
+`<` and `<=` disagree only when two marks are **equal**. Of the four sets only **1–3 and 3–5** has one end matching the other's start. With `<` there is no overlap; with `<=` there is, which is the reported bug.
+
+- **1–4 and 2–3**: the second sits inside the first, both comparisons report overlap.
+- **1–5 and 2–4**: nested as well, no way to tell them apart.
+- **1–3 and 4–5**: separated by a gap, both report free.
+
+Test data is worth something only when correct and faulty code **answer differently**. A mock cannot help here since it returns a prepared list and evaluates no condition. Insert these two loans into a real database and run the query itself; add the reverse direction (new loan first) to check the other end.

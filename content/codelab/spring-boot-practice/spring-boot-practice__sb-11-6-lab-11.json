@@ -1,0 +1,98 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-11-6-lab-11",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-11-6-lab-11"
+  },
+  "exercises": [
+    {
+      "title": "Expiry at the boundary",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "Chapter 11 lab + interview questions",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>A pass expires as the borrower opens the catalogue. The test must be stable regardless of wall-clock time.</p><p>Clock.fixed supplies the same instant for each run. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-11-6-lab-11\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fix active so only unexpired passes qualify.</li><li>Keep the fixed clock and check all three cases.</li></ul><h4>Predict before running</h4><p>What happens at equality?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> boundary checks equality, valid and old check either side.</li><li><code>src/main/java/lab/Desk.java</code> Desk compares clock time to expiry.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.boundary · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Expiry at the boundary · Initially boundary fail → After the fix, 3/3 pass with no skips.</p><h4>Starter</h4><pre>atExpiry=true</pre><h4>After the fix</h4><pre>atExpiry=false</pre><p>At expiry, active returns false. One second before expiry remains valid.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Expiry at the boundary</p>",
+      "problemHtmlVi": "<p>Một phiếu truy cập hết hạn đúng lúc người dùng mở danh mục. Nhóm cần test chạy ổn định dù máy đổi giờ.</p><p>Clock.fixed cung cấp cùng một thời điểm cho mọi lần kiểm. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-11-6-lab-11\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa active để chỉ nhận phiếu còn thời hạn.</li><li>Giữ đồng hồ cố định và kiểm cả ba ca.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Bạn đoán điều gì xảy ra khi hai mốc bằng nhau?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> boundary kiểm đúng mốc, valid và old kiểm hai phía.</li><li><code>src/main/java/lab/Desk.java</code> Desk dùng Clock để so giờ hiện tại với thời hạn.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.boundary · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Hết hạn đúng giây · Ban đầu trượt boundary → Sau khi sửa, 3/3 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>atExpiry=true</pre><h4>Sau khi sửa</h4><pre>atExpiry=false</pre><p>Lúc hết hạn, active trả false. Một giây trước hạn vẫn hợp lệ.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Hết hạn đúng giây</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially boundary fail. After the fix, 3/3 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt boundary. Sau khi sửa, 3/3 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "atExpiry=false",
+          "explanation": "At expiry, active returns false. One second before expiry remains valid.|||Lúc hết hạn, active trả false. Một giây trước hạn vẫn hợp lệ."
+        }
+      ],
+      "hintsJson": [
+        "What happens at equality?|||Bạn đoán điều gì xảy ra khi hai mốc bằng nhau?",
+        "boundary checks equality, valid and old check either side.|||boundary kiểm đúng mốc, valid và old kiểm hai phía.",
+        "Desk compares clock time to expiry.|||Desk dùng Clock để so giờ hiện tại với thời hạn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nclass Desk {\n    private final Clock clock;\n    Desk(Clock clock) { this.clock = clock; }\n\n    boolean active(Instant expiry) {\n        return !clock.instant().isAfter(expiry);\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    final Instant now = Instant.parse(\"2030-05-01T00:00:00Z\");\n    final Desk desk = new Desk(Clock.fixed(now, ZoneOffset.UTC));\n\n    @Test void boundary() {\n        show(\"atExpiry=\" + desk.active(now));\n        assertFalse(desk.active(now));\n    }\n    @Test void valid() { assertTrue(desk.active(now.plusSeconds(1))); }\n    @Test void old() { assertFalse(desk.active(now.minusSeconds(1))); }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nclass Desk {\n    private final Clock clock;\n    Desk(Clock clock) { this.clock = clock; }\n\n    boolean active(Instant expiry) {\n        return clock.instant().isBefore(expiry);\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    final Instant now = Instant.parse(\"2030-05-01T00:00:00Z\");\n    final Desk desk = new Desk(Clock.fixed(now, ZoneOffset.UTC));\n\n    @Test void boundary() {\n        show(\"atExpiry=\" + desk.active(now));\n        assertFalse(desk.active(now));\n    }\n    @Test void valid() { assertTrue(desk.active(now.plusSeconds(1))); }\n    @Test void old() { assertFalse(desk.active(now.minusSeconds(1))); }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The line <code>OBS atExpiry=true</code> is the clue: at the exact expiry second the pass still counts as usable. The current expression, <code>!now.isAfter(expiry)</code>, reads \"not <strong>past</strong> the deadline\", which includes equality. The requirement is \"still within time\": now must <strong>come before</strong> expiry. <code>isBefore</code> says exactly that.</p><pre>atExpiry=false</pre><p><strong>Trace</strong> with the clock fixed at <code>now</code>: expiry = <code>now</code>, <code>now.isBefore(now)</code> is false, rejected. Expiry = <code>now + 1s</code>: true, accepted. Expiry = <code>now - 1s</code>: false.</p><p><strong>Wrong fix:</strong> <code>!now.isAfter(expiry.minusSeconds(1))</code>. All three tests pass, yet a pass with half a second left is refused, since <code>Instant</code> is far finer than one second.</p><p>Because the <code>Clock</code> arrives through the constructor, the on-the-mark case behaves the same every time on every machine. Call <code>Instant.now()</code> inside <code>active</code> and the test loses control of time. This is the standard pattern in real code: take a <code>Clock</code> as a dependency, give production <code>Clock.systemUTC()</code> and tests <code>Clock.fixed</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Dòng <code>OBS atExpiry=true</code> là manh mối: đúng giây hết hạn mà phiếu vẫn được coi là còn dùng. Biểu thức hiện tại, <code>!now.isAfter(expiry)</code>, đọc là \"chưa <strong>qua</strong> hạn\", tức gồm cả lúc bằng hạn. Yêu cầu thì là \"còn thời hạn\": hiện tại phải <strong>đứng trước</strong> hạn. <code>isBefore</code> nói đúng câu đó.</p><pre>atExpiry=false</pre><p><strong>Chạy tay</strong> với đồng hồ cố định tại <code>now</code>: hạn = <code>now</code>, <code>now.isBefore(now)</code> sai, từ chối. Hạn = <code>now + 1s</code>: đúng, nhận. Hạn = <code>now - 1s</code>: sai.</p><p><strong>Sửa nhầm:</strong> <code>!now.isAfter(expiry.minusSeconds(1))</code>. Ba test xanh, nhưng còn nửa giây nữa mới hết hạn thì đã bị từ chối, vì <code>Instant</code> chính xác hơn một giây nhiều.</p><p>Nhờ <code>Clock</code> được truyền qua constructor, ca \"đúng mốc\" chạy giống nhau mọi lần, mọi máy. Gọi <code>Instant.now()</code> trong <code>active</code> thì test không còn điều khiển được thời gian. Ngoài đời đây là mẫu chuẩn: nhận <code>Clock</code> như một phụ thuộc, production đưa <code>Clock.systemUTC()</code>, test đưa <code>Clock.fixed</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "An inclusive comparison gives a false positive at expiry.|||Dùng phép so bao gồm mốc cuối cho true sai."
+        },
+        {
+          "loi": "What happens at equality? boundary checks equality, valid and old check either side.|||Bạn đoán điều gì xảy ra khi hai mốc bằng nhau? boundary kiểm đúng mốc, valid và old kiểm hai phía."
+        }
+      ]
+    }
+  ]
+}

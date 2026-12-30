@@ -1,0 +1,114 @@
+=== 74-1
+[vi]
+Ở Read Committed, mỗi câu `SELECT` chụp ảnh dữ liệu **tại lúc câu đó bắt đầu**, không phải lúc giao dịch bắt đầu. Giữa hai lần đọc của A, B đã commit. Lần đọc thứ hai chụp ảnh mới, thấy **4**. Hiện tượng này gọi là non-repeatable read (đọc lại ra khác).
+
+- **5**: là kết quả ở Repeatable Read, hoặc khi B chưa commit như trường hợp đối chiếu.
+- **Lỗi**: đọc bình thường không xung đột với người ghi trong PostgreSQL, nên chẳng có gì để báo.
+- **0**: không ai đặt tồn kho về 0.
+
+PostgreSQL không có đọc dữ liệu bẩn: khai Read Uncommitted nó vẫn chạy như Read Committed.
+
+Một cái bẫy khi thử bằng JPA: gọi `findById` hai lần trong cùng giao dịch thường chỉ phát một `SELECT`, lần sau lấy từ persistence context, nên bạn thấy 5 và tưởng là mức cô lập. Muốn quan sát đúng thì đọc bằng SQL hoặc `refresh` entity.
+
+[en]
+Under Read Committed, each `SELECT` takes a snapshot **when that statement starts**, not when the transaction starts. Between A's two reads, B committed. The second read takes a fresh snapshot and sees **4**. This is called a non-repeatable read.
+
+- **5** is the result under Repeatable Read, or when B has not committed, as in the comparison case.
+- **Error**: in PostgreSQL an ordinary read does not conflict with a writer, so there is nothing to report.
+- **0**: nobody set the stock to zero.
+
+PostgreSQL has no dirty reads: asking for Read Uncommitted still behaves as Read Committed.
+
+One trap when trying this with JPA: two `findById` calls in one transaction usually issue a single `SELECT`, the second served from the persistence context, so you see 5 and credit the isolation level. To observe the real behaviour, read with SQL or `refresh` the entity.
+
+=== 74-2
+[vi]
+Hai mức cô lập khác nhau ở **lúc chụp ảnh**. `RC` (Read Committed) chụp lại cho mỗi câu, nên thấy số mới đã commit. `RR` (Repeatable Read) chụp một lần ở câu đầu tiên rồi dùng mãi, nên vẫn thấy số cũ.
+
+Vì đề nói phiên đọc không tự ghi gì, chỉ cần chọn một trong hai số.
+[code]
+**Chạy tay** `RR 5 4`: phần tử thứ hai là số cũ, in 5. `RC 5 4`: in phần tử cuối, 4. `RR 0 1` in 0, cho thấy tồn kho cũ nhỏ hơn cũng không đổi luật: đây không phải "lấy số lớn hơn".
+
+Bản đầu luôn in `0`, nên tình cờ đúng ở `RR 0 1` và `RC 9 0`. Một lỗi hay gặp là trả luôn số mới, theo suy nghĩ "đã commit thì phải thấy": `RR 5 4` in 4 là sai.
+
+**Đi làm:** báo cáo cộng nhiều bảng cần các con số cùng một thời điểm thì hợp với Repeatable Read, khai bằng `@Transactional(isolation = Isolation.REPEATABLE_READ)`. Cần nhớ ảnh cũ có nghĩa là số bạn thấy có thể đã lỗi thời, đừng dùng nó để quyết định còn hàng hay không.
+
+[en]
+The two isolation levels differ in **when the snapshot is taken**. `RC` (Read Committed) takes a new one for each statement and sees the newly committed value. `RR` (Repeatable Read) takes one at the first statement and keeps it, so it still sees the old value.
+
+Since the reading session writes nothing itself, you only have to pick one of the two numbers.
+[code]
+**Trace** `RR 5 4`: the second token is the old value, print 5. `RC 5 4`: print the last token, 4. `RR 0 1` prints 0, showing that a smaller old value changes nothing: the rule is not "take the larger one".
+
+The starter always prints `0`, so it happens to pass `RR 0 1` and `RC 9 0`. A common slip returns the new value on the reasoning "it is committed, so I must see it": printing 4 for `RR 5 4` is wrong.
+
+**At work:** a report summing several tables needs figures from one instant, which suits Repeatable Read, declared with `@Transactional(isolation = Isolation.REPEATABLE_READ)`. An old snapshot also means what you see may be stale, so do not decide availability from it.
+
+=== 74-3
+[vi]
+Bạn cần phép trừ tập hợp: những gì có ở lần chụp sau mà không có ở lần trước. SQL có sẵn đúng phép đó là `EXCEPT`, và nó còn tự bỏ dòng trùng.
+[code]
+**Chạy tay:** `later` là 2, 3, 3. Trừ đi `earlier` (1, 2) còn 3, 3, và `EXCEPT` gộp thành một dòng `3`. Thêm mã 8 vào `earlier` không đổi gì vì phép trừ chỉ đi một chiều: mã biến mất không phải điều đang hỏi. `ORDER BY` đứng cuối áp cho cả kết quả.
+
+Hai cách viết gần đúng:
+- `NOT EXISTS` mà quên `DISTINCT`: mã 3 hiện hai lần.
+- `EXCEPT ALL`: giữ số lần lặp, cũng ra hai dòng.
+
+Dữ liệu mẫu cố ý để 3 xuất hiện hai lần cho hai lỗi này lộ ra.
+
+Liên hệ với bài học: dòng mới xuất hiện khi chạy lại cùng điều kiện gọi là phantom. Trong PostgreSQL, Repeatable Read đã chặn được phantom, chặt hơn mức chuẩn SQL yêu cầu. Ở bài này hai lần chụp được lưu thành hai bảng để bạn so được bằng một câu truy vấn.
+
+[en]
+You need a set difference: what the later snapshot has that the earlier one lacks. SQL provides exactly that as `EXCEPT`, which also removes duplicate rows.
+[code]
+**Trace:** `later` is 2, 3, 3. Subtracting `earlier` (1, 2) leaves 3, 3, which `EXCEPT` folds into one row `3`. Adding 8 to `earlier` changes nothing, because the difference goes one way: vanished IDs are not the question. The trailing `ORDER BY` sorts the whole result.
+
+Two near misses:
+- `NOT EXISTS` without `DISTINCT` shows ID 3 twice.
+- `EXCEPT ALL` preserves multiplicity and also returns two rows.
+
+The sample data lists 3 twice precisely so both slips show.
+
+The link to the lesson: a new row appearing when you rerun the same condition is a phantom. In PostgreSQL, Repeatable Read already prevents phantoms, which is stricter than the SQL standard requires. Here the two snapshots are stored as two tables so that one query can compare them.
+
+=== 74-4
+[vi]
+Mỗi người đọc trạng thái người kia, thấy "còn người trực", rồi tắt dòng **của chính mình**. Hai lệnh `UPDATE` chạm hai dòng khác nhau, nên Repeatable Read không thấy xung đột ghi nào. Cả hai commit được: **Có**. Kết quả là không ai trực, điều mà từng giao dịch riêng lẻ không hề làm. Đây là write skew.
+
+- **Chỉ một dòng**: PostgreSQL chỉ huỷ bên sau khi hai bên sửa **cùng** dòng, như trường hợp đối chiếu với 40001.
+- **Phải khóa bảng**: để commit được thì chẳng cần khoá gì thêm; vấn đề chính là nó thành công quá dễ.
+- **Không**: là kết quả ở mức Serializable, nơi một bên bị huỷ với 40001.
+
+Muốn giữ luật "luôn có một người trực", dùng Serializable kèm thử lại, hoặc khoá bằng `SELECT ... FOR UPDATE` mọi dòng mà điều kiện dựa vào, chứ không chỉ dòng mình sửa. `@Version` trên từng dòng cũng không bắt được vì mỗi người sửa một dòng riêng.
+
+[en]
+Each reads the other's status, sees "someone is still on duty" and switches off **their own** row. The two `UPDATE`s touch different rows, so Repeatable Read finds no write conflict. Both can commit: **Yes**. The result is nobody on duty, something neither transaction did on its own. This is write skew.
+
+- **Only one row**: PostgreSQL aborts the later side when both modify the **same** row, as the 40001 comparison case shows.
+- **A table lock is required**: committing needs no extra lock at all; the trouble is that it succeeds too easily.
+- **No** is the outcome under Serializable, where one side is aborted with 40001.
+
+To keep the rule "someone is always on duty", use Serializable with retries, or lock with `SELECT ... FOR UPDATE` every row the condition depends on, not only the row you change. A `@Version` per row misses it too, since each person updates a different row.
+
+=== 74-5
+[vi]
+Không phải lỗi nào thử lại cũng có ích. `40001` (không tuần tự hoá được) và `40P01` (deadlock) xảy ra do hai giao dịch chạm nhau đúng lúc; chạy lại sau đó thường qua. `23505` (trùng khoá duy nhất) thì chạy bao nhiêu lần dữ liệu vẫn trùng.
+
+Vậy cần **hai** điều kiện: mã thuộc nhóm thử lại được, và số lần đã thử còn dưới 2.
+[code]
+**Chạy tay** `40001 1`: mã hợp lệ, 1 < 2, `RETRY`. `40P01 2`: mã hợp lệ nhưng hết lượt, `STOP`. `23505 0`: chưa thử lần nào vẫn `STOP`.
+
+Ca biên đáng chú ý là `40P01 2`. Viết `<= 2` thì nó in `RETRY`, tức cho thêm một lượt ngoài ý muốn, lỗi lệch một đơn vị kinh điển.
+
+**Đi làm:** phải chạy lại **cả giao dịch** từ đầu, kể cả các câu đọc, vì quyết định cũ dựa trên dữ liệu cũ. Trong Spring, vòng thử lại nằm ngoài phương thức `@Transactional`, không nằm trong. Nên có giới hạn số lần và nghỉ một khoảng ngắn giữa các lượt; việc đã gửi ra ngoài như email thì không được lặp.
+
+[en]
+Retrying does not help every error. `40001` (serialization failure) and `40P01` (deadlock) come from two transactions colliding at a particular moment; a rerun usually gets through. `23505` (unique violation) stays duplicated however often you try.
+
+So you need **two** conditions: the code is in the retryable group, and fewer than 2 retries have been used.
+[code]
+**Trace** `40001 1`: retryable and 1 < 2, `RETRY`. `40P01 2`: retryable but out of attempts, `STOP`. `23505 0`: never retried, still `STOP`.
+
+The boundary to watch is `40P01 2`. Writing `<= 2` prints `RETRY`, granting one attempt too many, the classic off-by-one.
+
+**At work:** rerun the **whole transaction** from the start, reads included, because the old decision was based on old data. In Spring the retry loop sits outside the `@Transactional` method, not inside it. Cap the attempts and pause briefly between them, and never repeat effects already sent outside, such as an email.

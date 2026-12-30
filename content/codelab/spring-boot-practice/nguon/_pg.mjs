@@ -32,7 +32,7 @@ const pg = {
       const rows=chunk.trim().split('\n').filter(Boolean).map(x=>JSON.parse(x));
       const cot=Object.keys(rows[0]??{});
       const hang=rows.map(r=>cot.map(c=>r[c]));
-      result.push({ok:true,ds:rows.length || /\breturning\b/i.test(buoc[result.length].sql) ? [{cot:rows.length?cot:['id'],hang,tong:rows.length,kieu:[]}] : []});
+      result.push({ok:true,ds:rows.length || buoc[result.length].loai==='bai' && /^SELECT/i.test(buoc[result.length].sql) || /\breturning\b/i.test(buoc[result.length].sql) ? [{cot:rows.length?cot:['id'],hang,tong:rows.length,kieu:[]}] : []});
     }
     if(proc.status!==0) {
       const ma=proc.stderr.match(/ERROR:\s+(\w+):/)?.[1];

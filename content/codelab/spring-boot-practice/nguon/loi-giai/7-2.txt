@@ -1,0 +1,100 @@
+=== 72-1
+[vi]
+Lúc đọc phiếu, tên máy chưa được tải, chỉ có một proxy giữ chỗ. Proxy muốn lấy dữ liệu thì cần phiên (session) đang mở. Sau `session.close()` không còn đường nào ra CSDL, nên Hibernate ném **`LazyInitializationException`**.
+
+- **null** nghe hợp lý vì "chưa có dữ liệu". Nhưng `null` nghĩa là phiếu không gắn máy nào; proxy chưa tải là chuyện khác, và Hibernate không giả vờ.
+- **200** và **404** là mã HTTP. Một getter Java không trả mã trạng thái; nếu ngoại lệ này lọt lên tầng web mà không ai xử lý, phản hồi thường là 500.
+
+Trường hợp đối chiếu cho thấy thứ tự quyết định: đọc tên **trước** khi đóng thì dữ liệu nằm lại trong đối tượng, đóng phiên rồi vẫn đọc được.
+
+Cách sửa hay dùng là lấy đủ dữ liệu ngay trong giao dịch, bằng `join fetch` hoặc trả DTO. Đổi sang EAGER làm mọi nơi đọc phiếu đều phải trả giá, kể cả nơi không cần tên máy.
+
+[en]
+When the loan is read, the device name is not loaded; a proxy holds its place. To fetch data the proxy needs an open session. After `session.close()` there is no route to the database, so Hibernate throws **`LazyInitializationException`**.
+
+- **null** sounds natural for "no data yet". But `null` would mean the loan has no device at all; an unloaded proxy is a different thing and Hibernate does not pretend otherwise.
+- **200** and **404** are HTTP codes. A Java getter returns no status; if this exception reaches the web layer unhandled, the response is typically a 500.
+
+The comparison case shows that order decides: read the name **before** closing and the data stays in the object, readable afterwards.
+
+The usual fix is to get everything you need inside the transaction, through `join fetch` or a DTO. Switching to EAGER makes every reader of a loan pay, including those that never need the name.
+
+=== 72-2
+[vi]
+Màn hình chỉ gặp rắc rối khi **ba** điều cùng đúng: phiên đã đóng, dữ liệu chưa tải, và thứ cần đọc phải tải mới có. Thiếu một điều là đọc được.
+
+Đó là lý do điều kiện là phép `&&` của ba vế. `ID` luôn an toàn vì proxy đã giữ khoá từ lúc được tạo.
+[code]
+**Chạy tay:** `CLOSED LAZY NAME` đúng cả ba vế, ra `ERROR`. Đổi `CLOSED` thành `OPEN`: phiên còn, Hibernate tải được, `OK`. Đổi `LAZY` thành `READY`: tên nằm sẵn trong bộ nhớ, `OK`. Đổi `NAME` thành `ID`: không cần tải, `OK`.
+
+Lỗi dễ mắc nhất là bỏ vế thứ ba, chỉ xét "đóng và chưa tải". Khi đó `CLOSED LAZY ID` bị báo `ERROR` oan. Bỏ vế `LAZY` thì `CLOSED READY NAME` cũng oan. Ba ca chỉ khác ca lỗi đúng một từ chính là cách kiểm từng vế có thật sự cần hay không; khi viết test cho điều kiện ghép, hãy làm y như vậy.
+
+[en]
+The screen fails only when **three** things hold together: the session is closed, the data is not loaded, and what you read requires loading. Remove any one and the read works.
+
+Hence the condition is an `&&` of three parts. `ID` is always safe because the proxy has carried the key since it was created.
+[code]
+**Trace:** `CLOSED LAZY NAME` satisfies all three and prints `ERROR`. Change `CLOSED` to `OPEN`: the session can still load, `OK`. Change `LAZY` to `READY`: the name is already in memory, `OK`. Change `NAME` to `ID`: nothing to load, `OK`.
+
+The easiest mistake is dropping the third part and testing only "closed and unloaded". Then `CLOSED LAZY ID` is flagged unfairly. Drop the `LAZY` part and `CLOSED READY NAME` is flagged too. Three inputs that differ from the failing one by a single word prove each part is needed; test any compound condition that way.
+
+=== 72-3
+[vi]
+Đề cần `id` và `days`, cả hai nằm ngay trong bảng `loan`. Tên máy, phòng máy đều không được hỏi, nên bảng `device` không có việc gì ở đây. Việc còn lại là lọc phiếu chưa trả và sắp xếp: `NOT returned` và `ORDER BY id`.
+[code]
+**Chạy tay:** phiếu 10 và 13 có `returned = true` nên bị loại, còn 11 (3 ngày) và 12 (1 ngày). Khi bộ chấm thêm phiếu 20 có `device_id` là `NULL`, nó vẫn phải xuất hiện.
+
+Chính ca đó bắt lỗi "cứ JOIN cho chắc": `JOIN device ON device.id = loan.device_id` là inner join, dòng có khoá `NULL` không khớp với máy nào nên bị rơi mất, không một lời báo. Bản đầu thì quên `WHERE`, trả cả phiếu đã trả xong.
+
+Đây là tư duy projection (chỉ đọc cột cần dùng) mà Spring Data làm bằng interface hoặc record DTO. Nó tránh được cả truy vấn phụ lẫn việc kéo cột thừa. Khi cần sửa dữ liệu rồi lưu lại thì mới đáng tải cả entity.
+
+[en]
+The task wants `id` and `days`, both stored in `loan` itself. Nobody asks for a device name or room, so the `device` table has no job here. What remains is filtering unreturned loans and ordering them: `NOT returned` and `ORDER BY id`.
+[code]
+**Trace:** loans 10 and 13 have `returned = true` and drop out, leaving 11 (3 days) and 12 (1 day). When the grader adds loan 20 with a `NULL` `device_id`, it must still appear.
+
+That case catches the "join just to be safe" habit: `JOIN device ON device.id = loan.device_id` is an inner join, a `NULL` key matches no device and the row silently disappears. The starter instead forgets the `WHERE` and lists returned loans too.
+
+This is projection, reading only the columns you use, which Spring Data offers through interface or record DTOs. It avoids both follow-up queries and unused columns. Load the full entity when you intend to modify and save it.
+
+=== 72-4
+[vi]
+Proxy được tạo ra từ đâu? Từ cột `loan.device_id = 4` mà Hibernate vừa đọc. Nghĩa là trước khi biết tên máy, nó đã biết khoá. Hỏi khoá thì proxy trả ngay, **không** cần tải, phiên đóng cũng không sao.
+
+- **Luôn cần**: đúng với mọi trường khác, ví dụ `getLabel` ở trường hợp đối chiếu ném ngoại lệ. Khoá là ngoại lệ vì đã có sẵn.
+- **Chỉ khi EAGER**: EAGER thì dữ liệu được tải từ đầu, lại càng không phải tải lúc đọc khoá.
+- **Chỉ khi có hai phiếu**: số phiếu không liên quan đến việc một proxy giữ khoá.
+
+Đề cố ý nói "proxy chuẩn và getter ID được nhận diện". Một phương thức tự đặt tên khác, ví dụ `label()` trả về chính mã máy, không được coi là getter khoá và vẫn làm Hibernate khởi tạo proxy.
+
+[en]
+Where does the proxy come from? From the `loan.device_id = 4` column Hibernate has just read. So it knows the key before it knows the name. Ask for the key and it answers at once, with **no** load, even after the session is closed.
+
+- **Always**: true for other fields, as `getLabel` throwing in the comparison case shows. The key is the exception because it is already there.
+- **Only with EAGER**: with EAGER the data is loaded up front, so reading the key needs even less.
+- **Only with two loans**: the number of loans has nothing to do with what one proxy holds.
+
+The question deliberately says "a standard proxy and a recognised ID getter". A method with its own name, say `label()` returning the device code, is not treated as the identifier getter and still initialises the proxy.
+
+=== 72-5
+[vi]
+Chữ `C` chia nhật ký làm hai nửa: trong giao dịch và sau giao dịch. Chỉ các `Q` ở nửa sau là đáng ngờ, vì chúng chạy khi tầng service đã xong việc, thường là lúc Jackson đang đi qua các getter để dựng JSON.
+
+Tìm vị trí `C`, rồi đếm số ký tự đứng sau nó. Chuỗi chỉ gồm `Q` và một `C`, nên phần sau toàn là `Q`: `độ dài - vị trí - 1`.
+[code]
+**Chạy tay** `QQCQQQ`: dài 6, `C` ở chỉ số 2, còn 6 − 2 − 1 = 3. Với `QC`: 2 − 1 − 1 = 0. Với `CQQ`: 3 − 0 − 1 = 2.
+
+Quên `- 1` là đếm luôn chữ `C`, ca `C` sẽ in 1 thay vì 0. Đếm mọi `Q` thì `QQCQQQ` ra 5.
+
+Ngoài đời, những câu SQL "sau C" xuất hiện được là nhờ `spring.jpa.open-in-view`, Spring Boot bật mặc định và có ghi cảnh báo lúc khởi động. Nhiều nhóm tắt nó để lỗi thiếu dữ liệu lộ ra ngay, rồi nạp đủ trong service. Đây là câu phỏng vấn quen về OSIV.
+
+[en]
+The `C` splits the log in two: inside the transaction and after it. Only the `Q`s in the second half are suspicious, because they run once the service has finished, typically while Jackson walks the getters to build JSON.
+
+Find the position of `C`, then count the characters after it. The string holds only `Q`s and one `C`, so everything after it is a query: `length - position - 1`.
+[code]
+**Trace** `QQCQQQ`: length 6, `C` at index 2, leaving 6 − 2 − 1 = 3. For `QC`: 2 − 1 − 1 = 0. For `CQQ`: 3 − 0 − 1 = 2.
+
+Forgetting `- 1` counts the `C` itself, so the input `C` prints 1 instead of 0. Counting every `Q` turns `QQCQQQ` into 5.
+
+In a real application those late statements are possible because of `spring.jpa.open-in-view`, which Spring Boot enables by default and warns about at startup. Many teams switch it off so missing data fails loudly, then load it in the service. It is a familiar interview topic under the name OSIV.

@@ -1,0 +1,94 @@
+=== 91-1
+[vi]
+Máy chưa gửi gì để chứng minh mình là ai. Quầy không thể nói "bạn không được phép", vì chưa biết "bạn" là người nào. Câu trả lời đúng là **401**: hãy xác thực trước đã.
+
+- **403**: dành cho người đã xác định danh tính nhưng thiếu quyền, như U1 xin xem phiếu của U2.
+- **200**: phiếu là riêng tư, trả nội dung nghĩa là chuỗi filter không bảo vệ gì.
+- **404**: có hệ thống cố ý trả để giấu sự tồn tại của tài nguyên, nhưng đó là chính sách riêng, đề không nêu.
+
+Tên mã hơi gây nhầm: 401 là "Unauthorized" nhưng nghĩa thực là chưa xác thực. Trong Spring Security, mã này đến từ authentication entry point, ví dụ của resource server hay HTTP Basic. Một chuỗi filter không khai cách đăng nhập nào sẽ trả 403 cho cả khách, nên đừng ngạc nhiên khi gặp, hãy xem cấu hình xác thực.
+
+[en]
+The client has sent nothing to prove who it is. The desk cannot say "you are not allowed" because it does not yet know who "you" are. The right answer is **401**: authenticate first.
+
+- **403** is for a caller whose identity is known but who lacks permission, like U1 asking for U2's ticket.
+- **200**: the ticket is private; returning it means the filter chain protects nothing.
+- **404**: some systems return it on purpose to hide that a resource exists, but that is a separate policy the task does not state.
+
+The name misleads: 401 reads "Unauthorized" but means unauthenticated. In Spring Security it comes from the authentication entry point, for instance that of a resource server or HTTP Basic. A chain with no login mechanism declared answers 403 even to anonymous callers, so if you see that, check how authentication is configured.
+
+=== 91-2
+[vi]
+Hỏi lần lượt ba câu, câu nào trả lời được thì dừng. Tuyến có công khai không? Có thì xong: 200. Nếu không, người gọi có phải khách không? Có thì 401. Đã đăng nhập mà bị từ chối thì 403, còn lại 200.
+[code]
+**Chạy tay:** `PRIVATE GUEST DENY` ra 401, `PUBLIC GUEST DENY` ra 200, `PRIVATE USER DENY` ra 403, `PRIVATE USER ALLOW` ra 200.
+
+**Sửa nhầm:** bỏ câu hỏi về khách, xét quyền luôn. Khi đó `PRIVATE GUEST DENY` ra 403: người chưa đăng nhập bị báo "không có quyền" thay vì được mời đăng nhập.
+
+Thứ tự hai câu hỏi cuối là điểm cần nhớ. Authentication (bạn là ai) luôn đứng trước authorization (bạn được làm gì). Nhóm hỗ trợ đọc mã cũng nhờ vậy mà tách được hai loại sự cố: nhiều 401 thì nghi phiên hết hạn, nhiều 403 thì nghi phân quyền.
+
+[en]
+Ask three questions in turn and stop at the first one that settles it. Is the route public? Then you are done: 200. If not, is the caller a guest? Then 401. Signed in but denied gives 403, anything else 200.
+[code]
+**Trace it:** `PRIVATE GUEST DENY` gives 401, `PUBLIC GUEST DENY` 200, `PRIVATE USER DENY` 403, `PRIVATE USER ALLOW` 200.
+
+**Wrong fix:** drop the guest question and go straight to permissions. `PRIVATE GUEST DENY` then gives 403: someone who has not signed in is told "not allowed" instead of being asked to sign in.
+
+The order of the last two questions is the thing to keep. Authentication (who you are) always comes before authorization (what you may do). It is also how a support team tells two incidents apart: a burst of 401 points to expired sessions, a burst of 403 to permissions.
+
+=== 91-3
+[vi]
+Spring Security đọc các quy tắc từ trên xuống và **dừng ở quy tắc khớp đầu tiên**. `/**` khớp mọi đường, kể cả `/catalogue`, nên khách bị đòi đăng nhập: **401**. Dòng `permitAll` phía sau không bao giờ được hỏi tới.
+
+- **200**: là kết quả khi quy tắc hẹp đứng trước, như trường hợp đối chiếu.
+- **403**: mã cho người đã đăng nhập mà thiếu quyền; khách chưa đăng nhập thì chưa tới bước đó.
+- **500**: thứ tự sai không làm hàm xử lý hỏng, yêu cầu còn chưa tới controller.
+
+Quy tắc viết tay: **hẹp trước, rộng sau**, `anyRequest()` đứng cuối cùng. Nếu viết luật rộng bằng `anyRequest()` rồi khai thêm `requestMatchers` phía sau, Spring từ chối ngay lúc khởi động. Còn viết bằng `requestMatchers("/**")` thì nó không kêu gì, và chỉ một test gọi `/catalogue` không kèm token mới lộ ra.
+
+[en]
+Spring Security reads rules top to bottom and **stops at the first match**. `/**` matches every path, `/catalogue` included, so the guest is asked to sign in: **401**. The `permitAll` line below is never consulted.
+
+- **200** is the result when the narrow rule comes first, as in the comparison case.
+- **403** is for a signed-in caller lacking permission; an anonymous one has not reached that stage.
+- **500**: wrong ordering does not break a handler, the request never gets to the controller.
+
+Write rules **narrow first, broad last**, with `anyRequest()` at the very end. If the broad rule uses `anyRequest()` and you add `requestMatchers` after it, Spring refuses to start. Written as `requestMatchers("/**")` it raises no complaint, and only a test calling `/catalogue` without a token exposes it.
+
+=== 91-4
+[vi]
+Một bộ lọc trả lời `STOP` thì chuỗi kết thúc tại đó, những bộ lọc sau và controller không được gọi. Vì vậy chỉ `STOP` **đầu tiên** có ý nghĩa. `indexOf` trả đúng vị trí đó, hoặc `-1` nếu không có.
+[code]
+**Chạy tay** `PASS STOP STOP`: `indexOf` cho 1, đề đếm từ 1 nên in `2`. `STOP` in `1`. `PASS PASS` không tìm thấy, in `HANDLER`: yêu cầu đã đi hết chuỗi.
+
+Quên `+ 1` là lỗi ở ca đầu, in `1`. Dùng `lastIndexOf` thì in `3`, báo sai bộ lọc đã chặn. Còn in `-1 + 1 = 0` khi không có `STOP` là quên nhánh riêng.
+
+Mô hình này giúp gỡ lỗi thật: gọi API mà controller không in dòng log nào thì hãy nghi một filter đã kết thúc yêu cầu. Bật log mức `DEBUG` hoặc `TRACE` cho `org.springframework.security` để thấy chuỗi bộ lọc dừng ở đâu.
+
+[en]
+Once a filter answers `STOP`, the chain ends there; later filters and the controller are not called. So only the **first** `STOP` matters. `indexOf` returns exactly that position, or `-1` when there is none.
+[code]
+**Trace** `PASS STOP STOP`: `indexOf` gives 1, the task counts from 1, print `2`. `STOP` prints `1`. `PASS PASS` finds nothing and prints `HANDLER`: the request went through the whole chain.
+
+Forgetting `+ 1` shows on the first input as `1`. Using `lastIndexOf` prints `3` and blames the wrong filter. Printing 0 when there is no `STOP` means the separate branch was forgotten.
+
+The model helps real debugging: if you call an API and the controller logs nothing, suspect that a filter ended the request. Turn on `DEBUG` or `TRACE` logging for `org.springframework.security` to see where the chain stopped.
+
+=== 91-5
+[vi]
+`principal=U1` cho biết đăng nhập đã xong, quầy biết người gọi là ai. Cái thiếu là quyền đối với phiếu của U2. Đã biết là ai mà vẫn không cho: **403**.
+
+- **401**: yêu cầu đăng nhập. U1 đăng nhập lại mười lần thì phiếu vẫn là của U2.
+- **200**: trao phiếu người khác. Đây chính là lỗi IDOR, chỉ cần đổi số id trên URL là đọc được.
+- **201**: nghĩa là đã tạo mới, không liên quan việc đọc.
+
+Đề có câu "nếu chính sách công khai lý do từ chối". Nhiều API chọn 404 để người ngoài không dò được id nào tồn tại; khi đó phải dùng nhất quán. Điều không được thiếu dù chọn mã nào: phép so chủ sở hữu ở phía máy chủ. `authenticated()` trong chuỗi filter chỉ kiểm có đăng nhập, không biết phiếu số 2 của ai.
+
+[en]
+`principal=U1` says sign-in already happened and the desk knows the caller. What is missing is permission over U2's ticket. Identity known, access refused: **403**.
+
+- **401** asks to sign in. U1 can sign in ten times and the ticket still belongs to U2.
+- **200** hands out someone else's ticket. This is the IDOR flaw: change the id in the URL and read it.
+- **201** means something was created, unrelated to reading.
+
+The question says "if the policy discloses the reason". Many APIs choose 404 so outsiders cannot probe which ids exist; if so, apply it consistently. Whatever the code, the ownership comparison on the server is essential. `authenticated()` in the filter chain only checks that someone signed in; it has no idea who owns ticket 2.

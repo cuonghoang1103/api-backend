@@ -1,0 +1,98 @@
+=== 112-1
+[vi]
+Thứ đang được kiểm là luật trong `LoanService`. Thứ làm test chậm và khó điều khiển là kho, `LoanRepository`. Vậy giả lập **`LoanRepository`** và giữ service thật.
+
+- Giả lập `LoanService`: bạn kiểm hành vi mình vừa tự khai trong mock, mã thật không chạy dòng nào.
+- Cả hai: cũng vậy, không còn gì thật để kiểm.
+- `Clock` bất kỳ: giờ là phụ thuộc đáng thay, nhưng bằng `Clock.fixed` như trường hợp đối chiếu; và nó không giải quyết chuyện gọi kho.
+
+Quy tắc ngắn: thay những gì ở **rìa** (CSDL, mạng, giờ), không thay chính đối tượng đang xét. Với Mockito đó là `@Mock` trên repository và `@InjectMocks` hoặc tự `new LoanService(repo)`. Nếu dựng service quá khó vì cần cả chục mock, hãy xem lại thiết kế của nó.
+
+[en]
+What is under test is the rule inside `LoanService`. What makes the test slow and hard to steer is storage, `LoanRepository`. So mock **`LoanRepository`** and keep the service real.
+
+- Mocking `LoanService` tests the behaviour you just typed into the mock; no real code runs.
+- Both: the same, nothing real is left.
+- Any `Clock`: time is worth replacing, but with `Clock.fixed` as in the comparison case, and it does nothing about calling storage.
+
+Short rule: replace what sits at the **edges** (database, network, time), never the object under examination. With Mockito that means `@Mock` on the repository and `@InjectMocks`, or simply `new LoanService(repo)`. If building the service needs a dozen mocks, look again at its design.
+
+=== 112-2
+[vi]
+Từ chối đúng nghĩa là trả lời "không" **và** không đụng vào dữ liệu. Vậy số lần `save` mong đợi phụ thuộc kết quả: `DENY` thì 0, `OK` thì đúng 1.
+
+Chọn số mong đợi trước, rồi so với số thực tế.
+[code]
+**Chạy tay** `DENY 1`: mong 0, thấy 1, `FAIL`. `DENY 0` `PASS`. `OK 2`: ghi trùng, `FAIL`. `OK 1` `PASS`.
+
+Một bản chỉ nhìn kết quả trả về sẽ cho `DENY 1` qua, đúng lỗi nguy hiểm nhất: người dùng thấy bị từ chối còn phiếu vẫn nằm trong kho. Một bản viết "`OK` cần ít nhất 1" thì để lọt `OK 2`.
+
+Trong Mockito: nhánh từ chối dùng `verify(repo, never()).save(any())`, nhánh thành công dùng `verify(repo).save(...)`, mặc định là đúng một lần. Kiểm tác dụng phụ quan trọng không kém kiểm giá trị trả về; hãy thử tạm dời lệnh `save` lên trước câu `if` xem test có đỏ không.
+
+[en]
+A proper refusal means answering "no" **and** leaving the data alone. So the expected number of `save` calls depends on the outcome: 0 for `DENY`, exactly 1 for `OK`.
+
+Choose the expected number first, then compare it with the actual one.
+[code]
+**Trace** `DENY 1`: expected 0, saw 1, `FAIL`. `DENY 0` passes. `OK 2` is a double write, `FAIL`. `OK 1` passes.
+
+A version looking only at the returned outcome passes `DENY 1`, the most dangerous bug: the user is told no while the ticket sits in storage. A version saying "`OK` needs at least 1" lets `OK 2` through.
+
+In Mockito the refusal branch uses `verify(repo, never()).save(any())` and the success branch `verify(repo).save(...)`, which means exactly once. Checking side effects matters as much as checking return values; temporarily move `save` above the `if` and see whether your test turns red.
+
+=== 112-3
+[vi]
+Bạn muốn **nhìn** vào đối tượng mà service đã tự tạo rồi đưa cho `save`. Test không có sẵn tham chiếu tới nó. `ArgumentCaptor` bắt lấy đối số lúc `verify`, rồi bạn lấy ra và kiểm từng trường.
+
+- `never`: khẳng định lời gọi không xảy ra.
+- `times`: đếm số lần gọi, không cho biết gọi với cái gì.
+- `reset`: xoá cấu hình và lịch sử của mock, làm mất luôn thứ cần xem.
+
+Viết: `verify(repo).save(captor.capture())`, rồi `captor.getValue()` và khẳng định số ngày. Dùng `any()` ở đó thì một phiếu 700 ngày cũng qua. Nếu đã biết chính xác đối tượng mong đợi và lớp có `equals`, `verify(repo).save(expected)` như trường hợp đối chiếu gọn hơn. Captor đáng dùng khi đối tượng có trường khó đoán, như id hay thời điểm sinh.
+
+[en]
+You want to **look at** the object the service built and passed to `save`. The test holds no reference to it. `ArgumentCaptor` grabs the argument during `verify`, and you then inspect its fields.
+
+- `never` asserts the call did not happen.
+- `times` counts calls without saying what they received.
+- `reset` wipes the mock's setup and history, destroying what you wanted to see.
+
+Write `verify(repo).save(captor.capture())`, then take `captor.getValue()` and assert the number of days. With `any()` there, a 700-day loan would pass too. If you already know the exact expected object and the class has `equals`, `verify(repo).save(expected)` as in the comparison case is shorter. A captor earns its place when fields are hard to predict, such as generated ids or timestamps.
+
+=== 112-4
+[vi]
+Thứ tự khoá là một phần hợp đồng: **DEVICE trước, USER sau, rồi mới SAVE**. Cả ba đủ mặt nhưng đảo chỗ vẫn là sai. `List.equals` so đúng điều đó: cùng độ dài, cùng phần tử, cùng vị trí.
+[code]
+**Chạy tay** `DEVICE USER SAVE`: `PASS`. `USER DEVICE SAVE`: lệch ngay vị trí đầu, `FAIL`. `DEVICE USER` thiếu bước lưu, `FAIL`. `DEVICE DEVICE USER SAVE` thừa một lần khoá, `FAIL`.
+
+Bản dùng `containsAll` cho ca đảo thứ tự qua, tức mất đúng thứ cần kiểm. So tập hợp còn bỏ qua cả lần lặp.
+
+Với Mockito, `InOrder` dùng như `order.verify(devices)...` rồi `order.verify(users)...`. Nó kiểm thứ tự tương đối của những lời gọi bạn nêu, không tự cấm lời gọi khác chen giữa, nên mô hình ở đây chặt hơn. Chỉ kiểm thứ tự khi thứ tự có ý nghĩa nghiệp vụ, như tránh deadlock; kiểm tràn lan làm test vỡ sau mỗi lần dọn mã.
+
+[en]
+Locking order is part of the contract: **DEVICE first, then USER, and only then SAVE**. All three present but swapped is still wrong. `List.equals` checks exactly this: same length, same elements, same positions.
+[code]
+**Trace** `DEVICE USER SAVE` passes. `USER DEVICE SAVE` differs at the first position, `FAIL`. `DEVICE USER` lacks the save, `FAIL`. `DEVICE DEVICE USER SAVE` locks once too often, `FAIL`.
+
+A `containsAll` version passes the swapped case, losing the very thing under test. Comparing sets also ignores repeats.
+
+In Mockito, `InOrder` is used as `order.verify(devices)...` followed by `order.verify(users)...`. It checks the relative order of the calls you name without forbidding others in between, so this model is stricter. Assert order only when order carries meaning, such as avoiding deadlock; asserting it everywhere breaks tests at every cleanup.
+
+=== 112-5
+[vi]
+Lỗi nằm trong câu JPQL, mà mock repository thì không chạy JPQL: nó trả đúng thứ bạn dặn. Muốn bắt lỗi phải để truy vấn **thật** chạy trên dữ liệu thật: **test repository**.
+
+- Mock service: che cả service lẫn truy vấn.
+- Mock repository: chính là cách đang xanh giả, như trường hợp đối chiếu.
+- Test DTO: chỉ kiểm việc chở và đổi dữ liệu.
+
+Với Spring, `@DataJpaTest` nạp lát cắt dữ liệu; chèn hai phiếu liền nhau (phiếu sau bắt đầu đúng ngày phiếu trước kết thúc) rồi gọi phương thức tìm. Nên chạy trên cùng loại CSDL với production. Mock vẫn có chỗ của nó: kiểm nhánh logic của service nhanh và rõ. Hai tầng test trả lời hai câu hỏi khác nhau, không tầng nào thay tầng kia.
+
+[en]
+The bug lives in the JPQL, and a mocked repository runs no JPQL: it returns what you told it to. To catch it the **real** query must run against real rows: a **repository test**.
+
+- Mock service hides both service and query.
+- Mock repository is the current false green, as the comparison case shows.
+- DTO test only checks carrying and converting data.
+
+In Spring, `@DataJpaTest` loads the data slice; insert two adjacent loans (the second starting on the day the first ends) and call the finder. Run it on the same kind of database as production. Mocks still have their place, checking service branches quickly and clearly. The two levels answer different questions and neither replaces the other.

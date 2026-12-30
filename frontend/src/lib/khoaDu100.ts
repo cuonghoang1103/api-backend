@@ -73,9 +73,8 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'kubernetes-admin-cka': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '54/54 bài giảng có video giọng mới · Code Lab Kubernetes 160 đề · quiz 13 chương · đề FE/PE/PT' },
   'azure-devops': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
   'jenkins-gitlab-ci': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
-  'tailwind-css': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '55/55 bài giảng có video giọng mới · Code Lab 160 đề · quiz 12 chương · đề FE/PE/PT' },
   'rag-vector-search': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '66/66 bài giảng có video giọng mới · Code Lab 42 đề · quiz 12 chương · đề FE/PE/PT' },
-  'nginx': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '60/60 bài giảng có video giọng mới · Code Lab 140 đề · quiz 12 chương · đề FE/PE/PT' },
+  'nginx': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '60/60 bài giảng có video giọng mới · Code Lab 140 đề · quiz 12 chương · đề FE/PE/PT (đề PE chưa chạy lại trên Nginx thật)' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
@@ -112,6 +111,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'statistics-and-probability': { mau: 'do', ngay: '24/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · MAS291 (bốn bài luyện đề tự quay)' },
   'introduction-to-computer-science': { mau: 'do', ngay: '24/12/2026', ghiChu: '44/44 bài giảng có video giọng mới · CSI104' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
+  'tailwind-css': { mau: 'do', ngay: '30/12/2026', ghiChu: '55/55 bài giảng có video giọng mới · Code Lab 160 đề · quiz 12 chương · đề FE/PE/PT · thiếu ảnh slide Chương 5 tới 11 (31 bài)' },
 });
 
 export function khoaDu100(slug: string | null | undefined): KhoaDu100 | null {

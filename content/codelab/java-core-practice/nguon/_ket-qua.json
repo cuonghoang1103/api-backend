@@ -1,0 +1,1108 @@
+{
+  "jvc-0-8-bat-dau-tai-day-1": {
+    "bam": "ade706164a0aae75",
+    "ra": [
+      "21 65.0\n",
+      "21"
+    ]
+  },
+  "jvc-0-8-bat-dau-tai-day-2": {
+    "bam": "9f1e8b905f5d1524",
+    "ra": [
+      "5\n",
+      "1"
+    ]
+  },
+  "jvc-0-8-bat-dau-tai-day-3": {
+    "bam": "d52d9b621b1ac971",
+    "ra": [
+      "21 OK\n",
+      "21 OLD\n",
+      "21 OK\n",
+      "21 OK\n"
+    ]
+  },
+  "jvc-0-8-bat-dau-tai-day-4": {
+    "bam": "69e1d06ee18afc83",
+    "ra": [
+      "java.lang.Integer\n",
+      "hi\n",
+      "NONE\n",
+      "java.lang.String\n"
+    ]
+  },
+  "jvc-0-9-bat-dau-khi-khong-co-1": {
+    "bam": "0bd9b45072ad1609",
+    "ra": [
+      "Main\n"
+    ]
+  },
+  "jvc-0-9-bat-dau-khi-khong-co-2": {
+    "bam": "ded7192b2e2291e9",
+    "ra": [
+      "tools.Main\n"
+    ]
+  },
+  "jvc-0-9-bat-dau-khi-khong-co-3": {
+    "bam": "288f8c8bbd7d25d9",
+    "ra": [
+      "/java/util/Map$Entry.class\ntrue\n",
+      "/java/lang/String.class\ntrue\n",
+      "/Main.class\ntrue\n"
+    ]
+  },
+  "jvc-0-9-bat-dau-khi-khong-co-4": {
+    "bam": "ae08d7e8190e05e7",
+    "ra": [
+      "1500000000\n",
+      "13\n",
+      "3221225470\n",
+      "0\n"
+    ],
+    "probe": "1: invokespecial #1                  // Method java/lang/Object.\"<init>\":()V\n       2: imul\n       5: i2l"
+  },
+  "jvc-0-1-doc-ma-nguon-jdk-1": {
+    "bam": "50a1c0559dccc799",
+    "ra": [
+      "[1, 2]\n"
+    ]
+  },
+  "jvc-0-1-doc-ma-nguon-jdk-2": {
+    "bam": "bc7446865725a02b",
+    "ra": [
+      "4 6 6\n",
+      "1 2"
+    ]
+  },
+  "jvc-0-1-doc-ma-nguon-jdk-3": {
+    "bam": "58e44146ea00489d",
+    "ra": [
+      "true\n",
+      "true\n",
+      "false\n",
+      "false\n"
+    ]
+  },
+  "jvc-0-1-doc-ma-nguon-jdk-4": {
+    "bam": "ef5f8cb8d7f9c515",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-0-2-lab-1": {
+    "bam": "bbbbc91bb211a54b",
+    "ra": [
+      "String 65 0 NEW\nMain 65 0 NEW\n2\n",
+      "Entry 65 0 OK\n0\n",
+      "Main 65 0 NEW\nString 65 0 NEW\nEntry 65 0 NEW\n3\n",
+      "Main 65 0 OK\n0\n"
+    ]
+  },
+  "jvc-1-1-bytecode-javap-1": {
+    "bam": "292a21d8b10523fb",
+    "ra": [
+      "-1 255\n",
+      "-128 128"
+    ]
+  },
+  "jvc-1-1-bytecode-javap-2": {
+    "bam": "f5aadabb19a77b6d",
+    "ra": [
+      "O S\n",
+      "S"
+    ]
+  },
+  "jvc-1-1-bytecode-javap-3": {
+    "bam": "ae7f9f64a8ec04ca",
+    "ra": [
+      "2\n",
+      "1\n",
+      "2\n",
+      "1\n"
+    ]
+  },
+  "jvc-1-1-bytecode-javap-4": {
+    "bam": "85ed0443c03292dc",
+    "ra": [
+      "text ready\n",
+      "value 7\n",
+      "text 12\n",
+      "value -1\n"
+    ],
+    "probe": "1: invokespecial #1                  // Method java/lang/Object.\"<init>\":()V\n       1: invokestatic  #7                  // Method Main.render:(Ljava/lang/Object;)Ljava/lang/String;\n       4: areturn"
+  },
+  "jvc-1-2-classloader-1": {
+    "bam": "cba1dc6d09b76963",
+    "ra": [
+      "3 init 4\n",
+      "3"
+    ]
+  },
+  "jvc-1-2-classloader-2": {
+    "bam": "950e157fa373c44e",
+    "ra": [
+      "ExceptionInInitializerError NoClassDefFoundError \n",
+      "Config"
+    ]
+  },
+  "jvc-1-2-classloader-3": {
+    "bam": "427c37787d01e86a",
+    "ra": [
+      "BOOT\n",
+      "APP\n",
+      "OTHER\n"
+    ]
+  },
+  "jvc-1-2-classloader-4": {
+    "bam": "215ae0067754d916",
+    "ra": [
+      "true\n",
+      "init\ntrue\n",
+      "false\n",
+      "false\n"
+    ]
+  },
+  "jvc-1-3-vung-nho-doi-tuong-1": {
+    "bam": "8560fde972c80811",
+    "ra": [
+      "y xz\n",
+      "xy"
+    ]
+  },
+  "jvc-1-3-vung-nho-doi-tuong-2": {
+    "bam": "ee15bad7f3db88f4",
+    "ra": [
+      "2 1 0 1 2 \n",
+      "1 0 1"
+    ]
+  },
+  "jvc-1-3-vung-nho-doi-tuong-3": {
+    "bam": "07a67aa1040ad925",
+    "ra": [
+      "4\n",
+      "1\n",
+      "2\n",
+      "21\n"
+    ]
+  },
+  "jvc-1-3-vung-nho-doi-tuong-4": {
+    "bam": "3e1ba91304dfbcc3",
+    "ra": [
+      "[5, 4]\n",
+      "[1, 2, 3]\n",
+      "[]\n",
+      "[9]\n"
+    ]
+  },
+  "jvc-1-4-gc-chuyen-sau-1": {
+    "bam": "a0131225963bfc03",
+    "ra": [
+      "true\n"
+    ]
+  },
+  "jvc-1-4-gc-chuyen-sau-2": {
+    "bam": "847f3d8bd3f4a506",
+    "ra": [
+      "true true\n",
+      "true"
+    ]
+  },
+  "jvc-1-4-gc-chuyen-sau-3": {
+    "bam": "0b2d86fec1bb78fb",
+    "ra": [
+      "Pause Full (System.gc()) 4M->3M(17M)"
+    ]
+  },
+  "jvc-1-4-gc-chuyen-sau-4": {
+    "bam": "65539faa5e4b9913",
+    "ra": [
+      "3\ntrue\n",
+      "0\ntrue\n",
+      "1\ntrue\n",
+      "8\ntrue\n"
+    ]
+  },
+  "jvc-1-4-gc-chuyen-sau-5": {
+    "bam": "75c884d2116be95d",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-1-5-jit-1": {
+    "bam": "bb07377cb97ccf8d",
+    "ra": [
+      "-2147483648\n"
+    ]
+  },
+  "jvc-1-5-jit-2": {
+    "bam": "9b3f9c69eb6d1caf",
+    "ra": [
+      "done\n"
+    ]
+  },
+  "jvc-1-5-jit-3": {
+    "bam": "f034ff96c6f0b307",
+    "ra": [
+      "13\n",
+      "0\n",
+      "3\n",
+      "16\n"
+    ]
+  },
+  "jvc-1-5-jit-4": {
+    "bam": "88eb591bcbc02a01",
+    "ra": [
+      "49\n",
+      "9\n",
+      "0\n",
+      "9801\n"
+    ],
+    "probe": "1: invokespecial #1                  // Method java/lang/Object.\"<init>\":()V\n       2: ireturn"
+  },
+  "jvc-1-6-lab-1": {
+    "bam": "5efcad0f1248ccd9",
+    "ra": [
+      "APP\nAPP\nAPP\n1\n",
+      "BOOT\nMISSING\n0\n",
+      "APP\nAPP\n0\n",
+      "MISSING\nAPP\n1\n"
+    ]
+  },
+  "jvc-2-1-primitive-wrapper-1": {
+    "bam": "98a9f62de672d9cd",
+    "ra": [
+      "false true\n",
+      "true"
+    ]
+  },
+  "jvc-2-1-primitive-wrapper-2": {
+    "bam": "653b9b0ddaccbfde",
+    "ra": [
+      "true 2\n",
+      "-1"
+    ]
+  },
+  "jvc-2-1-primitive-wrapper-3": {
+    "bam": "2509be89dbd4da8c",
+    "ra": [
+      "2\n",
+      "0\n",
+      "0\n",
+      "1\n"
+    ]
+  },
+  "jvc-2-1-primitive-wrapper-4": {
+    "bam": "3aaa01a9bfbe8b60",
+    "ra": [
+      "true 3\nfalse 3\ntrue 10\n",
+      "true 0\ntrue 0\n",
+      "true 9223372036854775805\ntrue 9223372036854775807\n",
+      "true 0\nfalse 0\ntrue 0\n"
+    ]
+  },
+  "jvc-2-1-primitive-wrapper-5": {
+    "bam": "fc5cd65d9b34aeb7",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-2-2-string-ben-trong-1": {
+    "bam": "b72ef45d3017e489",
+    "ra": [
+      "3 2 5\n",
+      "1 2"
+    ]
+  },
+  "jvc-2-2-string-ben-trong-2": {
+    "bam": "404339dd1f9f04fc",
+    "ra": [
+      "true false true\n",
+      "true"
+    ]
+  },
+  "jvc-2-2-string-ben-trong-3": {
+    "bam": "0021bd09e0e4da8c",
+    "ra": [
+      "3\n",
+      "4\n",
+      "3\n",
+      "4\n"
+    ]
+  },
+  "jvc-2-2-string-ben-trong-4": {
+    "bam": "1d4a516138d15e3b",
+    "ra": [
+      "[A🌿…]\n[x]\n",
+      "[abc]\n[🌿🌿]\n",
+      "[…]\n[a]\n",
+      "[]\n"
+    ]
+  },
+  "jvc-2-2-string-ben-trong-5": {
+    "bam": "c70c115f3715e8a2",
+    "ra": [
+      "1 A$2 at 08:00\n",
+      "1 A.2 noon\n",
+      "1 {roomXid} A A\n",
+      "1 5 A\\B\n"
+    ],
+    "probe": "Exception in thread \"main\" java.util.regex.PatternSyntaxException: Illegal repetition near index 1\n{room.id}\n ^\n\tat java.base/java.util.regex.Pattern.error(Pattern.java:2204)\n\tat java.base/java.util.regex.Pattern.closure(Pattern.java:3488)\n\tat java.base/java.util.regex.Pattern.sequence(Pattern.java:2390)\n\tat java.base/java.util.regex.Pattern.expr(Pattern.java:2245)\n\tat java.base/java.util.regex.Pattern.compile(Pattern.java:1945)\n\tat java.base/java.util.regex.Pattern.<init>(Pattern.java:1576)\n\tat java.base/java.util.regex.Pattern.compile(Pattern.java:1101)\n\tat java.base/java.lang.String.replaceAll(String.java:3069)\n\tat Template.fill(Template.java:16)\n\tat Template.render(Template.java:11)\n\tat Batch.send(Batch.java:10)\n\tat Main.main(Main.java:11)"
+  },
+  "jvc-2-3-hop-dong-doi-tuong-1": {
+    "bam": "721fdab6f2ea570d",
+    "ra": [
+      "false true\n",
+      "true"
+    ]
+  },
+  "jvc-2-3-hop-dong-doi-tuong-2": {
+    "bam": "99c576dfc9e9cd02",
+    "ra": [
+      "-1 -1\n",
+      "1 -1"
+    ]
+  },
+  "jvc-2-3-hop-dong-doi-tuong-3": {
+    "bam": "7452e4ae36694416",
+    "ra": [
+      "true\n",
+      "false\n",
+      "false\n",
+      "false\n"
+    ]
+  },
+  "jvc-2-3-hop-dong-doi-tuong-4": {
+    "bam": "8c7074a0c1a9fddd",
+    "ra": [
+      "2 2\nUSD 2\nUSD 10\n",
+      "2 2\nEUR 0\nUSD 0\n",
+      "2 2\nA 1\nA 10\n",
+      "2 2\nX -1.2\nX 1000\n"
+    ]
+  },
+  "jvc-2-3-hop-dong-doi-tuong-5": {
+    "bam": "a0544e224a29d5a1",
+    "ra": [
+      "[a, b, a]\nlocked\n[a, b, a]\n",
+      "[x]\nlocked\n[x]\n",
+      "[z, z]\nlocked\n[z, z]\n",
+      "[m, n, o]\nlocked\n[m, n, o]\n"
+    ]
+  },
+  "jvc-2-4-lab-1": {
+    "bam": "c397fc727ac13342",
+    "ra": [
+      "USD 1.2\nb a\nUSD 1.2 b a\n",
+      "EMPTY\nMISS\nX 0\n",
+      "A 2 y\nA 10 z\nB 2 x\n",
+      "a\n"
+    ]
+  },
+  "jvc-3-1-arraylist-iterator-1": {
+    "bam": "b9e6b5250daa3cc5",
+    "ra": [
+      "[a, d]\n",
+      "[b]"
+    ]
+  },
+  "jvc-3-1-arraylist-iterator-2": {
+    "bam": "e0bfba132d6fa4ba",
+    "ra": [
+      "x z\n",
+      "new"
+    ]
+  },
+  "jvc-3-1-arraylist-iterator-3": {
+    "bam": "e66121489930a555",
+    "ra": [
+      "[xy] []\n",
+      "[x]"
+    ]
+  },
+  "jvc-3-1-arraylist-iterator-4": {
+    "bam": "e677b80afb5738da",
+    "ra": [
+      "[ERR, !, a, ERR, !]\n",
+      "[a, b]\n",
+      "[ERR, !, ERR, !]\n",
+      "[x, ERR, !, y]\n"
+    ]
+  },
+  "jvc-3-1-arraylist-iterator-5": {
+    "bam": "db00685a46791e87",
+    "ra": [
+      "B\nb\nc\n2\n",
+      "D\n0\n",
+      "K\na\nc\n2\n",
+      "Z\na\n1\n",
+      "X\n0\n"
+    ],
+    "probe": "Exception in thread \"main\" java.util.ConcurrentModificationException\n\tat java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)\n\tat java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)\n\tat Batch.prepare(Batch.java:19)\n\tat Main.main(Main.java:12)"
+  },
+  "jvc-3-1-arraylist-iterator-6": {
+    "bam": "d4c6b96f9daa9b8e",
+    "ra": [
+      "a/b/c\nend/c/b/a\na/b/c/end\n",
+      "a\nend/a\na/end\n",
+      "x/x\nend/x/x\nx/x/end\n",
+      "z/r/a\nend/a/r/z\nz/r/a/end\n"
+    ]
+  },
+  "jvc-3-2-hashmap-ben-trong-1": {
+    "bam": "70c98ae67a15cc56",
+    "ra": [
+      "null 8\n",
+      "3"
+    ]
+  },
+  "jvc-3-2-hashmap-ben-trong-2": {
+    "bam": "a83a2da9b55552bc",
+    "ra": [
+      "6 false\n",
+      "2"
+    ]
+  },
+  "jvc-3-2-hashmap-ben-trong-3": {
+    "bam": "6803d94131ce97bb",
+    "ra": [
+      "Node TreeNode\n",
+      "1"
+    ]
+  },
+  "jvc-3-2-hashmap-ben-trong-4": {
+    "bam": "418b9b2c9c065b40",
+    "ra": [
+      "WAIT\n",
+      "MISSING\n",
+      "3\n",
+      "MISSING\n"
+    ]
+  },
+  "jvc-3-2-hashmap-ben-trong-5": {
+    "bam": "9c1c3b57bb604376",
+    "ra": [
+      "[a, b]\n[b]\n",
+      "0\n[]\n",
+      "0\n",
+      "[b, a]\n"
+    ]
+  },
+  "jvc-3-2-hashmap-ben-trong-6": {
+    "bam": "9416d947d6b09c57",
+    "ra": [
+      "6 6\n",
+      "2 2\n",
+      "2 3\n",
+      "1 1\n"
+    ],
+    "probe": "6 6\nequals 21"
+  },
+  "jvc-3-3-linkedhashmap-treemap-1": {
+    "bam": "26e872605acd4d25",
+    "ra": [
+      "[a, c, b]\n",
+      "[b, a]"
+    ]
+  },
+  "jvc-3-3-linkedhashmap-treemap-2": {
+    "bam": "fe84c4486193a36f",
+    "ra": [
+      "[a, b, c] [c, b, a]\n",
+      "[b, a]"
+    ]
+  },
+  "jvc-3-3-linkedhashmap-treemap-3": {
+    "bam": "ea553b39b7c58417",
+    "ra": [
+      "5\n",
+      "NONE\n",
+      "3\n",
+      "NONE\n"
+    ]
+  },
+  "jvc-3-3-linkedhashmap-treemap-4": {
+    "bam": "47533d02a2e4e0a0",
+    "ra": [
+      "x\n[a, c]\nMISS\n",
+      "[]\nMISS\n",
+      "[a, c]\n",
+      "MISS\n[a]\n"
+    ]
+  },
+  "jvc-3-3-linkedhashmap-treemap-5": {
+    "bam": "ee857fd717b3f069",
+    "ra": [
+      "15\n15\n20\n",
+      "NONE\n30\n",
+      "7\n",
+      "NONE\nNONE\n"
+    ],
+    "probe": "10\n15\n15"
+  },
+  "jvc-3-4-concurrenthashmap-1": {
+    "bam": "e9c723b2e681991c",
+    "ra": [
+      "2 0\n",
+      "1"
+    ]
+  },
+  "jvc-3-4-concurrenthashmap-2": {
+    "bam": "ed92f2b520e307e7",
+    "ra": [
+      "false 2\n",
+      "true"
+    ]
+  },
+  "jvc-3-4-concurrenthashmap-3": {
+    "bam": "2b6bfc38381e40d4",
+    "ra": [
+      "1 old\n",
+      "new"
+    ]
+  },
+  "jvc-3-4-concurrenthashmap-4": {
+    "bam": "652f0067564b3df2",
+    "ra": [
+      "1\n1\n2\n",
+      "1\n",
+      "1\n2\n3\n",
+      "1\n1\n2\n"
+    ]
+  },
+  "jvc-3-4-concurrenthashmap-5": {
+    "bam": "1617620e2813c1a7",
+    "ra": [
+      "true false red\n",
+      "true false west\n",
+      "true false a\n",
+      "true false p\n"
+    ],
+    "probe": "true true blue"
+  },
+  "jvc-3-4-concurrenthashmap-6": {
+    "bam": "9de5b2596876c358",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-3-5-lab-1": {
+    "bam": "96cea43c57fdb28c",
+    "ra": [
+      "[a, b]\nold\n[b]\nnew\n2 0\n",
+      "one\n[a]\none\n1 1\n",
+      "v\nMISS\n0 2\n",
+      "[a, b]\nnew\n[b, a]\n",
+      "MISS\nMISS\n0 2\n"
+    ]
+  },
+  "jvc-2-1-primitive-wrapper-6": {
+    "bam": "d9052c51562487e2",
+    "ra": [
+      "2500000007\n",
+      "44\n",
+      "4294967294\n",
+      "4294967296\n"
+    ],
+    "probe": "1: invokespecial #1                  // Method java/lang/Record.\"<init>\":()V\n       6: putfield      #7                  // Field blocks:I\n      11: putfield      #13                 // Field width:I\n       8: imul\n       9: i2l\n       1: invokedynamic #16,  0             // InvokeDynamic #0:toString:(LCharge;)Ljava/lang/String;\n       6: areturn\n       1: invokedynamic #20,  0             // InvokeDynamic #0:hashCode:(LCharge;)I\n       6: ireturn\n       2: invokedynamic #24,  0             // InvokeDynamic #0:equals:(LCharge;Ljava/lang/Object;)Z\n       7: ireturn\n       4: ireturn\n       4: ireturn"
+  },
+  "jvc-2-2-string-ben-trong-6": {
+    "bam": "324da5096b447f51",
+    "ra": [
+      "[A]\n",
+      "[A🌿]\n",
+      "[é]\n",
+      "[]\n",
+      "[あ]\n"
+    ]
+  },
+  "jvc-2-3-hop-dong-doi-tuong-6": {
+    "bam": "1d79002eaafad533",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-3-1-arraylist-iterator-7": {
+    "bam": "0fbf27aa87f8c681",
+    "ra": [
+      "a\n[a, b, c]\n",
+      "a\nEMPTY\n[]\n",
+      "x\nx\n[]\n",
+      "a\nb\n[a, b]\n"
+    ]
+  },
+  "jvc-3-2-hashmap-ben-trong-7": {
+    "bam": "340d585c778e570e",
+    "ra": [
+      "HIT\nMISS\n",
+      "HIT\nHIT\n",
+      "HIT\nMISS\n",
+      "HIT\nMISS\n"
+    ]
+  },
+  "jvc-3-3-linkedhashmap-treemap-6": {
+    "bam": "99f42e52fcefd333",
+    "ra": [
+      "[a, b]\n[a, b, c]\n",
+      "[x]\n[y]\n",
+      "[]\n",
+      "[]\n[x]\n"
+    ]
+  },
+  "jvc-3-4-concurrenthashmap-7": {
+    "bam": "e3f25df864f7c132",
+    "ra": [
+      "false\n2\n",
+      "true\nMISS\n",
+      "false\nMISS\n",
+      "true\nMISS\n"
+    ]
+  },
+  "jvc-4-1-generics-chuyen-sau-1": {
+    "bam": "3668f107a48dc420",
+    "ra": [
+      "true\n",
+      "0"
+    ]
+  },
+  "jvc-4-1-generics-chuyen-sau-2": {
+    "bam": "3ceea8016974ce67",
+    "ra": [
+      "cast\n",
+      "1"
+    ]
+  },
+  "jvc-4-1-generics-chuyen-sau-3": {
+    "bam": "0b5e0a7b3a8ca30f",
+    "ra": [
+      "false\n",
+      "true\n",
+      "true\n",
+      "false\n"
+    ]
+  },
+  "jvc-4-1-generics-chuyen-sau-4": {
+    "bam": "acff7bfee20bd21e",
+    "ra": [
+      "[a, b]\n[2]\n",
+      "[]\n[1]\n",
+      "[x]\n[]\n",
+      "[]\n[2, 2]\n"
+    ]
+  },
+  "jvc-4-1-generics-chuyen-sau-5": {
+    "bam": "fe403765b70b9f49",
+    "ra": [
+      "SKIP\n",
+      "abc\n",
+      "SKIP\n",
+      "7\n"
+    ],
+    "probe": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')\n\tat Slot.get(Slot.java:3)\n\tat Main.main(Main.java:7)"
+  },
+  "jvc-4-1-generics-chuyen-sau-6": {
+    "bam": "afd61cf6ca997ea2",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-4-2-reflection-methodhandle-1": {
+    "bam": "789d438fedd5fe32",
+    "ra": [
+      "2 2\n",
+      "1"
+    ]
+  },
+  "jvc-4-2-reflection-methodhandle-2": {
+    "bam": "7ed179fa9c3062e1",
+    "ra": [
+      "int\n",
+      "java.lang.String"
+    ]
+  },
+  "jvc-4-2-reflection-methodhandle-3": {
+    "bam": "9ee46f093cb5b5e0",
+    "ra": [
+      "true\n",
+      "false\n",
+      "false\n",
+      "false\n"
+    ]
+  },
+  "jvc-4-2-reflection-methodhandle-4": {
+    "bam": "580f38453d338e6a",
+    "ra": [
+      "8\n",
+      "5\n",
+      "0\n",
+      "101\n"
+    ]
+  },
+  "jvc-4-2-reflection-methodhandle-5": {
+    "bam": "9b6f0981ad00f573",
+    "ra": [
+      "10\n",
+      "0\n",
+      "2\n",
+      "60\n"
+    ],
+    "probe": "Exception in thread \"main\" java.lang.invoke.WrongMethodTypeException: handle's method type (int)int but found (int)Integer\n\tat java.base/java.lang.invoke.Invokers.newWrongMethodTypeException(Invokers.java:522)\n\tat java.base/java.lang.invoke.Invokers.checkExactType(Invokers.java:531)\n\tat Bridge.apply(Bridge.java:4)\n\tat Main.main(Main.java:17)"
+  },
+  "jvc-4-2-reflection-methodhandle-6": {
+    "bam": "c1f1b1f570c9648d",
+    "ra": [
+      "id token\n",
+      "2\n",
+      "id token\n",
+      "2\n"
+    ]
+  },
+  "jvc-4-3-annotation-proxy-1": {
+    "bam": "428d473bf25054c9",
+    "ra": [
+      "false\n",
+      "Item"
+    ]
+  },
+  "jvc-4-3-annotation-proxy-2": {
+    "bam": "c845bb5b240a7b31",
+    "ra": [
+      "ask\n",
+      "Ping"
+    ]
+  },
+  "jvc-4-3-annotation-proxy-3": {
+    "bam": "53f356a12f2bc47b",
+    "ra": [
+      "write\n",
+      "read\n",
+      "write\n"
+    ]
+  },
+  "jvc-4-3-annotation-proxy-4": {
+    "bam": "3aec511a24959bed",
+    "ra": [
+      "2\n4\n2\n",
+      "2\n1\n",
+      "2\n4\n6\n3\n",
+      "2\n4\n6\n8\n10\n12\n14\n16\n8\n"
+    ]
+  },
+  "jvc-4-3-annotation-proxy-5": {
+    "bam": "e62b614082872c5d",
+    "ra": [
+      "BAD\n",
+      "6\n",
+      "0\n",
+      "BAD\n"
+    ],
+    "probe": "Exception in thread \"main\" java.lang.reflect.UndeclaredThrowableException\n\tat $Proxy0.twice(Unknown Source)\n\tat Main.main(Main.java:31)\nCaused by: java.lang.reflect.InvocationTargetException\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat Relay.lambda$wrap$0(Relay.java:3)\n\t... 2 more\nCaused by: java.lang.IllegalArgumentException\n\tat Main.lambda$main$0(Main.java:27)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n\t... 4 more"
+  },
+  "jvc-4-3-annotation-proxy-6": {
+    "bam": "e39a216f6db1269f",
+    "ra": [
+      "4\n1\n",
+      "4\n0\n",
+      "4\n1\n",
+      "4\n0\n"
+    ]
+  },
+  "jvc-4-4-lab-1": {
+    "bam": "897fbe240a295bdb",
+    "ra": [
+      "3\n3\n3\n{in=1, out=1}\n",
+      "0\n{}\n",
+      "1\n3\n2\n{in=2, out=1}\n",
+      "{}\n0\n{out=1}\n"
+    ]
+  },
+  "jvc-5-1-exception-chuyen-sau-1": {
+    "bam": "7c8fea48313d7ce7",
+    "ra": [
+      "work 1\n",
+      "0"
+    ]
+  },
+  "jvc-5-1-exception-chuyen-sau-2": {
+    "bam": "cf9075c284fbe545",
+    "ra": [
+      "2\n",
+      "1"
+    ]
+  },
+  "jvc-5-1-exception-chuyen-sau-3": {
+    "bam": "efca5ebbcc0bf283",
+    "ra": [
+      "input\n",
+      "input\n",
+      "input\n",
+      "input\n"
+    ]
+  },
+  "jvc-5-1-exception-chuyen-sau-4": {
+    "bam": "fbbbe4e4b058c7fe",
+    "ra": [
+      "INVALID\n",
+      "0\n",
+      "100\n",
+      "-2\n"
+    ],
+    "probe": "0"
+  },
+  "jvc-5-1-exception-chuyen-sau-5": {
+    "bam": "a94d067e9501da4d",
+    "ra": [
+      "BAD\n",
+      "5\n",
+      "0\n",
+      "BAD\n"
+    ]
+  },
+  "jvc-5-1-exception-chuyen-sau-6": {
+    "bam": "46f72474d447066e",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-5-2-io-serialization-1": {
+    "bam": "8f1c8ae64dc682dc",
+    "ra": [
+      "255 -1\n",
+      "1"
+    ]
+  },
+  "jvc-5-2-io-serialization-2": {
+    "bam": "78b271fe2d9796ed",
+    "ra": [
+      "a b\n",
+      "1"
+    ]
+  },
+  "jvc-5-2-io-serialization-3": {
+    "bam": "8e2c8a180581bfa7",
+    "ra": [
+      "mây\n",
+      "abc\n",
+      "🌿\n",
+      "a b\n"
+    ]
+  },
+  "jvc-5-2-io-serialization-4": {
+    "bam": "51bd30cad7819a90",
+    "ra": [
+      "2\n",
+      "1\n",
+      "0\n",
+      "2\n"
+    ]
+  },
+  "jvc-5-2-io-serialization-5": {
+    "bam": "ecbbd3b0b1b743d5",
+    "ra": [
+      "ab\n",
+      "new\n",
+      "xx\n",
+      "b\n"
+    ]
+  },
+  "jvc-5-2-io-serialization-6": {
+    "bam": "b7ed679ab1ac70a2",
+    "ra": [
+      "café\n",
+      "abc\n",
+      "đỏ\n",
+      "🌿\n"
+    ],
+    "probe": "cafÃ©"
+  },
+  "jvc-5-3-nio-selector-1": {
+    "bam": "d4a14ab7633518e2",
+    "ra": [
+      "0 2\n",
+      "3"
+    ]
+  },
+  "jvc-5-3-nio-selector-2": {
+    "bam": "2bcfc55f460f5c50",
+    "ra": [
+      "0 1\n",
+      "0"
+    ]
+  },
+  "jvc-5-3-nio-selector-3": {
+    "bam": "5d476b4443a94bd8",
+    "ra": [
+      "255 0\n",
+      "3 0\n",
+      "128 0\n",
+      "0 0\n"
+    ]
+  },
+  "jvc-5-3-nio-selector-4": {
+    "bam": "fe0febdd782f0414",
+    "ra": [
+      "42\n",
+      "0\n",
+      "-1\n",
+      "1234\n"
+    ],
+    "probe": "Exception in thread \"main\" java.nio.BufferUnderflowException\n\tat java.base/java.nio.Buffer.nextGetIndex(Buffer.java:721)\n\tat java.base/java.nio.HeapByteBuffer.getInt(HeapByteBuffer.java:498)\n\tat Decoder.read(Decoder.java:3)\n\tat Main.main(Main.java:8)"
+  },
+  "jvc-5-3-nio-selector-5": {
+    "bam": "28aada6aac7d4225",
+    "ra": [
+      "513 2\n",
+      "65535 2\n",
+      "32768 2\n",
+      "2 2\n"
+    ]
+  },
+  "jvc-5-3-nio-selector-6": {
+    "bam": "181482988725cc69",
+    "ra": [
+      "1 3\n",
+      "2 2\n",
+      "2 4\n",
+      "0 0\n"
+    ]
+  },
+  "jvc-5-4-lab-1": {
+    "bam": "a24c5d9eb7a534e5",
+    "ra": [
+      "[3, -2]\n2\n",
+      "[]\n1\n",
+      "[0, 1]\n0\n",
+      "[2147483647, -2147483648]\n3\n"
+    ]
+  },
+  "jvc-6-1-lambda-ben-trong-1": {
+    "bam": "c780464cd1d8a587",
+    "ra": [
+      "6 12\n",
+      "3"
+    ]
+  },
+  "jvc-6-1-lambda-ben-trong-2": {
+    "bam": "631a1af14e583054",
+    "ra": [
+      "ab\n",
+      "x"
+    ]
+  },
+  "jvc-6-1-lambda-ben-trong-3": {
+    "bam": "284edad582b73677",
+    "ra": [
+      "6\n7\n",
+      "1\n1\n",
+      "7\n12\n",
+      "5\n5\n"
+    ]
+  },
+  "jvc-6-1-lambda-ben-trong-4": {
+    "bam": "de10fed9cbae033c",
+    "ra": [
+      "[1, 5]\n",
+      "[]\n",
+      "[4]\n",
+      "[1]\n"
+    ]
+  },
+  "jvc-6-1-lambda-ben-trong-5": {
+    "bam": "6550e85b91b0925f",
+    "ra": [
+      "5\n6\n7\n",
+      "1\n",
+      "4\n5\n",
+      "5\n6\n7\n8\n9\n10\n"
+    ],
+    "probe": "8\n8\n8"
+  },
+  "jvc-6-1-lambda-ben-trong-6": {
+    "bam": "e2035fcf641d8bda",
+    "ra": [
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n",
+      "PASS\nFAIL\nFAIL\nFAIL\n"
+    ]
+  },
+  "jvc-6-2-stream-ben-trong-1": {
+    "bam": "df6ae88010359525",
+    "ra": [
+      "4 2\n",
+      "2"
+    ]
+  },
+  "jvc-6-2-stream-ben-trong-2": {
+    "bam": "4b4401cfbb19caf3",
+    "ra": [
+      "locked\n",
+      "1"
+    ]
+  },
+  "jvc-6-2-stream-ben-trong-3": {
+    "bam": "71ae513d1a93a75e",
+    "ra": [
+      "7\n",
+      "0\n",
+      "2147483649\n",
+      "4\n"
+    ]
+  },
+  "jvc-6-2-stream-ben-trong-4": {
+    "bam": "841cc589ca6935f7",
+    "ra": [
+      "[a, b]\n",
+      "[x]\n",
+      "[z, a]\n",
+      "[x]\n"
+    ]
+  },
+  "jvc-6-2-stream-ben-trong-5": {
+    "bam": "9336fcf99fee6859",
+    "ra": [
+      "4\n",
+      "-1\n",
+      "2\n",
+      "8\n"
+    ]
+  },
+  "jvc-6-2-stream-ben-trong-6": {
+    "bam": "b08acd75aab00806",
+    "ra": [
+      "3 6\n3 6\n3 6\n",
+      "3\n",
+      "0 0\n0 0\n0 0\n",
+      "2 2147483649\n2 2147483649\n2 2147483649\n"
+    ]
+  },
+  "jvc-6-3-lab-1": {
+    "bam": "b23da1b6b4cb0567",
+    "ra": [
+      "a 1 2 2\nb 2 11 7\n",
+      "EMPTY\n",
+      "a 3 3 2\n",
+      "x 1 5 5\nz 2 7 4\n"
+    ]
+  }
+}

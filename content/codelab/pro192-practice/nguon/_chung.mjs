@@ -122,7 +122,7 @@ export function deJava(s) {
   // tuỳ chọn chạy ảnh hưởng tới output ghi lại ⇒ vào khoá băm (chỉ khi có, để băm các đề cũ không đổi)
   const tuyChon = { ...(s.homNay ? { homNay: s.homNay } : {}), ...(s.captcha ? { captcha: s.captcha } : {}) };
   const khoaBam = bam({ giai, harness, caGoc, main: s.main, v: 1, ...(Object.keys(tuyChon).length ? { tuyChon } : {}) });
-  const daGhi = docCache()[s.id];
+  const daGhi = (s.ketQua ?? docCache())[s.id];
   const coKq = daGhi && daGhi.bam === khoaBam;
   if (!coKq && !process.env.PRO192_DUNG) throw new Error(`${s.id}: output mong đợi chưa có / đã cũ — chạy: node content/codelab/pro192-practice/nguon/_dung.mjs`);
   const ra = coKq ? daGhi.ra : caGoc.map(() => null);

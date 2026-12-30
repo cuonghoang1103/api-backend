@@ -1,0 +1,193 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "java-core-practice",
+  "name": "Java Core chuyên sâu · JDK 21",
+  "language": "java",
+  "color": "#b07219",
+  "docsUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+  "status": "PUBLISHED",
+  "level": "ADVANCED",
+  "description": "Luyện JVM, kiểu dữ liệu, chuỗi, hợp đồng đối tượng và Collections. Chọn đáp án trên web hoặc tải bài Java và chạy node cham.mjs với JDK 21. Mỗi bài lab có một dự án nhỏ.",
+  "modules": [
+    {
+      "slug": "jvc-0-8-bat-dau-tai-day",
+      "name": "0.8 Java, JDK và JVM",
+      "level": "ADVANCED",
+      "description": "Dấu vết của bản dựng · Một biến qua hai lời gọi · Máy chạy dịch vụ · Tùy chọn xem kiểu"
+    },
+    {
+      "slug": "jvc-0-9-bat-dau-khi-khong-co",
+      "name": "0.9 Bộ công cụ JDK",
+      "level": "ADVANCED",
+      "description": "Mã nguồn trong thư mục tạm · Thư mục đầu ra · Đường đến tệp lớp · Kiểu phép tính trong javap"
+    },
+    {
+      "slug": "jvc-0-1-doc-ma-nguon-jdk",
+      "name": "0.1 Đọc đặc tả và mã nguồn",
+      "level": "ADVANCED",
+      "description": "Giới hạn của một phép thử · Thứ tự đối số · Đối chiếu nhãn có thể thiếu · Bộ kiểm quy tắc chia"
+    },
+    {
+      "slug": "jvc-0-2-lab",
+      "name": "0.2 Lab · Kiểm chứng",
+      "level": "ADVANCED",
+      "description": "Kiểm kê tệp lớp"
+    },
+    {
+      "slug": "jvc-1-1-bytecode-javap",
+      "name": "1.1 Tệp lớp và javap",
+      "level": "ADVANCED",
+      "description": "Hai lần đổi kiểu · Chọn hàm ghi · Vị trí tham số · Lệnh gọi bị chọn sớm"
+    },
+    {
+      "slug": "jvc-1-2-classloader",
+      "name": "1.2 Nạp và khởi tạo lớp",
+      "level": "ADVANCED",
+      "description": "Mô-đun chưa dùng · Hai lần yêu cầu · Nơi định nghĩa lớp · Dò tiện ích lúc khởi động"
+    },
+    {
+      "slug": "jvc-1-3-vung-nho-doi-tuong",
+      "name": "1.3 Khung và vùng nhớ",
+      "level": "ADVANCED",
+      "description": "Chỗ giữ bản nháp · Vết của lời gọi · Số khung đang mở · Chụp vùng nhớ dùng lại"
+    },
+    {
+      "slug": "jvc-1-4-gc-chuyen-sau",
+      "name": "1.4 Thu gom rác",
+      "level": "ADVANCED",
+      "description": "Yêu cầu dọn dẹp · Hàng đợi trống · Một dòng trong nhật ký · Dọn hàng đợi tham chiếu · Dọn theo hạn mức"
+    },
+    {
+      "slug": "jvc-1-5-jit",
+      "name": "1.5 Biên dịch lúc chạy",
+      "level": "ADVANCED",
+      "description": "Hai chế độ chạy · Hàm biến mất · Giá trị dùng sau phép đo · Hằng số trong phép đo"
+    },
+    {
+      "slug": "jvc-1-6-lab",
+      "name": "1.6 Lab · JVM",
+      "level": "ADVANCED",
+      "description": "Bộ dò lớp tiện ích"
+    },
+    {
+      "slug": "jvc-2-1-primitive-wrapper",
+      "name": "2.1 Kiểu nguyên thủy và lớp bọc",
+      "level": "ADVANCED",
+      "description": "Tín hiệu đặc biệt · Số không của bộ đo · Số đo thiếu · Số dư hạn mức · Điểm chưa nhập · Dung lượng âm"
+    },
+    {
+      "slug": "jvc-2-2-string-ben-trong",
+      "name": "2.2 Bên trong String",
+      "level": "ADVANCED",
+      "description": "Ba cách đếm · Nhãn ghép · Kích thước tin nhắn · Nhãn của hàng xuất · Dấu chấm trong mẫu thư · Bản xem trước của tin nhắn"
+    },
+    {
+      "slug": "jvc-2-3-hop-dong-doi-tuong",
+      "name": "2.3 Hợp đồng đối tượng",
+      "level": "ADVANCED",
+      "description": "Bản ghi nhị phân · Cú đổi chiều · Hai bản sao con dấu · Khóa báo giá · Phiếu đã khóa · Đối chiếu định danh"
+    },
+    {
+      "slug": "jvc-2-4-lab",
+      "name": "2.4 Lab · Khóa và giá trị",
+      "level": "ADVANCED",
+      "description": "Bảng báo giá theo nguồn"
+    },
+    {
+      "slug": "jvc-3-1-arraylist-iterator",
+      "name": "3.1 Danh sách và bộ duyệt",
+      "level": "ADVANCED",
+      "description": "Cửa sổ chỉnh sửa · Lượt duyệt thứ hai · Bản sao của danh sách · Lượt quét kế tiếp · Lô gửi bị mất dòng · Bản bàn giao cuối ca · Hoàn tác lần duyệt"
+    },
+    {
+      "slug": "jvc-3-2-hashmap-ben-trong",
+      "name": "3.2 Bên trong HashMap",
+      "level": "ADVANCED",
+      "description": "Giá trị chưa có · Bản ghi sau cập nhật · Ngăn có nhiều khóa · Mục đang chờ · Chỉ mục nhãn tìm kiếm · Tìm khóa tốn quá nhiều phép so · Bộ nhớ đệm cho truy vấn"
+    },
+    {
+      "slug": "jvc-3-3-linkedhashmap-treemap",
+      "name": "3.3 Bảng có thứ tự",
+      "level": "ADVANCED",
+      "description": "Chạm vào mục cũ · Lật bảng · Mốc đến kế tiếp · Bộ nhớ đệm bản dịch · Giá có hiệu lực lúc đóng sổ · Xuất báo cáo theo khoảng"
+    },
+    {
+      "slug": "jvc-3-4-concurrenthashmap",
+      "name": "3.4 Bảng dùng chung giữa các luồng",
+      "level": "ADVANCED",
+      "description": "Kết quả tải trống · Xóa có điều kiện · Một lần tải lại · Lượt thử đầu tiên · Hai lượt nhận cùng việc · Lỗi khi tải lại · Hủy lượt giữ chỗ cũ"
+    },
+    {
+      "slug": "jvc-3-5-lab",
+      "name": "3.5 Lab · Collections",
+      "level": "ADVANCED",
+      "description": "Kho tài liệu có bộ đệm"
+    },
+    {
+      "slug": "jvc-4-1-generics-chuyen-sau",
+      "name": "4.1 Generics",
+      "level": "ADVANCED",
+      "description": "Dấu vết kiểu · Lời gọi qua kiểu thô · Kiểm kiểu lúc nhập · Danh sách hỗn hợp · Lỗi ở điểm đọc · Hợp đồng kiểu phần tử"
+    },
+    {
+      "slug": "jvc-4-2-reflection-methodhandle",
+      "name": "4.2 Reflection và MethodHandle",
+      "level": "ADVANCED",
+      "description": "Trường được kế thừa · Lớp trả về của hàm · Cột công khai · Hàm biến đổi theo cấu hình · Sai chữ ký tại điểm gọi · Cột xuất theo thứ tự"
+    },
+    {
+      "slug": "jvc-4-3-annotation-proxy",
+      "name": "4.3 Annotation và proxy",
+      "level": "ADVANCED",
+      "description": "Vòng đời của nhãn · Lời gọi qua đại diện · Tên thao tác · Đại diện đếm lời gọi · Ngoại lệ qua lớp đại diện · Ghi vết có chọn lọc"
+    },
+    {
+      "slug": "jvc-4-4-lab",
+      "name": "4.4 Lab · Ghi vết dịch vụ",
+      "level": "ADVANCED",
+      "description": "Bảng kiểm toán dịch vụ"
+    },
+    {
+      "slug": "jvc-5-1-exception-chuyen-sau",
+      "name": "5.1 Ngoại lệ",
+      "level": "ADVANCED",
+      "description": "Lỗi khi đóng · Lệnh trả về cuối · Nguyên nhân gốc · Đơn hàng biến thành số 0 · Lỗi tác vụ nền · Lỗi đóng tài nguyên"
+    },
+    {
+      "slug": "jvc-5-2-io-serialization",
+      "name": "5.2 I/O và mã hóa",
+      "level": "ADVANCED",
+      "description": "Đọc một byte · Lớp đệm và nguồn · Dòng đầu của tệp · Số dòng có dữ liệu · Thêm bản ghi cuối ngày · Dữ liệu sai bảng mã"
+    },
+    {
+      "slug": "jvc-5-3-nio-selector",
+      "name": "5.3 NIO và bộ đệm",
+      "level": "ADVANCED",
+      "description": "Trạng thái sau flip · Góc nhìn của vùng đệm · Đọc thử đầu gói · Gói mất phần đầu · Đầu gói đảo byte · Đếm khung hoàn chỉnh"
+    },
+    {
+      "slug": "jvc-5-4-lab",
+      "name": "5.4 Lab · Nhật ký nhị phân",
+      "level": "ADVANCED",
+      "description": "Nhật ký gói tin"
+    },
+    {
+      "slug": "jvc-6-1-lambda-ben-trong",
+      "name": "6.1 Lambda và tham chiếu hàm",
+      "level": "ADVANCED",
+      "description": "Giá trị được giữ · Đối tượng nhận lời gọi · Phụ phí theo đơn · Ngưỡng cảnh báo · Tác vụ đọc nhầm cấu hình · Thử hàm trì hoãn"
+    },
+    {
+      "slug": "jvc-6-2-stream-ben-trong",
+      "name": "6.2 Stream và Collector",
+      "level": "ADVANCED",
+      "description": "Đọc tới đâu · Bản danh sách sau xử lý · Tổng điểm đã duyệt · Từ vòng lặp sang stream · Từ stream về vòng lặp · Tổng hợp điểm theo lô"
+    },
+    {
+      "slug": "jvc-6-3-lab",
+      "name": "6.3 Lab · Thống kê theo nhóm",
+      "level": "ADVANCED",
+      "description": "Thống kê lượt giao hàng"
+    }
+  ]
+}

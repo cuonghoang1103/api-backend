@@ -10,11 +10,10 @@ import { ArrowDown, ArrowUp, CheckCircle2, GripVertical, XCircle } from 'lucide-
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import type { KetQuaKiem, TestsJson } from './cham/kieu';
 import { useDich } from '@/lib/useDich';
+import { pickLang } from '@/lib/utils';
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v);
-const html = (s: unknown) => ({ __html: sanitizeHtml(String(s ?? '')) });
-
 interface Props {
   tj: TestsJson;
   traLoi: Record<string, unknown>;
@@ -26,6 +25,7 @@ interface Props {
 
 function Dau({ r }: { r: KetQuaKiem | undefined }) {
   const tr = useDich();
+  const html = (s: unknown) => ({ __html: sanitizeHtml(pickLang(String(s ?? ''), tr('vi', 'en'))) });
   if (!r) return null;
   return r.dat
     ? <CheckCircle2 size={16} className="cl-tl-ic ok" aria-label={tr('Đúng', 'Correct')} />

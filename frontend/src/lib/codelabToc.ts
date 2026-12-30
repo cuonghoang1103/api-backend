@@ -34,6 +34,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'nwc204-practice': 'nwc204-computer-networking',
   'mad101-practice': 'discrete-mathematics',
   'pro192-practice': 'object-oriented-programming',
+  'java-core-practice': 'java-core-chuyen-sau',
   'csd201-practice': 'data-structures-and-algorithms',
   'python-practice': 'python',
   'linux-bash-practice': 'linux-bash',
@@ -47,6 +48,15 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'java-core-practice': {
+    get 0() { return dich('Học Java Core chuyên sâu thế nào', 'How to learn Java Core in depth'); },
+    get 1() { return dich('JVM từ bên trong', 'The JVM from the inside'); },
+    get 2() { return dich('Kiểu dữ liệu, String và tính bất biến', 'Data types, String and immutability'); },
+    get 3() { return dich('Collections từ bên trong', 'Collections from the inside'); },
+    get 4() { return dich('Generics, reflection, annotation và proxy', 'Generics, reflection, annotations and proxies'); },
+    get 5() { return dich('Exception, I/O và NIO', 'Exceptions, I/O and NIO'); },
+    get 6() { return dich('Lambda và Stream từ bên trong', 'Lambdas and streams from the inside'); },
+  },
   'web-foundations-practice': {
     get 0() { return dich('Giới thiệu, nền tảng & cài đặt', 'Introduction, foundations & setup'); },
     get 1() { return dich('Bộ công cụ: terminal, VS Code, Git, npm', 'Toolkit: terminal, VS Code, Git, npm'); },
@@ -337,6 +347,7 @@ export function soBaiTrongTen(name: string): string | null {
 
 export function tenChuong(trackSlug: string, so: number): string {
   const ten = TEN_CHUONG[trackSlug]?.[so];
+  if (trackSlug === 'java-core-practice' && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
   return ten ? dich(`Chương ${so} — ${ten}`, `Chapter ${so} — ${ten}`) : dich(`Chương ${so}`, `Chapter ${so}`);
 }
 

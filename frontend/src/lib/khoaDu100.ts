@@ -40,6 +40,7 @@
  * 30/12/2026 GỠ linux-bash (xanh): Chương 19, 21 và 22 còn 25 bài giảng chưa có video (19.1–19.7, 21.1–21.10, 22.1–22.8). Đủ video thì gắn lại xanh.
  * 30/12/2026 lên xanh sau khi giải lại đề và soát lời video: rag-vector-search, nginx, deploy-vps, prisma-orm, nextjs (đã có 5 đề Code Lab SEO cho Chương 17).
  * redis để đỏ: video 7.2 nói khoá hết hạn không huỷ giao dịch (sai), video 0.3 và 4.1 nói ngưỡng 128. Ảnh slide đã dựng lại bản v2. tailwind-css để đỏ: 31 bài Chương 5–11 chưa có slide.
+ * 30/12/2026 (chiều) TRẢ LẠI xanh ba khoá vừa đủ video: linux-bash (134/134), software-requirements (132/132), front-end-web-development-with-react (45/45).
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -54,6 +55,9 @@ export interface KhoaDu100 {
 
 export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   // ── 🟢 XONG 100% (giọng mới nhất) ──
+  'linux-bash': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '134/134 bài giảng có video giọng mới · Code Lab · quiz từng chương · đề FE/PE/PT' },
+  'software-requirements': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '132/132 bài có video giọng mới · SWR302 · Code Lab 131 bài · quiz 13 · 29 đề FE, 33 đề PE' },
+  'front-end-web-development-with-react': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '45/45 bài có video giọng mới · FER202 · Code Lab 132 bài · quiz 18 · 11 đề FE, 25 đề PE' },
   'postgresql': { mau: 'xanh', ngay: '30/11/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 80 module · quiz 17 chương · PE/FE/PT' },
   'authentication': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 77 bài · quiz 13 chương · đề FE/PE/PT' },
   'data-structures-and-algorithms': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '110/110 bài có video giọng mới · CSD201 · Code Lab 66 bài · quiz 19 · 33 đề FE, 55 đề PE' },

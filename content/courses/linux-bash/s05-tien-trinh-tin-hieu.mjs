@@ -1237,6 +1237,7 @@ cổng trống</div>
 <tr><td><code>-a</code> (Linux) / <code>-l</code></td><td>print the command line / the name next to the PID</td><td><code>pgrep -a sshd</code></td></tr>
 <tr><td><code>killall NAME</code></td><td>every process with that exact name</td><td><code>killall -HUP nginx</code></td></tr>
 <tr><td><code>lsof -ti:PORT</code></td><td>PIDs holding a port</td><td><code>lsof -ti:3000 | xargs -r kill</code></td></tr>
+<tr><td><code>ss -ltnp</code> · <code>fuser PORT/tcp</code> (Linux)</td><td>same question, a second opinion. On Ubuntu 26.04 <code>lsof</code> misses a process whose name was cut to 15 characters at an open bracket, such as <code>next-server (v…</code></td><td><code>ss -ltnp | grep :3000</code></td></tr>
 </table>
 <h3>The escalation ladder</h3>
 ${slide('lx-05', 17, 'Escalation: TERM → wait → KILL; docker stop measured')}
@@ -1481,6 +1482,7 @@ cổng trống</div>
 <tr><td><code>-a</code> (Linux) / <code>-l</code></td><td>in dòng lệnh / in tên bên cạnh PID</td><td><code>pgrep -a sshd</code></td></tr>
 <tr><td><code>killall TÊN</code></td><td>mọi tiến trình có đúng tên đó</td><td><code>killall -HUP nginx</code></td></tr>
 <tr><td><code>lsof -ti:CỔNG</code></td><td>PID đang giữ một cổng</td><td><code>lsof -ti:3000 | xargs -r kill</code></td></tr>
+<tr><td><code>ss -ltnp</code> · <code>fuser CỔNG/tcp</code> (Linux)</td><td>cùng câu hỏi, hỏi lại bằng công cụ thứ hai. Trên Ubuntu 26.04 <code>lsof</code> bỏ sót tiến trình có tên bị cắt còn 15 ký tự ngay sau dấu mở ngoặc, ví dụ <code>next-server (v…</code></td><td><code>ss -ltnp | grep :3000</code></td></tr>
 </table>
 <h3>Thang leo</h3>
 ${slide('lx-05', 17, 'Leo thang TERM → chờ → KILL; docker stop đo thật')}

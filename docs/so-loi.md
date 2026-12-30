@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Web — Khoá Linux: script deploy bài 7.5 báo thành công khi build hỏng, bài 5.3 thiếu cách tìm next-server (WEB-93)
+- **Triệu chứng:** Theo bài 7.5, `docker build` lỗi mà script vẫn đi tiếp rồi in "đã deploy". Theo bài 5.3, `lsof -ti:3000` trả rỗng trong khi Next.js đang giữ cổng.
+- **Nguyên nhân:** `s07-viet-script-production.mjs`: `set -e` tắt bên trong `$( )` nên hàm `build_and_push` luôn tới `printf` cuối. `s05-tien-trinh-tin-hieu.mjs`: `lsof` 4.99.4 trên Ubuntu 26.04 bỏ qua tiến trình có tên bị cắt ngay sau dấu mở ngoặc.
+- **Cách sửa (commit cùng mục này):** Thêm `>&2 || return 1` sau lệnh build và push, kèm đoạn giải thích; thêm dòng `ss -ltnp` và `fuser` vào bảng lệnh. Chạy thật trên Ubuntu 26.04: bản cũ thoát 0, bản mới thoát 1.
+- **Ảnh hưởng:** Hai bài đang trên web, đúng lại ở lượt lên web kế tiếp. Video 7.5 và 5.3 chưa dựng lại.
+- **Bài học:** Script trong bài phải thử cả nhánh hỏng, không chỉ nhánh chạy được.
+
 ### 30/12/2026 — Web — Bộ Code Lab React: 4 trên 44 bài VS Code có bài kiểm sai, một lời giải nói sai về Next.js (WEB-91)
 - **Triệu chứng:** Lời giải đúng vẫn bị báo trượt khi chạy trên React 19.3 thật: trần gói 200 KiB nhỏ hơn chính React; bài kiểm không đợi `act`; bài bảo vệ dữ liệu không bấm mở `<summary>`. Bài về `'use client'` bảo thiếu dòng này là build luôn hỏng.
 - **Nguyên nhân:** `content/codelab/react-practice` được soạn và chấm bằng bản giả lập, chưa chạy thư viện thật. `next build` chỉ bắt lỗi khi nhập tên hook trực tiếp; viết `React.useState` thì build qua, trang trả 500.

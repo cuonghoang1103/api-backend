@@ -1,0 +1,61 @@
+=== 125-1
+[vi]
+`first` là test đỏ duy nhất: mong `[7,8]`, nhận `[8,7]`. Hai phiếu ấy cùng hạn 4, nên `Comparator` theo `due` coi chúng bằng nhau. Sắp xếp của `Stream` giữ nguyên thứ tự ban đầu khi hoà, mà danh sách gốc viết phiếu 8 trước. Bạn đang thấy thứ tự *tình cờ*, không phải thứ tự được yêu cầu.
+
+Thêm tiêu chí thứ hai ngay sau tiêu chí đầu:
+`.sorted(Comparator.comparingInt(Loan::due).thenComparingInt(Loan::id))`
+[code]
+**Chạy tay** `after=0`: sắp được 7, 8 (hạn 4) rồi 2 (hạn 5); bỏ 0, lấy 2, ra `[7,8]`. `after=2`: bỏ hai, còn `[2]`. `after=3`: hết, `[]`, một trang rỗng hợp lệ chứ không phải lỗi 404.
+
+**Sửa nhầm khéo nhất:** đổi thứ tự trong `List.of` cho phiếu 7 lên trước. Cả ba test xanh, còn hàm sắp thì vẫn thiếu. Kiểu khác là gọi `.sorted(theo due).sorted(theo id)`: lần sắp sau đè lần trước, phiếu 2 nhảy lên đầu và `first` ra `[2,7]`.
+
+Thứ tự các bước cũng quan trọng: sắp *trước* khi `skip`, `limit`. Cắt trang rồi mới sắp là sắp trong phạm vi hai phiếu lẻ.
+
+**Lên dự án thật** việc này nằm ở cơ sở dữ liệu: `ORDER BY due, id LIMIT 2 OFFSET ?`. Bài dùng danh sách cố định trong bộ nhớ nên chưa cho thấy điểm yếu của `after` kiểu đếm dòng: có người thêm phiếu ở trang trước, trang sau sẽ lặp một dòng. Muốn tránh thì dùng con trỏ `(due, id)`.
+
+[en]
+`first` is the only red test: it expects `[7,8]` and gets `[8,7]`. Both tickets have deadline 4, so a `Comparator` on `due` calls them equal. A `Stream` sort keeps the original order on ties, and the source list happens to put 8 first. You are looking at an *accidental* order, not a requested one.
+
+Add the second criterion right after the first:
+`.sorted(Comparator.comparingInt(Loan::due).thenComparingInt(Loan::id))`
+[code]
+**Trace** `after=0`: sorted gives 7, 8 (deadline 4), then 2 (deadline 5); skip 0, take 2, `[7,8]`. `after=2`: skip two, `[2]` remains. `after=3`: nothing left, `[]`, which is a valid empty page rather than a 404.
+
+**The sneakiest wrong fix** is to reorder `List.of` so 7 comes first. All three tests go green and the sort is still incomplete. Another is `.sorted(by due).sorted(by id)`: the second sort overrides the first, ticket 2 jumps to the top, and `first` gives `[2,7]`.
+
+Step order matters as well: sort *before* `skip` and `limit`. Cut the page first and you are only sorting two leftover tickets.
+
+**In a real project** this belongs in the database: `ORDER BY due, id LIMIT 2 OFFSET ?`. The fixed in-memory list hides the weakness of counting rows with `after`: if someone inserts a ticket on an earlier page, the next page repeats a row. A `(due, id)` cursor avoids that.
+
+=== m13-1
+[vi]
+Hai test đỏ là `zero` và `tooLarge`, cả hai nhận `400 Invalid`. Mã 400 đã đúng, chỉ *thân* sai: một chữ trơn thì giao diện biết tô đỏ ô nào? Hợp đồng cần `{"code":"RANGE","field":"size"}`.
+
+`Failure` đã khai sẵn là record. Trả nó thay cho chuỗi: `ResponseEntity.badRequest().body(new Failure("RANGE", "size"))`. Spring tự chuyển record thành JSON, tên trường lấy từ tên thành phần.
+[code]
+**Chạy tay:** size 0 nhỏ hơn 1, 400 kèm JSON. Size 21 lớn hơn 20, cũng vậy. Size 20 và 1 là hai đầu hợp lệ, trả `[7,8]` và `[7]`.
+
+**Sửa nhầm:**
+- Tự ghép chuỗi JSON trong Java. Test có thể xanh, nhưng `Content-Type` dễ thành `text/plain`, và một dấu nháy trong dữ liệu là hỏng.
+- Tiện tay "dọn" điều kiện thành `size >= 20`. Test `upper` đỏ ngay: 20 là số được phép.
+- Trả 200 với thân lỗi. Giao diện sẽ đi nhánh thành công.
+
+Kiểu trả về là `ResponseEntity<?>` vì hàm có hai dạng thân: danh sách khi ổn, `Failure` khi hỏng.
+
+**Mở rộng khi làm thật:** một `@RestControllerAdvice` dựng `Failure` cho mọi endpoint, để cả API nói cùng một giọng khi lỗi. Spring có sẵn `ProblemDetail` theo chuẩn RFC 9457, thêm `code` và `field` vào đó bằng `setProperty`. Để ý một trường hợp bài chưa phủ: `size=abc` hỏng ở bước đổi kiểu, trước khi vào hàm, nên thân lỗi lúc đó vẫn chưa theo hợp đồng này.
+
+[en]
+The red tests are `zero` and `tooLarge`; both receive `400 Invalid`. The 400 is right and only the *body* is wrong: from one bare word, how would the UI know which input to highlight? The contract wants `{"code":"RANGE","field":"size"}`.
+
+`Failure` is already declared as a record. Return it instead of the string: `ResponseEntity.badRequest().body(new Failure("RANGE", "size"))`. Spring turns the record into JSON, taking field names from its components.
+[code]
+**Trace:** size 0 is below 1, 400 with JSON. Size 21 is above 20, the same. Sizes 20 and 1 are the two valid ends and return `[7,8]` and `[7]`.
+
+**Wrong fixes:**
+- Building the JSON string by hand. The tests may pass, but `Content-Type` easily ends up `text/plain`, and one quote in the data breaks it.
+- "Tidying" the condition into `size >= 20`. The `upper` test fails at once: 20 is allowed.
+- Returning 200 with an error body. The UI takes the success branch.
+
+The return type is `ResponseEntity<?>` because the method has two body shapes: a list when fine, a `Failure` when not.
+
+**Going further in a real project:** a `@RestControllerAdvice` builds `Failure` for every endpoint, so the whole API speaks with one voice when it fails. Spring also ships `ProblemDetail`, following RFC 9457; add `code` and `field` with `setProperty`. Note a case this task does not cover: `size=abc` fails during type conversion, before your method runs, so its error body does not follow this contract yet.

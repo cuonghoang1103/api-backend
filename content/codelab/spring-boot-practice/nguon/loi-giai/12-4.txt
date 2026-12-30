@@ -1,0 +1,126 @@
+=== 124-1
+[vi]
+Đọc dấu vết theo thời gian: gửi 1, gửi 2, *nhận 2*, nhận 1. Trang vẽ kết quả mỗi khi có phản hồi, nên cái nhận sau cùng thắng. Cái nhận sau cùng lại là lượt 1, từ khoá cũ. Nguyên nhân: **phản hồi cũ đến sau**.
+
+- **Sai địa chỉ**, **Thiếu trường**: đề đã nói cả hai phản hồi đều đúng.
+- **Hết hạn**: hết hạn thì không có phản hồi để vẽ, hoặc có lỗi.
+
+Đây gọi là race condition (kết quả phụ thuộc ai về đích trước). Không có gì bắt mạng trả về theo thứ tự gửi: từ khoá "m" khớp hàng nghìn dòng nên chậm, "mic" khớp vài dòng nên nhanh.
+
+Trên máy bạn, mạng quá nhanh nên lỗi trốn mất. Muốn gặp nó, vào tab Network chọn tốc độ chậm rồi gõ thật nhanh. Cách chữa ở bài kế tiếp: nhớ số của lượt mới nhất, phản hồi nào không mang số đó thì bỏ. Hoãn gọi vài trăm mili giây khi đang gõ (debounce) làm lỗi hiếm đi, nhưng không chữa tận gốc.
+
+[en]
+Read the trace in time order: send 1, send 2, *receive 2*, receive 1. The page draws every response as it arrives, so the last arrival wins. The last arrival is call 1, the old keyword. The cause is a **late old response**.
+
+- **Wrong URL** and **Missing field**: the task says both responses are correct.
+- **Expired**: an expired call would give no response to draw, or an error.
+
+This is a race condition: the outcome depends on who finishes first. Nothing forces the network to answer in sending order. The keyword "m" matches thousands of rows and is slow; "mic" matches a few and is fast.
+
+On your own machine the network is so quick that the bug hides. To meet it, choose a slow connection in the Network tab and type fast. The next exercise has the cure: remember the number of the latest call and discard any response that does not carry it. Waiting a few hundred milliseconds while the user types (debounce) makes the bug rarer without removing it.
+
+=== 124-2
+[vi]
+Mỗi lần tìm được phát một số, giống số thứ tự ở quầy. Trang nhớ số *hiện tại*. Phản hồi về, chỉ có một câu cần hỏi: "đúng số này không?". Đúng thì hiện, còn lại bỏ.
+
+Bản đầu viết `!=`, thành ra hiện đúng những thứ phải bỏ.
+[code]
+**Chạy tay** `3 2`: đang ở lượt 3, phản hồi của lượt 2 về muộn, `DROP`. `4 4`: đúng lượt, `SHOW`.
+
+**Sao không dùng** `>=`? Nghe cũng xuôi: "phản hồi mới hơn hoặc bằng thì nhận". Nhưng `1 3` là phản hồi của lượt 3 trong khi trang đang ở lượt 1. Chuyện đó đáng lẽ không xảy ra; nếu có thì bộ đếm đang bị rối, và hiện một kết quả không rõ gốc gác là chọn sai. So bằng thì vừa ngắn vừa không phải đoán.
+
+**Trong React**, `useEffect` có sẵn một dạng của cách này:
+- Khai `let conDung = true` ở đầu effect.
+- Khi dữ liệu về, chỉ `setState` nếu `conDung` còn đúng.
+- Hàm dọn dẹp trả về ở cuối đặt `conDung = false`, nên effect cũ tự hết quyền ghi.
+
+`AbortController` còn huỷ luôn yêu cầu cũ cho đỡ tốn mạng. Khi đó nhớ bỏ qua `AbortError`, vì huỷ chủ động không phải là lỗi để báo người dùng.
+
+[en]
+Each search takes a number, like a ticket at a counter. The page remembers the *current* number. When a response arrives there is one question: "is it this number?" If so show it, otherwise drop it.
+
+The starter says `!=`, so it shows exactly the ones it should drop.
+[code]
+**Trace** `3 2`: we are on call 3 and call 2 arrives late, `DROP`. `4 4`: the right call, `SHOW`.
+
+**Why not** `>=`? "Accept anything as new or newer" sounds fine. But `1 3` is a response to call 3 while the page is on call 1. That should never happen; if it does, the counter is confused, and showing a result of unknown origin is the wrong choice. Equality is shorter and needs no guessing.
+
+**In React**, `useEffect` offers a form of this:
+- Declare `let active = true` at the top of the effect.
+- When data arrives, call `setState` only if `active` is still true.
+- The cleanup function sets `active = false`, so an old effect loses its right to write.
+
+`AbortController` goes further and cancels the old request, saving bandwidth. Then ignore `AbortError`, because a cancellation you asked for is not an error to show the user.
+
+=== 124-3
+[vi]
+Mã 204 nghĩa là "xong rồi, và không có gì để đọc". Thân phản hồi rỗng. Gọi `res.json()` lên một thân rỗng thì trình đọc JSON báo lỗi, vì chuỗi rỗng không phải JSON hợp lệ. Vậy là việc trả máy đã thành công mà màn hình lại hiện đỏ. Sửa ở phía đọc: gặp 204 thì **bỏ đọc JSON**.
+
+- **Đổi sang GET**: trả máy là hành động làm thay đổi dữ liệu, không thể biến thành GET.
+- **Gửi lại**: nguy hiểm nhất. Lần đầu *đã thành công*; lần hai có thể trả thêm một phiếu khác hoặc nhận 409.
+- **Đọc hai lần**: thân vẫn rỗng, mà `fetch` cũng chỉ cho đọc thân một lần.
+
+Viết gọn: `const data = res.status === 204 ? null : await res.json();`. Kiểm `res.ok` trước đó để tách nhánh lỗi.
+
+Lỗi này hay xuất hiện khi backend đổi từ 200 sang 204 cho "đúng chuẩn REST" mà quên báo. Bên Spring, `ResponseEntity.noContent().build()` chính là 204.
+
+[en]
+Status 204 means "done, and there is nothing to read". The body is empty. Call `res.json()` on an empty body and the JSON parser throws, since an empty string is not valid JSON. So the return succeeded and the screen still turns red. Fix the reading side: on 204, **skip JSON parsing**.
+
+- **Switch to GET**: returning a device changes data, so it cannot become a GET.
+- **Resubmit** is the most dangerous. The first call *already succeeded*; a second may return another ticket or get a 409.
+- **Read twice**: the body is still empty, and `fetch` lets you read a body only once anyway.
+
+A short form is `const data = res.status === 204 ? null : await res.json();`. Check `res.ok` first to split off the error branch.
+
+This often shows up when the backend changes 200 to 204 "to be proper REST" and forgets to tell anyone. In Spring, `ResponseEntity.noContent().build()` is exactly a 204.
+
+=== 124-4
+[vi]
+23 giờ UTC cộng 7 là 30. Đồng hồ không có 30 giờ, nó quay vòng: 30 bớt 24 còn 6 giờ sáng hôm sau. Phép "quay vòng" chính là lấy dư cho 24.
+
+Bản đầu bỏ bước quay vòng, in luôn `30`.
+[code]
+**Chạy tay** `18 9`: 27, dư 3, in `3`. `8 7`: 15, chưa vượt 24 nên giữ nguyên.
+
+**Sao lại là** `floorMod` **mà không phải** `%`? Độ lệch có thể âm. Lấy 3 giờ UTC, độ lệch -5: tổng là -2. Trong Java `-2 % 24` vẫn là -2, còn `Math.floorMod(-2, 24)` cho 22, đúng 10 giờ đêm hôm trước. Bốn ca chấm ở đây đều có tổng dương, nên `%` cũng qua được. Hãy tự chạy thử `3 -5`, vì đề có hứa nhận độ lệch âm.
+
+**Chặn bằng** `Math.min(hour, 23)` thì `23 7` in 23. Con số hợp lệ nhưng sai hẳn: chặn trần khác với quay vòng.
+
+**Đi làm** đừng tự cộng trừ giờ. Múi giờ có nơi lệch 5 giờ 30, có nơi đổi giờ theo mùa. Dùng `instant.atZone(ZoneId.of("Asia/Ho_Chi_Minh"))`. Phía giao diện thì gửi chuỗi UTC về và để trình duyệt tự đổi theo máy người dùng.
+
+[en]
+23:00 UTC plus 7 is 30. A clock has no 30; it wraps: 30 less 24 leaves 6 in the morning, next day. Wrapping is the remainder modulo 24.
+
+The starter skips the wrap and prints `30`.
+[code]
+**Trace** `18 9`: 27, remainder 3, print `3`. `8 7`: 15, still under 24, unchanged.
+
+**Why** `floorMod` **and not** `%`? The offset may be negative. Take 3:00 UTC with offset -5: the sum is -2. In Java `-2 % 24` is still -2, while `Math.floorMod(-2, 24)` gives 22, which is 10 pm the evening before. All four graded inputs have positive sums, so `%` passes them too. Try `3 -5` yourself, since the task promises to accept negative offsets.
+
+**Capping with** `Math.min(hour, 23)` prints 23 for `23 7`. A valid number and plainly wrong: a ceiling is not a wrap.
+
+**On the job** do not add hours by hand. Some zones are offset by 5 hours 30, some change with the season. Use `instant.atZone(ZoneId.of("Asia/Ho_Chi_Minh"))`. For the UI, send a UTC string and let the browser convert it for each user's machine.
+
+=== 124-5
+[vi]
+Hà Nội 8 giờ sáng thì London (UTC, không tính giờ mùa hè) mấy giờ? Họ đi sau 7 tiếng, nên mới 1 giờ. Vậy cùng khoảnh khắc đó viết ở UTC là `2030-05-01T01:00:00Z`. Chữ `Z` ở cuối nghĩa là "giờ này đã là UTC".
+
+- `T08:00:00Z`: giữ số 8 rồi dán chữ Z. Lỗi phổ biến nhất, và người nhận ở Việt Nam sẽ thấy 15 giờ.
+- `T15:00:00Z`: cộng thay vì trừ.
+- `T08:00:00` không đuôi: đúng thứ đang gây chuyện trong đề. Máy ở mỗi nơi tự hiểu theo giờ của mình.
+
+Kiểm nhanh kết quả: đổi ngược lại. 01:00Z cộng 7 phải ra 08:00. Ra số khác là đã nhầm dấu.
+
+Trong Java: dùng `Instant` cho "một khoảnh khắc", và `LocalDateTime` chỉ khi bạn thật sự muốn nói "8 giờ, ở đâu cũng được". Hạn trả máy là một khoảnh khắc. Viết `2030-05-01T08:00:00+07:00` cũng đúng, vì nó mang theo độ lệch, và vẫn là cùng thời điểm.
+
+[en]
+When it is 8 am in Hanoi, what time is it in UTC? UTC is 7 hours behind, so 1 am. The same moment written in UTC is `2030-05-01T01:00:00Z`. The final `Z` means "this time is already UTC".
+
+- `T08:00:00Z` keeps the 8 and glues on a Z. It is the commonest mistake, and someone in Vietnam will see 15:00.
+- `T15:00:00Z` adds instead of subtracting.
+- `T08:00:00` with no suffix is what causes the trouble in the story: each machine reads it in its own local time.
+
+A quick check is to convert back: 01:00Z plus 7 must be 08:00. Any other number means you flipped the sign.
+
+In Java, use `Instant` for "one moment", and `LocalDateTime` only when you truly mean "8 o'clock, wherever you are". A return deadline is a moment. `2030-05-01T08:00:00+07:00` is correct too, because it carries its offset and names the same instant.

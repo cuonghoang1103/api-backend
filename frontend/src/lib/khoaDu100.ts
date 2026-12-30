@@ -64,7 +64,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'authentication': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 77 bài · quiz 13 chương · đề FE/PE/PT' },
   'data-structures-and-algorithms': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '110/110 bài có video giọng mới · CSD201 · Code Lab 66 bài · quiz 19 · 33 đề FE, 55 đề PE' },
   'dsa-interview': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '54/54 bài có video giọng mới · Code Lab 196 đề · quiz 12 chương · đề FE/PE/PT' },
-  'git': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '102/102 bài có video giọng mới · Code Lab 160 đề · quiz 18 chương · đề FE/PE/PT' },
+  'git': { mau: 'xanh', ngay: '30/12/2026', ghiChu: '102/102 bài có video giọng mới · Code Lab 400 đề theo bài + 160 đề Git chung · quiz 18 chương · đề FE/PE/PT' },
   'networking-for-developers': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '80/80 bài có video giọng mới · Code Lab ở cả 15 chương · quiz 15 chương · đề FE/PE/PT' },
   'nodejs': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '96/96 bài có video giọng mới · Code Lab 114 bài · quiz 18 chương · đề FE/PE/PT' },
   'server-side-development-nodejs-express-mongodb': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '38/38 bài có video giọng mới · SDN302 · Code Lab 35 bài · quiz 8 chương · 7 đề FE, 25 đề PE' },

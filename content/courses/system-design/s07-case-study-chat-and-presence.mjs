@@ -3,6 +3,12 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-system-design/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T23:05. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import G07_1 from './giang/sysd-07-1.mjs';
+import G07_2 from './giang/sysd-07-2.mjs';
+import G07_3 from './giang/sysd-07-3.mjs';
+import G07_4 from './giang/sysd-07-4.mjs';
+import G07_5 from './giang/sysd-07-5.mjs';
+
 export default {
   title: "Chapter 7 — Case study: chat and presence|||Chương 7 — Case study: chat và trạng thái online",
   description: "Nếu đã học api-design Ch11.3: chat ở mức sơ đồ — ở đây là thứ tự tin nhắn, đồng bộ nhiều thiết bị, lưu trữ nhiều năm.",
@@ -14,6 +20,7 @@ export default {
       isFreePreview: true,
       description: "Thiết kế tầng gateway WebSocket ở quy mô hàng triệu kết nối đồng thời: ước lượng RAM/FD/chi phí, bảng phiên định tuyến Session Registry, so sánh Pub/Sub toàn cụm với kênh đích danh và Redis 7+ Sharded Pub/Sub chạy thật, và deploy cuốn chiếu không gây bão tái kết nối.",
       content: `
+${G07_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.1 · Case study: chat and presence</span>
 <h2>Scaling WebSocket gateways to millions of connections: stateful routing, inter-gateway pub/sub, and zero-downtime draining</h2>
@@ -1009,6 +1016,7 @@ node chay/sysd-7-1-ket-noi/03-deploy-khong-cat-ket-noi.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế tầng thứ tự tin nhắn, chống trùng lặp và đồng bộ nhiều thiết bị cho hệ thống chat: cấp seq nguyên tử theo cuộc trò chuyện, idempotency key theo phạm vi kèm kiểm băm nội dung, máy trạng thái biên nhận 4 bước bằng con trỏ watermark đơn điệu, phát hiện lỗ hổng, event_seq cho sửa/xoá bia mộ và Snapshot Fallback khi offline dài ngày.",
       content: `
+${G07_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.2 · Case study: chat and presence</span>
 <h2>Message ordering, delivery receipts, and multi-device sync: per-conversation sequences, scoped idempotency, monotonic watermarks, and offline recovery</h2>
@@ -2137,6 +2145,7 @@ node chay/sysd-7-2-thu-tu/03-dong-bo-da-thiet-bi-va-offline.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế kho lưu trữ hàng tỉ tin nhắn chat: phân mảnh theo (channel_id, bucket), bài học tiến hoá MongoDB → Cassandra → ScyllaDB của Discord và phân tầng nóng–lạnh sang Cloudflare R2.",
       content: `
+${G07_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.3 · Case study: chat and presence</span>
 <h2>Storing billions of messages: conversation-bucket sharding, Discord&apos;s MongoDB → Cassandra → ScyllaDB evolution, and tiered cold archival</h2>
@@ -3352,6 +3361,7 @@ node chay/sysd-7-3-luu-tru/03-luu-tru-nong-lanh-va-tai-tao.mjs</code></pre>
       isFreePreview: true,
       description: "Thiết kế tầng presence (Heartbeat + TTL đa thiết bị, Lazy Viewport), chỉ báo đang gõ tự hết hạn, fan-out nhóm lớn gom lô theo gateway, giới hạn thành viên và mã hoá đầu-cuối (E2EE) nhập môn.",
       content: `
+${G07_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.4 · Case study: chat and presence</span>
 <h2>Presence, typing indicators, large-group fan-out, member caps, and introductory end-to-end encryption</h2>
@@ -4499,6 +4509,7 @@ node chay/sysd-7-4-presence-nhom/03-e2ee-x25519-va-sender-keys.mjs</code></pre>
       isFreePreview: true,
       description: "Tổng hợp trọn vẹn Chương 7 qua bài lab kiểm toán hệ chat thời gian thực GuildTalk chạy thật trên Redis 8.2.2, TCP WebSocket RFC 6455, node:sqlite và node:crypto (Session Registry, Sharded Pub/Sub, Graceful Drain + Jitter, seq nguyên tử + Scoped Idempotency, Watermark, Holdback/Tombstone/Snapshot, phân mảnh bucket + Coalescing + Nóng–Lạnh R2 + GDPR, HEXPIRE, Typing Gate, Manifold Batching và E2EE Sender Keys) cùng Mốc dự án 7.",
       content: `
+${G07_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.5 · Real-Time Chat &amp; Presence Lab + Project Milestone 7</span>
 <h2>Audit and rescue a 1.8M-connection chat platform across four live verification gates</h2>

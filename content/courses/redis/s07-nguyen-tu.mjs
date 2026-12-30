@@ -633,7 +633,7 @@ LUA:   wall 4.1s · 12195 ops/s</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/commands/watch/" target="_blank" rel="noopener">
   <span class="lc-ico">👁️</span>
-  <span class="lc-body"><span class="lc-title">WATCH</span><span class="lc-sub">Tài liệu tra cứu của lệnh, gồm cả luật chính xác về cái gì làm mất hiệu lực một phép canh và ghi chú về việc khoá hết hạn không huỷ giao dịch kể từ bản 6.0.9.</span></span>
+  <span class="lc-body"><span class="lc-title">WATCH</span><span class="lc-sub">Tài liệu tra cứu của lệnh, gồm cả luật chính xác về cái gì làm mất hiệu lực một phép canh và thay đổi về khoá hết hạn ở bản 6.0.9.</span></span>
 </a>
 <a class="link-card" href="https://redis.io/docs/latest/develop/using-commands/transactions/#optimistic-locking-using-check-and-set" target="_blank" rel="noopener">
   <span class="lc-ico">🔁</span>

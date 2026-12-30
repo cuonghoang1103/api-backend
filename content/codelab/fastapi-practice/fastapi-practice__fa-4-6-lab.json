@@ -1,0 +1,368 @@
+{
+  "trackSlug": "fastapi-practice",
+  "moduleSlug": "fa-4-6-lab",
+  "lesson": {
+    "course": "fastapi",
+    "slug": "fa-4-6-lab"
+  },
+  "exercises": [
+    {
+      "title": "Tool stock",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 100,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Hau hands over a tool store to a repair crew. Staff need to list tools, register new types and take one item at a time. If two people claim the last drill, one will arrive empty-handed.</p><h4>What you have</h4><p><code>tools</code> holds <code>id</code>, unique <code>name</code> and nonnegative <code>qty</code>. There are two Saw items and one Drill. The data, <code>Session</code> and <code>engine</code> are ready.</p><h4>Requirements</h4><ul><li>Write <code>GET /tools</code> to return 200 with names in ascending ID order.</li><li>Use <code>POST /tools/{name}</code> to add a type with quantity 1. Return 200 with <code>{\"name\": \"File\"}</code> for File or 409 with <code>{\"detail\": \"duplicate\"}</code> on a duplicate.</li><li>Use <code>POST /take/{name}</code> to subtract one available item and return 200 with the remaining count such as <code>{\"left\": 1}</code>.</li><li>Return 409 with <code>{\"detail\": \"empty\"}</code> for missing or empty stock. Read the balance in the same transaction as the update.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /tools</code></td><td><code>200 · [\"Saw\",\"Drill\"]</code></td></tr><tr><td><code>POST /tools/File</code><br><code>GET /tools</code></td><td><code>200 · [\"Saw\",\"Drill\",\"File\"]</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /tools</code> for <code>200 [\"Saw\",\"Drill\"]</code>.</p>",
+      "problemHtmlVi": "<p>Hậu bàn giao kho cho đội sửa nhà. Người nhận ca cần xem danh sách, thêm loại dụng cụ mới và lấy từng món. Nếu hai người cùng lấy chiếc khoan cuối, một người sẽ đến công trường tay không.</p><h4>Đã có sẵn</h4><p><code>tools</code> lưu mã <code>id</code>, tên duy nhất <code>name</code> và số lượng <code>qty</code> không âm. Có hai cưa Saw và một khoan Drill. Mã đã nạp dữ liệu và cung cấp <code>Session</code> cùng <code>engine</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /tools</code> để trả 200 với danh sách tên theo mã tăng dần.</li><li>Viết <code>POST /tools/{name}</code> để thêm loại mới với số lượng 1. Trả 200 với <code>{\"name\": \"File\"}</code> khi thêm File, hoặc 409 với <code>{\"detail\": \"duplicate\"}</code> nếu trùng.</li><li>Viết <code>POST /take/{name}</code> để trừ một món nếu còn và trả 200 với số còn lại như <code>{\"left\": 1}</code>.</li><li>Nếu tên không có hoặc đã hết, trả 409 với <code>{\"detail\": \"empty\"}</code>. Đọc số còn lại trong cùng giao dịch với lần trừ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /tools</code></td><td><code>200 · [\"Saw\",\"Drill\"]</code></td></tr><tr><td><code>POST /tools/File</code><br><code>GET /tools</code></td><td><code>200 · [\"Saw\",\"Drill\",\"File\"]</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /tools</code> để thấy <code>200 [\"Saw\",\"Drill\"]</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "GET /tools",
+          "output": "[200, ['Saw', 'Drill']]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "What does the table protect during registration and pickup?|||Bảng đã bảo vệ điều gì khi nhập tên và khi lấy hàng?",
+        "Check the changed row count before reading the balance.|||Hãy kiểm số dòng sửa trước khi đọc số còn lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.exc import IntegrityError\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# Share one in-memory database across requests.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(\n        text(\"\"\"CREATE TABLE tools(id INTEGER PRIMARY KEY,\n    name TEXT UNIQUE,\n    qty INTEGER CHECK(qty>=0))\"\"\")\n    )\n    connection.execute(\n        text(\"\"\"INSERT INTO tools VALUES\n    (1, 'Saw', 2),\n    (2, 'Drill', 1)\"\"\")\n    )\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.exc import IntegrityError\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# Share one in-memory database across requests.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(\n        text(\"\"\"CREATE TABLE tools(id INTEGER PRIMARY KEY,\n    name TEXT UNIQUE,\n    qty INTEGER CHECK(qty>=0))\"\"\")\n    )\n    connection.execute(\n        text(\"\"\"INSERT INTO tools VALUES\n    (1, 'Saw', 2),\n    (2, 'Drill', 1)\"\"\")\n    )\n\n\n@app.get(\"/tools\")\ndef tools():\n    with Session(engine) as session:\n        return list(session.scalars(text(\"SELECT name FROM tools ORDER BY id\")))\n\n\n@app.post(\"/tools/{name}\")\ndef add(name: str):\n    try:\n        with engine.begin() as connection:\n            connection.execute(\n                text(\"INSERT INTO tools(name,qty) VALUES (:name,1)\"), {\"name\": name}\n            )\n    except IntegrityError as exc:\n        raise HTTPException(409, \"duplicate\") from exc\n    return {\"name\": name}\n\n\n@app.post(\"/take/{name}\")\ndef take(name: str):\n    with engine.begin() as connection:\n        result = connection.execute(\n            text(\"UPDATE tools SET qty=qty-1 WHERE name=:name AND qty>0\"),\n            {\"name\": name},\n        )\n        if not result.rowcount:\n            raise HTTPException(409, \"empty\")\n        return {\n            \"left\": connection.scalar(\n                text(\"SELECT qty FROM tools WHERE name=:name\"), {\"name\": name}\n            )\n        }\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The list reads names by ID and the table assigns new IDs. Taking Saw updates only a positive <code>qty</code>. The handler reads 1 on the same connection, finishes the transaction and returns it.</p>\n<p>Reading first seems convenient because the desk needs a balance. Two people can see one drill, leading to two confirmations or a constraint error for the second person.</p>\n<p>Two branches may both stock Saw. Use a unique pair of branch and name, and match both when taking stock.</p>",
+      "solutionExplanationHtmlVi": "<p>Danh sách lấy tên theo mã, còn lệnh thêm để bảng tự cấp mã mới. Khi lấy Saw, câu ghi chỉ khớp nếu <code>qty</code> dương. Hàm đọc lại số 1 trên cùng kết nối rồi kết thúc giao dịch và trả số đó.</p>\n<p>Đọc số lượng trước khi trừ có vẻ tiện vì máy đã cần biết số còn lại. Nếu hai người đều thấy một khoan, quầy có thể xác nhận cả hai hoặc báo lỗi ràng buộc cho người sau.</p>\n<p>Trong kho nhiều chi nhánh, hai nơi có thể cùng có Saw. Nhóm cần ràng buộc duy nhất theo cả chi nhánh lẫn tên và dùng cả hai khi trừ kho.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi",
+          "sqlalchemy"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\nfrom starlette.websockets import WebSocketDisconnect\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            if leave_after:\n                scope[\"asgi\"][\"spec_version\"] = \"2.3\"\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n\n# WebSocket\nclass _Socket:\n    def __init__(self, client, url, headers, subprotocols):\n        self.app = client.app\n        address = client._http._merge_url(url)\n        request = client._http.build_request(\"GET\", address, headers=headers)\n        self.scope = {\n            \"type\": \"websocket\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.5\"},\n            \"http_version\": \"1.1\", \"scheme\": \"wss\" if address.scheme in (\"https\", \"wss\") else \"ws\",\n            \"path\": address.path, \"raw_path\": address.raw_path.split(b\"?\")[0],\n            \"query_string\": address.query, \"root_path\": \"\", \"headers\": [(k.lower(), v) for k, v in request.headers.raw],\n            \"client\": (\"testclient\", 50000), \"server\": (address.host, address.port or 80),\n            \"subprotocols\": list(subprotocols or []), \"state\": {},\n        }\n        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()\n        self.closed = False\n    async def _serve(self):\n        try:\n            await self.app(self.scope, self.inbox.get, self.outbox.put)\n        except Exception as error:\n            self.outbox.put_nowait(error)\n        finally:\n            self.outbox.put_nowait({\"type\": \"websocket.close\", \"code\": 1006})\n    def __enter__(self):\n        self.inbox.put_nowait({\"type\": \"websocket.connect\"})\n        self.task = _loop.create_task(self._serve())\n        try:\n            answer = self._receive()\n            self.accepted_subprotocol = answer.get(\"subprotocol\")\n            return self\n        except BaseException:\n            self.__exit__()\n            raise\n\n    def _receive(self):\n        msg = run(self.outbox.get())\n        if isinstance(msg, Exception):\n            raise msg\n        if msg[\"type\"] == \"websocket.close\":\n            raise WebSocketDisconnect(msg.get(\"code\", 1000), msg.get(\"reason\", \"\"))\n        return msg\n\n    def send_text(self, data):\n        self.inbox.put_nowait({\"type\": \"websocket.receive\", \"text\": data})\n\n    def send_json(self, data):\n        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")))\n\n    def receive_text(self):\n        return self._receive()[\"text\"]\n\n    def receive_json(self):\n        return _json.loads(self.receive_text())\n\n    def close(self, code=1000, reason=None):\n        if not self.closed:\n            self.closed = True\n            self.inbox.put_nowait({\"type\": \"websocket.disconnect\", \"code\": code, \"reason\": reason or \"\"})\n\n    def __exit__(self, *_):\n        self.close()\n        run(self.task)\n\ndef _connect(self, url, subprotocols=None, **options):\n    return _Socket(self, url, options.get(\"headers\"), subprotocols)\n\n\nTestClient.websocket_connect = _connect\n",
+          "probe.py": "def reply(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    if \"json\" in r.headers.get(\"content-type\",\"\"):\n        return [r.status_code, r.json()]\n    return [r.status_code, r.text]\n",
+          "try_api.py": "from fastapi.testclient import TestClient\nfrom main import app\n\n# Run with python try_api.py.\nwith TestClient(app, raise_server_exceptions=False) as client:\n    response = client.get(\"/tools\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /tools",
+              "vi": "GET /tools"
+            },
+            "goi": "reply(client.get(\"/tools\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, ['Saw', 'Drill']]",
+            "nhom": "f0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/tools/File\")\nGET /tools",
+              "vi": "client.post(\"/tools/File\")\nGET /tools"
+            },
+            "goi": "reply(client.get(\"/tools\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/tools/File\")",
+            "mongDoi": "[200, ['Saw', 'Drill', 'File']]",
+            "nhom": "f0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /tools/File",
+              "vi": "POST /tools/File"
+            },
+            "goi": "reply(client.post(\"/tools/File\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'name': 'File'}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /take/Saw",
+              "vi": "POST /take/Saw"
+            },
+            "goi": "reply(client.post(\"/take/Saw\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'left': 1}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /take/Drill",
+              "vi": "POST /take/Drill"
+            },
+            "goi": "reply(client.post(\"/take/Drill\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'left': 0}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /tools/Saw",
+              "vi": "POST /tools/Saw"
+            },
+            "goi": "reply(client.post(\"/tools/Saw\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[409, {'detail': 'duplicate'}]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/take/Drill\")\nPOST /take/Drill",
+              "vi": "client.post(\"/take/Drill\")\nPOST /take/Drill"
+            },
+            "goi": "reply(client.post(\"/take/Drill\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/take/Drill\")",
+            "mongDoi": "[409, {'detail': 'empty'}]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /take/Key",
+              "vi": "POST /take/Key"
+            },
+            "goi": "reply(client.post(\"/take/Key\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[409, {'detail': 'empty'}]",
+            "nhom": "f2"
+          }
+        ],
+        "thangDiem": [
+          {
+            "ma": "f0",
+            "ten": "Read / Đọc",
+            "diem": 30
+          },
+          {
+            "ma": "f1",
+            "ten": "Write / Ghi",
+            "diem": 35
+          },
+          {
+            "ma": "f2",
+            "ten": "Failures / Lỗi",
+            "diem": 35
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "You return zero for a failed update because stock is empty. Zero signals success only when taking the last item.|||Bạn trả <code>left</code> bằng 0 khi không sửa được dòng nào vì kho đã hết. Số 0 chỉ báo thành công khi vừa lấy món cuối."
+        },
+        {
+          "loi": "You add stock for a duplicate name to replenish it. Registration must return 409.|||Bạn cộng thêm một món khi trùng tên vì muốn bổ sung kho. Đường thêm loại mới phải báo 409."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Ticket transfer",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 100,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Yen handles ticket transfers. Two clerks can open one ticket and enter different names. Recording a rejected transfer could lead her to settle a dispute with the wrong person.</p><h4>What you have</h4><p><code>tickets</code> has <code>id</code>, <code>version</code> and <code>owner</code>. Ticket 1 belongs to A and ticket 2 to B, both at version 1. The empty <code>history</code> table stores only new owners.</p><h4>Requirements</h4><ul><li>Write <code>GET /ticket/{ticket_id}</code> for an integer ID. Return 200 with <code>{\"owner\": \"A\", \"version\": 1}</code> for ticket 1 initially or 404 with <code>{\"detail\": \"missing\"}</code> if absent.</li><li>Write <code>POST /ticket/{ticket_id}</code> with query fields <code>owner</code> as text and <code>version</code> as an integer. Change the owner only when both ID and version match.</li><li>Increase the version by one and record the new owner in <code>history</code> in the same transaction. Return 200 with the new version such as <code>{\"version\": 2}</code>.</li><li>Return 409 with <code>{\"detail\": \"stale\"}</code> without logging if nothing changes.</li><li>Write <code>GET /history</code> to return 200 with names in insertion order, initially <code>[]</code>.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /ticket/1</code></td><td><code>200 · {\"owner\":\"A\",\"version\":1}</code></td></tr><tr><td><code>GET /history</code></td><td><code>200 · []</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /ticket/1</code> for <code>200 {\"owner\":\"A\",\"version\":1}</code>.</p>",
+      "problemHtmlVi": "<p>Yến nhận yêu cầu chuyển vé cho người khác tại quầy. Hai nhân viên có thể cùng mở một vé rồi nhập hai tên mới. Nếu sổ lịch sử ghi cả lần chuyển bị từ chối, Yến sẽ giải quyết khiếu nại sai người.</p><h4>Đã có sẵn</h4><p><code>tickets</code> có mã <code>id</code>, phiên bản <code>version</code> và người giữ <code>owner</code>. Vé 1 của A và vé 2 của B đều ở bản 1. Bảng <code>history</code> ban đầu trống và chỉ lưu tên người nhận mới.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /ticket/{ticket_id}</code> với mã nguyên. Trả 200 với <code>{\"owner\": \"A\", \"version\": 1}</code> cho vé 1 ban đầu hoặc 404 với <code>{\"detail\": \"missing\"}</code> khi thiếu.</li><li>Viết <code>POST /ticket/{ticket_id}</code> nhận query <code>owner</code> kiểu chuỗi và <code>version</code> kiểu số nguyên. Chỉ đổi người giữ khi mã và phiên bản cùng khớp.</li><li>Tăng phiên bản một đơn vị và ghi tên mới vào <code>history</code> trong cùng giao dịch. Trả 200 với phiên bản mới như <code>{\"version\": 2}</code>.</li><li>Khi không sửa được vé, trả 409 với <code>{\"detail\": \"stale\"}</code> và không ghi lịch sử.</li><li>Viết <code>GET /history</code> để trả 200 với danh sách tên theo thứ tự ghi, ban đầu là <code>[]</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /ticket/1</code></td><td><code>200 · {\"owner\":\"A\",\"version\":1}</code></td></tr><tr><td><code>GET /history</code></td><td><code>200 · []</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /ticket/1</code> để thấy <code>200 {\"owner\":\"A\",\"version\":1}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "GET /ticket/1",
+          "output": "[200, {'owner': 'A', 'version': 1}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "When does the desk know the transfer worked?|||Lúc nào quầy biết mình đã chuyển được vé?",
+        "Insert the history after checking the affected rows and before the transaction ends.|||Hãy đặt lệnh ghi lịch sử sau phép kiểm số dòng nhưng trước khi giao dịch kết thúc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# Share one in-memory database across requests.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(\n        text(\"\"\"CREATE TABLE tickets(id INTEGER PRIMARY KEY,\n    version INTEGER,\n    owner TEXT)\"\"\")\n    )\n    connection.execute(\n        text(\"\"\"INSERT INTO tickets VALUES\n    (1, 1, 'A'),\n    (2, 1, 'B')\"\"\")\n    )\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE history(name TEXT)\"))\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\nfrom sqlalchemy import create_engine, text\nfrom sqlalchemy.orm import Session\nfrom sqlalchemy.pool import StaticPool\n\napp = FastAPI()\n# Share one in-memory database across requests.\nengine = create_engine(\n    \"sqlite://\", poolclass=StaticPool, connect_args={\"check_same_thread\": False}\n)\nwith engine.begin() as connection:\n    connection.execute(\n        text(\"\"\"CREATE TABLE tickets(id INTEGER PRIMARY KEY,\n    version INTEGER,\n    owner TEXT)\"\"\")\n    )\n    connection.execute(\n        text(\"\"\"INSERT INTO tickets VALUES\n    (1, 1, 'A'),\n    (2, 1, 'B')\"\"\")\n    )\nwith engine.begin() as connection:\n    connection.execute(text(\"CREATE TABLE history(name TEXT)\"))\n\n\n@app.get(\"/ticket/{ticket_id}\")\ndef ticket(ticket_id: int):\n    with Session(engine) as session:\n        row = (\n            session.execute(\n                text(\"SELECT owner,version FROM tickets WHERE id=:ticket_id\"),\n                {\"ticket_id\": ticket_id},\n            )\n            .mappings()\n            .first()\n        )\n    if row is None:\n        raise HTTPException(404, \"missing\")\n    return row\n\n\n@app.post(\"/ticket/{ticket_id}\")\ndef transfer(ticket_id: int, owner: str, version: int):\n    with engine.begin() as connection:\n        result = connection.execute(\n            text(\n                \"UPDATE tickets SET owner=:owner,version=version+1 \"\n                \"WHERE id=:ticket_id AND version=:version\"\n            ),\n            {\"ticket_id\": ticket_id, \"version\": version, \"owner\": owner},\n        )\n        if not result.rowcount:\n            raise HTTPException(409, \"stale\")\n        connection.execute(text(\"INSERT INTO history VALUES (:name)\"), {\"name\": owner})\n    return {\"version\": version + 1}\n\n\n@app.get(\"/history\")\ndef history():\n    with Session(engine) as session:\n        return list(session.scalars(text(\"SELECT name FROM history ORDER BY rowid\")))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Transferring ticket 1 to C matches version 1, changes the owner and advances to 2. The handler adds C to history and commits both changes. A transfer to D with version 1 stops at 409 before logging.</p>\n<p>Logging first seems useful for tracking every request. A separate insert before checking the version would show D in the transfer record while C still owns the ticket.</p>\n<p>SQLite provides <code>rowid</code> for insertion order here. In PostgreSQL the team can add an event ID and order by it explicitly.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt chuyển vé 1 cho C khớp bản 1 nên câu ghi đổi tên và tăng phiên bản lên 2. Hàm thêm C vào lịch sử rồi xác nhận cả hai thay đổi. Lượt chuyển cho D vẫn dùng bản 1 nên dừng ở 409 trước khi ghi lịch sử.</p>\n<p>Ghi lịch sử trước có vẻ giúp giữ dấu vết mọi yêu cầu. Nếu ghi riêng rồi mới kiểm phiên bản, Yến sẽ thấy D trong sổ chuyển vé dù C vẫn giữ vé.</p>\n<p>SQLite cho phép đọc thứ tự chèn ở đây bằng <code>rowid</code>. Với PostgreSQL, nhóm có thể thêm mã sự kiện riêng và sắp theo mã đó để có thứ tự rõ ràng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi",
+          "sqlalchemy"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\nfrom starlette.websockets import WebSocketDisconnect\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            if leave_after:\n                scope[\"asgi\"][\"spec_version\"] = \"2.3\"\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n\n# WebSocket\nclass _Socket:\n    def __init__(self, client, url, headers, subprotocols):\n        self.app = client.app\n        address = client._http._merge_url(url)\n        request = client._http.build_request(\"GET\", address, headers=headers)\n        self.scope = {\n            \"type\": \"websocket\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.5\"},\n            \"http_version\": \"1.1\", \"scheme\": \"wss\" if address.scheme in (\"https\", \"wss\") else \"ws\",\n            \"path\": address.path, \"raw_path\": address.raw_path.split(b\"?\")[0],\n            \"query_string\": address.query, \"root_path\": \"\", \"headers\": [(k.lower(), v) for k, v in request.headers.raw],\n            \"client\": (\"testclient\", 50000), \"server\": (address.host, address.port or 80),\n            \"subprotocols\": list(subprotocols or []), \"state\": {},\n        }\n        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()\n        self.closed = False\n    async def _serve(self):\n        try:\n            await self.app(self.scope, self.inbox.get, self.outbox.put)\n        except Exception as error:\n            self.outbox.put_nowait(error)\n        finally:\n            self.outbox.put_nowait({\"type\": \"websocket.close\", \"code\": 1006})\n    def __enter__(self):\n        self.inbox.put_nowait({\"type\": \"websocket.connect\"})\n        self.task = _loop.create_task(self._serve())\n        try:\n            answer = self._receive()\n            self.accepted_subprotocol = answer.get(\"subprotocol\")\n            return self\n        except BaseException:\n            self.__exit__()\n            raise\n\n    def _receive(self):\n        msg = run(self.outbox.get())\n        if isinstance(msg, Exception):\n            raise msg\n        if msg[\"type\"] == \"websocket.close\":\n            raise WebSocketDisconnect(msg.get(\"code\", 1000), msg.get(\"reason\", \"\"))\n        return msg\n\n    def send_text(self, data):\n        self.inbox.put_nowait({\"type\": \"websocket.receive\", \"text\": data})\n\n    def send_json(self, data):\n        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")))\n\n    def receive_text(self):\n        return self._receive()[\"text\"]\n\n    def receive_json(self):\n        return _json.loads(self.receive_text())\n\n    def close(self, code=1000, reason=None):\n        if not self.closed:\n            self.closed = True\n            self.inbox.put_nowait({\"type\": \"websocket.disconnect\", \"code\": code, \"reason\": reason or \"\"})\n\n    def __exit__(self, *_):\n        self.close()\n        run(self.task)\n\ndef _connect(self, url, subprotocols=None, **options):\n    return _Socket(self, url, options.get(\"headers\"), subprotocols)\n\n\nTestClient.websocket_connect = _connect\n",
+          "probe.py": "def reply(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    if \"json\" in r.headers.get(\"content-type\",\"\"):\n        return [r.status_code, r.json()]\n    return [r.status_code, r.text]\n",
+          "try_api.py": "from fastapi.testclient import TestClient\nfrom main import app\n\n# Run with python try_api.py.\nwith TestClient(app, raise_server_exceptions=False) as client:\n    response = client.get(\"/ticket/1\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /ticket/1",
+              "vi": "GET /ticket/1"
+            },
+            "goi": "reply(client.get(\"/ticket/1\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'owner': 'A', 'version': 1}]",
+            "nhom": "f0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /history",
+              "vi": "GET /history"
+            },
+            "goi": "reply(client.get(\"/history\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, []]",
+            "nhom": "f0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /ticket/1?owner=C&version=1",
+              "vi": "POST /ticket/1?owner=C&version=1"
+            },
+            "goi": "reply(client.post(\"/ticket/1?owner=C&version=1\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'version': 2}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/ticket/1?owner=C&version=1\")\nGET /ticket/1",
+              "vi": "client.post(\"/ticket/1?owner=C&version=1\")\nGET /ticket/1"
+            },
+            "goi": "reply(client.get(\"/ticket/1\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/ticket/1?owner=C&version=1\")",
+            "mongDoi": "[200, {'owner': 'C', 'version': 2}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/ticket/1?owner=C&version=1\")\nGET /history",
+              "vi": "client.post(\"/ticket/1?owner=C&version=1\")\nGET /history"
+            },
+            "goi": "reply(client.get(\"/history\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/ticket/1?owner=C&version=1\")",
+            "mongDoi": "[200, ['C']]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /ticket/8",
+              "vi": "GET /ticket/8"
+            },
+            "goi": "reply(client.get(\"/ticket/8\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[404, {'detail': 'missing'}]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/ticket/1?owner=C&version=1\")\nPOST /ticket/1?owner=D&version=1",
+              "vi": "client.post(\"/ticket/1?owner=C&version=1\")\nPOST /ticket/1?owner=D&version=1"
+            },
+            "goi": "reply(client.post(\"/ticket/1?owner=D&version=1\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/ticket/1?owner=C&version=1\")",
+            "mongDoi": "[409, {'detail': 'stale'}]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/ticket/1?owner=C&version=1\")\nclient.post(\"/ticket/1?owner=D&version=1\")\nGET /history",
+              "vi": "client.post(\"/ticket/1?owner=C&version=1\")\nclient.post(\"/ticket/1?owner=D&version=1\")\nGET /history"
+            },
+            "goi": "reply(client.get(\"/history\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/ticket/1?owner=C&version=1\")\nclient.post(\"/ticket/1?owner=D&version=1\")",
+            "mongDoi": "[200, ['C']]",
+            "nhom": "f2"
+          }
+        ],
+        "thangDiem": [
+          {
+            "ma": "f0",
+            "ten": "Read / Đọc",
+            "diem": 30
+          },
+          {
+            "ma": "f1",
+            "ten": "Write / Ghi",
+            "diem": 35
+          },
+          {
+            "ma": "f2",
+            "ten": "Failures / Lỗi",
+            "diem": 35
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "You record the previous owner because you expect a list of senders. This register lists recipients.|||Bạn ghi tên cũ vì nghĩ lịch sử lưu người nhường vé. Sổ này lưu người vừa nhận."
+        },
+        {
+          "loi": "You return 404 for any failed write because the ID may be missing. The desk needs 409 for stale versions too.|||Bạn dùng 404 cho mọi lần ghi không khớp vì có thể thiếu mã. Quầy cần 409 cho cả trường hợp bản đã cũ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -859,6 +859,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
             <Workspace
               key={ngonCo.length ? ngonDung : 'mot'}
               files={filesHien}
+              tepDe={tj?.loai === 'py' ? tj.tepDe as Record<string, string> | undefined : undefined}
               onChange={(next) => setFiles((ds) => (ngonCo.length ? [...ds.filter((f) => !laTepCua(ngonDung)(f)), ...next] : next))}
               exerciseId={ex.id}
               trackSlug={params.trackSlug as string}

@@ -1,0 +1,462 @@
+{
+  "trackSlug": "fastapi-practice",
+  "moduleSlug": "fa-5-3-phan-quyen",
+  "lesson": {
+    "course": "fastapi",
+    "slug": "fa-5-3-phan-quyen"
+  },
+  "exercises": [
+    {
+      "title": "Schedule board",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Phuc runs a theater schedule board. A performer can see it on a phone but gets blocked backstage. Phuc needs to know when to replace a pass or ask for a new login.</p><h4>What you have</h4><p><code>roles</code> lets A read and edit, while B can only read. In <code>tickets</code>, A's x has <code>read</code>, A's z has <code>edit</code> and B's y has both. The pass list is its <code>scope</code>.</p><h4>Requirements</h4><ul><li>Predict the result of each command below. Put the three results in the list returned by <code>predict()</code>.</li><li>Each group starts with a fresh app. Follow the lines in order and record the last result.</li><li>Follow <code>board</code> into <code>check</code>, verify the key first and compare both permission lists. Record three <code>GET /board/{key}</code> statuses.</li></ul><pre><code>client.get(\"/board/x\").status_code\n\nclient.get(\"/board/z\").status_code\n\nclient.get(\"/board/none\").status_code</code></pre><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>client.get(\"/board/x\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/board/z\").status_code</code></td><td><code>403</code></td></tr></tbody></table>",
+      "problemHtmlVi": "<p>Phúc quản lý bảng lịch diễn cho đoàn kịch. Một diễn viên mở được lịch trên điện thoại nhưng bị chặn ở máy hậu trường. Phúc muốn biết lúc nào cần cấp lại thẻ và lúc nào cần đăng nhập lại.</p><h4>Đã có sẵn</h4><p><code>roles</code> cho A quyền đọc và sửa, B chỉ được đọc. Trong <code>tickets</code>, thẻ x của A chỉ có <code>read</code>, z của A chỉ có <code>edit</code> và y của B có cả hai. Danh sách trên thẻ gọi là <code>scope</code>.</p><h4>Yêu cầu</h4><ul><li>Đoán xem mỗi lệnh dưới đây trả về gì, rồi ghi ba kết quả vào danh sách mà <code>predict()</code> trả về.</li><li>Mỗi nhóm bắt đầu với một ứng dụng mới. Nếu có nhiều dòng, hãy lần theo từng dòng và ghi kết quả của dòng cuối.</li><li>Theo <code>board</code> vào <code>check</code>, kiểm mã thẻ trước rồi đối chiếu hai danh sách quyền. Ghi mã HTTP của ba lượt <code>GET /board/{key}</code>.</li></ul><pre><code>client.get(\"/board/x\").status_code\n\nclient.get(\"/board/z\").status_code\n\nclient.get(\"/board/none\").status_code</code></pre><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>client.get(\"/board/x\").status_code</code></td><td><code>200</code></td></tr><tr><td><code>client.get(\"/board/z\").status_code</code></td><td><code>403</code></td></tr></tbody></table>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.get(\"/board/x\").status_code",
+          "output": "200",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Which permission does `board` require?|||`board` yêu cầu quyền nào?",
+        "Must two passes for the same owner have the same scope?|||Cùng người giữ thẻ thì hai phạm vi có nhất thiết giống nhau không?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in roles[who] or need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n\n\n@app.get(\"/board/{key}\")\ndef board(key: str):\n    return {\"user\": check(key, \"read\")}\n\n\ndef predict():\n    return []\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in roles[who] or need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n\n\n@app.get(\"/board/{key}\")\ndef board(key: str):\n    return {\"user\": check(key, \"read\")}\n\n\ndef predict():\n    return [200, 403, 401]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pass x belongs to A and both lists include <code>read</code>, so it gets 200. Pass z belongs to A but lacks read access and gets 403. The key <code>none</code> identifies nobody and gets 401.</p>\n<p>A's role alone suggests both screens can read. Ignoring the pass limit would show the schedule backstage on an edit-only pass.</p>\n<p>A real page often redirects a 401 to sign-in. For a 403 it can explain the missing permission to avoid pointless logins.</p>",
+      "solutionExplanationHtmlVi": "<p>Thẻ x thuộc A và cả hai danh sách có <code>read</code> nên trả 200. Thẻ z cũng thuộc A nhưng thiếu quyền đọc trên thẻ nên trả 403. Mã <code>none</code> không xác định được người dùng nên dừng ở 401.</p>\n<p>Chỉ nhìn quyền của A dễ khiến Phúc nghĩ hai máy đều được đọc. Nếu bỏ giới hạn trên thẻ, máy hậu trường sẽ mở được lịch dù chỉ được cấp quyền sửa.</p>\n<p>Trang thật thường đưa người gặp 401 về màn hình đăng nhập. Với 403, trang có thể giải thích quyền đang thiếu để diễn viên khỏi đăng nhập lại vô ích.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\nfrom starlette.websockets import WebSocketDisconnect\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            if leave_after:\n                scope[\"asgi\"][\"spec_version\"] = \"2.3\"\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n\n# WebSocket\nclass _Socket:\n    def __init__(self, client, url, headers, subprotocols):\n        self.app = client.app\n        address = client._http._merge_url(url)\n        request = client._http.build_request(\"GET\", address, headers=headers)\n        self.scope = {\n            \"type\": \"websocket\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.5\"},\n            \"http_version\": \"1.1\", \"scheme\": \"wss\" if address.scheme in (\"https\", \"wss\") else \"ws\",\n            \"path\": address.path, \"raw_path\": address.raw_path.split(b\"?\")[0],\n            \"query_string\": address.query, \"root_path\": \"\", \"headers\": [(k.lower(), v) for k, v in request.headers.raw],\n            \"client\": (\"testclient\", 50000), \"server\": (address.host, address.port or 80),\n            \"subprotocols\": list(subprotocols or []), \"state\": {},\n        }\n        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()\n        self.closed = False\n    async def _serve(self):\n        try:\n            await self.app(self.scope, self.inbox.get, self.outbox.put)\n        except Exception as error:\n            self.outbox.put_nowait(error)\n        finally:\n            self.outbox.put_nowait({\"type\": \"websocket.close\", \"code\": 1006})\n    def __enter__(self):\n        self.inbox.put_nowait({\"type\": \"websocket.connect\"})\n        self.task = _loop.create_task(self._serve())\n        try:\n            answer = self._receive()\n            self.accepted_subprotocol = answer.get(\"subprotocol\")\n            return self\n        except BaseException:\n            self.__exit__()\n            raise\n\n    def _receive(self):\n        msg = run(self.outbox.get())\n        if isinstance(msg, Exception):\n            raise msg\n        if msg[\"type\"] == \"websocket.close\":\n            raise WebSocketDisconnect(msg.get(\"code\", 1000), msg.get(\"reason\", \"\"))\n        return msg\n\n    def send_text(self, data):\n        self.inbox.put_nowait({\"type\": \"websocket.receive\", \"text\": data})\n\n    def send_json(self, data):\n        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")))\n\n    def receive_text(self):\n        return self._receive()[\"text\"]\n\n    def receive_json(self):\n        return _json.loads(self.receive_text())\n\n    def close(self, code=1000, reason=None):\n        if not self.closed:\n            self.closed = True\n            self.inbox.put_nowait({\"type\": \"websocket.disconnect\", \"code\": code, \"reason\": reason or \"\"})\n\n    def __exit__(self, *_):\n        self.close()\n        run(self.task)\n\ndef _connect(self, url, subprotocols=None, **options):\n    return _Socket(self, url, options.get(\"headers\"), subprotocols)\n\n\nTestClient.websocket_connect = _connect\n",
+          "probe.py": "def reply(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    if \"json\" in r.headers.get(\"content-type\",\"\"):\n        return [r.status_code, r.json()]\n    return [r.status_code, r.text]\n",
+          "try_api.py": "from fastapi.testclient import TestClient\nfrom main import app\n\n# Run with python try_api.py.\nwith TestClient(app, raise_server_exceptions=False) as client:\n    response = client.get(\"/docs\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/board/x\").status_code",
+              "vi": "client.get(\"/board/x\").status_code"
+            },
+            "goi": "[predict()[0], actual]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/board/x\").status_code",
+            "mongDoi": "[200, 200]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/board/z\").status_code",
+              "vi": "client.get(\"/board/z\").status_code"
+            },
+            "goi": "[predict()[1], actual]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/board/z\").status_code",
+            "mongDoi": "[403, 403]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/board/none\").status_code",
+              "vi": "client.get(\"/board/none\").status_code"
+            },
+            "goi": "[predict()[2], actual]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nactual = client.get(\"/board/none\").status_code",
+            "mongDoi": "[401, 401]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "You choose 401 for denied access. Pass z already identifies A and gets 403.|||Bạn cho 401 khi thiếu quyền vì cổng từ chối. Thẻ z đã xác định được A nên nhận 403."
+        },
+        {
+          "loi": "You assume <code>edit</code> includes <code>read</code> because editors usually need to see. The checks are separate.|||Bạn cho rằng <code>edit</code> bao gồm <code>read</code> vì người sửa thường cần xem. Hai quyền được kiểm riêng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Editing pass",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Nhi issues schedule passes at a rehearsal room. A person can edit on the main computer but only view on a borrowed one. An open editor there could change the whole group's time.</p><h4>What you have</h4><p><code>check(key, need)</code> checks the holder, role and pass scope. A can edit and B cannot. A's x is read-only, A's z allows editing and B's y lists both rights.</p><h4>Requirements</h4><ul><li>Write <code>edit</code> for <code>POST /edit/{key}</code> with a string key. Ask <code>check</code> for <code>edit</code> access.</li><li>Return 200 with <code>{\"user\": \"A\"}</code> for an allowed z. Return 401 with <code>{\"detail\": \"unknown\"}</code> for an unknown pass or 403 with <code>{\"detail\": \"denied\"}</code> for missing rights.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /edit/z</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>POST /edit/x</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /edit/z</code> for <code>200 {\"user\":\"A\"}</code>.</p>",
+      "problemHtmlVi": "<p>Nhi trực phòng tập và cấp thẻ xem lịch cho khách. Có người được sửa lịch trên máy chính nhưng chỉ được xem trên máy mượn. Nếu màn hình mượn vẫn mở trình sửa, khách có thể đổi giờ của cả đoàn.</p><h4>Đã có sẵn</h4><p><code>check(key, need)</code> đã kiểm người giữ thẻ và quyền ở cả <code>roles</code> lẫn <code>scope</code>. A có quyền sửa, B không có. Thẻ x của A chỉ đọc, z của A cho sửa, y của B ghi cả hai quyền.</p><h4>Yêu cầu</h4><ul><li>Viết <code>edit</code> cho <code>POST /edit/{key}</code> với mã thẻ dạng chuỗi. Gọi <code>check</code> để yêu cầu quyền <code>edit</code>.</li><li>Trả 200 với <code>{\"user\": \"A\"}</code> khi thẻ z được phép. Với thẻ lạ trả 401 cùng <code>{\"detail\": \"unknown\"}</code>, còn thiếu quyền trả 403 cùng <code>{\"detail\": \"denied\"}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /edit/z</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>POST /edit/x</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /edit/z</code> để thấy <code>200 {\"user\":\"A\"}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "POST /edit/z",
+          "output": "[200, {'user': 'A'}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Which function already checks both lists?|||Hàm nào đã biết cách tra cả hai danh sách?",
+        "Use the name returned by `check` after it verifies edit access.|||Hãy dùng tên người mà `check` trả về sau khi kiểm quyền sửa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in roles[who] or need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in roles[who] or need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n\n\n@app.post(\"/edit/{key}\")\ndef edit(key: str):\n    return {\"user\": check(key, \"edit\")}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Pass z identifies A and both role and pass include <code>edit</code>. <code>check</code> returns A for the <code>user</code> field. Pass x lacks the right on the pass and y lacks it in the role, so both get 403.</p>\n<p>Checking only the role looks enough because Nhi assigned groups correctly. Ignoring scope would let x open the editor on the borrowed machine.</p>\n<p>A real schedule API checks again on save. Checking only when the page opens lets a former editor save from an old tab.</p>",
+      "solutionExplanationHtmlVi": "<p>Thẻ z dẫn tới A và cả vai trò lẫn thẻ đều có <code>edit</code>. <code>check</code> trả A để hàm đóng gói vào trường <code>user</code>. Thẻ x thiếu quyền trên thẻ và y thiếu quyền ở vai trò, nên cả hai nhận 403.</p>\n<p>Chỉ kiểm vai trò có vẻ đủ vì Nhi đã xếp người vào nhóm đúng. Trên máy mượn, thẻ x vẫn mở được trình sửa nếu API bỏ qua phạm vi thẻ.</p>\n<p>Một API lưu lịch thật cần kiểm quyền ở chính lượt ghi. Nếu chỉ kiểm khi mở màn hình, người đã bị rút quyền vẫn có thể lưu từ tab mở sẵn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\nfrom starlette.websockets import WebSocketDisconnect\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            if leave_after:\n                scope[\"asgi\"][\"spec_version\"] = \"2.3\"\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n\n# WebSocket\nclass _Socket:\n    def __init__(self, client, url, headers, subprotocols):\n        self.app = client.app\n        address = client._http._merge_url(url)\n        request = client._http.build_request(\"GET\", address, headers=headers)\n        self.scope = {\n            \"type\": \"websocket\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.5\"},\n            \"http_version\": \"1.1\", \"scheme\": \"wss\" if address.scheme in (\"https\", \"wss\") else \"ws\",\n            \"path\": address.path, \"raw_path\": address.raw_path.split(b\"?\")[0],\n            \"query_string\": address.query, \"root_path\": \"\", \"headers\": [(k.lower(), v) for k, v in request.headers.raw],\n            \"client\": (\"testclient\", 50000), \"server\": (address.host, address.port or 80),\n            \"subprotocols\": list(subprotocols or []), \"state\": {},\n        }\n        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()\n        self.closed = False\n    async def _serve(self):\n        try:\n            await self.app(self.scope, self.inbox.get, self.outbox.put)\n        except Exception as error:\n            self.outbox.put_nowait(error)\n        finally:\n            self.outbox.put_nowait({\"type\": \"websocket.close\", \"code\": 1006})\n    def __enter__(self):\n        self.inbox.put_nowait({\"type\": \"websocket.connect\"})\n        self.task = _loop.create_task(self._serve())\n        try:\n            answer = self._receive()\n            self.accepted_subprotocol = answer.get(\"subprotocol\")\n            return self\n        except BaseException:\n            self.__exit__()\n            raise\n\n    def _receive(self):\n        msg = run(self.outbox.get())\n        if isinstance(msg, Exception):\n            raise msg\n        if msg[\"type\"] == \"websocket.close\":\n            raise WebSocketDisconnect(msg.get(\"code\", 1000), msg.get(\"reason\", \"\"))\n        return msg\n\n    def send_text(self, data):\n        self.inbox.put_nowait({\"type\": \"websocket.receive\", \"text\": data})\n\n    def send_json(self, data):\n        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")))\n\n    def receive_text(self):\n        return self._receive()[\"text\"]\n\n    def receive_json(self):\n        return _json.loads(self.receive_text())\n\n    def close(self, code=1000, reason=None):\n        if not self.closed:\n            self.closed = True\n            self.inbox.put_nowait({\"type\": \"websocket.disconnect\", \"code\": code, \"reason\": reason or \"\"})\n\n    def __exit__(self, *_):\n        self.close()\n        run(self.task)\n\ndef _connect(self, url, subprotocols=None, **options):\n    return _Socket(self, url, options.get(\"headers\"), subprotocols)\n\n\nTestClient.websocket_connect = _connect\n",
+          "probe.py": "def reply(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    if \"json\" in r.headers.get(\"content-type\",\"\"):\n        return [r.status_code, r.json()]\n    return [r.status_code, r.text]\n",
+          "try_api.py": "from fastapi.testclient import TestClient\nfrom main import app\n\n# Run with python try_api.py.\nwith TestClient(app, raise_server_exceptions=False) as client:\n    response = client.post(\"/edit/z\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/z",
+              "vi": "POST /edit/z"
+            },
+            "goi": "reply(client.post(\"/edit/z\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'user': 'A'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/x",
+              "vi": "POST /edit/x"
+            },
+            "goi": "reply(client.post(\"/edit/x\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[403, {'detail': 'denied'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/y",
+              "vi": "POST /edit/y"
+            },
+            "goi": "reply(client.post(\"/edit/y\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[403, {'detail': 'denied'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/none",
+              "vi": "POST /edit/none"
+            },
+            "goi": "reply(client.post(\"/edit/none\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[401, {'detail': 'unknown'}]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "You return the pass code because it identifies the user. The screen needs the resolved <code>user</code>.|||Bạn trả mã thẻ vì nó xác định người dùng. Màn hình cần tên <code>user</code> mà hàm tra được."
+        },
+        {
+          "loi": "You turn every rejection into 403. An unknown pass needs 401 so the terminal can request login.|||Bạn chuyển mọi lỗi thành 403 vì đều bị chặn. Thẻ lạ cần 401 để máy yêu cầu đăng nhập."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Requested access",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Bao grants passes to the inventory crew. The new app requests editing even for viewers. Granting every request would let viewers accidentally rename props.</p><h4>What you have</h4><p><code>roles</code> gives A <code>read</code> and <code>edit</code> and B only <code>read</code>. <code>tickets</code> holds existing passes and <code>check</code> checks them. This task only computes a new grant.</p><h4>Requirements</h4><ul><li>Write <code>grant</code> for <code>GET /grant/{user}</code> with a name and a query string <code>need</code> naming one right.</li><li>Return 401 with <code>{\"detail\": \"unknown\"}</code> for an unknown user.</li><li>For known users return 200 with <code>{\"scope\": [\"edit\"]}</code> for an allowed edit request or <code>{\"scope\": []}</code> for an ungranted right.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /grant/A?need=edit</code></td><td><code>200 · {\"scope\":[\"edit\"]}</code></td></tr><tr><td><code>GET /grant/B?need=edit</code></td><td><code>200 · {\"scope\":[]}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>GET /grant/A?need=edit</code> for <code>200 {\"scope\":[\"edit\"]}</code>.</p>",
+      "problemHtmlVi": "<p>Bảo cấp thẻ cho đội kiểm kê đạo cụ. Ứng dụng mới xin quyền sửa ngay cả khi người dùng chỉ xem kho. Nếu cấp theo lời xin, người kiểm kê có thể vô tình đổi tên đạo cụ.</p><h4>Đã có sẵn</h4><p><code>roles</code> ghi A có <code>read</code> và <code>edit</code>, B chỉ có <code>read</code>. <code>tickets</code> là thẻ đã cấp, còn <code>check</code> xét quyền trên thẻ cũ. Bài này chỉ tính quyền có thể cấp mới.</p><h4>Yêu cầu</h4><ul><li>Viết <code>grant</code> cho <code>GET /grant/{user}</code> nhận tên và query <code>need</code> là một chuỗi quyền.</li><li>Nếu tên lạ, trả 401 với <code>{\"detail\": \"unknown\"}</code>.</li><li>Nếu tên hợp lệ, trả 200 với <code>{\"scope\": [\"edit\"]}</code> khi được phép xin <code>edit</code>. Nếu quyền xin không có trong vai trò, trả <code>{\"scope\": []}</code>.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /grant/A?need=edit</code></td><td><code>200 · {\"scope\":[\"edit\"]}</code></td></tr><tr><td><code>GET /grant/B?need=edit</code></td><td><code>200 · {\"scope\":[]}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /grant/A?need=edit</code> để thấy <code>200 {\"scope\":[\"edit\"]}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "GET /grant/A?need=edit",
+          "output": "[200, {'scope': ['edit']}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "What does the app request and what does the role allow?|||Ứng dụng xin quyền nào và vai trò có quyền nào?",
+        "Look up the user in `roles` and check only the requested right.|||Hãy tra `roles` bằng tên người dùng rồi xét riêng quyền vừa xin."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in roles[who] or need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in roles[who] or need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n\n\n@app.get(\"/grant/{user}\")\ndef grant(user: str, need: str):\n    if user not in roles:\n        raise HTTPException(401, \"unknown\")\n    return {\"scope\": [need] if need in roles[user] else []}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The handler finds B in <code>roles</code> and looks for <code>edit</code> in a list containing only <code>read</code>. It returns an empty list with 200 because the request was processed. Asking for <code>read</code> gives just that right.</p>\n<p>Returning the whole role is convenient. If A requests only reading on a shared terminal, the pass would also get editing rights Bao never intended to grant.</p>\n<p>For multiple requests, intersect requested and allowed rights. An inventory app can still receive <code>read</code> when <code>edit</code> is excluded.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm tra B trong <code>roles</code> rồi tìm <code>edit</code> trong danh sách chỉ có <code>read</code>. Nó trả danh sách rỗng với mã 200 vì đã xử lý xong yêu cầu. Khi B xin <code>read</code>, danh sách chứa đúng quyền ấy.</p>\n<p>Trả toàn bộ vai trò có vẻ tiện vì khỏi lọc từng lượt. Nhưng khi A chỉ xin đọc trên máy chung, thẻ sẽ có thêm quyền sửa mà Bảo chưa định cấp.</p>\n<p>Khi hệ thống nhận nhiều quyền cùng lúc, nhóm có thể lấy phần giao giữa danh sách xin và danh sách cho phép. Một ứng dụng kiểm kê vẫn có thể nhận <code>read</code> dù <code>edit</code> bị loại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\nfrom starlette.websockets import WebSocketDisconnect\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            if leave_after:\n                scope[\"asgi\"][\"spec_version\"] = \"2.3\"\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n\n# WebSocket\nclass _Socket:\n    def __init__(self, client, url, headers, subprotocols):\n        self.app = client.app\n        address = client._http._merge_url(url)\n        request = client._http.build_request(\"GET\", address, headers=headers)\n        self.scope = {\n            \"type\": \"websocket\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.5\"},\n            \"http_version\": \"1.1\", \"scheme\": \"wss\" if address.scheme in (\"https\", \"wss\") else \"ws\",\n            \"path\": address.path, \"raw_path\": address.raw_path.split(b\"?\")[0],\n            \"query_string\": address.query, \"root_path\": \"\", \"headers\": [(k.lower(), v) for k, v in request.headers.raw],\n            \"client\": (\"testclient\", 50000), \"server\": (address.host, address.port or 80),\n            \"subprotocols\": list(subprotocols or []), \"state\": {},\n        }\n        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()\n        self.closed = False\n    async def _serve(self):\n        try:\n            await self.app(self.scope, self.inbox.get, self.outbox.put)\n        except Exception as error:\n            self.outbox.put_nowait(error)\n        finally:\n            self.outbox.put_nowait({\"type\": \"websocket.close\", \"code\": 1006})\n    def __enter__(self):\n        self.inbox.put_nowait({\"type\": \"websocket.connect\"})\n        self.task = _loop.create_task(self._serve())\n        try:\n            answer = self._receive()\n            self.accepted_subprotocol = answer.get(\"subprotocol\")\n            return self\n        except BaseException:\n            self.__exit__()\n            raise\n\n    def _receive(self):\n        msg = run(self.outbox.get())\n        if isinstance(msg, Exception):\n            raise msg\n        if msg[\"type\"] == \"websocket.close\":\n            raise WebSocketDisconnect(msg.get(\"code\", 1000), msg.get(\"reason\", \"\"))\n        return msg\n\n    def send_text(self, data):\n        self.inbox.put_nowait({\"type\": \"websocket.receive\", \"text\": data})\n\n    def send_json(self, data):\n        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")))\n\n    def receive_text(self):\n        return self._receive()[\"text\"]\n\n    def receive_json(self):\n        return _json.loads(self.receive_text())\n\n    def close(self, code=1000, reason=None):\n        if not self.closed:\n            self.closed = True\n            self.inbox.put_nowait({\"type\": \"websocket.disconnect\", \"code\": code, \"reason\": reason or \"\"})\n\n    def __exit__(self, *_):\n        self.close()\n        run(self.task)\n\ndef _connect(self, url, subprotocols=None, **options):\n    return _Socket(self, url, options.get(\"headers\"), subprotocols)\n\n\nTestClient.websocket_connect = _connect\n",
+          "probe.py": "def reply(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    if \"json\" in r.headers.get(\"content-type\",\"\"):\n        return [r.status_code, r.json()]\n    return [r.status_code, r.text]\n",
+          "try_api.py": "from fastapi.testclient import TestClient\nfrom main import app\n\n# Run with python try_api.py.\nwith TestClient(app, raise_server_exceptions=False) as client:\n    response = client.get(\"/grant/A?need=edit\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /grant/A?need=edit",
+              "vi": "GET /grant/A?need=edit"
+            },
+            "goi": "reply(client.get(\"/grant/A?need=edit\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'scope': ['edit']}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /grant/B?need=edit",
+              "vi": "GET /grant/B?need=edit"
+            },
+            "goi": "reply(client.get(\"/grant/B?need=edit\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'scope': []}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /grant/B?need=read",
+              "vi": "GET /grant/B?need=read"
+            },
+            "goi": "reply(client.get(\"/grant/B?need=read\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'scope': ['read']}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /grant/C?need=read",
+              "vi": "GET /grant/C?need=read"
+            },
+            "goi": "reply(client.get(\"/grant/C?need=read\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[401, {'detail': 'unknown'}]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "You use <code>check</code> because it handles permissions. It needs an existing pass, while this request supplies a name.|||Bạn dùng <code>check</code> vì nó kiểm quyền sẵn. Hàm đó cần mã thẻ đã cấp, còn đây là tên người."
+        },
+        {
+          "loi": "You return 403 because B cannot edit. This API asks for an empty list with 200.|||Bạn trả 403 cho B vì B không được sửa. Hợp đồng yêu cầu danh sách rỗng với 200."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Changed role",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Dao moves a worker from editing to read-only duty. Last week's pass still allows schedule changes. A rehearsal moves without warning the group.</p><h4>What you have</h4><p><code>roles</code> stores current rights. A's pass z has <code>edit</code>, x has <code>read</code> and B's y includes <code>edit</code> even though B can only read. <code>check</code> only checks the pass.</p><h4>Requirements</h4><ul><li>Fix <code>check</code> so <code>POST /edit/{key}</code> needs <code>edit</code> in both current rights and pass scope.</li><li>Return 200 with <code>{\"user\": \"A\"}</code> for z while A can edit. Return 403 with <code>{\"detail\": \"denied\"}</code> if either right is missing or 401 with <code>{\"detail\": \"unknown\"}</code> for an unknown pass.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /edit/z</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>POST /edit/x</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code> and try <code>POST /edit/z</code> for <code>200 {\"user\":\"A\"}</code>.</p>",
+      "problemHtmlVi": "<p>Đào chuyển một nhân viên từ nhóm sửa lịch sang nhóm chỉ đọc. Người đó vẫn dùng được thẻ đã cấp từ tuần trước để đổi ca. Một buổi tập bị dời mà cả đoàn không được báo.</p><h4>Đã có sẵn</h4><p><code>roles</code> lưu quyền hiện tại. Thẻ z của A có <code>edit</code>, x chỉ có <code>read</code>, còn y của B có <code>edit</code> dù B chỉ được đọc. <code>check</code> đang xét mỗi phạm vi thẻ.</p><h4>Yêu cầu</h4><ul><li>Sửa <code>check</code> để <code>POST /edit/{key}</code> chỉ cho sửa khi cả quyền hiện tại và phạm vi thẻ đều có <code>edit</code>.</li><li>Trả 200 với <code>{\"user\": \"A\"}</code> cho z khi A còn quyền. Trả 403 với <code>{\"detail\": \"denied\"}</code> nếu thiếu một trong hai quyền, hoặc 401 với <code>{\"detail\": \"unknown\"}</code> cho mã lạ.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /edit/z</code></td><td><code>200 · {\"user\":\"A\"}</code></td></tr><tr><td><code>POST /edit/x</code></td><td><code>403 · {\"detail\":\"denied\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /edit/z</code> để thấy <code>200 {\"user\":\"A\"}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "POST /edit/z",
+          "output": "[200, {'user': 'A'}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Which data changes when the worker moves groups?|||Sau khi đổi nhóm, dữ liệu nào thay đổi?",
+        "Look up `roles` for the holder on every request.|||Hãy tra `roles` theo người giữ thẻ ngay trong mỗi lượt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n\n\n@app.post(\"/edit/{key}\")\ndef edit(key: str):\n    return {\"user\": check(key, \"edit\")}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nroles = {\n    \"A\": [\"read\", \"edit\"],\n    \"B\": [\"read\"],\n}\ntickets = {\n    \"x\": (\"A\", [\"read\"]),\n    \"y\": (\"B\", [\"read\", \"edit\"]),\n    \"z\": (\"A\", [\"edit\"]),\n}\n\n\ndef check(key, need):\n    if key not in tickets:\n        raise HTTPException(401, \"unknown\")\n    who, scope = tickets[key]\n    if need not in roles[who] or need not in scope:\n        raise HTTPException(403, \"denied\")\n    return who\n\n\n@app.post(\"/edit/{key}\")\ndef edit(key: str):\n    return {\"user\": check(key, \"edit\")}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>check</code> finds A and edit scope on z. After the transfer, A's current list has only <code>read</code>, so the handler returns 403. Before the change both sources allow editing and the response is 200.</p>\n<p>The author trusts <code>edit</code> on the old pass. After revocation the worker can still change the schedule and Dao must notify the group again.</p>\n<p>Cached permissions may lag for minutes. For schedule editing, invalidate the cached role when it changes.</p>",
+      "solutionExplanationHtmlVi": "<p><code>check</code> tra z và nhận A cùng quyền sửa trên thẻ. Sau khi Đào đổi nhóm, danh sách hiện tại của A chỉ còn <code>read</code> nên hàm trả 403. Lúc chưa đổi, cả hai nguồn đều cho sửa và câu trả lời là 200.</p>\n<p>Thẻ cũ có chữ <code>edit</code> nên người viết tin nó đủ để quyết định. Khi quyền bị rút, nhân viên vẫn sửa lịch và Đào phải thông báo lại cho đoàn.</p>\n<p>Nếu máy lưu quyền trong bộ nhớ đệm, thay đổi có thể đến chậm vài phút. Với quyền sửa lịch, nhóm có thể xóa bản lưu tạm ngay khi đổi vai trò.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\nfrom starlette.websockets import WebSocketDisconnect\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            if leave_after:\n                scope[\"asgi\"][\"spec_version\"] = \"2.3\"\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n\n# WebSocket\nclass _Socket:\n    def __init__(self, client, url, headers, subprotocols):\n        self.app = client.app\n        address = client._http._merge_url(url)\n        request = client._http.build_request(\"GET\", address, headers=headers)\n        self.scope = {\n            \"type\": \"websocket\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.5\"},\n            \"http_version\": \"1.1\", \"scheme\": \"wss\" if address.scheme in (\"https\", \"wss\") else \"ws\",\n            \"path\": address.path, \"raw_path\": address.raw_path.split(b\"?\")[0],\n            \"query_string\": address.query, \"root_path\": \"\", \"headers\": [(k.lower(), v) for k, v in request.headers.raw],\n            \"client\": (\"testclient\", 50000), \"server\": (address.host, address.port or 80),\n            \"subprotocols\": list(subprotocols or []), \"state\": {},\n        }\n        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()\n        self.closed = False\n    async def _serve(self):\n        try:\n            await self.app(self.scope, self.inbox.get, self.outbox.put)\n        except Exception as error:\n            self.outbox.put_nowait(error)\n        finally:\n            self.outbox.put_nowait({\"type\": \"websocket.close\", \"code\": 1006})\n    def __enter__(self):\n        self.inbox.put_nowait({\"type\": \"websocket.connect\"})\n        self.task = _loop.create_task(self._serve())\n        try:\n            answer = self._receive()\n            self.accepted_subprotocol = answer.get(\"subprotocol\")\n            return self\n        except BaseException:\n            self.__exit__()\n            raise\n\n    def _receive(self):\n        msg = run(self.outbox.get())\n        if isinstance(msg, Exception):\n            raise msg\n        if msg[\"type\"] == \"websocket.close\":\n            raise WebSocketDisconnect(msg.get(\"code\", 1000), msg.get(\"reason\", \"\"))\n        return msg\n\n    def send_text(self, data):\n        self.inbox.put_nowait({\"type\": \"websocket.receive\", \"text\": data})\n\n    def send_json(self, data):\n        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")))\n\n    def receive_text(self):\n        return self._receive()[\"text\"]\n\n    def receive_json(self):\n        return _json.loads(self.receive_text())\n\n    def close(self, code=1000, reason=None):\n        if not self.closed:\n            self.closed = True\n            self.inbox.put_nowait({\"type\": \"websocket.disconnect\", \"code\": code, \"reason\": reason or \"\"})\n\n    def __exit__(self, *_):\n        self.close()\n        run(self.task)\n\ndef _connect(self, url, subprotocols=None, **options):\n    return _Socket(self, url, options.get(\"headers\"), subprotocols)\n\n\nTestClient.websocket_connect = _connect\n",
+          "probe.py": "def reply(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    if \"json\" in r.headers.get(\"content-type\",\"\"):\n        return [r.status_code, r.json()]\n    return [r.status_code, r.text]\n",
+          "try_api.py": "from fastapi.testclient import TestClient\nfrom main import app\n\n# Run with python try_api.py.\nwith TestClient(app, raise_server_exceptions=False) as client:\n    response = client.post(\"/edit/z\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/z",
+              "vi": "POST /edit/z"
+            },
+            "goi": "reply(client.post(\"/edit/z\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'user': 'A'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/x",
+              "vi": "POST /edit/x"
+            },
+            "goi": "reply(client.post(\"/edit/x\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[403, {'detail': 'denied'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/y",
+              "vi": "POST /edit/y"
+            },
+            "goi": "reply(client.post(\"/edit/y\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[403, {'detail': 'denied'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /edit/none",
+              "vi": "POST /edit/none"
+            },
+            "goi": "reply(client.post(\"/edit/none\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[401, {'detail': 'unknown'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "roles[\"A\"]=[\"read\"]\nPOST /edit/z",
+              "vi": "roles[\"A\"]=[\"read\"]\nPOST /edit/z"
+            },
+            "goi": "reply(client.post(\"/edit/z\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nroles[\"A\"]=[\"read\"]",
+            "mongDoi": "[403, {'detail': 'denied'}]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "You combine missing-right checks with <code>and</code> to test both. That rejects only when both are absent.|||Bạn dùng <code>and</code> giữa hai điều kiện thiếu quyền vì muốn kiểm cả hai. Cách đó chỉ chặn khi cả hai đều thiếu."
+        },
+        {
+          "loi": "You use only the current role to avoid stale passes. Read-only x would gain editing access.|||Bạn chỉ đọc vai trò mới để tránh thẻ cũ. Thẻ x sẽ được sửa dù chỉ được cấp quyền đọc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

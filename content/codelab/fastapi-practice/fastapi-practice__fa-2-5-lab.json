@@ -1,0 +1,413 @@
+{
+  "trackSlug": "fastapi-practice",
+  "moduleSlug": "fa-2-5-lab",
+  "lesson": {
+    "course": "fastapi",
+    "slug": "fa-2-5-lab"
+  },
+  "exercises": [
+    {
+      "title": "The tailoring card",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 100,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Trinh records a size range and a fabric note. Customers often change one size or send a new note with a bad measurement. The old card must survive any failure.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named <code>app</code> in <code>main.py</code>.</li><li>Write <code>card()</code> for GET /card and <code>change</code> for PATCH /card.</li><li>Both return 200 with <code>minSize</code>, <code>maxSize</code>, their difference <code>span</code> and nullable <code>note</code>.</li><li>PATCH accepts any subset except <code>span</code>. Keep omitted fields and allow <code>null</code> only for <code>note</code>.</li><li>Trim notes and reject blanks.</li><li>Require strict integers from 1 to 10 and <code>minSize</code> below <code>maxSize</code> after merging.</li><li>Reject extras and invalid changes with 422 before writing.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /card</code></td><td><code>200 · {\"minSize\":2,\"maxSize\":7,\"note\":\"silk\",\"span\":5}</code></td></tr><tr><td><code>PATCH /card {\"minSize\":3}</code></td><td><code>200 · {\"minSize\":3,\"maxSize\":7,\"note\":\"silk\",\"span\":4}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /card</code> and expect 200 with <code>{\"minSize\":2,\"maxSize\":7,\"note\":\"silk\",\"span\":5}</code>.</p>",
+      "problemHtmlVi": "<p>Thợ may Trinh ghi khoảng cỡ áo và chất liệu trên phiếu. Khách thường sửa một số đo, có lúc gửi cả ghi chú mới kèm số đo sai. Trinh muốn giữ nguyên phiếu nếu bất kỳ phần nào không hợp lệ.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên <code>app</code> trong <code>main.py</code>.</li><li>Viết <code>card()</code> cho GET /card và <code>change</code> cho PATCH /card.</li><li>Cả hai trả 200 với <code>minSize</code>, <code>maxSize</code>, hiệu <code>span</code> và <code>note</code> có thể <code>null</code>.</li><li>PATCH nhận bất kỳ phần nào trừ <code>span</code>. Giữ trường thiếu, chỉ <code>note</code> được xóa bằng <code>null</code>.</li><li>Cắt khoảng trắng hai đầu và từ chối ghi chú rỗng.</li><li>Hai cỡ phải là số nguyên nghiêm ngặt từ 1 đến 10, <code>minSize</code> nhỏ hơn <code>maxSize</code> sau khi gộp.</li><li>Từ chối trường thừa và thay đổi sai bằng 422 trước khi ghi.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /card</code></td><td><code>200 · {\"minSize\":2,\"maxSize\":7,\"note\":\"silk\",\"span\":5}</code></td></tr><tr><td><code>PATCH /card {\"minSize\":3}</code></td><td><code>200 · {\"minSize\":3,\"maxSize\":7,\"note\":\"silk\",\"span\":4}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /card</code> và xem mã 200 cùng nội dung <code>{\"minSize\":2,\"maxSize\":7,\"note\":\"silk\",\"span\":5}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.get(\"/card\")",
+          "output": "[200, {'minSize': 2, 'maxSize': 7, 'note': 'silk', 'span': 5}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Separate the patch from the stored card.|||Bạn phân biệt phiếu sửa với phiếu đang lưu.",
+        "Check the merged range before writing.|||Bạn kiểm khoảng cỡ sau khi gộp nhưng trước khi ghi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nsizes = {\"minSize\": 2, \"maxSize\": 7, \"note\": \"silk\"}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator\n\napp = FastAPI()\n\nsizes = {\"minSize\": 2, \"maxSize\": 7, \"note\": \"silk\"}\n\n\nclass Change(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    minSize: StrictInt = Field(default=1, ge=1, le=10)\n    maxSize: StrictInt = Field(default=10, ge=1, le=10)\n    note: str | None = None\n\n    @field_validator(\"note\")\n    @classmethod\n    def clean(cls, value):\n        if value is None:\n            return None\n        if not value.strip():\n            raise ValueError(\"blank\")\n        return value.strip()\n\n\n@app.get(\"/card\")\ndef card():\n    return {**sizes, \"span\": sizes[\"maxSize\"] - sizes[\"minSize\"]}\n\n\n@app.patch(\"/card\")\ndef change(form: Change):\n    revised = sizes | form.model_dump(exclude_unset=True)\n    if revised[\"minSize\"] >= revised[\"maxSize\"]:\n        raise HTTPException(422, \"range\")\n    sizes.update(revised)\n    return card()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Change validates each field and builds a candidate. It checks both sizes before saving. Card computes span from saved values.</p>\n<p>Saving the note first causes a partial update despite an error. Trinh cannot tell which changes took effect.</p>\n<p>Read the card after a failed multi-field edit.</p>",
+      "solutionExplanationHtmlVi": "<p>Change kiểm từng trường và tạo bản dự kiến. Nó so hai cỡ trên bản đó rồi mới cập nhật. Card tính span từ số đo đã lưu.</p>\n<p>Nếu ghi chú được lưu trước khi kiểm cỡ, khách nhận lỗi nhưng phiếu đã đổi một phần. Trinh khó biết thay đổi nào có hiệu lực.</p>\n<p>Bạn nên đọc lại phiếu sau một lượt sửa hỏng có nhiều trường.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Run python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.get(\"/card\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/card\")",
+              "vi": "client.get(\"/card\")"
+            },
+            "goi": "show(client.get(\"/card\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'minSize': 2, 'maxSize': 7, 'note': 'silk', 'span': 5}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"minSize\":3})",
+              "vi": "client.patch(\"/card\", json={\"minSize\":3})"
+            },
+            "goi": "show(client.patch(\"/card\", json={\"minSize\":3}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'minSize': 3, 'maxSize': 7, 'note': 'silk', 'span': 4}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"note\":None})",
+              "vi": "client.patch(\"/card\", json={\"note\":None})"
+            },
+            "goi": "show(client.patch(\"/card\", json={\"note\":None}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'minSize': 2, 'maxSize': 7, 'note': None, 'span': 5}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\",json={\"note\":\" red \"})\nclient.get(\"/card\")",
+              "vi": "client.patch(\"/card\",json={\"note\":\" red \"})\nclient.get(\"/card\")"
+            },
+            "goi": "show(client.get(\"/card\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nclient.patch(\"/card\",json={\"note\":\" red \"})",
+            "mongDoi": "[200, {'minSize': 2, 'maxSize': 7, 'note': 'red', 'span': 5}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"maxSize\":None})",
+              "vi": "client.patch(\"/card\", json={\"maxSize\":None})"
+            },
+            "goi": "show(client.patch(\"/card\", json={\"maxSize\":None}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.maxSize']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"note\":\" \"})",
+              "vi": "client.patch(\"/card\", json={\"note\":\" \"})"
+            },
+            "goi": "show(client.patch(\"/card\", json={\"note\":\" \"}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.note']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"minSize\":True,\"span\":3})",
+              "vi": "client.patch(\"/card\", json={\"minSize\":True,\"span\":3})"
+            },
+            "goi": "show(client.patch(\"/card\", json={\"minSize\":True,\"span\":3}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.minSize', 'body.span']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"maxSize\":11})",
+              "vi": "client.patch(\"/card\", json={\"maxSize\":11})"
+            },
+            "goi": "show(client.patch(\"/card\", json={\"maxSize\":11}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.maxSize']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"minSize\":7}).status_code",
+              "vi": "client.patch(\"/card\", json={\"minSize\":7}).status_code"
+            },
+            "goi": "client.patch(\"/card\", json={\"minSize\":7}).status_code",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "422",
+            "nhom": "f3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\",json={\"maxSize\":1,\"note\":\"new\"})\nclient.get(\"/card\")",
+              "vi": "client.patch(\"/card\",json={\"maxSize\":1,\"note\":\"new\"})\nclient.get(\"/card\")"
+            },
+            "goi": "show(client.get(\"/card\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nclient.patch(\"/card\",json={\"maxSize\":1,\"note\":\"new\"})",
+            "mongDoi": "[200, {'minSize': 2, 'maxSize': 7, 'note': 'silk', 'span': 5}]",
+            "nhom": "f3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.patch(\"/card\", json={\"minSize\":8,\"maxSize\":10})",
+              "vi": "client.patch(\"/card\", json={\"minSize\":8,\"maxSize\":10})"
+            },
+            "goi": "show(client.patch(\"/card\", json={\"minSize\":8,\"maxSize\":10}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'minSize': 8, 'maxSize': 10, 'note': 'silk', 'span': 2}]",
+            "nhom": "f3"
+          }
+        ],
+        "thangDiem": [
+          {
+            "ma": "f1",
+            "ten": "Card / Phiếu",
+            "diem": 30
+          },
+          {
+            "ma": "f2",
+            "ten": "Fields / Trường",
+            "diem": 30
+          },
+          {
+            "ma": "f3",
+            "ten": "Range / Khoảng",
+            "diem": 40
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "You merge defaults too. Omitted measurements must survive.|||Bạn dùng luôn cả giá trị mặc định. Số đo bị bỏ qua phải giữ nguyên."
+        },
+        {
+          "loi": "You allow equal bounds. The range must be positive.|||Bạn cho hai cỡ bằng nhau vì hiệu không âm. Khoảng phải có độ rộng dương."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The rental invoice",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 100,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Lam rents cameras by the day. Customers pay cash or use vouchers. The manager can lower the day limit, so Lam needs an accurate quote before handover.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named <code>app</code> in <code>main.py</code>.</li><li>Write <code>quote</code> for POST /rental.</li><li>Require <code>dailyRate</code> as a positive <code>Decimal</code>.</li><li>Require strict integer <code>days</code> from 1 to <code>RENT_DAYS</code>, default cap 5.</li><li>Use a <code>payment</code> union tagged by <code>kind</code>. Cash has only <code>kind</code> = <code>cash</code>.</li><li>Voucher has <code>kind</code> = <code>voucher</code> and <code>code</code> of three uppercase letters after cleanup.</li><li>Reject extras at all levels and invalid data with 422.</li><li>Return 200 with <code>days</code>, <code>payment</code> and string <code>total</code> preserving decimal places.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>POST /rental {\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}}</code></td><td><code>200 · {\"days\":2,\"payment\":{\"kind\":\"cash\"},\"total\":\"5.00\"}</code></td></tr><tr><td><code>POST /rental · {\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\" abc \"}}</code></td><td><code>200 · {\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\"ABC\"},\"total\":\"2\"}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>POST /rental {\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}}</code> and expect 200 with <code>{\"days\":2,\"payment\":{\"kind\":\"cash\"},\"total\":\"5.00\"}</code>.</p>",
+      "problemHtmlVi": "<p>Lâm cho thuê máy ảnh theo ngày. Khách trả tiền mặt hoặc đưa phiếu có mã, còn quản lý có thể giảm số ngày thuê tối đa. Lâm cần báo giá rõ ràng trước khi giao máy.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên <code>app</code> trong <code>main.py</code>.</li><li>Viết <code>quote</code> cho POST /rental.</li><li>Bắt buộc có <code>dailyRate</code> là <code>Decimal</code> dương.</li><li>Nhận <code>days</code> là số nguyên nghiêm ngặt từ 1 đến <code>RENT_DAYS</code>, mặc định trần 5.</li><li>Dùng <code>payment</code> là union có nhãn <code>kind</code>. Tiền mặt chỉ có <code>kind</code> = <code>cash</code>.</li><li>Phiếu có <code>kind</code> = <code>voucher</code> và <code>code</code> gồm đúng ba chữ cái in hoa sau khi cắt khoảng trắng và đổi sang chữ hoa.</li><li>Cấm trường thừa mọi cấp, sai nhận 422.</li><li>Trả 200 gồm <code>days</code>, <code>payment</code> và chuỗi <code>total</code> giữ số chữ số thập phân.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>POST /rental {\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}}</code></td><td><code>200 · {\"days\":2,\"payment\":{\"kind\":\"cash\"},\"total\":\"5.00\"}</code></td></tr><tr><td><code>POST /rental · {\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\" abc \"}}</code></td><td><code>200 · {\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\"ABC\"},\"total\":\"2\"}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>POST /rental {\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}}</code> và xem mã 200 cùng nội dung <code>{\"days\":2,\"payment\":{\"kind\":\"cash\"},\"total\":\"5.00\"}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.post(\"/rental\", json={\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}})",
+          "output": "[200, {'days': 2, 'payment': {'kind': 'cash'}, 'total': '5.00'}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Separate shared fields from payment-specific ones.|||Bạn chia phiếu thành phần chung và phần riêng cho từng cách trả.",
+        "Check which form kind selects before validating the code.|||Bạn xem nhãn kind chọn mẫu nào trước khi kiểm mã."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import os\n\nfrom fastapi import FastAPI\n\napp = FastAPI()\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import os\nfrom decimal import Decimal\nfrom typing import Literal\n\nfrom fastapi import FastAPI\nfrom pydantic import (\n    BaseModel,\n    ConfigDict,\n    Field,\n    StrictInt,\n    computed_field,\n    field_validator,\n)\n\napp = FastAPI()\n\n\nclass Strict(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n\n\nclass Cash(Strict):\n    kind: Literal[\"cash\"]\n\n\nclass Voucher(Strict):\n    kind: Literal[\"voucher\"]\n    code: str = Field(pattern=\"^[A-Z]{3}$\")\n\n    @field_validator(\"code\", mode=\"before\")\n    @classmethod\n    def clean(cls, value):\n        return value.strip().upper() if isinstance(value, str) else value\n\n\nclass Rental(Strict):\n    daily_rate: Decimal = Field(gt=0, alias=\"dailyRate\")\n    days: StrictInt = Field(ge=1, le=int(os.getenv(\"RENT_DAYS\", \"5\")))\n    payment: Cash | Voucher = Field(discriminator=\"kind\")\n\n    @computed_field\n    @property\n    def total(self) -> Decimal:\n        return self.daily_rate * self.days\n\n\n@app.post(\"/rental\")\ndef quote(form: Rental):\n    return form.model_dump(mode=\"json\", exclude={\"daily_rate\"})\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The model checks price, days and the payment tag. The voucher branch cleans the code first. Quote multiplies price by days and sends text.</p>\n<p>A fixed five-day cap ignores a lower limit. Staff must call customers to reschedule.</p>\n<p>Try the same order with two settings and check decimal places.</p>",
+      "solutionExplanationHtmlVi": "<p>Model kiểm giá, số ngày và nhãn thanh toán. Nhánh phiếu dọn mã trước khi kiểm. Quote nhân giá với số ngày rồi xuất tổng dạng chữ.</p>\n<p>Nếu cố định trần năm ngày, khách vẫn thuê quá mức khi quản lý đã giảm giới hạn. Quầy phải gọi lại để đổi lịch.</p>\n<p>Bạn nên thử cùng một đơn với hai cấu hình và kiểm số chữ số thập phân trên biên lai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Run python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.post(\"/rental\", json={\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}})\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"2.50\",\"days\":2,\"payment\":{\"kind\":\"cash\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'days': 2, 'payment': {'kind': 'cash'}, 'total': '5.00'}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"0.1\",\"days\":3,\"payment\":{\"kind\":\"cash\"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"0.1\",\"days\":3,\"payment\":{\"kind\":\"cash\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"0.1\",\"days\":3,\"payment\":{\"kind\":\"cash\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'days': 3, 'payment': {'kind': 'cash'}, 'total': '0.3'}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"0\",\"days\":True,\"payment\":{\"kind\":\"cash\"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"0\",\"days\":True,\"payment\":{\"kind\":\"cash\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"0\",\"days\":True,\"payment\":{\"kind\":\"cash\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.dailyRate', 'body.days']]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\" abc \"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\" abc \"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\" abc \"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'days': 1, 'payment': {'kind': 'voucher', 'code': 'ABC'}, 'total': '2'}]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\"A2\"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\"A2\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"voucher\",\"code\":\"A2\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.payment.voucher.code']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"cash\",\"code\":\"ABC\"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"cash\",\"code\":\"ABC\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"cash\",\"code\":\"ABC\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.payment.cash.code']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"other\"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"other\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":1,\"payment\":{\"kind\":\"other\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.payment']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":6,\"payment\":{\"kind\":\"cash\"}})",
+              "vi": "client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":6,\"payment\":{\"kind\":\"cash\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":6,\"payment\":{\"kind\":\"cash\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.days']]",
+            "nhom": "f3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "{\"RENT_DAYS\":\"2\"}\nclient.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":3,\"payment\":{\"kind\":\"cash\"}})",
+              "vi": "{\"RENT_DAYS\":\"2\"}\nclient.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":3,\"payment\":{\"kind\":\"cash\"}})"
+            },
+            "goi": "show(client.post(\"/rental\", json={\"dailyRate\":\"2\",\"days\":3,\"payment\":{\"kind\":\"cash\"}}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "moiTruong": {
+              "RENT_DAYS": "2"
+            },
+            "mongDoi": "[422, ['body.days']]",
+            "nhom": "f3"
+          }
+        ],
+        "thangDiem": [
+          {
+            "ma": "f1",
+            "ten": "Money / Tiền",
+            "diem": 35
+          },
+          {
+            "ma": "f2",
+            "ten": "Payment / Thanh toán",
+            "diem": 40
+          },
+          {
+            "ma": "f3",
+            "ten": "Limits / Giới hạn",
+            "diem": 25
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "You use float for fractional prices. The calculation can lose precision.|||Bạn dùng float vì giá có phần lẻ. Phép tính có thể mất độ chính xác."
+        },
+        {
+          "loi": "You check extras only at the top. Cash must reject voucher codes too.|||Bạn chỉ kiểm trường thừa ở ngoài. Nhánh tiền mặt cũng phải từ chối mã phiếu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

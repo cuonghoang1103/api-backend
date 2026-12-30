@@ -1,0 +1,388 @@
+{
+  "trackSlug": "fastapi-practice",
+  "moduleSlug": "fa-3-5-lab",
+  "lesson": {
+    "course": "fastapi",
+    "slug": "fa-3-5-lab"
+  },
+  "exercises": [
+    {
+      "title": "The costume desk",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 100,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Huong handles costumes after a show. Performers may look up another person's item and staff may return one twice. She needs ownership checks and reliable cleanup.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named <code>app</code> in <code>main.py</code>.</li><li>Use <code>store()</code> through <code>Depends</code> to supply the stock.</li><li>Read X-Card in <code>person</code>. Only A and B are known. Others get 401 with {\"detail\":\"unknown\"}.</li><li>After identification use a <code>session</code> dependency that uses <code>yield</code>. Log <code>open</code> and <code>close</code> once even on errors.</li><li>Write <code>view</code> for GET /costumes/{code} returning 200 with {\"name\":…}.</li><li>Write <code>give_back</code> for POST /costumes/{code}/return to mark a return and send 200 with {\"returned\":true}.</li><li>Repeat returns get 409 with {\"detail\":\"returned\"}.</li><li>Both paths return 404 with {\"detail\":\"missing\"} for missing or foreign items.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /costumes/X {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"name\":\"Cape\"} · log = [\"open\",\"close\"]</code></td></tr><tr><td><code>GET /costumes/X</code></td><td><code>401 · {\"detail\":\"unknown\"} · log = []</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then send <code>GET /costumes/X</code> with <code>X-Card: A</code> for 200 <code>{\"name\":\"Cape\"}</code>.</p>",
+      "problemHtmlVi": "<p>Hương nhận trả phục trang sau buổi diễn. Một nghệ sĩ có thể tra nhầm đồ của bạn diễn, còn nhân viên đôi khi bấm trả hai lần. Hương cần kiểm chủ sở hữu và trả phiên làm việc kể cả khi từ chối.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên <code>app</code> trong <code>main.py</code>.</li><li>Dùng <code>store()</code> qua <code>Depends</code> để cấp kho có sẵn.</li><li>Đọc X-Card trong <code>person</code>. Chỉ biết A và B, người khác nhận 401 với {\"detail\":\"unknown\"}.</li><li>Sau khi nhận diện, dùng <code>session</code> có <code>yield</code>, ghi <code>open</code> và <code>close</code> đúng một lần cho mỗi người đã biết, kể cả khi lỗi.</li><li>Viết <code>view</code> cho GET /costumes/{code} trả 200 với {\"name\":…}.</li><li>Viết <code>give_back</code> cho POST /costumes/{code}/return để đánh dấu đã trả và gửi 200 với {\"returned\":true}.</li><li>Lần trả sau nhận 409 với {\"detail\":\"returned\"}.</li><li>Cả hai đường trả 404 với {\"detail\":\"missing\"} nếu thiếu hoặc thuộc người khác.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /costumes/X {\"X-Card\":\"A\"}</code></td><td><code>200 · {\"name\":\"Cape\"} · log = [\"open\",\"close\"]</code></td></tr><tr><td><code>GET /costumes/X</code></td><td><code>401 · {\"detail\":\"unknown\"} · log = []</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi gửi <code>GET /costumes/X</code> với <code>X-Card: A</code> để thấy 200 <code>{\"name\":\"Cape\"}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.get(\"/costumes/X\", headers={\"X-Card\":\"A\"})\nlog",
+          "output": "[200, {'name': 'Cape'}, ['open', 'close']]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Map identification, session opening, lookup and update.|||Bạn vẽ thứ tự nhận diện, mở phiên, tra đồ và cập nhật.",
+        "Find where both routes can share an ownership check.|||Bạn xem hai đường có thể dùng chung phép kiểm chủ sở hữu ở đâu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nlog = []\nstock = {\n    \"X\": {\"owner\": \"A\", \"name\": \"Cape\", \"returned\": False},\n    \"Y\": {\"owner\": \"B\", \"name\": \"Hat\", \"returned\": False},\n}\n\n\ndef store():\n    return stock\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\nlog = []\nstock = {\n    \"X\": {\"owner\": \"A\", \"name\": \"Cape\", \"returned\": False},\n    \"Y\": {\"owner\": \"B\", \"name\": \"Hat\", \"returned\": False},\n}\n\n\ndef store():\n    return stock\n\n\ndef person(x_card: str | None = Header(None)):\n    if x_card not in (\"A\", \"B\"):\n        raise HTTPException(401, \"unknown\")\n    return x_card\n\n\ndef session(\n    who: Annotated[str, Depends(person)], items: Annotated[dict, Depends(store)]\n):\n    log.append(\"open\")\n    try:\n        yield who, items\n    finally:\n        log.append(\"close\")\n\n\ndef find(code: str, data: Annotated[tuple, Depends(session)]):\n    who, items = data\n    if code not in items or items[code][\"owner\"] != who:\n        raise HTTPException(404, \"missing\")\n    return items[code]\n\n\n@app.get(\"/costumes/{code}\")\ndef view(item: Annotated[dict, Depends(find)]):\n    return {\"name\": item[\"name\"]}\n\n\n@app.post(\"/costumes/{code}/return\")\ndef give_back(item: Annotated[dict, Depends(find)]):\n    if item[\"returned\"]:\n        raise HTTPException(409, \"returned\")\n    item[\"returned\"] = True\n    return {\"returned\": True}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Person checks the card before session opens. Find checks the code and owner in the injected store. View returns the name and <code>give_back</code> checks the return flag. The session closes.</p>\n<p>Checking ownership only on reads lets performers return another person's item. The inventory then shows a false return.</p>\n<p>Override the store and test both routes with new records.</p>",
+      "solutionExplanationHtmlVi": "<p>Person kiểm thẻ trước khi session mở phiên. Find dùng kho do store cấp để tra mã và chủ. View trả tên, còn <code>give_back</code> kiểm đã trả chưa. Cuối cùng phiên được đóng.</p>\n<p>Nếu chỉ kiểm chủ khi xem, nghệ sĩ vẫn có thể trả nhầm đồ của người khác. Kho sẽ báo món đồ đã về dù nó còn ở sân khấu.</p>\n<p>Bạn nên thay kho trong bài kiểm để thử cả hai đường với cùng dữ liệu mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Run python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.get(\"/costumes/X\", headers={\"X-Card\":\"A\"})\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/costumes/X\", headers={\"X-Card\":\"A\"})\nlog",
+              "vi": "client.get(\"/costumes/X\", headers={\"X-Card\":\"A\"})\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.get(\"/costumes/X\", headers={\"X-Card\":\"A\"})",
+            "mongDoi": "[200, {'name': 'Cape'}, ['open', 'close']]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/costumes/X\")\nlog",
+              "vi": "client.get(\"/costumes/X\")\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.get(\"/costumes/X\")",
+            "mongDoi": "[401, {'detail': 'unknown'}, []]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/costumes/Y\", headers={\"X-Card\":\"A\"})\nlog",
+              "vi": "client.get(\"/costumes/Y\", headers={\"X-Card\":\"A\"})\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.get(\"/costumes/Y\", headers={\"X-Card\":\"A\"})",
+            "mongDoi": "[404, {'detail': 'missing'}, ['open', 'close']]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/costumes/Z\", headers={\"X-Card\":\"B\"})",
+              "vi": "client.get(\"/costumes/Z\", headers={\"X-Card\":\"B\"})"
+            },
+            "goi": "show(client.get(\"/costumes/Z\", headers={\"X-Card\":\"B\"}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[404, {'detail': 'missing'}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})\nlog",
+              "vi": "client.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})",
+            "mongDoi": "[200, {'returned': True}, ['open', 'close']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})\nclient.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})\nlog",
+              "vi": "client.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})\nclient.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nclient.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})\nr = client.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})",
+            "mongDoi": "[409, {'detail': 'returned'}, ['open', 'close', 'open', 'close']]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/costumes/Y/return\", headers={\"X-Card\":\"A\"})\nstock[\"Y\"][\"returned\"]",
+              "vi": "client.post(\"/costumes/Y/return\", headers={\"X-Card\":\"A\"})\nstock[\"Y\"][\"returned\"]"
+            },
+            "goi": "[*show(r), stock[\"Y\"][\"returned\"]]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.post(\"/costumes/Y/return\", headers={\"X-Card\":\"A\"})",
+            "mongDoi": "[404, {'detail': 'missing'}, False]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/costumes/X/return\", headers={\"X-Card\":\"C\"})\nlog",
+              "vi": "client.post(\"/costumes/X/return\", headers={\"X-Card\":\"C\"})\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.post(\"/costumes/X/return\", headers={\"X-Card\":\"C\"})",
+            "mongDoi": "[401, {'detail': 'unknown'}, []]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "app.dependency_overrides[store] = lambda: {\"X\":{\"owner\":\"A\",\"name\":\"Mask\",\"returned\":False}}\nclient.get(\"/costumes/X\", headers={\"X-Card\":\"A\"})",
+              "vi": "app.dependency_overrides[store] = lambda: {\"X\":{\"owner\":\"A\",\"name\":\"Mask\",\"returned\":False}}\nclient.get(\"/costumes/X\", headers={\"X-Card\":\"A\"})"
+            },
+            "goi": "show(client.get(\"/costumes/X\", headers={\"X-Card\":\"A\"}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\napp.dependency_overrides[store] = lambda: {\"X\":{\"owner\":\"A\",\"name\":\"Mask\",\"returned\":False}}",
+            "mongDoi": "[200, {'name': 'Mask'}]",
+            "nhom": "f3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "app.dependency_overrides[store] = lambda: {\"X\":{\"owner\":\"A\",\"name\":\"Mask\",\"returned\":True}}\nclient.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})",
+              "vi": "app.dependency_overrides[store] = lambda: {\"X\":{\"owner\":\"A\",\"name\":\"Mask\",\"returned\":True}}\nclient.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"})"
+            },
+            "goi": "show(client.post(\"/costumes/X/return\", headers={\"X-Card\":\"A\"}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\napp.dependency_overrides[store] = lambda: {\"X\":{\"owner\":\"A\",\"name\":\"Mask\",\"returned\":True}}",
+            "mongDoi": "[409, {'detail': 'returned'}]",
+            "nhom": "f3"
+          }
+        ],
+        "thangDiem": [
+          {
+            "ma": "f1",
+            "ten": "Access / Quyền",
+            "diem": 30
+          },
+          {
+            "ma": "f2",
+            "ten": "Returns / Trả đồ",
+            "diem": 40
+          },
+          {
+            "ma": "f3",
+            "ten": "Overrides / Ghi đè",
+            "diem": 30
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "You check existence alone. Ownership matters too.|||Bạn chỉ kiểm mã có tồn tại. Món đồ còn phải đúng chủ."
+        },
+        {
+          "loi": "You call store directly. Tests cannot replace that source.|||Bạn gọi store trực tiếp để lấy kho. Bài kiểm không thay được nguồn này."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The library transfer",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 100,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>Oanh moves books from shelf A to B in batches. A missing code or failed write must leave the whole batch untouched. Readers can only view the shelves.</p><h4>Requirements</h4><ul><li>Keep the FastAPI app named <code>app</code> in <code>main.py</code>.</li><li>Write <code>move</code> for POST /move.</li><li>Read X-Role. Unknown callers get 401 with {\"detail\":\"unknown\"} and readers get 403 with {\"detail\":\"denied\"}.</li><li>Only clerk can move books. Use a <code>session</code> dependency that uses <code>yield</code> and log <code>open</code> and <code>close</code> even on errors.</li><li>Accept only <code>codes</code> as a nonempty list of strings. Invalid input gets 422.</li><li>Missing <code>codes</code> get 404 with {\"detail\":\"missing\"}.</li><li>Build a new dictionary with selected shelves set to B and pass it to the writer from <code>save</code> via <code>Depends</code>.</li><li>Save errors get 503 with {\"detail\":\"offline\"} and leave stock intact.</li><li>Return 200 with <code>moved</code> as the distinct count and <code>hour</code> from <code>clock</code>.</li><li>Write public <code>shelves()</code> for GET /shelves returning 200 with current stock.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /shelves</code></td><td><code>200 · {\"a\":\"A\",\"b\":\"A\",\"c\":\"A\"}</code></td></tr><tr><td><code>POST /move · X-Role: clerk · {\"codes\":[\"a\",\"b\",\"a\"]}</code></td><td><code>200 · {\"moved\":2,\"hour\":9}</code></td></tr></tbody></table><p>The web grader uses a local TestClient. In VS Code use the normal <code>fastapi.testclient.TestClient</code> with httpx. Keep the supplied files beside main.py.</p><p>On your machine, save <code>main.py</code>, run <code>fastapi dev</code>, open <code>/docs</code>, then try <code>GET /shelves</code> and expect 200 with <code>{\"a\":\"A\",\"b\":\"A\",\"c\":\"A\"}</code>.</p>",
+      "problemHtmlVi": "<p>Thủ thư Oanh chuyển sách từ kệ A sang B theo từng nhóm. Nếu thiếu một mã hoặc kho từ chối lưu, Oanh cần cả nhóm giữ nguyên vị trí. Người đọc chỉ được xem danh sách kệ.</p><h4>Yêu cầu</h4><ul><li>Giữ ứng dụng FastAPI tên <code>app</code> trong <code>main.py</code>.</li><li>Viết <code>move</code> cho POST /move.</li><li>Đọc X-Role. Người lạ nhận 401 với {\"detail\":\"unknown\"}, reader nhận 403 với {\"detail\":\"denied\"}.</li><li>Chỉ clerk được chuyển. Dùng <code>session</code> có <code>yield</code>, ghi <code>open</code> và <code>close</code> kể cả khi lỗi.</li><li>JSON chỉ nhận <code>codes</code> là danh sách chuỗi không rỗng. Sai nhận 422.</li><li>Thiếu mã trong kho thì trả 404 với {\"detail\":\"missing\"}.</li><li>Tạo từ điển mới, đặt các kệ được chọn thành B và truyền cho hàm lưu do <code>save</code> cấp qua <code>Depends</code>.</li><li>Lưu lỗi trả 503 với {\"detail\":\"offline\"} và giữ nguyên kho.</li><li>Trả 200 với <code>moved</code> là số mã khác nhau và <code>hour</code> từ dependency <code>clock</code>.</li><li>Viết <code>shelves()</code> cho GET /shelves, công khai, trả 200 cùng kho hiện tại.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /shelves</code></td><td><code>200 · {\"a\":\"A\",\"b\":\"A\",\"c\":\"A\"}</code></td></tr><tr><td><code>POST /move · X-Role: clerk · {\"codes\":[\"a\",\"b\",\"a\"]}</code></td><td><code>200 · {\"moved\":2,\"hour\":9}</code></td></tr></tbody></table><p>Trên web, máy chấm gọi API bằng TestClient trong bộ nhớ. Ở VS Code, dùng <code>fastapi.testclient.TestClient</code> thông thường với httpx. Đặt các tệp cho sẵn cạnh main.py.</p><p>Trên máy mình, bạn lưu <code>main.py</code>, chạy <code>fastapi dev</code>, mở <code>/docs</code> rồi thử <code>GET /shelves</code> và xem mã 200 cùng nội dung <code>{\"a\":\"A\",\"b\":\"A\",\"c\":\"A\"}</code>.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "client.get(\"/shelves\")",
+          "output": "[200, {'a': 'A', 'b': 'A', 'c': 'A'}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "Trace the batch from permission checks to confirmation.|||Bạn theo dữ liệu từ lúc kiểm quyền tới khi báo đã chuyển.",
+        "Find where to build a copy before calling the writer.|||Bạn tìm chỗ tạo bản mới trước khi gọi hàm lưu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\n\napp = FastAPI()\nstock = {\"a\": \"A\", \"b\": \"A\", \"c\": \"A\"}\nlog = []\n\n\ndef clock():\n    return 9\n\n\ndef save():\n    return stock.update\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from typing import Annotated, Callable\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\nfrom pydantic import BaseModel, ConfigDict, Field\n\napp = FastAPI()\n\nstock = {\"a\": \"A\", \"b\": \"A\", \"c\": \"A\"}\nlog = []\n\n\ndef clock():\n    return 9\n\n\ndef save():\n    return stock.update\n\n\nclass Form(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    codes: list[str] = Field(min_length=1)\n\n\ndef authorize(x_role: str | None = Header(None)):\n    if x_role not in (\"clerk\", \"reader\"):\n        raise HTTPException(401, \"unknown\")\n    if x_role != \"clerk\":\n        raise HTTPException(403, \"denied\")\n\n\ndef session(\n    auth: Annotated[None, Depends(authorize)],\n    writer: Annotated[Callable, Depends(save)],\n):\n    log.append(\"open\")\n    try:\n        yield writer\n    finally:\n        log.append(\"close\")\n\n\n@app.get(\"/shelves\")\ndef shelves():\n    return stock\n\n\n@app.post(\"/move\")\ndef move(\n    form: Form,\n    write: Annotated[Callable, Depends(session)],\n    hour: Annotated[int, Depends(clock)],\n):\n    codes = set(form.codes)\n    if not codes <= stock.keys():\n        raise HTTPException(404, \"missing\")\n    updated = stock | dict.fromkeys(codes, \"B\")\n    write(updated)\n    return {\"moved\": len(codes), \"hour\": hour}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After the role check, session supplies a writer. Move validates all codes, builds a copy and saves it. Success returns the distinct count and hour. Open sessions always close.</p>\n<p>Changing stock before saving leaves a changed list after 503. Readers may look on the wrong shelf.</p>\n<p>Simulate a failed write and read the public list again.</p>",
+      "solutionExplanationHtmlVi": "<p>Sau khi kiểm vai, session cấp hàm lưu cho move. Move kiểm mọi mã, tạo bản mới rồi lưu. Thành công mới trả số mã khác nhau và giờ. Phiên luôn được đóng khi đã mở.</p>\n<p>Nếu sửa kho trước khi lưu, Oanh nhận 503 nhưng danh sách đã đổi. Người đọc sẽ đi tìm sách sai kệ.</p>\n<p>Bạn nên giả lập lỗi lưu rồi đọc lại danh sách bằng đường công khai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n",
+          "probe.py": "import caller\n\ndef seconds(start):\n    dt = round(caller.now() - start, 3)\n    return int(dt) if dt.is_integer() else dt\n\ndef show(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    try:\n        data = r.json()\n    except ValueError:\n        data = r.text\n    if r.status_code == 422 and isinstance(data, dict) and isinstance(data.get(\"detail\"), list):\n        data = sorted(\".\".join(map(str, e[\"loc\"])) for e in data[\"detail\"])\n    return [r.status_code, data]\n",
+          "try_api.py": "\"\"\"Run python try_api.py next to main.py with fastapi[standard] and httpx.\n\"\"\"\nfrom fastapi.testclient import TestClient\nfrom main import app\n\nwith TestClient(app, raise_server_exceptions=False, follow_redirects=False) as client:\n    response = client.get(\"/shelves\")\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.get(\"/shelves\")",
+              "vi": "client.get(\"/shelves\")"
+            },
+            "goi": "show(client.get(\"/shelves\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[200, {'a': 'A', 'b': 'A', 'c': 'A'}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/move\", json={\"codes\":[\"a\"]})\nlog",
+              "vi": "client.post(\"/move\", json={\"codes\":[\"a\"]})\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.post(\"/move\", json={\"codes\":[\"a\"]})",
+            "mongDoi": "[401, {'detail': 'unknown'}, []]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/move\", headers={\"X-Role\":\"reader\"}, json={\"codes\":[\"a\"]})\nlog",
+              "vi": "client.post(\"/move\", headers={\"X-Role\":\"reader\"}, json={\"codes\":[\"a\"]})\nlog"
+            },
+            "goi": "[*show(r), log]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.post(\"/move\", headers={\"X-Role\":\"reader\"}, json={\"codes\":[\"a\"]})",
+            "mongDoi": "[403, {'detail': 'denied'}, []]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[]})",
+              "vi": "client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[]})"
+            },
+            "goi": "show(client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[]}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds",
+            "mongDoi": "[422, ['body.codes']]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"a\",\"b\",\"a\"]})\n[log, client.get(\"/shelves\").json()]",
+              "vi": "client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"a\",\"b\",\"a\"]})\n[log, client.get(\"/shelves\").json()]"
+            },
+            "goi": "[*show(r), [log, client.get(\"/shelves\").json()]]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"a\",\"b\",\"a\"]})",
+            "mongDoi": "[200, {'moved': 2, 'hour': 9}, [['open', 'close'], {'a': 'B', 'b': 'B', 'c': 'A'}]]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"b\",\"x\"]})\n[log, stock]",
+              "vi": "client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"b\",\"x\"]})\n[log, stock]"
+            },
+            "goi": "[*show(r), [log, stock]]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\nr = client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"b\",\"x\"]})",
+            "mongDoi": "[404, {'detail': 'missing'}, [['open', 'close'], {'a': 'A', 'b': 'A', 'c': 'A'}]]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "app.dependency_overrides[clock] = lambda: 17\nclient.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"c\"]})",
+              "vi": "app.dependency_overrides[clock] = lambda: 17\nclient.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"c\"]})"
+            },
+            "goi": "show(client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"c\"]}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\napp.dependency_overrides[clock] = lambda: 17",
+            "mongDoi": "[200, {'moved': 1, 'hour': 17}]",
+            "nhom": "f3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "def fail(data):\n    raise HTTPException(503, \"offline\")\napp.dependency_overrides[save] = lambda: fail\nclient.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"a\",\"b\"]})\n[log, stock]",
+              "vi": "def fail(data):\n    raise HTTPException(503, \"offline\")\napp.dependency_overrides[save] = lambda: fail\nclient.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"a\",\"b\"]})\n[log, stock]"
+            },
+            "goi": "[*show(r), [log, stock]]",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False, follow_redirects=False)\nfrom probe import show, seconds\ndef fail(data):\n    raise HTTPException(503, \"offline\")\napp.dependency_overrides[save] = lambda: fail\nr = client.post(\"/move\", headers={\"X-Role\":\"clerk\"}, json={\"codes\":[\"a\",\"b\"]})",
+            "mongDoi": "[503, {'detail': 'offline'}, [['open', 'close'], {'a': 'A', 'b': 'A', 'c': 'A'}]]",
+            "nhom": "f3"
+          }
+        ],
+        "thangDiem": [
+          {
+            "ma": "f1",
+            "ten": "Access / Quyền",
+            "diem": 30
+          },
+          {
+            "ma": "f2",
+            "ten": "Transfer / Chuyển",
+            "diem": 35
+          },
+          {
+            "ma": "f3",
+            "ten": "Overrides / Ghi đè",
+            "diem": 35
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "You update books as you find them. A late failure leaves a partial move.|||Bạn cập nhật từng cuốn ngay khi tìm thấy. Mã sai cuối nhóm sẽ làm thay đổi dở dang."
+        },
+        {
+          "loi": "You count submitted entries. Repeated codes count once.|||Bạn đếm số phần tử gửi lên. Một mã lặp chỉ tính một lần."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

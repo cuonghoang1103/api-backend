@@ -44,6 +44,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'docker-practice': 'docker',
   'rag-practice': 'rag-vector-search',
   'agents-practice': 'ai-agents',
+  'fastapi-practice': 'fastapi',
 });
 
 /**
@@ -52,6 +53,23 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'fastapi-practice': {
+    get 0() { return dich('Vì sao FastAPI', 'Why FastAPI'); },
+    get 1() { return dich('Routing và Pydantic căn bản', 'Routing and Pydantic basics'); },
+    get 2() { return dich('Pydantic v2 đào sâu', 'Pydantic v2 in depth'); },
+    get 3() { return dich('Dependency Injection', 'Dependency injection'); },
+    get 4() { return dich('Cơ sở dữ liệu với SQLModel/SQLAlchemy', 'Database with SQLModel/SQLAlchemy'); },
+    get 5() { return dich('Xác thực', 'Authentication'); },
+    get 6() { return dich('Tác vụ nền', 'Background tasks and jobs'); },
+    get 7() { return dich('Streaming cho phản hồi AI', 'Streaming for AI responses'); },
+    get 8() { return dich('Lỗi, middleware và CORS', 'Errors, middleware and CORS'); },
+    get 9() { return dich('Test FastAPI', 'Testing FastAPI'); },
+    get 10() { return dich('Docker và deploy', 'Docker and deployment'); },
+    get 11() { return dich('Dự án cuối khoá: API AI có streaming', 'Capstone: a streaming AI API'); },
+    get 12() { return dich('Tự tấn công API của mình', 'Attack your own API'); },
+    get 13() { return dich('Chịu tải', 'Under load'); },
+    get 14() { return dich('Kết khoá và phỏng vấn', 'The end, and the interview'); },
+  },
   'docker-practice': {
     get 1() { return dich('Container & image: mô hình tư duy', 'Containers & images: the mental model'); },
     get 2() { return dich('Chạy container', 'Running containers'); },
@@ -433,7 +451,7 @@ export function soBaiTrongTen(name: string): string | null {
 
 export function tenChuong(trackSlug: string, so: number): string {
   const ten = TEN_CHUONG[trackSlug]?.[so];
-  if (trackSlug === 'java-core-practice' && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
+  if ((trackSlug === 'java-core-practice' || trackSlug === 'fastapi-practice') && so === 0) return dich(`Mục 0 — ${ten}`, `Section 0 — ${ten}`);
   return ten ? dich(`Chương ${so} — ${ten}`, `Chapter ${so} — ${ten}`) : dich(`Chương ${so}`, `Chapter ${so}`);
 }
 

@@ -1,0 +1,188 @@
+{
+  "trackSlug": "fastapi-practice",
+  "moduleSlug": "fa-8-7-lab",
+  "lesson": {
+    "course": "fastapi",
+    "slug": "fa-8-7-lab"
+  },
+  "exercises": [
+    {
+      "title": "Handover image",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 100,
+      "concepts": [],
+      "prerequisites": [],
+      "tags": [
+        "fastapi",
+        "python"
+      ],
+      "problemHtml": "<p>A buyer sends a handover photo just as storage fails. The desk reports success, but Hai cannot find the image in the file. He needs a reliable count of completed uploads and a reference for every rejection.</p><h4>What you have</h4><p>The input model <code>Packet</code> takes a string name, an ordered list of ASCII pieces and an optional failure flag <code>broken</code>. The store <code>records</code> starts empty. The helper <code>reject</code> logs a code and returns a numbered error.</p><h4>Requirements</h4><ul><li>Implement <code>GET /proofs</code> for a 200 count of saved photos, initially <code>{\"count\": 0}</code>.</li><li>Accept <code>Packet</code> at <code>POST /proof</code>. Check the total before appending each piece and reject anything above eight characters with <code>large</code> and 413.</li><li>Reject a missing <code>PIC</code> prefix with <code>type</code> and 415. Then check <code>broken</code> and use <code>disk</code> and 503 on failure.</li><li>Leave storage untouched on rejection. On success save the joined text under a string ID starting at 1 and return 200 with <code>{\"id\": \"1\"}</code> first.</li></ul><h4>Try it</h4><table><thead><tr><th>Request</th><th>Result</th></tr></thead><tbody><tr><td><code>GET /proofs</code></td><td><code>200 · {\"count\":0}</code></td></tr><tr><td><code>POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\",\"abc\"]}</code></td><td><code>200 · {\"id\":\"1\"}</code></td></tr></tbody></table><p>Save main.py, run fastapi dev, open /docs and send name a and pieces [\"PIC\"] to POST /proof. Expect 200 and ID 1.</p>",
+      "problemHtmlVi": "<p>Hải phụ trách hồ sơ bàn giao căn hộ. Một khách gửi ảnh nhưng ổ đĩa hỏng ngay trước lúc lưu, trong khi quầy vẫn báo đã nhận. Hải cần biết ảnh nào thực sự có trong kho và có số để tra từng lần từ chối.</p><h4>Đã có sẵn</h4><p><code>Packet</code> có <code>name</code> dạng chuỗi, <code>pieces</code> là danh sách đoạn ASCII và <code>broken</code> mặc định sai. <code>records</code> lưu ảnh, còn <code>reject(code, status)</code> ghi mã lỗi vào <code>log</code> và trả phản hồi có số <code>ticket</code>.</p><h4>Yêu cầu</h4><ul><li>Viết <code>GET /proofs</code> trả 200 với số ảnh đã lưu, ban đầu là <code>{\"count\": 0}</code>.</li><li>Viết <code>POST /proof</code> nhận <code>Packet</code>. Trước khi nối từng mẩu, tính độ dài sau khi nối. Nếu vượt 8 ký tự, gọi <code>reject</code> với mã <code>large</code> và trạng thái 413.</li><li>Nếu chuỗi không bắt đầu bằng <code>PIC</code>, gọi <code>reject</code> với mã <code>type</code> và trạng thái 415. Sau đó kiểm <code>broken</code>. Nếu cờ đúng, gọi <code>reject</code> với mã <code>disk</code> và trạng thái 503.</li><li>Khi lỗi, giữ nguyên kho. Khi thành công, lưu chuỗi theo mã dạng chữ tăng từ 1 và trả 200 với <code>{\"id\": \"1\"}</code> ở lượt đầu.</li></ul><h4>Gọi thử</h4><table><thead><tr><th>Lời gọi</th><th>Nhận về</th></tr></thead><tbody><tr><td><code>GET /proofs</code></td><td><code>200 · {\"count\":0}</code></td></tr><tr><td><code>POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\",\"abc\"]}</code></td><td><code>200 · {\"id\":\"1\"}</code></td></tr></tbody></table><p>Trên máy mình, lưu main.py, chạy fastapi dev, mở /docs rồi thử POST /proof với name là a và pieces là [\"PIC\"], bạn sẽ thấy 200 với mã 1.</p>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "GET /proofs",
+          "output": "[200, {'count': 0}]",
+          "explanation": null
+        }
+      ],
+      "hintsJson": [
+        "What distinguishes two photos with the same name?|||Nếu hai khách gửi cùng tên, kho phân biệt bằng gì?",
+        "Place all rejection paths before the write to `records`.|||Hãy đặt mọi nhánh từ chối trước lệnh ghi vào `records`."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Packet(BaseModel):\n    name: str\n    pieces: list[str]\n    broken: bool = False\n\n\nrecords = {}\nlog = []\n\n\ndef reject(code, status):\n    log.append(code)\n    return JSONResponse({\"code\": code, \"ticket\": len(log)}, status_code=status)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "from fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Packet(BaseModel):\n    name: str\n    pieces: list[str]\n    broken: bool = False\n\n\nrecords = {}\nlog = []\n\n\ndef reject(code, status):\n    log.append(code)\n    return JSONResponse({\"code\": code, \"ticket\": len(log)}, status_code=status)\n\n\n@app.post(\"/proof\")\ndef proof(packet: Packet):\n    data = \"\"\n    for piece in packet.pieces:\n        if len(data) + len(piece) > 8:\n            return reject(\"large\", 413)\n        data += piece\n    if not data.startswith(\"PIC\"):\n        return reject(\"type\", 415)\n    if packet.broken:\n        return reject(\"disk\", 503)\n    key = str(len(records) + 1)\n    records[key] = data\n    return {\"id\": key}\n\n\n@app.get(\"/proofs\")\ndef count():\n    return {\"count\": len(records)}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The handler checks the combined length before each append. A broken upload starting with <code>PIC</code> passes the first two checks, then logs <code>disk</code> and returns a 503 ticket. Only a successful upload increases the count.</p>\n<p>An early record makes progress visible. A failed write would leave a phantom photo in the count, leading Hai to sign off an incomplete handover.</p>\n<p>The JSON is already in memory and <code>PIC</code> is a mock signature. A real service limits incoming bytes, decodes the image and renames a completed temporary file before publishing the record.</p>",
+      "solutionExplanationHtmlVi": "<p>Hàm cộng độ dài từng mẩu trước khi nối. Với <code>PIC</code> và cờ hỏng, dữ liệu qua kiểm kích thước và loại nhưng <code>reject</code> ghi <code>disk</code> rồi trả 503 cùng số vé. Chỉ lượt thành công mới làm số ảnh tăng.</p>\n<p>Ghi hồ sơ trước giúp quầy thấy tiến độ. Nếu bước lưu hỏng, Hải sẽ đếm cả ảnh chưa có và ký bàn giao khi hồ sơ còn thiếu.</p>\n<p>JSON đã vào bộ nhớ và <code>PIC</code> chỉ là dấu giả. Cổng thật cần giới hạn lúc nhận, giải mã ảnh, ghi tệp tạm rồi đổi tên trước khi công bố bản ghi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "goi": [
+          "fastapi"
+        ],
+        "tepDe": {
+          "caller.py": "\"\"\"Lets `fastapi.testclient.TestClient` run where there are no threads and no network, for example in a web page.\n\nImport this file once and write ordinary FastAPI tests. Time is pretend: when everybody is waiting, the clock jumps\nforward, so `await asyncio.sleep(30)` costs nothing and always lasts exactly 30 seconds.\n\"\"\"\nimport asyncio\nfrom contextvars import ContextVar\nimport json as _json\nfrom starlette.websockets import WebSocketDisconnect\n\nimport anyio.to_thread\nimport fastapi.testclient\nimport httpx\n\n\nclass _Loop(asyncio.base_events.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self._now = 0.0\n        self._selector = self\n\n    def time(self):\n        return self._now\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"everybody is waiting for something that will never happen\")\n        self._now += max(timeout, 0)\n        return []\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n    def run_in_executor(self, executor, func, *args):\n        done = self.create_future()\n        try:\n            done.set_result(func(*args))\n        except BaseException as error:\n            done.set_exception(error)\n        return done\n\n\n_delay = ContextVar(\"delay\", default=None)\n\n\ndef block(seconds):\n    \"\"\"Simulate a blocking device. Work handed to a worker delays only its caller.\"\"\"\n    delay = _delay.get()\n    if delay is None:\n        _loop._now += seconds\n    else:\n        delay.append(seconds)\n\n\nasync def _here(func, *args, **options):\n    delay = []\n    token = _delay.set(delay)\n    try:\n        result = func(*args)\n    finally:\n        _delay.reset(token)\n    if delay:\n        await asyncio.sleep(sum(delay))\n    return result\n\n\nanyio.to_thread.run_sync = _here\n_loop = _Loop()\n\n\ndef now():\n    \"\"\"Seconds on the pretend clock.\"\"\"\n    return _loop.time()\n\n\ndef run(work):\n    \"\"\"Runs one coroutine to the end and returns its result.\"\"\"\n    outside = asyncio._get_running_loop()\n    asyncio._set_running_loop(None)\n    try:\n        return _loop.run_until_complete(work)\n    finally:\n        asyncio._set_running_loop(outside)\n\n\nclass TestClient:\n    __test__ = False\n\n    def __init__(self, app, base_url=\"http://testserver\", raise_server_exceptions=True, headers=None, cookies=None, follow_redirects=True, root_path=\"\", client=(\"testclient\", 50000)):\n        self.app = app\n        way = httpx.ASGITransport(app=app, raise_app_exceptions=raise_server_exceptions, root_path=root_path, client=client)\n        self._http = httpx.AsyncClient(transport=way, base_url=base_url, headers={\"user-agent\": \"testclient\", **(headers or {})}, cookies=cookies, follow_redirects=follow_redirects)\n        self._life = None\n\n    @property\n    def headers(self):\n        return self._http.headers\n\n    @property\n    def cookies(self):\n        return self._http.cookies\n\n    async def arequest(self, method, url, **options):\n        return await self._http.request(method, url, **options)\n\n    def request(self, method, url, **options):\n        return run(self.arequest(method, url, **options))\n\n    def together(self, *calls):\n        \"\"\"Sends several requests at the same moment. Each call is (method, url) or (method, url, options).\"\"\"\n        async def all_of_them():\n            return await asyncio.gather(*(self.arequest(m, u, **(o[0] if o else {})) for m, u, *o in calls))\n        return run(all_of_them())\n\n    def pieces(self, method, url, headers=None, body=b\"\", leave_after=None):\n        \"\"\"Every piece of a streamed answer as (seconds, text). `leave_after`: the caller hangs up after that many pieces.\"\"\"\n        async def listen():\n            got, start, gone, first = [], _loop.time(), asyncio.Event(), [True]\n            address = self._http._merge_url(url)\n            head = [(k.lower().encode(), v.encode()) for k, v in {\"host\": address.host, **(headers or {})}.items()]\n            scope = {\"type\": \"http\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.4\"}, \"http_version\": \"1.1\", \"method\": method, \"scheme\": address.scheme, \"path\": address.path, \"raw_path\": address.raw_path, \"query_string\": address.query, \"root_path\": \"\", \"headers\": head, \"client\": (\"testclient\", 50000), \"server\": (address.host, 80)}\n\n            async def receive():\n                if first[0]:\n                    first[0] = False\n                    return {\"type\": \"http.request\", \"body\": body, \"more_body\": False}\n                await gone.wait()\n                return {\"type\": \"http.disconnect\"}\n\n            async def send(message):\n                if gone.is_set():\n                    raise OSError(\"the caller has hung up\")\n                if message[\"type\"] == \"http.response.body\" and message.get(\"body\"):\n                    got.append((round(_loop.time() - start, 3), message[\"body\"].decode()))\n                    if leave_after and len(got) >= leave_after:\n                        gone.set()\n            if leave_after:\n                scope[\"asgi\"][\"spec_version\"] = \"2.3\"\n            try:\n                await self.app(scope, receive, send)\n            except (OSError, Exception) as error:\n                if not gone.is_set():\n                    raise error\n            return got\n        return run(listen())\n\n    def __enter__(self):\n        inbox, self._heard = asyncio.Queue(), asyncio.Queue()\n        self._inbox = inbox\n\n        async def live():\n            try:\n                await self.app({\"type\": \"lifespan\", \"asgi\": {\"version\": \"3.0\"}, \"state\": {}}, inbox.get, self._heard.put)\n            except BaseException as error:\n                await self._heard.put({\"type\": \"crash\", \"error\": error})\n                raise\n\n        async def begin():\n            self._life = asyncio.ensure_future(live())\n            await inbox.put({\"type\": \"lifespan.startup\"})\n            return await self._heard.get()\n        answer = run(begin())\n        if answer[\"type\"] != \"lifespan.startup.complete\":\n            raise answer.get(\"error\") or RuntimeError(answer.get(\"message\", \"startup failed\"))\n        return self\n\n    def __exit__(self, *_):\n        async def end():\n            await self._inbox.put({\"type\": \"lifespan.shutdown\"})\n            await self._life\n        run(end())\n\n\nfor _verb in (\"get\", \"post\", \"put\", \"patch\", \"delete\", \"options\", \"head\"):\n    setattr(TestClient, _verb, (lambda verb: lambda self, url, **options: self.request(verb.upper(), url, **options))(_verb))\nfastapi.testclient.TestClient = TestClient\n\n# WebSocket\nclass _Socket:\n    def __init__(self, client, url, headers, subprotocols):\n        self.app = client.app\n        address = client._http._merge_url(url)\n        request = client._http.build_request(\"GET\", address, headers=headers)\n        self.scope = {\n            \"type\": \"websocket\", \"asgi\": {\"version\": \"3.0\", \"spec_version\": \"2.5\"},\n            \"http_version\": \"1.1\", \"scheme\": \"wss\" if address.scheme in (\"https\", \"wss\") else \"ws\",\n            \"path\": address.path, \"raw_path\": address.raw_path.split(b\"?\")[0],\n            \"query_string\": address.query, \"root_path\": \"\", \"headers\": [(k.lower(), v) for k, v in request.headers.raw],\n            \"client\": (\"testclient\", 50000), \"server\": (address.host, address.port or 80),\n            \"subprotocols\": list(subprotocols or []), \"state\": {},\n        }\n        self.inbox, self.outbox = asyncio.Queue(), asyncio.Queue()\n        self.closed = False\n    async def _serve(self):\n        try:\n            await self.app(self.scope, self.inbox.get, self.outbox.put)\n        except Exception as error:\n            self.outbox.put_nowait(error)\n        finally:\n            self.outbox.put_nowait({\"type\": \"websocket.close\", \"code\": 1006})\n    def __enter__(self):\n        self.inbox.put_nowait({\"type\": \"websocket.connect\"})\n        self.task = _loop.create_task(self._serve())\n        try:\n            answer = self._receive()\n            self.accepted_subprotocol = answer.get(\"subprotocol\")\n            return self\n        except BaseException:\n            self.__exit__()\n            raise\n\n    def _receive(self):\n        msg = run(self.outbox.get())\n        if isinstance(msg, Exception):\n            raise msg\n        if msg[\"type\"] == \"websocket.close\":\n            raise WebSocketDisconnect(msg.get(\"code\", 1000), msg.get(\"reason\", \"\"))\n        return msg\n\n    def send_text(self, data):\n        self.inbox.put_nowait({\"type\": \"websocket.receive\", \"text\": data})\n\n    def send_json(self, data):\n        self.send_text(_json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")))\n\n    def receive_text(self):\n        return self._receive()[\"text\"]\n\n    def receive_json(self):\n        return _json.loads(self.receive_text())\n\n    def close(self, code=1000, reason=None):\n        if not self.closed:\n            self.closed = True\n            self.inbox.put_nowait({\"type\": \"websocket.disconnect\", \"code\": code, \"reason\": reason or \"\"})\n\n    def __exit__(self, *_):\n        self.close()\n        run(self.task)\n\ndef _connect(self, url, subprotocols=None, **options):\n    return _Socket(self, url, options.get(\"headers\"), subprotocols)\n\n\nTestClient.websocket_connect = _connect\n",
+          "probe.py": "def reply(r):\n    if not r.content:\n        return [r.status_code, \"\"]\n    if \"json\" in r.headers.get(\"content-type\",\"\"):\n        return [r.status_code, r.json()]\n    return [r.status_code, r.text]\n",
+          "try_api.py": "from fastapi.testclient import TestClient\nfrom main import app\n\n# Run with python try_api.py.\nwith TestClient(app, raise_server_exceptions=False) as client:\n    response = client.post(\"/proof\", json={'name': 'a', 'pieces': ['PIC', 'abc']})\n    print(response.status_code, response.text)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "GET /proofs",
+              "vi": "GET /proofs"
+            },
+            "goi": "reply(client.get(\"/proofs\"))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'count': 0}]",
+            "nhom": "f0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\",\"abc\"]}",
+              "vi": "POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\",\"abc\"]}"
+            },
+            "goi": "reply(client.post(\"/proof\", json={'name': 'a', 'pieces': ['PIC', 'abc']}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[200, {'id': '1'}]",
+            "nhom": "f0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post('/proof',json={'name':'a','pieces':['PIC']})\nPOST /proof {\"name\":\"a\",\"pieces\":[\"PIC\"]}",
+              "vi": "client.post('/proof',json={'name':'a','pieces':['PIC']})\nPOST /proof {\"name\":\"a\",\"pieces\":[\"PIC\"]}"
+            },
+            "goi": "reply(client.post(\"/proof\", json={'name': 'a', 'pieces': ['PIC']}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post('/proof',json={'name':'a','pieces':['PIC']})",
+            "mongDoi": "[200, {'id': '2'}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\",\"123456\"]}",
+              "vi": "POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\",\"123456\"]}"
+            },
+            "goi": "reply(client.post(\"/proof\", json={'name': 'a', 'pieces': ['PIC', '123456']}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[413, {'code': 'large', 'ticket': 1}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /proof {\"name\":\"a\",\"pieces\":[\"bad\"]}",
+              "vi": "POST /proof {\"name\":\"a\",\"pieces\":[\"bad\"]}"
+            },
+            "goi": "reply(client.post(\"/proof\", json={'name': 'a', 'pieces': ['bad']}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[415, {'code': 'type', 'ticket': 1}]",
+            "nhom": "f1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":true}",
+              "vi": "POST /proof {\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":true}"
+            },
+            "goi": "reply(client.post(\"/proof\", json={'name': 'a', 'pieces': ['PIC'], 'broken': True}))",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply",
+            "mongDoi": "[503, {'code': 'disk', 'ticket': 1}]",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/proof\", json={\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":True})\nrecords",
+              "vi": "client.post(\"/proof\", json={\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":True})\nrecords"
+            },
+            "goi": "records",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/proof\", json={\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":True})",
+            "mongDoi": "{}",
+            "nhom": "f2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "client.post(\"/proof\", json={\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":True})\nlog",
+              "vi": "client.post(\"/proof\", json={\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":True})\nlog"
+            },
+            "goi": "log",
+            "truoc": "import caller\nfrom fastapi.testclient import TestClient\nclient = TestClient(app, raise_server_exceptions=False)\nfrom probe import reply\nclient.post(\"/proof\", json={\"name\":\"a\",\"pieces\":[\"PIC\"],\"broken\":True})",
+            "mongDoi": "['disk']",
+            "nhom": "f2"
+          }
+        ],
+        "thangDiem": [
+          {
+            "ma": "f0",
+            "ten": "Read / Đọc",
+            "diem": 30
+          },
+          {
+            "ma": "f1",
+            "ten": "Write / Ghi",
+            "diem": 35
+          },
+          {
+            "ma": "f2",
+            "ten": "Failures / Lỗi",
+            "diem": 35
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "You check each small piece separately. Their total can exceed the limit.|||Bạn kiểm từng mẩu riêng vì mỗi mẩu nhỏ. Tổng vẫn có thể vượt trần."
+        },
+        {
+          "loi": "You use the supplied name for easy lookup. Equal names overwrite each other.|||Bạn dùng <code>name</code> làm khóa để dễ tìm. Hai ảnh cùng tên sẽ ghi đè nhau."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

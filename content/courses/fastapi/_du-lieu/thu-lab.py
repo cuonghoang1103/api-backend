@@ -20,7 +20,7 @@ def cham_mot(viec):
         if SO in ("9", "11"):   # như máy người học: thư mục ví dụ nằm trong dự án có pyproject.toml (30/12/2026: bộ chấm từng hỏng đúng vì chỗ này)
             shutil.copy(DAY.parent / "pyproject.toml", t); t = Path(t) / "lessons" / Path(t).name; t.mkdir(parents=True)
         t = Path(t); shutil.copytree(DAY / bo, t, dirs_exist_ok=True); shutil.copytree(DATA, t / "data")
-        for f in ("world", "label", "desk", "pg", "stock", "breaker", "tour", CHAM): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
+        for f in ("world", "label", "desk", "pg", "stock", "breaker", "tour", "house", CHAM): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
         if tep:
             s = (t / tep).read_text(encoding="utf-8"); assert s.count(cu) >= 1, f"không thấy chỗ cài: {ten}"; (t / tep).write_text(s.replace(cu, moi, 1), encoding="utf-8")
         if SO in ("9", "11") or re.search("TestClient|Popen", (t / f"{CHAM}.py").read_text(encoding="utf-8")):   # bộ chấm tự nạp hay tự bật main.py

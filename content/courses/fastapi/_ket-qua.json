@@ -1797,5 +1797,159 @@
    "$ uv run try_it.py\nten words ('done', None)\n          [(3, 'writing', None), (6, 'writing', None), (9, 'writing', None), (10, 'done', None)]\nsilence   ('failed', 'silent')\n          [(2, 'failed', 'silent')]\ncut       ('failed', 'cut_off')\n          [(1, 'failed', 'cut_off')]\nstopped   ('failed', 'stopped')\n          [(3, 'writing', None), (4, 'failed', 'stopped')]",
    "$ uv run try_it.py\nten words ('done', None)\n          [(3, 'writing', None), (6, 'writing', None), (9, 'writing', None), (10, 'done', None)]\nsilence   ('failed', 'silent')\n          [(2, 'failed', 'silent')]\ncut       ('failed', 'cut_off')\n          [(1, 'failed', 'cut_off')]\nstopped   ('failed', 'stopped')\n          [(3, 'writing', None), (4, 'failed', 'stopped')]"
   ]
+ },
+ "12-3-tep": {
+  "bam": "bbe7a895cf1c97",
+  "ra": [
+   "$ uv run visit.py\nbefore:  {'hello': 'Sao Mai Express'}\nreads:   {'content': 'CHAT_KEY=only-an-example\\n'}\nwrites:  201\nrestart: {'hello': 'this house belongs to me now'}",
+   "$ uv run visit.py\nbefore:  {'hello': 'Sao Mai Express'}\nreads:   {'content': 'CHAT_KEY=only-an-example\\n'}\nwrites:  201\nrestart: {'hello': 'this house belongs to me now'}"
+  ]
+ },
+ "12-3-cho": {
+  "bam": "ab973e8edc5cce",
+  "ra": [
+   "$ uv run place.py\n                    where it ends up  after replace('../', '')\ndoor.jpg            inside            inside\n2026/door.jpg       inside            inside\n../main.py          OUTSIDE           inside\n....//main.py       inside            OUTSIDE\n/etc/hosts          OUTSIDE           OUTSIDE\na/../../main.py     OUTSIDE           inside\n..                  OUTSIDE           OUTSIDE\nphotos/../door.jpg  inside            inside",
+   "$ uv run place.py\n                    where it ends up  after replace('../', '')\ndoor.jpg            inside            inside\n2026/door.jpg       inside            inside\n../main.py          OUTSIDE           inside\n....//main.py       inside            OUTSIDE\n/etc/hosts          OUTSIDE           OUTSIDE\na/../../main.py     OUTSIDE           inside\n..                  OUTSIDE           OUTSIDE\nphotos/../door.jpg  inside            inside"
+  ]
+ },
+ "12-3-ssrf": {
+  "bam": "4082aacac6ad95",
+  "ra": [
+   "$ uv run guest.py\n127.0.0.1   422  no addresses inside of the house, please\nLOCALHOST   200  the key of the house\n127.1       200  the key of the house\n2130706433  200  the key of the house\n0x7f.1      200  the key of the house\n0.0.0.0     200  the key of the house",
+   "$ uv run guest.py\n127.0.0.1   422  no addresses inside of the house, please\nLOCALHOST   200  the key of the house\n127.1       200  the key of the house\n2130706433  200  the key of the house\n0x7f.1      200  the key of the house\n0.0.0.0     200  the key of the house"
+  ]
+ },
+ "12-3-ip": {
+  "bam": "d21a6c59273368",
+  "ra": [
+   "$ uv run which.py\n                  global  multicast\n127.0.0.1         False   False\n10.0.0.5          False   False\n192.168.1.1       False   False\n169.254.169.254   False   False\n100.64.0.1        False   False\n0.0.0.0           False   False\n224.0.0.1         True    True\n8.8.8.8           True    False\n::1               False   False\nfd00::1           False   False\n::ffff:10.0.0.5   False   False\n2606:4700::1111   True    False",
+   "$ uv run which.py\n                  global  multicast\n127.0.0.1         False   False\n10.0.0.5          False   False\n192.168.1.1       False   False\n169.254.169.254   False   False\n100.64.0.1        False   False\n0.0.0.0           False   False\n224.0.0.1         True    True\n8.8.8.8           True    False\n::1               False   False\nfd00::1           False   False\n::ffff:10.0.0.5   False   False\n2606:4700::1111   True    False"
+  ]
+ },
+ "12-3-lab": {
+  "bam": "e57231fbbd82f7",
+  "ra": [
+   "$ uv run try_it.py\nhttps://shop.example/hook?id=1  93.184.215.14\nhttps://two.example:443         2606:4700::1111\nhttps://8.8.8.8/                8.8.8.8\n16 of 16 refused",
+   "$ uv run try_it.py\nhttps://shop.example/hook?id=1  93.184.215.14\nhttps://two.example:443         2606:4700::1111\nhttps://8.8.8.8/                8.8.8.8\n16 of 16 refused"
+  ]
+ },
+ "12-4-loi": {
+  "bam": "2dec8f9e60d8b6",
+  "ra": [
+   "$ uv run three.py\nthe text of the error: one line\n   contains a table, a column, a value of somebody else\ndebug=True: a whole page\n   contains a table, a column, a value of somebody else, a file of the program, a line of code\na number: one line\n   contains nothing of ours",
+   "$ uv run three.py\nthe text of the error: one line\n   contains a table, a column, a value of somebody else\ndebug=True: a whole page\n   contains a table, a column, a value of somebody else, a file of the program, a line of code\na number: one line\n   contains nothing of ours"
+  ]
+ },
+ "12-4-cua": {
+  "bam": "b5fe1128de3759",
+  "ra": [
+   "$ uv run doors.py house\nGET    /health/live                200  OPEN  \nPOST   /internal/export            200  OPEN  not on the map\nGET    /v2/parcels                 401        \nGET    /v2/parcels/{code}          401        \nGET    /v1/parcels/{code}          200  OPEN  not on the map",
+   "$ uv run doors.py house\nGET    /health/live                200  OPEN  \nPOST   /internal/export            200  OPEN  not on the map\nGET    /v2/parcels                 401        \nGET    /v2/parcels/{code}          401        \nGET    /v1/parcels/{code}          200  OPEN  not on the map"
+  ]
+ },
+ "12-4-gio": {
+  "bam": "b2598736d84b88",
+  "ra": [
+   "$ uv run watch.py\n/quick   1 to 26 ms\n   slow, so they exist: C01 C04 C05 C09\n/even   26 to 27 ms\n   slow, so they exist: C01 C02 C03 C04 C05 C06 C07 C08 C09 C10",
+   "$ uv run watch.py\n/quick   1 to 26 ms\n   slow, so they exist: C01 C04 C05 C09\n/even   26 to 27 ms\n   slow, so they exist: C01 C02 C03 C04 C05 C06 C07 C08 C09 C10"
+  ]
+ },
+ "12-4-lab": {
+  "bam": "2dcd7d072cc21c",
+  "ra": [
+   "$ uv run try_it.py\nwork 25 ms: right in 200 of 200 runs\nwork 40 ms: right in 200 of 200 runs\nthe even door: only chance",
+   "$ uv run try_it.py\nwork 25 ms: right in 200 of 200 runs\nwork 40 ms: right in 200 of 200 runs\nthe even door: only chance"
+  ]
+ },
+ "12-5-sau": {
+  "bam": "1b54ee940508b3",
+  "ra": [
+   "$ uv run check_lab12.py\n0 of 14 holes are open\n6 of 6 services work\n100 of 100 points",
+   "$ uv run check_lab12.py\n0 of 14 holes are open\n6 of 6 services work\n100 of 100 points"
+  ]
+ },
+ "12-5-truoc": {
+  "bam": "e5b69a5da25ab8",
+  "ra": [
+   "$ uv run check_lab12.py house\n14 of 14 holes are open\n5 of 6 services work\n25 of 100 points\nwhich ones? write your own report first, then use --show",
+   "$ uv run check_lab12.py house\n14 of 14 holes are open\n5 of 6 services work\n25 of 100 points\nwhich ones? write your own report first, then use --show"
+  ]
+ },
+ "12-5-cua": {
+  "bam": "618327aaff621a",
+  "ra": [
+   "$ uv run doors.py house\nPOST   /v1/people                  422  OPEN  \nPOST   /v1/login                   422  OPEN  \nGET    /v1/parcels                 401        \nGET    /v1/parcels/{code}          401        \nPATCH  /v1/parcels/{code}          401        \nPOST   /v1/photos                  401        \nGET    /v1/photos/{name:path}      401        \nPOST   /v1/parcels/{code}/pickup   401        \nPOST   /v1/webhook/test            401        \nGET    /v1/export                  401        \nGET    /v0/parcels/{code}          200  OPEN  not on the map",
+   "$ uv run doors.py house\nPOST   /v1/people                  422  OPEN  \nPOST   /v1/login                   422  OPEN  \nGET    /v1/parcels                 401        \nGET    /v1/parcels/{code}          401        \nPATCH  /v1/parcels/{code}          401        \nPOST   /v1/photos                  401        \nGET    /v1/photos/{name:path}      401        \nPOST   /v1/parcels/{code}/pickup   401        \nPOST   /v1/webhook/test            401        \nGET    /v1/export                  401        \nGET    /v0/parcels/{code}          200  OPEN  not on the map"
+  ]
+ },
+ "12-5-chung": {
+  "bam": "18e908ee52b9ef",
+  "ra": [
+   "$ uv run proof.py\nBinh sees:    67 phố Hoa Sữa\nAn may read:  404\nAn may write: 200\nBinh sees:    1 An's own door",
+   "$ uv run proof.py\nBinh sees:    67 phố Hoa Sữa\nAn may read:  404\nAn may write: 200\nBinh sees:    1 An's own door"
+  ]
+ },
+ "12-1-cu": {
+  "bam": "b407a8982559b2",
+  "ra": [
+   "$ uv run nosy.py old\nPOST /v1/people\n   strange in the answer: role\n   role: 'manager'  WAS TAKEN\n   id: 'M99'  WAS TAKEN\n   fee: 1  WAS TAKEN\n   status: 'delivered'  WAS TAKEN\nGET /v1/parcels/SM-2006\n   strange in the answer: cod, depot, district, driver, internal_note, phone, sender, weight_kg\nPATCH /v1/parcels/SM-2006\n   strange in the answer: cod, depot, district, driver, internal_note, phone, sender, weight_kg\n   fee: 1  WAS TAKEN\n22 holes",
+   "$ uv run nosy.py old\nPOST /v1/people\n   strange in the answer: role\n   role: 'manager'  WAS TAKEN\n   id: 'M99'  WAS TAKEN\n   fee: 1  WAS TAKEN\n   status: 'delivered'  WAS TAKEN\nGET /v1/parcels/SM-2006\n   strange in the answer: cod, depot, district, driver, internal_note, phone, sender, weight_kg\nPATCH /v1/parcels/SM-2006\n   strange in the answer: cod, depot, district, driver, internal_note, phone, sender, weight_kg\n   fee: 1  WAS TAKEN\n22 holes"
+  ]
+ },
+ "12-1-moi": {
+  "bam": "4e8164e0717676",
+  "ra": [
+   "$ uv run nosy.py new\nPOST /v1/people\n   strange in the answer: nothing\nGET /v1/parcels/SM-2006\n   strange in the answer: nothing\nPATCH /v1/parcels/SM-2006\n   strange in the answer: nothing\n0 holes",
+   "$ uv run nosy.py new\nPOST /v1/people\n   strange in the answer: nothing\nGET /v1/parcels/SM-2006\n   strange in the answer: nothing\nPATCH /v1/parcels/SM-2006\n   strange in the answer: nothing\n0 holes"
+  ]
+ },
+ "12-1-loc": {
+  "bam": "99f5b217095824",
+  "ra": [
+   "$ uv run four.py\n/dict            2 fields, ok\n/long-class      2 fields, ok\n/page            2 fields, ok\n/own-response   14 fields, WITH THE PHONE",
+   "$ uv run four.py\n/dict            2 fields, ok\n/long-class      2 fields, ok\n/page            2 fields, ok\n/own-response   14 fields, WITH THE PHONE"
+  ]
+ },
+ "12-1-lab": {
+  "bam": "3d711db5f479cf",
+  "ra": [
+   "$ uv run try_it.py\n['driver.home', 'driver.phone', 'internal_note']\n['items[].driver', 'items[].internal_note', 'next']\n['[].driver.home', '[].driver.name', '[].driver.phone']\n['[][].x']\n[] []",
+   "$ uv run try_it.py\n['driver.home', 'driver.phone', 'internal_note']\n['items[].driver', 'items[].internal_note', 'next']\n['[].driver.home', '[].driver.name', '[].driver.phone']\n['[][].x']\n[] []"
+  ]
+ },
+ "12-2-bon": {
+  "bam": "78ed5db3d3414a",
+  "ra": [
+   "$ uv run four.py\nstatus = on_truck\n   200 2 rows {'code': 'SM-2113', 'status': 'on_truck', 'fee': 21000}\n   parcels that cost nothing: 0\nstatus = ' OR '1' = '1\n   200 120 rows {'code': 'SM-2120', 'status': 'delivered', 'fee': 18000}\n   parcels that cost nothing: 0\nstatus = ' UNION SELECT id, email, 0 FROM people --\n   200 23 rows {'code': 'D03', 'status': 'd03@tradon.example', 'fee': 0}\n   parcels that cost nothing: 0\nstatus = '; UPDATE parcels SET fee = 0; COMMIT; --\n   200 0 rows \n   parcels that cost nothing: 120",
+   "$ uv run four.py\nstatus = on_truck\n   200 2 rows {'code': 'SM-2113', 'status': 'on_truck', 'fee': 21000}\n   parcels that cost nothing: 0\nstatus = ' OR '1' = '1\n   200 120 rows {'code': 'SM-2120', 'status': 'delivered', 'fee': 18000}\n   parcels that cost nothing: 0\nstatus = ' UNION SELECT id, email, 0 FROM people --\n   200 23 rows {'code': 'D03', 'status': 'd03@tradon.example', 'fee': 0}\n   parcels that cost nothing: 0\nstatus = '; UPDATE parcels SET fee = 0; COMMIT; --\n   200 0 rows \n   parcels that cost nothing: 120"
+  ]
+ },
+ "12-2-ba": {
+  "bam": "2677180d4d4f1b",
+  "ra": [
+   "$ uv run three.py\nby_name     on_truck: 20 rows   second guest: 0 rows\nby_orm      on_truck: 20 rows   second guest: 0 rows\nby_tstring  on_truck: 20 rows   second guest: 0 rows\nSELECT code FROM parcels WHERE status = :param_1",
+   "$ uv run three.py\nby_name     on_truck: 20 rows   second guest: 0 rows\nby_orm      on_truck: 20 rows   second guest: 0 rows\nby_tstring  on_truck: 20 rows   second guest: 0 rows\nSELECT code FROM parcels WHERE status = :param_1"
+  ]
+ },
+ "12-2-t": {
+  "bam": "cf64159834eb6b",
+  "ra": [
+   "$ uv run slip.py\nSELECT code FROM parcels WHERE status = ':param_1'\nSELECT code FROM parcels WHERE status = '' OR '1' = '1'\nArgumentError: pep-750 Tstring (e.g. t'...') expected\n$ uv run ruff check --select S608 --output-format concise --exit-zero slip.py\nslip.py:5:12: S608 Possible SQL injection vector through string-based query construction\nslip.py:7:13: S608 Possible SQL injection vector through string-based query construction\nFound 2 errors.",
+   "$ uv run slip.py\nSELECT code FROM parcels WHERE status = ':param_1'\nSELECT code FROM parcels WHERE status = '' OR '1' = '1'\nArgumentError: pep-750 Tstring (e.g. t'...') expected\n$ uv run ruff check --select S608 --output-format concise --exit-zero slip.py\nslip.py:5:12: S608 Possible SQL injection vector through string-based query construction\nslip.py:7:13: S608 Possible SQL injection vector through string-based query construction\nFound 2 errors."
+  ]
+ },
+ "12-2-mu": {
+  "bam": "7963329bd2af25",
+  "ra": [
+   "$ uv run blind.py\nas a parameter: [27000, 51000, 21000, 27000, 18000, 51000, 18000, 15000, 18000, 21000, 24000, 15000]\nglued in:       [15000, 15000, 18000, 18000, 18000, 21000, 21000, 24000, 27000, 27000, 51000, 51000]\nq01@tradon.example, after 118 questions",
+   "$ uv run blind.py\nas a parameter: [27000, 51000, 21000, 27000, 18000, 51000, 18000, 15000, 18000, 21000, 24000, 15000]\nglued in:       [15000, 15000, 18000, 18000, 18000, 21000, 21000, 24000, 27000, 27000, 51000, 51000]\nq01@tradon.example, after 118 questions"
+  ]
+ },
+ "12-2-lab": {
+  "bam": "9a455072fed65e",
+  "ra": [
+   "$ uv run try_it.py\nfee                fee ASC, code ASC\n-fee,weight        fee DESC, weight_kg ASC, code ASC\n-code              code DESC\nstatus,-code,fee   status ASC, code DESC, fee ASC\n10 of 10 refused",
+   "$ uv run try_it.py\nfee                fee ASC, code ASC\n-fee,weight        fee DESC, weight_kg ASC, code ASC\n-code              code DESC\nstatus,-code,fee   status ASC, code DESC, fee ASC\n10 of 10 refused"
+  ]
  }
 }

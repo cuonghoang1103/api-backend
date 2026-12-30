@@ -4,6 +4,11 @@
  * KHÔNG gọi mô hình AI nào, không khoá API: agent-gia.mjs và agent-dong.mjs là chương trình giả, bài có nói rõ. Đoạn SDK và workflow GitHub chưa chạy, bài cũng ghi như vậy.
  * Cờ lệnh, sự kiện, tên input của action, lệnh xem hạn mức: tra trang chính thức ngày 27/12/2026, link nằm trong từng bài.
  */
+import G04_1 from './giang/aic-04-1.mjs';
+import G04_2 from './giang/aic-04-2.mjs';
+import G04_3 from './giang/aic-04-3.mjs';
+import G04_4 from './giang/aic-04-4.mjs';
+
 export default {
   lessons: [
     {
@@ -13,6 +18,7 @@ export default {
       isFreePreview: true,
       description: "Khi nào cần gọi agent viết code từ dòng lệnh hoặc từ chương trình thay cho cửa sổ chat. Dựng một agent giả nói cùng định dạng, viết script giao việc cho từng tệp, và kiểm kết quả đúng cách.",
       content: `
+${G04_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.1</span>
 <h2>Calling an agent from a script</h2>
@@ -332,6 +338,7 @@ for await (const tin of query({
       isFreePreview: true,
       description: "Chạy agent khi không có ai ngồi xem: đọc luồng JSON theo từng dòng để theo dõi, đặt hạn giờ và số vòng, chỉ nhận kết quả khi qua đủ bốn cửa, rồi đưa vào GitHub Actions với quyền nhỏ nhất.",
       content: `
+${G04_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.2</span>
 <h2>Running an agent when nobody is watching</h2>
@@ -753,6 +760,7 @@ jobs:
       isFreePreview: true,
       description: "Đòi agent trả về thứ máy kiểm được: bản vá thay cho văn xuôi, báo cáo JSON có tệp, dòng và lời trích. Viết hai script nhận kết quả, bắt bản vá không áp được, bản vá làm đỏ test và lời trích bịa.",
       content: `
+${G04_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.3</span>
 <h2>Asking for results a machine can check</h2>
@@ -1208,6 +1216,7 @@ server.close();</code></pre>
       isFreePreview: true,
       description: "Vì sao phiên dài ăn hạn mức nhanh, khi nào nên dọn ngữ cảnh hay mở phiên mới, và làm gì khi hết lượt giữa chừng. Script viết bản bàn giao từ git, kế hoạch và test để phiên sau làm tiếp được ngay.",
       content: `
+${G04_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.4</span>
 <h2>Limits, and stopping in the middle of a job</h2>

@@ -3,6 +3,11 @@
  * Kết quả lệnh = chạy thật trên bản lab datlich chia tầng (bài 2.1), Node 22.23.3 · git 2.51.1 · gitleaks 8.30.1, ngày 27/12/2026.
  * Bản "AI nộp", agent giả và số liệu ví dụ do người soạn viết để minh hoạ, không gọi mô hình nào.
  */
+import G07_1 from './giang/aic-07-1.mjs';
+import G07_2 from './giang/aic-07-2.mjs';
+import G07_3 from './giang/aic-07-3.mjs';
+import G07_4 from './giang/aic-07-4.mjs';
+
 export default {
   lessons: [
     {
@@ -12,6 +17,7 @@ export default {
       isFreePreview: true,
       description: "Vì sao agent nói không có trong khi mã nằm ngay đó. Tìm theo chữ và tìm theo nghĩa khác nhau ra sao, embedding trong một câu, và sáu lý do khiến agent không thấy một tệp.",
       content: `
+${G07_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.1</span>
 <h2>How AI tools find code in your repo</h2>
@@ -338,6 +344,7 @@ src/nhac.mjs:1</div>
       isFreePreview: true,
       description: "Đưa thiếu thì agent đoán, đưa thừa thì nó lạc. Bốn điểm bám của một phiếu tốt, script gom đúng tệp cần thiết, lấy tài liệu đúng phiên bản, và dấu hiệu ngữ cảnh đã quá dài.",
       content: `
+${G07_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.2</span>
 <h2>Giving the right context: which files, which docs, how much</h2>
@@ -625,6 +632,7 @@ v22.23.3 | function | undefined | undefined</div>
       isFreePreview: true,
       description: "Đòi mỗi ý có tệp:dòng và nguyên văn, rồi cho máy kiểm. Năm trích dẫn mẫu, trong đó có một cái khớp chữ mà vẫn sai nghĩa. Cách kiểm câu nói không có, và cách so sơ đồ AI vẽ với import thật.",
       content: `
+${G07_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.3</span>
 <h2>Asking about a project, and making the AI point to the right place</h2>
@@ -924,6 +932,7 @@ KHÔNG CÓ   lich --&gt; kho</div>
       isFreePreview: true,
       description: "Agent làm đúng theo tài liệu đã sai từ lâu. Dùng lịch sử Git tìm tài liệu chưa theo kịp mã, dọn mà không mất lịch sử, và đo xem luật ghi vào bộ nhớ có ngăn được lỗi cũ quay lại không.",
       content: `
+${G07_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.4</span>
 <h2>When the agent answers from outdated documents</h2>

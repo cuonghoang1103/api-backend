@@ -4,7 +4,7 @@ import { bai, h, p, ul, bang, bay, kexau, hinh, chay } from './_chung.mjs';
 const DOC = 'https://fastapi.tiangolo.com';
 
 const B1 = bai({
-  so: '7.1', slug: 'fa-7-1-streamingresponse', ten: ['StreamingResponse basics', 'Căn bản về StreamingResponse'],
+  so: '7.1', slug: 'fa-7-1-streamingresponse', ten: ['StreamingResponse basics', 'StreamingResponse căn bản'],
   h2: ['Passing bricks instead of delivering the wall', 'Chuyền từng viên gạch thay vì khiêng cả bức tường'],
   moTa: 'Xuất một trăm nghìn dòng CSV bằng ba cách rồi đo thời gian tới byte đầu tiên và bộ nhớ. Số 200 đã đi thì không rút lại được: lỗi giữa chừng trông thế nào với người nhận. Và khi khách cúp máy giữa dòng, ai dọn dẹp phía sau: async def khác def ra sao.',
   lead: ['The bookkeeper wants all parcels of the last years as a file, a hundred thousand lines. You can build the whole wall in the yard and then carry it over; for that you need a large yard, and the bookkeeper looks at an empty truck for a long time. Or you pass the bricks along, one after the other. This is called streaming, and in FastAPI it takes a single word: `yield`.', 'Kế toán muốn toàn bộ đơn mấy năm qua thành một tệp, một trăm nghìn dòng. Bạn có thể xây cả bức tường ngoài sân rồi khiêng sang; muốn vậy phải có cái sân thật rộng, và kế toán ngồi nhìn chiếc xe trống rất lâu. Hoặc bạn chuyền từng viên gạch. Cách này gọi là streaming (truyền dần), và trong FastAPI nó chỉ cần một chữ: `yield`.'],

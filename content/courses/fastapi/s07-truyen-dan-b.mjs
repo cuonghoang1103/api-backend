@@ -4,7 +4,7 @@ import { bai, h, p, ul, bang, bay, kexau, hinh, ma, chay } from './_chung.mjs';
 const DOC = 'https://fastapi.tiangolo.com';
 
 const B3 = bai({
-  so: '7.3', slug: 'fa-7-3-stream-llm', ten: ['Streaming an LLM’s answer through FastAPI', 'Stream câu trả lời của LLM qua FastAPI'],
+  so: '7.3', slug: 'fa-7-3-stream-llm', ten: ['Streaming an LLM response through FastAPI', 'Stream phản hồi LLM qua FastAPI'],
   h2: ['The interpreter who does not wait for the end of the sentence', 'Người phiên dịch không chờ hết câu'],
   moTa: 'Đứng giữa mô hình và người dùng, với một mô hình giả có đồng hồ đếm token: chữ đầu tiên tới sau 0,1 giây thay vì 1,5 giây; khách bỏ đi thì mô hình có dừng không, đo bằng chính cái đồng hồ đó; mô hình bận, im bặt hay đứt dây thì báo khách thế nào.',
   lead: ['A language model speaks word by word. If your API waits until it has finished, the person in front of the screen looks at nothing for ten seconds. So you pass each word on as soon as it comes. That sounds like three lines of code. It is a bit more: you stand between two parties, and **either** of them may leave at any moment.', 'Mô hình ngôn ngữ nói từng từ một. Nếu API của bạn chờ nó nói xong, người ngồi trước màn hình nhìn khoảng trống mười giây. Vậy hãy chuyển từng từ ngay khi nó tới. Nghe như ba dòng mã. Thật ra hơn thế một chút: bạn đứng giữa hai bên, và **bên nào** cũng có thể bỏ đi bất cứ lúc nào.'],
@@ -403,7 +403,7 @@ export function Chat() {
 `;
 
 const B4 = bai({
-  so: '7.4', slug: 'fa-7-4-frontend-sse', ten: ['Reading SSE in the browser', 'Đọc SSE ở trình duyệt'],
+  so: '7.4', slug: 'fa-7-4-frontend-sse', ten: ['Consuming SSE from a React frontend', 'Nhận SSE từ frontend React'],
   h2: ['Two ways to listen', 'Hai cách lắng nghe'],
   moTa: 'Hai cách nhận SSE trong trang web, cả hai mở thật bằng Chromium: EventSource tự nối lại và tự nhớ số sự kiện cuối; fetch thì gửi được POST, có nút Dừng thật sự dừng cả phía máy chủ. Kèm component React, và vì sao chữ của mô hình không bao giờ được đi vào innerHTML.',
   lead: ['The best stream is of no use if the page collects everything and shows it at the end. In the browser there are two ways to listen. `EventSource` is like a radio: you turn it on, it plays, and when the signal is gone it searches for it again by itself. `fetch` is like a telephone: you say something first, you can hang up, and if the line breaks you have to dial again yourself.', 'Dòng chảy hay tới đâu cũng vô ích nếu trang web gom hết rồi tới cuối mới hiện. Trong trình duyệt có hai cách lắng nghe. `EventSource` như cái radio: bật lên là nghe, mất sóng thì nó tự dò lại. `fetch` như điện thoại: bạn nói trước, bạn cúp máy được, còn đứt thì phải tự bấm số lại.'],

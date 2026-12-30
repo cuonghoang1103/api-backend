@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { bai, h, p, ul, ol, bang, bay, kexau, hinh, ma, chay, phaiRa, giai, quiz, lay } from './_chung.mjs';
 
 export const B5 = bai({
-  so: '4.5', slug: 'fa-4-5-hai-nguoi-cung-bam', ten: ['Two people press at the same moment', 'Hai người bấm cùng một lúc'],
+  so: '4.5', slug: 'fa-4-5-hai-nguoi-cung-bam', ten: ['Two people press at the same moment', 'Hai người cùng bấm một lúc'],
   h2: ['One place, twenty winners', 'Một chỗ, hai mươi người thắng'],
   moTa: 'Còn đúng một chỗ, hai mươi người bấm cùng lúc: đo thật thì cả hai mươi đều được báo “đã đặt”, mà con số trong bảng trông vẫn đẹp; ba cách sửa: câu UPDATE có điều kiện, khoá dòng, và số phiên bản cho người sửa lâu; khoá chéo nhau thì PostgreSQL bắn một người, và vì sao cứ xếp thứ tự là hết; người cố tình bấm hai mươi lần để rút tiền hai mươi lần.',
   lead: ['Sao Mai Express picks up parcels at the door; for this evening one single place is left. Twenty shops press “book” in the same second. Your code asks “is there a place left?” before it books. It asks every one of them, politely and correctly. And it says yes twenty times.', 'Sao Mai Express nhận hàng tận nhà; tối nay còn đúng một chỗ. Hai mươi cửa hàng bấm “đặt” trong cùng một giây. Mã của bạn có hỏi “còn chỗ không?” trước khi đặt. Nó hỏi từng người, lịch sự và đúng đắn. Và nó gật đầu hai mươi lần.'],
@@ -375,7 +375,7 @@ const MO = chay({ id: '4-6-mo', o: '4-6-lab', co: ['pg.py'], tep: {}, lenh: 'uv 
 const CHAM = chay({ id: '4-6-cham', o: '4-6-lab', co: ['world.py', 'pg.py', 'stock.py', 'check_lab4.py'], truoc: ['mv migrations da-go && uv run alembic init migrations && cp -R da-go/. migrations/'], tep: Object.fromEntries(TEP4.map((t) => [t, LG(t)])), lenh: 'uv run check_lab4.py' });
 
 export const B6 = bai({
-  so: '4.6', slug: 'fa-4-6-lab', ten: ['Lab 4: moving to PostgreSQL', 'Lab 4: chuyển sang PostgreSQL'],
+  so: '4.6', slug: 'fa-4-6-lab', ten: ['Lab 4: the parcels on PostgreSQL', 'Lab 4: Tra Đơn trên PostgreSQL'],
   h2: ['Moving day', 'Ngày dọn nhà'],
   moTa: 'Tra Đơn dọn sang PostgreSQL: ba bảng biết tự từ chối điều vô lý, một migration đi được cả hai chiều, sáu đường, danh sách dài mấy cũng nhiều nhất ba câu hỏi, và mỗi xe tối đa sáu đơn dù mười ba người bấm cùng lúc. Bộ chấm xoá sạch cơ sở dữ liệu của thư mục, chạy migration của bạn, gửi câu SQL thô vào bảng, đếm câu hỏi rồi cho cả đám đông ập tới.',
   lead: ['The pretend archive has served well. Today everything moves into a real database, and the marker is not content with polite questions: it writes nonsense straight into your tables, counts every query, and sends thirteen people for the last places on a truck.', 'Phòng lưu trữ giả đã làm xong phần việc của nó. Hôm nay mọi thứ dọn vào một cơ sở dữ liệu thật, và bộ chấm không chỉ hỏi lịch sự: nó ghi thẳng điều vô lý vào bảng của bạn, đếm từng câu truy vấn, và cho mười ba người tranh mấy chỗ cuối trên một chiếc xe.'],

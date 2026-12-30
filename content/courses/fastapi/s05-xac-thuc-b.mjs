@@ -462,7 +462,7 @@ def log_out(out: Response, db: Db, slip: Slip = ""):
 `;
 
 const B4 = bai({
-  so: '5.4', slug: 'fa-5-4-refresh-token', ten: ['Refresh tokens and logging out', 'Refresh token và đăng xuất'],
+  so: '5.4', slug: 'fa-5-4-refresh-token', ten: ['Refresh tokens and logout', 'Refresh token và đăng xuất'],
   h2: ['A slip that can be used once', 'Tờ phiếu chỉ dùng được một lần'],
   moTa: 'Thư 15 phút đi cùng một tờ phiếu 30 ngày, mỗi phiếu đổi được đúng một lần; kẻ trộm dùng phiếu trước hay sau chủ nhân thì cả hai cùng ra ngoài; cookie HttpOnly, Secure, SameSite giữ phiếu; tám tab cùng đổi một lúc và khoảng ân hạn mười giây; đồng hồ là một dependency nên 30 ngày trôi trong một mili giây.',
   lead: ['The letter from Lesson 5.2 cannot be called back, so it must be short: 15 minutes. But nobody wants to type a password every 15 minutes. The solution is a second piece of paper: a slip that you exchange for a new letter. The slip is a number in our table, so we can tear it up. And it has one property that catches thieves: each slip works exactly once.', 'Bức thư ở Bài 5.2 không gọi về được, nên nó phải ngắn hạn: 15 phút. Nhưng chẳng ai muốn cứ 15 phút lại gõ mật khẩu. Lời giải là một mảnh giấy thứ hai: một tờ phiếu để đổi lấy bức thư mới. Phiếu là một con số nằm trong bảng của ta, nên ta xé được. Và nó có một tính chất bắt được kẻ trộm: mỗi tờ phiếu chỉ dùng đúng một lần.'],

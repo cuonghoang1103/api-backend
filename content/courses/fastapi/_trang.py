@@ -5,14 +5,14 @@ import contextlib, html, json, os, re, shutil, signal, socket, subprocess, sys, 
 from pathlib import Path
 
 GOI = Path(sys.argv[1]).resolve(); BIN = GOI / ".venv/bin"
-ENV = {k: v for k, v in os.environ.items() if k in ("LANG", "TMPDIR", "USER") or k.startswith("UV_")} | {"HOME": tempfile.mkdtemp(prefix="nha-"), "PATH": f"{BIN}:{os.environ['PATH']}", "NO_COLOR": "1", "PYTHONUTF8": "1", "LC_ALL": "en_US.UTF-8", "COLUMNS": "80", "PYTHONDONTWRITEBYTECODE": "1", "DO_NOT_TRACK": "1", "PYTHONHASHSEED": "0", "PYTHONUNBUFFERED": "1", "UV_NO_SYNC": "1"}
+ENV = {k: v for k, v in os.environ.items() if k in ("LANG", "TMPDIR", "USER", "XDG_RUNTIME_DIR") or k.startswith("UV_")} | {"HOME": tempfile.mkdtemp(prefix="nha-"), "PATH": f"{BIN}:{os.environ['PATH']}", "NO_COLOR": "1", "PYTHONUTF8": "1", "LC_ALL": "en_US.UTF-8" if sys.platform == "darwin" else "C.UTF-8", "COLUMNS": "80", "PYTHONDONTWRITEBYTECODE": "1", "DO_NOT_TRACK": "1", "PYTHONHASHSEED": "0", "PYTHONUNBUFFERED": "1", "UV_NO_SYNC": "1"}
 THE = re.compile(r'📁 [^<]*<code>(?:uv run fresh\.py )?(?P<tm>[\w-]+)</code>|<p><code>(?P<ten>[\w./-]+)</code></p>\s*<pre><code class="language-\w+">(?P<ma>[\s\S]*?)</code></pre>|<p><code>(?P<trong>[\w./-]+)</code> \((?:empty file|tệp trống)\)</p>|(?:leave it running|để chạy suốt): <code>(?P<may>[^<]+)</code>|<div class="out">(?P<ra>[\s\S]*?)</div>')
 BO = [r'<h4>(?:Check yourself with this|Tự chấm bằng dữ liệu này)</h4>[\s\S]*?(?=<details><summary>(?:Solution|Lời giải))', r'<details><summary>(?:The output you must get|Kết quả phải ra)[\s\S]*?</details>']
 
 
 def gon(s: str) -> str:
     s = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", s.replace("\r\n", "\n")); s = re.sub(r"(?m)^npm notice.*\n?", "", s)
-    s = re.sub(r"(?m)^date: .*GMT$", "date: …", s); s = re.sub(r"\[[\d.…]+ ?m?s\]", "[ms]", s); s = re.sub(r"\d+\.\d\d(?:\d\d)? s\b", "N s", s); s = re.sub(r"(passed|failed)\b([^\n]*) in (?:…|[\d.]+)s", r"\1\2 in …s", s); s = re.sub(r"1: +N s", "1: N s", s)
+    s = re.sub(r"(?m)^date: .*GMT$", "date: …", s); s = re.sub(r"\[[\d.…]+ ?m?s\]", "[ms]", s); s = re.sub(r"\d+\.\d\d(?:\d\d)? s\b", "N s", s); s = re.sub(r"(passed|failed)\b([^\n]*) in (?:…|[\d.]+)s", r"\1\2 in …s", s); s = re.sub(r"1: +N s", "1: N s", s); s = re.sub(r" at 0x[0-9a-f]+>", " at 0x…>", s)
     s = s.replace(str(GOI), "/home/an/tra-don").replace("/private/home", "/home"); return re.sub(r"[ \t]+", " ", s).strip()
 
 

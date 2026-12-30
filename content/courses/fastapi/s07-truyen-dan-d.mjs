@@ -7,7 +7,7 @@ const CHAM = chay({ id: '7-6-cham', o: '7-6-lab', motLan: true, co: ['check_lab7
 const SO_LOI = 60;
 
 const B6 = bai({
-  so: '7.6', slug: 'fa-7-6-lab', ten: ['Lab 7: a stream that survives a broken line', 'Lab 7: luồng dữ liệu sống sót khi đứt kết nối'],
+  so: '7.6', slug: 'fa-7-6-lab', ten: ['Lab 7: a stream that survives a broken connection', 'Lab 7: luồng dữ liệu sống sót khi đứt kết nối'],
   h2: ['The phone goes into the lift', 'Chiếc điện thoại đi vào thang máy'],
   moTa: 'Tách người viết khỏi người đọc: câu trả lời của mô hình được sinh và đánh số ở máy chủ, còn điện thoại rớt mạng bao nhiêu lần cũng quay lại đúng từ tiếp theo. Không ai nghe nữa thì cắt mô hình. Bộ chấm đóng cả vai mô hình lẫn chiếc điện thoại mất sóng.',
   lead: ['A customer asks the assistant of Sao Mai Express, the answer begins to flow, and then the lift door closes. In Lesson 7.3 that was the end: the line breaks, the model stops, and whoever comes back has to ask again, wait again, and you pay again. In this lab the answer goes on writing while the customer is in the lift. When they come out, they get the next word, not the first one.', 'Khách hỏi trợ lý của Sao Mai Express, câu trả lời bắt đầu chảy ra, rồi cửa thang máy đóng lại. Ở Bài 7.3 thì tới đó là hết: đường dây đứt, mô hình dừng, ai quay lại thì phải hỏi lại, chờ lại, và bạn trả tiền lại. Trong lab này, câu trả lời vẫn được viết tiếp trong lúc khách ở trong thang máy. Khi ra ngoài, họ nhận từ kế tiếp, không phải từ đầu tiên.'],

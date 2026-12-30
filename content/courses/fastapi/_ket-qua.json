@@ -1454,5 +1454,138 @@
    "$ uv run walk.py\n200 /parcels/SM-2001 | number: kept\n{'code': 'SM-2001', 'seen as': 'phone-call-17'}\n404 /parcels/SM-9999 | number: 16 characters\n404 /nothing-here | number: 16 characters\n500 /boom | number: 0 characters\n200 /slow | number: 16 characters\n\nGET /parcels/{code} 200 44 | phone-call-17\nGET /parcels/{code} 404 27 | \nGET - 404 22 | \nGET /boom 500 0 | \nGET /slow 200 80 | over 0.9 s\nGET /slow 499 8 | ",
    "$ uv run walk.py\n200 /parcels/SM-2001 | number: kept\n{'code': 'SM-2001', 'seen as': 'phone-call-17'}\n404 /parcels/SM-9999 | number: 16 characters\n404 /nothing-here | number: 16 characters\n500 /boom | number: 0 characters\n200 /slow | number: 16 characters\n\nGET /parcels/{code} 200 44 | phone-call-17\nGET /parcels/{code} 404 27 | \nGET - 404 22 | \nGET /boom 500 0 | \nGET /slow 200 80 | over 0.9 s\nGET /slow 499 8 | "
   ]
+ },
+ "9-3-the": {
+  "bam": "bfcbe1d0a0ad37",
+  "ra": [
+   "$ uv run pytest -q\n...                                                                      [100%]\n3 passed in …s",
+   "$ uv run pytest -q\n...                                                                      [100%]\n3 passed in …s"
+  ]
+ },
+ "9-3-don": {
+  "bam": "ab8dbbc7ef6e8b",
+  "ra": [
+   "$ uv run pace.py\nbuild_again     5.9 ms each, afterwards: delivered\npour_again      4.4 ms each, afterwards: delivered\nroll_back       0.8 ms each, afterwards: delivered",
+   "$ uv run pace.py\nbuild_again     5.9 ms each, afterwards: delivered\npour_again      4.4 ms each, afterwards: delivered\nroll_back       0.8 ms each, afterwards: delivered"
+  ]
+ },
+ "9-3-phong": {
+  "bam": "553566b674e681",
+  "ra": [
+   "$ uv run pytest -q\n......                                                                   [100%]\n6 passed in …s",
+   "$ uv run pytest -q\n......                                                                   [100%]\n6 passed in …s"
+  ]
+ },
+ "9-3-lab": {
+  "bam": "972a90210b12ee",
+  "ra": [
+   "$ uv run broken.py\nthe right version is green\nnoticed  the change is not saved\nnoticed  the message goes to the wrong one\nnoticed  the message says the wrong thing\nnoticed  waiting parcels can be delivered\nnoticed  delivered parcels can be delivered\nnoticed  no provider, no delivery\nnoticed  told although nobody was\n7 of 7",
+   "$ uv run broken.py\nthe right version is green\nnoticed  the change is not saved\nnoticed  the message goes to the wrong one\nnoticed  the message says the wrong thing\nnoticed  waiting parcels can be delivered\nnoticed  delivered parcels can be delivered\nnoticed  no provider, no delivery\nnoticed  told although nobody was\n7 of 7"
+  ]
+ },
+ "9-4-nghe": {
+  "bam": "700d92f6d56ced",
+  "ra": [
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s",
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s"
+  ]
+ },
+ "9-4-gom": {
+  "bam": "a679dab857667f",
+  "ra": [
+   "$ uv run collect.py\nnot even the head after one second",
+   "$ uv run collect.py\nnot even the head after one second"
+  ]
+ },
+ "9-4-that": {
+  "bam": "51f0be0e6c4c0a",
+  "ra": [
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s",
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s"
+  ]
+ },
+ "9-4-lab": {
+  "bam": "898130d7459e6a",
+  "ra": [
+   "$ uv run broken.py\nthe right version is green\nnoticed  the last step comes twice\nnoticed  it always starts again\nnoticed  the steps have no number\nnoticed  there is no end\nnoticed  whoever leaves is still counted\nnoticed  an unknown parcel breaks down\nnoticed  a line break ends the event\n7 of 7",
+   "$ uv run broken.py\nthe right version is green\nnoticed  the last step comes twice\nnoticed  it always starts again\nnoticed  the steps have no number\nnoticed  there is no end\nnoticed  whoever leaves is still counted\nnoticed  an unknown parcel breaks down\nnoticed  a line break ends the event\n7 of 7"
+  ]
+ },
+ "9-5-cham": {
+  "bam": "383aa7c78174c6",
+  "ra": [
+   "$ uv run check_lab9.py\n 6/6  the correct tour.py is green\n 4/4  the database of the folder is as it was\n 4/4  green in the opposite order as well\n 4/4  still green after a harmless change: other words in an error message\n 4/4  still green after a harmless change: one more field in the answers\n 4/4  still green after a harmless change: the checks in another order\nR1 R2 R2 R2 R2 R3 R4 R5 R5 R5 R5 R6 R6 R6 R6 R7 R8 R8 R8 R9 R9 R9 R9 R9 R10 R10 R10 R11 R11 R12 R12 R12 \n64/64  32 of 32 mistakes\n90 of 90 points",
+   "$ uv run check_lab9.py\n 6/6  the correct tour.py is green\n 4/4  the database of the folder is as it was\n 4/4  green in the opposite order as well\n 4/4  still green after a harmless change: other words in an error message\n 4/4  still green after a harmless change: one more field in the answers\n 4/4  still green after a harmless change: the checks in another order\nR1 R2 R2 R2 R2 R3 R4 R5 R5 R5 R5 R6 R6 R6 R6 R7 R8 R8 R8 R9 R9 R9 R9 R9 R10 R10 R10 R11 R11 R12 R12 R12 \n64/64  32 of 32 mistakes\n90 of 90 points"
+  ]
+ },
+ "9-1-bep": {
+  "bam": "92537402fe5beb",
+  "ra": [
+   "$ uv run pytest -q\n...                                                                      [100%]\n3 passed in …s",
+   "$ uv run pytest -q\n...                                                                      [100%]\n3 passed in …s"
+  ]
+ },
+ "9-1-chung": {
+  "bam": "e8f34756f40e5e",
+  "ra": [
+   "$ uv run pytest -q --tb=line\n...F                                                                     [100%]\n=================================== FAILURES ===================================\nE   AssertionError: assert 1 == 2\n     +  where 1 = json()\n     +    where json = <Response [200 OK]>.json\n     +      where <Response [200 OK]> = get('/waiting/HUE')\n     +        where get = <starlette.testclient.TestClient object at 0x1087fbc50>.get\n/home/an/tra-don/lessons/9-1-kitchen/test_waiting.py:9: AssertionError: assert 1 == 2\n=========================== short test summary info ============================\nFAILED test_waiting.py::test_two_parcels_wait_in_hue - AssertionError: assert...\n1 failed, 3 passed in …s\n$ uv run pytest -q test_waiting.py\n.                                                                        [100%]\n1 passed in …s",
+   "$ uv run pytest -q --tb=line\n...F                                                                     [100%]\n=================================== FAILURES ===================================\nE   AssertionError: assert 1 == 2\n     +  where 1 = json()\n     +    where json = <Response [200 OK]>.json\n     +      where <Response [200 OK]> = get('/waiting/HUE')\n     +        where get = <starlette.testclient.TestClient object at 0x10833fc50>.get\n/home/an/tra-don/lessons/9-1-kitchen/test_waiting.py:9: AssertionError: assert 1 == 2\n=========================== short test summary info ============================\nFAILED test_waiting.py::test_two_parcels_wait_in_hue - AssertionError: assert...\n1 failed, 3 passed in …s\n$ uv run pytest -q test_waiting.py\n.                                                                        [100%]\n1 passed in …s"
+  ]
+ },
+ "9-1-moi": {
+  "bam": "106b78a18a81ec",
+  "ra": [
+   "$ uv run pytest -q\n....                                                                     [100%]\n4 passed in …s",
+   "$ uv run pytest -q\n....                                                                     [100%]\n4 passed in …s"
+  ]
+ },
+ "9-1-la": {
+  "bam": "1093d59d656db7",
+  "ra": [
+   "$ uv run pytest -q --tb=line\nF.F.                                                                     [100%]\n=================================== FAILURES ===================================\nE   AssertionError: assert {} == {'small': 22000}\n      \n      Right contains 1 more item:\n      {'small': 22000}\n      Use -v to get more diff\n/home/an/tra-don/lessons/9-1-surprise/test_surprise.py:7: AssertionError: assert {} == {'small': 22000}\nE   ZeroDivisionError: division by zero\n/home/an/tra-don/lessons/9-1-surprise/main.py:24: ZeroDivisionError: division by zero\n=========================== short test summary info ============================\nFAILED test_surprise.py::test_prices_without_with - AssertionError: assert {}...\nFAILED test_surprise.py::test_crash - ZeroDivisionError: division by zero\n2 failed, 2 passed in …s",
+   "$ uv run pytest -q --tb=line\nF.F.                                                                     [100%]\n=================================== FAILURES ===================================\nE   AssertionError: assert {} == {'small': 22000}\n      \n      Right contains 1 more item:\n      {'small': 22000}\n      Use -v to get more diff\n/home/an/tra-don/lessons/9-1-surprise/test_surprise.py:7: AssertionError: assert {} == {'small': 22000}\nE   ZeroDivisionError: division by zero\n/home/an/tra-don/lessons/9-1-surprise/main.py:24: ZeroDivisionError: division by zero\n=========================== short test summary info ============================\nFAILED test_surprise.py::test_prices_without_with - AssertionError: assert {}...\nFAILED test_surprise.py::test_crash - ZeroDivisionError: division by zero\n2 failed, 2 passed in …s"
+  ]
+ },
+ "9-1-cua": {
+  "bam": "3d53e49b37d807",
+  "ra": [
+   "$ uv run pytest -q --tb=line\n..F                                                                      [100%]\n=================================== FAILURES ===================================\nE   AssertionError: assert (200 == 401) != ('DELETE /desk/parcels/{code}' in {'GET /health'})\n     +  where 200 = <Response [200 OK]>.status_code\n/home/an/tra-don/lessons/9-1-doors/test_doors.py:21: AssertionError: assert (200 == 401) != ('DELETE /desk/parcels/{code}' in {'GET /health'})\n=========================== short test summary info ============================\nFAILED test_doors.py::test_no_key_no_entry[DELETE /desk/parcels/{code}] - Ass...\n1 failed, 2 passed in …s",
+   "$ uv run pytest -q --tb=line\n..F                                                                      [100%]\n=================================== FAILURES ===================================\nE   AssertionError: assert (200 == 401) != ('DELETE /desk/parcels/{code}' in {'GET /health'})\n     +  where 200 = <Response [200 OK]>.status_code\n/home/an/tra-don/lessons/9-1-doors/test_doors.py:21: AssertionError: assert (200 == 401) != ('DELETE /desk/parcels/{code}' in {'GET /health'})\n=========================== short test summary info ============================\nFAILED test_doors.py::test_no_key_no_entry[DELETE /desk/parcels/{code}] - Ass...\n1 failed, 2 passed in …s"
+  ]
+ },
+ "9-1-lab": {
+  "bam": "14066fb74c3cef",
+  "ra": [
+   "$ uv run broken.py\nthe right version is green\nnoticed  0 kg is let in\nnoticed  30 kg is refused\nnoticed  31 kg is let in\nnoticed  only full kilograms count\nnoticed  the first 3 kg are included\nnoticed  express costs the same\nnoticed  express takes 3 days\nnoticed  an unknown depot gets a price\n8 of 8",
+   "$ uv run broken.py\nthe right version is green\nnoticed  0 kg is let in\nnoticed  30 kg is refused\nnoticed  31 kg is let in\nnoticed  only full kilograms count\nnoticed  the first 3 kg are included\nnoticed  express costs the same\nnoticed  express takes 3 days\nnoticed  an unknown depot gets a price\n8 of 8"
+  ]
+ },
+ "9-2-hai": {
+  "bam": "87b434cf1f7214",
+  "ra": [
+   "$ uv run pytest -q --tb=line\n.F                                                                       [100%]\n=================================== FAILURES ===================================\nE   assert [200, 200] == [200, 409]\n      \n      At index 1 diff: 200 != 409\n      Use -v to get more diff\n/home/an/tra-don/lessons/9-2-slot/test_slot.py:35: assert [200, 200] == [200, 409]\n=========================== short test summary info ============================\nFAILED test_slot.py::test_both_at_once - assert [200, 200] == [200, 409]\n1 failed, 1 passed in …s",
+   "$ uv run pytest -q --tb=line\n.F                                                                       [100%]\n=================================== FAILURES ===================================\nE   assert [200, 200] == [200, 409]\n      \n      At index 1 diff: 200 != 409\n      Use -v to get more diff\n/home/an/tra-don/lessons/9-2-slot/test_slot.py:35: assert [200, 200] == [200, 409]\n=========================== short test summary info ============================\nFAILED test_slot.py::test_both_at_once - assert [200, 200] == [200, 409]\n1 failed, 1 passed in …s"
+  ]
+ },
+ "9-2-mo": {
+  "bam": "c71183770efa17",
+  "ra": [
+   "$ uv run opening.py\n-- only the client\n200\n-- opened by hand\nthe shop opens\n200",
+   "$ uv run opening.py\n-- only the client\n200\n-- opened by hand\nthe shop opens\n200"
+  ]
+ },
+ "9-2-luot": {
+  "bam": "0fba74a15bccc5",
+  "ra": [
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s",
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s"
+  ]
+ },
+ "9-2-lab": {
+  "bam": "91ba1efdbde3cc",
+  "ra": [
+   "$ uv run both.py\ndesk_good\n    green test_logout_shuts_the_door\n    green test_ten_at_once\n    green test_twice_in_a_row\ndesk_bad\n    red   test_logout_shuts_the_door\n    red   test_ten_at_once\n    green test_twice_in_a_row",
+   "$ uv run both.py\ndesk_good\n    green test_logout_shuts_the_door\n    green test_ten_at_once\n    green test_twice_in_a_row\ndesk_bad\n    red   test_logout_shuts_the_door\n    red   test_ten_at_once\n    green test_twice_in_a_row"
+  ]
  }
 }

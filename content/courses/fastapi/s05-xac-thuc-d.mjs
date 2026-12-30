@@ -8,7 +8,7 @@ const CHAM = chay({ id: '5-6-cham', o: '5-6-lab', co: ['world.py', 'pg.py', 'sto
 const SO_LOI = 82;
 
 const B6 = bai({
-  so: '5.6', slug: 'fa-5-6-lab', ten: ['Lab 5: a permission matrix for Tra Đơn', 'Lab 5: ma trận quyền cho Tra Đơn'],
+  so: '5.6', slug: 'fa-5-6-lab', ten: ['Lab 5: the matrix of who may do what', 'Lab 5: ma trận ai được làm gì'],
   h2: ['Eight people and one door', 'Tám người và một cánh cửa'],
   moTa: 'Khoá Tra Đơn lại: đăng nhập, thư ngắn hạn, phiếu dùng một lần, bốn vai trò, ba phạm vi, và một bảng ma trận nói ai được làm gì. Bộ chấm giả làm tám người, làm vé giả, bấm giờ cánh cửa, đọc bảng của bạn để tìm phiếu lưu nguyên, và đổi vai trò của người ta giữa chừng.',
   lead: ['The company has read the last five lessons and wants all of it: customers, drivers, dispatchers and the manager, each with exactly what belongs to them. The marker plays eight people at once. It forges tickets, holds a stopwatch to your door, looks into your tables, and dismisses people while they still have a valid ticket in their pocket.', 'Công ty đã đọc năm bài vừa rồi và muốn có tất cả: khách, tài xế, điều phối viên và quản lý, mỗi người đúng phần của mình. Bộ chấm đóng vai tám người cùng lúc. Nó làm vé giả, cầm đồng hồ bấm giờ trước cửa nhà bạn, nhìn vào các bảng của bạn, và cho người ta nghỉ việc trong khi trong túi họ vẫn còn tấm vé hợp lệ.'],

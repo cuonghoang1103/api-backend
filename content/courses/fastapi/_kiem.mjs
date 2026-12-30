@@ -26,6 +26,20 @@ for (const f of fs.readdirSync(thu).filter((x) => /^s\d\d.*\.mjs$/.test(x))) {
   })(cay);
 }
 
+/** Tên bài phải đúng như khung trong ../fastapi.mjs (30/12/2026: 18 bài của Chương 4 tới 9 từng lệch tên mà không ai thấy). */
+{
+  let ch = null; const ten = new Map();
+  for (const l of fs.readFileSync(new URL('../fastapi.mjs', thu), 'utf8').split('\n')) {
+    ch = l.match(/^    \['Chapter (\d+)/)?.[1] ?? ch;
+    const m = ch && l.match(/^      \['([\w-]+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'/); if (m) ten.set(`${ch} ${m[1]}`, `['${m[2]}', '${m[3]}']`);
+  }
+  for (const f of fs.readdirSync(thu).filter((x) => /^s\d\d.*\.mjs$/.test(x))) for (const m of fs.readFileSync(new URL(f, thu), 'utf8').matchAll(/slug: 'fa-(\d+)-\d+-([\w-]+)', ten: (\[.*?'\])[,)]/g)) {
+    const dung = ten.get(`${m[1]} ${m[2]}`); if (dung && dung !== m[3]) bao(m[2], 'tên bài khác khung', m[3], dung);
+  }
+}
+/** Lượt đỏ vì test chập chờn không được lưu làm kết quả mẫu. */
+for (const [id, k] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (/the right version is not green yet/.test(JSON.stringify(k))) bao(id, 'kết quả mẫu là một lượt đỏ');
+
 /** Khoá chưa có trên nhánh này: tìm bài ở nhánh đang chờ gộp. */
 const CHO_GOP = { 'ai-agents': 'noi-dung/khoa-agents-2412' };
 const khoa = (await import('../fastapi.mjs')).default; const links = new Map(); const vt = [0, 0, 0, 0]; let cau = 0, dai = 0, soan = 0;
@@ -60,7 +74,7 @@ const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--
 const r = spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8' });
 if (r.status !== 0) bao('không chạy được _kiem.py', String(r.stderr).slice(-300)); else JSON.parse(r.stdout).loi.forEach((x) => bao(x));
 /** Thực hành không có kết quả in ra để so (tự chấm bằng mắt ngay trên máy). */
-const TU_XEM = new Set(['fa-1-7-lab', 'fa-2-5-lab', 'fa-3-5-lab', 'fa-4-6-lab', 'fa-5-6-lab', 'fa-6-5-lab', 'fa-7-6-lab', 'fa-8-7-lab']);   // kết quả phải ra nằm trong khối riêng, lời giải dùng lại khối đó
+const TU_XEM = new Set(['fa-1-7-lab', 'fa-2-5-lab', 'fa-3-5-lab', 'fa-4-6-lab', 'fa-5-6-lab', 'fa-6-5-lab', 'fa-7-6-lab', 'fa-8-7-lab', 'fa-9-5-lab']);   // kết quả phải ra nằm trong khối riêng, lời giải dùng lại khối đó
 for (const b of BAI) {
   if (b.lab && !b.lab.giai?.some((x) => x.thu) && !TU_XEM.has(b.slug)) bao(b.slug, 'thực hành chưa có dữ liệu và kết quả để tự chấm');
   if (/^Lab/.test(b.ten[0])) { const h = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug === b.slug)?.content ?? ''; if (!/The output you must get|Check yourself/.test(h)) bao(b.slug, 'lab chưa có kết quả phải ra trong đề'); if (!/<th>Points<\/th>/.test(h)) bao(b.slug, 'lab thiếu thang điểm'); }
@@ -85,13 +99,13 @@ for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
 // không có khối nào trong khoá này được chết giữa chừng mà người soạn không hay
 for (const [id, v] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (v.ra?.some((x) => /Traceback \(most recent call last\)/.test(x))) bao(id, 'chương trình dừng vì lỗi (Traceback)');
 // An toàn cho người học: mã mẫu không đọc, ghi, xoá tệp thật và không gọi ra mạng ngoài. (_chay.py còn đặt tệp mồi .env và ~/.ssh rồi kiểm lại sau mỗi khối.)
-const CAM = [[/(?<!fake|local)(?<!['"]\*)\.env\b(?!\w)/, 'đụng tới .env thật'], [/Path\.home|expanduser|\.ssh|["']~\//, 'đụng tới thư mục nhà'], [/rmtree\(|os\.remove\(|shell=True/, 'xoá tệp hoặc mở shell'], [/https?:\/\/(?!127\.0\.0\.1|203\.0\.113\.|localhost|[\w.*-]*\.example\b|www\.w3\.org\/2000\/svg|[{"'()])/, 'gọi địa chỉ ngoài']];
+const CAM = [[/(?<!fake|local)(?<!['"]\*)\.env\b(?!\w)/, 'đụng tới .env thật'], [/Path\.home|expanduser|\.ssh|["']~\//, 'đụng tới thư mục nhà'], [/rmtree\(|os\.remove\(|shell=True/, 'xoá tệp hoặc mở shell'], [/https?:\/\/(?!test\b|127\.0\.0\.1|203\.0\.113\.|localhost|[\w.*-]*\.example\b|www\.w3\.org\/2000\/svg|[{"'()])/, 'gọi địa chỉ ngoài']];
 for (const { id, tep } of KHOI) for (const [ten, ma] of Object.entries(tep)) for (const [mau, loi] of CAM) { const m = String(ma).match(mau); if (m) bao(id, ten, loi, m[0]); }
 const { THIEU } = await import('./_chung.mjs');
 if (THIEU.length) console.log(`⚠ ${THIEU.length} chỗ chưa có câu trả lời thật (chưa gộp lên web được): ${THIEU.map((x) => x.id).join(', ')}`);
 console.log(`${KHOI.length} khối chạy · ${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);
 if (process.argv.includes('--link')) for (const [u, bai] of links) {
   if (/^#/.test(u)) continue;   // neo trong mã ví dụ của bài 7.3
-  if (/^https?:/.test(u)) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, redirect: 'follow' }).catch((e) => ({ status: e.message })); if (r.status === 429) console.log('⚠️ trang từ chối vì hỏi quá nhanh, xem tay:', u); else if (r.status !== 200) bao(bai, 'link', r.status, u); else if (u.includes('#') && !/\.pdf#page=/.test(u)) { const t = await r.text(); const neo = decodeURIComponent(u.split('#')[1]); if (![`id="${neo}"`, `id=${neo}>`, `id=${neo} `].some((x) => t.includes(x))) bao(bai, 'không thấy neo', u); } } else if (u.startsWith('/tai-lieu/')) { if (!fs.existsSync(new URL('../../../frontend/public' + u, thu))) bao(bai, 'link tệp', u); } else { const k = u.match(/^\/courses\/([^/?#]+)/)?.[1]; if (CHO_GOP[k] && !fs.existsSync(new URL(`../${k}.mjs`, thu))) { const b = u.match(/lessonSlug=([^&#]+)/)?.[1] || k; if (spawnSync('git', ['grep', '-q', b, CHO_GOP[k], '--', `:/content/courses/${k}*`], { cwd: thu.pathname }).status !== 0) bao(bai, `không thấy bài trên ${CHO_GOP[k]}`, u); continue; } if (!k || !fs.existsSync(new URL(`../${k}.mjs`, thu))) { bao(bai, 'link trong', u); continue; } const b = u.match(/lessonSlug=([^&#]+)/)?.[1]; if (b && !fs.readdirSync(thu.pathname.replace(/python\/$/, k), { recursive: true, withFileTypes: false }).concat('').some((f) => { const d = `${thu.pathname.replace(/python\/$/, k)}/${f}`; return /\.mjs$/.test(f) && fs.readFileSync(d, 'utf8').includes(b); })) bao(bai, 'không thấy bài', u); }
+  if (/^https?:/.test(u)) { const hoi = () => fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, redirect: 'follow' }).catch((e) => ({ status: e.message })); let r = await hoi(); for (let i = 0; r.status === 429 && i < 3; i++) { await new Promise((x) => setTimeout(x, 5000)); r = await hoi(); } if (r.status === 429) console.log('⚠️ trang từ chối vì hỏi quá nhanh, xem tay:', u); else if (r.status !== 200) bao(bai, 'link', r.status, u); else if (u.includes('#') && !/\.pdf#page=/.test(u)) { const t = await r.text(); const neo = decodeURIComponent(u.split('#')[1]); if (![`id="${neo}"`, `id=${neo}>`, `id=${neo} `].some((x) => t.includes(x))) bao(bai, 'không thấy neo', u); } } else if (u.startsWith('/tai-lieu/')) { if (!fs.existsSync(new URL('../../../frontend/public' + u, thu))) bao(bai, 'link tệp', u); } else { const k = u.match(/^\/courses\/([^/?#]+)/)?.[1]; if (CHO_GOP[k] && !fs.existsSync(new URL(`../${k}.mjs`, thu))) { const b = u.match(/lessonSlug=([^&#]+)/)?.[1] || k; if (spawnSync('git', ['grep', '-q', b, CHO_GOP[k], '--', `:/content/courses/${k}*`], { cwd: thu.pathname }).status !== 0) bao(bai, `không thấy bài trên ${CHO_GOP[k]}`, u); continue; } if (!k || !fs.existsSync(new URL(`../${k}.mjs`, thu))) { bao(bai, 'link trong', u); continue; } const b = u.match(/lessonSlug=([^&#]+)/)?.[1]; if (b && !fs.readdirSync(thu.pathname.replace(/python\/$/, k), { recursive: true, withFileTypes: false }).concat('').some((f) => { const d = `${thu.pathname.replace(/python\/$/, k)}/${f}`; return /\.mjs$/.test(f) && fs.readFileSync(d, 'utf8').includes(b); })) bao(bai, 'không thấy bài', u); }
 }
 loi.forEach((x) => console.log('❌', x)); console.log(loi.length ? `❌ ${loi.length} lỗi` : '✅ sạch'); process.exit(loi.length ? 1 : 0);

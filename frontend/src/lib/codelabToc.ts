@@ -24,6 +24,7 @@ export type CapDoToc = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
 /** Track luyện tập ↔ khoá học — NGƯỢC của `PRACTICE_TRACK_BY_COURSE` (src/services/codeLab.practice.ts). */
 export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'web-foundations-practice': 'web-foundations',
+  'react-practice': 'react',
   'fer202-practice': 'front-end-web-development-with-react',
   'swt301-practice': 'software-testing',
   'swr302-practice': 'software-requirements',
@@ -47,6 +48,11 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
  * `GET /courses/web-foundations` nặng ~300 KB chỉ để lấy 15 dòng tên. Thiếu tên ⇒ "Chương N".
  */
 export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>>>> = Object.freeze({
+  'react-practice': {
+    get 1() { return dich('Component và props', 'Components and props'); },
+    get 2() { return dich('State và sự kiện', 'State and events'); },
+    get 3() { return dich('Form', 'Forms'); },
+  },
   'web-foundations-practice': {
     get 0() { return dich('Giới thiệu, nền tảng & cài đặt', 'Introduction, foundations & setup'); },
     get 1() { return dich('Bộ công cụ: terminal, VS Code, Git, npm', 'Toolkit: terminal, VS Code, Git, npm'); },

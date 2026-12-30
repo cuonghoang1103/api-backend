@@ -1,0 +1,738 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-3-3-loi",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-3-3-loi"
+  },
+  "exercises": [
+    {
+      "title": "An error beside its field",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>An error beside its field</b> · Warm-up</p><h4>Situation</h4>\n<p>A clerk gets a server error after checking a code. A screen reader cannot tell which field the message describes.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the error hidden until Kiểm. Then associate Mã with the alert using its id.</li><li>Before the error, omit aria-describedby. Keep aria-invalid in sync with bad.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Kiểm. → <b>Mã hết hạn</b></p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep the error hidden until Kiểm. Then associate Mã with the alert using its id.</li>\n  <li>Before the error, omit aria-describedby. Keep aria-invalid in sync with bad.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Lỗi cạnh ô nhập</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Nhân viên nhận lỗi máy chủ sau khi kiểm mã. Trình đọc màn hình không biết thông báo mô tả ô nào.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Ẩn lỗi tới khi bấm Kiểm. Sau đó liên kết Mã với alert bằng id của nó.</li><li>Trước khi có lỗi, bỏ aria-describedby. Giữ aria-invalid đồng bộ với bad.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm Kiểm. → <b>Mã hết hạn</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Ẩn lỗi tới khi bấm Kiểm. Sau đó liên kết Mã với alert bằng id của nó.</li>\n  <li>Trước khi có lỗi, bỏ aria-describedby. Giữ aria-invalid đồng bộ với bad.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click Kiểm.|||Bấm Kiểm.",
+      "outputSpec": "Mã hết hạn",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Click Kiểm.|||Bấm Kiểm.",
+          "output": "Mã hết hạn",
+          "explanation": "After the submit handler sets bad, React inserts the alert. Use the same condition to supply its id as the field description.|||Sau khi hàm gửi đặt bad, React chèn alert. Dùng cùng điều kiện để đưa id của nó làm mô tả ô."
+        }
+      ],
+      "hintsJson": [
+        "Find the message in the form. The paragraph contains the server response and already has an identifier that can be referenced.|||Tìm thông báo trong form. Đoạn văn chứa phản hồi máy chủ và đã có định danh để tham chiếu.",
+        "Compare the two renders. Initially bad is false, so the paragraph is missing and a reference to its id would point nowhere.|||So hai lần vẽ. Ban đầu bad sai nên đoạn văn vắng mặt và tham chiếu tới id của nó không trỏ đâu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function Form() {\n  const [bad,setBad] = useState(false);\n  return <form onSubmit={e => {e.preventDefault();setBad(true)}}>\n    <label>Mã<input aria-invalid={bad} aria-describedby=\"hint\" /></label>\n    {bad && <p id=\"problem\" role=\"alert\">Mã hết hạn</p>}\n    <button>Kiểm</button>\n  </form>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function Form() {\n  const [bad,setBad] = useState(false);\n  return <form onSubmit={e => {e.preventDefault();setBad(true)}}>\n    <label>Mã<input aria-invalid={bad} aria-describedby={bad ? 'problem' : undefined} /></label>\n    {bad && <p id=\"problem\" role=\"alert\">Mã hết hạn</p>}\n    <button>Kiểm</button>\n  </form>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the message in the form. The paragraph contains the server response and already has an identifier that can be referenced.</li><li>Compare the two renders. Initially bad is false, so the paragraph is missing and a reference to its id would point nowhere.</li><li>After the submit handler sets bad, React inserts the alert. Use the same condition to supply its id as the field description.</li><li>Check the accessible name separately. The label still names the input, while the new reference supplies extra detail about the failed check. These two relationships serve different purposes.</li><li>Check the result against the example. Click Kiểm. The expected result is Mã hết hạn.</li></ol><pre><code>aria-describedby={bad ? 'problem' : undefined}</code></pre><p>Always linking to problem passes the failed submission case. The hidden initial check catches the reference to an absent element.</p><p>Keep a permanent description for ordinary instructions. If help text always exists, add the error id only while the alert is present.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm thông báo trong form. Đoạn văn chứa phản hồi máy chủ và đã có định danh để tham chiếu.</li><li>So hai lần vẽ. Ban đầu bad sai nên đoạn văn vắng mặt và tham chiếu tới id của nó không trỏ đâu.</li><li>Sau khi hàm gửi đặt bad, React chèn alert. Dùng cùng điều kiện để đưa id của nó làm mô tả ô.</li><li>Kiểm tên trợ năng riêng. Label vẫn đặt tên ô, còn tham chiếu mới cung cấp chi tiết bổ sung về lần kiểm thất bại.</li><li>Đối chiếu kết quả với ví dụ. Bấm Kiểm. Kết quả cần thấy là Mã hết hạn.</li></ol><pre><code>aria-describedby={bad ? 'problem' : undefined}</code></pre><p>Luôn nối tới problem qua ca gửi lỗi. Kiểm ẩn ban đầu bắt tham chiếu tới phần tử vắng mặt.</p><p>Giữ mô tả cố định cho hướng dẫn thường. Nếu luôn có trợ giúp, chỉ thêm id lỗi khi alert hiện diện.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Mã hết hạn",
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Submit form → Text [role=\"alert\"] Mã hết hạn",
+              "vi": "Gửi form → Chữ [role=\"alert\"] Mã hết hạn"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh",
+            "selector": "input",
+            "thuocTinh": "aria-describedby",
+            "giaTri": "problem",
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Submit form → Attribute input aria-describedby problem",
+              "vi": "Gửi form → Thuộc tính input aria-describedby problem"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "input[aria-describedby]",
+            "giaTri": 0,
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Count input[aria-describedby] 0",
+              "vi": "Số lượng input[aria-describedby] 0"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Always linking to problem passes the failed submission case. The hidden initial check catches the reference to an absent element.|||Luôn nối tới problem qua ca gửi lỗi. Kiểm ẩn ban đầu bắt tham chiếu tới phần tử vắng mặt."
+        },
+        {
+          "loi": "Check the accessible name separately. The label still names the input, while the new reference supplies extra detail about the failed check. These two relationships serve different purposes.|||Kiểm tên trợ năng riêng. Label vẫn đặt tên ô, còn tham chiếu mới cung cấp chi tiết bổ sung về lần kiểm thất bại."
+        }
+      ]
+    },
+    {
+      "title": "The quick second submit",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code review",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>The quick second submit</b> · Code review</p><h4>Situation</h4>\n<p>A reviewer tests a retry control that calls the same handler twice in one event. The service receives repeated work.</p>\n<h4>Existing code</h4>\n<p><code>src/answer.js</code> Your selection.</p>\n<p><code>src/App.jsx</code> Preview of the selected option.</p>\n<pre><code>\nconst [busy,setBusy] = useState(false);\nfunction send() {\n  if (busy) return;\n  setBusy(true);\n  request();\n}\nfunction retryTwice() {\n  send();\n  send();\n}</code></pre><p>How many calls to request occur when retryTwice runs once from idle?</p><ul><li><b>a</b> Two</li><li><b>b</b> Four because Strict Mode repeats handlers</li><li><b>c</b> Zero because batching cancels requests</li><li><b>d</b> One because setBusy immediately changes the variable</li></ul>\n<h4>What to do</h4>\n<ol><li>How many calls to request occur when retryTwice runs once from idle?</li><li>Enter one lowercase letter from a to d in answer.js.</li></ol>\n<h4>Example action and result</h4>\n<p>Call send once from idle. → <b>One request</b></p>\n<h4>Notes</h4>\n<p>Read the snippet in the prompt. Keep the preview intact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>How many calls to request occur when retryTwice runs once from idle?</li>\n  <li>Enter one lowercase letter from a to d in answer.js.</li>\n  <li>Submit the selected letter in the editor.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Lần gửi thứ hai quá nhanh</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Người duyệt thử nút gửi lại gọi cùng hàm hai lần trong một sự kiện. Dịch vụ nhận việc lặp.</p>\n<h4>Mã đang có</h4>\n<p><code>src/answer.js</code> Lựa chọn của bạn.</p>\n<p><code>src/App.jsx</code> Xem trước phương án đã chọn.</p>\n<pre><code>\nconst [busy,setBusy] = useState(false);\nfunction send() {\n  if (busy) return;\n  setBusy(true);\n  request();\n}\nfunction retryTwice() {\n  send();\n  send();\n}</code></pre><p>Có bao nhiêu lần gọi request khi retryTwice chạy một lần từ trạng thái nghỉ?</p><ul><li><b>a</b> Hai</li><li><b>b</b> Bốn vì Strict Mode lặp hàm xử lý</li><li><b>c</b> Không vì gom cập nhật hủy yêu cầu</li><li><b>d</b> Một vì setBusy đổi biến ngay</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Có bao nhiêu lần gọi request khi retryTwice chạy một lần từ trạng thái nghỉ?</li><li>Điền một chữ thường từ a đến d trong answer.js.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Gọi send một lần từ trạng thái nghỉ. → <b>Một yêu cầu</b></p>\n<h4>Lưu ý</h4>\n<p>Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Có bao nhiêu lần gọi request khi retryTwice chạy một lần từ trạng thái nghỉ?</li>\n  <li>Điền một chữ thường từ a đến d trong answer.js.</li>\n  <li>Nộp chữ cái đã chọn trong trình soạn thảo.</li>\n</ul>",
+      "inputSpec": "Call send once from idle.|||Gọi send một lần từ trạng thái nghỉ.",
+      "outputSpec": "One request|||Một yêu cầu",
+      "constraints": "Read the snippet in the prompt. Keep the preview intact.|||Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.",
+      "examplesJson": [
+        {
+          "input": "Call send once from idle.|||Gọi send một lần từ trạng thái nghỉ.",
+          "output": "One request|||Một yêu cầu",
+          "explanation": "The second guard still reads false from that render. No new handler has replaced the original function inside retryTwice.|||Điều kiện thứ hai vẫn đọc false từ lần vẽ đó. Chưa có hàm xử lý mới thay hàm gốc trong retryTwice."
+        }
+      ],
+      "hintsJson": [
+        "Follow the two calls inside the same event. Both invoke the function created during the render where busy was false.|||Theo hai lần gọi trong cùng sự kiện. Cả hai dùng hàm tạo ở lần vẽ mà busy là false.",
+        "The first guard permits the call. setBusy queues a change, then request runs as an ordinary JavaScript function immediately.|||Điều kiện đầu cho phép gọi. setBusy xếp một thay đổi rồi request chạy ngay như hàm JavaScript thông thường."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = '';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Hai\",\n  \"b\": \"Bốn vì Strict Mode lặp hàm xử lý\",\n  \"c\": \"Không vì gom cập nhật hủy yêu cầu\",\n  \"d\": \"Một vì setBusy đổi biến ngay\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = 'a';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Hai\",\n  \"b\": \"Bốn vì Strict Mode lặp hàm xử lý\",\n  \"c\": \"Không vì gom cập nhật hủy yêu cầu\",\n  \"d\": \"Một vì setBusy đổi biến ngay\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Follow the two calls inside the same event. Both invoke the function created during the render where busy was false.</li><li>The first guard permits the call. setBusy queues a change, then request runs as an ordinary JavaScript function immediately.</li><li>The second guard still reads false from that render. No new handler has replaced the original function inside retryTwice.</li><li>The second call therefore sends again. React may combine the state updates, but the two service calls have already happened. Batching affects the rendering work that follows the event, leaving the requests untouched.</li><li>Check the result against the example. Call send once from idle. The expected result is One request.</li></ol><pre><code>\nconst [busy,setBusy] = useState(false);\nfunction send() {\n  if (busy) return;\n  setBusy(true);\n  request();\n}\nfunction retryTwice() {\n  send();\n  send();\n}</code></pre><p>Choosing one assumes the setter changes a local variable immediately. The hidden answer check counts the actual calls inside the event.</p><p>Use a ref lock for immediate exclusion and disable the button for feedback. A server can also reject duplicate operation identifiers.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Theo hai lần gọi trong cùng sự kiện. Cả hai dùng hàm tạo ở lần vẽ mà busy là false.</li><li>Điều kiện đầu cho phép gọi. setBusy xếp một thay đổi rồi request chạy ngay như hàm JavaScript thông thường.</li><li>Điều kiện thứ hai vẫn đọc false từ lần vẽ đó. Chưa có hàm xử lý mới thay hàm gốc trong retryTwice.</li><li>Lần gọi thứ hai vì vậy gửi tiếp. React có thể gộp cập nhật state nhưng hai lần gọi dịch vụ đã xảy ra.</li><li>Đối chiếu kết quả với ví dụ. Gọi send một lần từ trạng thái nghỉ. Kết quả cần thấy là Một yêu cầu.</li></ol><pre><code>\nconst [busy,setBusy] = useState(false);\nfunction send() {\n  if (busy) return;\n  setBusy(true);\n  request();\n}\nfunction retryTwice() {\n  send();\n  send();\n}</code></pre><p>Chọn một là giả định hàm đặt đổi biến cục bộ ngay. Kiểm ẩn đếm lần gọi thật trong sự kiện.</p><p>Dùng chốt ref để chặn ngay và khóa nút để phản hồi. Máy chủ cũng có thể bác định danh thao tác trùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chọn a",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Chọn a",
+              "vi": "Chữ p Chọn a"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Xem lựa chọn",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Xem lựa chọn",
+              "vi": "Chữ button Xem lựa chọn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Hai",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text output Hai",
+              "vi": "Bấm button → Chữ output Hai"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing one assumes the setter changes a local variable immediately. The hidden answer check counts the actual calls inside the event.|||Chọn một là giả định hàm đặt đổi biến cục bộ ngay. Kiểm ẩn đếm lần gọi thật trong sự kiện."
+        },
+        {
+          "loi": "The second call therefore sends again. React may combine the state updates, but the two service calls have already happened. Batching affects the rendering work that follows the event, leaving the requests untouched.|||Lần gọi thứ hai vì vậy gửi tiếp. React có thể gộp cập nhật state nhưng hai lần gọi dịch vụ đã xảy ra."
+        }
+      ]
+    },
+    {
+      "title": "A repeated handover",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Bug report",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A repeated handover</b> · Bug report</p><h4>Situation</h4>\n<p>A tester says “Gửi đôi creates two requests before the button locks.” The console trace shows “send busy=false” twice in the same event. Each repeat would create another handover.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Change only the guard in send. Gửi đôi simulates two synchronous attempts and must count one request.</li><li>Show Đang gửi and disable Gửi đôi until Xong. Then allow a new request and keep the cumulative count.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Gửi đôi once. → <b>Đang gửi, Số lượt 1</b></p>\n<h4>Notes</h4>\n<p>Use the existing ref for immediate exclusion. No clock or network is involved.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Change only the guard in send. Gửi đôi simulates two synchronous attempts and must count one request.</li>\n  <li>Show Đang gửi and disable Gửi đôi until Xong. Then allow a new request and keep the cumulative count.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Bàn giao bị lặp</b> · Báo lỗi</p><h4>Tình huống</h4>\n<p>Người thử báo “Gửi đôi tạo hai yêu cầu trước khi khóa nút.” Nhật ký ghi “send busy=false” hai lần trong cùng sự kiện. Mỗi lần lặp sẽ tạo thêm một phiếu bàn giao.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ sửa chốt trong send. Gửi đôi mô phỏng hai lần thử đồng bộ và phải đếm một yêu cầu.</li><li>Hiện Đang gửi và khóa Gửi đôi tới khi bấm Xong. Sau đó cho gửi mới và giữ tổng số lượt.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm Gửi đôi một lần. → <b>Đang gửi, Số lượt 1</b></p>\n<h4>Lưu ý</h4>\n<p>Dùng ref sẵn có để chặn ngay. Không dùng đồng hồ hay mạng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Chỉ sửa chốt trong send. Gửi đôi mô phỏng hai lần thử đồng bộ và phải đếm một yêu cầu.</li>\n  <li>Hiện Đang gửi và khóa Gửi đôi tới khi bấm Xong. Sau đó cho gửi mới và giữ tổng số lượt.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click Gửi đôi once.|||Bấm Gửi đôi một lần.",
+      "outputSpec": "Đang gửi, Số lượt 1",
+      "constraints": "Use the existing ref for immediate exclusion. No clock or network is involved.|||Dùng ref sẵn có để chặn ngay. Không dùng đồng hồ hay mạng.",
+      "examplesJson": [
+        {
+          "input": "Click Gửi đôi once.|||Bấm Gửi đôi một lần.",
+          "output": "Đang gửi, Số lượt 1",
+          "explanation": "Check and set the lock before counting a request. The second call stops at the guard and never reaches the counter.|||Kiểm rồi đặt chốt trước khi đếm yêu cầu. Lần gọi thứ hai dừng ở điều kiện và không tới bộ đếm."
+        }
+      ],
+      "hintsJson": [
+        "Read the trace alongside the button handler. Both attempts run before React can display the disabled button or create a new state snapshot.|||Đọc nhật ký cạnh hàm nút. Hai lần thử chạy trước khi React hiện nút khóa hoặc tạo ảnh chụp state mới.",
+        "Inspect the existing ref. Its current property survives rendering and changes immediately, so the second call can observe the first write.|||Xem ref sẵn có. Thuộc tính current tồn tại qua các lần vẽ và đổi ngay nên lần gọi hai thấy lần ghi đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState, useRef } from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Bàn giao</h1>\n      <p>Phiếu thử</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Bấm Xong khi nhận phản hồi</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Gửi phiếu\">\n      <h2>Gửi phiếu</h2>\n      {children}\n    </section>\n  );\n}\n\n\nfunction Workspace() {\n  const lock = useRef(false);\n  const [busy,setBusy] = useState(false);\n  const [calls,setCalls] = useState(0);\n\n  function send() {\n    console.log('send busy='+busy);\n    if (busy) return;\n    setBusy(true);\n    setCalls(n => n + 1);\n  }\n\n  function finish() {\n    lock.current = false;\n    setBusy(false);\n  }\n\n  return (\n    <>\n      <button onClick={() => {send();send()}} disabled={busy}>\n        Gửi đôi\n      </button>\n      <button onClick={finish} disabled={!busy}>\n        Xong\n      </button>\n      <p>{busy ? 'Đang gửi' : 'Sẵn sàng'}</p>\n      <output>Số lượt {calls}</output>\n    </>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Không gửi ra ngoài</p>\n    </footer>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState, useRef } from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Bàn giao</h1>\n      <p>Phiếu thử</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Bấm Xong khi nhận phản hồi</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Gửi phiếu\">\n      <h2>Gửi phiếu</h2>\n      {children}\n    </section>\n  );\n}\n\n\nfunction Workspace() {\n  const lock = useRef(false);\n  const [busy,setBusy] = useState(false);\n  const [calls,setCalls] = useState(0);\n\n  function send() {\n    console.log('send busy='+busy);\n    if (lock.current) return;\n    lock.current = true;\n    setBusy(true);\n    setCalls(n => n + 1);\n  }\n\n  function finish() {\n    lock.current = false;\n    setBusy(false);\n  }\n\n  return (\n    <>\n      <button onClick={() => {send();send()}} disabled={busy}>\n        Gửi đôi\n      </button>\n      <button onClick={finish} disabled={!busy}>\n        Xong\n      </button>\n      <p>{busy ? 'Đang gửi' : 'Sẵn sàng'}</p>\n      <output>Số lượt {calls}</output>\n    </>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Không gửi ra ngoài</p>\n    </footer>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the trace alongside the button handler. Both attempts run before React can display the disabled button or create a new state snapshot.</li><li>Inspect the existing ref. Its current property survives rendering and changes immediately, so the second call can observe the first write.</li><li>Check and set the lock before counting a request. The second call stops at the guard and never reaches the counter.</li><li>Keep busy for rendering. The finish button stands in for the response and releases both the immediate lock and visible disabled state.</li><li>Check the result against the example. Click Gửi đôi once. The expected result is Đang gửi, Số lượt 1.</li></ol><pre><code>if (lock.current) return;\n    lock.current = true;</code></pre><p>Writing the ref while still checking busy leaves both calls active. The hidden second cycle expects two requests in total rather than four.</p><p>Use a server operation id for retries across tabs. A local ref can only protect the current component instance from immediate duplicates.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đọc nhật ký cạnh hàm nút. Hai lần thử chạy trước khi React hiện nút khóa hoặc tạo ảnh chụp state mới.</li><li>Xem ref sẵn có. Thuộc tính current tồn tại qua các lần vẽ và đổi ngay nên lần gọi hai thấy lần ghi đầu.</li><li>Kiểm rồi đặt chốt trước khi đếm yêu cầu. Lần gọi thứ hai dừng ở điều kiện và không tới bộ đếm.</li><li>Giữ busy để vẽ. Nút Xong thay cho phản hồi và mở cả chốt tức thời lẫn trạng thái khóa hiển thị.</li><li>Đối chiếu kết quả với ví dụ. Bấm Gửi đôi một lần. Kết quả cần thấy là Đang gửi, Số lượt 1.</li></ol><pre><code>if (lock.current) return;\n    lock.current = true;</code></pre><p>Ghi ref nhưng vẫn kiểm busy khiến hai lệnh đều chạy. Kiểm ẩn chu kỳ hai đòi tổng hai yêu cầu thay vì bốn.</p><p>Dùng id thao tác máy chủ cho lần thử lại qua nhiều tab. Ref cục bộ chỉ bảo vệ bản component hiện tại khỏi lặp tức thì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Số lượt 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text output Số lượt 1",
+              "vi": "Bấm button → Chữ output Số lượt 1"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "section button:nth-child(2)",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Property section button:nth-child(2) disabled true",
+              "vi": "Bấm button → Thuộc tính section button:nth-child(2) disabled true"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Số lượt 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Click button → Text output Số lượt 2",
+              "vi": "Bấm button → Bấm button #2 → Bấm button → Chữ output Số lượt 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section p",
+            "giaTri": "Sẵn sàng",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Text section p Sẵn sàng",
+              "vi": "Bấm button → Bấm button #2 → Chữ section p Sẵn sàng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing the ref while still checking busy leaves both calls active. The hidden second cycle expects two requests in total rather than four.|||Ghi ref nhưng vẫn kiểm busy khiến hai lệnh đều chạy. Kiểm ẩn chu kỳ hai đòi tổng hai yêu cầu thay vì bốn."
+        },
+        {
+          "loi": "Keep busy for rendering. The finish button stands in for the response and releases both the immediate lock and visible disabled state.|||Giữ busy để vẽ. Nút Xong thay cho phản hồi và mở cả chốt tức thời lẫn trạng thái khóa hiển thị."
+        }
+      ]
+    },
+    {
+      "title": "The rejected shipment",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The rejected shipment</b> · Screen design</p><h4>Situation</h4>\n<p>A warehouse desk previews a shipment form. A failed attempt looks successful, making staff discard the code before retrying.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Announce Chưa gửi initially and Đang gửi while waiting. Disable the input and Gửi while waiting.</li><li>Từ chối displays Thử lại as an alert and keeps the code. Chấp nhận displays Đã nhận followed by the full code in status.</li></ol>\n<h4>Example action and result</h4>\n<p>Type Lô phía đông, submit and click Từ chối. → <b>Thử lại</b></p>\n<h4>Notes</h4>\n<p>Keep the labelled field, native controls and simulated responses. Use a status region for ordinary messages.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Announce Chưa gửi initially and Đang gửi while waiting. Disable the input and Gửi while waiting.</li>\n  <li>Từ chối displays Thử lại as an alert and keeps the code. Chấp nhận displays Đã nhận followed by the full code in status.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Lô hàng bị từ chối</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Quầy kho xem trước form gửi lô hàng. Lần thất bại trông như thành công khiến nhân viên bỏ mã trước khi thử lại.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Báo Chưa gửi ban đầu và Đang gửi lúc chờ. Khóa ô nhập và Gửi lúc chờ.</li><li>Từ chối hiện Thử lại dạng alert và giữ mã. Chấp nhận hiện Đã nhận kèm đầy đủ mã trong status.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Gõ Lô phía đông, gửi rồi bấm Từ chối. → <b>Thử lại</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ ô có nhãn, nút gốc và phản hồi mô phỏng. Dùng vùng status cho thông báo thường.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Báo Chưa gửi ban đầu và Đang gửi lúc chờ. Khóa ô nhập và Gửi lúc chờ.</li>\n  <li>Từ chối hiện Thử lại dạng alert và giữ mã. Chấp nhận hiện Đã nhận kèm đầy đủ mã trong status.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Type Lô phía đông, submit and click Từ chối.|||Gõ Lô phía đông, gửi rồi bấm Từ chối.",
+      "outputSpec": "Thử lại",
+      "constraints": "Keep the labelled field, native controls and simulated responses. Use a status region for ordinary messages.|||Giữ ô có nhãn, nút gốc và phản hồi mô phỏng. Dùng vùng status cho thông báo thường.",
+      "examplesJson": [
+        {
+          "input": "Type Lô phía đông, submit and click Từ chối.|||Gõ Lô phía đông, gửi rồi bấm Từ chối.",
+          "output": "Thử lại",
+          "explanation": "Submitting moves to sending and the reply controls become available. Keep the entered code intact while the operator chooses a simulated response.|||Gửi chuyển sang sending và nút phản hồi hoạt động. Giữ mã nguyên vẹn khi nhân viên chọn phản hồi mô phỏng."
+        }
+      ],
+      "hintsJson": [
+        "List the four possible stages before writing the message. Only sending locks the controls, but the three other stages mean different things.|||Liệt kê bốn trạng thái trước khi viết thông báo. Chỉ đang gửi khóa nút nhưng ba trạng thái còn lại có nghĩa khác nhau.",
+        "Start with idle. The empty form has no response yet, so the text should tell the operator that nothing has been sent.|||Bắt đầu với idle. Form rỗng chưa có phản hồi nên chữ cần báo nhân viên chưa gửi gì."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nexport default function App() {\n  const [stage,setStage] = useState('idle');\n  const [code,setCode] = useState('');\n  const busy = stage === 'sending';\n  return <main>\n    <form onSubmit={e => {e.preventDefault(); setStage('sending')}}>\n      <label>Mã lô<input value={code} disabled={busy} onChange={e => setCode(e.target.value)} /></label>\n      <button disabled={busy}>Gửi</button>\n    </form>\n    <button disabled={!busy} onClick={() => setStage('error')}>Từ chối</button>\n    <button disabled={!busy} onClick={() => setStage('done')}>Chấp nhận</button>\n    {<p role=\"status\">Chưa gửi</p>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nexport default function App() {\n  const [stage,setStage] = useState('idle');\n  const [code,setCode] = useState('');\n  const busy = stage === 'sending';\n  return <main>\n    <form onSubmit={e => {e.preventDefault(); setStage('sending')}}>\n      <label>Mã lô<input value={code} disabled={busy} onChange={e => setCode(e.target.value)} /></label>\n      <button disabled={busy}>Gửi</button>\n    </form>\n    <button disabled={!busy} onClick={() => setStage('error')}>Từ chối</button>\n    <button disabled={!busy} onClick={() => setStage('done')}>Chấp nhận</button>\n    {stage === 'error' ? <p role=\"alert\">Thử lại</p>\n      : <p role=\"status\">{busy ? 'Đang gửi' : stage === 'done' ? 'Đã nhận '+code : 'Chưa gửi'}</p>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>List the four possible stages before writing the message. Only sending locks the controls, but the three other stages mean different things.</li><li>Start with idle. The empty form has no response yet, so the text should tell the operator that nothing has been sent.</li><li>Submitting moves to sending and the reply controls become available. Keep the entered code intact while the operator chooses a simulated response.</li><li>Separate the failure branch because it needs an alert. A successful response instead includes the exact code inside the ordinary status region.</li><li>Check the result against the example. Type Lô phía đông, submit and click Từ chối. The expected result is Thử lại.</li></ol><pre><code>stage === 'error' ? &lt;p role=\"alert\"&gt;Thử lại&lt;/p&gt;\n      : &lt;p role=\"status\"&gt;{busy ? 'Đang gửi' : stage === 'done' ? 'Đã nhận '+code : 'Chưa gửi'}&lt;/p&gt;</code></pre><p>Using success for every nonbusy stage misreports rejection. The hidden failure check expects an alert and catches the false confirmation.</p><p>Use a lookup table for a larger set of fixed messages. Here success needs dynamic text and failure has a different role.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Liệt kê bốn trạng thái trước khi viết thông báo. Chỉ đang gửi khóa nút nhưng ba trạng thái còn lại có nghĩa khác nhau.</li><li>Bắt đầu với idle. Form rỗng chưa có phản hồi nên chữ cần báo nhân viên chưa gửi gì.</li><li>Gửi chuyển sang sending và nút phản hồi hoạt động. Giữ mã nguyên vẹn khi nhân viên chọn phản hồi mô phỏng.</li><li>Tách nhánh lỗi vì cần alert. Phản hồi thành công đưa đúng mã vào vùng status thường.</li><li>Đối chiếu kết quả với ví dụ. Gõ Lô phía đông, gửi rồi bấm Từ chối. Kết quả cần thấy là Thử lại.</li></ol><pre><code>stage === 'error' ? &lt;p role=\"alert\"&gt;Thử lại&lt;/p&gt;\n      : &lt;p role=\"status\"&gt;{busy ? 'Đang gửi' : stage === 'done' ? 'Đã nhận '+code : 'Chưa gửi'}&lt;/p&gt;</code></pre><p>Dùng thành công cho mọi trạng thái không bận báo sai lần từ chối. Kiểm ẩn thất bại đòi alert và bắt xác nhận sai.</p><p>Dùng bảng tra khi có nhiều thông báo cố định. Ở đây thành công cần chữ động còn lỗi có vai trò khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Chưa gửi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text [role=\"status\"] Chưa gửi",
+              "vi": "Chữ [role=\"status\"] Chưa gửi"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "form button",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Submit form → Property form button disabled true",
+              "vi": "Gửi form → Thuộc tính form button disabled true"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đã nhận Lô phía đông",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Lô phía đông"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "moTa": {
+              "en": "Type Lô phía đông input → Submit form → Click button #3 → Text [role=\"status\"] Đã nhận Lô phía đông",
+              "vi": "Gõ Lô phía đông input → Gửi form → Bấm button #3 → Chữ [role=\"status\"] Đã nhận Lô phía đông"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Thử lại",
+            "truoc": [
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Submit form → Click button #2 → Text [role=\"alert\"] Thử lại",
+              "vi": "Gửi form → Bấm button #2 → Chữ [role=\"alert\"] Thử lại"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "input",
+            "thuocTinh": "value",
+            "giaTri": "Lô phía đông",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Lô phía đông"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Lô phía đông input → Submit form → Click button #2 → Property input value Lô phía đông",
+              "vi": "Gõ Lô phía đông input → Gửi form → Bấm button #2 → Thuộc tính input value Lô phía đông"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using success for every nonbusy stage misreports rejection. The hidden failure check expects an alert and catches the false confirmation.|||Dùng thành công cho mọi trạng thái không bận báo sai lần từ chối. Kiểm ẩn thất bại đòi alert và bắt xác nhận sai."
+        },
+        {
+          "loi": "Separate the failure branch because it needs an alert. A successful response instead includes the exact code inside the ordinary status region.|||Tách nhánh lỗi vì cần alert. Phản hồi thành công đưa đúng mã vào vùng status thường."
+        }
+      ]
+    },
+    {
+      "title": "Retry with the same note",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Retry with the same note</b> · Ticket</p><h4>Situation</h4>\n<p>A support agent retries a rejected note. The old error remains above the successful result and leads to another unnecessary submission.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><b>When should the error disappear?</b><br>After a successful retry. Keep the last accepted note on a failure.</p>\n<h4>What to do</h4>\n<ol><li>The simulated service rejects X. Show Mã X đã dùng in an alert and preserve the previous saved value.</li><li>On a successful retry remove the alert and display the actual submitted note.</li></ol>\n<h4>Example action and result</h4>\n<p>Submit X then submit Y. → <b>Y, no alert</b></p>\n<h4>Notes</h4>\n<p>Keep the existing form and the typed note. The service rejects only the exact string X.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The simulated service rejects X. Show Mã X đã dùng in an alert and preserve the previous saved value.</li>\n  <li>On a successful retry remove the alert and display the actual submitted note.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Thử lại với ghi chú cũ</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Nhân viên hỗ trợ thử lại ghi chú bị từ chối. Lỗi cũ vẫn nằm trên kết quả thành công khiến họ gửi thêm lần nữa.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><b>Khi nào lỗi biến mất?</b><br>Sau lần thử lại thành công. Khi lỗi vẫn giữ ghi chú đã nhận gần nhất.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Dịch vụ mô phỏng bác X. Hiện Mã X đã dùng trong alert và giữ giá trị đã lưu trước.</li><li>Khi thử lại thành công, bỏ alert và hiện đúng ghi chú đã gửi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Gửi X rồi gửi Y. → <b>Y, không còn alert</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ form và ghi chú đã gõ. Dịch vụ chỉ bác đúng chuỗi X.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dịch vụ mô phỏng bác X. Hiện Mã X đã dùng trong alert và giữ giá trị đã lưu trước.</li>\n  <li>Khi thử lại thành công, bỏ alert và hiện đúng ghi chú đã gửi.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Submit X then submit Y.|||Gửi X rồi gửi Y.",
+      "outputSpec": "Y, no alert|||Y, không còn alert",
+      "constraints": "Keep the existing form and the typed note. The service rejects only the exact string X.|||Giữ form và ghi chú đã gõ. Dịch vụ chỉ bác đúng chuỗi X.",
+      "examplesJson": [
+        {
+          "input": "Submit X then submit Y.|||Gửi X rồi gửi Y.",
+          "output": "Y, no alert|||Y, không còn alert",
+          "explanation": "Clear the error on that path. React then removes the alert and shows the submitted note together in the next render.|||Xóa lỗi ở nhánh đó. React sau đó bỏ alert và hiện ghi chú đã gửi cùng lúc trong lần vẽ sau."
+        }
+      ],
+      "hintsJson": [
+        "Read the early return in save. It protects the last accepted note when the simulated service reports that X is already in use.|||Đọc return sớm trong save. Nó bảo vệ ghi chú đã nhận khi dịch vụ mô phỏng báo X đã dùng.",
+        "Look at the successful path. Saving the new text alone leaves error true after a failed attempt because the previous state is preserved.|||Xem nhánh thành công. Chỉ lưu chữ mới khiến error vẫn đúng sau lần thất bại vì state cũ được giữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function App() {\n  const [note,setNote] = useState('');\n  const [error,setError] = useState(false);\n  const [saved,setSaved] = useState('');\n  function save(e) {\n    e.preventDefault();\n    if (note === 'X') {\n      setError(true);\n      return;\n    }\n    setSaved(note);\n  }\n  return <form onSubmit={save}>\n    <label>Ghi chú<input value={note} onChange={e => setNote(e.target.value)} /></label>\n    {error && <p role=\"alert\">Mã X đã dùng</p>}\n    <button>Lưu</button>\n    <output>{saved || 'Chưa lưu'}</output>\n  </form>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nexport default function App() {\n  const [note,setNote] = useState('');\n  const [error,setError] = useState(false);\n  const [saved,setSaved] = useState('');\n  function save(e) {\n    e.preventDefault();\n    if (note === 'X') {\n      setError(true);\n      return;\n    }\n    setError(false);\n    setSaved(note);\n  }\n  return <form onSubmit={save}>\n    <label>Ghi chú<input value={note} onChange={e => setNote(e.target.value)} /></label>\n    {error && <p role=\"alert\">Mã X đã dùng</p>}\n    <button>Lưu</button>\n    <output>{saved || 'Chưa lưu'}</output>\n  </form>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the early return in save. It protects the last accepted note when the simulated service reports that X is already in use.</li><li>Look at the successful path. Saving the new text alone leaves error true after a failed attempt because the previous state is preserved.</li><li>Clear the error on that path. React then removes the alert and shows the submitted note together in the next render.</li><li>Test the reverse order as well. A later rejection must keep the previous accepted value, even while the field displays X.</li><li>Check the result against the example. Submit X then submit Y. The expected result is Y, no alert.</li></ol><pre><code>setError(false);\n    setSaved(note);</code></pre><p>Replacing the result with a generic success message loses the note. The hidden retry check expects the accepted text Y.</p><p>Use a single response object for mutually exclusive messages if the product does not retain earlier accepted values after failures.</p><h4>Change summary</h4><p>Cleared the old error on success.<br>Preserved the submitted note.<br>Kept the previous result on rejection.<br>Checked both retry orders.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đọc return sớm trong save. Nó bảo vệ ghi chú đã nhận khi dịch vụ mô phỏng báo X đã dùng.</li><li>Xem nhánh thành công. Chỉ lưu chữ mới khiến error vẫn đúng sau lần thất bại vì state cũ được giữ.</li><li>Xóa lỗi ở nhánh đó. React sau đó bỏ alert và hiện ghi chú đã gửi cùng lúc trong lần vẽ sau.</li><li>Thử thêm thứ tự ngược. Lần từ chối sau phải giữ giá trị đã nhận trước dù ô đang hiện X.</li><li>Đối chiếu kết quả với ví dụ. Gửi X rồi gửi Y. Kết quả cần thấy là Y, không còn alert.</li></ol><pre><code>setError(false);\n    setSaved(note);</code></pre><p>Thay kết quả bằng báo thành công chung làm mất ghi chú. Kiểm ẩn thử lại đòi chữ đã nhận Y.</p><p>Dùng một object phản hồi cho các thông báo loại trừ nhau nếu sản phẩm không giữ giá trị đã nhận trước khi lỗi.</p><h4>Mô tả thay đổi</h4><p>Xóa lỗi cũ khi thành công.<br>Giữ ghi chú đã gửi.<br>Giữ kết quả trước khi bị từ chối.<br>Kiểm hai thứ tự thử lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "[role=\"alert\"]",
+            "giaTri": "Mã X đã dùng",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "X"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Type X input → Submit form → Text [role=\"alert\"] Mã X đã dùng",
+              "vi": "Gõ X input → Gửi form → Chữ [role=\"alert\"] Mã X đã dùng"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "[role=\"alert\"]",
+            "giaTri": 0,
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "X"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Y"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "moTa": {
+              "en": "Type X input → Submit form → Type Y input → Submit form → Count [role=\"alert\"] 0",
+              "vi": "Gõ X input → Gửi form → Gõ Y input → Gửi form → Số lượng [role=\"alert\"] 0"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Y",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "X"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Y"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type X input → Submit form → Type Y input → Submit form → Text output Y",
+              "vi": "Gõ X input → Gửi form → Gõ Y input → Gửi form → Chữ output Y"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "Y",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Y"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "X"
+              },
+              {
+                "hanhDong": "gui",
+                "selector": "form"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Type Y input → Submit form → Type X input → Submit form → Text output Y",
+              "vi": "Gõ Y input → Gửi form → Gõ X input → Gửi form → Chữ output Y"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Replacing the result with a generic success message loses the note. The hidden retry check expects the accepted text Y.|||Thay kết quả bằng báo thành công chung làm mất ghi chú. Kiểm ẩn thử lại đòi chữ đã nhận Y."
+        },
+        {
+          "loi": "Test the reverse order as well. A later rejection must keep the previous accepted value, even while the field displays X.|||Thử thêm thứ tự ngược. Lần từ chối sau phải giữ giá trị đã nhận trước dù ô đang hiện X."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,561 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-1-4-chia-nho",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-1-4-chia-nho"
+  },
+  "exercises": [
+    {
+      "title": "The inspection heading",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The inspection heading</b> · Warm-up</p><h4>Situation</h4>\n<p>A supervisor compares two inspection summaries. The missing report counts make it hard to tell if a workshop has been visited.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>In Heading show the site in h1 and the report count in a paragraph under it.</li><li>Use Biên bản followed by the numeric count including zero.</li></ol>\n<h4>Example action and result</h4>\n<p>Read Xưởng 1. → <b>Biên bản 2</b></p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>In Heading show the site in h1 and the report count in a paragraph under it.</li>\n  <li>Use Biên bản followed by the numeric count including zero.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Tiêu đề đoàn kiểm tra</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Giám sát viên so hai bản tóm tắt kiểm tra. Thiếu số biên bản khiến họ khó biết xưởng đã được kiểm tra chưa.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Trong Heading hiện site trong h1 và số biên bản ở đoạn văn bên dưới.</li><li>Dùng Biên bản rồi tới số count, kể cả không.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc Xưởng 1. → <b>Biên bản 2</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trong Heading hiện site trong h1 và số biên bản ở đoạn văn bên dưới.</li>\n  <li>Dùng Biên bản rồi tới số count, kể cả không.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Read Xưởng 1.|||Đọc Xưởng 1.",
+      "outputSpec": "Biên bản 2",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Read Xưởng 1.|||Đọc Xưởng 1.",
+          "output": "Biên bản 2",
+          "explanation": "Read the supplied count as a number. It describes reports already recorded, so the child has no need to count any elements.|||Đọc count được truyền dưới dạng số. Nó mô tả biên bản đã ghi nên thành phần con không cần đếm phần tử nào."
+        }
+      ],
+      "hintsJson": [
+        "Draw one box around each workshop header. The two boxes have the same job, and both receive the exact count from their parent.|||Khoanh một khung quanh đầu trang mỗi xưởng. Hai khung có cùng nhiệm vụ và đều nhận số chính xác từ cha.",
+        "Identify the heading that a reader will search for first. Its site value distinguishes the two blocks without relying on their order.|||Xác định tiêu đề người đọc tìm trước. Giá trị site phân biệt hai khối mà không cần dựa vào thứ tự."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Heading({ site, count }) {\n  return <header>\n    <h1>{site}</h1><p>Biên bản</p>\n  </header>;\n}\n\nexport default function App() {\n  return <main><Heading site=\"Xưởng 1\" count={2} /><Heading site=\"Xưởng 2\" count={0} /></main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Heading({ site, count }) {\n  return <header>\n    <h1>{site}</h1><p>Biên bản {count}</p>\n  </header>;\n}\n\nexport default function App() {\n  return <main><Heading site=\"Xưởng 1\" count={2} /><Heading site=\"Xưởng 2\" count={0} /></main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Draw one box around each workshop header. The two boxes have the same job, and both receive the exact count from their parent.</li><li>Identify the heading that a reader will search for first. Its site value distinguishes the two blocks without relying on their order.</li><li>Read the supplied count as a number. It describes reports already recorded, so the child has no need to count any elements.</li><li>Inspect the paragraph under each heading. A text assertion within the second header distinguishes an empty workshop from a missing count.</li><li>Check the result against the example. Read Xưởng 1. The expected result is Biên bản 2.</li></ol><pre><code>&lt;p&gt;Biên bản {count}&lt;/p&gt;</code></pre><p>A default of two for falsy values masks an empty workshop. The hidden ordered paragraph check catches the incorrect second count.</p><p>Use a separate summary component when the report count becomes a table of categories. Today the heading and one count fit together.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Khoanh một khung quanh đầu trang mỗi xưởng. Hai khung có cùng nhiệm vụ và đều nhận số chính xác từ cha.</li><li>Xác định tiêu đề người đọc tìm trước. Giá trị site phân biệt hai khối mà không cần dựa vào thứ tự.</li><li>Đọc count được truyền dưới dạng số. Nó mô tả biên bản đã ghi nên thành phần con không cần đếm phần tử nào.</li><li>Xem đoạn văn dưới mỗi tiêu đề. Kiểm chữ trong header thứ hai phân biệt xưởng chưa có biên bản với số lượng bị thiếu.</li><li>Đối chiếu kết quả với ví dụ. Đọc Xưởng 1. Kết quả cần thấy là Biên bản 2.</li></ol><pre><code>&lt;p&gt;Biên bản {count}&lt;/p&gt;</code></pre><p>Mặc định hai cho giá trị sai che mất xưởng trống. Kiểm ẩn thứ tự đoạn văn bắt số lượng thứ hai bị sai.</p><p>Tách component tóm tắt khi số biên bản thành bảng phân loại. Hiện tại tiêu đề và một số lượng hợp để đi cùng nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "h1",
+            "mongDoi": [
+              "Xưởng 1",
+              "Xưởng 2"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order h1 Xưởng 1 / Xưởng 2",
+              "vi": "Thứ tự h1 Xưởng 1 / Xưởng 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "header:first-child p",
+            "giaTri": "Biên bản 2",
+            "truoc": [],
+            "moTa": {
+              "en": "Text header:first-child p Biên bản 2",
+              "vi": "Chữ header:first-child p Biên bản 2"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "header p",
+            "mongDoi": [
+              "Biên bản 2",
+              "Biên bản 0"
+            ],
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Order header p Biên bản 2 / Biên bản 0",
+              "vi": "Thứ tự header p Biên bản 2 / Biên bản 0"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A default of two for falsy values masks an empty workshop. The hidden ordered paragraph check catches the incorrect second count.|||Mặc định hai cho giá trị sai che mất xưởng trống. Kiểm ẩn thứ tự đoạn văn bắt số lượng thứ hai bị sai."
+        },
+        {
+          "loi": "Inspect the paragraph under each heading. A text assertion within the second header distinguishes an empty workshop from a missing count.|||Xem đoạn văn dưới mỗi tiêu đề. Kiểm chữ trong header thứ hai phân biệt xưởng chưa có biên bản với số lượng bị thiếu."
+        }
+      ]
+    },
+    {
+      "title": "A second test fixture",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code review",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>A second test fixture</b> · Code review</p><h4>Situation</h4>\n<p>A teammate renders two fixtures in a single test. The second assertion unexpectedly sees more than one heading.</p>\n<h4>Existing code</h4>\n<p><code>src/answer.js</code> Your selection.</p>\n<p><code>src/App.jsx</code> Preview of the selected option.</p>\n<pre><code>\nfunction Notice({ room }) {\n  return &lt;h2&gt;{room}&lt;/h2&gt;;\n}\nrender(&lt;Notice room=\"A\" /&gt;);\nrender(&lt;Notice room=\"B\" /&gt;);\nconst names = screen.getAllByRole('heading').map(node =&gt; node.textContent);</code></pre><p>What does names contain with no cleanup between calls?</p><ul><li><b>a</b> B only because the second render replaces A</li><li><b>b</b> A only because the first result is cached</li><li><b>c</b> A, B</li><li><b>d</b> A, A, B, B because of Strict Mode</li></ul>\n<h4>What to do</h4>\n<ol><li>What does names contain with no cleanup between calls?</li><li>Enter one lowercase letter from a to d in answer.js.</li></ol>\n<h4>Example action and result</h4>\n<p>Query headings immediately after the first render. → <b>A</b></p>\n<h4>Notes</h4>\n<p>Read the snippet in the prompt. Keep the preview intact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>What does names contain with no cleanup between calls?</li>\n  <li>Enter one lowercase letter from a to d in answer.js.</li>\n  <li>Submit the selected letter in the editor.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Dữ liệu của phép thử thứ hai</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp vẽ hai bộ dữ liệu trong một test. Phép kiểm thứ hai bất ngờ thấy nhiều hơn một tiêu đề.</p>\n<h4>Mã đang có</h4>\n<p><code>src/answer.js</code> Lựa chọn của bạn.</p>\n<p><code>src/App.jsx</code> Xem trước phương án đã chọn.</p>\n<pre><code>\nfunction Notice({ room }) {\n  return &lt;h2&gt;{room}&lt;/h2&gt;;\n}\nrender(&lt;Notice room=\"A\" /&gt;);\nrender(&lt;Notice room=\"B\" /&gt;);\nconst names = screen.getAllByRole('heading').map(node =&gt; node.textContent);</code></pre><p>names chứa gì khi không dọn giữa hai lần gọi?</p><ul><li><b>a</b> Chỉ B vì lần vẽ thứ hai thay A</li><li><b>b</b> Chỉ A vì kết quả đầu được lưu</li><li><b>c</b> A, B</li><li><b>d</b> A, A, B, B vì Strict Mode</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>names chứa gì khi không dọn giữa hai lần gọi?</li><li>Điền một chữ thường từ a đến d trong answer.js.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Tìm tiêu đề ngay sau lần vẽ đầu. → <b>A</b></p>\n<h4>Lưu ý</h4>\n<p>Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>names chứa gì khi không dọn giữa hai lần gọi?</li>\n  <li>Điền một chữ thường từ a đến d trong answer.js.</li>\n  <li>Nộp chữ cái đã chọn trong trình soạn thảo.</li>\n</ul>",
+      "inputSpec": "Query headings immediately after the first render.|||Tìm tiêu đề ngay sau lần vẽ đầu.",
+      "outputSpec": "A",
+      "constraints": "Read the snippet in the prompt. Keep the preview intact.|||Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.",
+      "examplesJson": [
+        {
+          "input": "Query headings immediately after the first render.|||Tìm tiêu đề ngay sau lần vẽ đầu.",
+          "output": "A",
+          "explanation": "Count the h2 elements that remain in the document. A and B each contribute one heading in their order of insertion.|||Đếm phần tử h2 còn trong tài liệu. A và B mỗi bên góp một tiêu đề theo thứ tự được chèn."
+        }
+      ],
+      "hintsJson": [
+        "Find the scope of the query. Testing Library screen searches the document body, so it can see the containers from both calls.|||Tìm phạm vi truy vấn. screen của Testing Library tìm trong thân tài liệu nên thấy vùng chứa từ cả hai lần gọi.",
+        "Each render call creates a new container by default. The second call appends a fresh block without removing the previous heading. Both blocks remain mounted.|||Mỗi lệnh render mặc định tạo vùng chứa mới. Lần thứ hai thêm một khối mới và giữ tiêu đề trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = '';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Chỉ B vì lần vẽ thứ hai thay A\",\n  \"b\": \"Chỉ A vì kết quả đầu được lưu\",\n  \"c\": \"A, B\",\n  \"d\": \"A, A, B, B vì Strict Mode\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = 'c';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Chỉ B vì lần vẽ thứ hai thay A\",\n  \"b\": \"Chỉ A vì kết quả đầu được lưu\",\n  \"c\": \"A, B\",\n  \"d\": \"A, A, B, B vì Strict Mode\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the scope of the query. Testing Library screen searches the document body, so it can see the containers from both calls.</li><li>Each render call creates a new container by default. The second call appends a fresh block without removing the previous heading. Both blocks remain mounted.</li><li>Count the h2 elements that remain in the document. A and B each contribute one heading in their order of insertion.</li><li>The query returns both nodes. Mapping textContent keeps that order and produces an array of two strings rather than two JSX elements.</li><li>Check the result against the example. Query headings immediately after the first render. The expected result is A.</li></ol><pre><code>\nfunction Notice({ room }) {\n  return &lt;h2&gt;{room}&lt;/h2&gt;;\n}\nrender(&lt;Notice room=\"A\" /&gt;);\nrender(&lt;Notice room=\"B\" /&gt;);\nconst names = screen.getAllByRole('heading').map(node =&gt; node.textContent);</code></pre><p>Choosing only B assumes the existing root was reused. The hidden preview compares both names and catches the missing A.</p><p>Use rerender from the first render result to test changing props on one instance. Use independent fixtures to compare two visible rooms.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm phạm vi truy vấn. screen của Testing Library tìm trong thân tài liệu nên thấy vùng chứa từ cả hai lần gọi.</li><li>Mỗi lệnh render mặc định tạo vùng chứa mới. Lần thứ hai thêm một khối mới và giữ tiêu đề trước.</li><li>Đếm phần tử h2 còn trong tài liệu. A và B mỗi bên góp một tiêu đề theo thứ tự được chèn.</li><li>Truy vấn trả cả hai nút. Lấy textContent giữ thứ tự và cho mảng hai chuỗi thay vì hai phần tử JSX.</li><li>Đối chiếu kết quả với ví dụ. Tìm tiêu đề ngay sau lần vẽ đầu. Kết quả cần thấy là A.</li></ol><pre><code>\nfunction Notice({ room }) {\n  return &lt;h2&gt;{room}&lt;/h2&gt;;\n}\nrender(&lt;Notice room=\"A\" /&gt;);\nrender(&lt;Notice room=\"B\" /&gt;);\nconst names = screen.getAllByRole('heading').map(node =&gt; node.textContent);</code></pre><p>Chọn riêng B là giả định tái dùng gốc cũ. Kiểm ẩn đối chiếu hai tên và phát hiện thiếu A.</p><p>Dùng rerender từ kết quả đầu để thử đổi props trên một bản. Dùng hai bộ dữ liệu riêng khi cần so hai phòng cùng hiện.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chọn c",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Chọn c",
+              "vi": "Chữ p Chọn c"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Xem lựa chọn",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Xem lựa chọn",
+              "vi": "Chữ button Xem lựa chọn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "A, B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text output A, B",
+              "vi": "Bấm button → Chữ output A, B"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing only B assumes the existing root was reused. The hidden preview compares both names and catches the missing A.|||Chọn riêng B là giả định tái dùng gốc cũ. Kiểm ẩn đối chiếu hai tên và phát hiện thiếu A."
+        },
+        {
+          "loi": "The query returns both nodes. Mapping textContent keeps that order and produces an array of two strings rather than two JSX elements.|||Truy vấn trả cả hai nút. Lấy textContent giữ thứ tự và cho mảng hai chuỗi thay vì hai phần tử JSX."
+        }
+      ]
+    },
+    {
+      "title": "A split at the fold",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A split at the fold</b> · Refactoring</p><h4>Situation</h4>\n<p>An editor wants a reusable warning block for supply sheets. The printer must still omit empty notices to save paper.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Move the warning markup into the provided Caution component with text as its only prop.</li><li>Keep the original article order and omit aside when caution is empty.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the ink sheet. → <b>Mực, Chú ý, Tránh nắng</b></p>\n<h4>Notes</h4>\n<p>Sheet decides whether a warning exists. Use Caution inside Sheet and keep both item headings.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Move the warning markup into the provided Caution component with text as its only prop.</li>\n  <li>Keep the original article order and omit aside when caution is empty.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Tách phần dưới nếp gấp</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Biên tập viên muốn dùng lại khối cảnh báo cho phiếu vật tư. Máy in vẫn phải bỏ thông báo trống để tiết kiệm giấy.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chuyển phần cảnh báo sang component Caution có sẵn với text là prop duy nhất.</li><li>Giữ thứ tự article ban đầu và bỏ aside khi caution rỗng.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc phiếu mực. → <b>Mực, Chú ý, Tránh nắng</b></p>\n<h4>Lưu ý</h4>\n<p>Sheet quyết định có cảnh báo hay không. Dùng Caution trong Sheet và giữ hai tiêu đề vật tư.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Chuyển phần cảnh báo sang component Caution có sẵn với text là prop duy nhất.</li>\n  <li>Giữ thứ tự article ban đầu và bỏ aside khi caution rỗng.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Read the ink sheet.|||Đọc phiếu mực.",
+      "outputSpec": "Mực, Chú ý, Tránh nắng",
+      "constraints": "Sheet decides whether a warning exists. Use Caution inside Sheet and keep both item headings.|||Sheet quyết định có cảnh báo hay không. Dùng Caution trong Sheet và giữ hai tiêu đề vật tư.",
+      "examplesJson": [
+        {
+          "input": "Read the ink sheet.|||Đọc phiếu mực.",
+          "output": "Mực, Chú ý, Tránh nắng",
+          "explanation": "Keep the condition in Sheet so an empty instruction never creates an aside. The child can then focus on presenting one given message.|||Giữ điều kiện trong Sheet để hướng dẫn rỗng không tạo aside. Thành phần con chỉ cần trình bày một thông báo đã nhận."
+        }
+      ],
+      "hintsJson": [
+        "Mark the block that a second sheet could reuse. Its heading is constant, and only the warning sentence varies by supply.|||Đánh dấu khối mà phiếu khác có thể dùng lại. Tiêu đề cố định, chỉ câu cảnh báo đổi theo vật tư.",
+        "Trace the data from the array through Sheet. The name identifies the item and the caution field carries instructions for handling it.|||Lần dữ liệu từ mảng qua Sheet. Tên xác định vật tư, trường caution chứa hướng dẫn bảo quản."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Caution({ text }) {\n  return <aside><h3>Chú ý</h3><p>{text}</p></aside>;\n}\n\nfunction Sheet({ item }) {\n  return <article>\n    <h2>{item.name}</h2>\n    {item.caution && <aside><h3>Chú ý</h3><p>{item.caution}</p></aside>}\n  </article>;\n}\n\nexport default function App() {\n  const items = [{id:1,name:'Mực',caution:'Tránh nắng'},{id:2,name:'Giấy',caution:''}];\n  return <main>{items.map(item => <Sheet key={item.id} item={item} />)}</main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Caution({ text }) {\n  return <aside><h3>Chú ý</h3><p>{text}</p></aside>;\n}\n\nfunction Sheet({ item }) {\n  return <article>\n    <h2>{item.name}</h2>\n    {item.caution && <Caution text={item.caution} />}\n  </article>;\n}\n\nexport default function App() {\n  const items = [{id:1,name:'Mực',caution:'Tránh nắng'},{id:2,name:'Giấy',caution:''}];\n  return <main>{items.map(item => <Sheet key={item.id} item={item} />)}</main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Mark the block that a second sheet could reuse. Its heading is constant, and only the warning sentence varies by supply.</li><li>Trace the data from the array through Sheet. The name identifies the item and the caution field carries instructions for handling it.</li><li>Keep the condition in Sheet so an empty instruction never creates an aside. The child can then focus on presenting one given message.</li><li>Read the resulting articles separately. The second one needs its own heading even when there is no material to print in the warning area.</li><li>Check the result against the example. Read the ink sheet. The expected result is Mực, Chú ý, Tránh nắng.</li></ol><pre><code>&lt;Caution text={item.caution} /&gt;</code></pre><p>Passing item.name produces a plausible heading and an incorrect warning. The hidden check reads the ink instruction directly inside aside.</p><p>Move the condition into Caution if every caller should suppress blanks. Here Sheet owns the decision because another page may show a placeholder.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đánh dấu khối mà phiếu khác có thể dùng lại. Tiêu đề cố định, chỉ câu cảnh báo đổi theo vật tư.</li><li>Lần dữ liệu từ mảng qua Sheet. Tên xác định vật tư, trường caution chứa hướng dẫn bảo quản.</li><li>Giữ điều kiện trong Sheet để hướng dẫn rỗng không tạo aside. Thành phần con chỉ cần trình bày một thông báo đã nhận.</li><li>Đọc riêng từng article sau khi sửa. Mục thứ hai vẫn cần tiêu đề riêng dù vùng cảnh báo không có gì để in.</li><li>Đối chiếu kết quả với ví dụ. Đọc phiếu mực. Kết quả cần thấy là Mực, Chú ý, Tránh nắng.</li></ol><pre><code>&lt;Caution text={item.caution} /&gt;</code></pre><p>Truyền item.name cho ra tiêu đề hợp lý nhưng cảnh báo sai. Kiểm ẩn đọc trực tiếp hướng dẫn về mực trong aside.</p><p>Chuyển điều kiện vào Caution nếu mọi nơi gọi đều phải bỏ dòng trống. Ở đây Sheet quyết định vì trang khác có thể hiện chữ thay thế.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "article h2",
+            "mongDoi": [
+              "Mực",
+              "Giấy"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order article h2 Mực / Giấy",
+              "vi": "Thứ tự article h2 Mực / Giấy"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "aside",
+            "giaTri": 1,
+            "truoc": [],
+            "moTa": {
+              "en": "Count aside 1",
+              "vi": "Số lượng aside 1"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "<Caution\\s",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "article:first-child aside p",
+            "giaTri": "Tránh nắng",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Text article:first-child aside p Tránh nắng",
+              "vi": "Chữ article:first-child aside p Tránh nắng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Passing item.name produces a plausible heading and an incorrect warning. The hidden check reads the ink instruction directly inside aside.|||Truyền item.name cho ra tiêu đề hợp lý nhưng cảnh báo sai. Kiểm ẩn đọc trực tiếp hướng dẫn về mực trong aside."
+        },
+        {
+          "loi": "Read the resulting articles separately. The second one needs its own heading even when there is no material to print in the warning area.|||Đọc riêng từng article sau khi sửa. Mục thứ hai vẫn cần tiêu đề riêng dù vùng cảnh báo không có gì để in."
+        }
+      ]
+    },
+    {
+      "title": "A public copy",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A public copy</b> · Ticket</p><h4>Situation</h4>\n<p>A warehouse manager wants a guest copy of the stock report. A visitor can currently see internal shelf locations.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><b>Does the guest need the location?</b><br>No. Keep the summary, omit the shelf entirely.</p>\n<h4>What to do</h4>\n<ol><li>Keep the title and summary in both copies. Only the staff article may contain the small element with the location.</li><li>Use the optional publicCopy flag. When omitted, keep the existing staff view.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the guest copy. → <b>Kiểm kê, Đủ 6 hộp</b></p>\n<h4>Notes</h4>\n<p>The two copies share the same record. This is a display rule for sample data. A real public API must omit private fields.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep the title and summary in both copies. Only the staff article may contain the small element with the location.</li>\n  <li>Use the optional publicCopy flag. When omitted, keep the existing staff view.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Bản công khai</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Quản lý kho muốn có bản báo cáo tồn kho cho khách. Hiện khách thấy vị trí kệ nội bộ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><b>Khách có cần vị trí không?</b><br>Không. Giữ tóm tắt, bỏ hẳn thông tin kệ.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Giữ tiêu đề và tóm tắt trong cả hai bản. Chỉ article của nhân viên được có phần tử small chứa vị trí.</li><li>Dùng cờ publicCopy tùy chọn. Khi thiếu, giữ trang nhân viên hiện có.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc bản khách. → <b>Kiểm kê, Đủ 6 hộp</b></p>\n<h4>Lưu ý</h4>\n<p>Hai bản dùng chung bản ghi. Đây là quy tắc hiển thị dữ liệu mẫu. API công khai thật phải bỏ trường riêng tư.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ tiêu đề và tóm tắt trong cả hai bản. Chỉ article của nhân viên được có phần tử small chứa vị trí.</li>\n  <li>Dùng cờ publicCopy tùy chọn. Khi thiếu, giữ trang nhân viên hiện có.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Read the guest copy.|||Đọc bản khách.",
+      "outputSpec": "Kiểm kê, Đủ 6 hộp",
+      "constraints": "The two copies share the same record. This is a display rule for sample data. A real public API must omit private fields.|||Hai bản dùng chung bản ghi. Đây là quy tắc hiển thị dữ liệu mẫu. API công khai thật phải bỏ trường riêng tư.",
+      "examplesJson": [
+        {
+          "input": "Read the guest copy.|||Đọc bản khách.",
+          "output": "Kiểm kê, Đủ 6 hộp",
+          "explanation": "An omitted boolean prop is undefined. Negating it permits the existing internal view, while true suppresses the entire location element.|||Prop boolean bị bỏ qua có giá trị undefined. Phủ định cho phép bản nội bộ cũ, còn true bỏ toàn bộ phần tử vị trí."
+        }
+      ],
+      "hintsJson": [
+        "Compare the two calls before changing Record. They receive the same entry, so testing the fields of that object cannot distinguish audiences.|||So hai lời gọi trước khi sửa Record. Chúng nhận cùng entry nên kiểm trường trong object đó không phân biệt được người xem.",
+        "Locate the only part that varies. The title and summary are common, while the small element contains the location reserved for staff.|||Tìm phần duy nhất khác nhau. Tiêu đề và tóm tắt dùng chung, còn small chứa vị trí dành riêng cho nhân viên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Record({ entry, publicCopy }) {\n  return <article>\n    <h2>{entry.title}</h2>\n    <p>{entry.summary}</p>\n    {<small>{entry.internal}</small>}\n  </article>;\n}\n\nexport default function App() {\n  const entry = {title:'Kiểm kê',summary:'Đủ 6 hộp',internal:'Kệ 18'};\n  return <main>\n    <section aria-label=\"Nội bộ\"><Record entry={entry} /></section>\n    <section aria-label=\"Khách\"><Record entry={entry} publicCopy /></section>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Record({ entry, publicCopy }) {\n  return <article>\n    <h2>{entry.title}</h2>\n    <p>{entry.summary}</p>\n    {!publicCopy && <small>{entry.internal}</small>}\n  </article>;\n}\n\nexport default function App() {\n  const entry = {title:'Kiểm kê',summary:'Đủ 6 hộp',internal:'Kệ 18'};\n  return <main>\n    <section aria-label=\"Nội bộ\"><Record entry={entry} /></section>\n    <section aria-label=\"Khách\"><Record entry={entry} publicCopy /></section>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Compare the two calls before changing Record. They receive the same entry, so testing the fields of that object cannot distinguish audiences.</li><li>Locate the only part that varies. The title and summary are common, while the small element contains the location reserved for staff.</li><li>An omitted boolean prop is undefined. Negating it permits the existing internal view, while true suppresses the entire location element.</li><li>Inspect the guest article for absence of the element itself. A hidden location in the markup would still be present in the document.</li><li>Check the result against the example. Read the guest copy. The expected result is Kiểm kê, Đủ 6 hộp.</li></ol><pre><code>!publicCopy &amp;&amp; </code></pre><p>Using publicCopy directly reverses the rule. The hidden guest check finds a small element and the staff view loses its shelf number.</p><p>Build a separate public data object on the server when the location is sensitive. The browser should receive only fields it may disclose.</p><h4>Change summary</h4><p>Added the public copy rule.<br>Kept the internal view by default.<br>Preserved both summaries.<br>Checked that the guest article contains no shelf element.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>So hai lời gọi trước khi sửa Record. Chúng nhận cùng entry nên kiểm trường trong object đó không phân biệt được người xem.</li><li>Tìm phần duy nhất khác nhau. Tiêu đề và tóm tắt dùng chung, còn small chứa vị trí dành riêng cho nhân viên.</li><li>Prop boolean bị bỏ qua có giá trị undefined. Phủ định cho phép bản nội bộ cũ, còn true bỏ toàn bộ phần tử vị trí.</li><li>Kiểm article của khách để xác nhận phần tử vắng hẳn. Vị trí bị che bằng CSS vẫn tồn tại trong tài liệu.</li><li>Đối chiếu kết quả với ví dụ. Đọc bản khách. Kết quả cần thấy là Kiểm kê, Đủ 6 hộp.</li></ol><pre><code>!publicCopy &amp;&amp; </code></pre><p>Dùng trực tiếp publicCopy đảo quy tắc. Kiểm ẩn bản khách tìm thấy small và bản nhân viên mất số kệ.</p><p>Tạo object công khai riêng trên máy chủ khi vị trí nhạy cảm. Trình duyệt chỉ nên nhận trường được phép công bố.</p><h4>Mô tả thay đổi</h4><p>Thêm quy tắc cho bản công khai.<br>Giữ mặc định nội bộ.<br>Giữ hai bản tóm tắt.<br>Kiểm bản khách không chứa phần tử chỉ kệ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "article p",
+            "mongDoi": [
+              "Đủ 6 hộp",
+              "Đủ 6 hộp"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order article p Đủ 6 hộp / Đủ 6 hộp",
+              "vi": "Thứ tự article p Đủ 6 hộp / Đủ 6 hộp"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section[aria-label=\"Nội bộ\"] small",
+            "giaTri": "Kệ 18",
+            "truoc": [],
+            "moTa": {
+              "en": "Text section[aria-label=\"Nội bộ\"] small Kệ 18",
+              "vi": "Chữ section[aria-label=\"Nội bộ\"] small Kệ 18"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "section[aria-label=\"Khách\"] small",
+            "giaTri": 0,
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Count section[aria-label=\"Khách\"] small 0",
+              "vi": "Số lượng section[aria-label=\"Khách\"] small 0"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using publicCopy directly reverses the rule. The hidden guest check finds a small element and the staff view loses its shelf number.|||Dùng trực tiếp publicCopy đảo quy tắc. Kiểm ẩn bản khách tìm thấy small và bản nhân viên mất số kệ."
+        },
+        {
+          "loi": "Inspect the guest article for absence of the element itself. A hidden location in the markup would still be present in the document.|||Kiểm article của khách để xác nhận phần tử vắng hẳn. Vị trí bị che bằng CSS vẫn tồn tại trong tài liệu."
+        }
+      ]
+    },
+    {
+      "title": "The handover card",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Interview",
+        "interview"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "interview",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The handover card</b> · Interview</p><h4>Situation</h4>\n<p>An interviewer sketches a handover card with a contact link. The afternoon team has no channel yet.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First show the name and supplied detail inside address. Keep the link and its target.</li><li>Next allow missing detail. Show Chưa có kênh in p only for that card.</li></ol>\n<h4>Example action and result</h4>\n<p>Read Trực sân. → <b>Chưa có kênh</b></p>\n<h4>Notes</h4>\n<p>Detail is either a link element or absent. Keep both calls.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>First show the name and supplied detail inside address. Keep the link and its target.</li>\n  <li>Next allow missing detail. Show Chưa có kênh in p only for that card.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Phiếu bàn giao</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Người phỏng vấn phác phiếu bàn giao có liên kết liên hệ. Đội chiều chưa có kênh.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước một hiện tên và detail trong address. Giữ liên kết và đích.</li><li>Bước hai cho phép thiếu detail. Chỉ hiện Chưa có kênh trong p ở phiếu đó.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc Trực sân. → <b>Chưa có kênh</b></p>\n<h4>Lưu ý</h4>\n<p>Detail là phần tử liên kết hoặc vắng mặt. Giữ cả hai lời gọi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bước một hiện tên và detail trong address. Giữ liên kết và đích.</li>\n  <li>Bước hai cho phép thiếu detail. Chỉ hiện Chưa có kênh trong p ở phiếu đó.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Read Trực sân.|||Đọc Trực sân.",
+      "outputSpec": "Chưa có kênh",
+      "constraints": "Detail is either a link element or absent. Keep both calls.|||Detail là phần tử liên kết hoặc vắng mặt. Giữ cả hai lời gọi.",
+      "examplesJson": [
+        {
+          "input": "Read Trực sân.|||Đọc Trực sân.",
+          "output": "Chưa có kênh",
+          "explanation": "Check the second call. Its missing prop becomes undefined and the fallback paragraph supplies the missing information.|||Kiểm lời gọi thứ hai. Prop thiếu trở thành undefined và đoạn văn thay thế bổ sung thông tin."
+        }
+      ],
+      "hintsJson": [
+        "Identify what both cards must show. The contact name stays visible even before a channel has been assigned.|||Xác định phần chung. Tên liên hệ vẫn phải hiện trước khi có kênh.",
+        "Read the first detail as JSX. The parent owns the target and visible text, so the child can preserve the complete link.|||Đọc detail đầu như JSX. Cha sở hữu đích và chữ hiển thị nên con có thể giữ trọn liên kết."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Contact({ name, detail }) {\n  return <address>\n    <h3>{name}</h3>\n    <p>Chưa có kênh</p>\n  </address>;\n}\n\nexport default function App() {\n  return <main>\n    <Contact name=\"Trực kho\" detail={<a href=\"#desk\">Quầy 3</a>} />\n    <Contact name=\"Trực sân\" />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Contact({ name, detail }) {\n  return <address>\n    <h3>{name}</h3>\n    {detail || <p>Chưa có kênh</p>}\n  </address>;\n}\n\nexport default function App() {\n  return <main>\n    <Contact name=\"Trực kho\" detail={<a href=\"#desk\">Quầy 3</a>} />\n    <Contact name=\"Trực sân\" />\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Identify what both cards must show. The contact name stays visible even before a channel has been assigned.</li><li>Read the first detail as JSX. The parent owns the target and visible text, so the child can preserve the complete link.</li><li>Check the second call. Its missing prop becomes undefined and the fallback paragraph supplies the missing information.</li><li>Scope the fallback to the second card. It should not appear beside the valid link, where it would contradict the current assignment.</li><li>Check the result against the example. Read Trực sân. The expected result is Chưa có kênh.</li></ol><pre><code>{detail || &lt;p&gt;Chưa có kênh&lt;/p&gt;}</code></pre><p>Rendering detail alone leaves the second address blank below its title. The hidden paragraph check catches that omission.</p><p>Use separate text and href props if every contact must follow one exact link format. A JSX slot lets callers choose the presentation.</p><h4>Sample answer</h4><p>I would start with the part that every handover has, the team name. The first sketch shows one link, but the parent already knows where that link should go. I would let it supply the whole element and put it below the heading. When the interviewer adds an unassigned team, I would keep the card visible and fill just the missing detail with a short message. That allows the next shift to see who is responsible even before a channel exists. I would test a pair of cards together, first checking the link target and then checking the message under the other name. I would ask about other contact methods before designing a stricter interface.</p><ol><li>Why address? It groups contact information.</li><li>Can zero be a detail? Change to a nullish check if it can.</li><li>How to test? Query the link within its card.</li></ol>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xác định phần chung. Tên liên hệ vẫn phải hiện trước khi có kênh.</li><li>Đọc detail đầu như JSX. Cha sở hữu đích và chữ hiển thị nên con có thể giữ trọn liên kết.</li><li>Kiểm lời gọi thứ hai. Prop thiếu trở thành undefined và đoạn văn thay thế bổ sung thông tin.</li><li>Giới hạn chữ thay thế ở phiếu thứ hai. Nó không được xuất hiện cạnh liên kết hợp lệ vì sẽ mâu thuẫn với phân công.</li><li>Đối chiếu kết quả với ví dụ. Đọc Trực sân. Kết quả cần thấy là Chưa có kênh.</li></ol><pre><code>{detail || &lt;p&gt;Chưa có kênh&lt;/p&gt;}</code></pre><p>Chỉ hiện detail khiến address thứ hai trống dưới tiêu đề. Kiểm ẩn đoạn văn bắt lỗi bỏ sót này.</p><p>Dùng prop chữ và href riêng nếu mọi liên hệ phải theo một mẫu liên kết. Chỗ nhận JSX cho phép bên gọi chọn trình bày.</p><h4>Trả lời mẫu</h4><p>Em bắt đầu từ phần chung của mọi phiếu bàn giao là tên đội. Bản phác đầu có một liên kết và cha đã biết đích của liên kết đó. Em cho cha truyền nguyên phần tử rồi đặt dưới tiêu đề. Khi người phỏng vấn thêm đội chưa được phân kênh, em vẫn giữ phiếu và chỉ điền thông báo ngắn vào phần còn thiếu. Ca sau nhờ vậy biết ai phụ trách dù chưa có kênh liên hệ. Em sẽ thử hai phiếu cạnh nhau, kiểm đích liên kết trước rồi kiểm thông báo dưới tên còn lại. Em sẽ hỏi thêm về các cách liên hệ khác trước khi thiết kế hợp đồng chặt hơn.</p><ol><li>Vì sao dùng address? Nó gom thông tin liên hệ.</li><li>Detail có thể là số không? Khi đó kiểm null hoặc undefined.</li><li>Thử thế nào? Tìm liên kết trong đúng phiếu.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "address h3",
+            "mongDoi": [
+              "Trực kho",
+              "Trực sân"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order address h3 Trực kho / Trực sân",
+              "vi": "Thứ tự address h3 Trực kho / Trực sân"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "address a[href=\"#desk\"]",
+            "giaTri": "Quầy 3",
+            "truoc": [],
+            "moTa": {
+              "en": "Text address a[href=\"#desk\"] Quầy 3",
+              "vi": "Chữ address a[href=\"#desk\"] Quầy 3"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "address:last-child p",
+            "giaTri": "Chưa có kênh",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Text address:last-child p Chưa có kênh",
+              "vi": "Chữ address:last-child p Chưa có kênh"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Rendering detail alone leaves the second address blank below its title. The hidden paragraph check catches that omission.|||Chỉ hiện detail khiến address thứ hai trống dưới tiêu đề. Kiểm ẩn đoạn văn bắt lỗi bỏ sót này."
+        },
+        {
+          "loi": "Scope the fallback to the second card. It should not appear beside the valid link, where it would contradict the current assignment.|||Giới hạn chữ thay thế ở phiếu thứ hai. Nó không được xuất hiện cạnh liên kết hợp lệ vì sẽ mâu thuẫn với phân công."
+        }
+      ]
+    }
+  ]
+}

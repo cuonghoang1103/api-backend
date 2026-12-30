@@ -1,0 +1,577 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-1-1-component",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-1-1-component"
+  },
+  "exercises": [
+    {
+      "title": "The night entrance",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The night entrance</b> · Warm-up</p><h4>Situation</h4>\n<p>The night guard sees the warehouse heading but no directions. A driver waits outside the wrong gate.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Mount Entrance below the warehouse heading.</li><li>Show the shift in h2 and the gate in a paragraph inside aside.</li></ol>\n<h4>Example action and result</h4>\n<p>Open the page. → <b>Ca đêm, Cổng phía đông</b></p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Mount Entrance below the warehouse heading.</li>\n  <li>Show the shift in h2 and the gate in a paragraph inside aside.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Lối vào ban đêm</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Bảo vệ ca đêm thấy tiêu đề kho nhưng thiếu chỉ dẫn. Tài xế đang đợi ở nhầm cổng.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đặt Entrance dưới tiêu đề kho.</li><li>Hiện ca trong h2 và cổng trong đoạn văn thuộc aside.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Mở trang. → <b>Ca đêm, Cổng phía đông</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đặt Entrance dưới tiêu đề kho.</li>\n  <li>Hiện ca trong h2 và cổng trong đoạn văn thuộc aside.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Open the page.|||Mở trang.",
+      "outputSpec": "Ca đêm, Cổng phía đông",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Open the page.|||Mở trang.",
+          "output": "Ca đêm, Cổng phía đông",
+          "explanation": "A lowercase tag describes a browser element. An uppercase name refers to a JavaScript value that React can call as a component.|||Thẻ viết thường mô tả phần tử trình duyệt. Tên viết hoa trỏ tới giá trị JavaScript mà React có thể gọi như component."
+        }
+      ],
+      "hintsJson": [
+        "Locate the missing words in the file. Both already sit inside Entrance, a function that returns a piece of the page as JSX.|||Tìm hai dòng chữ bị mất. Cả hai đã nằm trong Entrance, hàm trả về một phần giao diện bằng JSX.",
+        "Compare the name at the declaration with the tag in App. The first letter changes how JSX interprets the tag.|||So tên ở khai báo với thẻ trong App. Chữ cái đầu quyết định cách JSX hiểu thẻ đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Entrance() {\n  return <aside>\n    <h2>Ca đêm</h2>\n    <p>Cổng phía đông</p>\n  </aside>;\n}\nexport default function App() {\n  return <main><h1>Nhà kho</h1><entrance /></main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Entrance() {\n  return <aside>\n    <h2>Ca đêm</h2>\n    <p>Cổng phía đông</p>\n  </aside>;\n}\nexport default function App() {\n  return <main><h1>Nhà kho</h1><Entrance /></main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Locate the missing words in the file. Both already sit inside Entrance, a function that returns a piece of the page as JSX.</li><li>Compare the name at the declaration with the tag in App. The first letter changes how JSX interprets the tag.</li><li>A lowercase tag describes a browser element. An uppercase name refers to a JavaScript value that React can call as a component.</li><li>Keep the existing aside together. It groups directions that a reader may want to skip when looking for the main heading.</li><li>Check the result against the example. Open the page. The expected result is Ca đêm, Cổng phía đông.</li></ol><pre><code>&lt;Entrance /&gt;</code></pre><p>Putting the function itself between braces gives React a function as a child. The hidden check for the gate paragraph then finds nothing.</p><p>For a single short notice that never appears elsewhere, inline the aside in App. Here the named component makes the shift rules easier to find.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm hai dòng chữ bị mất. Cả hai đã nằm trong Entrance, hàm trả về một phần giao diện bằng JSX.</li><li>So tên ở khai báo với thẻ trong App. Chữ cái đầu quyết định cách JSX hiểu thẻ đó.</li><li>Thẻ viết thường mô tả phần tử trình duyệt. Tên viết hoa trỏ tới giá trị JavaScript mà React có thể gọi như component.</li><li>Giữ nguyên khối aside. Nó gom chỉ dẫn phụ mà người đọc có thể bỏ qua khi tìm tiêu đề chính.</li><li>Đối chiếu kết quả với ví dụ. Mở trang. Kết quả cần thấy là Ca đêm, Cổng phía đông.</li></ol><pre><code>&lt;Entrance /&gt;</code></pre><p>Đặt chính hàm trong ngoặc nhọn đưa cho React một hàm làm con. Kiểm ẩn tìm đoạn chỉ cổng sẽ trượt.</p><p>Nếu chỉ có một thông báo ngắn dùng một lần, có thể đặt aside thẳng trong App. Tên riêng giúp nhóm tìm quy định ca trực nhanh hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "h1",
+            "giaTri": "Nhà kho",
+            "truoc": [],
+            "moTa": {
+              "en": "Text h1 Nhà kho",
+              "vi": "Chữ h1 Nhà kho"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "aside h2",
+            "giaTri": "Ca đêm",
+            "truoc": [],
+            "moTa": {
+              "en": "Text aside h2 Ca đêm",
+              "vi": "Chữ aside h2 Ca đêm"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "aside p",
+            "giaTri": "Cổng phía đông",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Text aside p Cổng phía đông",
+              "vi": "Chữ aside p Cổng phía đông"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Putting the function itself between braces gives React a function as a child. The hidden check for the gate paragraph then finds nothing.|||Đặt chính hàm trong ngoặc nhọn đưa cho React một hàm làm con. Kiểm ẩn tìm đoạn chỉ cổng sẽ trượt."
+        },
+        {
+          "loi": "Keep the existing aside together. It groups directions that a reader may want to skip when looking for the main heading.|||Giữ nguyên khối aside. Nó gom chỉ dẫn phụ mà người đọc có thể bỏ qua khi tìm tiêu đề chính."
+        }
+      ]
+    },
+    {
+      "title": "The two stamps",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code review",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>The two stamps</b> · Code review</p><h4>Situation</h4>\n<p>A reviewer sees two different results for the same slip. A preview that runs twice could change the printed number.</p>\n<h4>Existing code</h4>\n<p><code>src/answer.js</code> Your selection.</p>\n<p><code>src/App.jsx</code> Preview of the selected option.</p>\n<pre><code>\nlet stamp = 0;\nfunction Slip() {\n  stamp += 1;\n  return &lt;b&gt;{stamp}&lt;/b&gt;;\n}\n// A test calls Slip() twice and keeps both returned elements.\nconst first = Slip();\nconst second = Slip();</code></pre><p>Which values are in the two elements, in order?</p><ul><li><b>a</b> 1 and 2</li><li><b>b</b> 2 and 2 because the variable changes</li><li><b>c</b> 1 and 1 because each call starts fresh</li><li><b>d</b> 0 and 1 because the update is delayed</li></ul>\n<h4>What to do</h4>\n<ol><li>Which values are in the two elements, in order?</li><li>Enter one lowercase letter from a to d in answer.js.</li></ol>\n<h4>Example action and result</h4>\n<p>Call Slip once from a fresh module. → <b>1</b></p>\n<h4>Notes</h4>\n<p>Read the snippet in the prompt. Keep the preview intact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Which values are in the two elements, in order?</li>\n  <li>Enter one lowercase letter from a to d in answer.js.</li>\n  <li>Submit the selected letter in the editor.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Hai con dấu</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Người duyệt thấy cùng một phiếu cho hai kết quả. Bản xem trước chạy hai lần có thể làm đổi số in.</p>\n<h4>Mã đang có</h4>\n<p><code>src/answer.js</code> Lựa chọn của bạn.</p>\n<p><code>src/App.jsx</code> Xem trước phương án đã chọn.</p>\n<pre><code>\nlet stamp = 0;\nfunction Slip() {\n  stamp += 1;\n  return &lt;b&gt;{stamp}&lt;/b&gt;;\n}\n// A test calls Slip() twice and keeps both returned elements.\nconst first = Slip();\nconst second = Slip();</code></pre><p>Hai phần tử chứa giá trị nào theo thứ tự?</p><ul><li><b>a</b> 1 và 2</li><li><b>b</b> 2 và 2 vì biến đổi</li><li><b>c</b> 1 và 1 vì mỗi lần gọi đều khởi tạo lại</li><li><b>d</b> 0 và 1 vì cập nhật bị trì hoãn</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Hai phần tử chứa giá trị nào theo thứ tự?</li><li>Điền một chữ thường từ a đến d trong answer.js.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Gọi Slip một lần từ mô-đun mới. → <b>1</b></p>\n<h4>Lưu ý</h4>\n<p>Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hai phần tử chứa giá trị nào theo thứ tự?</li>\n  <li>Điền một chữ thường từ a đến d trong answer.js.</li>\n  <li>Nộp chữ cái đã chọn trong trình soạn thảo.</li>\n</ul>",
+      "inputSpec": "Call Slip once from a fresh module.|||Gọi Slip một lần từ mô-đun mới.",
+      "outputSpec": "1",
+      "constraints": "Read the snippet in the prompt. Keep the preview intact.|||Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.",
+      "examplesJson": [
+        {
+          "input": "Call Slip once from a fresh module.|||Gọi Slip một lần từ mô-đun mới.",
+          "output": "1",
+          "explanation": "The second call sees one and adds one more. The first element already holds a number, so changing stamp cannot change its child.|||Lần gọi thứ hai thấy một rồi cộng thêm một. Phần tử đầu đã giữ một số nên đổi stamp không đổi nội dung con."
+        }
+      ],
+      "hintsJson": [
+        "Find the declaration outside the function. Loading the module sets stamp to zero once. Calling the function again does not reload that module.|||Tìm khai báo bên ngoài hàm. Lúc nạp mô-đun, stamp nhận số không một lần. Gọi lại hàm không nạp lại mô-đun.",
+        "Walk through the first call from top to bottom. The addition runs before the return, so the first element gets the number one.|||Đi theo lần gọi đầu từ trên xuống. Phép cộng chạy trước return nên phần tử đầu nhận số một."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = '';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"1 và 2\",\n  \"b\": \"2 và 2 vì biến đổi\",\n  \"c\": \"1 và 1 vì mỗi lần gọi đều khởi tạo lại\",\n  \"d\": \"0 và 1 vì cập nhật bị trì hoãn\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = 'a';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"1 và 2\",\n  \"b\": \"2 và 2 vì biến đổi\",\n  \"c\": \"1 và 1 vì mỗi lần gọi đều khởi tạo lại\",\n  \"d\": \"0 và 1 vì cập nhật bị trì hoãn\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Find the declaration outside the function. Loading the module sets stamp to zero once. Calling the function again does not reload that module.</li><li>Walk through the first call from top to bottom. The addition runs before the return, so the first element gets the number one.</li><li>The second call sees one and adds one more. The first element already holds a number, so changing stamp cannot change its child.</li><li>These are two explicit calls. The test does not rely on the number of times React might run a component in development.</li><li>Check the result against the example. Call Slip once from a fresh module. The expected result is 1.</li></ol><pre><code>\nlet stamp = 0;\nfunction Slip() {\n  stamp += 1;\n  return &lt;b&gt;{stamp}&lt;/b&gt;;\n}\n// A test calls Slip() twice and keeps both returned elements.\nconst first = Slip();\nconst second = Slip();</code></pre><p>Choosing two ones treats stamp as local. The hidden preview checks the pair, so it catches that mistaken assumption even though the first value agrees.</p><p>For real printing, assign the number when the slip is created. A preview can then read it repeatedly without consuming more numbers.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm khai báo bên ngoài hàm. Lúc nạp mô-đun, stamp nhận số không một lần. Gọi lại hàm không nạp lại mô-đun.</li><li>Đi theo lần gọi đầu từ trên xuống. Phép cộng chạy trước return nên phần tử đầu nhận số một.</li><li>Lần gọi thứ hai thấy một rồi cộng thêm một. Phần tử đầu đã giữ một số nên đổi stamp không đổi nội dung con.</li><li>Đây là hai lần gọi rõ ràng. Phép thử không phụ thuộc số lần React có thể gọi component khi phát triển.</li><li>Đối chiếu kết quả với ví dụ. Gọi Slip một lần từ mô-đun mới. Kết quả cần thấy là 1.</li></ol><pre><code>\nlet stamp = 0;\nfunction Slip() {\n  stamp += 1;\n  return &lt;b&gt;{stamp}&lt;/b&gt;;\n}\n// A test calls Slip() twice and keeps both returned elements.\nconst first = Slip();\nconst second = Slip();</code></pre><p>Chọn hai số một là coi stamp như biến cục bộ. Kiểm ẩn đối chiếu cả cặp nên bắt lỗi dù giá trị đầu khớp.</p><p>Khi in thật, cấp số lúc tạo phiếu. Bản xem trước có thể đọc số đó nhiều lần mà không dùng thêm số mới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chọn a",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Chọn a",
+              "vi": "Chữ p Chọn a"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Xem lựa chọn",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Xem lựa chọn",
+              "vi": "Chữ button Xem lựa chọn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "1 và 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text output 1 và 2",
+              "vi": "Bấm button → Chữ output 1 và 2"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing two ones treats stamp as local. The hidden preview checks the pair, so it catches that mistaken assumption even though the first value agrees.|||Chọn hai số một là coi stamp như biến cục bộ. Kiểm ẩn đối chiếu cả cặp nên bắt lỗi dù giá trị đầu khớp."
+        },
+        {
+          "loi": "These are two explicit calls. The test does not rely on the number of times React might run a component in development.|||Đây là hai lần gọi rõ ràng. Phép thử không phụ thuộc số lần React có thể gọi component khi phát triển."
+        }
+      ]
+    },
+    {
+      "title": "A shared exit sign",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Refactoring",
+        "composition"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "composition",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A shared exit sign</b> · Refactoring</p><h4>Situation</h4>\n<p>Two room pages repeat the same exit sign. An editor corrected one copy and missed the other.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><code>src/Exit.jsx</code> Shared sign.</p>\n\n<h4>What to do</h4>\n<ol><li>Use the existing named export Exit in both sections.</li><li>Keep each room heading and its own link to #yard.</li></ol>\n<h4>Example action and result</h4>\n<p>Open both rooms. → <b>Ra sân, Ra sân</b></p>\n<h4>Notes</h4>\n<p>Keep the link text in Exit only. Keep the import and the section order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Use the existing named export Exit in both sections.</li>\n  <li>Keep each room heading and its own link to #yard.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Biển chỉ lối chung</b> · Sắp lại mã</p><h4>Tình huống</h4>\n<p>Hai phòng dùng chung biển chỉ lối. Biên tập viên sửa một bản và bỏ sót bản kia.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><code>src/Exit.jsx</code> Biển chỉ lối chung.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dùng export có tên Exit sẵn có trong cả hai section.</li><li>Giữ tiêu đề mỗi phòng và liên kết riêng tới #yard.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Mở cả hai phòng. → <b>Ra sân, Ra sân</b></p>\n<h4>Lưu ý</h4>\n<p>Chỉ giữ chữ của liên kết trong Exit. Giữ import và thứ tự section.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dùng export có tên Exit sẵn có trong cả hai section.</li>\n  <li>Giữ tiêu đề mỗi phòng và liên kết riêng tới #yard.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Open both rooms.|||Mở cả hai phòng.",
+      "outputSpec": "Ra sân, Ra sân",
+      "constraints": "Keep the link text in Exit only. Keep the import and the section order.|||Chỉ giữ chữ của liên kết trong Exit. Giữ import và thứ tự section.",
+      "examplesJson": [
+        {
+          "input": "Open both rooms.|||Mở cả hai phòng.",
+          "output": "Ra sân, Ra sân",
+          "explanation": "Check the two sections separately. The first entry should stay above the second so that visitors can scan the rooms in their original order.|||Kiểm từng section. Mục đầu vẫn phải đứng trên mục sau để khách đọc các phòng theo thứ tự cũ."
+        }
+      ],
+      "hintsJson": [
+        "Identify the repeated job. Both rooms give a route to the yard, but each has its own heading and place in the page.|||Xác định việc lặp lại. Cả hai phòng chỉ đường ra sân nhưng mỗi phòng có tiêu đề và vị trí riêng.",
+        "Read Exit before touching App. Its return value already includes the destination, the link text and the correct element for navigation.|||Đọc Exit trước khi sửa App. Giá trị trả về đã gồm đích đến, chữ liên kết và phần tử đúng cho điều hướng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Exit } from './Exit';\n\nexport default function App() {\n  return <main>\n    <section><h2>Phòng tập</h2><p>Ra sân</p></section>\n    <section><h2>Phòng vẽ</h2><p>Ra sân</p></section>\n    <h2 id=\"yard\">Sân</h2>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/Exit.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Exit() {\n  return <a href=\"#yard\">Ra sân</a>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { Exit } from './Exit';\n\nexport default function App() {\n  return <main>\n    <section><h2>Phòng tập</h2><Exit /></section>\n    <section><h2>Phòng vẽ</h2><Exit /></section>\n    <h2 id=\"yard\">Sân</h2>\n  </main>;\n}\n"
+        },
+        {
+          "name": "src/Exit.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nexport function Exit() {\n  return <a href=\"#yard\">Ra sân</a>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Identify the repeated job. Both rooms give a route to the yard, but each has its own heading and place in the page.</li><li>Read Exit before touching App. Its return value already includes the destination, the link text and the correct element for navigation.</li><li>Check the two sections separately. The first entry should stay above the second so that visitors can scan the rooms in their original order.</li><li>Use the imported name at both call sites. A single text edit in Exit will then affect both locations on the next render.</li><li>Check the result against the example. Open both rooms. The expected result is Ra sân, Ra sân.</li></ol><pre><code>&lt;section&gt;&lt;h2&gt;Phòng tập&lt;/h2&gt;&lt;Exit /&gt;&lt;/section&gt;\n&lt;section&gt;&lt;h2&gt;Phòng vẽ&lt;/h2&gt;&lt;Exit /&gt;&lt;/section&gt;</code></pre><p>Copying the words into paragraphs looks close but removes keyboard navigation. The link count and the hidden source check catch a partial extraction.</p><p>If the routes later differ, separate exit components can express different instructions. A shared sign fits the current identical route.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xác định việc lặp lại. Cả hai phòng chỉ đường ra sân nhưng mỗi phòng có tiêu đề và vị trí riêng.</li><li>Đọc Exit trước khi sửa App. Giá trị trả về đã gồm đích đến, chữ liên kết và phần tử đúng cho điều hướng.</li><li>Kiểm từng section. Mục đầu vẫn phải đứng trên mục sau để khách đọc các phòng theo thứ tự cũ.</li><li>Dùng tên đã import ở cả hai chỗ gọi. Một lần sửa chữ trong Exit sẽ tác động cả hai vị trí khi vẽ lại.</li><li>Đối chiếu kết quả với ví dụ. Mở cả hai phòng. Kết quả cần thấy là Ra sân, Ra sân.</li></ol><pre><code>&lt;section&gt;&lt;h2&gt;Phòng tập&lt;/h2&gt;&lt;Exit /&gt;&lt;/section&gt;\n&lt;section&gt;&lt;h2&gt;Phòng vẽ&lt;/h2&gt;&lt;Exit /&gt;&lt;/section&gt;</code></pre><p>Chép chữ vào đoạn văn trông gần đúng nhưng mất điều hướng bằng bàn phím. Kiểm số liên kết và kiểm mã ẩn bắt lỗi tách nửa chừng.</p><p>Nếu đường đi khác nhau về sau, có thể dùng biển riêng để chỉ dẫn khác nhau. Biển chung hợp với đường đi giống nhau hiện tại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "section h2",
+            "mongDoi": [
+              "Phòng tập",
+              "Phòng vẽ"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order section h2 Phòng tập / Phòng vẽ",
+              "vi": "Thứ tự section h2 Phòng tập / Phòng vẽ"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "section a[href=\"#yard\"]",
+            "giaTri": 2,
+            "truoc": [],
+            "moTa": {
+              "en": "Count section a[href=\"#yard\"] 2",
+              "vi": "Số lượng section a[href=\"#yard\"] 2"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "<Exit\\s*/>[\\s\\S]*<Exit\\s*/>",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Copying the words into paragraphs looks close but removes keyboard navigation. The link count and the hidden source check catch a partial extraction.|||Chép chữ vào đoạn văn trông gần đúng nhưng mất điều hướng bằng bàn phím. Kiểm số liên kết và kiểm mã ẩn bắt lỗi tách nửa chừng."
+        },
+        {
+          "loi": "Use the imported name at both call sites. A single text edit in Exit will then affect both locations on the next render.|||Dùng tên đã import ở cả hai chỗ gọi. Một lần sửa chữ trong Exit sẽ tác động cả hai vị trí khi vẽ lại."
+        }
+      ]
+    },
+    {
+      "title": "The quiet reading desk",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The quiet reading desk</b> · Screen design</p><h4>Situation</h4>\n<p>A visitor tabs through a library page. The guide looks like a link but the keyboard skips it.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the region named Bàn đọc with the heading Đọc tại chỗ and the note Giữ yên lặng.</li><li>Use a native link to #guide with the full name Xem hướng dẫn sử dụng phòng đọc phía đông.</li></ol>\n<h4>Example action and result</h4>\n<p>Tab to the guide. → <b>Xem hướng dẫn sử dụng phòng đọc phía đông</b></p>\n<h4>Notes</h4>\n<p>Keep the target in App. Let long text wrap naturally and use no script to move focus.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep the region named Bàn đọc with the heading Đọc tại chỗ and the note Giữ yên lặng.</li>\n  <li>Use a native link to #guide with the full name Xem hướng dẫn sử dụng phòng đọc phía đông.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Bàn đọc yên tĩnh</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Khách dùng Tab trên trang thư viện. Dòng hướng dẫn trông như liên kết nhưng bàn phím bỏ qua.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ vùng tên Bàn đọc với tiêu đề Đọc tại chỗ và ghi chú Giữ yên lặng.</li><li>Dùng liên kết gốc tới #guide với tên đầy đủ Xem hướng dẫn sử dụng phòng đọc phía đông.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhấn Tab tới hướng dẫn. → <b>Xem hướng dẫn sử dụng phòng đọc phía đông</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ đích trong App. Để chữ dài tự xuống dòng và không dùng script chuyển tiêu điểm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ vùng tên Bàn đọc với tiêu đề Đọc tại chỗ và ghi chú Giữ yên lặng.</li>\n  <li>Dùng liên kết gốc tới #guide với tên đầy đủ Xem hướng dẫn sử dụng phòng đọc phía đông.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Tab to the guide.|||Nhấn Tab tới hướng dẫn.",
+      "outputSpec": "Xem hướng dẫn sử dụng phòng đọc phía đông",
+      "constraints": "Keep the target in App. Let long text wrap naturally and use no script to move focus.|||Giữ đích trong App. Để chữ dài tự xuống dòng và không dùng script chuyển tiêu điểm.",
+      "examplesJson": [
+        {
+          "input": "Tab to the guide.|||Nhấn Tab tới hướng dẫn.",
+          "output": "Xem hướng dẫn sử dụng phòng đọc phía đông",
+          "explanation": "Use ordinary link text that makes sense in a list of links. A screen reader can announce the destination without reading the surrounding paragraph.|||Dùng chữ liên kết có nghĩa khi đứng trong danh sách liên kết. Trình đọc màn hình có thể báo đích mà không đọc đoạn văn xung quanh."
+        }
+      ],
+      "hintsJson": [
+        "Read the mock-up in navigation order. The visitor must distinguish the library heading, the reading area and the destination further down the page.|||Đọc bản mô tả theo thứ tự điều hướng. Khách cần phân biệt tiêu đề thư viện, khu đọc và điểm đến phía dưới trang.",
+        "Match the destination heading to its id. The fragment in the link must point to that exact identifier, including its spelling.|||Đối chiếu tiêu đề đích với id. Phần sau dấu thăng trong liên kết phải trỏ đúng định danh đó, kể cả chính tả."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Desk() {\n  return <section aria-label=\"Bàn đọc\">\n    <h2>Đọc tại chỗ</h2>\n    <p>Giữ yên lặng</p>\n    <span>Xem hướng dẫn</span>\n  </section>;\n}\n\nexport default function App() {\n  return <main><h1>Thư viện</h1><Desk /><h2 id=\"guide\">Hướng dẫn</h2></main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Desk() {\n  return <section aria-label=\"Bàn đọc\">\n    <h2>Đọc tại chỗ</h2>\n    <p>Giữ yên lặng</p>\n    <a href=\"#guide\">Xem hướng dẫn sử dụng phòng đọc phía đông</a>\n  </section>;\n}\n\nexport default function App() {\n  return <main><h1>Thư viện</h1><Desk /><h2 id=\"guide\">Hướng dẫn</h2></main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Read the mock-up in navigation order. The visitor must distinguish the library heading, the reading area and the destination further down the page.</li><li>Match the destination heading to its id. The fragment in the link must point to that exact identifier, including its spelling.</li><li>Use ordinary link text that makes sense in a list of links. A screen reader can announce the destination without reading the surrounding paragraph.</li><li>Test the page by moving focus to the link. Its visible text should still include the east reading room even when the line wraps.</li><li>Check the result against the example. Tab to the guide. The expected result is Xem hướng dẫn sử dụng phòng đọc phía đông.</li></ol><pre><code>&lt;a href=\"#guide\"&gt;Xem hướng dẫn sử dụng phòng đọc phía đông&lt;/a&gt;</code></pre><p>A link to a bare hash can receive focus and still lead to the wrong place. The hidden href check catches that case.</p><p>Use a button for an action such as opening a dialog. Here the guide already exists on the same page, so a link fits.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Đọc bản mô tả theo thứ tự điều hướng. Khách cần phân biệt tiêu đề thư viện, khu đọc và điểm đến phía dưới trang.</li><li>Đối chiếu tiêu đề đích với id. Phần sau dấu thăng trong liên kết phải trỏ đúng định danh đó, kể cả chính tả.</li><li>Dùng chữ liên kết có nghĩa khi đứng trong danh sách liên kết. Trình đọc màn hình có thể báo đích mà không đọc đoạn văn xung quanh.</li><li>Thử đưa tiêu điểm tới liên kết. Chữ vẫn phải có phòng đọc phía đông kể cả khi dòng bị ngắt.</li><li>Đối chiếu kết quả với ví dụ. Nhấn Tab tới hướng dẫn. Kết quả cần thấy là Xem hướng dẫn sử dụng phòng đọc phía đông.</li></ol><pre><code>&lt;a href=\"#guide\"&gt;Xem hướng dẫn sử dụng phòng đọc phía đông&lt;/a&gt;</code></pre><p>Liên kết chỉ có dấu thăng nhận được tiêu điểm nhưng dẫn sai chỗ. Kiểm ẩn href bắt trường hợp đó.</p><p>Dùng nút cho thao tác như mở hộp thoại. Ở đây hướng dẫn có sẵn trên cùng trang nên liên kết phù hợp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "section[aria-label=\"Bàn đọc\"] h2",
+            "giaTri": "Đọc tại chỗ",
+            "truoc": [],
+            "moTa": {
+              "en": "Text section[aria-label=\"Bàn đọc\"] h2 Đọc tại chỗ",
+              "vi": "Chữ section[aria-label=\"Bàn đọc\"] h2 Đọc tại chỗ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section p",
+            "giaTri": "Giữ yên lặng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text section p Giữ yên lặng",
+              "vi": "Chữ section p Giữ yên lặng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section a",
+            "giaTri": "Xem hướng dẫn sử dụng phòng đọc phía đông",
+            "truoc": [],
+            "moTa": {
+              "en": "Text section a Xem hướng dẫn sử dụng phòng đọc phía đông",
+              "vi": "Chữ section a Xem hướng dẫn sử dụng phòng đọc phía đông"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh",
+            "selector": "section a",
+            "thuocTinh": "href",
+            "giaTri": "#guide",
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Attribute section a href #guide",
+              "vi": "Thuộc tính section a href #guide"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A link to a bare hash can receive focus and still lead to the wrong place. The hidden href check catches that case.|||Liên kết chỉ có dấu thăng nhận được tiêu điểm nhưng dẫn sai chỗ. Kiểm ẩn href bắt trường hợp đó."
+        },
+        {
+          "loi": "Test the page by moving focus to the link. Its visible text should still include the east reading room even when the line wraps.|||Thử đưa tiêu điểm tới liên kết. Chữ vẫn phải có phòng đọc phía đông kể cả khi dòng bị ngắt."
+        }
+      ]
+    },
+    {
+      "title": "The second shift notice",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The second shift notice</b> · Ticket</p><h4>Situation</h4>\n<p>The caretaker asks for the shift notice on the yard page. Staff there keep taking the keys home.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><b>Should the yard show the same instruction?</b><br>Yes. Both teams must return the keys.</p>\n<h4>What to do</h4>\n<ol><li>Show the full notice in both sections, after each location heading.</li><li>Use the existing Shift twice. Keep the page heading and the room order.</li></ol>\n<h4>Example action and result</h4>\n<p>Read the yard section. → <b>Sân, Ca tối, Trả chìa khóa</b></p>\n<h4>Notes</h4>\n<p>Keep the notice in one component. Each section must contain its own footer.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Show the full notice in both sections, after each location heading.</li>\n  <li>Use the existing Shift twice. Keep the page heading and the room order.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Thông báo ca thứ hai</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Quản lý muốn thêm thông báo ca trực cho khu sân. Nhân viên khu này hay mang chìa khóa về.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><b>Sân có dùng cùng hướng dẫn không?</b><br>Có. Cả hai đội đều phải trả chìa khóa.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Hiện thông báo đầy đủ ở cả hai section, sau tiêu đề địa điểm.</li><li>Dùng Shift sẵn có hai lần. Giữ tiêu đề trang và thứ tự khu vực.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc phần sân. → <b>Sân, Ca tối, Trả chìa khóa</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ nội dung thông báo trong một component. Mỗi section phải có footer riêng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hiện thông báo đầy đủ ở cả hai section, sau tiêu đề địa điểm.</li>\n  <li>Dùng Shift sẵn có hai lần. Giữ tiêu đề trang và thứ tự khu vực.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Read the yard section.|||Đọc phần sân.",
+      "outputSpec": "Sân, Ca tối, Trả chìa khóa",
+      "constraints": "Keep the notice in one component. Each section must contain its own footer.|||Giữ nội dung thông báo trong một component. Mỗi section phải có footer riêng.",
+      "examplesJson": [
+        {
+          "input": "Read the yard section.|||Đọc phần sân.",
+          "output": "Sân, Ca tối, Trả chìa khóa",
+          "explanation": "Read the existing tree from main down to the second section. The child belongs after Sân, at the same depth as the first notice.|||Đọc cây hiện có từ main xuống section thứ hai. Thành phần con nằm sau Sân, cùng độ sâu với thông báo đầu."
+        }
+      ],
+      "hintsJson": [
+        "Locate the existing notice under Kho. The footer contains two distinct pieces of information, the shift and the action to take.|||Tìm thông báo hiện có dưới Kho. Footer chứa hai thông tin riêng, tên ca và việc phải làm.",
+        "Ask whether the new location needs a different instruction. The answer makes it safe for both places to use the same component.|||Hỏi xem địa điểm mới có cần hướng dẫn khác không. Câu trả lời cho phép hai nơi dùng cùng component."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Shift() {\n  return <footer><h2>Ca tối</h2><p>Trả chìa khóa</p></footer>;\n}\n\nexport default function App() {\n  return <main>\n    <h1>Sổ trực</h1>\n    <section><h2>Kho</h2><Shift /></section>\n    <section><h2>Sân</h2></section>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nfunction Shift() {\n  return <footer><h2>Ca tối</h2><p>Trả chìa khóa</p></footer>;\n}\n\nexport default function App() {\n  return <main>\n    <h1>Sổ trực</h1>\n    <section><h2>Kho</h2><Shift /></section>\n    <section><h2>Sân</h2><Shift /></section>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Locate the existing notice under Kho. The footer contains two distinct pieces of information, the shift and the action to take.</li><li>Ask whether the new location needs a different instruction. The answer makes it safe for both places to use the same component.</li><li>Read the existing tree from main down to the second section. The child belongs after Sân, at the same depth as the first notice.</li><li>Check the original location as well as the new one. Moving the notice would leave the warehouse without a reminder on the next shift.</li><li>Check the result against the example. Read the yard section. The expected result is Sân, Ca tối, Trả chìa khóa.</li></ol><pre><code>&lt;h2&gt;Sân&lt;/h2&gt;&lt;Shift /&gt;</code></pre><p>A copied footer with just the heading misses the instruction. The hidden check reads the paragraph in each footer and expects two copies.</p><p>For a single notice applying to a whole page, a page footer would be shorter. Here staff read one section at a time.</p><h4>Change summary</h4><p>Added the notice under Sân.<br>Reused Shift for both locations.<br>Kept the warehouse notice in place.<br>Checked the two headings and both reminders.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm thông báo hiện có dưới Kho. Footer chứa hai thông tin riêng, tên ca và việc phải làm.</li><li>Hỏi xem địa điểm mới có cần hướng dẫn khác không. Câu trả lời cho phép hai nơi dùng cùng component.</li><li>Đọc cây hiện có từ main xuống section thứ hai. Thành phần con nằm sau Sân, cùng độ sâu với thông báo đầu.</li><li>Kiểm cả nơi cũ lẫn nơi mới. Chuyển thông báo đi sẽ khiến kho thiếu lời nhắc trong ca sau.</li><li>Đối chiếu kết quả với ví dụ. Đọc phần sân. Kết quả cần thấy là Sân, Ca tối, Trả chìa khóa.</li></ol><pre><code>&lt;h2&gt;Sân&lt;/h2&gt;&lt;Shift /&gt;</code></pre><p>Footer chép tay chỉ có tiêu đề làm mất hướng dẫn. Kiểm ẩn đọc đoạn văn trong từng footer và đòi đủ hai bản.</p><p>Nếu một thông báo chung cho cả trang, dùng footer trang sẽ gọn hơn. Ở đây nhân viên đọc từng khu riêng.</p><h4>Mô tả thay đổi</h4><p>Thêm thông báo dưới Sân.<br>Dùng lại Shift cho hai khu.<br>Giữ thông báo ở kho.<br>Đối chiếu hai tiêu đề và hai lời nhắc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "section > h2",
+            "mongDoi": [
+              "Kho",
+              "Sân"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order section > h2 Kho / Sân",
+              "vi": "Thứ tự section > h2 Kho / Sân"
+            }
+          },
+          {
+            "kiem": "so-luong",
+            "selector": "section footer",
+            "giaTri": 2,
+            "truoc": [],
+            "moTa": {
+              "en": "Count section footer 2",
+              "vi": "Số lượng section footer 2"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "footer p",
+            "mongDoi": [
+              "Trả chìa khóa",
+              "Trả chìa khóa"
+            ],
+            "truoc": [],
+            "an": true,
+            "moTa": {
+              "en": "Order footer p Trả chìa khóa / Trả chìa khóa",
+              "vi": "Thứ tự footer p Trả chìa khóa / Trả chìa khóa"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "<Shift\\s*/>[\\s\\S]*<Shift\\s*/>",
+            "phuDinh": false,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A copied footer with just the heading misses the instruction. The hidden check reads the paragraph in each footer and expects two copies.|||Footer chép tay chỉ có tiêu đề làm mất hướng dẫn. Kiểm ẩn đọc đoạn văn trong từng footer và đòi đủ hai bản."
+        },
+        {
+          "loi": "Check the original location as well as the new one. Moving the notice would leave the warehouse without a reminder on the next shift.|||Kiểm cả nơi cũ lẫn nơi mới. Chuyển thông báo đi sẽ khiến kho thiếu lời nhắc trong ca sau."
+        }
+      ]
+    }
+  ]
+}

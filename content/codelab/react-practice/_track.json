@@ -1,0 +1,109 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "react-practice",
+  "name": "React · Luyện tập",
+  "language": "javascript",
+  "color": "#087ea4",
+  "docsUrl": "https://react.dev/learn",
+  "status": "DRAFT",
+  "level": "BEGINNER",
+  "description": "Luyện React 18 qua tình huống công việc. Ba chương đầu có 13 bộ bài và 3 mốc dự án quầy sửa chữa. Dữ liệu mẫu chạy tại chỗ.",
+  "modules": [
+    {
+      "slug": "rx-1-1-component",
+      "name": "1.1 Component là hàm",
+      "description": "Tên component, tính thuần và tách tệp.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-1-2-props",
+      "name": "1.2 Props và children",
+      "description": "Mặc định, giá trị thiếu, nội dung lồng và dữ liệu chỉ đọc.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-1-3-danh-sach",
+      "name": "1.3 Danh sách và key",
+      "description": "Định danh dòng, khóa trùng và ô nhập sau khi làm mới.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-1-4-chia-nho",
+      "name": "1.4 Cây component",
+      "description": "Ranh giới component, phạm vi kiểm thử và dữ liệu theo người xem.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-moc-1",
+      "name": "1.5 Mốc 1 · Bảng quầy sửa chữa",
+      "description": "Hiển thị các ca và phiếu theo dữ liệu mẫu.",
+      "level": "INTERMEDIATE"
+    },
+    {
+      "slug": "rx-2-1-use-state",
+      "name": "2.1 useState và lần vẽ lại",
+      "description": "Ảnh chụp state, thứ tự cập nhật và hoàn tác.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-2-2-su-kien",
+      "name": "2.2 Sự kiện",
+      "description": "Hàm xử lý, nổi bọt và thao tác bằng bàn phím.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-2-3-object-array",
+      "name": "2.3 Object và mảng",
+      "description": "Giữ bản gốc khi sửa dữ liệu lồng và sắp xếp.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-2-4-dat-state",
+      "name": "2.4 Đặt state ở đâu",
+      "description": "Chủ chung, số liệu suy ra và giới hạn dùng chung.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-2-5-man-hinh-bac-si",
+      "name": "2.5 Tìm kiếm và lựa chọn",
+      "description": "Lọc, giữ ghim, tìm không dấu và các trạng thái màn hình.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-moc-2",
+      "name": "2.6 Mốc 2 · Quầy sửa chữa tương tác",
+      "description": "Đánh dấu hoàn tất, kết hợp bộ lọc và tính tổng.",
+      "level": "INTERMEDIATE"
+    },
+    {
+      "slug": "rx-3-1-controlled",
+      "name": "3.1 Ô kiểm soát và ref",
+      "description": "Chữ đang gõ, ô đánh dấu, giá trị mặc định và tiêu điểm.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-3-2-react-hook-form",
+      "name": "3.2 Luật kiểm form",
+      "description": "Đọc mã React Hook Form, thực hành luật và thời điểm kiểm bằng hàm cục bộ.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-3-3-loi",
+      "name": "3.3 Lỗi và trạng thái gửi",
+      "description": "Thông báo có nhãn, khóa gửi trùng, xử lý phản hồi và thử lại.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-3-4-tieng-viet",
+      "name": "3.4 Bộ gõ tiếng Việt",
+      "description": "Chuẩn hóa NFC, chuỗi tổ hợp và xử lý Enter khi đang soạn.",
+      "level": "BEGINNER"
+    },
+    {
+      "slug": "rx-moc-3",
+      "name": "3.5 Mốc 3 · Phiếu tiếp nhận",
+      "description": "Tạo, sửa và khôi phục phiếu sửa chữa với kiểm dữ liệu từng ô.",
+      "level": "INTERMEDIATE"
+    }
+  ]
+}

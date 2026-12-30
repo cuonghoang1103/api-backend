@@ -22,6 +22,7 @@
 /** Khoá học → track luyện tập. Thêm khoá mới = thêm một dòng. */
 export const PRACTICE_TRACK_BY_COURSE: Readonly<Record<string, string>> = Object.freeze({
   'web-foundations': 'web-foundations-practice',
+  react: 'react-practice',
   // FER202 học ở /courses/front-end-web-development-with-react/learn (Academy dùng chung LearnPageClient).
   'front-end-web-development-with-react': 'fer202-practice',
   fer202: 'fer202-practice',
@@ -98,6 +99,7 @@ export const PRACTICE_CATALOG: readonly MucDanhMuc[] = Object.freeze([
   { loai: 'academy', ma: 'NWC204', ten: 'Computer Networking', courseSlug: 'nwc204-computer-networking', trackSlug: 'nwc204-practice' },
   { loai: 'academy', ma: 'SDN302', ten: 'Server-Side Development with NodeJS, Express, and MongoDB', courseSlug: 'server-side-development-nodejs-express-mongodb', trackSlug: 'server-side-development-nodejs-express-mongodb-practice' },
   { loai: 'course', ten: 'Nền tảng Web', courseSlug: 'web-foundations', trackSlug: 'web-foundations-practice' },
+  { loai: 'course', ten: 'React', courseSlug: 'react', trackSlug: 'react-practice' },
   { loai: 'course', ten: 'Networking for Developers', courseSlug: 'networking-for-developers', trackSlug: 'networking-practice' },
   { loai: 'course', ten: 'API & System Design', courseSlug: 'api-design', trackSlug: 'api-design-practice' },
   { loai: 'course', ten: 'Testing', courseSlug: 'testing', trackSlug: 'testing-practice' },

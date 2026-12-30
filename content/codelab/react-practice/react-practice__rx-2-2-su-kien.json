@@ -1,0 +1,665 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-2-2-su-kien",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-2-2-su-kien"
+  },
+  "exercises": [
+    {
+      "title": "A private bell",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A private bell</b> · Warm-up</p><h4>Situation</h4>\n<p>A receptionist needs a silent page until a visitor calls. The button appears but the desk receives no signal.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Pass the supplied onRing callback to the native button. Keep the initial Yên message.</li><li>One click on Gọi changes the paragraph to Đã gọi.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Gọi. → <b>Đã gọi</b></p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Pass the supplied onRing callback to the native button. Keep the initial Yên message.</li>\n  <li>One click on Gọi changes the paragraph to Đã gọi.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Chuông riêng</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Lễ tân cần trang im lặng tới khi khách gọi. Nút hiện ra nhưng quầy không nhận tín hiệu.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Gắn hàm onRing được truyền vào nút gốc. Giữ thông báo Yên ban đầu.</li><li>Một lần bấm Gọi đổi đoạn văn thành Đã gọi.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm Gọi. → <b>Đã gọi</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Gắn hàm onRing được truyền vào nút gốc. Giữ thông báo Yên ban đầu.</li>\n  <li>Một lần bấm Gọi đổi đoạn văn thành Đã gọi.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click Gọi.|||Bấm Gọi.",
+      "outputSpec": "Đã gọi",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Click Gọi.|||Bấm Gọi.",
+          "output": "Đã gọi",
+          "explanation": "Give the browser button that function as its event handler. React can then call it at the time of the click.|||Đưa hàm đó cho nút trình duyệt làm hàm xử lý sự kiện. React có thể gọi nó đúng lúc bấm."
+        }
+      ],
+      "hintsJson": [
+        "Start at the parent. Its state begins at false, so the paragraph reads Yên before any visitor takes an action.|||Bắt đầu từ cha. State ban đầu là false nên đoạn văn ghi Yên trước khi khách thực hiện thao tác.",
+        "Inspect the onRing prop. It contains a function that will ask React to update the parent when the visitor calls.|||Xem prop onRing. Nó chứa hàm yêu cầu React cập nhật cha khi khách gọi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nfunction Bell({ onRing }) {\n  return <button onClick={undefined}>Gọi</button>;\n}\nexport default function App() {\n  const [ring, setRing] = useState(false);\n  return <main><Bell onRing={() => setRing(true)} /><p>{ring ? 'Đã gọi' : 'Yên'}</p></main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nfunction Bell({ onRing }) {\n  return <button onClick={onRing}>Gọi</button>;\n}\nexport default function App() {\n  const [ring, setRing] = useState(false);\n  return <main><Bell onRing={() => setRing(true)} /><p>{ring ? 'Đã gọi' : 'Yên'}</p></main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start at the parent. Its state begins at false, so the paragraph reads Yên before any visitor takes an action.</li><li>Inspect the onRing prop. It contains a function that will ask React to update the parent when the visitor calls.</li><li>Give the browser button that function as its event handler. React can then call it at the time of the click.</li><li>Follow the update back to App. The value becomes true and the conditional expression now displays the acknowledgement for the desk. No further change is needed on repeated calls.</li><li>Check the result against the example. Click Gọi. The expected result is Đã gọi.</li></ol><pre><code>onClick={onRing}</code></pre><p>A wrapper returning onRing only hands back a function. The hidden click check reads Yên because the state setter never ran.</p><p>Use a wrapper that calls onRing with an argument when the desk needs a room number. Here the existing callback needs no arguments.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bắt đầu từ cha. State ban đầu là false nên đoạn văn ghi Yên trước khi khách thực hiện thao tác.</li><li>Xem prop onRing. Nó chứa hàm yêu cầu React cập nhật cha khi khách gọi.</li><li>Đưa hàm đó cho nút trình duyệt làm hàm xử lý sự kiện. React có thể gọi nó đúng lúc bấm.</li><li>Theo cập nhật trở về App. Giá trị thành true và biểu thức điều kiện hiện lời xác nhận cho quầy. Những lần bấm sau vẫn giữ thông báo này vì quầy đã nhận tín hiệu.</li><li>Đối chiếu kết quả với ví dụ. Bấm Gọi. Kết quả cần thấy là Đã gọi.</li></ol><pre><code>onClick={onRing}</code></pre><p>Hàm bọc chỉ trả về onRing sẽ đưa lại một hàm. Kiểm ẩn bấm nút đọc Yên vì hàm đặt state chưa chạy.</p><p>Dùng hàm bọc gọi onRing với đối số khi quầy cần số phòng. Hàm hiện tại không cần đối số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Yên",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Yên",
+              "vi": "Chữ p Yên"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Gọi",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Gọi",
+              "vi": "Chữ button Gọi"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã gọi",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text p Đã gọi",
+              "vi": "Bấm button → Chữ p Đã gọi"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A wrapper returning onRing only hands back a function. The hidden click check reads Yên because the state setter never ran.|||Hàm bọc chỉ trả về onRing sẽ đưa lại một hàm. Kiểm ẩn bấm nút đọc Yên vì hàm đặt state chưa chạy."
+        },
+        {
+          "loi": "Follow the update back to App. The value becomes true and the conditional expression now displays the acknowledgement for the desk. No further change is needed on repeated calls.|||Theo cập nhật trở về App. Giá trị thành true và biểu thức điều kiện hiện lời xác nhận cho quầy. Những lần bấm sau vẫn giữ thông báo này vì quầy đã nhận tín hiệu."
+        }
+      ]
+    },
+    {
+      "title": "The nested control",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code review",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>The nested control</b> · Code review</p><h4>Situation</h4>\n<p>A teammate tries to stop a room action when a visitor presses the desk button. The log still records two entries.</p>\n<h4>Existing code</h4>\n<p><code>src/answer.js</code> Your selection.</p>\n<p><code>src/App.jsx</code> Preview of the selected option.</p>\n<pre><code>\n&lt;section onClick={() =&gt; log.push('room')}&gt;\n  &lt;button onClick={e =&gt; {\n    e.preventDefault();\n    log.push('desk');\n  }}&gt;Open&lt;/button&gt;\n&lt;/section&gt;</code></pre><p>What does a single click on Open record in order?</p><ul><li><b>a</b> Nothing because the event is cancelled</li><li><b>b</b> room, desk because the parent always runs first</li><li><b>c</b> desk, room</li><li><b>d</b> desk only because preventDefault stops bubbling</li></ul>\n<h4>What to do</h4>\n<ol><li>What does a single click on Open record in order?</li><li>Enter one lowercase letter from a to d in answer.js.</li></ol>\n<h4>Example action and result</h4>\n<p>Click the section outside the button. → <b>room</b></p>\n<h4>Notes</h4>\n<p>Read the snippet in the prompt. Keep the preview intact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>What does a single click on Open record in order?</li>\n  <li>Enter one lowercase letter from a to d in answer.js.</li>\n  <li>Submit the selected letter in the editor.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Nút nằm bên trong</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Đồng nghiệp muốn chặn thao tác phòng khi khách bấm nút quầy. Nhật ký vẫn ghi hai mục.</p>\n<h4>Mã đang có</h4>\n<p><code>src/answer.js</code> Lựa chọn của bạn.</p>\n<p><code>src/App.jsx</code> Xem trước phương án đã chọn.</p>\n<pre><code>\n&lt;section onClick={() =&gt; log.push('room')}&gt;\n  &lt;button onClick={e =&gt; {\n    e.preventDefault();\n    log.push('desk');\n  }}&gt;Open&lt;/button&gt;\n&lt;/section&gt;</code></pre><p>Một cú bấm Open ghi gì theo thứ tự?</p><ul><li><b>a</b> Không gì vì sự kiện bị hủy</li><li><b>b</b> room, desk vì cha luôn chạy trước</li><li><b>c</b> desk, room</li><li><b>d</b> Chỉ desk vì preventDefault chặn nổi bọt</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Một cú bấm Open ghi gì theo thứ tự?</li><li>Điền một chữ thường từ a đến d trong answer.js.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm section ngoài nút. → <b>room</b></p>\n<h4>Lưu ý</h4>\n<p>Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Một cú bấm Open ghi gì theo thứ tự?</li>\n  <li>Điền một chữ thường từ a đến d trong answer.js.</li>\n  <li>Nộp chữ cái đã chọn trong trình soạn thảo.</li>\n</ul>",
+      "inputSpec": "Click the section outside the button.|||Bấm section ngoài nút.",
+      "outputSpec": "room",
+      "constraints": "Read the snippet in the prompt. Keep the preview intact.|||Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.",
+      "examplesJson": [
+        {
+          "input": "Click the section outside the button.|||Bấm section ngoài nút.",
+          "output": "room",
+          "explanation": "The call to preventDefault cancels a browser action such as submitting a form. It leaves the event propagation path intact.|||Lệnh preventDefault hủy hành động trình duyệt như gửi form. Nó giữ nguyên đường truyền sự kiện."
+        }
+      ],
+      "hintsJson": [
+        "Identify the target and its ancestor. The button receives the click directly, while the section listens for clicks inside the room.|||Xác định đích và phần tử tổ tiên. Nút nhận cú bấm trực tiếp, còn section nghe cú bấm trong phòng.",
+        "Both handlers use the ordinary bubbling phase. The event reaches the button handler before it reaches the ancestor’s handler.|||Cả hai hàm dùng pha nổi bọt thông thường. Sự kiện tới hàm của nút trước khi tới hàm tổ tiên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = '';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Không gì vì sự kiện bị hủy\",\n  \"b\": \"room, desk vì cha luôn chạy trước\",\n  \"c\": \"desk, room\",\n  \"d\": \"Chỉ desk vì preventDefault chặn nổi bọt\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = 'c';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"Không gì vì sự kiện bị hủy\",\n  \"b\": \"room, desk vì cha luôn chạy trước\",\n  \"c\": \"desk, room\",\n  \"d\": \"Chỉ desk vì preventDefault chặn nổi bọt\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Identify the target and its ancestor. The button receives the click directly, while the section listens for clicks inside the room.</li><li>Both handlers use the ordinary bubbling phase. The event reaches the button handler before it reaches the ancestor’s handler.</li><li>The call to preventDefault cancels a browser action such as submitting a form. It leaves the event propagation path intact.</li><li>The first push records desk. The event continues upward and the section pushes room into the same array after it. Neither handler consumes the click, and the log therefore records the path from child to parent.</li><li>Check the result against the example. Click the section outside the button. The expected result is room.</li></ol><pre><code>\n&lt;section onClick={() =&gt; log.push('room')}&gt;\n  &lt;button onClick={e =&gt; {\n    e.preventDefault();\n    log.push('desk');\n  }}&gt;Open&lt;/button&gt;\n&lt;/section&gt;</code></pre><p>Choosing desk alone confuses default behaviour with propagation. The hidden review compares the order of both log entries.</p><p>Use stopPropagation when the button should own the click. Independent sibling buttons can also avoid nested handlers altogether.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xác định đích và phần tử tổ tiên. Nút nhận cú bấm trực tiếp, còn section nghe cú bấm trong phòng.</li><li>Cả hai hàm dùng pha nổi bọt thông thường. Sự kiện tới hàm của nút trước khi tới hàm tổ tiên.</li><li>Lệnh preventDefault hủy hành động trình duyệt như gửi form. Nó giữ nguyên đường truyền sự kiện.</li><li>Lệnh push đầu ghi desk. Sự kiện tiếp tục đi lên và section thêm room vào cùng mảng sau đó. Nhật ký ghi đường đi từ thành phần con lên phần tử cha.</li><li>Đối chiếu kết quả với ví dụ. Bấm section ngoài nút. Kết quả cần thấy là room.</li></ol><pre><code>\n&lt;section onClick={() =&gt; log.push('room')}&gt;\n  &lt;button onClick={e =&gt; {\n    e.preventDefault();\n    log.push('desk');\n  }}&gt;Open&lt;/button&gt;\n&lt;/section&gt;</code></pre><p>Chọn riêng desk là nhầm hành vi mặc định với lan truyền. Kiểm ẩn so thứ tự cả hai mục nhật ký.</p><p>Dùng stopPropagation khi nút cần giữ cú bấm. Hai nút ngang hàng độc lập cũng tránh được hàm xử lý lồng nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chọn c",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Chọn c",
+              "vi": "Chữ p Chọn c"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Xem lựa chọn",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Xem lựa chọn",
+              "vi": "Chữ button Xem lựa chọn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "desk, room",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text output desk, room",
+              "vi": "Bấm button → Chữ output desk, room"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing desk alone confuses default behaviour with propagation. The hidden review compares the order of both log entries.|||Chọn riêng desk là nhầm hành vi mặc định với lan truyền. Kiểm ẩn so thứ tự cả hai mục nhật ký."
+        },
+        {
+          "loi": "The first push records desk. The event continues upward and the section pushes room into the same array after it. Neither handler consumes the click, and the log therefore records the path from child to parent.|||Lệnh push đầu ghi desk. Sự kiện tiếp tục đi lên và section thêm room vào cùng mảng sau đó. Nhật ký ghi đường đi từ thành phần con lên phần tử cha."
+        }
+      ]
+    },
+    {
+      "title": "The runaway print command",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Bug report",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The runaway print command</b> · Bug report</p><h4>Situation</h4>\n<p>The print operator reports a blank page before touching any button. React development mode reports “Too many re-renders. React limits the number of renders to prevent an infinite loop.”</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Stop the render loop by changing only the PrintButton call. Start at Số bản 0.</li><li>In adds one for each click. Xóa số resets the count and printing still works afterward.</li></ol>\n<h4>Example action and result</h4>\n<p>Click In twice. → <b>Số bản 2</b></p>\n<h4>Notes</h4>\n<p>Keep the supplied state updater and the existing button component. The print count is a simulation.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Stop the render loop by changing only the PrintButton call. Start at Số bản 0.</li>\n  <li>In adds one for each click. Xóa số resets the count and printing still works afterward.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Lệnh in chạy liên tục</b> · Báo lỗi</p><h4>Tình huống</h4>\n<p>Nhân viên in báo trang trắng trước khi bấm nút. React bản phát triển báo “Too many re-renders. React limits the number of renders to prevent an infinite loop.”</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Dừng vòng lặp bằng cách chỉ sửa lời gọi PrintButton. Bắt đầu ở Số bản 0.</li><li>In cộng một mỗi lần bấm. Xóa số đặt lại và vẫn in được sau đó.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm In hai lần. → <b>Số bản 2</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ hàm cập nhật state và component nút sẵn có. Số bản in là mô phỏng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dừng vòng lặp bằng cách chỉ sửa lời gọi PrintButton. Bắt đầu ở Số bản 0.</li>\n  <li>In cộng một mỗi lần bấm. Xóa số đặt lại và vẫn in được sau đó.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click In twice.|||Bấm In hai lần.",
+      "outputSpec": "Số bản 2",
+      "constraints": "Keep the supplied state updater and the existing button component. The print count is a simulation.|||Giữ hàm cập nhật state và component nút sẵn có. Số bản in là mô phỏng.",
+      "examplesJson": [
+        {
+          "input": "Click In twice.|||Bấm In hai lần.",
+          "output": "Số bản 2",
+          "explanation": "Read the child interface. PrintButton expects a function that it can attach to onClick, so the parent should provide the function itself.|||Đọc hợp đồng của con. PrintButton cần hàm để gắn vào onClick nên cha phải đưa chính hàm đó."
+        }
+      ],
+      "hintsJson": [
+        "Start with the timing in the report. The failure happens before any click, so inspect expressions evaluated while React builds the page.|||Bắt đầu từ thời điểm lỗi. Sự cố xảy ra trước cú bấm nên xem các biểu thức được tính khi React dựng trang.",
+        "The parentheses next to print invoke it immediately. Its setter requests another render of Workspace, which reaches the same expression again.|||Ngoặc sau print gọi hàm ngay. Hàm đặt yêu cầu vẽ Workspace lần nữa, rồi gặp lại cùng biểu thức."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>In phiếu</h1>\n      <p>Chọn số bản</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Bấm một lần cho mỗi bản</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Máy in\">\n      <h2>Máy in</h2>\n      {children}\n    </section>\n  );\n}\n\n\nfunction PrintButton({ onPrint }) {\n  return (\n    <button type=\"button\" onClick={onPrint}>\n      In\n    </button>\n  );\n}\n\nfunction Workspace() {\n  const [copies, setCopies] = useState(0);\n\n  function print() {\n    setCopies(n => n + 1);\n  }\n\n  return (\n    <>\n      <p>Số bản {copies}</p>\n      <PrintButton onPrint={print()} />\n      <button type=\"button\" onClick={() => setCopies(0)}>\n        Xóa số\n      </button>\n    </>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Bản xem thử</p>\n    </footer>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>In phiếu</h1>\n      <p>Chọn số bản</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Bấm một lần cho mỗi bản</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Máy in\">\n      <h2>Máy in</h2>\n      {children}\n    </section>\n  );\n}\n\n\nfunction PrintButton({ onPrint }) {\n  return (\n    <button type=\"button\" onClick={onPrint}>\n      In\n    </button>\n  );\n}\n\nfunction Workspace() {\n  const [copies, setCopies] = useState(0);\n\n  function print() {\n    setCopies(n => n + 1);\n  }\n\n  return (\n    <>\n      <p>Số bản {copies}</p>\n      <PrintButton onPrint={print} />\n      <button type=\"button\" onClick={() => setCopies(0)}>\n        Xóa số\n      </button>\n    </>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Bản xem thử</p>\n    </footer>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Start with the timing in the report. The failure happens before any click, so inspect expressions evaluated while React builds the page.</li><li>The parentheses next to print invoke it immediately. Its setter requests another render of Workspace, which reaches the same expression again.</li><li>Read the child interface. PrintButton expects a function that it can attach to onClick, so the parent should provide the function itself.</li><li>After the first click the updater adds one. A reset calls its separate handler and the next print can start again from zero.</li><li>Check the result against the example. Click In twice. The expected result is Số bản 2.</li></ol><pre><code>onPrint={print}</code></pre><p>A wrapper returning print without invoking it avoids the loop but leaves the count at zero. The hidden reset and print sequence catches it.</p><p>Use an arrow that calls print with a selected printer id when several devices share the same button component.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Bắt đầu từ thời điểm lỗi. Sự cố xảy ra trước cú bấm nên xem các biểu thức được tính khi React dựng trang.</li><li>Ngoặc sau print gọi hàm ngay. Hàm đặt yêu cầu vẽ Workspace lần nữa, rồi gặp lại cùng biểu thức.</li><li>Đọc hợp đồng của con. PrintButton cần hàm để gắn vào onClick nên cha phải đưa chính hàm đó.</li><li>Sau cú bấm đầu hàm cập nhật cộng một. Đặt lại gọi hàm riêng và lần in sau có thể bắt đầu từ không.</li><li>Đối chiếu kết quả với ví dụ. Bấm In hai lần. Kết quả cần thấy là Số bản 2.</li></ol><pre><code>onPrint={print}</code></pre><p>Hàm bọc trả print mà không gọi tránh vòng lặp nhưng giữ số không. Chuỗi đặt lại rồi in trong kiểm ẩn bắt lỗi.</p><p>Dùng hàm mũi tên gọi print với id máy đã chọn khi nhiều thiết bị dùng chung component nút.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "section p",
+            "giaTri": "Số bản 0",
+            "truoc": [],
+            "moTa": {
+              "en": "Text section p Số bản 0",
+              "vi": "Chữ section p Số bản 0"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section p",
+            "giaTri": "Số bản 2",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Click button → Text section p Số bản 2",
+              "vi": "Bấm button → Bấm button → Chữ section p Số bản 2"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "section p",
+            "giaTri": "Số bản 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button:last-child"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button:last-child → Click button → Text section p Số bản 1",
+              "vi": "Bấm button → Bấm button:last-child → Bấm button → Chữ section p Số bản 1"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A wrapper returning print without invoking it avoids the loop but leaves the count at zero. The hidden reset and print sequence catches it.|||Hàm bọc trả print mà không gọi tránh vòng lặp nhưng giữ số không. Chuỗi đặt lại rồi in trong kiểm ẩn bắt lỗi."
+        },
+        {
+          "loi": "After the first click the updater adds one. A reset calls its separate handler and the next print can start again from zero.|||Sau cú bấm đầu hàm cập nhật cộng một. Đặt lại gọi hàm riêng và lần in sau có thể bắt đầu từ không."
+        }
+      ]
+    },
+    {
+      "title": "The keyboard tray",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Screen design",
+        "accessibility"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "accessibility",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The keyboard tray</b> · Screen design</p><h4>Situation</h4>\n<p>A technician runs commands with a keyboard. The current tray only responds to the mouse, so a user cannot cancel a command.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep the labelled Lệnh input and Chạy button. Announce Chờ initially in the status paragraph.</li><li>Inside the input, Enter means Đã chạy and Escape means Đã hủy. Other keys leave the status unchanged.</li></ol>\n<h4>Example action and result</h4>\n<p>Press Escape in Lệnh. → <b>Đã hủy</b></p>\n<h4>Notes</h4>\n<p>Use keydown on the input. Keep the separate run button available.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep the labelled Lệnh input and Chạy button. Announce Chờ initially in the status paragraph.</li>\n  <li>Inside the input, Enter means Đã chạy and Escape means Đã hủy. Other keys leave the status unchanged.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Khay bàn phím</b> · Thiết kế màn hình</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên chạy lệnh bằng bàn phím. Khay hiện chỉ phản hồi chuột nên người dùng không hủy được lệnh.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ ô có nhãn Lệnh và nút Chạy. Ban đầu báo Chờ trong đoạn trạng thái.</li><li>Trong ô, Enter nghĩa là Đã chạy và Escape nghĩa là Đã hủy. Phím khác giữ trạng thái.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Nhấn Escape trong Lệnh. → <b>Đã hủy</b></p>\n<h4>Lưu ý</h4>\n<p>Dùng keydown trên ô nhập. Giữ nút chạy riêng hoạt động.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ ô có nhãn Lệnh và nút Chạy. Ban đầu báo Chờ trong đoạn trạng thái.</li>\n  <li>Trong ô, Enter nghĩa là Đã chạy và Escape nghĩa là Đã hủy. Phím khác giữ trạng thái.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Press Escape in Lệnh.|||Nhấn Escape trong Lệnh.",
+      "outputSpec": "Đã hủy",
+      "constraints": "Use keydown on the input. Keep the separate run button available.|||Dùng keydown trên ô nhập. Giữ nút chạy riêng hoạt động.",
+      "examplesJson": [
+        {
+          "input": "Press Escape in Lệnh.|||Nhấn Escape trong Lệnh.",
+          "output": "Đã hủy",
+          "explanation": "Decide which transitions are allowed. Each named key replaces the message with its own action, while ordinary typing leaves it intact.|||Quyết định chuyển đổi nào được phép. Mỗi phím đã nêu thay thông báo bằng hành động riêng, còn gõ thường giữ nguyên."
+        }
+      ],
+      "hintsJson": [
+        "Identify the two entry points. The existing button already reports a run, and the keyboard path needs to reach that same state.|||Xác định hai lối thao tác. Nút có sẵn đã báo chạy, còn đường bàn phím cần đưa tới cùng trạng thái.",
+        "Inspect the key property of the event. It distinguishes the named Enter and Escape keys from letters typed into the command field.|||Xem thuộc tính key của sự kiện. Nó phân biệt hai phím Enter và Escape với chữ gõ vào ô lệnh."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function App() {\n  const [action, setAction] = useState('Chờ');\n  return <main>\n    <input aria-label=\"Lệnh\" onKeyDown={e => {\n      return;\n    }} />\n    <button onClick={() => setAction('Đã chạy')}>Chạy</button>\n    <p role=\"status\">{action}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function App() {\n  const [action, setAction] = useState('Chờ');\n  return <main>\n    <input aria-label=\"Lệnh\" onKeyDown={e => {\n      if (e.key === 'Escape') setAction('Đã hủy');\n      if (e.key === 'Enter') setAction('Đã chạy');\n    }} />\n    <button onClick={() => setAction('Đã chạy')}>Chạy</button>\n    <p role=\"status\">{action}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Identify the two entry points. The existing button already reports a run, and the keyboard path needs to reach that same state.</li><li>Inspect the key property of the event. It distinguishes the named Enter and Escape keys from letters typed into the command field.</li><li>Decide which transitions are allowed. Each named key replaces the message with its own action, while ordinary typing leaves it intact.</li><li>Read the result in the status region. A screen reader can announce the updated message while the technician keeps typing in the field. The field keeps its focus.</li><li>Check the result against the example. Press Escape in Lệnh. The expected result is Đã hủy.</li></ol><pre><code>if (e.key === 'Escape') setAction('Đã hủy');\n      if (e.key === 'Enter') setAction('Đã chạy');</code></pre><p>Running every key triggers commands during typing. The hidden letter check expects Chờ and the Escape check expects cancellation.</p><p>Use a form submit handler for ordinary Enter submission. This command tray also needs a separate Escape action on the input.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Xác định hai lối thao tác. Nút có sẵn đã báo chạy, còn đường bàn phím cần đưa tới cùng trạng thái.</li><li>Xem thuộc tính key của sự kiện. Nó phân biệt hai phím Enter và Escape với chữ gõ vào ô lệnh.</li><li>Quyết định chuyển đổi nào được phép. Mỗi phím đã nêu thay thông báo bằng hành động riêng, còn gõ thường giữ nguyên.</li><li>Đọc kết quả trong vùng trạng thái. Trình đọc màn hình có thể báo chữ mới khi kỹ thuật viên vẫn gõ trong ô.</li><li>Đối chiếu kết quả với ví dụ. Nhấn Escape trong Lệnh. Kết quả cần thấy là Đã hủy.</li></ol><pre><code>if (e.key === 'Escape') setAction('Đã hủy');\n      if (e.key === 'Enter') setAction('Đã chạy');</code></pre><p>Chạy với mọi phím kích hoạt lệnh ngay khi gõ. Kiểm ẩn phím chữ đòi Chờ và kiểm Escape đòi hủy.</p><p>Dùng hàm gửi form cho Enter thông thường. Khay lệnh này còn cần thao tác Escape riêng trên ô nhập.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "co-nhan",
+            "selector": "input",
+            "truoc": [],
+            "moTa": {
+              "en": "Label input",
+              "vi": "Nhãn input"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Đã chạy",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text [role=\"status\"] Đã chạy",
+              "vi": "Bấm button → Chữ [role=\"status\"] Đã chạy"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã hủy",
+            "truoc": [
+              {
+                "hanhDong": "phim",
+                "selector": "input",
+                "phim": "Escape"
+              }
+            ],
+            "moTa": {
+              "en": "Press Escape input → Text p Đã hủy",
+              "vi": "Nhấn Escape input → Chữ p Đã hủy"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã chạy",
+            "truoc": [
+              {
+                "hanhDong": "phim",
+                "selector": "input",
+                "phim": "Enter"
+              }
+            ],
+            "moTa": {
+              "en": "Press Enter input → Text p Đã chạy",
+              "vi": "Nhấn Enter input → Chữ p Đã chạy"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chờ",
+            "truoc": [
+              {
+                "hanhDong": "phim",
+                "selector": "input",
+                "phim": "a"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Press a input → Text p Chờ",
+              "vi": "Nhấn a input → Chữ p Chờ"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running every key triggers commands during typing. The hidden letter check expects Chờ and the Escape check expects cancellation.|||Chạy với mọi phím kích hoạt lệnh ngay khi gõ. Kiểm ẩn phím chữ đòi Chờ và kiểm Escape đòi hủy."
+        },
+        {
+          "loi": "Read the result in the status region. A screen reader can announce the updated message while the technician keeps typing in the field. The field keeps its focus.|||Đọc kết quả trong vùng trạng thái. Trình đọc màn hình có thể báo chữ mới khi kỹ thuật viên vẫn gõ trong ô."
+        }
+      ]
+    },
+    {
+      "title": "A pin inside a card",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Interview",
+        "interview"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "interview",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A pin inside a card</b> · Interview</p><h4>Situation</h4>\n<p>An interviewer asks for a pin action on a notice. The second requirement adds a clickable card and users now open notices by accident.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>First toggle Ghim and its aria-pressed value on each click.</li><li>Then allow clicking the article or Đọc to toggle the open state once. Pinning must preserve that state.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Ghim from the closed card. → <b>Đã đóng, aria-pressed true</b></p>\n<h4>Notes</h4>\n<p>Keep the article handler. Use a native button for each action and let Đọc bubble to the article.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>First toggle Ghim and its aria-pressed value on each click.</li>\n  <li>Then allow clicking the article or Đọc to toggle the open state once. Pinning must preserve that state.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Ghim trong thẻ</b> · Phỏng vấn</p><h4>Tình huống</h4>\n<p>Người phỏng vấn yêu cầu thao tác ghim thông báo. Yêu cầu thứ hai thêm thẻ bấm được khiến người dùng mở nhầm thông báo.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Bước một đảo Ghim và giá trị aria-pressed mỗi lần bấm.</li><li>Bước hai cho bấm article hoặc Đọc để đảo trạng thái mở đúng một lần. Ghim phải giữ trạng thái đó.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm Ghim khi thẻ đóng. → <b>Đã đóng, aria-pressed true</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ hàm xử lý của article. Dùng nút gốc cho từng thao tác và để Đọc nổi lên article.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Bước một đảo Ghim và giá trị aria-pressed mỗi lần bấm.</li>\n  <li>Bước hai cho bấm article hoặc Đọc để đảo trạng thái mở đúng một lần. Ghim phải giữ trạng thái đó.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click Ghim from the closed card.|||Bấm Ghim khi thẻ đóng.",
+      "outputSpec": "Đã đóng, aria-pressed true",
+      "constraints": "Keep the article handler. Use a native button for each action and let Đọc bubble to the article.|||Giữ hàm xử lý của article. Dùng nút gốc cho từng thao tác và để Đọc nổi lên article.",
+      "examplesJson": [
+        {
+          "input": "Click Ghim from the closed card.|||Bấm Ghim khi thẻ đóng.",
+          "output": "Đã đóng, aria-pressed true",
+          "explanation": "Stop this event at the pin button. Its own handler still flips pinned and React exposes the result through aria-pressed.|||Chặn sự kiện tại nút ghim. Hàm riêng vẫn đảo pinned và React công bố kết quả qua aria-pressed."
+        }
+      ],
+      "hintsJson": [
+        "Separate the open and pinned values. A user can pin a closed notice or unpin an open notice without changing its visibility.|||Tách giá trị mở và ghim. Người dùng có thể ghim thông báo đóng hoặc bỏ ghim thông báo mở mà vẫn giữ trạng thái hiển thị.",
+        "Trace a click from Ghim to article. Without a boundary the parent sees it as a request to open the notice.|||Lần cú bấm từ Ghim tới article. Thiếu điểm chặn, cha hiểu đó là yêu cầu mở thông báo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  const [pinned, setPinned] = useState(false);\n  return <article onClick={() => setOpen(!open)}>\n    <button type=\"button\">Đọc</button>\n    <button aria-pressed={pinned} onClick={e => {\n      setPinned(true);\n    }}>Ghim</button>\n    <p>{open ? 'Đang mở' : 'Đã đóng'}</p>\n  </article>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  const [pinned, setPinned] = useState(false);\n  return <article onClick={() => setOpen(!open)}>\n    <button type=\"button\">Đọc</button>\n    <button aria-pressed={pinned} onClick={e => {\n      e.stopPropagation();\n      setPinned(!pinned);\n    }}>Ghim</button>\n    <p>{open ? 'Đang mở' : 'Đã đóng'}</p>\n  </article>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Separate the open and pinned values. A user can pin a closed notice or unpin an open notice without changing its visibility.</li><li>Trace a click from Ghim to article. Without a boundary the parent sees it as a request to open the notice.</li><li>Stop this event at the pin button. Its own handler still flips pinned and React exposes the result through aria-pressed.</li><li>The reading action should reach the article only once. Let the button use the parent handler through bubbling, avoiding a second update.</li><li>Check the result against the example. Click Ghim from the closed card. The expected result is Đã đóng, aria-pressed true.</li></ol><pre><code>e.stopPropagation();\n      setPinned(!pinned);</code></pre><p>Preventing default leaves the parent handler active. The hidden check opens the card then pins it and expects the card to remain open.</p><p>Use sibling buttons without a clickable article when the design permits it. That removes the need for a propagation boundary.</p><h4>Sample answer</h4><p>I would model pinning and opening as two independent decisions. The first version only needs a button with a pressed state. Once the card itself responds to clicks, I would trace the event from the pin button to the card. I want the pin handler to run, then stop that particular click before the parent sees it. The read button can let the event bubble to the card. I would test pinning both a closed and an open notice, then check that a second pin click restores the original pressed state. I would also use the keyboard to confirm that both actions have accessible controls.</p><ol><li>Why stop bubbling? The parent would toggle visibility.</li><li>Why aria-pressed? It exposes the toggle state.</li><li>What if the card disappears? Keep both native buttons working independently.</li></ol>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tách giá trị mở và ghim. Người dùng có thể ghim thông báo đóng hoặc bỏ ghim thông báo mở mà vẫn giữ trạng thái hiển thị.</li><li>Lần cú bấm từ Ghim tới article. Thiếu điểm chặn, cha hiểu đó là yêu cầu mở thông báo.</li><li>Chặn sự kiện tại nút ghim. Hàm riêng vẫn đảo pinned và React công bố kết quả qua aria-pressed.</li><li>Thao tác đọc chỉ nên tới article một lần. Để nút dùng hàm của cha qua nổi bọt, tránh cập nhật lần hai.</li><li>Đối chiếu kết quả với ví dụ. Bấm Ghim khi thẻ đóng. Kết quả cần thấy là Đã đóng, aria-pressed true.</li></ol><pre><code>e.stopPropagation();\n      setPinned(!pinned);</code></pre><p>Chặn mặc định vẫn để hàm cha chạy. Kiểm ẩn mở thẻ rồi ghim và đòi thẻ vẫn mở.</p><p>Dùng hai nút ngang hàng không có article bấm được khi thiết kế cho phép. Khi ấy không cần điểm chặn lan truyền.</p><h4>Trả lời mẫu</h4><p>Em xem ghim và mở là hai quyết định độc lập. Bản đầu chỉ cần nút có trạng thái đã nhấn. Khi cả thẻ phản hồi cú bấm, em sẽ lần đường đi của sự kiện từ nút ghim lên thẻ. Em muốn hàm ghim chạy rồi chặn chính cú bấm đó trước khi cha nhận được. Nút đọc có thể để sự kiện nổi lên thẻ. Em sẽ thử ghim cả thông báo đang đóng và đang mở, rồi kiểm lần bấm ghim thứ hai có khôi phục trạng thái ban đầu không. Em cũng dùng bàn phím để xác nhận cả hai thao tác đều có nút dễ truy cập.</p><ol><li>Vì sao chặn nổi bọt? Cha sẽ đảo trạng thái mở.</li><li>Vì sao aria-pressed? Nó báo trạng thái bật tắt.</li><li>Nếu bỏ thẻ? Cho hai nút gốc hoạt động độc lập.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "thuoc-tinh",
+            "selector": "button:nth-child(2)",
+            "thuocTinh": "aria-pressed",
+            "giaTri": "true",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Attribute button:nth-child(2) aria-pressed true",
+              "vi": "Bấm button #2 → Thuộc tính button:nth-child(2) aria-pressed true"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang mở",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Đang mở",
+              "vi": "Bấm button → Chữ p Đang mở"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang mở",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "article"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click article → Text p Đang mở",
+              "vi": "Bấm article → Chữ p Đang mở"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đang mở",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button #2 → Text p Đang mở",
+              "vi": "Bấm button → Bấm button #2 → Chữ p Đang mở"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh",
+            "selector": "button:nth-child(2)",
+            "thuocTinh": "aria-pressed",
+            "giaTri": "false",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #2 → Attribute button:nth-child(2) aria-pressed false",
+              "vi": "Bấm button #2 → Bấm button #2 → Thuộc tính button:nth-child(2) aria-pressed false"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Preventing default leaves the parent handler active. The hidden check opens the card then pins it and expects the card to remain open.|||Chặn mặc định vẫn để hàm cha chạy. Kiểm ẩn mở thẻ rồi ghim và đòi thẻ vẫn mở."
+        },
+        {
+          "loi": "The reading action should reach the article only once. Let the button use the parent handler through bubbling, avoiding a second update.|||Thao tác đọc chỉ nên tới article một lần. Để nút dùng hàm của cha qua nổi bọt, tránh cập nhật lần hai."
+        }
+      ]
+    }
+  ]
+}

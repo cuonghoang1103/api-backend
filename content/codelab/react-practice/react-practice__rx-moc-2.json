@@ -1,0 +1,213 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-moc-2",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-moc-2"
+  },
+  "exercises": [
+    {
+      "title": "The live repair desk",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Mini project",
+        "project"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "project",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The live repair desk</b> · Mini project</p><h4>Situation</h4>\n<p>A technician needs to mark individual tickets complete. Two fans share a name, and the waiting list must hide only the completed ticket. The supervisor still needs a total across all shifts.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Toggle completion by id. Each Xong button has the accessible name Xong plus the id and exposes its pressed state.</li><li>Filter by the exact device substring and combine it with the Chờ sửa toggle. Show Không có phiếu in status when empty.</li><li>Keep the global Hoàn tất count across all filters. Keep the original ticket order.</li></ol>\n<h4>Example action and result</h4>\n<p>Mark A1, type Quạt and enable Chờ sửa. → <b>Hoàn tất 1/3, A3 · Quạt</b></p>\n<h4>Notes</h4>\n<p>Keep the existing data, separate Job component and immutable updates. Do not store filtered rows.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Toggle completion by id. Each Xong button has the accessible name Xong plus the id and exposes its pressed state.</li>\n  <li>Filter by the exact device substring and combine it with the Chờ sửa toggle. Show Không có phiếu in status when empty.</li>\n  <li>Keep the global Hoàn tất count across all filters. Keep the original ticket order.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Quầy sửa chữa tương tác</b> · Dự án nhỏ</p><h4>Tình huống</h4>\n<p>Kỹ thuật viên cần đánh dấu xong từng phiếu. Hai quạt cùng tên và danh sách chờ chỉ được ẩn phiếu đã xong. Giám sát vẫn cần tổng của mọi ca.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Đảo hoàn tất theo id. Mỗi nút Xong có tên trợ năng Xong kèm id và báo trạng thái nhấn.</li><li>Lọc theo chuỗi con chính xác của thiết bị và kết hợp nút Chờ sửa. Hiện Không có phiếu trong status khi trống.</li><li>Giữ số Hoàn tất toàn cục qua mọi bộ lọc. Giữ thứ tự phiếu gốc.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đánh dấu A1, gõ Quạt và bật Chờ sửa. → <b>Hoàn tất 1/3, A3 · Quạt</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ dữ liệu, component Job riêng và cập nhật bất biến. Không lưu dòng đã lọc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đảo hoàn tất theo id. Mỗi nút Xong có tên trợ năng Xong kèm id và báo trạng thái nhấn.</li>\n  <li>Lọc theo chuỗi con chính xác của thiết bị và kết hợp nút Chờ sửa. Hiện Không có phiếu trong status khi trống.</li>\n  <li>Giữ số Hoàn tất toàn cục qua mọi bộ lọc. Giữ thứ tự phiếu gốc.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Mark A1, type Quạt and enable Chờ sửa.|||Đánh dấu A1, gõ Quạt và bật Chờ sửa.",
+      "outputSpec": "Hoàn tất 1/3, A3 · Quạt",
+      "constraints": "Keep the existing data, separate Job component and immutable updates. Do not store filtered rows.|||Giữ dữ liệu, component Job riêng và cập nhật bất biến. Không lưu dòng đã lọc.",
+      "examplesJson": [
+        {
+          "input": "Mark A1, type Quạt and enable Chờ sửa.|||Đánh dấu A1, gõ Quạt và bật Chờ sửa.",
+          "output": "Hoàn tất 1/3, A3 · Quạt",
+          "explanation": "For a new completion append the identifier to a fresh array. For an existing completion remove only that identifier with filter.|||Khi hoàn tất mới, thêm định danh vào mảng mới. Khi đã hoàn tất, dùng filter bỏ đúng định danh đó."
+        }
+      ],
+      "hintsJson": [
+        "List the independent choices first. The search text, waiting toggle and completed identifiers each represent an action that the user can reverse.|||Liệt kê lựa chọn độc lập trước. Chữ tìm, nút chờ và định danh hoàn tất đều biểu diễn thao tác người dùng có thể đảo lại.",
+        "Read the two fan records. Their devices match, so the completion handler must use a unique ticket id to distinguish them.|||Đọc hai bản ghi quạt. Thiết bị giống nhau nên hàm hoàn tất phải dùng id phiếu duy nhất để phân biệt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst jobs = [\n  {id:'A1',device:'Quạt',shift:'Sáng'},\n  {id:'A3',device:'Quạt',shift:'Sáng'},\n  {id:'B2',device:'Đèn bàn',shift:'Tối'}\n];\n\nfunction Job({job,done,onToggle}) {\n  return <li>\n    <h3>{job.id} · {job.device}</h3>\n    <button aria-label={'Xong '+job.id} aria-pressed={done} onClick={onToggle}>Xong</button>\n  </li>;\n}\n\nexport default function App() {\n  const [term,setTerm] = useState('');\n  const [waiting,setWaiting] = useState(false);\n  const [done,setDone] = useState([]);\n  const visible = jobs.filter(job =>\n    job.device.includes(term) && (!waiting || !done.includes(job.id))\n  );\n\n  function toggle(id) {\n    setDone([]);\n  }\n\n  return <main>\n    <h1>Quầy sửa chữa</h1>\n    <input aria-label=\"Thiết bị\" value={term} onChange={e => setTerm(e.target.value)} />\n    <button aria-pressed={waiting} onClick={() => setWaiting(!waiting)}>Chờ sửa</button>\n    <p>Hoàn tất {done.length}/3</p>\n    {visible.length === 0 && <p role=\"status\">Không có phiếu</p>}\n    <ol>{visible.map(job => <Job key={job.id} job={job}\n      done={done.includes(job.id)} onToggle={() => toggle(job.id)} />)}</ol>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport {useState} from 'react';\nconst jobs = [\n  {id:'A1',device:'Quạt',shift:'Sáng'},\n  {id:'A3',device:'Quạt',shift:'Sáng'},\n  {id:'B2',device:'Đèn bàn',shift:'Tối'}\n];\n\nfunction Job({job,done,onToggle}) {\n  return <li>\n    <h3>{job.id} · {job.device}</h3>\n    <button aria-label={'Xong '+job.id} aria-pressed={done} onClick={onToggle}>Xong</button>\n  </li>;\n}\n\nexport default function App() {\n  const [term,setTerm] = useState('');\n  const [waiting,setWaiting] = useState(false);\n  const [done,setDone] = useState([]);\n  const visible = jobs.filter(job =>\n    job.device.includes(term) && (!waiting || !done.includes(job.id))\n  );\n\n  function toggle(id) {\n    setDone(old => old.includes(id) ? old.filter(x => x !== id) : [...old,id]);\n  }\n\n  return <main>\n    <h1>Quầy sửa chữa</h1>\n    <input aria-label=\"Thiết bị\" value={term} onChange={e => setTerm(e.target.value)} />\n    <button aria-pressed={waiting} onClick={() => setWaiting(!waiting)}>Chờ sửa</button>\n    <p>Hoàn tất {done.length}/3</p>\n    {visible.length === 0 && <p role=\"status\">Không có phiếu</p>}\n    <ol>{visible.map(job => <Job key={job.id} job={job}\n      done={done.includes(job.id)} onToggle={() => toggle(job.id)} />)}</ol>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>List the independent choices first. The search text, waiting toggle and completed identifiers each represent an action that the user can reverse.</li><li>Read the two fan records. Their devices match, so the completion handler must use a unique ticket id to distinguish them.</li><li>For a new completion append the identifier to a fresh array. For an existing completion remove only that identifier with filter.</li><li>The visible predicate combines the two restrictions. The total uses all completed ids, so changing the query cannot reduce it.</li><li>Check the result against the example. Mark A1, type Quạt and enable Chờ sửa. The expected result is Hoàn tất 1/3, A3 · Quạt.</li></ol><pre><code>setDone(old =&gt; old.includes(id) ? old.filter(x =&gt; x !== id) : [...old,id]);</code></pre><p>Replacing the entire array with the last id drops A1 when A3 is marked. The hidden two ticket check expects two completions.</p><p>Use a record keyed by id if each repair needs a completion note or timestamp. An array is enough for three boolean choices.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Liệt kê lựa chọn độc lập trước. Chữ tìm, nút chờ và định danh hoàn tất đều biểu diễn thao tác người dùng có thể đảo lại.</li><li>Đọc hai bản ghi quạt. Thiết bị giống nhau nên hàm hoàn tất phải dùng id phiếu duy nhất để phân biệt.</li><li>Khi hoàn tất mới, thêm định danh vào mảng mới. Khi đã hoàn tất, dùng filter bỏ đúng định danh đó.</li><li>Điều kiện hiển thị kết hợp hai giới hạn. Tổng dùng mọi id đã xong nên đổi từ tìm không làm tổng giảm.</li><li>Đối chiếu kết quả với ví dụ. Đánh dấu A1, gõ Quạt và bật Chờ sửa. Kết quả cần thấy là Hoàn tất 1/3, A3 · Quạt.</li></ol><pre><code>setDone(old =&gt; old.includes(id) ? old.filter(x =&gt; x !== id) : [...old,id]);</code></pre><p>Thay cả mảng bằng id cuối làm mất A1 khi đánh dấu A3. Kiểm ẩn hai phiếu đòi hai lượt hoàn tất.</p><p>Dùng object theo id nếu mỗi sửa chữa cần ghi chú hoặc thời điểm hoàn tất. Mảng đủ cho ba lựa chọn đúng sai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "main > p",
+            "giaTri": "Hoàn tất 1/3",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Text main > p Hoàn tất 1/3",
+              "vi": "Bấm button #2 → Chữ main > p Hoàn tất 1/3"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "h3",
+            "mongDoi": [
+              "A3 · Quạt"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Quạt"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button #2 → Type Quạt input → Click button → Order h3 A3 · Quạt",
+              "vi": "Bấm button #2 → Gõ Quạt input → Bấm button → Thứ tự h3 A3 · Quạt"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "[role=\"status\"]",
+            "giaTri": "Không có phiếu",
+            "truoc": [
+              {
+                "hanhDong": "nhap",
+                "selector": "input",
+                "giaTri": "Xe"
+              }
+            ],
+            "moTa": {
+              "en": "Type Xe input → Text [role=\"status\"] Không có phiếu",
+              "vi": "Gõ Xe input → Chữ [role=\"status\"] Không có phiếu"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "main > p",
+            "giaTri": "Hoàn tất 2/3",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #3 → Text main > p Hoàn tất 2/3",
+              "vi": "Bấm button #2 → Bấm button #3 → Chữ main > p Hoàn tất 2/3"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh",
+            "selector": "button[aria-label=\"Xong A1\"]",
+            "thuocTinh": "aria-pressed",
+            "giaTri": "false",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #2 → Attribute button[aria-label=\"Xong A1\"] aria-pressed false",
+              "vi": "Bấm button #2 → Bấm button #2 → Thuộc tính button[aria-label=\"Xong A1\"] aria-pressed false"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "h3",
+            "mongDoi": [
+              "B2 · Đèn bàn"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 1
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button",
+                "thu": 2
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button #2 → Click button #3 → Click button → Order h3 B2 · Đèn bàn",
+              "vi": "Bấm button #2 → Bấm button #3 → Bấm button → Thứ tự h3 B2 · Đèn bàn"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Replacing the entire array with the last id drops A1 when A3 is marked. The hidden two ticket check expects two completions.|||Thay cả mảng bằng id cuối làm mất A1 khi đánh dấu A3. Kiểm ẩn hai phiếu đòi hai lượt hoàn tất."
+        },
+        {
+          "loi": "The visible predicate combines the two restrictions. The total uses all completed ids, so changing the query cannot reduce it.|||Điều kiện hiển thị kết hợp hai giới hạn. Tổng dùng mọi id đã xong nên đổi từ tìm không làm tổng giảm."
+        }
+      ]
+    }
+  ]
+}

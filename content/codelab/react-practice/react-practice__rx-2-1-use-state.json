@@ -1,0 +1,645 @@
+{
+  "trackSlug": "react-practice",
+  "moduleSlug": "rx-2-1-use-state",
+  "lesson": {
+    "course": "react",
+    "slug": "rx-2-1-use-state"
+  },
+  "exercises": [
+    {
+      "title": "A dimmed map",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Warm-up",
+        "props"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "props",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>A dimmed map</b> · Warm-up</p><h4>Situation</h4>\n<p>A night driver needs to dim a map and restore it later. The light switch currently does nothing.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>MapLight starts with Sáng. Each click on Đổi sáng must switch between Mờ and Sáng.</li><li>Use the existing boolean state and keep the label fixed.</li></ol>\n<h4>Example action and result</h4>\n<p>Click once. → <b>Mờ</b></p>\n<h4>Notes</h4>\n<p>Keep the sample calls. Edit only the named component and use the exact visible text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>MapLight starts with Sáng. Each click on Đổi sáng must switch between Mờ and Sáng.</li>\n  <li>Use the existing boolean state and keep the label fixed.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Bản đồ mờ</b> · Làm quen</p><h4>Tình huống</h4>\n<p>Tài xế ban đêm cần làm mờ bản đồ rồi khôi phục. Nút đổi sáng hiện không hoạt động.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>MapLight bắt đầu với Sáng. Mỗi lần bấm Đổi sáng phải chuyển qua lại giữa Mờ và Sáng.</li><li>Dùng state boolean sẵn có và giữ nhãn nút cố định.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm một lần. → <b>Mờ</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>MapLight bắt đầu với Sáng. Mỗi lần bấm Đổi sáng phải chuyển qua lại giữa Mờ và Sáng.</li>\n  <li>Dùng state boolean sẵn có và giữ nhãn nút cố định.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click once.|||Bấm một lần.",
+      "outputSpec": "Mờ",
+      "constraints": "Keep the sample calls. Edit only the named component and use the exact visible text.|||Giữ các lời gọi mẫu. Chỉ sửa component được nêu và dùng đúng chữ hiển thị.",
+      "examplesJson": [
+        {
+          "input": "Click once.|||Bấm một lần.",
+          "output": "Mờ",
+          "explanation": "At the first click the handler reads false and requests true. React renders again and the first branch now supplies Mờ.|||Lúc bấm đầu tiên, hàm xử lý đọc false và yêu cầu true. React vẽ lại và nhánh đầu cho ra Mờ."
+        }
+      ],
+      "hintsJson": [
+        "Locate the state pair. The first value describes the current screen, while the setter requests a new render with a different value.|||Tìm cặp state. Giá trị đầu mô tả màn hình hiện tại, còn hàm đặt yêu cầu vẽ lại với giá trị khác.",
+        "Follow the initial false value through the conditional expression. The second branch shows Sáng before the driver touches the button.|||Theo giá trị false ban đầu qua biểu thức điều kiện. Nhánh thứ hai hiện Sáng trước khi tài xế bấm nút."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function MapLight() {\n  const [dim, setDim] = useState(false);\n  return <section>\n    <button onClick={() => null}>Đổi sáng</button>\n    <p>{dim ? 'Mờ' : 'Sáng'}</p>\n  </section>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function MapLight() {\n  const [dim, setDim] = useState(false);\n  return <section>\n    <button onClick={() => setDim(!dim)}>Đổi sáng</button>\n    <p>{dim ? 'Mờ' : 'Sáng'}</p>\n  </section>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Locate the state pair. The first value describes the current screen, while the setter requests a new render with a different value.</li><li>Follow the initial false value through the conditional expression. The second branch shows Sáng before the driver touches the button.</li><li>At the first click the handler reads false and requests true. React renders again and the first branch now supplies Mờ.</li><li>The next click uses the handler from the new render. Its current value is true, so negation restores the initial brightness. The button label itself remains constant throughout both changes.</li><li>Check the result against the example. Click once. The expected result is Mờ.</li></ol><pre><code>setDim(!dim)</code></pre><p>Setting true every time passes the first click. The hidden second click expects Sáng and catches the switch that only works once.</p><p>Use a functional updater for several toggles in one handler. A single change per click can use this render’s value directly.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Tìm cặp state. Giá trị đầu mô tả màn hình hiện tại, còn hàm đặt yêu cầu vẽ lại với giá trị khác.</li><li>Theo giá trị false ban đầu qua biểu thức điều kiện. Nhánh thứ hai hiện Sáng trước khi tài xế bấm nút.</li><li>Lúc bấm đầu tiên, hàm xử lý đọc false và yêu cầu true. React vẽ lại và nhánh đầu cho ra Mờ.</li><li>Lần bấm sau dùng hàm từ lượt vẽ mới. Giá trị hiện tại là true nên phép phủ định khôi phục độ sáng ban đầu.</li><li>Đối chiếu kết quả với ví dụ. Bấm một lần. Kết quả cần thấy là Mờ.</li></ol><pre><code>setDim(!dim)</code></pre><p>Luôn đặt true qua được lần bấm đầu. Kiểm ẩn bấm lần hai đòi Sáng và bắt nút chỉ hoạt động một lần.</p><p>Dùng hàm cập nhật khi đảo nhiều lần trong một hàm xử lý. Một lần đổi mỗi cú bấm có thể đọc trực tiếp giá trị lần vẽ này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sáng",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Sáng",
+              "vi": "Chữ p Sáng"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Mờ",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Mờ",
+              "vi": "Bấm button → Chữ p Mờ"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Sáng",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p Sáng",
+              "vi": "Bấm button → Bấm button → Chữ p Sáng"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Setting true every time passes the first click. The hidden second click expects Sáng and catches the switch that only works once.|||Luôn đặt true qua được lần bấm đầu. Kiểm ẩn bấm lần hai đòi Sáng và bắt nút chỉ hoạt động một lần."
+        },
+        {
+          "loi": "The next click uses the handler from the new render. Its current value is true, so negation restores the initial brightness. The button label itself remains constant throughout both changes.|||Lần bấm sau dùng hàm từ lượt vẽ mới. Giá trị hiện tại là true nên phép phủ định khôi phục độ sáng ban đầu."
+        }
+      ]
+    },
+    {
+      "title": "A queued correction",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "React",
+        "Code review",
+        "review"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "review",
+        "reading"
+      ],
+      "problemHtml": "<p><b>A queued correction</b> · Code review</p><h4>Situation</h4>\n<p>A reviewer checks a batch adjustment for spare parts. The displayed quantity surprises the operator after one click.</p>\n<h4>Existing code</h4>\n<p><code>src/answer.js</code> Your selection.</p>\n<p><code>src/App.jsx</code> Preview of the selected option.</p>\n<pre><code>\nconst [stock, setStock] = useState(8);\nfunction adjust() {\n  setStock(n =&gt; n - 3);\n  setStock(stock + 1);\n  setStock(n =&gt; n * 2);\n}</code></pre><p>What is the stock after the three updates commit?</p><ul><li><b>a</b> 12 because all three operations build on each other</li><li><b>b</b> 18</li><li><b>c</b> 16 because the last updater sees eight</li><li><b>d</b> 9 because replacement cancels all updates</li></ul>\n<h4>What to do</h4>\n<ol><li>What is the stock after the three updates commit?</li><li>Enter one lowercase letter from a to d in answer.js.</li></ol>\n<h4>Example action and result</h4>\n<p>Read stock before the click. → <b>8</b></p>\n<h4>Notes</h4>\n<p>Read the snippet in the prompt. Keep the preview intact.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>What is the stock after the three updates commit?</li>\n  <li>Enter one lowercase letter from a to d in answer.js.</li>\n  <li>Submit the selected letter in the editor.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Lệnh sửa trong hàng đợi</b> · Góp ý mã</p><h4>Tình huống</h4>\n<p>Người duyệt kiểm lệnh chỉnh hàng loạt linh kiện. Số lượng sau một lần bấm khiến nhân viên bất ngờ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/answer.js</code> Lựa chọn của bạn.</p>\n<p><code>src/App.jsx</code> Xem trước phương án đã chọn.</p>\n<pre><code>\nconst [stock, setStock] = useState(8);\nfunction adjust() {\n  setStock(n =&gt; n - 3);\n  setStock(stock + 1);\n  setStock(n =&gt; n * 2);\n}</code></pre><p>Tồn kho là bao nhiêu sau khi ba cập nhật được áp dụng?</p><ul><li><b>a</b> 12 vì cả ba phép nối tiếp nhau</li><li><b>b</b> 18</li><li><b>c</b> 16 vì hàm cuối thấy tám</li><li><b>d</b> 9 vì lệnh thay thế hủy mọi cập nhật</li></ul>\n<h4>Việc cần làm</h4>\n<ol><li>Tồn kho là bao nhiêu sau khi ba cập nhật được áp dụng?</li><li>Điền một chữ thường từ a đến d trong answer.js.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Đọc stock trước khi bấm. → <b>8</b></p>\n<h4>Lưu ý</h4>\n<p>Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Tồn kho là bao nhiêu sau khi ba cập nhật được áp dụng?</li>\n  <li>Điền một chữ thường từ a đến d trong answer.js.</li>\n  <li>Nộp chữ cái đã chọn trong trình soạn thảo.</li>\n</ul>",
+      "inputSpec": "Read stock before the click.|||Đọc stock trước khi bấm.",
+      "outputSpec": "8",
+      "constraints": "Read the snippet in the prompt. Keep the preview intact.|||Đọc đoạn mã trong đề. Giữ nguyên phần xem trước.",
+      "examplesJson": [
+        {
+          "input": "Read stock before the click.|||Đọc stock trước khi bấm.",
+          "output": "8",
+          "explanation": "The second instruction already contains the number nine, computed from the snapshot. It replaces the pending five with that number. The old result is now discarded entirely.|||Lệnh thứ hai đã chứa số chín tính từ ảnh chụp. Nó thay số năm đang chờ bằng số đó."
+        }
+      ],
+      "hintsJson": [
+        "Fix the snapshot for this handler at eight. The variable stock keeps that number throughout the synchronous function call.|||Cố định ảnh chụp của hàm ở tám. Biến stock giữ số đó trong suốt lần gọi hàm đồng bộ.",
+        "Write out the queued instructions in order. The first subtracts three from the pending value, so the intermediate result becomes five.|||Ghi các lệnh chờ theo thứ tự. Lệnh đầu trừ ba khỏi giá trị đang chờ nên kết quả trung gian thành năm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = '';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"12 vì cả ba phép nối tiếp nhau\",\n  \"b\": \"18\",\n  \"c\": \"16 vì hàm cuối thấy tám\",\n  \"d\": \"9 vì lệnh thay thế hủy mọi cập nhật\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/answer.js",
+          "language": "javascript",
+          "code": "export const answer = 'b';\n"
+        },
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { answer } from './answer';\n\nconst choices = {\n  \"a\": \"12 vì cả ba phép nối tiếp nhau\",\n  \"b\": \"18\",\n  \"c\": \"16 vì hàm cuối thấy tám\",\n  \"d\": \"9 vì lệnh thay thế hủy mọi cập nhật\"\n}\n\nexport default function App() {\n  const [show, setShow] = React.useState(false);\n  return <main>\n    <p>Chọn {answer || '?'}</p>\n    <button onClick={() => setShow(true)}>Xem lựa chọn</button>\n    {show && <output>{choices[answer]}</output>}\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Fix the snapshot for this handler at eight. The variable stock keeps that number throughout the synchronous function call.</li><li>Write out the queued instructions in order. The first subtracts three from the pending value, so the intermediate result becomes five.</li><li>The second instruction already contains the number nine, computed from the snapshot. It replaces the pending five with that number. The old result is now discarded entirely.</li><li>The last instruction receives the replacement value. Multiplying nine by two gives eighteen for the next render of the inventory panel.</li><li>Check the result against the example. Read stock before the click. The expected result is 8.</li></ol><pre><code>\nconst [stock, setStock] = useState(8);\nfunction adjust() {\n  setStock(n =&gt; n - 3);\n  setStock(stock + 1);\n  setStock(n =&gt; n * 2);\n}</code></pre><p>Choosing twelve treats stock + 1 as an updater. The hidden preview catches that error because it expects the final quantity after replacement.</p><p>Use three updater functions when each operation must depend on the previous result. That would give twelve under the alternate business rule.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Cố định ảnh chụp của hàm ở tám. Biến stock giữ số đó trong suốt lần gọi hàm đồng bộ.</li><li>Ghi các lệnh chờ theo thứ tự. Lệnh đầu trừ ba khỏi giá trị đang chờ nên kết quả trung gian thành năm.</li><li>Lệnh thứ hai đã chứa số chín tính từ ảnh chụp. Nó thay số năm đang chờ bằng số đó.</li><li>Lệnh cuối nhận giá trị thay thế. Nhân chín với hai cho mười tám ở lần vẽ bảng kho tiếp theo.</li><li>Đối chiếu kết quả với ví dụ. Đọc stock trước khi bấm. Kết quả cần thấy là 8.</li></ol><pre><code>\nconst [stock, setStock] = useState(8);\nfunction adjust() {\n  setStock(n =&gt; n - 3);\n  setStock(stock + 1);\n  setStock(n =&gt; n * 2);\n}</code></pre><p>Chọn mười hai là coi stock + 1 như hàm cập nhật. Kiểm ẩn bắt lỗi vì đòi số lượng cuối sau khi thay thế.</p><p>Dùng ba hàm cập nhật khi mỗi phép phụ thuộc kết quả trước. Quy tắc nghiệp vụ khác đó sẽ cho mười hai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Chọn b",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Chọn b",
+              "vi": "Chữ p Chọn b"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "button",
+            "giaTri": "Xem lựa chọn",
+            "truoc": [],
+            "moTa": {
+              "en": "Text button Xem lựa chọn",
+              "vi": "Chữ button Xem lựa chọn"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "output",
+            "giaTri": "18",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Text output 18",
+              "vi": "Bấm button → Chữ output 18"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Choosing twelve treats stock + 1 as an updater. The hidden preview catches that error because it expects the final quantity after replacement.|||Chọn mười hai là coi stock + 1 như hàm cập nhật. Kiểm ẩn bắt lỗi vì đòi số lượng cuối sau khi thay thế."
+        },
+        {
+          "loi": "The last instruction receives the replacement value. Multiplying nine by two gives eighteen for the next render of the inventory panel.|||Lệnh cuối nhận giá trị thay thế. Nhân chín với hai cho mười tám ở lần vẽ bảng kho tiếp theo."
+        }
+      ]
+    },
+    {
+      "title": "The overnight transfer",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Bug report",
+        "debugging"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "debugging",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The overnight transfer</b> · Bug report</p><h4>Situation</h4>\n<p>The warehouse clerk says “One transfer moves two crates but only one leaves the count.” The debug console records “left=6” before each deduction. The first screen reads Còn 5, Đã chuyển 2. The two totals now exceed the starting stock.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Fix only the two stock updates. The log still shows the snapshot. Each click moves exactly two crates and keeps the combined total at six.</li><li>Disable Chuyển when fewer than two remain. Keep the handover text and both counters.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Chuyển once. → <b>Còn 4, Đã chuyển 2</b></p>\n<h4>Notes</h4>\n<p>Keep the two separate deductions for audit. Use functional updates and preserve the existing guard.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fix only the two stock updates. The log still shows the snapshot. Each click moves exactly two crates and keeps the combined total at six.</li>\n  <li>Disable Chuyển when fewer than two remain. Keep the handover text and both counters.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Chuyển ca qua đêm</b> · Báo lỗi</p><h4>Tình huống</h4>\n<p>Thủ kho báo “Một lượt chuyển hai thùng nhưng số còn chỉ giảm một.” Nhật ký gỡ lỗi ghi “left=6” trước mỗi phép trừ. Màn hình sau cú đầu ghi Còn 5, Đã chuyển 2. Hai số cộng lại vượt tồn đầu ca.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Chỉ sửa hai lệnh cập nhật tồn. Nhật ký vẫn hiện ảnh chụp. Mỗi lần bấm chuyển đúng hai thùng và giữ tổng bằng sáu.</li><li>Khóa Chuyển khi còn dưới hai thùng. Giữ hướng dẫn và hai số đếm.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm Chuyển một lần. → <b>Còn 4, Đã chuyển 2</b></p>\n<h4>Lưu ý</h4>\n<p>Giữ hai lần trừ riêng để đối soát. Dùng hàm cập nhật và giữ điều kiện chặn cũ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Chỉ sửa hai lệnh cập nhật tồn. Nhật ký vẫn hiện ảnh chụp. Mỗi lần bấm chuyển đúng hai thùng và giữ tổng bằng sáu.</li>\n  <li>Khóa Chuyển khi còn dưới hai thùng. Giữ hướng dẫn và hai số đếm.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click Chuyển once.|||Bấm Chuyển một lần.",
+      "outputSpec": "Còn 4, Đã chuyển 2",
+      "constraints": "Keep the two separate deductions for audit. Use functional updates and preserve the existing guard.|||Giữ hai lần trừ riêng để đối soát. Dùng hàm cập nhật và giữ điều kiện chặn cũ.",
+      "examplesJson": [
+        {
+          "input": "Click Chuyển once.|||Bấm Chuyển một lần.",
+          "output": "Còn 4, Đã chuyển 2",
+          "explanation": "Let each queued function take its own pending number. The first receives six and returns five, then the second receives five and returns four.|||Để mỗi hàm chờ nhận số đang chờ riêng. Hàm đầu nhận sáu trả năm, hàm sau nhận năm trả bốn."
+        }
+      ],
+      "hintsJson": [
+        "Check the invariant first. The two displayed quantities represent the same six crates split between two places, so their sum must stay fixed.|||Kiểm điều kiện bất biến trước. Hai số biểu diễn cùng sáu thùng ở hai nơi nên tổng phải cố định.",
+        "The faulty handler reads left as six twice. Both calls enqueue the replacement five, so React finishes with only one deduction.|||Hàm lỗi đọc left bằng sáu hai lần. Hai lệnh đều xếp giá trị thay thế năm nên cuối cùng chỉ trừ một."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Đóng ca</h1>\n      <p>Kiểm hàng còn lại</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Chuyển hai thùng mỗi lượt</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Chuyển thùng\">\n      <h2>Chuyển thùng</h2>\n      {children}\n    </section>\n  );\n}\n\n\nfunction Quantity({ title, value }) {\n  return (\n    <p>\n      {title} {value}\n    </p>\n  );\n}\n\nfunction Workspace() {\n  const [left, setLeft] = useState(6);\n  const [moved, setMoved] = useState(0);\n\n  function transfer() {\n    if (left < 2) return;\n    console.log('left='+left);\n    setLeft(left - 1);\n    console.log('left='+left);\n    setLeft(left - 1);\n    setMoved(moved + 2);\n\n  }\n\n  return (\n    <>\n      <Quantity title=\"Còn\" value={left} />\n      <Quantity title=\"Đã chuyển\" value={moved} />\n      <button disabled={left < 2} onClick={transfer}>\n        Chuyển\n      </button>\n    </>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Số liệu trong ca</p>\n    </footer>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nfunction Title() {\n  return (\n    <header>\n      <h1>Đóng ca</h1>\n      <p>Kiểm hàng còn lại</p>\n    </header>\n  );\n}\n\nfunction Help() {\n  return (\n    <aside aria-label=\"Hướng dẫn\">\n      <h2>Hướng dẫn</h2>\n      <p>Chuyển hai thùng mỗi lượt</p>\n    </aside>\n  );\n}\n\nfunction Panel({ children }) {\n  return (\n    <section aria-label=\"Chuyển thùng\">\n      <h2>Chuyển thùng</h2>\n      {children}\n    </section>\n  );\n}\n\n\nfunction Quantity({ title, value }) {\n  return (\n    <p>\n      {title} {value}\n    </p>\n  );\n}\n\nfunction Workspace() {\n  const [left, setLeft] = useState(6);\n  const [moved, setMoved] = useState(0);\n\n  function transfer() {\n    if (left < 2) return;\n    console.log('left='+left);\n    setLeft(n => n - 1);\n    console.log('left='+left);\n    setLeft(n => n - 1);\n    setMoved(moved + 2);\n\n  }\n\n  return (\n    <>\n      <Quantity title=\"Còn\" value={left} />\n      <Quantity title=\"Đã chuyển\" value={moved} />\n      <button disabled={left < 2} onClick={transfer}>\n        Chuyển\n      </button>\n    </>\n  );\n}\n\nfunction Footer() {\n  return (\n    <footer>\n      <p>Số liệu trong ca</p>\n    </footer>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Title />\n      <Panel>\n        <Workspace />\n      </Panel>\n      <Help />\n      <Footer />\n    </main>\n  );\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Check the invariant first. The two displayed quantities represent the same six crates split between two places, so their sum must stay fixed.</li><li>The faulty handler reads left as six twice. Both calls enqueue the replacement five, so React finishes with only one deduction.</li><li>Let each queued function take its own pending number. The first receives six and returns five, then the second receives five and returns four.</li><li>The moved counter advances once by two. On the third click the stock reaches zero and the button becomes disabled.</li><li>Check the result against the example. Click Chuyển once. The expected result is Còn 4, Đã chuyển 2.</li></ol><pre><code>setLeft(n =&gt; n - 1);</code></pre><p>Subtracting two in each updater removes four crates at once. The first transfer check fails and the hidden third transfer cannot finish correctly.</p><p>With a single business operation, one subtraction of two is simpler. The audit requirement here keeps the deductions separate.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Kiểm điều kiện bất biến trước. Hai số biểu diễn cùng sáu thùng ở hai nơi nên tổng phải cố định.</li><li>Hàm lỗi đọc left bằng sáu hai lần. Hai lệnh đều xếp giá trị thay thế năm nên cuối cùng chỉ trừ một.</li><li>Để mỗi hàm chờ nhận số đang chờ riêng. Hàm đầu nhận sáu trả năm, hàm sau nhận năm trả bốn.</li><li>Bộ đếm đã chuyển tăng hai một lần. Cú bấm thứ ba đưa tồn về không và nút bị khóa.</li><li>Đối chiếu kết quả với ví dụ. Bấm Chuyển một lần. Kết quả cần thấy là Còn 4, Đã chuyển 2.</li></ol><pre><code>setLeft(n =&gt; n - 1);</code></pre><p>Trừ hai ở mỗi hàm lấy đi bốn thùng một lượt. Kiểm lượt đầu trượt và lượt thứ ba ẩn không thể kết thúc đúng.</p><p>Nếu chỉ có một thao tác nghiệp vụ, trừ hai một lần gọn hơn. Yêu cầu đối soát ở đây giữ hai lần trừ riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "danh-sach-text",
+            "selector": "section p",
+            "mongDoi": [
+              "Còn 6",
+              "Đã chuyển 0"
+            ],
+            "truoc": [],
+            "moTa": {
+              "en": "Order section p Còn 6 / Đã chuyển 0",
+              "vi": "Thứ tự section p Còn 6 / Đã chuyển 0"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "section p",
+            "mongDoi": [
+              "Còn 4",
+              "Đã chuyển 2"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Order section p Còn 4 / Đã chuyển 2",
+              "vi": "Bấm button → Thứ tự section p Còn 4 / Đã chuyển 2"
+            }
+          },
+          {
+            "kiem": "danh-sach-text",
+            "selector": "section p",
+            "mongDoi": [
+              "Còn 0",
+              "Đã chuyển 6"
+            ],
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button → Order section p Còn 0 / Đã chuyển 6",
+              "vi": "Bấm button → Bấm button → Bấm button → Thứ tự section p Còn 0 / Đã chuyển 6"
+            }
+          },
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "button",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button → Property button disabled true",
+              "vi": "Bấm button → Bấm button → Bấm button → Thuộc tính button disabled true"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Subtracting two in each updater removes four crates at once. The first transfer check fails and the hidden third transfer cannot finish correctly.|||Trừ hai ở mỗi hàm lấy đi bốn thùng một lượt. Kiểm lượt đầu trượt và lượt thứ ba ẩn không thể kết thúc đúng."
+        },
+        {
+          "loi": "The moved counter advances once by two. On the third click the stock reaches zero and the button becomes disabled.|||Bộ đếm đã chuyển tăng hai một lần. Cú bấm thứ ba đưa tồn về không và nút bị khóa."
+        }
+      ]
+    },
+    {
+      "title": "The stale boarding pass",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "React",
+        "Investigation",
+        "state"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "state",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>The stale boarding pass</b> · Investigation</p><h4>Situation</h4>\n<p>A bus inspector clicks Đổi khu twice. The pass still says Khu A after the first click, so passengers wait at the old door.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n\n<h4>What to do</h4>\n<ol><li>Keep zone as the only state. The pass must show Khu A initially and alternate on every click.</li><li>Keep the existing switch and the single paragraph.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Đổi khu once. → <b>Khu B</b></p>\n<h4>Notes</h4>\n<p>Do not store a second copy of the zone label. The button must keep working after the first switch.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep zone as the only state. The pass must show Khu A initially and alternate on every click.</li>\n  <li>Keep the existing switch and the single paragraph.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Vé lên xe bị chậm</b> · Điều tra</p><h4>Tình huống</h4>\n<p>Soát vé bấm Đổi khu hai lần. Sau cú đầu vé vẫn ghi Khu A nên khách chờ ở cửa cũ.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n\n<h4>Việc cần làm</h4>\n<ol><li>Giữ zone là state duy nhất. Vé phải hiện Khu A ban đầu rồi luân phiên sau mỗi cú bấm.</li><li>Giữ nút đổi và một đoạn văn.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm Đổi khu một lần. → <b>Khu B</b></p>\n<h4>Lưu ý</h4>\n<p>Không lưu bản sao thứ hai của nhãn khu. Nút phải tiếp tục hoạt động sau lần đổi đầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ zone là state duy nhất. Vé phải hiện Khu A ban đầu rồi luân phiên sau mỗi cú bấm.</li>\n  <li>Giữ nút đổi và một đoạn văn.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click Đổi khu once.|||Bấm Đổi khu một lần.",
+      "outputSpec": "Khu B",
+      "constraints": "Do not store a second copy of the zone label. The button must keep working after the first switch.|||Không lưu bản sao thứ hai của nhãn khu. Nút phải tiếp tục hoạt động sau lần đổi đầu.",
+      "examplesJson": [
+        {
+          "input": "Click Đổi khu once.|||Bấm Đổi khu một lần.",
+          "output": "Khu B",
+          "explanation": "Compute the label during each render. When the first update reaches React, zone is B and the new paragraph reads Khu B.|||Tính nhãn mỗi lần vẽ. Khi cập nhật đầu tới React, zone là B và đoạn văn mới ghi Khu B."
+        }
+      ],
+      "hintsJson": [
+        "Follow the click into advance. It changes zone, but the old message has its own setter that never receives a new value.|||Theo cú bấm vào advance. Hàm đổi zone nhưng message cũ có hàm đặt riêng không bao giờ nhận giá trị mới.",
+        "Compare the two values. The entire message is a fixed prefix followed by the current zone, so it contains no independent information.|||So hai giá trị. Cả thông báo là tiền tố cố định nối khu hiện tại nên không chứa thông tin độc lập."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function App() {\n  const [zone, setZone] = useState('A');\n  const [message, setMessage] = useState('Khu A');\n  function advance() {\n    setZone(zone === 'A' ? 'B' : 'A');\n  }\n  return <main>\n    <button onClick={advance}>Đổi khu</button>\n    <p>{message}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function App() {\n  const [zone, setZone] = useState('A');\n  const message = 'Khu ' + zone;\n  function advance() {\n    setZone(zone === 'A' ? 'B' : 'A');\n  }\n  return <main>\n    <button onClick={advance}>Đổi khu</button>\n    <p>{message}</p>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Follow the click into advance. It changes zone, but the old message has its own setter that never receives a new value.</li><li>Compare the two values. The entire message is a fixed prefix followed by the current zone, so it contains no independent information.</li><li>Compute the label during each render. When the first update reaches React, zone is B and the new paragraph reads Khu B.</li><li>Trace the return trip. The next handler reads B and requests A, so the label comes back without another setter.</li><li>Check the result against the example. Click Đổi khu once. The expected result is Khu B.</li></ol><pre><code>const message = 'Khu ' + zone;</code></pre><p>Displaying the opposite zone anticipates the next click. The initial check reads Khu B instead of Khu A and the hidden return check fails.</p><p>Store the label separately if staff can edit it independently. A fixed prefix can always be computed from the current selection.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Theo cú bấm vào advance. Hàm đổi zone nhưng message cũ có hàm đặt riêng không bao giờ nhận giá trị mới.</li><li>So hai giá trị. Cả thông báo là tiền tố cố định nối khu hiện tại nên không chứa thông tin độc lập.</li><li>Tính nhãn mỗi lần vẽ. Khi cập nhật đầu tới React, zone là B và đoạn văn mới ghi Khu B.</li><li>Lần chuyến về. Hàm kế đọc B và yêu cầu A nên nhãn quay lại mà không cần hàm đặt khác.</li><li>Đối chiếu kết quả với ví dụ. Bấm Đổi khu một lần. Kết quả cần thấy là Khu B.</li></ol><pre><code>const message = 'Khu ' + zone;</code></pre><p>Hiện khu đối diện là đoán trước lần bấm kế. Kiểm đầu đọc Khu B thay Khu A và kiểm ẩn quay về cũng trượt.</p><p>Lưu riêng nhãn nếu nhân viên có thể sửa nó độc lập. Tiền tố cố định luôn tính được từ lựa chọn hiện tại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Khu A",
+            "truoc": [],
+            "moTa": {
+              "en": "Text p Khu A",
+              "vi": "Chữ p Khu A"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Khu B",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Khu B",
+              "vi": "Bấm button → Chữ p Khu B"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Khu A",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Text p Khu A",
+              "vi": "Bấm button → Bấm button → Chữ p Khu A"
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "khop": "useState\\s*\\([\\s\\S]*useState\\s*\\(",
+            "phuDinh": true,
+            "tep": "src/App.jsx",
+            "truoc": [],
+            "moTa": {
+              "en": "Structure ",
+              "vi": "Cấu trúc "
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Displaying the opposite zone anticipates the next click. The initial check reads Khu B instead of Khu A and the hidden return check fails.|||Hiện khu đối diện là đoán trước lần bấm kế. Kiểm đầu đọc Khu B thay Khu A và kiểm ẩn quay về cũng trượt."
+        },
+        {
+          "loi": "Trace the return trip. The next handler reads B and requests A, so the label comes back without another setter.|||Lần chuyến về. Hàm kế đọc B và yêu cầu A nên nhãn quay lại mà không cần hàm đặt khác."
+        }
+      ]
+    },
+    {
+      "title": "Undo the last stamp",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "React",
+        "Ticket",
+        "requirements"
+      ],
+      "prerequisites": [
+        "JavaScript",
+        "JSX"
+      ],
+      "tags": [
+        "react",
+        "requirements",
+        "jsx"
+      ],
+      "problemHtml": "<p><b>Undo the last stamp</b> · Ticket</p><h4>Situation</h4>\n<p>An archivist requests an undo button for accidental stamps. A reset would lose the count for the entire batch.</p>\n<h4>Existing code</h4>\n<p><code>src/App.jsx</code> The page and its sample data.</p>\n<p><b>Undo one stamp or clear the batch?</b><br>One stamp. Disable undo when empty.</p>\n<h4>What to do</h4>\n<ol><li>Keep Đóng adding one. Hoàn tác removes one stamp per click and is disabled at zero.</li><li>Show Đã đóng followed by the current count.</li></ol>\n<h4>Example action and result</h4>\n<p>Click Đóng twice and Hoàn tác once. → <b>Đã đóng 1</b></p>\n<h4>Notes</h4>\n<p>Use one count for both controls. Keep the stamp button first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep Đóng adding one. Hoàn tác removes one stamp per click and is disabled at zero.</li>\n  <li>Show Đã đóng followed by the current count.</li>\n  <li>Run the sample checks, then submit for the hidden cases.</li>\n</ul>",
+      "problemHtmlVi": "<p><b>Hoàn tác dấu cuối</b> · Phiếu việc</p><h4>Tình huống</h4>\n<p>Nhân viên lưu trữ muốn nút hoàn tác khi đóng dấu nhầm. Đặt lại sẽ mất số đếm cả lô.</p>\n<h4>Mã đang có</h4>\n<p><code>src/App.jsx</code> Trang và dữ liệu mẫu.</p>\n<p><b>Bỏ một dấu hay xóa cả lô?</b><br>Một dấu. Khóa hoàn tác khi trống.</p>\n<h4>Việc cần làm</h4>\n<ol><li>Giữ Đóng cộng một. Hoàn tác bỏ một dấu mỗi lần bấm và bị khóa khi bằng không.</li><li>Hiện Đã đóng rồi số hiện tại.</li></ol>\n<h4>Ví dụ thao tác và kết quả thấy</h4>\n<p>Bấm Đóng hai lần rồi Hoàn tác một lần. → <b>Đã đóng 1</b></p>\n<h4>Lưu ý</h4>\n<p>Dùng một số đếm cho cả hai nút. Giữ nút đóng dấu đầu tiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Giữ Đóng cộng một. Hoàn tác bỏ một dấu mỗi lần bấm và bị khóa khi bằng không.</li>\n  <li>Hiện Đã đóng rồi số hiện tại.</li>\n  <li>Chạy thử ca mẫu rồi nộp để kiểm cả ca ẩn.</li>\n</ul>",
+      "inputSpec": "Click Đóng twice and Hoàn tác once.|||Bấm Đóng hai lần rồi Hoàn tác một lần.",
+      "outputSpec": "Đã đóng 1",
+      "constraints": "Use one count for both controls. Keep the stamp button first.|||Dùng một số đếm cho cả hai nút. Giữ nút đóng dấu đầu tiên.",
+      "examplesJson": [
+        {
+          "input": "Click Đóng twice and Hoàn tác once.|||Bấm Đóng hai lần rồi Hoàn tác một lần.",
+          "output": "Đã đóng 1",
+          "explanation": "Use the same counter for both directions. The updater receives the pending count and removes one, leaving the existing increment untouched.|||Dùng cùng bộ đếm cho hai chiều. Hàm cập nhật nhận số đang chờ và trừ một, giữ nguyên phép tăng cũ."
+        }
+      ],
+      "hintsJson": [
+        "Ask what the archivist means by undo. The answer defines one inverse operation, which preserves every earlier stamp in the batch.|||Hỏi nhân viên hoàn tác nghĩa là gì. Câu trả lời xác định một phép đảo, giữ mọi dấu trước đó trong lô.",
+        "Start at zero and read the requested button state. There is no stamp to undo, so the browser should disable the second button.|||Bắt đầu từ không và đọc trạng thái nút cần có. Chưa có dấu để hoàn tác nên trình duyệt phải khóa nút thứ hai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function App() {\n  const [stamps, setStamps] = useState(0);\n  return <main>\n    <p>Đã đóng {stamps}</p>\n    <button onClick={() => setStamps(n => n + 1)}>Đóng</button>\n    <button>Hoàn tác</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/App.jsx",
+          "language": "jsx",
+          "code": "import React from 'react';\nimport { useState } from 'react';\n\nexport default function App() {\n  const [stamps, setStamps] = useState(0);\n  return <main>\n    <p>Đã đóng {stamps}</p>\n    <button onClick={() => setStamps(n => n + 1)}>Đóng</button>\n    <button disabled={stamps === 0} onClick={() => setStamps(n => n - 1)}>Hoàn tác</button>\n  </main>;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<h4>How to think</h4><ol><li>Ask what the archivist means by undo. The answer defines one inverse operation, which preserves every earlier stamp in the batch.</li><li>Start at zero and read the requested button state. There is no stamp to undo, so the browser should disable the second button.</li><li>Use the same counter for both directions. The updater receives the pending count and removes one, leaving the existing increment untouched.</li><li>After removing the final stamp the condition becomes true again. The disabled button now protects the lower limit on the next click.</li><li>Check the result against the example. Click Đóng twice and Hoàn tác once. The expected result is Đã đóng 1.</li></ol><pre><code>&lt;button disabled={stamps === 0} onClick={() =&gt; setStamps(n =&gt; n - 1)}&gt;Hoàn tác&lt;/button&gt;</code></pre><p>Resetting to zero looks correct after one stamp. The hidden two stamp case expects one remaining and exposes that shortcut.</p><p>Use a history array when stamps carry different data. A number is enough here because each stamp changes only the total.</p><h4>Change summary</h4><p>Added Hoàn tác next to Đóng.<br>Reused the current count.<br>Disabled undo at zero.<br>Checked two stamps followed by one undo.</p>",
+      "solutionExplanationHtmlVi": "<h4>Cách nghĩ</h4><ol><li>Hỏi nhân viên hoàn tác nghĩa là gì. Câu trả lời xác định một phép đảo, giữ mọi dấu trước đó trong lô.</li><li>Bắt đầu từ không và đọc trạng thái nút cần có. Chưa có dấu để hoàn tác nên trình duyệt phải khóa nút thứ hai.</li><li>Dùng cùng bộ đếm cho hai chiều. Hàm cập nhật nhận số đang chờ và trừ một, giữ nguyên phép tăng cũ.</li><li>Sau khi bỏ dấu cuối, điều kiện lại đúng. Nút bị khóa bảo vệ giới hạn dưới ở cú bấm tiếp theo.</li><li>Đối chiếu kết quả với ví dụ. Bấm Đóng hai lần rồi Hoàn tác một lần. Kết quả cần thấy là Đã đóng 1.</li></ol><pre><code>&lt;button disabled={stamps === 0} onClick={() =&gt; setStamps(n =&gt; n - 1)}&gt;Hoàn tác&lt;/button&gt;</code></pre><p>Đặt về không trông đúng sau một dấu. Ca ẩn hai dấu đòi còn một và phát hiện cách làm tắt này.</p><p>Dùng mảng lịch sử khi dấu mang dữ liệu khác nhau. Một số đủ ở đây vì mỗi dấu chỉ đổi tổng.</p><h4>Mô tả thay đổi</h4><p>Thêm Hoàn tác cạnh Đóng.<br>Dùng lại số đếm hiện tại.<br>Khóa hoàn tác ở số không.<br>Thử hai dấu rồi hoàn tác một lần.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "react",
+        "renderTu": "src/App.jsx",
+        "kiem": [
+          {
+            "kiem": "thuoc-tinh-js",
+            "selector": "button:last-child",
+            "thuocTinh": "disabled",
+            "giaTri": true,
+            "truoc": [],
+            "moTa": {
+              "en": "Property button:last-child disabled true",
+              "vi": "Thuộc tính button:last-child disabled true"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã đóng 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              }
+            ],
+            "moTa": {
+              "en": "Click button → Text p Đã đóng 1",
+              "vi": "Bấm button → Chữ p Đã đóng 1"
+            }
+          },
+          {
+            "kiem": "text",
+            "selector": "p",
+            "giaTri": "Đã đóng 1",
+            "truoc": [
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button"
+              },
+              {
+                "hanhDong": "click",
+                "selector": "button:last-child"
+              }
+            ],
+            "an": true,
+            "moTa": {
+              "en": "Click button → Click button → Click button:last-child → Text p Đã đóng 1",
+              "vi": "Bấm button → Bấm button → Bấm button:last-child → Chữ p Đã đóng 1"
+            }
+          }
+        ]
+      },
+      "gradeKind": "react",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Resetting to zero looks correct after one stamp. The hidden two stamp case expects one remaining and exposes that shortcut.|||Đặt về không trông đúng sau một dấu. Ca ẩn hai dấu đòi còn một và phát hiện cách làm tắt này."
+        },
+        {
+          "loi": "After removing the final stamp the condition becomes true again. The disabled button now protects the lower limit on the next click.|||Sau khi bỏ dấu cuối, điều kiện lại đúng. Nút bị khóa bảo vệ giới hạn dưới ở cú bấm tiếp theo."
+        }
+      ]
+    }
+  ]
+}

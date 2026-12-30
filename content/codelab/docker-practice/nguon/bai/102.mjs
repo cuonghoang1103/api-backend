@@ -45,7 +45,7 @@ export default [
 { kind:'order', title:['A new password without a gap','Đổi mật khẩu mà không đứt đoạn'], terms:[],
   story:['The cash desk app logs in as `till`, and the password has to change tonight. The app reads `app.vars` only when its container is created. The running database never looks at that file, so the change has to begin in the database itself.',
     'Ứng dụng quầy thu ngân đăng nhập bằng tài khoản `till`, tối nay phải đổi mật khẩu. Ứng dụng chỉ đọc `app.vars` lúc container được tạo. Cơ sở dữ liệu đang chạy thì không bao giờ ngó tới tệp đó, nên phải đổi từ chính cơ sở dữ liệu trước.'],
-  ask:['Put the steps in order. The team changes the file only after the database has accepted the new password.','Xếp các bước. Nhóm chỉ sửa tệp sau khi cơ sở dữ liệu đã nhận mật khẩu mới.'],
+  ask:['Put the steps in order. The sales stop before anything is changed, and the file is changed only after the database has accepted the new password.','Xếp các bước. Nhóm ngừng bán trước khi đổi bất cứ thứ gì, và chỉ sửa tệp sau khi cơ sở dữ liệu đã nhận mật khẩu mới.'],
   steps:[['Stop new sales for two minutes','Tạm ngừng bán hàng hai phút'],
     ['Run `ALTER ROLE till PASSWORD …` in the database','Chạy `ALTER ROLE till PASSWORD …` trong cơ sở dữ liệu'],
     ['Write the new password into `app.vars`','Ghi mật khẩu mới vào `app.vars`'],

@@ -1,0 +1,61 @@
+=== 134-1
+[vi]
+`repeat` mong `reads=1` mà nhận 2: hai lần hỏi M là hai lần xuống kho. Nhìn lớp `Desk`, mọi thứ quanh cache đã sẵn: `@EnableCaching`, một `CacheManager` có vùng tên `gear`. Chỉ thiếu đúng dòng nói *hàm nào* được nhớ kết quả.
+
+Đặt `@Cacheable("gear")` (tên đầy đủ `org.springframework.cache.annotation.Cacheable`) ngay trên `label`. Không khai khoá thì Spring lấy tham số duy nhất `id`.
+[code]
+**Chạy tay** `repeat`: lần 1 trống, chạy hàm, `reads` lên 1, cất `Mic` dưới khoá `M`. Lần 2 có sẵn, proxy trả luôn, thân hàm *không chạy*, `reads` vẫn 1. `separate`: M và L là hai khoá, đọc hai lần là đúng.
+
+**Sửa nhầm:**
+- Đặt khoá cố định, ví dụ `key = "'x'"`. `repeat` xanh, nhưng `separate` đỏ vì hỏi L lại nhận `Mic`.
+- Bỏ `reads++` trong lần thứ hai bằng một biến cờ. Test xanh mà kho vẫn bị đọc.
+- Gọi `this.label(...)` trong một hàm khác của `Desk`: lời gọi đó không qua proxy nên không được nhớ. Test lấy bean bằng `ctx.getBean` nên đi đúng đường.
+
+Để ý `readCount()` là hàm chứ không phải đọc thẳng trường `reads`: bean ở đây là proxy, đọc trường qua proxy sẽ không thấy giá trị thật.
+
+Hàm `rename` bên dưới có `@CacheEvict("gear")` không khai khoá. Nó nhận *hai* tham số, nên khoá mặc định gồm cả hai và không trùng khoá `M`. Bài không kiểm chỗ này; mốc cuối chương sẽ xử lý.
+
+[en]
+`repeat` expects `reads=1` and gets 2: asking for M twice goes to storage twice. In `Desk` everything around the cache is ready: `@EnableCaching`, a `CacheManager` with a region named `gear`. What is missing is the one line saying *which method* should be remembered.
+
+Put `@Cacheable("gear")` (full name `org.springframework.cache.annotation.Cacheable`) right above `label`. With no key declared, Spring uses the single parameter `id`.
+[code]
+**Trace** `repeat`: the first call finds nothing, runs the method, `reads` becomes 1, and `Mic` is stored under `M`. The second is a hit, the proxy answers, the body *does not run*, and `reads` stays 1. In `separate`, M and L are two keys, so two reads are correct.
+
+**Wrong fixes:**
+- A constant key such as `key = "'x'"`. `repeat` passes, but `separate` fails because L returns `Mic`.
+- Skipping `reads++` the second time with a flag. The test is green and storage is still read.
+- Calling `this.label(...)` from another method of `Desk`: that call bypasses the proxy and is not remembered. The test obtains the bean with `ctx.getBean`, so it takes the right path.
+
+Notice that `readCount()` is a method rather than direct access to `reads`: the bean here is a proxy, and reading a field through a proxy does not show the real value.
+
+`rename`, further down, has `@CacheEvict("gear")` with no key. It takes *two* parameters, so its default key contains both and does not match `M`. This task does not test it; the chapter milestone does.
+
+=== m14-1
+[vi]
+Log của bản đầu: `Mic reads=2`. Đổi tên xong mà vẫn `Mic`, và số lần đọc kho không tăng, tức cache *không hề bị xoá*. Kho đã có `Studio`, chỉ là không ai xuống xem.
+
+Lệnh xoá có đó: `@CacheEvict(value="gear", key="#p1")`. `#p1` là tham số thứ hai, đếm từ 0. Với `rename("M", "Studio")` thì nó là `Studio`. Spring xoá khoá `Studio`, một khoá chưa từng tồn tại, không lỗi, không cảnh báo. Đổi thành `#p0` là đúng mã `M`.
+[code]
+**Chạy tay** `changed`: đọc M (1), đọc L (2), đổi tên và xoá khoá M, đọc M lại (3) ra `Studio`, đọc L vẫn trúng. In `Studio reads=3`.
+
+**Ba cách sửa khác, cách nào cũng có bẫy**
+- `allEntries = true`: tên đúng, nhưng L cũng bị xoá, `reads=4`, test đỏ. Cache lớn mà làm vậy thì sau mỗi lần sửa là một loạt lượt đọc kho.
+- Bỏ hẳn `key`: khoá mặc định gồm cả `id` lẫn `name`. Đã thử, vẫn đọc ra `Mic`.
+- `key = "#id"`: dễ đọc nhất và nên dùng khi làm thật. Nó cần tên tham số được giữ lại lúc biên dịch (`-parameters`), dự án Spring Boot bật sẵn.
+
+**Nên biết thêm:** nếu `rename` ném lỗi giữa chừng, mặc định Spring không xoá khoá. Hợp lý khi kho cũng không đổi. Còn khi hàm nằm trong giao dịch, nhớ thứ tự: kho chốt trước, xoá khoá sau.
+
+[en]
+The starter logs `Mic reads=2`. After renaming it is still `Mic`, and the storage count did not move, so the cache was *never cleared*. Storage already says `Studio`; nobody went to look.
+
+The eviction is there: `@CacheEvict(value="gear", key="#p1")`. `#p1` is the second parameter, counting from 0. For `rename("M", "Studio")` that is `Studio`. Spring evicts the key `Studio`, which never existed, with no error and no warning. Change it to `#p0` and it is the ID, `M`.
+[code]
+**Trace** `changed`: read M (1), read L (2), rename and evict M, read M again (3) giving `Studio`, and L is still a hit. It prints `Studio reads=3`.
+
+**Three other fixes, each with a catch**
+- `allEntries = true`: the name is right, but L goes as well, `reads=4`, and the test fails. On a large cache every edit would trigger a wave of storage reads.
+- Dropping `key` altogether: the default key contains both `id` and `name`. We tried it and still read `Mic`.
+- `key = "#id"` is the most readable and the one to use for real. It needs parameter names kept at compile time (`-parameters`), which Spring Boot projects enable.
+
+**Worth knowing:** if `rename` throws halfway, Spring does not evict by default. That is sensible when storage did not change either. When the method runs in a transaction, remember the order: storage commits first, the key goes afterwards.

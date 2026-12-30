@@ -1,0 +1,122 @@
+=== 133-1
+[vi]
+Một trăm máy cùng hỏi M, khoá vừa hết hạn. Cả trăm máy cùng thấy "không có", cùng chạy xuống kho. Nhưng họ hỏi *cùng một thứ*. Một người đi lấy là đủ, 99 người còn lại chờ vài mili giây rồi dùng chung kết quả: **gộp theo khóa**.
+
+- **Xóa mọi khóa**: thêm dữ liệu biến mất, thêm người xuống kho.
+- **Tăng số luồng**: cho nhiều người xuống kho cùng lúc hơn, kho càng khổ.
+- **Bỏ cache**: lượt nào cũng xuống kho.
+
+Trong Spring chỉ cần `@Cacheable(value = "gear", sync = true)`. Đo thử với 20 luồng cùng hỏi một khoá, mỗi lần tải mất 200 ms: để mặc định thì tải 20 lần, có `sync = true` thì tải đúng 1 lần.
+
+Giới hạn cần nói khi phỏng vấn: với cache trong RAM, phép gộp chỉ có tác dụng trong *một tiến trình*. Bốn máy chủ thì tối đa bốn lần tải, thường vẫn chấp nhận được. Thêm một chút ngẫu nhiên vào TTL cũng giúp, để hàng nghìn khoá không rủ nhau hết hạn cùng một giây.
+
+[en]
+A hundred kiosks ask for M just as the key expires. All hundred see "not there" and all run to storage. But they want *the same thing*. One can go while the other 99 wait a few milliseconds and share the result: **coalesce by key**.
+
+- **Clear all keys** removes more data and sends more callers to storage.
+- **Add threads** lets more of them hit storage at once, which hurts it further.
+- **Remove cache** sends every call there.
+
+In Spring it takes `@Cacheable(value = "gear", sync = true)`. We tried 20 threads asking for one key, with each load taking 200 ms: the default loaded 20 times, `sync = true` loaded once.
+
+Mention the limit in an interview: with an in-memory cache the merging works within *one process*. Four servers mean up to four loads, usually fine. A little randomness in the TTL helps too, so thousands of keys do not all expire in the same second.
+
+=== 133-2
+[vi]
+Đọc kỹ luật của mô hình: các mã *giống nhau đứng liền nhau* là một đợt, mỗi đợt tải một lần, xong đợt thì kết quả bị xoá. Vì vậy A quay lại sau B là đợt *mới*, phải tải lại. Đây không phải bài đếm mã khác nhau như ở phần trước.
+
+Đếm đợt nghĩa là đếm số lần *đổi mã*, cộng một cho đợt mở đầu.
+[code]
+**Chạy tay** `A A B A`: bắt đầu 1. A sau A, không đổi. B khác A, 2. A khác B, 3. In `3`. `A A A` không đổi lần nào, còn 1.
+
+**So sai mốc:** dùng `ids[0]` thay cho `ids[i-1]` thì `A A B A` ra 2, vì A cuối trùng với A đầu. Đảo lại, `A B B` sẽ ra 3 dù chỉ có hai đợt, vì cả hai chữ B đều khác A đầu. Muốn biết "có vừa đổi không", phải nhìn hàng xóm ngay trước.
+
+**Dùng** `Set` cũng ra 2 ở ca đầu, và đó là lúc bạn đang giữ kết quả của đợt cũ, đúng lỗi của đồng nghiệp trong đề.
+
+Mẫu "so với phần tử liền trước" gặp rất nhiều khi phỏng vấn: nén chuỗi, đếm phiên truy cập, tìm chỗ nhiệt độ vượt ngưỡng. Hai điểm luôn phải nghĩ: khởi đầu bằng 1 hay 0, và vòng lặp chạy từ 1.
+
+[en]
+Read the model's rules closely: *adjacent* identical IDs form one burst, each burst loads once, and the result is dropped afterwards. So A coming back after B is a *new* burst and must load again. This is not the count of distinct IDs from the earlier lesson.
+
+Counting bursts means counting *changes*, plus one for the opening burst.
+[code]
+**Trace** `A A B A`: start at 1. A after A, no change. B differs from A, 2. A differs from B, 3. Print `3`. `A A A` never changes and stays 1.
+
+**The wrong reference point:** with `ids[0]` in place of `ids[i-1]`, `A A B A` gives 2 because the final A equals the first. Conversely `A B B` would give 3 for two bursts, since both Bs differ from the first A. To know whether something *just* changed, look at the neighbour right before it.
+
+**A** `Set` also gives 2 on the first input, and that amounts to keeping results from an old burst, the colleague's mistake in the story.
+
+"Compare with the previous element" turns up often in interviews: compressing strings, counting sessions, finding where a reading crosses a threshold. Two things to settle each time: does the count start at 1 or 0, and the loop begins at index 1.
+
+=== 133-3
+[vi]
+Xem lại băng quay chậm: `evict → read → commit`. Cache vừa bị xoá, tên mới chưa được chốt. Đúng lúc đó một người đọc tới, thấy cache trống, xuống kho lấy và nhận *tên cũ* (vì chưa commit), rồi cất nó vào cache. Sau đó giao dịch commit. Kho có tên mới, cache giữ tên cũ, và không ai xoá nữa.
+
+Vậy phải xoá **sau commit**, khi ai đọc lại cũng thấy tên mới.
+
+- **Trước khi sửa**, **Khi bắt đầu**: khoảng hở còn dài hơn.
+- **Khi rollback**: lúc đó kho chẳng đổi gì, xoá cũng vô ích, còn trường hợp thành công thì bị bỏ quên.
+
+Trong Spring, `@CacheEvict` mặc định xoá sau khi hàm chạy xong, nhưng "hàm xong" chưa chắc là "commit xong" nếu có `@Transactional` ở lớp ngoài. Cách rõ ràng nhất: phát một sự kiện rồi xoá trong `@TransactionalEventListener`.
+
+Vẫn còn một khe rất hẹp: người đọc lấy tên cũ trước commit nhưng cất vào cache sau khi bạn xoá. TTL ngắn là tấm lưới đỡ cho trường hợp đó, nên đừng để khoá sống vô hạn.
+
+[en]
+Watch it in slow motion: `evict → read → commit`. The cache was just cleared and the new name is not final yet. At that moment a reader arrives, finds the cache empty, goes to storage and gets the *old name* (not committed yet), then stores it. Now the transaction commits. Storage has the new name, the cache holds the old one, and nobody evicts again.
+
+So evict **after commit**, when any fresh read sees the new name.
+
+- **Before editing** and **At startup** make the gap even longer.
+- **On rollback**: nothing changed in storage, so evicting is pointless, and the successful case is forgotten.
+
+In Spring, `@CacheEvict` evicts after the method returns by default, but "method returned" is not always "committed" when an outer class has `@Transactional`. The clearest route is to publish an event and evict inside a `@TransactionalEventListener`.
+
+A very thin gap remains: a reader takes the old name before the commit and stores it after your eviction. A short TTL is the safety net for that, so never let keys live forever.
+
+=== 133-4
+[vi]
+Cache chỉ bị xoá khi commit. Vậy người đọc sau đó nhận gì? Cứ hỏi kho đang có gì, vì hai trường hợp đều dẫn về kho:
+- `COMMIT`: tên mới đã vào kho, cache bị xoá, đọc lại ra tên mới.
+- `ROLLBACK`: kho giữ tên cũ, cache không bị đụng tới và cũng là tên cũ. Hai nơi khớp nhau.
+[code]
+**Chạy tay** `A ROLLBACK B`: `p[1]` không phải `COMMIT`, trả `p[0]` là `A`. `X COMMIT Y` trả `Y`.
+
+Bản đầu để điều kiện là `false`, nên luôn in tên cũ. Nó đúng ở mọi ca `ROLLBACK`, chỉ sai khi sửa thành công.
+
+**Luôn trả tên mới** thì sai chiều ngược lại: `A ROLLBACK B` in `B`, một cái tên chưa từng tồn tại trong kho. Đây là chuyện có thật khi người ta ghi thẳng tên mới vào cache *trong lúc* giao dịch còn dang dở. Giao dịch huỷ, cache vẫn khoe tên không có thật cho tới khi hết hạn. So với đọc phải dữ liệu cũ thì tệ hơn, vì không có cách nào đối chiếu ra.
+
+**Quy tắc mang đi làm:** ghi kho trước, xoá khoá sau, và xoá thay vì ghi đè. Xoá là thao tác an toàn: thừa một lần thì chỉ tốn thêm một lượt đọc kho.
+
+[en]
+The cache is evicted only on commit. So what does the next reader get? Ask what storage holds, because both cases lead there:
+- `COMMIT`: the new name is stored, the cache is cleared, a fresh read gives the new name.
+- `ROLLBACK`: storage keeps the old name, the cache is untouched and holds the old name too. The two agree.
+[code]
+**Trace** `A ROLLBACK B`: `p[1]` is not `COMMIT`, so return `p[0]`, `A`. `X COMMIT Y` returns `Y`.
+
+The starter's condition is `false`, so it always prints the old name. It is right for every `ROLLBACK` and wrong only when the edit succeeds.
+
+**Always returning the new name** fails the other way: `A ROLLBACK B` prints `B`, a name that never existed in storage. This really happens when code writes the new name into the cache *while* the transaction is still open. The transaction is cancelled and the cache keeps showing a fictional name until it expires. That is worse than stale data, since there is nothing to check it against.
+
+**A rule to take to work:** write storage first, then remove the key, and remove rather than overwrite. Removing is the safe operation: one eviction too many costs just one extra read.
+
+=== 133-5
+[vi]
+A đã làm đúng: sửa kho, xoá khoá M trong cache của *mình*. Nhưng cache nằm trong RAM của từng tiến trình. RAM của A thì A xoá được, RAM của B thì không, và cũng chẳng có ai báo cho B. Nguyên nhân: **hai cache riêng**.
+
+- **Sai kiểu ID**: nếu vậy chính A đọc lại cũng thấy tên cũ.
+- **Mất bảng**, **Thiếu cột**: sẽ có lỗi SQL, chứ không phải một cái tên cũ hiện ra êm ả.
+
+Dấu hiệu rất đặc trưng ngoài đời: F5 vài lần, lúc thấy tên mới, lúc thấy tên cũ. Bộ cân bằng tải đang đưa bạn qua lại giữa các máy. Trên laptop chỉ chạy một tiến trình nên không bao giờ gặp.
+
+Ba hướng chữa, từ dễ tới khó: đặt TTL ngắn và chấp nhận cũ vài chục giây; dùng cache chung như Redis để một lần xoá có tác dụng cho mọi máy; hoặc giữ cache riêng và phát tin báo "M đã đổi" cho các máy khác. Với tên thiết bị, cách đầu thường là đủ.
+
+[en]
+A did everything right: it changed storage and evicted M from *its own* cache. But the cache lives in each process's memory. A can clear A's memory, not B's, and nobody tells B. The cause is **separate caches**.
+
+- **Wrong ID type** would make A itself see the old name on re-reading.
+- **Missing table** and **Missing column** would raise SQL errors, not quietly show an old name.
+
+The real-life symptom is distinctive: refresh a few times and the name flips between new and old. The load balancer is sending you back and forth between machines. On a laptop with one process you never see it.
+
+Three remedies, easiest first: use a short TTL and accept a few dozen seconds of staleness; use a shared cache such as Redis so one eviction counts for everybody; or keep local caches and broadcast "M changed" to the others. For device names the first is often enough.

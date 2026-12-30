@@ -1,0 +1,118 @@
+=== 132-1
+[vi]
+Người ta hay nghĩ thời hạn gắn với *khoá*, ghi giá trị mới thì hạn cũ còn đó. Redis không làm vậy. Lệnh `SET gear:M Lens` coi như viết lại từ đầu: giá trị mới, và không ghi hạn nghĩa là *không có hạn*. Đó là **mất TTL**. Tên cũ từng hết hạn đúng giờ, tên mới thì nằm lại mãi.
+
+- **Sai khóa**: nếu sai khoá thì tên cũ vẫn hiện, còn ở đây tên mới đọc ra được.
+- **Sai múi giờ**: TTL đếm số giây còn lại, không dính tới múi giờ.
+- **Hết bộ nhớ**: khi chật, Redis bỏ bớt khoá hoặc từ chối ghi, chứ không giữ khoá lâu hơn.
+
+Kiểm bằng `TTL gear:M`: ra `-1` là khoá không có hạn, `-2` là khoá không tồn tại. Sửa: `SET gear:M Lens EX 60`. Muốn giữ hạn đang chạy dở thì dùng `KEEPTTL` (có từ Redis 6).
+
+Dùng `@Cacheable` với `RedisCacheConfiguration.entryTtl(...)` thì Spring gửi kèm hạn mỗi lần ghi. Lỗi này thường chui vào từ một chỗ khác ghi thẳng bằng `StringRedisTemplate`, quên tham số thời gian.
+
+[en]
+It is natural to think the lifetime belongs to the *key*, so a new value keeps the old deadline. Redis does not work that way. `SET gear:M Lens` writes from scratch: a new value, and no expiry given means *no expiry*. That is **TTL cleared**. The old name used to vanish on time; the new one stays forever.
+
+- **Wrong key** would keep showing the old name, whereas here the new one is readable.
+- **Wrong zone**: a TTL counts seconds left and knows nothing about time zones.
+- **Memory full**: when space runs out Redis drops keys or refuses writes; it does not keep keys longer.
+
+Check with `TTL gear:M`: `-1` means no expiry, `-2` means no such key. The fix is `SET gear:M Lens EX 60`. To keep the deadline already running, use `KEEPTTL` (Redis 6 and later).
+
+With `@Cacheable` and `RedisCacheConfiguration.entryTtl(...)`, Spring sends the lifetime on every write. The bug usually sneaks in from another place that writes directly with `StringRedisTemplate` and forgets the duration.
+
+=== 132-2
+[vi]
+Vẽ trục thời gian ra giấy. Tạo ở giây 10, sống 5 giây, vậy khoá có mặt trong các giây 10, 11, 12, 13, 14. Đếm lại xem: đúng năm giây. Tới giây 15 là hết. Cho nên còn hạn nghĩa là *thời điểm đọc nhỏ hơn hẳn* mốc `tạo + TTL`.
+[code]
+**Chạy tay** `10 5 15`: mốc 15, `15 < 15` sai, `MISS`. `10 5 14`: `14 < 15` đúng, `HIT`. `1 1 1`: mốc 2, `1 < 2`, `HIT`, vừa tạo xong là đọc được.
+
+**Lỗi lệch một:** viết `<=` thì khoá sống sáu giây (10 tới 15). Ca duy nhất lộ ra là đọc *đúng mốc*. Thử 14 và 16 thì cả hai cách viết cho cùng kết quả, nên lúc viết test về thời gian luôn có ba ca: trước mốc, đúng mốc, sau mốc.
+
+Bản đầu viết `>`, tức còn sống thì báo chết, đã chết thì báo sống.
+
+**Vì sao bài cho sẵn giây đọc thay vì lấy giờ máy?** Vì nếu gọi `System.currentTimeMillis()` trong hàm, bạn không thể kiểm đúng mốc 15. Trong mã Spring cũng vậy: tiêm một `Clock` vào, lúc test thay bằng `Clock.fixed(...)`. Khỏi phải `Thread.sleep` và khỏi có test lúc xanh lúc đỏ.
+
+[en]
+Draw the timeline on paper. Created at second 10 with 5 seconds to live, the key exists during seconds 10, 11, 12, 13 and 14. Count them: five. At 15 it is gone. So "live" means the read time is *strictly less than* `created + TTL`.
+[code]
+**Trace** `10 5 15`: the deadline is 15, `15 < 15` is false, `MISS`. `10 5 14`: `14 < 15` holds, `HIT`. `1 1 1`: the deadline is 2, `1 < 2`, `HIT`; you can read it right after writing.
+
+**The off-by-one:** with `<=` the key lives six seconds (10 to 15). Only a read *exactly on the deadline* reveals it. At 14 and 16 both versions agree, so tests about time always need three cases: before, on, and after the mark.
+
+The starter says `>`, reporting live keys as dead and dead ones as live.
+
+**Why does the task hand you the read time instead of using the system clock?** Because with `System.currentTimeMillis()` inside the method you could never test second 15 precisely. The same goes for Spring code: inject a `Clock` and replace it with `Clock.fixed(...)` in tests. No `Thread.sleep`, and no test that is green one day and red the next.
+
+=== 132-3
+[vi]
+Lúc triển khai cuốn chiếu, bản cũ và bản mới chạy *cùng lúc* vài phút và dùng chung một Redis. Bản cũ ghi định dạng v1, bản mới mong v2. Chừng nào còn dùng chung khoá `gear:M`, hai bên còn đọc nhầm của nhau. Tách khoá là xong: **gear:v2:M**.
+
+- `gear:M`: giữ nguyên, tức giữ nguyên lỗi.
+- `gear:M:old`: đặt tên cho dữ liệu cũ, nhưng những khoá cũ đang nằm trong Redis đâu có đuôi đó. Bản cũ vẫn ghi vào `gear:M`.
+- `gear`: gom mọi thiết bị vào một khoá, máy nào cũng cùng một tên.
+
+Xoá sạch cache lúc triển khai nghe cũng hợp lý, nhưng ngay sau khi xoá, bản cũ còn chạy lại ghi v1 vào.
+
+Cái giá của khoá mới là lúc đầu trống, mọi lượt đều phải đọc kho. Khoá v1 thì tự hết hạn, *với điều kiện có TTL*. Trong Spring: đổi tiền tố bằng `prefixCacheNameWith("v2:")`, hoặc đổi hẳn tên cache. Nhớ tăng số này mỗi khi bạn đổi tên hay kiểu một trường trong lớp được lưu.
+
+[en]
+During a rolling deployment the old and new versions run *side by side* for a few minutes and share one Redis. The old one writes format v1, the new one expects v2. As long as both use `gear:M`, each misreads the other. Separate keys end it: **gear:v2:M**.
+
+- `gear:M` changes nothing, bug included.
+- `gear:M:old` names the old data, but the keys already in Redis have no such suffix, and the old version keeps writing `gear:M`.
+- `gear` puts every device under one key, so they all share one name.
+
+Flushing the cache during deployment sounds reasonable, yet the old version, still running, writes v1 right back.
+
+New keys cost you a cold start: at first everything reads from storage. The v1 keys expire by themselves, *provided they have a TTL*. In Spring, change the prefix with `prefixCacheNameWith("v2:")` or rename the cache. Bump that number whenever you rename or retype a field in the stored class.
+
+=== 132-4
+[vi]
+Hai phép trừ, làm từ trong ra: đã trôi qua bao lâu? `hiện tại - lúc tạo`. Còn lại bao lâu? `TTL - đã trôi qua`. Cuối cùng, quá hạn rồi thì "còn lại" là 0 chứ không phải số âm.
+[code]
+**Chạy tay** `5 7 9`: trôi 4, còn 3. `5 7 12`: trôi 7, còn 0, vừa chạm mốc. `5 7 13`: trôi 8, tính ra -1, `Math.max` kéo về 0.
+
+Bản đầu luôn in `0`. Lưu ý là nó đúng ở hai trong bốn ca, vì hai ca kia vốn đã hết hạn. Một hàm trả hằng số vẫn có thể "đạt nửa bài", nên bộ dữ liệu thử cần nhiều kết quả khác nhau.
+
+**Quên chặn dưới** thì màn hình ghi "còn -1 giây". Chỉ ca *vượt* hạn mới lộ, ca chạm đúng hạn vẫn in 0 nên nhìn như ổn.
+
+**Trừ nhầm chiều** `p[0] - p[2]` cho thời gian âm, và `7 - (-4)` thành 11: còn nhiều hơn cả TTL ban đầu. Kết quả lớn hơn TTL là dấu hiệu lộn dấu.
+
+**Với Redis thật**, lệnh `TTL` trả -1 cho khoá không có hạn và -2 cho khoá không tồn tại. Nếu đưa thẳng số đó ra màn hình bạn sẽ gặp lại đúng chuyện "còn -1 giây", nhưng ý nghĩa khác hẳn: khoá sống mãi. Vì vậy đừng `max(0, ...)` rồi thôi, hãy xét hai giá trị đặc biệt ấy trước.
+
+[en]
+Two subtractions, from the inside out: how long has passed? `now - created`. How long is left? `TTL - passed`. And once it has expired, "left" is 0 rather than a negative number.
+[code]
+**Trace** `5 7 9`: 4 passed, 3 left. `5 7 12`: 7 passed, 0 left, right on the mark. `5 7 13`: 8 passed, the sum is -1, and `Math.max` lifts it to 0.
+
+The starter always prints `0`. Notice that it is right on two of the four inputs, since those keys have expired anyway. A constant can "pass half the exercise", which is why test data needs varied results.
+
+**Without the floor** the screen reads "-1 seconds left". Only an input *past* the deadline shows it; exactly on the deadline you still get 0 and all looks well.
+
+**Subtracting the wrong way**, `p[0] - p[2]`, makes the elapsed time negative, and `7 - (-4)` is 11: more than the original TTL. A result above the TTL is a sign of a flipped sign.
+
+**With real Redis**, the `TTL` command returns -1 for a key with no expiry and -2 for a missing key. Show that number directly and you meet "-1 seconds left" again with a completely different meaning: it lives forever. So do not just apply `max(0, ...)`; handle those two special values first.
+
+=== 132-5
+[vi]
+Mỗi lần có người xem, mã chạy hai lệnh: `GET` để đọc, rồi `EXPIRE gear:M 60` để đặt lại đồng hồ về 60 giây. Thiết bị nào được xem ít nhất một lần mỗi phút thì khoá *không bao giờ* hết hạn, và tên cũ sống mãi trong cache. Nhóm muốn "một phút kể từ lần ghi", vậy bỏ **EXPIRE**.
+
+- `GET`: bỏ đi thì lấy gì mà trả.
+- `SET`: không nằm trong đường đọc này. Nó là nơi đặt hạn khi ghi, cần giữ.
+- `DEL`: cũng không có mặt ở đây.
+
+Hai kiểu hạn, hai mục đích. Hạn tính từ lúc ghi trả lời "dữ liệu được phép cũ tối đa bao lâu?", hợp với danh mục. Hạn tính từ lần dùng cuối trả lời "bao lâu không ai đụng thì dọn?", hợp với phiên đăng nhập.
+
+Spring mặc định theo kiểu thứ nhất. Có `enableTimeToIdle()` cho kiểu thứ hai. Nếu bật nó cho dữ liệu có thể đổi, bạn cần xoá khoá mỗi khi sửa, vì đồng hồ không còn bảo vệ bạn nữa.
+
+[en]
+Each view runs two commands: `GET` to read, then `EXPIRE gear:M 60` to wind the clock back to 60 seconds. A device viewed at least once a minute has a key that *never* expires, so an old name lives on forever. The team wants "one minute from the write", so remove **EXPIRE**.
+
+- `GET`: without it there is nothing to return.
+- `SET` is not in this read path. It is where the lifetime is set on writing, so keep it.
+- `DEL` does not appear here either.
+
+Two kinds of lifetime, two purposes. Counting from the write answers "how stale may this get?" and suits a catalogue. Counting from the last use answers "how long until we tidy up something nobody touches?" and suits login sessions.
+
+Spring uses the first kind by default and offers `enableTimeToIdle()` for the second. If you turn that on for data that can change, you must evict on every edit, because the clock no longer protects you.

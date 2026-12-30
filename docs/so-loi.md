@@ -5,14 +5,14 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
-### 30/12/2026 — ### Đề Socket.IO chấm sai ba câu: thứ tự transport, serverSideEmit, sự kiện room bị xoá
+### 30/12/2026 — Đề Socket.IO chấm sai một câu, dạy sai ý ở ba câu khác: thứ tự transport, serverSideEmit, sự kiện room bị xoá
 - **Triệu chứng:** Đề FE câu 2 chấm đúng cho "mảng transports chỉ là danh sách được phép", trong khi PT1 câu 16 cùng khoá đo ra ngược lại; FE câu 30 và PT2 câu 12 bảo quá hạn là mất hết câu trả lời; FE câu 20 bảo không có sự kiện room bị xoá.
 - **Nguyên nhân:** `content/exams/SOCKET-IO-FE.mjs`, `-PT1`, `-PT2`: người soạn chép theo bài chữ cũ, không đối chiếu mã thư viện. Mã thật: `@socket.io/redis-adapter/dist/index.js:663` gọi `ack(lỗi, responses)`; `socket.io-adapter/dist/in-memory-adapter.js:82` phát `delete-room`; client 4.8.3 mở transport đầu trong mảng.
 - **Cách sửa:** Đổi khoá FE câu 2 sang B, viết lại phương án và lời giải các câu kia; PT1 câu 22 sửa thêm: khoá băm rỗng thì nginx chia luân phiên chứ không dồn về một máy. Giải lại độc lập PT1–PT3 30/30 và FE 50 câu, cân lại độ dài phương án (FE từ 45 xuống 6 câu đúng-dài-nhất).
 - **Ảnh hưởng:** Ai đã làm đề FE trước khi nạp lại sẽ bị trừ oan câu 2. Lên web ở lượt deploy kế.
 - **Bài học:** Hai đề cùng khoá hỏi một ý thì phải so khoá với nhau; câu nào nói "thư viện không có X" thì grep X trong `node_modules` trước.
 
-### 30/12/2026 — ### Giáo trình Socket.IO còn hai lời khuyên ngược nhau ở 11 tệp
+### 30/12/2026 — Giáo trình Socket.IO còn hai lời khuyên ngược nhau ở 11 tệp
 - **Triệu chứng:** Bài 1.2 bảo `parse error` không tự nối lại, bài 0.2 bảo client luôn mở bằng polling, bài 2.3 khuyên `hash $cookie_io` ngay trên đoạn đo nói nó hỏng, bài 5.4 bảo `serverSideEmit` được tất hoặc không gì rồi dòng dưới bảo có kết quả từng phần; một quiz chấm `socket.rooms.has("thread:X")` là "lọc tab" trong khi nó là phép kiểm quyền.
 - **Nguyên nhân:** `content/courses/socket-io/s00…s11`: các đợt đo trước chỉ chèn thêm ghi chú "ĐO THẬT" cạnh câu sai chứ không sửa câu sai, nên phần tóm tắt, thuật ngữ và quiz vẫn giữ ý cũ.
 - **Cách sửa:** Đo lại trên socket.io 4.8.3 rồi viết thẳng ý đúng vào thân bài, tóm tắt, thuật ngữ, quiz, cả EN và VI; sửa kèm mã TURN (`<giây hết hạn>:<user>` ký HMAC-SHA1), ESP32 có client Socket.IO, `io.sockets.size` là `undefined`.

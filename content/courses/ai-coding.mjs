@@ -25,6 +25,9 @@ import s10b from './ai-coding/s10b-luat-ke-hoach.mjs';
 import s10c from './ai-coding/s10c-ngu-canh-skill-hook.mjs';
 import s10d from './ai-coding/s10d-agent-con-mcp-ci.mjs';
 import s10e from './ai-coding/s10e-model-noi-lab.mjs';
+import s11 from './ai-coding/s11-codex-antigravity.mjs';
+import s11b from './ai-coding/s11b-chon-chuyen-dau.mjs';
+import s11c from './ai-coding/s11c-lab-quiz.mjs';
 
 /** Bài ĐÃ SOẠN (sNN.lessons, cùng slug) thay bài khung cùng slug; bài chưa soạn giữ khung. Tiêu đề/mô tả chương lấy từ khung (seeder neo chương bằng slug bài đầu). */
 const ghep = (sec, soan) => { const m = new Map(soan.lessons.map((l) => [l.slug, l])); for (const l of soan.lessons) if (!sec.lessons.some((x) => x.slug === l.slug)) throw new Error(`ai-coding: bài soạn ${l.slug} không có trong khung`); return { ...sec, lessons: sec.lessons.map((l) => m.get(l.slug) ?? l) }; };
@@ -110,6 +113,16 @@ const K = khung('ai', [
     ['lab-datlich', 'Lab: "the whole site dies", from report to pull request', 'Lab: "cả trang chết", từ lời báo lỗi tới pull request', 'Làm cho nó chết · Test đỏ mà bị treo · Từ 5/9 lên 9/9 · Người lạ soát · Pull request cho Lan'],
     ['quiz', 'Quiz: a week with Claude Code', 'Kiểm tra: một tuần với Claude Code', 'Mười tình huống từ các lượt chạy thật'],
   ]],
+  ['Chapter 11 — Other tools, and when you need none', 'Chương 11 — Công cụ khác, và lúc nào không cần', 'Công cụ chính của khoá là Claude Code. Chương này dạy dùng thêm Codex và Antigravity, viết một bộ luật cho nhiều agent, chuyển tay giữa chừng, tự mở một trận so tài công bằng, và nói không với thứ mình không cần. Có lab hai người và quiz. Kiểm 30/12/2026 với Codex CLI 0.180.0.', [
+    ['codex-phien-dau', 'Codex from zero: the wall comes before the question', 'Codex từ đầu: bức tường có trước câu hỏi', 'Phiên đầu · Bức tường chặn gì, không chặn gì · Khoá .env · Test treo vì EPERM · Trổ cửa nhỏ'],
+    ['codex-mot-bo-luat', 'One set of rules for two agents', 'Một bộ luật cho hai agent', 'AGENTS.md chung · Skill dùng chung · Luật lệnh · Chạy không màn hình · codex review'],
+    ['antigravity', 'Antigravity: a plan you comment on, a browser it drives', 'Antigravity: kế hoạch để bạn ghi chú, trình duyệt để nó lái', 'Theo tài liệu · Ghi chú lên kế hoạch · Bằng chứng nhìn được · Đo bề rộng trang · Chuyển nhà'],
+    ['cong-cu-khac', 'Cursor, Copilot, OpenCode and the rest: one hour is enough', 'Cursor, Copilot, OpenCode và các bạn: một giờ là đủ biết', 'Ba chỗ ngồi · Ba câu hỏi trên trang gốc · Thử đúng một giờ · Khi không cần'],
+    ['chuyen-tay', 'Hand the work over: thirteen lines that matter', 'Chuyển tay: mười ba dòng đáng giá', 'Tờ bàn giao bốn phần · Có và không có tờ giấy · Bảng đổi tên khái niệm · Một viết, một đọc'],
+    ['thi-dau', 'Same task, two agents: a match with an honest ending', 'Cùng đề, hai agent: trận đấu có cái kết thật thà', 'Bộ kiểm giấu · Cùng vạch xuất phát · Đọc một trận hoà · Nhìn bằng mắt · Điều trận đấu không chứng minh'],
+    ['lab-hai-nguoi', 'Lab: "when is the room free?", one task, two heads', 'Lab: "phòng trống lúc nào?", một việc, hai cái đầu', 'Điều đã chốt vào tệp · Nửa đầu, bàn giao, nửa sau · Từ 1/12 lên 12/12 · Soát chéo'],
+    ['quiz', 'Quiz: two tools on one desk', 'Kiểm tra: hai công cụ trên một bàn', 'Mười tình huống của chương 11'],
+  ]],
 ]);
 
 export default {
@@ -129,5 +142,5 @@ export default {
     requirements: 'Biết lập trình cơ bản (JavaScript/TypeScript là tốt nhất), dùng được terminal và Git ở mức commit/push. Chưa cần biết gì về AI. Nên học trước khoá Git và Node.js.',
     documentsNote: 'Tài liệu chính: docs.claude.com (Claude Code) • docs.github.com/copilot • modelcontextprotocol.io • OWASP Top 10 for LLM Applications • github.com/gitleaks/gitleaks. Model, giá và giới hạn đổi nhanh — mỗi bài ghi mốc thời gian đã kiểm. Tài nguyên tra cứu: Từ điển lệnh AI & đồ nghề dev (/tu-dien-lenh/nhom/ai-dev) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ghep(K[4], s04), ghep(K[5], s05), ghep(K[6], s06), ghep(K[7], s07), ghep(K[8], s08), ghep(K[9], s09), [s10, s10b, s10c, s10d, s10e].reduce(ghep, K[10]), ...K.slice(11)],
+  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ghep(K[4], s04), ghep(K[5], s05), ghep(K[6], s06), ghep(K[7], s07), ghep(K[8], s08), ghep(K[9], s09), [s10, s10b, s10c, s10d, s10e].reduce(ghep, K[10]), [s11, s11b, s11c].reduce(ghep, K[11]), ...K.slice(12)],
 };

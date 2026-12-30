@@ -1,5 +1,6 @@
 /** Dữ liệu mô phỏng "Bạn xử lý sao?": tình huống rút từ các lượt chạy thật của chương 10–12 khoá Lập trình với AI. Mỗi bước đúng một lựa chọn tốt. */
 import type { Hai } from './js';
+import { TINH_HUONG_11 } from './decide11';
 
 export interface Chon { chu: Hai; dung?: boolean; sau: Hai }
 export interface Buoc { ten: Hai; hoi: Hai; man?: string; chon: readonly Chon[] }
@@ -201,4 +202,5 @@ export const TINH_HUONG: Record<string, Bo> = {
     ],
     ket: ['Ask for a hint, do it yourself, then ask for a mark. And one day later, an empty file.', 'Xin gợi ý, tự làm, rồi mới nhờ chấm. Một ngày sau thì mở tệp trống viết lại.'],
   },
+  ...TINH_HUONG_11,
 };

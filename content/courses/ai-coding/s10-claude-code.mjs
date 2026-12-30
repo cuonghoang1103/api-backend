@@ -136,6 +136,8 @@ const D = 'https://code.claude.com/docs/en';
 const lk = (p, chu) => `<a href="${D}/${p}" target="_blank" rel="noopener">${chu}</a>`;
 const cheo = (slug, bai, ico, ten, vi) => `<a class="link-card lien-ket-cheo" href="/courses/${slug}/learn?lessonSlug=${bai}" target="_blank" rel="noopener"><span class="lc-ico">${ico}</span><span class="lc-body"><span class="lc-title">${ten}</span><span class="lc-sub">${vi}</span></span></a>`;
 
+import G10_1 from './giang/aic-10-1.mjs';
+
 export default {
   lessons: [
     {
@@ -145,6 +147,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: nhờ Claude Code thêm trang xem lịch cho repo datlich rồi mở trình duyệt thấy bảng. Cài và đăng nhập, bốn màn hình đầu tiên, một luật cấm đọc .env, ba câu hỏi quyền gặp thật, từ chối một script không đọc nổi, đọc diff, thử phá để lộ chỗ test chưa canh. Có mô phỏng "cho phép hay từ chối".',
       content: `
+${G10_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Claude Code from zero: install, sign in, and stand guard</h2>
@@ -259,7 +262,17 @@ ${BANG('Phòng', 'Người đặt', 'Từ', 'Đến')}
 <h3>Step 7. Read the diff, then break it</h3>
 <p>Leave Claude Code with <code>/exit</code>, or use another terminal.</p>
 ${ra(DIFF)}
-<p>One file, 41 new lines, nothing removed. Claim two is true. Can you say what <code>padStart(2, '0')</code> is for? It turns 9 into 09.</p>
+<p>One file, 41 new lines, nothing removed. Claim two is true.</p>
+<p>Read all 41 once. About thirty of them are HTML and CSS, and you judged those with your eyes in step 6. Then stop at three lines, because these make decisions:</p>
+<table>
+<thead><tr><th>The line</th><th>What it decides</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><code>const hang = [...danhSach]</code></td><td>Sorts a copy. I removed the <code>[...]</code> to see: after one visit to the page, the API <code>GET /lich</code> answered in a different order</td><td>Good. Keep it</td></tr>
+<tr><td><code>&lt;td&gt;\${thoatHtml(o)}&lt;/td&gt;</code></td><td>What a visitor's browser receives when a name contains code</td><td>Good. But who guards it?</td></tr>
+<tr><td><code>req.url === '/'</code></td><td>Which address gets the page. It must match exactly, so <code>/?x=1</code> answers 404</td><td><strong>Suspicious.</strong> A link shared in a chat app often gets a tail added</td></tr>
+</tbody>
+</table>
+<p>The suspicious line is not wrong for today's task. You asked for <code>GET /</code> and you got it. But now you know where the edge is, so you decide: fix it now, or write it down. That is what reading a diff is for. Look for lines that compare, change shared data, or handle something a stranger typed.</p>
 <p>Claim three is the interesting one. <code>thoatHtml</code> turns <code>&lt;</code> into a harmless code, so a person who books with the name <code>&lt;script&gt;…</code> cannot run a program in your visitors' browsers. Is any test guarding that line? Save the good version with <code>git add</code>, remove the call, and run the tests:</p>
 ${ra(PHA)}
 <p><strong>Still nine green.</strong> The protection is gone and no test noticed. The next person, or the next agent, could delete it while "tidying up", and you would never know. So write the missing test at the end of <code>test/trang.test.mjs</code>:</p>
@@ -443,7 +456,17 @@ ${BANG('Phòng', 'Người đặt', 'Từ', 'Đến')}
 <h3>Bước 7. Đọc diff, rồi thử phá</h3>
 <p>Thoát Claude Code bằng <code>/exit</code>, hoặc dùng một terminal khác.</p>
 ${ra(DIFF)}
-<p>Một tệp, 41 dòng mới, không xoá dòng nào. Lời khẳng định thứ hai đúng. Bạn nói được <code>padStart(2, '0')</code> để làm gì không? Nó biến 9 thành 09.</p>
+<p>Một tệp, 41 dòng mới, không xoá dòng nào. Lời khẳng định thứ hai đúng.</p>
+<p>Đọc hết 41 dòng một lượt. Khoảng ba mươi dòng là HTML và CSS, những dòng đó bạn đã chấm bằng mắt ở bước 6. Rồi dừng lại ở ba dòng, vì ba dòng này đang quyết định thay bạn:</p>
+<table>
+<thead><tr><th>Dòng</th><th>Nó quyết định gì</th><th>Kết luận</th></tr></thead>
+<tbody>
+<tr><td><code>const hang = [...danhSach]</code></td><td>Xếp trên một bản sao. Mình thử bỏ <code>[...]</code>: mở trang một lần xong, API <code>GET /lich</code> trả lời theo thứ tự khác</td><td>Tốt. Giữ nguyên</td></tr>
+<tr><td><code>&lt;td&gt;\${thoatHtml(o)}&lt;/td&gt;</code></td><td>Trình duyệt của người xem nhận được gì khi một cái tên có chứa mã</td><td>Tốt. Nhưng ai canh nó?</td></tr>
+<tr><td><code>req.url === '/'</code></td><td>Địa chỉ nào thì ra trang. Phải khớp y hệt, nên <code>/?x=1</code> trả về 404</td><td><strong>Đáng nghi.</strong> Link gửi qua ứng dụng chat hay bị gắn thêm đuôi</td></tr>
+</tbody>
+</table>
+<p>Dòng đáng nghi không sai với việc hôm nay. Bạn xin <code>GET /</code> và bạn có <code>GET /</code>. Nhưng giờ bạn biết cái mép nằm ở đâu, nên bạn là người quyết: sửa luôn, hay ghi lại để sau. Đọc diff là để làm việc đó. Tìm những dòng so sánh, những dòng sửa dữ liệu dùng chung, và những dòng cầm thứ do người lạ gõ vào.</p>
 <p>Lời thứ ba mới thú vị. <code>thoatHtml</code> đổi dấu <code>&lt;</code> thành một mã vô hại, để người đặt phòng với cái tên <code>&lt;script&gt;…</code> không chạy được chương trình trong trình duyệt của người xem. Có bài test nào canh dòng đó không? Cất bản tốt bằng <code>git add</code>, bỏ lời gọi đó đi, rồi chạy test:</p>
 ${ra(PHA)}
 <p><strong>Vẫn chín cái xanh.</strong> Lớp bảo vệ đã mất mà không bài test nào hay. Người sau, hoặc agent sau, có thể xoá nó trong lúc "dọn cho gọn", và bạn sẽ không bao giờ biết. Vậy thì viết bài test còn thiếu vào cuối <code>test/trang.test.mjs</code>:</p>

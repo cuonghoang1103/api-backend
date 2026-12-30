@@ -71,6 +71,9 @@ import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { useDich } from '@/lib/useDich';
 import { dichThongBao } from '@/components/code-lab/cham/dichThongBao';
 import { chuMayChu, dich, ngonDich, vung } from '@/lib/dich';
+import { KiemBai } from '@/components/code-lab/kiemBai/KiemBai';
+import type { NapVaoKhung } from '@/components/code-lab/kiemBai/KhungMo';
+import { dangBai, keoCham, loiChao } from '@/components/code-lab/kiemBai/banHoc';
 
 /** Đề đa ngôn ngữ (07/12/2026): mọi tệp ở chung `files` (lưu/nộp một lần), editor chỉ hiện tệp của ngôn ngữ đang chọn — `laTepCua` (luotNop.ts). */
 const TEP_KHOI_DAU: Record<Exclude<NgonLam, 'javascript'>, string> = { java: 'Solution.java', python: 'solution.py' };
@@ -300,13 +303,18 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
   /* Báo chuyện cho CuongMini (gan/tinhHuong.ts): chờ chấm, xanh, đỏ, gõ. Cờ máy diễn mới tắt thì các lời gọi này không làm gì. */
   const saiLien = useRef(0); const dangChamTruoc = useRef(false); const lanGo = useRef(0);
   useEffect(() => {
-    if (cham.dang) { dangChamTruoc.current = true; baoTinhHuong('codelab.cham'); return; } if (!dangChamTruoc.current) return; dangChamTruoc.current = false;
-    if (!cham.ketQua && !cham.loiNap) { if (cham.loi) baoTinhHuong('may.loi'); else thoiTinhHuong('codelab.cham'); return; } // máy chấm hỏng, không phải code người học sai
+    if (cham.dang) { dangChamTruoc.current = true; baoTinhHuong(cham.dang === 'nop' ? 'codelab.hoiHop' : 'codelab.cham'); return; } if (!dangChamTruoc.current) return; dangChamTruoc.current = false;
+    if (!cham.ketQua && !cham.loiNap) { if (cham.loi) baoTinhHuong('may.loi'); else { thoiTinhHuong('codelab.cham'); thoiTinhHuong('codelab.hoiHop'); } return; } // máy chấm hỏng, không phải code người học sai
     const loi = !!cham.loiNap; const dat = !loi && (cham.dat === cham.tong || (cham.cheDo === 'nop' && !!cham.ketQua && chapNhan(tj, cham.ketQua))) && cham.tong > 0; saiLien.current = dat ? 0 : saiLien.current + 1;
-    baoTinhHuong(chuyenChamXong({ dat: dat ? cham.tong : cham.dat, tong: cham.tong, loi, saiLien: saiLien.current }));
+    baoTinhHuong(chuyenChamXong({ dat: dat ? cham.tong : cham.dat, tong: cham.tong, loi, saiLien: saiLien.current }), { keo: dat ? undefined : keoCham(cham) ?? undefined });
   }, [cham, tj]);
   useEffect(() => { lanGo.current += 1; /* mấy lần đầu là nạp bài; gõ đủ một lúc mới kể là đang viết mã */ if (lanGo.current > 25) { lanGo.current = 5; baoTinhHuong('codelab.go'); } }, [files]);
   useEffect(() => () => { thoiTinhHuong(); }, []);
+  // Chào theo dạng bài, một lần khi khung làm bài đã sẵn sàng; chờ một nhịp để người học thấy đề trước.
+  useEffect(() => { if (!sanSang || !ex) return undefined; const h = window.setTimeout(() => baoTinhHuong('codelab.mo', { keo: loiChao(dangBai(ex, loai)) }), 1500); return () => window.clearTimeout(h); }, [sanSang, ex?.id, loai]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* Mở tệp từ máy (components/code-lab/kiemBai): khung kiểm bài nằm trong `memo` nên nhận một hàm không đổi; phần thật đọc trạng thái mới nhất qua ref. */
+  const napTepMoi = useRef<NapVaoKhung>(() => null); const napTep = useCallback<NapVaoKhung>((gop, hoi) => napTepMoi.current(gop, hoi), []); const [choChay, setChoChay] = useState(false);
 
   /** Java (07/12/2026): chấm ở máy chấm máy nhà qua backend — cần đăng nhập; 'nop' được máy chủ lưu luôn. */
   const chamJava = useCallback(async (cheDo: 'chay' | 'nop') => {
@@ -354,6 +362,9 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
       setCham({ ...CHAM_RONG, loi: e instanceof Error ? e.message : String(e) });
     }
   }, [ex, tj, tepMap, cham.dang, laTinh, ngonDung, chamJava, demTienDo]);
+
+  // Vừa mở tệp: đợi mã mới vào khung soạn (và lượt chấm cũ xong) rồi mới chạy kiểm mẫu.
+  useEffect(() => { if (!choChay || cham.dang) return; setChoChay(false); void chayThu(); }, [choChay, cham.dang, chayThu]);
 
   const nop = useCallback(async () => {
     if (!ex || !tj || cham.dang) return;
@@ -470,7 +481,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
   const coThanhKiem = coMayCham && !laTinh;
   // Khung kiểm thử thấp khi chưa chạy (đủ thấy vài kiểm mẫu), cao hơn khi có kết quả — editor nhường chỗ.
   const tpH = coThanhKiem ? (cham.ketQua || cham.dang || cham.loi ? 360 : 196) : 0;
-  const rightChrome = 150 + tpH + (runOut != null ? 178 : 0) + (choMayChu ? 40 : 0) + (ngonDung !== 'javascript' ? 64 : 0);
+  const rightChrome = 150 + tpH + (runOut != null ? 178 : 0) + (choMayChu ? 40 : 0) + (ngonDung !== 'javascript' ? 64 : 0) + (laTinh ? 0 : 84);
   const editorHeight = inDesk ? 440 : isWide && wsH ? Math.min(1400, Math.max(200, wsH - rightChrome)) : 340;
 
   const save = async (markSolved = false) => {
@@ -587,6 +598,16 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
         <button type="button" className="underline" onClick={() => { setFiles(truoc); if (n && n !== ngonTruoc) chonNgon(ngonTruoc); toast.dismiss(t.id); }}>{dichChu('Hoàn tác', 'Undo')}</button>
       </span>
     ), { duration: 8000 });
+  };
+
+  napTepMoi.current = (gop, hoi) => {
+    const ghep = gop(files, { ngonCo }); const n = ghep.ngon; const truoc = files; const ngonTruoc = ngonDung;
+    const maKhoiDau = n && n !== 'javascript' ? daNgonDe?.khoiDau?.[n] : undefined;
+    const khoiDau: CodeBlock[] = !n || n === 'javascript' ? (ex.starterCodeJson ?? []).filter(n ? laTepCua('javascript') : () => true) : typeof maKhoiDau === 'string' ? [{ name: TEP_KHOI_DAU[n], language: n, code: maKhoiDau }] : [];
+    if (seMatBanNhap(files, ghep.files, n, khoiDau) && ghep.thay.length && !window.confirm(hoi(ghep.thay.length))) return null;
+    if (n && n !== ngonDung) chonNgon(n); else setCham(CHAM_RONG);
+    setFiles(ghep.files); if (coMayCham && !laTinh) setChoChay(true);
+    return { ghep, hoanTac: () => { setFiles(truoc); if (n && n !== ngonTruoc) chonNgon(ngonTruoc); else setCham(CHAM_RONG); } };
   };
 
   const TABS: Array<{ id: LeftTab; label: string; icon: React.ReactNode; badge?: number }> = [
@@ -958,6 +979,8 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
               <CheckCircle2 size={18} /> <span className="min-w-0 flex-1 truncate">{dichChu('Accepted! Bài tiếp theo:', 'Accepted! Next problem:')} <b>{nav.next.title}</b></span> <ChevronRight size={16} />
             </Link>
           )}
+
+          {sanSang && !laTinh && <KiemBai key={ex.id} ex={ex} lang={lang} coMayCham={coMayCham} isAuthed={isAuthed} runOut={chayConsole && runOut !== dich('Đang chạy…', 'Running…') ? runOut : null} nap={napTep} />}
 
           {sanSang && coThanhKiem && <TestPanel tj={tj} st={cham} videoHref={video} ngon={ngonDung} tenThamSo={tenThamSo} />}
           {laTinh && (cham.ketQua || cham.loi || cham.dang) && <TestPanel tj={tj} st={cham} videoHref={video} chiKetQua />}

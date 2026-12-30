@@ -19,6 +19,8 @@ import { pickLang } from '@/lib/utils';
 import { useDich } from '@/lib/useDich';
 import { dichThongBao } from './cham/dichThongBao';
 import { dich, ngonDich } from '@/lib/dich';
+import { ChuDanh } from './kiemBai/SoHaiBen';
+import { doanLech } from './kiemBai/soKetQua';
 
 export type CheDoCham = 'chay' | 'nop';
 
@@ -240,6 +242,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                 const loiChung = !!st.loiNap && !r.dat && r.thay === st.loiNap;
                 const coChiTiet = !an && !r.dat && !loiChung && !!(r.thay || r.mong);
                 const mo1 = mo[idx] ?? coChiTiet;
+                const mongHien = r.mong ? dichThongBao(r.mong) : ''; const thayHien = r.thay ? dichThongBao(r.thay) : ''; const khac = r.dat ? null : doanLech(mongHien, thayHien); // chỗ lệch được tô
                 return (
                   <li key={idx} className="cl-tp-case" data-ok={r.boQua ? 'skip' : r.dat ? 'true' : 'false'}>
                     <button type="button" className="cl-tp-row" onClick={() => setMo((m) => ({ ...m, [idx]: !mo1 }))} disabled={an || loiChung || (!r.thay && !r.mong)}>
@@ -261,8 +264,8 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                     {r.boQua && <p className="cl-tp-hint">{dichThongBao(r.boQua)}</p>}
                     {!an && mo1 && !loiChung && (r.thay || r.mong) && (
                       <dl className="cl-tp-io">
-                        {r.mong && <div><dt>{tr('Mong đợi', 'Expected')}</dt><dd><code>{dichThongBao(r.mong)}</code></dd></div>}
-                        {r.thay && <div><dt>{r.dat ? tr('Nhận', 'Got') : tr('Nhận được', 'Got')}</dt><dd><code>{dichThongBao(r.thay)}</code></dd></div>}
+                        {r.mong && <div><dt>{tr('Mong đợi', 'Expected')}</dt><dd><code><ChuDanh chu={mongHien} doan={khac?.mong} ben="mau" /></code></dd></div>}
+                        {r.thay && <div><dt>{r.dat ? tr('Nhận', 'Got') : tr('Nhận được', 'Got')}</dt><dd><code><ChuDanh chu={thayHien} doan={khac?.thay} ben="cua" /></code></dd></div>}
                       </dl>
                     )}
                     {!an && mo1 && r.bangSql && <BangSqlSo d={r.bangSql} />}

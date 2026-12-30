@@ -74,6 +74,10 @@ HỎNG người đặt là đối tượng   gửi: 201  trang chủ: mất
 HỎNG giờ là đối tượng         gửi: mất  trang chủ: mất
 5/9`;
 
+import G10_11 from './giang/aic-10-11.mjs';
+import G10_12 from './giang/aic-10-12.mjs';
+import G10_13 from './giang/aic-10-13.mjs';
+
 export default {
   lessons: [
     {
@@ -83,6 +87,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Nhiệm vụ 10 phút: giao cùng một việc nhỏ ở hai mức nghĩ rồi so hai bản sửa. Đo thật: việc rõ ràng thì năm kiểu chạy ra đúng cùng một đoạn mã; việc có góc khuất thì khác hẳn, nhưng thứ kéo điểm lên mạnh nhất lại là một câu nói rõ cách kiểm.',
       content: `
+${G10_11}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Model, effort and /usage: spend your quota where it counts</h2>
@@ -328,6 +333,7 @@ ${ds(['Việc rõ ràng thì mức nhẹ là đủ.', 'Nói thế nào là đún
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358 và tài liệu cùng ngày. Nhiệm vụ 10 phút: viết bốn dòng dặn rồi nhờ Claude "sửa giúp", và nhìn nó từ chối để hỏi ngược lại bạn. Rồi chọn nơi làm việc cho đúng: VS Code, ứng dụng máy tính, trên mây, điện thoại; dùng Projects, Artifacts và Research để học mà không giao não cho nó.',
       content: `
+${G10_12}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Claude Code</span>
 <h2>Beyond the terminal, and learning with Claude</h2>
@@ -557,6 +563,7 @@ ${ds(['Tự thử, xin gợi ý, tự làm, rồi mới nhờ chấm.', 'Bốn d
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358. Lab chương 10, chừng 60 tới 90 phút, làm tiếp trên repo datlich. Lan báo cả trang chết và lịch mất sạch. Bạn làm nó chết lại, viết test đỏ, sửa, cho người lạ soát, và đưa điểm từ 5/9 lên 9/9 bằng đúng bộ đồ nghề của chương. Có gợi ý ba bậc, có bảng tự chấm.',
       content: `
+${G10_13}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lab</span>
 <h2>Lab: "the whole site dies", from report to pull request</h2>

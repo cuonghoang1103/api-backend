@@ -1,3 +1,4 @@
+import G11_1 from './giang/twc-11-1.mjs';
 const REF = '?ref=%2Fcourses%2Ftailwind-css%2Flearn&reflabel=Tailwind%20CSS';
 /**
  * Tailwind CSS — Chương 11: Ôn thi.
@@ -18,6 +19,7 @@ export default {
       type: 'VIDEO',
       description: 'Ba cột. Cột A: những gì luôn đúng, không cần đo lại. Cột B: những gì chỉ đúng khi bạn đo — số của kho khác sẽ khác. Cột C: những gì trực giác nói, nhưng đo cho ra sai.',
       content: `
+${G11_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lesson 11.1</span>
 <h2>What survived measurement</h2>

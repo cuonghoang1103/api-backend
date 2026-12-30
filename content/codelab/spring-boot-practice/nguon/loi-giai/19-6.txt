@@ -1,0 +1,29 @@
+=== 196-1
+[vi]
+Đọc hai test đỏ. Cả hai cần trả mẫu form nhưng mỗi ô có thông báo riêng. Dùng errors.hasErrors() trước khi chuyển hướng.
+
+[code]
+
+Với days=2 và label rỗng, mẫu in REQUIRED ở label-error. Nếu chỉ kiểm days, ca này bị chuyển về danh sách. Khi cả hai ô hợp lệ, giữ redirect để tránh gửi lại POST.
+
+[en]
+Read the two failed tests. Both must return form but each field has its own message. Check errors.hasErrors() before redirecting.
+
+[code]
+
+With days=2 and a blank label, the template shows REQUIRED at label-error. Checking days alone would redirect this submission. Keep the redirect for valid input to prevent resubmission.
+
+=== 196-2
+[vi]
+Mở card.html. Giữ th:replace cho banner. Đổi th:utext thành th:text để tên có dấu ngoặc được in nguyên văn.
+
+[code]
+
+Mic hiển thị giống nhau ở cả hai bản, nhưng với <b>Lens</b> bạn cần thấy &lt;b&gt;Lens&lt;/b&gt; trong HTML. Nếu bỏ banner, test title sẽ trượt.
+
+[en]
+Open card.html. Keep th:replace for the banner and switch th:utext to th:text so the label stays literal.
+
+[code]
+
+Mic looks identical in both versions. With <b>Lens</b> the HTML must contain &lt;b&gt;Lens&lt;/b&gt;. Removing the banner fails title.

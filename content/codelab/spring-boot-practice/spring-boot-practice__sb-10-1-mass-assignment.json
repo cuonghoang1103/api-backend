@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A borrower updates a display name. An older kiosk sends the account ID too.</p><p>Mass assignment copies request fields directly into a stored object. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-1-mass-assignment\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose an input type that permits only name changes.</li></ul><pre>PATCH /me</pre><h4>Comparison case</h4><pre>Change photo\nPhoto(String url)</pre><p>Only the URL comes from the kiosk.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A rename also changes a loan ID. Reviewers find a copier before save.</p><p>A property copier can overwrite server-managed fields. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-1-mass-assignment\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Identify the first line to inspect before checking storage.</li></ul><pre>copyProperties(form,loan); save(loan);</pre><h4>Comparison case</h4><pre>loan.setName(form.name())\nID giữ nguyên~ID unchanged</pre><p>The setter changes only the name.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

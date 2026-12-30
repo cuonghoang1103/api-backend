@@ -23,19 +23,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>Two instances handle device lookups. Staff occasionally wait longer than half a second.</p><p>The 95th percentile is the time within which roughly 95% of requests finish. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read lesson 15.2 measurements.</li><li>The alert uses p95 above 500 ms.</li><li>Choose the conclusion.</li></ul><pre>mean: A 80 ms, B 303 ms\np95: B 353 ms, A 1007 ms</pre><h4>Comparison case</h4><pre>p95=500 ms\nKhông báo~No alert</pre><p>The threshold is strict.</p>",
-      "problemHtmlVi": "<p>Hai máy cùng nhận yêu cầu tra tên thiết bị. Nhân viên phàn nàn rằng thỉnh thoảng phải đợi hơn nửa giây.</p><p>p95 là mốc mà khoảng 95% lượt hoàn thành trong thời gian đó hoặc nhanh hơn. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc số đo bài 15.2.</li><li>Nếu cảnh báo dựa trên p95 vượt 500 ms, chọn kết luận.</li></ul><pre>mean: A 80 ms, B 303 ms\np95: B 353 ms, A 1007 ms</pre><h4>Trường hợp đối chiếu</h4><pre>p95=500 ms\nKhông báo~No alert</pre><p>Điều kiện là lớn hơn, không tính bằng.</p>",
+      "problemHtml": "<p>Two instances handle device lookups. Staff occasionally wait longer than half a second.</p><p>The 95th percentile is the time within which roughly 95% of requests finish. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read lesson 15.2 measurements.</li><li>The alert uses p95 above 500 ms.</li><li>Choose the conclusion.</li></ul><pre>mean: A 80 ms, B 303 ms\np95: B 353 ms, A 1007 ms</pre>",
+      "problemHtmlVi": "<p>Hai máy cùng nhận yêu cầu tra tên thiết bị. Nhân viên phàn nàn rằng thỉnh thoảng phải đợi hơn nửa giây.</p><p>p95 là mốc mà khoảng 95% lượt hoàn thành trong thời gian đó hoặc nhanh hơn. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-2-micrometer-prometheus\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc số đo bài 15.2.</li><li>Nếu cảnh báo dựa trên p95 vượt 500 ms, chọn kết luận.</li></ul><pre>mean: A 80 ms, B 303 ms\np95: B 353 ms, A 1007 ms</pre>",
       "inputSpec": "Two instances handle device lookups. Staff occasionally wait longer than half a second.|||Hai máy cùng nhận yêu cầu tra tên thiết bị. Nhân viên phàn nàn rằng thỉnh thoảng phải đợi hơn nửa giây.",
       "outputSpec": "Read lesson 15.2 measurements. The alert uses p95 above 500 ms. Choose the conclusion.|||Đọc số đo bài 15.2. Nếu cảnh báo dựa trên p95 vượt 500 ms, chọn kết luận.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "p95=500 ms",
-          "output": "Không báo~No alert",
-          "explanation": "The threshold is strict.|||Điều kiện là lớn hơn, không tính bằng."
+          "input": "The p95 is exactly at the 500 ms threshold.|||p95 vừa chạm ngưỡng 500 ms.",
+          "output": "The threshold is strict.|||Điều kiện là lớn hơn, không tính bằng.",
+          "explanation": "A has a 1007 ms p95 despite an 80 ms mean.|||A có p95 1007 ms dù trung bình chỉ 80 ms."
         }
       ],
       "hintsJson": [
@@ -104,7 +103,7 @@
           "loi": "The mean alone points to B.|||Nhìn trung bình sẽ ưu tiên nhầm B."
         },
         {
-          "loi": "Which column describes the slow tail? Compare each p95 with 500.|||Cột nào mô tả nhóm khách chờ lâu? So riêng p95 từng máy với 500."
+          "loi": "Averaging p95 values ignores the distribution and cannot give the combined percentile.|||Lấy trung bình hai p95 bỏ qua phân bố số lượt nên không cho phân vị chung."
         }
       ]
     },
@@ -281,10 +280,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Direct subtraction gives -81.|||Lấy hiệu trực tiếp cho -81."
+          "loi": "Direct subtraction gives -81 because the counter reset between samples.|||Trừ trực tiếp cho -81 vì bộ đếm đã về 0 giữa hai mẫu."
         },
         {
-          "loi": "What is the baseline after reset? Handle a decrease separately.|||Sau khi về 0, mốc gốc là gì? Tách trường hợp số giảm."
+          "loi": "Clamping a negative difference to zero loses four post-reset calls.|||Chặn hiệu âm về 0 làm mất bốn lượt sau khi đặt lại bộ đếm."
         }
       ]
     },
@@ -461,10 +460,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Counting IDs alone gives 1.|||Chỉ đếm mã cho 1."
+          "loi": "Counting IDs alone gives 1 because two routes share the same loan ID.|||Chỉ đếm mã cho 1 vì cách này gộp hai tuyến dùng chung mã phiếu."
         },
         {
-          "loi": "Does one ID share a series across routes? Use the complete pair as the key.|||Cùng mã nhưng khác tuyến có chung chuỗi không? Xét cả cặp làm khóa."
+          "loi": "Counting routes alone merges A:1 and A:2 despite their distinct labels.|||Chỉ đếm tuyến gộp A:1 và A:2 dù hai nhãn tạo hai chuỗi."
         }
       ]
     },
@@ -618,7 +617,7 @@
           "loi": "COUNT measures rows rather than requests.|||COUNT đếm dòng thay vì lượt."
         },
         {
-          "loi": "Can one row contain three errors? Filter codes before summing by route.|||Một dòng có thể chứa ba lỗi không? Lọc mã trước khi cộng theo tuyến."
+          "loi": "Filtering for two hits per row misses a route with two single-error rows.|||Lọc từng dòng có hits từ 2 bỏ sót tuyến có hai dòng mỗi dòng một lỗi."
         }
       ]
     }

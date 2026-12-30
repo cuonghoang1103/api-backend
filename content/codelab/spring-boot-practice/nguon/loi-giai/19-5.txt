@@ -1,0 +1,51 @@
+=== 195-1
+[vi]
+Theo đường đi của khách. /admin bị chặn nên Spring gửi họ tới /login. Nếu /login cũng bị chặn, vòng lặp bắt đầu lại. Mở riêng trang đăng nhập giữ được quyền của khu vực quản trị.
+
+Mở toàn bộ /admin để khách xem được nội dung riêng. Trang mặc định giảm cấu hình nhưng khó tùy biến.
+
+[en]
+Follow the guest. /admin redirects to /login. If /login is protected too, the cycle repeats. Opening only the login page keeps the admin rule intact.
+
+Opening all of /admin exposes private pages. The default page reduces setup but limits customization.
+
+=== 195-2
+[vi]
+Tách tên cụ thể khỏi cả nhóm đường dẫn. /logout không chứa /admin/ nhưng vẫn thuộc FORM. /apiary có bốn chữ đầu giống /api nhưng thiếu dấu phân cách nên vào OTHER.
+
+[code]
+
+Chỉ kiểm /admin/ bỏ sót /logout. Dùng matcher thật hỗ trợ mẫu phong phú nhưng cần Spring Security.
+
+[en]
+Separate exact paths from path groups. /logout belongs to FORM even outside /admin/. The first four characters of /apiary match /api, but the missing separator sends it to OTHER.
+
+[code]
+
+Checking only /admin/ misses logout. Real matchers support richer patterns but need Spring Security.
+
+=== 195-3
+[vi]
+Cookie chứng minh phiên đã mở. Bước kiểm CSRF còn đòi giá trị đi kèm form. Khi dùng tích hợp Spring và Thymeleaf, th:action trên form POST giúp thêm trường ẩn đúng cách.
+
+Tắt CSRF bỏ mất kiểm tra bảo vệ form. Gửi token qua tiêu đề hợp với JavaScript nhưng cần thêm mã khách.
+
+[en]
+The cookie identifies the session. CSRF protection additionally requires the form token. With Spring’s Thymeleaf integration, th:action on a POST form enables the hidden field.
+
+Disabling CSRF removes form protection. A token header suits JavaScript but needs client code.
+
+=== 195-4
+[vi]
+Hãy nghĩ đến hai ô đánh dấu. POST 0 mới đánh dấu ô phương thức, GET 1 chỉ đánh dấu ô token. Cần cả hai dấu mới gửi. Trong ứng dụng thật, máy chủ còn kiểm giá trị token chứ không chỉ kiểm có mặt.
+
+[code]
+
+Chỉ kiểm POST nhận cả yêu cầu thiếu token. Kiểm bằng MockMvc xác thực được chuỗi thật nhưng cần môi trường Spring.
+
+[en]
+Picture two checkboxes. POST 0 ticks only the method and GET 1 ticks only the token. Both must be checked. In production the server validates the actual token rather than checking presence.
+
+[code]
+
+Checking POST alone permits a missing token. MockMvc checks the actual chain but needs Spring.

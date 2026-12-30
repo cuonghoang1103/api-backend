@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The UI moves to port 8443. The browser blocks catalogue access.</p><p>CORS lets a server authorize browser access from other origins. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-4-cors-csrf\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Select the origin to allow for this page.</li></ul><pre>https://desk.test:8443/list</pre><h4>Comparison case</h4><pre>https://desk.test:443/list\nhttps://desk.test</pre><p>HTTPS defaults to port 443.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The management page sends a cross-origin PATCH. The server reports an error before the update handler runs.</p><p>A preflight asks the server for permission before a browser request. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-4-cors-csrf\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Select the preflight method here.</li></ul><pre>Access-Control-Request-Method: PATCH</pre><h4>Comparison case</h4><pre>Simple GET\nGET</pre><p>A simple GET may proceed directly.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

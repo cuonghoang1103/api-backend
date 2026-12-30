@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk wants to inspect receipts before opening. The team needs to read email without external delivery.</p><p>A fake SMTP server captures mail in a test environment. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-8-gui-email\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Select the destination for the internal check.</li></ul><pre>profile=local</pre><h4>Comparison case</h4><pre>Test email\n1</pre><p>The test mailbox captures one message.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A confirmation reaches the borrower’s inbox. Opening the loan immediately shows no record.</p><p>Uncommitted changes may be invisible to other readers. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-8-gui-email\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Identify the cause when delivery begins before persistence completes.</li></ul><pre>send → read → commit</pre><h4>Comparison case</h4><pre>commit → send → read\nCó phiếu~Visible</pre><p>The loan was committed before the read.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

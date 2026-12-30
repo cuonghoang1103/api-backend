@@ -23,19 +23,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>A developer creates a fresh lock per checkout. On Java 21 a virtual thread still holds its carrier while waiting.</p><p>Pinning prevents a virtual thread from releasing its carrier while blocked. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read this Java 21 trace with Thread.sleep inside synchronized.</li><li>Choose the cause.</li></ul><pre>VirtualThread[#20]/runnable@ForkJoinPool-1-worker-1 reason:MONITOR\n    Pin.check(_Pin.java:4) &lt;== monitors:1</pre><h4>Comparison case</h4><pre>Thread.sleep(100) outside the lock\nKhông giữ monitor~No monitor held</pre><p>This wait is outside synchronized.</p>",
-      "problemHtmlVi": "<p>Một lập trình viên tạo khóa mới cho mỗi lượt mượn. Trên Java 21, luồng ảo vẫn giữ luồng hệ điều hành khi đợi.</p><p>Pinning là lúc luồng ảo bị ghim vào luồng mang và không thể nhường nó trong khi chờ. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc dấu vết chạy Java 21 với Thread.sleep trong synchronized.</li><li>Chọn nguyên nhân.</li></ul><pre>VirtualThread[#20]/runnable@ForkJoinPool-1-worker-1 reason:MONITOR\n    Pin.check(_Pin.java:4) &lt;== monitors:1</pre><h4>Trường hợp đối chiếu</h4><pre>Thread.sleep(100) ngoài khóa\nKhông giữ monitor~No monitor held</pre><p>Lần chờ này không nằm trong synchronized.</p>",
+      "problemHtml": "<p>A developer creates a fresh lock per checkout. On Java 21 a virtual thread still holds its carrier while waiting.</p><p>Pinning prevents a virtual thread from releasing its carrier while blocked. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read this Java 21 trace with Thread.sleep inside synchronized.</li><li>Choose the cause.</li></ul><pre>VirtualThread[#20]/runnable@ForkJoinPool-1-worker-1 reason:MONITOR\n    Pin.check(_Pin.java:4) &lt;== monitors:1</pre>",
+      "problemHtmlVi": "<p>Một lập trình viên tạo khóa mới cho mỗi lượt mượn. Trên Java 21, luồng ảo vẫn giữ luồng hệ điều hành khi đợi.</p><p>Pinning là lúc luồng ảo bị ghim vào luồng mang và không thể nhường nó trong khi chờ. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc dấu vết chạy Java 21 với Thread.sleep trong synchronized.</li><li>Chọn nguyên nhân.</li></ul><pre>VirtualThread[#20]/runnable@ForkJoinPool-1-worker-1 reason:MONITOR\n    Pin.check(_Pin.java:4) &lt;== monitors:1</pre>",
       "inputSpec": "A developer creates a fresh lock per checkout. On Java 21 a virtual thread still holds its carrier while waiting.|||Một lập trình viên tạo khóa mới cho mỗi lượt mượn. Trên Java 21, luồng ảo vẫn giữ luồng hệ điều hành khi đợi.",
       "outputSpec": "Read this Java 21 trace with Thread.sleep inside synchronized. Choose the cause.|||Đọc dấu vết chạy Java 21 với Thread.sleep trong synchronized. Chọn nguyên nhân.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "Thread.sleep(100) ngoài khóa~Thread.sleep(100) outside the lock",
-          "output": "Không giữ monitor~No monitor held",
-          "explanation": "This wait is outside synchronized.|||Lần chờ này không nằm trong synchronized."
+          "input": "Thread.sleep(100) outside the lock|||Thread.sleep(100) ngoài khóa",
+          "output": "This wait is outside synchronized.|||Lần chờ này không nằm trong synchronized.",
+          "explanation": "MONITOR indicates pinning while holding a monitor.|||MONITOR cho thấy luồng bị ghim khi giữ khóa."
         }
       ],
       "hintsJson": [
@@ -104,7 +103,7 @@
           "loi": "Searching for a shared lock misses this case.|||Tìm khóa dùng chung không giải thích ca này."
         },
         {
-          "loi": "Does another thread share the lock? Distinguish lock contention from carrier retention.|||Có luồng nào dùng chung khóa không? Phân biệt tranh khóa với giữ luồng mang."
+          "loi": "Looking for contention ignores the private lock created for each call.|||Tìm tranh chấp giữa hai yêu cầu bỏ qua việc mỗi lần gọi tạo một khóa riêng."
         }
       ]
     },
@@ -284,7 +283,7 @@
           "loi": "Integer division gives two waves and misses the last request.|||Chia nguyên cho hai đợt, bỏ sót lượt cuối."
         },
         {
-          "loi": "Does a partial final batch still take the full time? Count the waves of work.|||Nhóm cuối chưa đầy có phải chờ đủ thời gian không? Đếm số đợt cần chạy."
+          "loi": "Always adding a wave overcounts eight requests on four threads.|||Luôn cộng một đợt khiến tám lượt trên bốn luồng phải chờ thừa một đợt."
         }
       ]
     },
@@ -305,19 +304,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>The team enables virtual threads for concurrent lookups. They raise Tomcat’s thread limit, but the database pool stays unchanged.</p><p>Request threads and JDBC connections are separate resources. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Each request holds one connection for 100 ms.</li><li>Choose the theoretical ceiling with a saturated pool and no other bottleneck.</li></ul><pre>spring.threads.virtual.enabled=true\nserver.tomcat.threads.max=400\nspring.datasource.hikari.maximum-pool-size=8</pre><h4>Comparison case</h4><pre>pool=3 hold=100ms\n30</pre><p>Three connections each handle ten requests.</p>",
-      "problemHtmlVi": "<p>Nhóm bật luồng ảo để xử lý nhiều lần tra cứu cùng lúc. Sau đó họ tăng giới hạn luồng Tomcat nhưng số kết nối kho vẫn giữ nguyên.</p><p>Luồng xử lý yêu cầu và kết nối JDBC là hai tài nguyên riêng. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mỗi lượt cần một kết nối suốt 100 ms.</li><li>Chọn giới hạn lý thuyết khi pool luôn bận và không có điểm nghẽn khác.</li></ul><pre>spring.threads.virtual.enabled=true\nserver.tomcat.threads.max=400\nspring.datasource.hikari.maximum-pool-size=8</pre><h4>Trường hợp đối chiếu</h4><pre>pool=3 hold=100ms\n30</pre><p>Ba kết nối mỗi kết nối làm mười lượt.</p>",
+      "problemHtml": "<p>The team enables virtual threads for concurrent lookups. They raise Tomcat’s thread limit, but the database pool stays unchanged.</p><p>Request threads and JDBC connections are separate resources. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Each request holds one connection for 100 ms.</li><li>Choose the theoretical ceiling with a saturated pool and no other bottleneck.</li></ul><pre>spring.threads.virtual.enabled=true\nserver.tomcat.threads.max=400\nspring.datasource.hikari.maximum-pool-size=8</pre>",
+      "problemHtmlVi": "<p>Nhóm bật luồng ảo để xử lý nhiều lần tra cứu cùng lúc. Sau đó họ tăng giới hạn luồng Tomcat nhưng số kết nối kho vẫn giữ nguyên.</p><p>Luồng xử lý yêu cầu và kết nối JDBC là hai tài nguyên riêng. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mỗi lượt cần một kết nối suốt 100 ms.</li><li>Chọn giới hạn lý thuyết khi pool luôn bận và không có điểm nghẽn khác.</li></ul><pre>spring.threads.virtual.enabled=true\nserver.tomcat.threads.max=400\nspring.datasource.hikari.maximum-pool-size=8</pre>",
       "inputSpec": "The team enables virtual threads for concurrent lookups. They raise Tomcat’s thread limit, but the database pool stays unchanged.|||Nhóm bật luồng ảo để xử lý nhiều lần tra cứu cùng lúc. Sau đó họ tăng giới hạn luồng Tomcat nhưng số kết nối kho vẫn giữ nguyên.",
       "outputSpec": "Each request holds one connection for 100 ms. Choose the theoretical ceiling with a saturated pool and no other bottleneck.|||Mỗi lượt cần một kết nối suốt 100 ms. Chọn giới hạn lý thuyết khi pool luôn bận và không có điểm nghẽn khác.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "pool=3 hold=100ms",
-          "output": "30",
-          "explanation": "Three connections each handle ten requests.|||Ba kết nối mỗi kết nối làm mười lượt."
+          "input": "The desk has three connections, each held for 100 ms per call.|||Quầy có ba kết nối, mỗi lượt giữ một kết nối 100 ms.",
+          "output": "Three connections handle at most 30 requests per second.|||Ba kết nối phục vụ tối đa 30 lượt mỗi giây.",
+          "explanation": "Each connection serves at most ten requests per second.|||Mỗi kết nối phục vụ tối đa 10 lượt mỗi giây."
         }
       ],
       "hintsJson": [
@@ -386,7 +384,7 @@
           "loi": "Using thread count as pool size overstates capacity.|||Lấy số luồng làm số kết nối cho kết quả quá lớn."
         },
         {
-          "loi": "Which setting limits concurrent JDBC users? Calculate the per-connection rate.|||Tham số nào giới hạn số lượt cùng dùng JDBC? Tính số lượt mỗi kết nối phục vụ trong một giây."
+          "loi": "Multiplying Tomcat threads by JDBC rate assumes a dedicated connection per thread.|||Nhân số luồng Tomcat với tốc độ JDBC giả định mỗi luồng có kết nối riêng."
         }
       ]
     },
@@ -563,10 +561,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Subtracting reservations alone can exceed demand.|||Chỉ trừ phần dự phòng có thể nhận quá số người chờ."
+          "loi": "Subtracting reservations alone can exceed demand.|||Chỉ trừ phần dự phòng có thể nhận quá số người chờ vì số chỗ trống có thể lớn hơn hàng đợi."
         },
         {
-          "loi": "What if fewer callers are waiting than slots available? Compute usable capacity and compare it with demand.|||Còn chỗ nhưng ít khách thì nhận bao nhiêu? Tính số chỗ dùng được rồi so với số khách."
+          "loi": "Subtracting seven from five gives negative capacity although the desk can only admit zero.|||Trừ thẳng 7 khỏi 5 cho số chỗ âm dù quầy chỉ có thể từ chối hết."
         }
       ]
     }

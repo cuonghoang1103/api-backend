@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The scanner accepts a microphone then finds a blank label. Staff need to know whether to rescan it.</p><p>Commit makes the changes in a transaction permanent. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-5-transaction\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>How many rows remain in the starter?</li></ul><pre>@Entity\nclass Device {\n    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)\n    Long id;\n    String label;\n    protected Device() {}\n    Device(String label) { this.label = label; }\n}\n\ninterface Devices extends JpaRepository&lt;Device,Long&gt; {\n    List&lt;Device&gt; findByLabel(String label);\n}\n\n@Service\nclass Desk {\n    private final Devices devices;\n    Desk(Devices devices) { this.devices = devices; }\n\n    @Transactional\n    public void receive(List&lt;String&gt; labels) throws java.io.IOException {\n        for (String label : labels) {\n            if (label.isBlank()) throw new java.io.IOException(\"empty\");\n            devices.save(new Device(label));\n        }\n    }\n}</pre><h4>Comparison case</h4><pre>partial · rollbackFor=IOException.class\nremaining=0</pre><p>With rollback configured for IOException, the Mic insert is undone. The count is zero.</p>",

@@ -23,19 +23,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>The team compares Spring with authentication and tracing against a Node endpoint serving a list. Management wants to choose a platform from the results.</p><p>A controlled comparison holds other relevant conditions constant. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose a change that helps compare platform costs for the same production workload.</li></ul><pre>Spring: auth + trace + list\nNode: list</pre><h4>Comparison case</h4><pre>Same query, different datasets\nĐồng bộ dữ liệu~Match datasets</pre><p>Row counts can change query costs.</p>",
-      "problemHtmlVi": "<p>Nhóm so quầy Spring có xác thực và tracing với một máy Node chỉ trả danh sách. Quản lý muốn chọn nền tảng dựa vào kết quả.</p><p>Một phép so sánh có kiểm soát giữ các điều kiện ngoài yếu tố cần đo giống nhau. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn thay đổi giúp so chi phí của hai nền tảng khi cùng phục vụ quầy thật.</li></ul><pre>Spring: auth + trace + list\nNode: list</pre><h4>Trường hợp đối chiếu</h4><pre>Cùng truy vấn, khác dữ liệu\nĐồng bộ dữ liệu~Match datasets</pre><p>Số dòng có thể làm thay đổi chi phí đọc.</p>",
+      "problemHtml": "<p>The team compares Spring with authentication and tracing against a Node endpoint serving a list. Management wants to choose a platform from the results.</p><p>A controlled comparison holds other relevant conditions constant. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose a change that helps compare platform costs for the same production workload.</li></ul><pre>Spring: auth + trace + list\nNode: list</pre>",
+      "problemHtmlVi": "<p>Nhóm so quầy Spring có xác thực và tracing với một máy Node chỉ trả danh sách. Quản lý muốn chọn nền tảng dựa vào kết quả.</p><p>Một phép so sánh có kiểm soát giữ các điều kiện ngoài yếu tố cần đo giống nhau. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn thay đổi giúp so chi phí của hai nền tảng khi cùng phục vụ quầy thật.</li></ul><pre>Spring: auth + trace + list\nNode: list</pre>",
       "inputSpec": "The team compares Spring with authentication and tracing against a Node endpoint serving a list. Management wants to choose a platform from the results.|||Nhóm so quầy Spring có xác thực và tracing với một máy Node chỉ trả danh sách. Quản lý muốn chọn nền tảng dựa vào kết quả.",
       "outputSpec": "Choose a change that helps compare platform costs for the same production workload.|||Chọn thay đổi giúp so chi phí của hai nền tảng khi cùng phục vụ quầy thật.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "Cùng truy vấn, khác dữ liệu~Same query, different datasets",
-          "output": "Đồng bộ dữ liệu~Match datasets",
-          "explanation": "Row counts can change query costs.|||Số dòng có thể làm thay đổi chi phí đọc."
+          "input": "Same query, different datasets|||Cùng truy vấn, khác dữ liệu",
+          "output": "Row counts can change query costs.|||Số dòng có thể làm thay đổi chi phí đọc.",
+          "explanation": "Both sides must perform the same business work.|||Hai phía cần thực hiện cùng yêu cầu nghiệp vụ."
         }
       ],
       "hintsJson": [
@@ -104,7 +103,7 @@
           "loi": "Throughput alone mixes in feature costs.|||Chỉ so số lượt mỗi giây lẫn chi phí của các tính năng."
         },
         {
-          "loi": "Do both servers do the same work? List each server’s processing steps.|||Hai máy đang làm cùng công việc chưa? Liệt kê các bước xử lý mỗi bên."
+          "loi": "Discarding failures makes a server rejecting many clients look faster.|||Bỏ các lượt lỗi khiến máy từ chối nhiều khách có vẻ nhanh hơn thực tế."
         }
       ]
     },
@@ -281,10 +280,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Taking the longest duration gives only 20.|||Lấy thời gian dài nhất chỉ cho 20."
+          "loi": "Taking the longest duration gives only 20 because this assumes concurrent work.|||Lấy thời gian dài nhất chỉ cho 20 vì cách này giả định các việc chạy đồng thời."
         },
         {
-          "loi": "Do synchronous callbacks overlap? Sum the preceding work.|||Các tác vụ đồng bộ có chồng thời gian không? Cộng thời gian đứng trước khách."
+          "loi": "Adding the count produces 38 ms by treating a count as a duration.|||Cộng cả số lượt vào thời gian chờ khiến ca mẫu thành 38 ms vì nhầm số đếm với thời lượng."
         }
       ]
     },
@@ -305,19 +304,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>The Node desk runs two processes on two cores. After scaling, the database reports more connections.</p><p>Each process can own a separate pool behind the same HTTP port. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Each process has a pool capped at seven connections.</li><li>Choose the combined maximum when both are full.</li></ul><pre>workers=2 max=7</pre><h4>Comparison case</h4><pre>workers=3 max=4\n12</pre><p>Three processes can each hold four connections.</p>",
-      "problemHtmlVi": "<p>Quầy Node chạy hai tiến trình để dùng hai nhân CPU. Sau khi nhân bản, cơ sở dữ liệu báo số kết nối tăng.</p><p>Mỗi tiến trình có thể giữ pool riêng ngay cả khi dùng chung cổng HTTP. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mỗi tiến trình mở pool tối đa 7 kết nối.</li><li>Chọn tổng số kết nối có thể dùng khi cả hai pool đầy.</li></ul><pre>workers=2 max=7</pre><h4>Trường hợp đối chiếu</h4><pre>workers=3 max=4\n12</pre><p>Ba tiến trình có thể giữ bốn kết nối mỗi bên.</p>",
+      "problemHtml": "<p>The Node desk runs two processes on two cores. After scaling, the database reports more connections.</p><p>Each process can own a separate pool behind the same HTTP port. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Each process has a pool capped at seven connections.</li><li>Choose the combined maximum when both are full.</li></ul><pre>workers=2 max=7</pre>",
+      "problemHtmlVi": "<p>Quầy Node chạy hai tiến trình để dùng hai nhân CPU. Sau khi nhân bản, cơ sở dữ liệu báo số kết nối tăng.</p><p>Mỗi tiến trình có thể giữ pool riêng ngay cả khi dùng chung cổng HTTP. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-4-spring-vs-node\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mỗi tiến trình mở pool tối đa 7 kết nối.</li><li>Chọn tổng số kết nối có thể dùng khi cả hai pool đầy.</li></ul><pre>workers=2 max=7</pre>",
       "inputSpec": "The Node desk runs two processes on two cores. After scaling, the database reports more connections.|||Quầy Node chạy hai tiến trình để dùng hai nhân CPU. Sau khi nhân bản, cơ sở dữ liệu báo số kết nối tăng.",
       "outputSpec": "Each process has a pool capped at seven connections. Choose the combined maximum when both are full.|||Mỗi tiến trình mở pool tối đa 7 kết nối. Chọn tổng số kết nối có thể dùng khi cả hai pool đầy.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "workers=3 max=4",
-          "output": "12",
-          "explanation": "Three processes can each hold four connections.|||Ba tiến trình có thể giữ bốn kết nối mỗi bên."
+          "input": "Three processes can each hold up to four connections.|||Ba tiến trình giữ tối đa bốn kết nối mỗi bên.",
+          "output": "The three processes can hold at most twelve connections combined.|||Tổng trần là 12 kết nối cho cả ba tiến trình.",
+          "explanation": "Two full pools use 14 connections.|||Hai pool đầy dùng 14 kết nối."
         }
       ],
       "hintsJson": [
@@ -386,7 +384,7 @@
           "loi": "One pool ignores the second process.|||Chỉ tính một pool bỏ qua tiến trình thứ hai."
         },
         {
-          "loi": "Is a pool created per host or per process? Add both pool limits.|||Pool được tạo một lần cho máy hay cho từng tiến trình? Tính tổng giới hạn của hai pool."
+          "loi": "Dividing seven slots between workers ignores their independent pools.|||Chia bảy kết nối cho hai tiến trình bỏ qua việc mỗi tiến trình có pool riêng."
         }
       ]
     },
@@ -563,10 +561,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Rounding up assigns twenty application slots.|||Làm tròn lên cấp tổng cộng 20 chỗ cho ứng dụng."
+          "loi": "Rounding up assigns twenty application slots.|||Làm tròn lên cấp 20 chỗ cho ứng dụng dù sau khi dành riêng chỉ còn 17 chỗ."
         },
         {
-          "loi": "Can the remainder fund one more slot for everyone? Subtract reservations then divide equally.|||Phần dư có đủ cấp thêm cho tất cả không? Trừ phần dành riêng rồi chia đều."
+          "loi": "Dividing before subtracting reservations allocates administrative slots to the app.|||Chia trước khi trừ phần dành riêng cấp cả chỗ quản trị cho ứng dụng."
         }
       ]
     }

@@ -39,8 +39,8 @@ const modules=[];
 process.env.PRO192_DUNG='1';
 try{
   assert.match(run(work,'javac',['-version']),/^javac 21\./);
-  for(const section of [3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(i=>course.sections[i])){
-    for(const item of section.lessons.filter(l=>l.type!=='QUIZ' && !['sb-moc-16','sb-moc-17'].includes(l.slug))){
+  for(const section of [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21].map(i=>course.sections[i])){
+    for(const item of section.lessons.filter(l=>l.type!=='QUIZ' && !/^sb-(?:moc-(?:1[6-9]|2\d)|bao-ve-du-an)/.test(l.slug))){
       if(!fs.existsSync(path.join(dir,item.slug+'.mjs')))continue;
       const m=(await import('./'+item.slug+'.mjs')).default;
       modules.push({slug:m.slug,name:m.ten,level:'INTERMEDIATE',description:m.de.map(d=>d.tieuDe.vi).join(' · ')});
@@ -68,7 +68,7 @@ try{
   }
   const track={groupSlug:'cuongthai',slug:'spring-boot-practice',name:'Spring Boot · Quầy mượn thiết bị',
     language:'java',color:'#438b26',docsUrl:'https://docs.spring.io/spring-boot/',status:'PUBLISHED',capNhatMoTa:true,level:'INTERMEDIATE',
-    description:'Chương 3–16 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.',modules};
+    description:'Chương 3–17 và 19–21 · Spring Boot 4.1.2, JDK 21. Luyện Java và PostgreSQL trên web, chạy dự án Maven trên máy. Kiến thức Java hiện đại ở bộ Java Core chuyên sâu.',modules};
   fs.writeFileSync(path.join(dir,'../_track.json'),JSON.stringify(track,null,2)+'\n');
 } finally{
   fs.rmSync(work,{recursive:true,force:true});

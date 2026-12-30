@@ -23,19 +23,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>Existing loans still finish but new customers wait. Support sends three dashboard samples ten seconds apart.</p><p>HikariCP reuses connections. Active counts borrowed connections, idle counts free ones and pending counts waiting threads. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read the simulated chart.</li><li>Each block is one waiting thread.</li><li>Choose the supported conclusion and next check.</li></ul><pre>time      active  idle  max  pending\n00:15:00     6      0    6   ██         2\n00:15:10     6      0    6   █████      5\n00:15:20     6      0    6   █████████  9</pre><h4>Comparison case</h4><pre>active=4 idle=2 pending=0 max=6\n2</pre><p>Two connections are available for new borrowers.</p>",
-      "problemHtmlVi": "<p>Quầy vẫn trả được phiếu nhưng khách mới phải đợi. Người trực gửi ba mẫu cách nhau 10 giây từ bảng giám sát.</p><p>HikariCP giữ một nhóm kết nối dùng lại, active là số đang mượn, idle là số rảnh và pending là số luồng đang đợi. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc biểu đồ giả lập dưới đây.</li><li>Mỗi khối là một luồng chờ.</li><li>Chọn kết luận đủ bằng chứng và bước kiểm tiếp theo.</li></ul><pre>time      active  idle  max  pending\n00:15:00     6      0    6   ██         2\n00:15:10     6      0    6   █████      5\n00:15:20     6      0    6   █████████  9</pre><h4>Trường hợp đối chiếu</h4><pre>active=4 idle=2 pending=0 max=6\n2</pre><p>Hai kết nối sẵn sàng cho lần mượn tiếp theo.</p>",
+      "problemHtml": "<p>Existing loans still finish but new customers wait. Support sends three dashboard samples ten seconds apart.</p><p>HikariCP reuses connections. Active counts borrowed connections, idle counts free ones and pending counts waiting threads. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read the simulated chart.</li><li>Each block is one waiting thread.</li><li>Choose the supported conclusion and next check.</li></ul><pre>time      active  idle  max  pending\n00:15:00     6      0    6   ██         2\n00:15:10     6      0    6   █████      5\n00:15:20     6      0    6   █████████  9</pre>",
+      "problemHtmlVi": "<p>Quầy vẫn trả được phiếu nhưng khách mới phải đợi. Người trực gửi ba mẫu cách nhau 10 giây từ bảng giám sát.</p><p>HikariCP giữ một nhóm kết nối dùng lại, active là số đang mượn, idle là số rảnh và pending là số luồng đang đợi. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc biểu đồ giả lập dưới đây.</li><li>Mỗi khối là một luồng chờ.</li><li>Chọn kết luận đủ bằng chứng và bước kiểm tiếp theo.</li></ul><pre>time      active  idle  max  pending\n00:15:00     6      0    6   ██         2\n00:15:10     6      0    6   █████      5\n00:15:20     6      0    6   █████████  9</pre>",
       "inputSpec": "Existing loans still finish but new customers wait. Support sends three dashboard samples ten seconds apart.|||Quầy vẫn trả được phiếu nhưng khách mới phải đợi. Người trực gửi ba mẫu cách nhau 10 giây từ bảng giám sát.",
       "outputSpec": "Read the simulated chart. Each block is one waiting thread. Choose the supported conclusion and next check.|||Đọc biểu đồ giả lập dưới đây. Mỗi khối là một luồng chờ. Chọn kết luận đủ bằng chứng và bước kiểm tiếp theo.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "active=4 idle=2 pending=0 max=6",
-          "output": "2",
-          "explanation": "Two connections are available for new borrowers.|||Hai kết nối sẵn sàng cho lần mượn tiếp theo."
+          "input": "Four of six connections are busy and two are idle.|||Trong sáu kết nối có bốn đang dùng và hai đang rảnh.",
+          "output": "Two connections are available for new borrowers.|||Hai kết nối sẵn sàng cho lần mượn tiếp theo.",
+          "explanation": "With active at max and zero idle, new callers may have to wait.|||Khi active bằng max và idle bằng 0, yêu cầu mới có thể phải chờ."
         }
       ],
       "hintsJson": [
@@ -101,10 +100,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Pending alone cannot identify the cause.|||Chỉ nhìn pending không xác định được nguyên nhân."
+          "loi": "Pending alone cannot identify the cause.|||Chỉ nhìn pending không xác định được nguyên nhân vì cả tải cao và giữ kết nối lâu đều có thể tạo hàng chờ."
         },
         {
-          "loi": "Which line rises while the other two stay flat? Compare active with max and inspect pending.|||Đường nào tăng trong khi hai đường kia đứng yên? So active với max rồi xem pending."
+          "loi": "Declaring a leak from three snapshots ignores successive borrowers reusing six connections.|||Kết luận rò rỉ từ ba ảnh chụp bỏ qua khả năng các lượt mượn thay nhau dùng cùng sáu kết nối."
         }
       ]
     },
@@ -284,7 +283,7 @@
           "loi": "Dividing per connection first discards fractions.|||Chia từng kết nối trước làm mất phần dư."
         },
         {
-          "loi": "How many milliseconds make a second? Compute available connection time in one second.|||Một giây có bao nhiêu mili giây? Tính tổng thời gian kết nối có sẵn trong một giây."
+          "loi": "Treating milliseconds as seconds understates capacity by a factor of one thousand.|||Dùng số mili giây như số giây làm trần phục vụ nhỏ hơn một nghìn lần."
         }
       ]
     },
@@ -305,19 +304,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>The first lookup succeeds at the test desk. The same thread fails on the second lookup with no other customers.</p><p>Closing a borrowed HikariCP connection returns it to the pool. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Inspect the stack trace from lab 16.5. count closes the statement and result but acquires its connection before try.</li><li>Choose the fix.</li></ul><pre>java.sql.SQLTransientConnectionException: HikariPool-3 - Connection is not available, request timed out after 306ms (total=1, active=1, idle=0, waiting=0)\nat lab.Desk.count(Desk.java:28)</pre><h4>Comparison case</h4><pre>active=0 idle=1\n1</pre><p>The returned connection can be reused.</p>",
-      "problemHtmlVi": "<p>Tại quầy thử, lần đọc đầu thành công. Lần đọc kế tiếp cùng luồng thất bại dù không có khách khác.</p><p>Đóng kết nối vay từ HikariCP trả nó về pool để dùng lại. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Xem đoạn stack trace từ lab 16.5.</li><li>Hàm count đã đóng câu lệnh và kết quả nhưng lấy connection trước khối try.</li><li>Chọn sửa đổi cần làm.</li></ul><pre>java.sql.SQLTransientConnectionException: HikariPool-3 - Connection is not available, request timed out after 306ms (total=1, active=1, idle=0, waiting=0)\nat lab.Desk.count(Desk.java:28)</pre><h4>Trường hợp đối chiếu</h4><pre>active=0 idle=1\n1</pre><p>Kết nối đã được trả nên có thể mượn lại.</p>",
+      "problemHtml": "<p>The first lookup succeeds at the test desk. The same thread fails on the second lookup with no other customers.</p><p>Closing a borrowed HikariCP connection returns it to the pool. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Inspect the stack trace from lab 16.5. count closes the statement and result but acquires its connection before try.</li><li>Choose the fix.</li></ul><pre>java.sql.SQLTransientConnectionException: HikariPool-3 - Connection is not available, request timed out after 306ms (total=1, active=1, idle=0, waiting=0)\nat lab.Desk.count(Desk.java:28)</pre>",
+      "problemHtmlVi": "<p>Tại quầy thử, lần đọc đầu thành công. Lần đọc kế tiếp cùng luồng thất bại dù không có khách khác.</p><p>Đóng kết nối vay từ HikariCP trả nó về pool để dùng lại. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Xem đoạn stack trace từ lab 16.5.</li><li>Hàm count đã đóng câu lệnh và kết quả nhưng lấy connection trước khối try.</li><li>Chọn sửa đổi cần làm.</li></ul><pre>java.sql.SQLTransientConnectionException: HikariPool-3 - Connection is not available, request timed out after 306ms (total=1, active=1, idle=0, waiting=0)\nat lab.Desk.count(Desk.java:28)</pre>",
       "inputSpec": "The first lookup succeeds at the test desk. The same thread fails on the second lookup with no other customers.|||Tại quầy thử, lần đọc đầu thành công. Lần đọc kế tiếp cùng luồng thất bại dù không có khách khác.",
       "outputSpec": "Inspect the stack trace from lab 16.5. count closes the statement and result but acquires its connection before try. Choose the fix.|||Xem đoạn stack trace từ lab 16.5. Hàm count đã đóng câu lệnh và kết quả nhưng lấy connection trước khối try. Chọn sửa đổi cần làm.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "active=0 idle=1",
-          "output": "1",
-          "explanation": "The returned connection can be reused.|||Kết nối đã được trả nên có thể mượn lại."
+          "input": "Closing the connection leaves one idle slot.|||Sau khi đóng kết nối, pool có một chỗ rảnh.",
+          "output": "The returned connection can be reused.|||Kết nối đã được trả nên có thể mượn lại.",
+          "explanation": "The first call retains the connection, blocking the second.|||Lần đầu giữ kết nối nên lần sau không lấy được."
         }
       ],
       "hintsJson": [
@@ -383,10 +381,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "A larger timeout only prolongs the wait.|||Tăng timeout chỉ khiến lượt sau chờ lâu hơn."
+          "loi": "A larger timeout only prolongs the wait.|||Tăng timeout chỉ khiến lượt sau chờ lâu hơn vì kết nối cũ chưa được trả."
         },
         {
-          "loi": "Who still holds the sole connection? Inspect the first call’s resource lifetime.|||Ai đang giữ kết nối duy nhất? Xem vòng đời tài nguyên ở lần gọi đầu."
+          "loi": "Closing only ResultSet leaves the connection borrowed because their lifetimes differ.|||Chỉ đóng ResultSet khiến connection vẫn bị giữ vì hai tài nguyên có vòng đời riêng."
         }
       ]
     },
@@ -563,10 +561,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Integer division first gives zero.|||Chia nguyên trước cho 0."
+          "loi": "Integer division first gives zero.|||Chia nguyên trước cho 0 vì phần lẻ của giây bị bỏ trước khi đổi sang mili giây."
         },
         {
-          "loi": "Which ratio has units of seconds? Divide in-flight count by throughput.|||Đại lượng nào có đơn vị giây? Chia số lượt đang xử lý cho thông lượng."
+          "loi": "Inverting the ratio produces inverse time instead of duration.|||Đảo phân số cho số lượt trên mỗi giây chia cho số lượt nên đơn vị không còn là thời gian."
         }
       ]
     }

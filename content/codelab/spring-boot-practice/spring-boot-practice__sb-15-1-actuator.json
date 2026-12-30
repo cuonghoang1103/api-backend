@@ -23,19 +23,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>At midnight overall health turns red. The desk still issues devices but confirmation emails are waiting.</p><p>Actuator separates liveness, whether the process is alive, from readiness, whether it can take traffic. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read the measurements from lesson 15.1.</li><li>Checkout needs the database while mail runs in the background.</li><li>Choose the first response.</li></ul><pre>/actuator/health             HTTP 503 · 0.639705s\n/actuator/health/liveness    HTTP 200 · 0.017520s\n/actuator/health/readiness   HTTP 200 · 0.008991s</pre><h4>Comparison case</h4><pre>liveness=200 readiness=503\nTạm ngừng nhận khách~Pause traffic</pre><p>The process is alive but cannot accept more traffic.</p>",
-      "problemHtmlVi": "<p>Nửa đêm, người trực thấy đèn tổng đỏ. Quầy vẫn cấp máy nhưng thư xác nhận đang nằm chờ.</p><p>Actuator có hai phép kiểm riêng, liveness hỏi tiến trình còn sống và readiness hỏi máy có nhận thêm việc được không. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc số đo ở bài 15.1.</li><li>Quầy cần kho dữ liệu để cấp máy, còn gửi thư là việc nền.</li><li>Chọn bước đầu tiên.</li></ul><pre>/actuator/health             HTTP 503 · 0.639705s\n/actuator/health/liveness    HTTP 200 · 0.017520s\n/actuator/health/readiness   HTTP 200 · 0.008991s</pre><h4>Trường hợp đối chiếu</h4><pre>liveness=200 readiness=503\nTạm ngừng nhận khách~Pause traffic</pre><p>Máy còn sống nhưng chưa nhận thêm yêu cầu được.</p>",
+      "problemHtml": "<p>At midnight overall health turns red. The desk still issues devices but confirmation emails are waiting.</p><p>Actuator separates liveness, whether the process is alive, from readiness, whether it can take traffic. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Read the measurements from lesson 15.1.</li><li>Checkout needs the database while mail runs in the background.</li><li>Choose the first response.</li></ul><pre>/actuator/health             HTTP 503 · 0.639705s\n/actuator/health/liveness    HTTP 200 · 0.017520s\n/actuator/health/readiness   HTTP 200 · 0.008991s</pre>",
+      "problemHtmlVi": "<p>Nửa đêm, người trực thấy đèn tổng đỏ. Quầy vẫn cấp máy nhưng thư xác nhận đang nằm chờ.</p><p>Actuator có hai phép kiểm riêng, liveness hỏi tiến trình còn sống và readiness hỏi máy có nhận thêm việc được không. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Đọc số đo ở bài 15.1.</li><li>Quầy cần kho dữ liệu để cấp máy, còn gửi thư là việc nền.</li><li>Chọn bước đầu tiên.</li></ul><pre>/actuator/health             HTTP 503 · 0.639705s\n/actuator/health/liveness    HTTP 200 · 0.017520s\n/actuator/health/readiness   HTTP 200 · 0.008991s</pre>",
       "inputSpec": "At midnight overall health turns red. The desk still issues devices but confirmation emails are waiting.|||Nửa đêm, người trực thấy đèn tổng đỏ. Quầy vẫn cấp máy nhưng thư xác nhận đang nằm chờ.",
       "outputSpec": "Read the measurements from lesson 15.1. Checkout needs the database while mail runs in the background. Choose the first response.|||Đọc số đo ở bài 15.1. Quầy cần kho dữ liệu để cấp máy, còn gửi thư là việc nền. Chọn bước đầu tiên.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "liveness=200 readiness=503",
-          "output": "Tạm ngừng nhận khách~Pause traffic",
-          "explanation": "The process is alive but cannot accept more traffic.|||Máy còn sống nhưng chưa nhận thêm yêu cầu được."
+          "input": "The process is alive but readiness returns 503.|||Máy còn sống nhưng phép kiểm sẵn sàng trả 503.",
+          "output": "The process is alive but cannot accept more traffic.|||Máy còn sống nhưng chưa nhận thêm yêu cầu được.",
+          "explanation": "Both checks return 200, so the instance can take traffic.|||Hai phép kiểm đều trả 200 nên máy vẫn nhận khách được."
         }
       ],
       "hintsJson": [
@@ -104,7 +103,7 @@
           "loi": "Restarting on the 503 alone interrupts service.|||Khởi động lại chỉ vì 503 làm gián đoạn quầy."
         },
         {
-          "loi": "Which lights matter for serving customers? Separate overall health from routing.|||Hai đèn nào liên quan đến việc nhận khách? Tách sức khỏe tổng khỏi quyết định định tuyến."
+          "loi": "Removing the instance on overall failure discards a ready server.|||Tắt định tuyến vì sức khỏe tổng đỏ làm mất máy vẫn sẵn sàng nhận khách."
         }
       ]
     },
@@ -281,10 +280,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Reading overall health first triggers a restart.|||Đọc mã tổng trước khiến máy bị khởi động lại."
+          "loi": "Checking overall health first restarts the instance even though liveness returns 200.|||Đọc mã tổng trước làm máy khởi động lại dù liveness vẫn trả 200."
         },
         {
-          "loi": "Which failure takes priority? Check liveness first.|||Hai đèn cùng đỏ thì ưu tiên gì? Kiểm liveness trước."
+          "loi": "Checking readiness first returns DRAIN when both probes fail despite a required restart.|||Kiểm readiness trước sẽ trả DRAIN khi cả hai đèn đỏ dù tiến trình cần khởi động lại."
         }
       ]
     },
@@ -305,19 +304,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>Operations moved Actuator to a separate port. A reviewer finds it reachable from every network.</p><p>Exposure selects HTTP endpoints. Authorization controls who may call them. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Only the internal monitor needs health and prometheus.</li><li>Choose the best proposal.</li></ul><pre>management.endpoints.web.exposure.include=*</pre><h4>Comparison case</h4><pre>include=health\n1</pre><p>Only health is selected for exposure.</p>",
-      "problemHtmlVi": "<p>Nhóm vận hành chuyển Actuator sang cổng riêng. Người duyệt phát hiện cổng đó vẫn nhận kết nối từ mọi mạng.</p><p>Exposure quyết định điểm nào được mở qua HTTP, còn phân quyền quyết định ai được gọi. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chỉ máy giám sát nội bộ cần health và prometheus.</li><li>Chọn đề xuất phù hợp nhất.</li></ul><pre>management.endpoints.web.exposure.include=*</pre><h4>Trường hợp đối chiếu</h4><pre>include=health\n1</pre><p>Chỉ health được chọn trong danh sách mở.</p>",
+      "problemHtml": "<p>Operations moved Actuator to a separate port. A reviewer finds it reachable from every network.</p><p>Exposure selects HTTP endpoints. Authorization controls who may call them. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Only the internal monitor needs health and prometheus.</li><li>Choose the best proposal.</li></ul><pre>management.endpoints.web.exposure.include=*</pre>",
+      "problemHtmlVi": "<p>Nhóm vận hành chuyển Actuator sang cổng riêng. Người duyệt phát hiện cổng đó vẫn nhận kết nối từ mọi mạng.</p><p>Exposure quyết định điểm nào được mở qua HTTP, còn phân quyền quyết định ai được gọi. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chỉ máy giám sát nội bộ cần health và prometheus.</li><li>Chọn đề xuất phù hợp nhất.</li></ul><pre>management.endpoints.web.exposure.include=*</pre>",
       "inputSpec": "Operations moved Actuator to a separate port. A reviewer finds it reachable from every network.|||Nhóm vận hành chuyển Actuator sang cổng riêng. Người duyệt phát hiện cổng đó vẫn nhận kết nối từ mọi mạng.",
       "outputSpec": "Only the internal monitor needs health and prometheus. Choose the best proposal.|||Chỉ máy giám sát nội bộ cần health và prometheus. Chọn đề xuất phù hợp nhất.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "include=health",
-          "output": "1",
-          "explanation": "Only health is selected for exposure.|||Chỉ health được chọn trong danh sách mở."
+          "input": "Only health appears in the HTTP exposure list.|||Danh sách mở ra HTTP chỉ ghi health.",
+          "output": "Only health is selected for exposure.|||Chỉ health được chọn trong danh sách mở.",
+          "explanation": "A separate port needs network controls.|||Cổng riêng cần quy tắc mạng đi kèm."
         }
       ],
       "hintsJson": [
@@ -383,10 +381,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Changing the port alone leaves endpoints exposed.|||Chỉ đổi cổng vẫn để lộ các điểm quản trị."
+          "loi": "Changing the port alone leaves endpoints exposed.|||Chỉ đổi cổng vẫn để lộ các điểm quản trị vì máy chủ còn lắng nghe trên mọi địa chỉ."
         },
         {
-          "loi": "Does a new port change who can connect? Check both exposure and network reachability.|||Đổi số cổng có thay đổi người được vào không? Xét cả danh sách mở và đường mạng."
+          "loi": "Hiding paths in the documentation leaves the endpoints reachable.|||Ẩn đường dẫn trong tài liệu vẫn để máy ngoài mạng gọi được endpoint."
         }
       ]
     },
@@ -563,10 +561,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Alphabetical sorting changes input order.|||Sắp chữ làm đổi thứ tự ban đầu."
+          "loi": "Alphabetical sorting changes input order.|||Sắp chữ làm đổi thứ tự ban đầu dù đề yêu cầu giữ thứ tự cấu hình."
         },
         {
-          "loi": "What happens to a name in both lists? Filter the first list using the second.|||Tên xuất hiện ở cả hai bên thì sao? Dùng danh sách thứ hai để lọc danh sách đầu."
+          "loi": "Treating env,loggers as one name keeps both endpoints exposed.|||Coi env,loggers là một tên khiến cả hai mục vẫn được mở."
         }
       ]
     }

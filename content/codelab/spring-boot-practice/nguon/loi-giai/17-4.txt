@@ -1,0 +1,55 @@
+=== 174-1
+[vi]
+Đặt hai mốc cạnh nhau. Lúc tiến trình db vừa chạy, việc phục hồi có thể còn tiếp diễn. Đến khi healthcheck đạt, Compose mới có bằng chứng để tạo api.
+
+Chọn service_healthy. Nếu db hỏng sau khi api chạy rồi, depends_on không tự giải quyết chuyện đó. Ứng dụng vẫn cần xử lý mất kết nối.
+
+[en]
+Place the two milestones side by side. Recovery can continue after db starts. A passing healthcheck gives Compose a reason to create api.
+
+Choose service_healthy. If db fails after startup, depends_on does not resolve the outage. The application still needs to handle connection loss.
+
+=== 174-2
+[vi]
+Lượt đầu có chỉ số 0. Nếu đã UP thì cần in 1. Bởi vậy cộng một. Với DOWN UP UP, indexOf trả 1 nên in 2.
+
+[code]
+
+Ca không có UP cũng dùng được công thức. indexOf trả -1, cộng một thành 0. Trong dự án, nếu cần phân biệt hết thời gian với lỗi cấu hình, nên trả một trạng thái rõ hơn số 0.
+
+[en]
+The first attempt has index zero, so a successful first probe must print one. Add one. For DOWN UP UP, indexOf returns one and the output is two.
+
+[code]
+
+With no UP, indexOf returns -1 and adding one gives zero. In production, use a richer status if timeouts and configuration errors need different treatment.
+
+=== 174-3
+[vi]
+Đọc từ phía người dùng vào trong. Máy chủ nhận ở 127.0.0.1:8090, rồi chuyển vào 8080. Chuỗi có ba phần theo đúng đường đi đó.
+
+Nếu bỏ địa chỉ, thử tại máy vẫn có thể thành công nhưng phạm vi mở rộng hơn yêu cầu. Đừng dùng kết quả gọi thành công để suy ra cổng chỉ nhận kết nối nội bộ.
+
+[en]
+Follow the request inward. The host accepts 127.0.0.1:8090 and forwards to 8080. The three parts follow that path.
+
+Without the address, a local test may still work while exposure extends beyond the requirement. A successful local request cannot establish that a port is local only.
+
+=== 174-4
+[vi]
+Bạn có đúng ba ký tự. Muốn cả hai đứng trước A thì A buộc phải ở cuối. Vậy không cần đếm riêng từng điều kiện.
+
+[code]
+
+DAR có D trước A nhưng thiếu R nên EARLY. RDA và DRA đều hợp lệ. Đòi đúng DRA sẽ loại nửa số thứ tự hợp lệ.
+
+Nếu thêm sự kiện khác, chẳng hạn ghi báo cáo sau khi API chạy, phép kiểm ký tự cuối sẽ không còn đúng. Khi đó hãy so vị trí từng điều kiện với A.
+
+[en]
+There are exactly three symbols. For both prerequisites to precede A, A must be last. No separate count is needed.
+
+[code]
+
+DAR puts D before A but misses R, so it is EARLY. RDA and DRA both work. Requiring DRA rejects half the valid sequences.
+
+With another event such as reporting after startup, checking the last symbol would fail. Compare each prerequisite position with A instead.

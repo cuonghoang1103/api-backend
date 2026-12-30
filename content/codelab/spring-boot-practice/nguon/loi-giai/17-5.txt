@@ -1,0 +1,18 @@
+=== 175-1
+[vi]
+Đọc staging và production cạnh nhau. Chúng chỉ khác giá trị đưa vào Environment, nên mã phải đọc cùng một khóa trong cả hai lần. Ca missing cho biết thêm một điều, thiếu khóa thì phải dừng ngay.
+
+[code]
+
+Với stock-test, getRequiredProperty trả lại đúng tên ấy. Với môi trường rỗng, Spring ném IllegalStateException. Nếu thêm mặc định localhost, hai test có cấu hình vẫn xanh, chỉ missing bắt được lỗi.
+
+Ở dự án lớn, gom tên máy, cổng và thời hạn vào lớp cấu hình có kiểm tra. Cách đó phát hiện lỗi sớm hơn nhưng cần khai báo kiểu và ràng buộc.
+
+[en]
+Compare staging and production. Only the supplied value changes, so both calls should read the same key. The missing case adds another requirement: stop immediately when the key is absent.
+
+[code]
+
+With stock-test, getRequiredProperty returns that name. With an empty environment, Spring throws IllegalStateException. A localhost default passes the configured tests but fails missing.
+
+For larger projects, grouping host, port and timeout into a validated configuration class catches errors earlier at the cost of defining types and constraints.

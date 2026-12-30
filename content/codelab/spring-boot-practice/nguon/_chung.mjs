@@ -18,6 +18,7 @@ import './_p9.mjs';
 import './_p11.mjs';
 import './_p4v.mjs';
 import './_p5v.mjs';
+import './_p6v.mjs';
 import course from '../../../courses/spring-boot.mjs';
 
 const json = name => JSON.parse(fs.readFileSync(new URL(name, import.meta.url)));
@@ -109,8 +110,9 @@ function build(key,topic,s,i) {
     const read = lap(l=>meta.moTa[l]+pre(code)+para('Chọn một phương án rồi chỉ ra dòng mã hoặc dấu vết quyết định kết quả.~Pick one answer and identify the line of code or evidence that decides it.',l));
     const solution=lap(l=>meta.giaiThich[l]+pre(proof[3]+'\n'+compare));
     question.giaiThich=bothHtml(solution);
-    const file='excerpt.txt';
-    return {...meta,moTa:read,ngonNgu:'java',phut:level===0?8:15,
+    const ts=/^21[1-4]$/.test(key) && /\b(const|let|type|function)\b/.test(code);
+    const file=ts?(code.includes('<span')?'Desk.tsx':'Desk.ts'):'excerpt.txt';
+    return {...meta,moTa:read,ngonNgu:ts?'typescript':'java',phut:level===0?8:15,
       khoiDau:{[file]:code},loiGiai:{[file]:code,'answer.txt':both(options[0])},tests:{loai:'choice',cauHoi:[question]},
       giaiThich:solution,viDu:[{input:proof[3],output:compare,explanation:pair('Ca đối chiếu từ dự án Maven.~Comparison run from the Maven project.')}],
       yeuCau:[pair('Nêu lý do trước khi xem kết quả mẫu.~Give your reasoning before checking the sample result.')],
@@ -189,6 +191,9 @@ export function lesson(url,ds) {
   const name=item.title.split('|||')[1].replace(' — ',' ');
   const ten=key.startsWith('m') ? section+'.'+(section===3?9:section===4?7:section===5?6:section===8?6:section===9?8:section===12?6:section===13?5:7)+' '+name.replace('🛠 ','') : name;
   const topic=item.title.split('|||')[0].replace(/^\d+\.\d+ — /,'');
-  const de=ds.map((s,i)=>teach(build(key,topic,s,i),s,key,i,slug,answers['sb-'+key+'-'+(i+1)]));
+  const de=ds.map((s,i)=>{
+    const projectKey=s.projectKey??key;
+    return teach(build(projectKey,topic,s,i),s,key,i,slug,answers['sb-'+key+'-'+(i+1)]);
+  });
   return {slug,ten,khoa:'spring-boot',ngonNgu:'java',de};
 }

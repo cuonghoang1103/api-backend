@@ -1,0 +1,18 @@
+=== 205-1
+[vi]
+Viết bốn cặp theo đúng thứ tự hiển thị. Đầu tiên là 9,4 rồi 7,3, 7,2 và 5,1. Đặt bút ở 7,3. Hai dòng kế tiếp là 7,2 và 5,1.
+
+[code]
+
+Chỉ so thời gian bỏ cả hai dòng có giờ 7. Thêm điều kiện cùng giờ và mã nhỏ hơn thì lấy được 7,2 mà không lấy lại 7,3. Nếu dùng <= cho mã thì trang trả [3, 2] và lặp mốc.
+
+Trong kho thật, chỉ mục theo hai trường giúp đọc theo thứ tự. Bài này chỉ kiểm quy tắc chọn dòng trong Java.
+
+[en]
+Write the pairs in display order: 9,4 then 7,3, 7,2 and 5,1. Place the cursor on 7,3. The next records are 7,2 and 5,1.
+
+[code]
+
+Time alone drops both rows at time seven. Allow an equal time with a smaller ID to include 7,2 without repeating 7,3. Using <= for IDs returns [3, 2] and repeats the cursor.
+
+A real store can use a compound index for this order. This lab checks row selection in Java alone.

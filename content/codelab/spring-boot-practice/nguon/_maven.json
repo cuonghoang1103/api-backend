@@ -1046,7 +1046,7 @@
         "OBS at lab.Desk.count(Desk.java:28)",
         "OBS empty=0",
         "OBS first=2",
-        "OBS java.sql.SQLTransientConnectionException: HikariPool-3 - Connection is not available, request timed out after 306ms (total=1, active=1, idle=0, waiting=0)",
+        "OBS java.sql.SQLTransientConnectionException: HikariPool-3 - Connection is not available, request timed out after 311ms (total=1, active=1, idle=0, waiting=0)",
         "OBS loans=2"
       ]
     },
@@ -1058,6 +1058,94 @@
         "OBS first=2",
         "OBS loans=2",
         "OBS second=2"
+      ]
+    }
+  },
+  "175": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "missing",
+        "production",
+        "staging"
+      ],
+      "trace": [
+        "OBS catalogue=localhost",
+        "OBS catalogue=localhost"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS catalogue=stock",
+        "OBS catalogue=stock-test"
+      ]
+    }
+  },
+  "196": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "days",
+        "label"
+      ],
+      "trace": [
+        "OBS 302 ",
+        "OBS 302 ",
+        "OBS 302 "
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 200 <form>",
+        "OBS 200 <form>",
+        "OBS 302 "
+      ]
+    }
+  },
+  "205": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "tie"
+      ],
+      "trace": [
+        "OBS [1]",
+        "OBS [4, 3]",
+        "OBS []"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS [2, 1]",
+        "OBS [4, 3]",
+        "OBS []"
+      ]
+    }
+  },
+  "215": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "attributes",
+        "replay"
+      ],
+      "trace": [
+        "OBS attributes=refresh=[hidden]; Path=/api/auth; Secure",
+        "OBS first=200 replay=200"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS attributes=refresh=[hidden]; Path=/api/auth; Secure; HttpOnly; SameSite=Lax",
+        "OBS first=200 replay=401"
       ]
     }
   },
@@ -1516,6 +1604,49 @@
       "trace": [
         "OBS [M, M]",
         "OBS [M]"
+      ]
+    }
+  },
+  "196b": {
+    "start": {
+      "count": 2,
+      "failed": [
+        "escaped"
+      ],
+      "trace": [
+        "OBS 200 <main><header>Desk</header><strong><b>Lens</b></strong></main>",
+        "OBS 200 <main><header>Desk</header><strong>Mic</strong></main>"
+      ]
+    },
+    "solved": {
+      "count": 2,
+      "failed": [],
+      "trace": [
+        "OBS 200 <main><header>Desk</header><strong>&lt;b&gt;Lens&lt;/b&gt;</strong></main>",
+        "OBS 200 <main><header>Desk</header><strong>Mic</strong></main>"
+      ]
+    }
+  },
+  "215b": {
+    "start": {
+      "count": 3,
+      "failed": [
+        "accepted",
+        "preflight"
+      ],
+      "trace": [
+        "OBS 200 ",
+        "OBS 200 Mic",
+        "OBS 403 Invalid CORS request"
+      ]
+    },
+    "solved": {
+      "count": 3,
+      "failed": [],
+      "trace": [
+        "OBS 200 ",
+        "OBS 200 Mic",
+        "OBS 403 Invalid CORS request"
       ]
     }
   }

@@ -23,19 +23,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>During a load test the desk freezes for three seconds. The report still shows a low p99 and the team plans to release.</p><p>A closed model waits for completions. An open model schedules arrivals independently of response time. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Each simulated client waits for its last response.</li><li>Explain why the report may miss waiting time.</li></ul><pre>10 clients, one request at a time</pre><h4>Comparison case</h4><pre>20 arrivals/s for 3 seconds\n60</pre><p>An open schedule plans sixty arrivals during the pause.</p>",
-      "problemHtmlVi": "<p>Trong lúc đo tải, quầy đứng hình ba giây. Báo cáo vẫn có p99 thấp và nhóm định duyệt bản phát hành.</p><p>Mô hình đóng đợi lượt trước xong mới gửi lượt sau, mô hình mở lập lịch đến độc lập với thời gian trả lời. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mỗi khách thử chỉ gửi lượt mới khi lượt trước xong.</li><li>Chọn lý do báo cáo có thể bỏ sót thời gian chờ.</li></ul><pre>10 clients, one request at a time</pre><h4>Trường hợp đối chiếu</h4><pre>20 lượt/s trong 3 giây\n60</pre><p>Lịch mở dự kiến 60 lượt trong khoảng dừng.</p>",
+      "problemHtml": "<p>During a load test the desk freezes for three seconds. The report still shows a low p99 and the team plans to release.</p><p>A closed model waits for completions. An open model schedules arrivals independently of response time. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Each simulated client waits for its last response.</li><li>Explain why the report may miss waiting time.</li></ul><pre>10 clients, one request at a time</pre>",
+      "problemHtmlVi": "<p>Trong lúc đo tải, quầy đứng hình ba giây. Báo cáo vẫn có p99 thấp và nhóm định duyệt bản phát hành.</p><p>Mô hình đóng đợi lượt trước xong mới gửi lượt sau, mô hình mở lập lịch đến độc lập với thời gian trả lời. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mỗi khách thử chỉ gửi lượt mới khi lượt trước xong.</li><li>Chọn lý do báo cáo có thể bỏ sót thời gian chờ.</li></ul><pre>10 clients, one request at a time</pre>",
       "inputSpec": "During a load test the desk freezes for three seconds. The report still shows a low p99 and the team plans to release.|||Trong lúc đo tải, quầy đứng hình ba giây. Báo cáo vẫn có p99 thấp và nhóm định duyệt bản phát hành.",
       "outputSpec": "Each simulated client waits for its last response. Explain why the report may miss waiting time.|||Mỗi khách thử chỉ gửi lượt mới khi lượt trước xong. Chọn lý do báo cáo có thể bỏ sót thời gian chờ.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "20 lượt/s trong 3 giây~20 arrivals/s for 3 seconds",
-          "output": "60",
-          "explanation": "An open schedule plans sixty arrivals during the pause.|||Lịch mở dự kiến 60 lượt trong khoảng dừng."
+          "input": "20 arrivals/s for 3 seconds|||20 lượt/s trong 3 giây",
+          "output": "An open schedule plans sixty arrivals during the pause.|||Lịch mở dự kiến 60 lượt trong khoảng dừng.",
+          "explanation": "Unsent requests have no response-time samples.|||Lượt chưa gửi không có mẫu thời gian phản hồi."
         }
       ],
       "hintsJson": [
@@ -104,7 +103,7 @@
           "loi": "p99 alone misses unscheduled requests.|||Chỉ nhìn p99 bỏ sót lượt không được sinh ra."
         },
         {
-          "loi": "Do simulated clients keep sending during the freeze? Consider arrivals that would have occurred during the pause.|||Trong lúc treo, khách thử có tiếp tục gửi không? Xem những lượt lẽ ra đến trong ba giây đó."
+          "loi": "Assuming all work finished overlooks clients waiting before sending again.|||Kết luận máy đã xử lý hết việc bỏ qua khách thử đang đợi phản hồi trước khi gửi tiếp."
         }
       ]
     },
@@ -281,10 +280,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Using >= gives 2.|||Dùng >= cho 2."
+          "loi": "Using >= gives 2 because it counts the request taking exactly 100 ms.|||Dùng >= cho 2 vì phép so sánh tính cả lượt vừa đúng 100 ms."
         },
         {
-          "loi": "Does an on-time request count? Separate the threshold from measurements.|||Một lượt đúng hạn có bị tính không? Tách ngưỡng khỏi dữ liệu đo."
+          "loi": "Counting faster requests reverses the slow-request measure.|||Đếm lượt nhanh hơn ngưỡng đảo ngược ý nghĩa của báo cáo chậm."
         }
       ]
     },
@@ -305,19 +304,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>Build A is measured immediately after startup, B after two trial runs. The team wants steady-state timings.</p><p>The JIT compiler optimizes frequently executed code as the application runs. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Pick a repeat test that matches the goal.</li></ul><pre>A: run 1 / B: run 3</pre><h4>Comparison case</h4><pre>Startup goal\nLượt đầu~First run</pre><p>The first run fits a startup benchmark.</p>",
-      "problemHtmlVi": "<p>Bản A được đo ngay sau khởi động, bản B được đo sau hai lần thử. Nhóm muốn so thời gian xử lý khi máy đã ổn định.</p><p>JIT biên dịch các đoạn mã chạy thường xuyên khi chương trình đang hoạt động. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn phép đo lại phù hợp với mục tiêu.</li></ul><pre>A: run 1 / B: run 3</pre><h4>Trường hợp đối chiếu</h4><pre>Mục tiêu khởi động\nLượt đầu~First run</pre><p>Lần đầu phù hợp khi muốn đo chi phí khởi động.</p>",
+      "problemHtml": "<p>Build A is measured immediately after startup, B after two trial runs. The team wants steady-state timings.</p><p>The JIT compiler optimizes frequently executed code as the application runs. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Pick a repeat test that matches the goal.</li></ul><pre>A: run 1 / B: run 3</pre>",
+      "problemHtmlVi": "<p>Bản A được đo ngay sau khởi động, bản B được đo sau hai lần thử. Nhóm muốn so thời gian xử lý khi máy đã ổn định.</p><p>JIT biên dịch các đoạn mã chạy thường xuyên khi chương trình đang hoạt động. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-16-3-do-tai\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn phép đo lại phù hợp với mục tiêu.</li></ul><pre>A: run 1 / B: run 3</pre>",
       "inputSpec": "Build A is measured immediately after startup, B after two trial runs. The team wants steady-state timings.|||Bản A được đo ngay sau khởi động, bản B được đo sau hai lần thử. Nhóm muốn so thời gian xử lý khi máy đã ổn định.",
       "outputSpec": "Pick a repeat test that matches the goal.|||Chọn phép đo lại phù hợp với mục tiêu.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "Mục tiêu khởi động~Startup goal",
-          "output": "Lượt đầu~First run",
-          "explanation": "The first run fits a startup benchmark.|||Lần đầu phù hợp khi muốn đo chi phí khởi động."
+          "input": "Startup goal|||Mục tiêu khởi động",
+          "output": "The first run fits a startup benchmark.|||Lần đầu phù hợp khi muốn đo chi phí khởi động.",
+          "explanation": "Cold measurements may include startup costs.|||Đo lúc máy lạnh có thể phản ánh chi phí khởi động."
         }
       ],
       "hintsJson": [
@@ -383,10 +381,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Repeating only B preserves the bias.|||Chỉ đo lại B giữ nguyên sai lệch."
+          "loi": "Repeating only B preserves the bias.|||Chỉ đo lại B giữ nguyên sai lệch vì A vẫn được đo lúc máy chưa ổn định."
         },
         {
-          "loi": "Did both builds receive equivalent preparation? Match the workload and warm-up conditions.|||Hai bản đã chạy cùng số lượt chuẩn bị chưa? Giữ kịch bản và điều kiện làm nóng giống nhau."
+          "loi": "Picking B’s fastest run hides variation across runs.|||Chọn lượt nhanh nhất của B che mất dao động giữa các lượt chạy."
         }
       ]
     },
@@ -536,7 +534,7 @@
           "loi": "Taking the largest row misses repeated work.|||Chỉ lấy dòng lớn nhất bỏ qua lượt lặp."
         },
         {
-          "loi": "How many results should one pattern on two instances produce? Aggregate by pattern before ranking.|||Hai máy cùng chạy một mẫu thì tính mấy dòng? Gộp theo mẫu trước khi xếp hạng."
+          "loi": "Using MAX gives list only 120 ms because it drops B’s 90 ms contribution.|||Lấy MAX cho list chỉ thấy 120 ms vì bỏ phần 90 ms ở máy B."
         }
       ]
     }

@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk sends a receipt after checkout. Responses are slow despite @Async.</p><p>An executor dispatches tasks to worker threads. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-1-async\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Identify the cause with async enabled but a call inside the same bean.</li></ul><pre>this.send()</pre><h4>Comparison case</h4><pre>sender.send()\nQua bean khác~Another bean</pre><p>Another bean can receive a proxied call.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk slows when the queue fills. The task runs on the HTTP thread.</p><p>A rejection policy handles new work when an executor is saturated. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-1-async\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Identify the policy while the executor is active.</li></ul><pre>queue full</pre><h4>Comparison case</h4><pre>queue free\nWorker</pre><p>Available capacity allows normal worker execution.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

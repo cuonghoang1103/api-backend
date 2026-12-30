@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk looks up loan 7. Two borrowers have that number in separate rooms.</p><p>Object authorization checks each record. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-2-idor\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose a private lookup predicate.</li></ul><pre>GET /loans/7</pre><h4>Comparison case</h4><pre>7 U1, 7 U2\n2 rows</pre><p>Number 7 alone matches both.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Staff see two errors on private loans. Policy hides whether someone else’s loan exists.</p><p>An API can use one status to hide existence. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-10-2-idor\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Pick the status for a foreign record when missing records return 404.</li></ul><pre>GET /loans/9</pre><h4>Comparison case</h4><pre>Own loan\n200</pre><p>The owner may read it.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

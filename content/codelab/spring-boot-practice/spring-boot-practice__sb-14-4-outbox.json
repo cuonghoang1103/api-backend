@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk saves a loan and stops before notification. After restart it has no record of pending work.</p><p>An outbox stores pending messages in the business transaction. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-4-outbox\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose what to persist with the loan.</li></ul><pre>save → crash</pre><h4>Comparison case</h4><pre>rollback\n0</pre><p>Both inserts roll back.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The relay publishes then stops before marking the row sent. The next scan finds a pending row.</p><p>At-least-once delivery permits duplicate receipts. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-4-outbox\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the possible consequence of retrying.</li></ul><pre>publish → crash → retry</pre><h4>Comparison case</h4><pre>publish → mark\nSENT</pre><p>The next scan skips sent rows.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

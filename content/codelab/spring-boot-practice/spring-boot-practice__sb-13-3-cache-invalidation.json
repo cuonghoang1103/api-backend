@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>One hundred kiosks request a label as its key expires. Storage gets a hundred simultaneous reads.</p><p>A cache stampede occurs when many requests reload one expired entry together. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose how to reduce reads within one process.</li></ul><pre>100 × M</pre><h4>Comparison case</h4><pre>M,L\n2</pre><p>Two distinct keys require separate loads.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Staff rename a device. A read between eviction and commit caches the old label again.</p><p>Commit makes a transaction’s changes durable. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose when to evict to prevent this sequence.</li></ul><pre>evict → read → commit</pre><h4>Comparison case</h4><pre>rollback\nGiữ tên cũ~Keep old name</pre><p>Storage retains the original value.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

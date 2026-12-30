@@ -32,6 +32,8 @@ try {
   node(exporter,'--track',track,'--kho');
   node('scripts/kiem-java-vao-ra.mjs','--bo',track,'--song','1');
   node('--import','tsx',src('_soat'));
+  node(src('_chu'));
+  node(src('_soat-java'));
   node('--import','tsx','--test','src/services/codeLab.practice.test.ts','frontend/src/lib/codelabToc.test.ts');
   const tsc='node_modules/typescript/bin/tsc';
   node(tsc,'--noEmit','--pretty','false','--target','ES2022','--module','NodeNext',

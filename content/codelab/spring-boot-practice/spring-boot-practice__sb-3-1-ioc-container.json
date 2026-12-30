@@ -494,7 +494,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A booking service now needs the return service. The team wants to know whether they wait for each other during construction.</p><p>A dependency cycle makes construction wait for itself. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-3-1-ioc-container\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read a root and a:b edges.</li><li>Return CYCLE for a reachable cycle, otherwise OK.</li><li>Use single-letter names and at most 20 nodes.</li></ul><p>This models named constructor dependencies. Spring also has providers and lazy proxies, so static edges cannot capture every creation path.</p><h4>Try this input</h4><pre>A A:B B:A</pre><pre>CYCLE</pre><p>In A A:B B:A, the search reaches A while A still waits for B. Neither can finish first, so the result is CYCLE.</p>",

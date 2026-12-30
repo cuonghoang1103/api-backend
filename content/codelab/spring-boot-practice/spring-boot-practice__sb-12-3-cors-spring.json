@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk and stock pages share an HTTP cache. Stock sometimes receives the desk origin header.</p><p>Vary identifies request headers that affect cache selection. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-3-cors-spring\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the header when responses vary by Origin.</li></ul><pre>GET /catalogue</pre><h4>Comparison case</h4><pre>Accept: text/plain\nVary: Accept</pre><p>Format negotiation can vary by Accept.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The page sends X-Desk. The browser stops at preflight despite an approved origin.</p><p>CORS also checks custom request headers. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-3-cors-spring\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose which setting needs X-Desk.</li></ul><pre>Access-Control-Request-Headers: X-Desk</pre><h4>Comparison case</h4><pre>X-Trace response\nexposedHeaders</pre><p>The page needs permission to read a custom response header.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

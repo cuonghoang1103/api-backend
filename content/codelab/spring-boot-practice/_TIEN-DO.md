@@ -1,3 +1,57 @@
+## Chương 17, 19, 20 và 21
+
+| Bài | Chọn | Java | SQL | Maven |
+|---|---:|---:|---:|---:|
+| 17.1 Dockerfile | 2 | 2 | 0 | 0 |
+| 17.2 Cấu hình | 2 | 2 | 0 | 0 |
+| 17.3 GitHub Actions | 2 | 2 | 0 | 0 |
+| 17.4 Compose | 2 | 2 | 0 | 0 |
+| 17.5 Lab | 0 | 0 | 0 | 1 |
+| 19.1 View | 2 | 2 | 0 | 0 |
+| 19.2 Thymeleaf | 2 | 2 | 0 | 0 |
+| 19.3 Form | 2 | 2 | 0 | 0 |
+| 19.4 Layout | 2 | 2 | 0 | 0 |
+| 19.5 Đăng nhập | 2 | 2 | 0 | 0 |
+| 19.6 Lab | 0 | 0 | 0 | 2 |
+| 20.1 Document | 2 | 2 | 0 | 0 |
+| 20.2 Spring Data | 2 | 2 | 0 | 0 |
+| 20.3 Chỉ mục | 2 | 2 | 0 | 0 |
+| 20.4 Đồng bộ | 2 | 2 | 0 | 0 |
+| 20.5 Lab | 0 | 0 | 0 | 1 |
+| 21.1 SPA | 3 | 1 | 0 | 0 |
+| 21.2 Refresh | 2 | 2 | 0 | 0 |
+| 21.3 Lỗi và CORS | 2 | 2 | 0 | 0 |
+| 21.4 Triển khai | 2 | 2 | 0 | 0 |
+| 21.5 Lab | 0 | 0 | 0 | 2 |
+| Mới | 35 | 33 | 0 | 6 |
+| Cả bộ | 191 | 167 | 30 | 55 |
+
+Sáu dự án mới nằm trong `nguon/du-an`. 175 dùng MockEnvironment. 196 và 196b dựng HTML qua Thymeleaf và MockMvc để kiểm vị trí lỗi, phần đầu trang và tên chứa thẻ. 205 chạy Java trong bộ nhớ. 215 kiểm thuộc tính cookie và việc dùng lại mã đã đổi. 215b kiểm GET, OPTIONS và nguồn bị từ chối trong Spring MVC.
+
+Câu chọn chương 15–16 và 17–21 có ví dụ bằng lời trong dữ liệu, bỏ khối đối chiếu khỏi đề. Mỗi đề trong phạm vi này có hai lỗi thường gặp. Các thẻ trùng đã được gộp. Trong 35 câu chọn mới, vị trí đáp án từ A đến D lần lượt có 11, 9, 8 và 7 câu. Sáu câu có đáp án dài nhất.
+
+### Kiểm từ gốc repo
+
+Đặt D là `content/codelab/spring-boot-practice/nguon`. Lệnh tổng hợp là `node "$D/_kiem.mjs"`. Lượt này chạy từng phần.
+
+- `node "$D/_maven.mjs"` chạy 49 dự án sẵn có. Chạy riêng 175, 196, 196b, 205, 215 và 215b bằng cùng lệnh kèm mã dự án. Tổng 159 test đạt ở 55 bản lời giải. Bản đầu trượt đúng tên test. Sáu bản sai mới đều bị bắt.
+- `node "$D/_kiem-khoa.mjs"` và lượt có `--public` đều qua. `node "$D/_http.mjs"` cần quyền mở cổng loopback. Chạy lại tại 127.0.0.1:8090 nhận 201, 200, 400, 404.
+- `node "$D/_dung.mjs" --all` qua toàn bộ 169 bài Java và mô hình phụ. Mỗi bản khởi đầu và bản sai mẫu trượt ít nhất một ca.
+- `node "$D/_pg.mjs" --track spring-boot-practice` và lượt có `--kho` đều qua 443 đề và 96 ca SQL trên PostgreSQL 14.19 qua socket Unix riêng.
+- `node scripts/kiem-java-vao-ra.mjs --bo spring-boot-practice --song 1` qua 671 ca ở 167 đề, trong đó 337 ca ẩn. Máy chấm chạy lời giải hai lần và kiểm bản đầu.
+- `node --import tsx "$D/_soat.mjs"`, `node "$D/_chu.mjs"` và `node "$D/_soat-java.mjs"` đều qua. Rà 2.658 gợi ý, không thấy câu trùng theo phép kiểm. Đối chiếu 331 ca theo bảng kết quả độc lập. Tính lại 132 ca mới từ lời đề bằng JavaScript và so từng kết quả, không thấy chênh lệch.
+- `node --import tsx --test src/services/codeLab.practice.test.ts frontend/src/lib/codelabToc.test.ts` qua 40 test. TypeScript qua kiểm toàn backend và hai tệp mục lục, dịch vụ. Kiểm cú pháp sáu đoạn TS/TSX sau khi điền đáp án bằng transpileModule. Thiếu Next trong frontend/node_modules nên bỏ qua kiểm toàn frontend. `git diff --check` sạch.
+
+### Năm đề cần duyệt kỹ
+
+17.1-2 giả định các lớp phụ thuộc tuyến tính. 17.3-4 chỉ xét lượt chưa hoàn thành. 19.2-2 mô phỏng hai ký tự, còn 19.6 kiểm HTML thật. 20.5 chỉ mô phỏng phân trang trong Java. 21.5-1 dùng mã ngẫu nhiên trong bộ nhớ, trả mã người mượn để test vòng đời cookie. Chưa chạy Docker, MongoDB hay trình duyệt. Dữ liệu explain lấy từ bài 20.3, dòng 460–462.
+
+### Ghi chú về khóa học
+
+Ở `content/courses/spring-boot/s20-mongodb.mjs`, dòng 122 ghi 16 MB. Dòng 55 ghi giới hạn 16.777.216 byte, chia cho 1.048.576 ở dòng 56 được 16 MiB. Nên thống nhất đơn vị.
+
+Ở `content/courses/spring-boot/s21-react-spring.mjs`, dòng 181 nói mã chèn qua XSS không đọc được biến trong module. Cần phân biệt với khả năng đọc dữ liệu từ phản hồi. Dòng 324 ghi nhận lượt refresh thành công 200 khi trang vẫn mở. HttpOnly bảo vệ giá trị cookie nhưng không bảo vệ thân phản hồi mà JavaScript được phép đọc.
+
 ## Chương 15 và 16
 
 | Bài | Chọn | Java | PostgreSQL | Maven |

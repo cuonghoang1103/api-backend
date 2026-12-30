@@ -494,7 +494,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Three filters add the desk, device and due date to a slip. Two have equal priority.</p><p>Injected list order determines which filter runs first. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-3-2-dependency-injection\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read name:signed-integer tokens.</li><li>Return comma-separated names by ascending number, preserving input order on ties.</li></ul><p>This models ordered list injection. Spring also considers PriorityOrdered and factory metadata.</p><h4>Try this input</h4><pre>B:5 A:5 C:-2</pre><pre>C,B,A</pre><p>For B:5 A:5 C:-2, C moves first. B stays ahead of A, yielding C,B,A.</p>",

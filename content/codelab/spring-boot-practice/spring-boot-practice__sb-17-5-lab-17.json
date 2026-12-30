@@ -1,0 +1,98 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-17-5-lab-17",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-17-5-lab-17"
+  },
+  "exercises": [
+    {
+      "title": "One package, two environments",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "Chapter 17 lab + interview questions",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>Staging uses stock-test and production uses stock. A hardcoded localhost sends both desks to the wrong host.</p><p>Spring Environment reads properties supplied by the deployment. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-17-5-lab-17\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fix address to read desk.catalogue and throw IllegalStateException when missing.</li><li>Run mvn test.</li><li>The lab uses MockEnvironment without containers.</li></ul><h4>Predict before running</h4><p>May the app choose a host when configuration is absent?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest supplies two names and tests the missing case.</li><li><code>src/main/java/lab/Desk.java</code> Desk receives Environment from its caller.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.missing · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>One package, two environments · Initially missing, production, staging fail → After the fix, 3/3 pass with no skips.</p><h4>Starter</h4><pre>catalogue=localhost\ncatalogue=localhost</pre><h4>After the fix</h4><pre>catalogue=stock\ncatalogue=stock-test</pre><p>Staging returns stock-test from its supplied property.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title One package, two environments</p>",
+      "problemHtmlVi": "<p>Quầy thử dùng kho stock-test, quầy thật dùng stock. Đồng nghiệp ghi cứng localhost trong mã nên cả hai đều tìm nhầm máy.</p><p>Environment của Spring cho phép đọc thuộc tính do môi trường cung cấp. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-17-5-lab-17\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa address để đọc desk.catalogue và báo IllegalStateException nếu thiếu.</li><li>Chạy mvn test.</li><li>Bài kiểm dùng MockEnvironment, không dựng container.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Thiếu cấu hình có được tự chọn máy không?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> DeskTest cấp hai tên và thử cả trường hợp không cấp.</li><li><code>src/main/java/lab/Desk.java</code> Desk nhận Environment từ bên gọi.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.missing · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Một gói cho hai môi trường · Ban đầu trượt missing, production, staging → Sau khi sửa, 3/3 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>catalogue=localhost\ncatalogue=localhost</pre><h4>Sau khi sửa</h4><pre>catalogue=stock\ncatalogue=stock-test</pre><p>Môi trường thử trả stock-test vì đã cấp thuộc tính đó.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Một gói cho hai môi trường</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially missing, production, staging fail. After the fix, 3/3 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt missing, production, staging. Sau khi sửa, 3/3 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "catalogue=stock\ncatalogue=stock-test",
+          "explanation": "Staging returns stock-test from its supplied property.|||Môi trường thử trả stock-test vì đã cấp thuộc tính đó."
+        }
+      ],
+      "hintsJson": [
+        "May the app choose a host when configuration is absent?|||Thiếu cấu hình có được tự chọn máy không?",
+        "DeskTest supplies two names and tests the missing case.|||DeskTest cấp hai tên và thử cả trường hợp không cấp.",
+        "Desk receives Environment from its caller.|||Desk nhận Environment từ bên gọi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nclass Desk {\n    String address(org.springframework.core.env.Environment environment) {\n        return \"localhost\";\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    String address(String value) {\n        var env = new org.springframework.mock.env.MockEnvironment()\n            .withProperty(\"desk.catalogue\", value);\n        var result = new Desk().address(env);\n        show(\"catalogue=\" + result);\n        return result;\n    }\n\n    @Test void staging() { assertEquals(\"stock-test\",address(\"stock-test\")); }\n    @Test void production() { assertEquals(\"stock\",address(\"stock\")); }\n    @Test void missing() {\n        var env = new org.springframework.mock.env.MockEnvironment();\n        assertThrows(IllegalStateException.class, () -> new Desk().address(env));\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nclass Desk {\n    String address(org.springframework.core.env.Environment environment) {\n        return environment.getRequiredProperty(\"desk.catalogue\");\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    String address(String value) {\n        var env = new org.springframework.mock.env.MockEnvironment()\n            .withProperty(\"desk.catalogue\", value);\n        var result = new Desk().address(env);\n        show(\"catalogue=\" + result);\n        return result;\n    }\n\n    @Test void staging() { assertEquals(\"stock-test\",address(\"stock-test\")); }\n    @Test void production() { assertEquals(\"stock\",address(\"stock\")); }\n    @Test void missing() {\n        var env = new org.springframework.mock.env.MockEnvironment();\n        assertThrows(IllegalStateException.class, () -> new Desk().address(env));\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Compare staging and production. Only the supplied value changes, so both calls should read the same key. The missing case adds another requirement: stop immediately when the key is absent.</p><pre>catalogue=stock\ncatalogue=stock-test</pre><p>With stock-test, getRequiredProperty returns that name. With an empty environment, Spring throws IllegalStateException. A localhost default passes the configured tests but fails missing.</p><p>For larger projects, grouping host, port and timeout into a validated configuration class catches errors earlier at the cost of defining types and constraints.</p>",
+      "solutionExplanationHtmlVi": "<p>Đọc staging và production cạnh nhau. Chúng chỉ khác giá trị đưa vào Environment, nên mã phải đọc cùng một khóa trong cả hai lần. Ca missing cho biết thêm một điều, thiếu khóa thì phải dừng ngay.</p><pre>catalogue=stock\ncatalogue=stock-test</pre><p>Với stock-test, getRequiredProperty trả lại đúng tên ấy. Với môi trường rỗng, Spring ném IllegalStateException. Nếu thêm mặc định localhost, hai test có cấu hình vẫn xanh, chỉ missing bắt được lỗi.</p><p>Ở dự án lớn, gom tên máy, cổng và thời hạn vào lớp cấu hình có kiểm tra. Cách đó phát hiện lỗi sớm hơn nhưng cần khai báo kiểu và ràng buộc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Hardcoding stock breaks staging.|||Ghi cứng stock làm hỏng môi trường thử."
+        },
+        {
+          "loi": "Defaulting to localhost hides missing configuration.|||Đặt mặc định localhost che lỗi thiếu cấu hình."
+        }
+      ]
+    }
+  ]
+}

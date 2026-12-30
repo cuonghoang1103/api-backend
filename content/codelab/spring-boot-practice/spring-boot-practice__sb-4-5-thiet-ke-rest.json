@@ -543,7 +543,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>A scanner disconnects after submitting a loan. The borrower retries and the desk must avoid duplicates.</p><p>Idempotency prevents a retry from repeating side effects. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-4-5-thiet-ke-rest\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read key:device pairs.</li><li>Assign sequential IDs from 1 to new keys.</li><li>Replay the old ID for the same pair.</li><li>Return 409 for a reused key with a different device.</li><li>Join results with commas.</li></ul><p>This models sequential idempotency. Spring needs durable storage, caller scoping and concurrency handling.</p><h4>Try this input</h4><pre>x:A x:A x:B y:A</pre><pre>1,1,409,2</pre><p>x:A x:A x:B y:A gives 1,1,409,2. The third call changes devices and consumes no new number.</p>",

@@ -125,7 +125,6 @@
         "java",
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk has a general error handler and one for runtime failures. A missing device needs a useful message.</p><p>An exception handler receives a failure and decides how to respond. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-2-exception-handler-spring\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read a class chain from specific to general, then / and handler names.</li><li>Return the first matching class or NONE.</li></ul><p>This models one advice without causes. Spring also considers advice order, media types and nested causes.</p><h4>Try this input</h4><pre>Missing Runtime Exception / Exception Runtime</pre><pre>Runtime</pre><p>Missing has no dedicated handler. Runtime is the nearest handled ancestor, ahead of Exception.</p>",

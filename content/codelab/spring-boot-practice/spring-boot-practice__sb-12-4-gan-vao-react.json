@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>Staff type two searches. The older result replaces the newer one.</p><p>Asynchronous requests can finish out of order. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-12-4-gan-vao-react\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the cause when both responses are correct.</li></ul><pre>sent 1,2 / received 2,1</pre><h4>Comparison case</h4><pre>sent 1,2 / received 1,2\n2</pre><p>The last result is for the latest search.</p>",
@@ -304,7 +303,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],
@@ -593,7 +591,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

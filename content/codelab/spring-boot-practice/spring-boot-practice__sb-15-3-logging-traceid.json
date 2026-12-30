@@ -23,19 +23,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>A loan was saved but support cannot find the email line by trace ID. Inspect two shortened lines from lesson 15.3.</p><p>A trace ID links steps of a request. MDC holds logging context for a thread. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>The pattern shows the first eight characters of traceId and requestId.</li><li>Choose what to investigate before changing mail delivery.</li></ul><pre>15:05:13.733 INFO  [nio-8080-exec-4] BookingController [840173ac|ho-tro-2]\n15:05:13.743 INFO  [         task-2] ThongBao          [|]</pre><h4>Comparison case</h4><pre>[840173ac|]\nCó traceId~Trace present</pre><p>The first slot is populated and the second empty.</p>",
-      "problemHtmlVi": "<p>Một phiếu đã lưu nhưng người trực không tìm được dòng gửi thư bằng mã theo dõi. Bạn xem hai dòng đã được rút gọn từ bài 15.3.</p><p>TraceId nối các bước của cùng một yêu cầu, còn MDC là nơi giữ dữ liệu ngữ cảnh cho luồng ghi log. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mẫu log in tám ký tự đầu của traceId và requestId.</li><li>Chọn nguyên nhân cần kiểm trước khi sửa mã gửi thư.</li></ul><pre>15:05:13.733 INFO  [nio-8080-exec-4] BookingController [840173ac|ho-tro-2]\n15:05:13.743 INFO  [         task-2] ThongBao          [|]</pre><h4>Trường hợp đối chiếu</h4><pre>[840173ac|]\nCó traceId~Trace present</pre><p>Ô đầu có mã, ô thứ hai vẫn trống.</p>",
+      "problemHtml": "<p>A loan was saved but support cannot find the email line by trace ID. Inspect two shortened lines from lesson 15.3.</p><p>A trace ID links steps of a request. MDC holds logging context for a thread. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>The pattern shows the first eight characters of traceId and requestId.</li><li>Choose what to investigate before changing mail delivery.</li></ul><pre>15:05:13.733 INFO  [nio-8080-exec-4] BookingController [840173ac|ho-tro-2]\n15:05:13.743 INFO  [         task-2] ThongBao          [|]</pre>",
+      "problemHtmlVi": "<p>Một phiếu đã lưu nhưng người trực không tìm được dòng gửi thư bằng mã theo dõi. Bạn xem hai dòng đã được rút gọn từ bài 15.3.</p><p>TraceId nối các bước của cùng một yêu cầu, còn MDC là nơi giữ dữ liệu ngữ cảnh cho luồng ghi log. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Mẫu log in tám ký tự đầu của traceId và requestId.</li><li>Chọn nguyên nhân cần kiểm trước khi sửa mã gửi thư.</li></ul><pre>15:05:13.733 INFO  [nio-8080-exec-4] BookingController [840173ac|ho-tro-2]\n15:05:13.743 INFO  [         task-2] ThongBao          [|]</pre>",
       "inputSpec": "A loan was saved but support cannot find the email line by trace ID. Inspect two shortened lines from lesson 15.3.|||Một phiếu đã lưu nhưng người trực không tìm được dòng gửi thư bằng mã theo dõi. Bạn xem hai dòng đã được rút gọn từ bài 15.3.",
       "outputSpec": "The pattern shows the first eight characters of traceId and requestId. Choose what to investigate before changing mail delivery.|||Mẫu log in tám ký tự đầu của traceId và requestId. Chọn nguyên nhân cần kiểm trước khi sửa mã gửi thư.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "[840173ac|]",
-          "output": "Có traceId~Trace present",
-          "explanation": "The first slot is populated and the second empty.|||Ô đầu có mã, ô thứ hai vẫn trống."
+          "input": "A log entry shows [840173ac|] for traceId and spanId.|||Một dòng log ghi [840173ac|] cho traceId và spanId.",
+          "output": "The first slot is populated and the second empty.|||Ô đầu có mã, ô thứ hai vẫn trống.",
+          "explanation": "The second line has two empty slots.|||Dòng thứ hai có hai ô trống."
         }
       ],
       "hintsJson": [
@@ -101,10 +100,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Changing the INFO level cannot restore IDs.|||Đổi mức INFO không khôi phục mã."
+          "loi": "Changing the INFO level cannot restore IDs.|||Đổi mức INFO không khôi phục mã vì luồng gửi thư thiếu ngữ cảnh yêu cầu."
         },
         {
-          "loi": "Are the thread names identical? Check the handoff to the background worker.|||Tên luồng ở hai dòng có giống nhau không? Kiểm đường chuyển việc sang luồng nền."
+          "loi": "Blaming the pattern ignores the two slots visible on the worker line.|||Quy lỗi cho mẫu log bỏ qua hai ô vẫn xuất hiện trên dòng nền."
         }
       ]
     },
@@ -281,10 +280,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Prefix matching includes wait.|||So tiền tố lấy nhầm wait."
+          "loi": "Prefix matching includes wait.|||So tiền tố lấy nhầm wait vì mã dài hơn cũng bắt đầu bằng mã cần tìm."
         },
         {
-          "loi": "Does T1 match T10? Extract the ID before comparing.|||T1 có trùng T10 không? Tách mã trước khi so."
+          "loi": "Filtering by step drops read because the target ID precedes the colon.|||Dùng tên bước để lọc làm mất read vì mã cần tìm nằm trước dấu hai chấm."
         }
       ]
     },
@@ -305,19 +304,18 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
-      "problemHtml": "<p>Support wants logs for failed requests. The ticket says “print everything submitted for easier debugging.”</p><p>A logging allowlist retains only approved fields. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the question to clarify before editing.</li><li>Passwords and tokens are prohibited in logs.</li></ul><pre>log.debug(\"request={}\", request)</pre><h4>Comparison case</h4><pre>traceId=T7 code=BUSY\nT7</pre><p>Support can locate the call using T7.</p>",
-      "problemHtmlVi": "<p>Người trực muốn thêm log để tìm yêu cầu lỗi. Phiếu việc ghi “in hết thông tin gửi lên cho dễ dò”.</p><p>Danh sách cho phép chỉ đưa các trường đã duyệt vào nhật ký. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn câu hỏi cần làm rõ trước khi sửa.</li><li>Quầy cấm ghi mật khẩu và token.</li></ul><pre>log.debug(\"request={}\", request)</pre><h4>Trường hợp đối chiếu</h4><pre>traceId=T7 code=BUSY\nT7</pre><p>Nhóm trực tìm được lần gọi bằng T7.</p>",
+      "problemHtml": "<p>Support wants logs for failed requests. The ticket says “print everything submitted for easier debugging.”</p><p>A logging allowlist retains only approved fields. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the question to clarify before editing.</li><li>Passwords and tokens are prohibited in logs.</li></ul><pre>log.debug(\"request={}\", request)</pre>",
+      "problemHtmlVi": "<p>Người trực muốn thêm log để tìm yêu cầu lỗi. Phiếu việc ghi “in hết thông tin gửi lên cho dễ dò”.</p><p>Danh sách cho phép chỉ đưa các trường đã duyệt vào nhật ký. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Chọn câu hỏi cần làm rõ trước khi sửa.</li><li>Quầy cấm ghi mật khẩu và token.</li></ul><pre>log.debug(\"request={}\", request)</pre>",
       "inputSpec": "Support wants logs for failed requests. The ticket says “print everything submitted for easier debugging.”|||Người trực muốn thêm log để tìm yêu cầu lỗi. Phiếu việc ghi “in hết thông tin gửi lên cho dễ dò”.",
       "outputSpec": "Choose the question to clarify before editing. Passwords and tokens are prohibited in logs.|||Chọn câu hỏi cần làm rõ trước khi sửa. Quầy cấm ghi mật khẩu và token.",
       "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
       "examplesJson": [
         {
-          "input": "traceId=T7 code=BUSY",
-          "output": "T7",
-          "explanation": "Support can locate the call using T7.|||Nhóm trực tìm được lần gọi bằng T7."
+          "input": "Support has T7 from the busy response.|||Người trực có mã T7 từ phản hồi báo bận.",
+          "output": "Support can locate the call using T7.|||Nhóm trực tìm được lần gọi bằng T7.",
+          "explanation": "Trace IDs locate failures without recording credentials.|||Mã theo dõi giúp tìm lỗi mà không ghi nội dung đăng nhập."
         }
       ],
       "hintsJson": [
@@ -383,10 +381,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Full DEBUG logging still exposes data.|||Ghi toàn bộ ở DEBUG vẫn để lộ dữ liệu."
+          "loi": "Full DEBUG logging still exposes data.|||Ghi toàn bộ ở DEBUG vẫn để lộ dữ liệu vì mức log không che nội dung."
         },
         {
-          "loi": "Which records must support correlate? Ask about lookup goals and approved fields.|||Nhóm trực cần nối những dòng nào? Hỏi mục tiêu tra cứu và trường được phép."
+          "loi": "Switching to INFO leaves sensitive content in the log.|||Chỉ đổi sang INFO giữ nguyên nội dung nhạy cảm trong bản ghi."
         }
       ]
     },
@@ -563,10 +561,10 @@
       "kind": "practice",
       "mistakesJson": [
         {
-          "loi": "Blocking only password leaves token visible.|||Chỉ loại password vẫn giữ token."
+          "loi": "Blocking only password leaves token visible.|||Chỉ loại password vẫn giữ token vì quy tắc này bỏ sót các trường nhạy cảm khác."
         },
         {
-          "loi": "What should happen to a new field? Select approved names only.|||Nếu xuất hiện trường mới thì mặc định giữ hay bỏ? Chỉ chọn tên đã duyệt."
+          "loi": "Prefix matching retains traceIdExtra because it begins with traceId.|||So tiền tố giữ nhầm traceIdExtra vì tên đó bắt đầu bằng traceId."
         }
       ]
     }

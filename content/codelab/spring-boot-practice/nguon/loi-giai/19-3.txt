@@ -1,0 +1,51 @@
+=== 193-1
+[vi]
+Hãy đọc hai tham số như một cặp. Spring vừa gắn dữ liệu vào loan thì cần biết ngay nơi đặt lỗi. Model ở cuối không làm đứt cặp đó.
+
+Đặt Model xen giữa làm Spring không liên kết đúng kết quả. Xử lý ngoại lệ tập trung tiện cho API nhưng khó giữ form.
+
+[en]
+Read the two parameters as a pair. Immediately after binding loan, Spring needs a destination for its errors. Model at the end preserves the pair.
+
+Inserting Model breaks the expected association. Central handlers suit APIs but complicate form retention.
+
+=== 193-2
+[vi]
+Với days:OK label:ERR, bước đầu bỏ qua days. Bước sau gặp ERR và trả label. Chỉ khi duyệt hết mới trả NONE.
+
+[code]
+
+Ghi đè kết quả trả label. Hiển thị mọi lỗi hữu ích hơn nhưng cần thêm chỗ trên trang.
+
+[en]
+For days:OK label:ERR skip days first. The next field has ERR, so return label. Only return NONE after exhausting the list.
+
+[code]
+
+Overwriting the result returns label. Showing all errors helps users but occupies space.
+
+=== 193-3
+[vi]
+Lượt POST đã có cả dữ liệu và lỗi. Trả form cho phép mẫu dùng ngay chúng. Chuyển hướng tạo GET mới, nên bạn phải chủ động mang thông tin qua nếu thực sự cần redirect.
+
+Redirect làm mất BindingResult của lượt POST. Flash attributes giữ dữ liệu qua redirect nhưng cần quản lý trạng thái.
+
+[en]
+The POST already holds input and errors. Returning form lets the template use them immediately. A redirect creates a new GET, so carrying state across requires extra work.
+
+Redirect loses the POST’s BindingResult. Flash attributes survive redirects but require state.
+
+=== 193-4
+[vi]
+Hãy thử 1 0. Ô thứ hai đúng không cứu được ô đầu sai. Chỉ 0 0 mới chuyển trang. Mô hình này chỉ có hai ô nên ứng dụng thật còn phải xét lỗi chung.
+
+[code]
+
+Chỉ kiểm days bỏ qua label. Kiểm BindingResult thật bao phủ cả lỗi toàn form nhưng cần MVC.
+
+[en]
+Try 1 0. A valid second field cannot rescue an invalid first field. Only 0 0 redirects. This model has two inputs, so production must also consider global errors.
+
+[code]
+
+Checking only days misses label. Real BindingResult covers global errors too but needs MVC.

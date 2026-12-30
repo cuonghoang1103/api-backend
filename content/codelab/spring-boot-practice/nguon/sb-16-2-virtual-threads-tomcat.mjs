@@ -39,7 +39,7 @@ export default lesson(import.meta.url, [
     "Rút ngắn truy vấn có thể tăng trần nhưng cần phân tích SQL.~Shorter queries can raise the ceiling but need SQL analysis.", "interview"),
     concept: "Luồng xử lý yêu cầu và kết nối JDBC là hai tài nguyên riêng.~Request threads and JDBC connections are separate resources.",
     guide: ["Nhóm bật luồng ảo để xử lý nhiều lần tra cứu cùng lúc. Sau đó họ tăng giới hạn luồng Tomcat nhưng số kết nối kho vẫn giữ nguyên.~The team enables virtual threads for concurrent lookups. They raise Tomcat’s thread limit, but the database pool stays unchanged.","Tham số nào giới hạn số lượt cùng dùng JDBC?~Which setting limits concurrent JDBC users?","Tính số lượt mỗi kết nối phục vụ trong một giây.~Calculate the per-connection rate.","Nhân số kết nối với 1000 chia 100.~Multiply pool size by 1000 divided by 100.","Mỗi kết nối phục vụ tối đa 10 lượt mỗi giây.~Each connection serves at most ten requests per second."],
-    example: ["30","Ba kết nối mỗi kết nối làm mười lượt.~Three connections each handle ten requests.",null,"pool=3 hold=100ms"] },
+    example: ["30","Ba kết nối phục vụ tối đa 30 lượt mỗi giây.~Three connections handle at most 30 requests per second.",null,"Quầy có ba kết nối, mỗi lượt giữ một kết nối 100 ms.~The desk has three connections, each held for 100 ms per call."] },
   { ...model(
     "fix",
     "Chỗ trống cho việc nền~Capacity for background jobs",
@@ -51,7 +51,7 @@ export default lesson(import.meta.url, [
     ["Math.min(available, p[2])","available"],
     ["Math.max(0, p[0] - p[1])","p[0] - p[1]"],
     ["8 3 12 cho 5 vì chỉ còn năm chỗ.~8 3 12 gives 5 because only five slots remain.","Tính số chỗ dùng được rồi so với số khách.~Compute usable capacity and compare it with demand."],
-    "Chỉ trừ phần dự phòng có thể nhận quá số người chờ.~Subtracting reservations alone can exceed demand.",
+    "Chỉ trừ phần dự phòng có thể nhận quá số người chờ vì số chỗ trống có thể lớn hơn hàng đợi.~Subtracting reservations alone can exceed demand.",
     "Tách pool thật cô lập tải tốt hơn nhưng có thể bỏ phí chỗ rảnh.~Separate pools improve isolation but may strand idle capacity."),
     concept: "Giới hạn đồng thời giữ số việc đang chạy dưới một trần đã chọn.~A concurrency limit caps the number of active jobs.",
     guide: ["Quầy dành riêng một phần kết nối cho tác vụ nền. Nhóm cần giới hạn số lượt tương tác được vào kho cùng lúc.~The desk reserves connections for background work. The team needs a cap on concurrent interactive database calls.","Còn chỗ nhưng ít khách thì nhận bao nhiêu?~What if fewer callers are waiting than slots available?","Tính số chỗ dùng được rồi so với số khách.~Compute usable capacity and compare it with demand.","Chặn âm trước, lấy số nhỏ hơn sau.~Clamp at zero before taking the smaller value.","8 3 12 cho 5 vì chỉ còn năm chỗ.~8 3 12 gives 5 because only five slots remain."] }

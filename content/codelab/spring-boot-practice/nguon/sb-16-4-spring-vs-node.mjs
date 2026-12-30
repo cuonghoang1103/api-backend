@@ -24,7 +24,7 @@ export default lesson(import.meta.url, [
     ["i = 1","i = 0"],
     ["wait += Integer.parseInt(p[i])","wait = Math.max(wait, Integer.parseInt(p[i]))"],
     ["3 20 5 10 cho 35 vì ba lượt chạy nối tiếp.~3 20 5 10 gives 35 because the three callbacks run sequentially.","Cộng thời gian đứng trước khách.~Sum the preceding work."],
-    "Lấy thời gian dài nhất chỉ cho 20.~Taking the longest duration gives only 20.",
+    "Lấy thời gian dài nhất chỉ cho 20 vì cách này giả định các việc chạy đồng thời.~Taking the longest duration gives only 20 because this assumes concurrent work.",
     "Chuyển việc sang worker giúp vòng lặp rảnh nhưng tốn công chuyển dữ liệu.~Workers free the loop but add handoff overhead."),
     concept: "Event loop là vòng xử lý lần lượt các hàm gọi lại trên một luồng.~An event loop processes callbacks sequentially on one thread.",
     guide: ["Máy quầy Node nhận nhiều lượt cùng lúc. Một tác vụ tính toán đồng bộ khiến những lượt nhẹ phải xếp hàng.~A Node kiosk receives several requests together. Synchronous computation delays short requests.","Các tác vụ đồng bộ có chồng thời gian không?~Do synchronous callbacks overlap?","Cộng thời gian đứng trước khách.~Sum the preceding work.","Bỏ số đầu vì đó là số lượt.~Skip the count at index zero.","3 20 5 10 cho 35 vì ba lượt chạy nối tiếp.~3 20 5 10 gives 35 because the three callbacks run sequentially."] },
@@ -39,7 +39,7 @@ export default lesson(import.meta.url, [
     "Pool trung gian giới hạn tổng kết nối nhưng thêm một thành phần vận hành.~A shared pooler caps total connections but adds infrastructure.", "interview"),
     concept: "Mỗi tiến trình có thể giữ pool riêng ngay cả khi dùng chung cổng HTTP.~Each process can own a separate pool behind the same HTTP port.",
     guide: ["Quầy Node chạy hai tiến trình để dùng hai nhân CPU. Sau khi nhân bản, cơ sở dữ liệu báo số kết nối tăng.~The Node desk runs two processes on two cores. After scaling, the database reports more connections.","Pool được tạo một lần cho máy hay cho từng tiến trình?~Is a pool created per host or per process?","Tính tổng giới hạn của hai pool.~Add both pool limits.","Nhân số tiến trình với 7.~Multiply the process count by seven.","Hai pool đầy dùng 14 kết nối.~Two full pools use 14 connections."],
-    example: ["12","Ba tiến trình có thể giữ bốn kết nối mỗi bên.~Three processes can each hold four connections.",null,"workers=3 max=4"] },
+    example: ["12","Tổng trần là 12 kết nối cho cả ba tiến trình.~The three processes can hold at most twelve connections combined.",null,"Ba tiến trình giữ tối đa bốn kết nối mỗi bên.~Three processes can each hold up to four connections."] },
   { ...model(
     "fix",
     "Ngân sách kết nối~Connection budget",
@@ -51,7 +51,7 @@ export default lesson(import.meta.url, [
     ["available / workers","(available + workers - 1) / workers"],
     ["available / workers","Integer.parseInt(p[0]) / workers"],
     ["20 3 4 cho 4 vì 17 chỗ chia đều còn dư 1.~20 3 4 gives 4 because dividing 17 slots leaves one spare.","Trừ phần dành riêng rồi chia đều.~Subtract reservations then divide equally."],
-    "Làm tròn lên cấp tổng cộng 20 chỗ cho ứng dụng.~Rounding up assigns twenty application slots.",
+    "Làm tròn lên cấp 20 chỗ cho ứng dụng dù sau khi dành riêng chỉ còn 17 chỗ.~Rounding up assigns twenty application slots.",
     "Chia theo tải tận dụng phần dư nhưng cần theo dõi từng tiến trình.~Weighted allocation uses spare capacity but needs per-process monitoring."),
     concept: "Ngân sách kết nối là tổng trần cho tất cả tiến trình dùng chung kho.~A connection budget caps the total across processes sharing a database.",
     guide: ["Quầy muốn chạy nhiều bản ứng dụng nhưng phải dành một phần kết nối cho quản trị. Đồng nghiệp chia đều rồi làm tròn lên.~The desk needs multiple application instances while reserving connections for administration. A colleague rounds each share up.","Phần dư có đủ cấp thêm cho tất cả không?~Can the remainder fund one more slot for everyone?","Trừ phần dành riêng rồi chia đều.~Subtract reservations then divide equally.","Dùng phép chia nguyên sau khi trừ.~Apply integer division after subtraction.","20 3 4 cho 4 vì 17 chỗ chia đều còn dư 1.~20 3 4 gives 4 because dividing 17 slots leaves one spare."] }

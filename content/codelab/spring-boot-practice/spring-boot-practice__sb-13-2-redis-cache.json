@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk caches labels in Redis. A replacement outlives the original expiry.</p><p>TTL is the remaining lifetime of a key. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-2-redis-cache\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose the cause when SET overwrites without an expiry option.</li></ul><pre>SET gear:M Lens</pre><h4>Comparison case</h4><pre>SET gear:M Mic EX 60\n60 s</pre><p>The write sets a fresh sixty-second lifetime.</p>",
@@ -305,7 +304,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk changes its label format. The new app reads old entries with a missing required property.</p><p>Serialization converts objects to data that can be stored and read back. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-13-2-redis-cache\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Choose a deployment approach that isolates the two formats.</li></ul><pre>gear:M</pre><h4>Comparison case</h4><pre>gear:v1:L\nv1</pre><p>The version marker identifies the old format.</p>",
@@ -586,7 +584,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

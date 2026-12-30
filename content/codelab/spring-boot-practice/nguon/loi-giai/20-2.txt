@@ -1,0 +1,51 @@
+=== 202-1
+[vi]
+Bắt đầu từ nơi đã thấy dữ liệu. Tên chính xác là reviews, có s. Chọn @Document và ghi tên ấy. Nếu chỉ đổi tên biến Java, truy vấn vẫn đi tới collection đã khai báo.
+
+@Table là ánh xạ JPA nên không sửa collection. Đổi tên collection cần phối hợp mọi bên đọc.
+
+[en]
+Start with the location containing data. The exact name is reviews with a final s. Use @Document with that name. Renaming a Java variable leaves the mapping unchanged.
+
+@Table is a JPA mapping and leaves the collection unchanged. Renaming a collection requires coordinating readers.
+
+=== 202-2
+[vi]
+Đánh dấu 4 đầu dòng là ngưỡng. Trong ba điểm còn lại, 3 bị loại, 4 và 5 được giữ. Ca 3 3 chỉ có đúng một đánh giá nên bắt được cả lỗi đếm ngưỡng.
+
+[code]
+
+Dùng > bỏ mất điểm 4. Lọc trong kho giảm dữ liệu tải nhưng cần kiểm truy vấn.
+
+[en]
+Mark the first 4 as the threshold. Of the remaining ratings, 3 fails and 4 and 5 qualify. The case 3 3 has one review and catches counting the threshold itself.
+
+[code]
+
+Using > loses the four-star review. Database filtering reduces transfers but needs query tests.
+
+=== 202-3
+[vi]
+Nếu cả hai đọc 10, cả hai đều tính 11. Đưa phép cộng tới kho thì lần đầu biến 10 thành 11, lần sau cộng trên 11 thành 12. Điều này áp dụng cho một tài liệu.
+
+Ghi giá trị đọc cộng một làm mất một lượt. Khóa lạc quan phát hiện xung đột nhưng cần thử lại.
+
+[en]
+Both readers see ten and compute eleven. Moving addition into storage changes ten to eleven, then eleven to twelve. The guarantee concerns one document.
+
+Writing the observed value plus one loses an update. Optimistic locking detects conflicts but needs retries.
+
+=== 202-4
+[vi]
+Với 5 2 -1, giá trị lần lượt là 5, 7, 6. Gán thay vì cộng làm kết quả chỉ còn -1. Trong kho thật, các lần sửa đồng thời cần thao tác tăng của máy chủ.
+
+[code]
+
+Chỉ cộng lần cuối cho 11. Gộp thay đổi giảm số lần ghi nhưng chậm cập nhật giao diện.
+
+[en]
+For 5 2 -1 the sequence is five, seven, six. Assignment instead of addition leaves only -1. Concurrent writes in storage need server-side increments.
+
+[code]
+
+Adding just the last change gives eleven. Batching deltas reduces writes but delays display updates.

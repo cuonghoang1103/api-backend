@@ -90,7 +90,7 @@
           "loi": "Resetting on recovery erases failures.|||Xóa bộ đếm khi phục hồi làm mất lịch sử lỗi."
         },
         {
-          "loi": "What status and counts follow one failure and two successes? DeskTest checks failure, recovery and the Prometheus registry.|||Một lần lỗi rồi hai lần thành công thì trạng thái và hai số đếm là gì? DeskTest thử lỗi, phục hồi và đọc dữ liệu từ registry Prometheus."
+          "loi": "Hardcoding ok reports a failure as a success.|||Cố định nhãn ok biến lần kiểm thất bại thành thành công trên bảng đo."
         }
       ]
     }

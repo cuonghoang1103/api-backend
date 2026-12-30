@@ -1,0 +1,51 @@
+=== 212-1
+[vi]
+Trang ở https://desk.test còn API có thêm api. Hai địa chỉ cùng site nhưng khác host. Chọn include để trình duyệt xét cookie của API khi gửi và nhận.
+
+Với same-origin, trình duyệt không gửi cookie vì hai tên máy khác nhau. Proxy cùng origin dùng được mặc định nhưng phải chuyển tiếp đúng đường dẫn.
+
+[en]
+The page is at https://desk.test while the API adds api. The hosts differ despite sharing a site. Use include so the browser considers API cookies on both send and receive.
+
+With same-origin, the browser omits the cookie because the hosts differ. A same-origin proxy works with defaults but must forward the correct path.
+
+=== 212-2
+[vi]
+Dùng ??= để chỉ gán khi pending chưa có giá trị. Lượt đầu thấy pending trống nên gán ngay Promise. Lượt thứ hai đến trước khi xong sẽ nhận cùng đối tượng. finally dọn cả khi lỗi để lần bấm sau có thể thử lại.
+
+Gán lại bằng dấu = ở mọi lượt gọi khiến cả hai ô khởi động POST dù đang có Promise. Một hàng đợi cũng tuần tự hóa được nhưng phải bỏ các lượt đã có token mới.
+
+[en]
+Use ??= to assign only when pending is empty. The first call finds it empty and immediately assigns a promise. The next call receives the same object before completion. Finally clears it on failure too, allowing another attempt.
+
+Assigning with = on every call starts a second POST even while a promise is pending. A queue serializes work but must skip requests already covered by a new token.
+
+=== 212-3
+[vi]
+Tách quyết định đổi token khỏi việc đọc thân phản hồi. Khi nhận 401 0, hai điều kiện đều đúng nên mới gọi refresh.
+
+[code]
+
+Chỉ kiểm 401 khiến lượt thứ hai tiếp tục đổi token. Đếm số lần thử phù hợp với tác vụ nền nhưng cần quy định mức tối đa.
+
+[en]
+Separate renewal from response parsing. With 401 0 both checks pass, so the client may refresh.
+
+[code]
+
+Checking only 401 triggers another renewal on the second failure. A counter suits background work but needs a maximum.
+
+=== 212-4
+[vi]
+Với 1 3, số đầu đổi phiên thành 2. Số 3 chưa được cấp nên giữ 2. Số thứ tự ở đây chỉ minh họa trạng thái, mã thật phải khó đoán.
+
+[code]
+
+Tăng sau mọi lượt làm 1 1 2 ra 4 dù có lần dùng lại. Cơ sở dữ liệu có thể cập nhật có điều kiện giữa nhiều máy nhưng cần kiểm số dòng đổi.
+
+[en]
+For 1 3, the first number advances to 2. Version 3 was never issued so the result stays 2. These numbers model state only. Real tokens must be unpredictable.
+
+[code]
+
+Advancing on every attempt gives 4 despite reuse. A conditional database update works across servers but needs an affected-row check.

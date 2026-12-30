@@ -23,7 +23,6 @@
       "tags": [
         "spring-boot",
         "Phỏng vấn",
-        "Phỏng vấn",
         "interview"
       ],
       "problemHtml": "<p>The desk runs a report every minute. A twenty-second report still starts again on the minute.</p><p>fixedRate schedules against planned start times. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-14-2-scheduled\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Select the matching configuration.</li></ul><pre>start=0 end=20 next=60</pre><h4>Comparison case</h4><pre>end=20 next=80\nfixedDelay</pre><p>The wait after completion is sixty seconds.</p>",
@@ -304,7 +303,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],
@@ -593,7 +591,6 @@
       ],
       "tags": [
         "spring-boot",
-        "Phỏng vấn",
         "Phỏng vấn",
         "interview"
       ],

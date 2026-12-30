@@ -1906,5 +1906,467 @@
     "wrongInput": "20 3 4\n",
     "wrongOutput": "5\n",
     "expected": "4\n"
+  },
+  "sb-171-2": {
+    "bam": "c49f29d0294483b5",
+    "ra": [
+      "3\n",
+      "0\n",
+      "4\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "000\n",
+    "wrongOutput": "4\n",
+    "expected": "0\n"
+  },
+  "sb-171-4": {
+    "bam": "89e7771d8c55875b",
+    "ra": [
+      "2\n",
+      "0\n",
+      "1\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "target-old/x\n",
+    "wrongOutput": "0\n",
+    "expected": "1\n"
+  },
+  "sb-172-2": {
+    "bam": "f850ce2847c461ad",
+    "ra": [
+      "live\n",
+      "test\n",
+      "local\n",
+      "NONE\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "local test -\n",
+    "wrongOutput": "local\n",
+    "expected": "test\n"
+  },
+  "sb-172-4": {
+    "bam": "2536b7ac40178c2d",
+    "ra": [
+      "15\n",
+      "0\n",
+      "7\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "10 6 8\n",
+    "wrongOutput": "-4\n",
+    "expected": "0\n"
+  },
+  "sb-173-2": {
+    "bam": "6cafa223be58a8fb",
+    "ra": [
+      "RUN\n",
+      "SKIP\n",
+      "RUN\n",
+      "SKIP\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 4,
+    "wrongInput": "PUSH Main\n",
+    "wrongOutput": "RUN\n",
+    "expected": "SKIP\n"
+  },
+  "sb-173-4": {
+    "bam": "e7c064cbdac02790",
+    "ra": [
+      "2\n",
+      "0\n",
+      "1\n",
+      "3\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "A B A A\n",
+    "wrongOutput": "1\n",
+    "expected": "2\n"
+  },
+  "sb-174-2": {
+    "bam": "7c153e7fa343f991",
+    "ra": [
+      "2\n",
+      "1\n",
+      "0\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "DOWN UP UP\n",
+    "wrongOutput": "1\n",
+    "expected": "2\n"
+  },
+  "sb-174-4": {
+    "bam": "a6cf374312766bcc",
+    "ra": [
+      "EARLY\n",
+      "OK\n",
+      "OK\n",
+      "EARLY\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "RDA\n",
+    "wrongOutput": "EARLY\n",
+    "expected": "OK\n"
+  },
+  "sb-191-2": {
+    "bam": "b1dc104e793657dd",
+    "ra": [
+      "views/list.html\n",
+      "a/b.txt\n",
+      "x/y/z.html\n",
+      "p/q.xml\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "a/ b .txt\n",
+    "wrongOutput": "a/b.html\n",
+    "expected": "a/b.txt\n"
+  },
+  "sb-191-4": {
+    "bam": "20bf6148805d6b61",
+    "ra": [
+      "/loans\n",
+      "VIEW\n",
+      "/gear\n",
+      "VIEW\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 4,
+    "wrongInput": "oldredirect:/ok\n",
+    "wrongOutput": "ct:/ok\n",
+    "expected": "VIEW\n"
+  },
+  "sb-192-2": {
+    "bam": "c8829a63da279b2b",
+    "ra": [
+      "A&lt;B\n",
+      "A&amp;B\n",
+      "X&amp;&lt;\n",
+      "Mic\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "A&B\n",
+    "wrongOutput": "A&B\n",
+    "expected": "A&amp;B\n"
+  },
+  "sb-192-4": {
+    "bam": "75ef2efcb96abc37",
+    "ra": [
+      "3\n",
+      "2\n",
+      "0\n",
+      "4\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "AHA\n",
+    "wrongOutput": "1\n",
+    "expected": "3\n"
+  },
+  "sb-193-2": {
+    "bam": "a7531e229e5ab25e",
+    "ra": [
+      "days\n",
+      "label\n",
+      "NONE\n",
+      "room\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "days:OK label:ERR\n",
+    "wrongOutput": "days\n",
+    "expected": "label\n"
+  },
+  "sb-193-4": {
+    "bam": "7717d26dca4f565d",
+    "ra": [
+      "FORM\n",
+      "REDIRECT\n",
+      "FORM\n",
+      "FORM\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "0 2\n",
+    "wrongOutput": "REDIRECT\n",
+    "expected": "FORM\n"
+  },
+  "sb-194-2": {
+    "bam": "6f824386499e1d69",
+    "ra": [
+      "/lab/gear\n",
+      "/gear\n",
+      "/desk/loans\n",
+      "/x/\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "/lab /gear\n",
+    "wrongOutput": "/lab//gear\n",
+    "expected": "/lab/gear\n"
+  },
+  "sb-194-4": {
+    "bam": "0ecbb946dcb6cb27",
+    "ra": [
+      "desk-7.css\n",
+      "app-3.css\n",
+      "main-abc.css\n",
+      "base-1.css\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "desk 7\n",
+    "wrongOutput": "desk-.css7\n",
+    "expected": "desk-7.css\n"
+  },
+  "sb-195-2": {
+    "bam": "592ebccbdb2c4951",
+    "ra": [
+      "FORM\n",
+      "API\n",
+      "OTHER\n",
+      "FORM\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 3,
+    "wrongInput": "/apiary\n",
+    "wrongOutput": "API\n",
+    "expected": "OTHER\n"
+  },
+  "sb-195-4": {
+    "bam": "25d4b98174223cec",
+    "ra": [
+      "FIX\n",
+      "FIX\n",
+      "SEND\n",
+      "FIX\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "GET 1\n",
+    "wrongOutput": "SEND\n",
+    "expected": "FIX\n"
+  },
+  "sb-201-2": {
+    "bam": "147254a47afaa539",
+    "ra": [
+      "3\n",
+      "0\n",
+      "1\n",
+      "2\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "A,A,B\n",
+    "wrongOutput": "2\n",
+    "expected": "3\n"
+  },
+  "sb-201-4": {
+    "bam": "f1432e8bd1cfae3c",
+    "ra": [
+      "Mic\n",
+      "Lens\n",
+      "UNKNOWN\n",
+      "Tripod\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 3,
+    "wrongInput": "- -\n",
+    "wrongOutput": "-\n",
+    "expected": "UNKNOWN\n"
+  },
+  "sb-202-2": {
+    "bam": "202032c1e73d1d72",
+    "ra": [
+      "2\n",
+      "0\n",
+      "1\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "4 3 4 5\n",
+    "wrongOutput": "3\n",
+    "expected": "2\n"
+  },
+  "sb-202-4": {
+    "bam": "cf6e45f2bd2235de",
+    "ra": [
+      "12\n",
+      "2\n",
+      "0\n",
+      "6\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "10 1 1\n",
+    "wrongOutput": "22\n",
+    "expected": "12\n"
+  },
+  "sb-203-2": {
+    "bam": "63be57106bc8422f",
+    "ra": [
+      "3\n",
+      "8\n",
+      "NA\n",
+      "0\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "160 20\n",
+    "wrongOutput": "9\n",
+    "expected": "8\n"
+  },
+  "sb-203-4": {
+    "bam": "4bd4fd9d8e482ae3",
+    "ra": [
+      "1\n",
+      "0\n",
+      "2\n",
+      "3\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "M M:4 L:5\n",
+    "wrongOutput": "0\n",
+    "expected": "1\n"
+  },
+  "sb-204-2": {
+    "bam": "0f259ad6a6a730c0",
+    "ra": [
+      "B,C\n",
+      "-\n",
+      "A\n",
+      "X,Y\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "B,A,C A\n",
+    "wrongOutput": "-\n",
+    "expected": "B,C\n"
+  },
+  "sb-204-4": {
+    "bam": "d26e00ea813e4c0d",
+    "ra": [
+      "5\n",
+      "0\n",
+      "9\n",
+      "1\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "8 10\n",
+    "wrongOutput": "2\n",
+    "expected": "0\n"
+  },
+  "sb-211-4": {
+    "bam": "2c737a239dca2fb8",
+    "ra": [
+      "q=A%26B\n",
+      "q=USB+MIC\n",
+      "q=A%2BB\n",
+      "q=Lens\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 1,
+    "wrongInput": "A&B\n",
+    "wrongOutput": "q=A&B\n",
+    "expected": "q=A%26B\n"
+  },
+  "sb-212-3": {
+    "bam": "74791bedf5b3a8ae",
+    "ra": [
+      "STOP\n",
+      "RENEW\n",
+      "STOP\n",
+      "STOP\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "401 1\n",
+    "wrongOutput": "RENEW\n",
+    "expected": "STOP\n"
+  },
+  "sb-212-4": {
+    "bam": "1c6056252935b3c5",
+    "ra": [
+      "3\n",
+      "1\n",
+      "4\n",
+      "2\n"
+    ],
+    "starterFailed": 3,
+    "wrongFailed": 2,
+    "wrongInput": "2 3\n",
+    "wrongOutput": "3\n",
+    "expected": "1\n"
+  },
+  "sb-213-3": {
+    "bam": "42b52033c65f09f3",
+    "ra": [
+      "JSON\n",
+      "TEXT\n",
+      "JSON\n",
+      "TEXT\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 4,
+    "wrongInput": "text/json\n",
+    "wrongOutput": "JSON\n",
+    "expected": "TEXT\n"
+  },
+  "sb-213-4": {
+    "bam": "e080e84953ed2b58",
+    "ra": [
+      "days\n",
+      "-\n",
+      "label\n",
+      "label,days\n"
+    ],
+    "starterFailed": 1,
+    "wrongFailed": 2,
+    "wrongInput": "label -\n",
+    "wrongOutput": "label\n",
+    "expected": "-\n"
+  },
+  "sb-214-3": {
+    "bam": "e800c69dedb29618",
+    "ra": [
+      "UI\n",
+      "API\n",
+      "API\n",
+      "UI\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "/apiary\n",
+    "wrongOutput": "API\n",
+    "expected": "UI\n"
+  },
+  "sb-214-4": {
+    "bam": "0b48f589f22f63cf",
+    "ra": [
+      "MISSING\n",
+      "OK\n",
+      "MISSING\n",
+      "OK\n"
+    ],
+    "starterFailed": 2,
+    "wrongFailed": 1,
+    "wrongInput": "app.a.js app.b.js\n",
+    "wrongOutput": "OK\n",
+    "expected": "MISSING\n"
   }
 }

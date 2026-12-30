@@ -41,7 +41,7 @@ ${G01_8}
 <tbody>
 <tr><td>Claude Code</td><td>macOS, Linux, WSL: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code></td><td><code>claude</code>, then sign in through the browser</td><td><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Quickstart</a></td></tr>
 <tr><td>GitHub Copilot CLI</td><td><code>npm install -g @github/copilot</code> (Node 22 or newer)</td><td><code>copilot</code>, then <code>/login</code></td><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli" target="_blank" rel="noopener">Install Copilot CLI</a></td></tr>
-<tr><td>Codex CLI</td><td>macOS, Linux: <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></td><td><code>codex</code>, then choose a sign-in method</td><td><a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex CLI</a></td></tr>
+<tr><td>Codex CLI</td><td>macOS, Linux: <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code>. Windows PowerShell: <code>irm https://chatgpt.com/codex/install.ps1 | iex</code></td><td><code>codex</code>, then choose a sign-in method</td><td><a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex CLI</a></td></tr>
 </tbody>
 </table>
 <p>Claude Code needs a paid Claude plan or an API account with credit. Copilot needs a Copilot plan, and the free and student ones exist. Install <strong>one</strong> tool.</p>
@@ -226,7 +226,7 @@ e4db6ae test: lịch có giờ kết thúc không sau giờ bắt đầu phải 
 <tbody>
 <tr><td>Claude Code</td><td>macOS, Linux, WSL: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code></td><td><code>claude</code>, rồi đăng nhập qua trình duyệt</td><td><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Quickstart</a></td></tr>
 <tr><td>GitHub Copilot CLI</td><td><code>npm install -g @github/copilot</code> (Node 22 trở lên)</td><td><code>copilot</code>, rồi gõ <code>/login</code></td><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli" target="_blank" rel="noopener">Install Copilot CLI</a></td></tr>
-<tr><td>Codex CLI</td><td>macOS, Linux: <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></td><td><code>codex</code>, rồi chọn cách đăng nhập</td><td><a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex CLI</a></td></tr>
+<tr><td>Codex CLI</td><td>macOS, Linux: <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code>. Windows PowerShell: <code>irm https://chatgpt.com/codex/install.ps1 | iex</code></td><td><code>codex</code>, rồi chọn cách đăng nhập</td><td><a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex CLI</a></td></tr>
 </tbody>
 </table>
 <p>Claude Code cần gói Claude trả phí hoặc tài khoản API có sẵn tiền. Copilot cần một gói Copilot, trong đó có gói miễn phí và gói sinh viên. Hãy cài <strong>một</strong> công cụ thôi.</p>

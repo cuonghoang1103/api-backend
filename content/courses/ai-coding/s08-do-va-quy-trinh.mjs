@@ -447,7 +447,7 @@ ${G08_2}
 <tr><td>Risk</td><td>Out of quota on submission day</td><td>A broken loop that runs all night</td></tr>
 </tbody>
 </table>
-<p>The line is getting blurry. Since 1 June 2026, GitHub Copilot uses <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals" target="_blank" rel="noopener">usage-based billing</a>: the monthly plan gives you credits, and each use is deducted according to the model and the input, output and cached tokens. So even with a subscription you should know where tokens go.</p>
+<p>The line is getting blurry. Since 1 June 2026, GitHub Copilot uses <a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing" target="_blank" rel="noopener">usage-based billing</a>: the monthly plan gives you credits, and each use is deducted according to the model and the input, output and cached tokens. So even with a subscription you should know where tokens go.</p>
 <p>Before paying, check whether your school or the tool has a student plan, and read the conditions on the day you sign up. If you use an API, set a spending limit in the console before you run the first command.</p>
 
 <h3>Long context is money</h3>
@@ -597,7 +597,7 @@ $ wc -l -c loi.txt
 <tr><td>Rủi ro</td><td>Hết hạn mức đúng ngày nộp bài</td><td>Một vòng lặp hỏng chạy cả đêm</td></tr>
 </tbody>
 </table>
-<p>Ranh giới này đang mờ đi. Từ ngày 1/6/2026, GitHub Copilot chuyển sang <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals" target="_blank" rel="noopener">tính theo lượng dùng</a>: gói tháng cho một số tín dụng, mỗi lần dùng trừ theo model và số token vào, ra, đọc từ bộ nhớ đệm. Vì vậy dù mua thuê bao, bạn vẫn nên hiểu token đi đâu.</p>
+<p>Ranh giới này đang mờ đi. Từ ngày 1/6/2026, GitHub Copilot chuyển sang <a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing" target="_blank" rel="noopener">tính theo lượng dùng</a>: gói tháng cho một số tín dụng, mỗi lần dùng trừ theo model và số token vào, ra, đọc từ bộ nhớ đệm. Vì vậy dù mua thuê bao, bạn vẫn nên hiểu token đi đâu.</p>
 <p>Trước khi trả tiền, hãy xem trường hoặc công cụ có gói cho sinh viên không, và đọc điều kiện vào đúng ngày đăng ký. Nếu dùng API, đặt giới hạn chi tiêu trong trang quản lý trước khi chạy lệnh đầu tiên.</p>
 
 <h3>Ngữ cảnh dài là tiền</h3>
@@ -1182,7 +1182,7 @@ ${G08_4}
 <tr><td><a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies" target="_blank" rel="noopener">GitHub Copilot</a></td><td>Since 24/4/2026 it may be used for training unless you turn it off. The page says students and teachers with free Copilot Pro through GitHub Education are not affected</td><td>Business and Enterprise data is not used for training</td></tr>
 </tbody>
 </table>
-<p>Open your account settings and look at that switch today. In Copilot it is called "Allow GitHub to use my data for AI model training". Do not forget the copy on your machine: Claude Code keeps session history as plain text in your home folder, 30 days by default.</p>
+<p>Open your account settings and look at that switch today. In Copilot it is called "Allow GitHub to use my data for AI model training". Do not forget the copy on your machine: Claude Code keeps session history as plain text in your home folder, 30 days by default. Sessions opened in the desktop app are not covered by that limit, so you delete those yourself.</p>
 
 <h3>Four questions before you send</h3>
 <ol>
@@ -1231,7 +1231,7 @@ $ node che.mjs &lt; loi.log
 08:14 INFO  Nguyễn Văn An đặt phòng A1 để khám sức khỏe
 đã che: {"KHOA":1,"URLDB":1,"EMAIL":1,"DIENTHOAI":1}</div>
 <p>The error is still completely readable. But look at the last line: the name and the health check pass through untouched. The script only knows things with a fixed shape. It cannot recognise a person's name or a private matter in a normal sentence. The network address is still there too. So the routine is: run the script, <em>read the result</em>, then paste. Better still, do not write such things into the log in the first place.</p>
-<p>For files, use a deny rule as in <a href="/courses/ai-coding/learn?lessonSlug=ai-1-3-an-toan">lesson 1.3</a>. Copilot Business and Enterprise have <a href="https://docs.github.com/en/copilot/concepts/context/content-exclusion" target="_blank" rel="noopener">content exclusion</a>, and that page itself says it is not a filesystem security boundary. The surest way is still that no secrets live on a machine with an agent.</p>
+<p>For files, use a deny rule as in <a href="/courses/ai-coding/learn?lessonSlug=ai-1-3-an-toan">lesson 1.3</a>. Copilot Business and Enterprise have <a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion" target="_blank" rel="noopener">content exclusion</a>, and that page itself says it is not a filesystem security boundary. The surest way is still that no secrets live on a machine with an agent.</p>
 
 <h3>Who owns code written by AI?</h3>
 <p>There are two different questions. Do not mix them.</p>
@@ -1241,7 +1241,7 @@ $ node che.mjs &lt; loi.log
 <li>Vietnam: according to <a href="https://luatvietan.vn/quyen-tac-gia-gan-voi-tri-tue-nhan-tao-ai.html" target="_blank" rel="noopener">a law firm's summary</a>, Decree 134/2026/NĐ-CP, in force since 9/4/2026, requires a substantial and decisive human contribution, and creators must honestly declare their use of AI when asked. The author has not read the full decree, so open the original text if you need to rely on it.</li>
 </ul>
 <p>Both point to the same habit: keep evidence of what you decided. The spec, decision log and commit history of chapter 9 are exactly that.</p>
-<p><strong>Does the code carry someone else's licence?</strong> Models learned from public code and sometimes produce something close to existing code. Copilot has <a href="https://docs.github.com/en/copilot/concepts/completions/code-referencing" target="_blank" rel="noopener">code referencing</a>: you choose to block matching suggestions, or to allow them with their source shown. According to that page, the comparison uses about 150 characters around the suggestion, so short or edited pieces can slip through. Signs you can notice yourself:</p>
+<p><strong>Does the code carry someone else's licence?</strong> Models learned from public code and sometimes produce something close to existing code. Copilot has <a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies" target="_blank" rel="noopener">code referencing</a>: you choose to block matching suggestions, or to allow them with their source shown. According to that page, the comparison uses about 150 characters around the suggestion, so short or edited pieces can slip through. Signs you can notice yourself:</p>
 <ul>
 <li>a long, very complete block with an unknown author or project name in the comments;</li>
 <li>the agent says "based on how library X does it" and copies a whole function;</li>
@@ -1351,7 +1351,7 @@ Sent back: twice (time zone shift; bookings left behind).</div>
 <tr><td><a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies" target="_blank" rel="noopener">GitHub Copilot</a></td><td>Từ 24/4/2026, có thể được dùng để huấn luyện trừ khi bạn tắt. Trang này nói sinh viên và giáo viên dùng Copilot Pro miễn phí qua GitHub Education không bị ảnh hưởng</td><td>Business và Enterprise không bị dùng để huấn luyện</td></tr>
 </tbody>
 </table>
-<p>Hãy mở phần cài đặt của tài khoản và tự nhìn công tắc đó ngay hôm nay. Trong Copilot, mục tên là "Allow GitHub to use my data for AI model training". Đừng quên bản lưu trên máy: Claude Code giữ lịch sử phiên dạng chữ thường trong thư mục nhà của bạn, mặc định 30 ngày.</p>
+<p>Hãy mở phần cài đặt của tài khoản và tự nhìn công tắc đó ngay hôm nay. Trong Copilot, mục tên là "Allow GitHub to use my data for AI model training". Đừng quên bản lưu trên máy: Claude Code giữ lịch sử phiên dạng chữ thường trong thư mục nhà của bạn, mặc định 30 ngày. Phiên mở trong ứng dụng máy tính thì không nằm trong giới hạn đó, nên phải tự xoá.</p>
 
 <h3>Bốn câu hỏi trước khi gửi</h3>
 <ol>
@@ -1400,7 +1400,7 @@ $ node che.mjs &lt; loi.log
 08:14 INFO  Nguyễn Văn An đặt phòng A1 để khám sức khỏe
 đã che: {"KHOA":1,"URLDB":1,"EMAIL":1,"DIENTHOAI":1}</div>
 <p>Lỗi cần sửa vẫn đọc được trọn vẹn. Nhưng hãy nhìn dòng cuối: "Nguyễn Văn An đặt phòng A1 để khám sức khỏe" đi qua nguyên vẹn. Script chỉ biết những thứ có hình dạng cố định. Tên người và chuyện riêng viết bằng câu thường thì nó không nhận ra. Địa chỉ mạng cũng còn đó. Vì vậy quy trình là: chạy script, rồi <em>đọc lại</em>, rồi mới dán. Tốt hơn nữa là đừng ghi những thứ đó vào log ngay từ đầu.</p>
-<p>Với tệp, hãy dùng luật cấm đọc như ở <a href="/courses/ai-coding/learn?lessonSlug=ai-1-3-an-toan">bài 1.3</a>. Copilot bản Business và Enterprise có <a href="https://docs.github.com/en/copilot/concepts/context/content-exclusion" target="_blank" rel="noopener">loại trừ nội dung</a>, và chính trang đó nói tính năng này không phải ranh giới bảo mật của hệ thống tệp. Cách chắc nhất vẫn là: bí mật không nằm trên máy có agent.</p>
+<p>Với tệp, hãy dùng luật cấm đọc như ở <a href="/courses/ai-coding/learn?lessonSlug=ai-1-3-an-toan">bài 1.3</a>. Copilot bản Business và Enterprise có <a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion" target="_blank" rel="noopener">loại trừ nội dung</a>, và chính trang đó nói tính năng này không phải ranh giới bảo mật của hệ thống tệp. Cách chắc nhất vẫn là: bí mật không nằm trên máy có agent.</p>
 
 <h3>Mã AI viết ra thuộc về ai?</h3>
 <p>Có hai câu hỏi khác nhau, đừng trộn vào nhau.</p>
@@ -1410,7 +1410,7 @@ $ node che.mjs &lt; loi.log
 <li>Việt Nam: theo <a href="https://luatvietan.vn/quyen-tac-gia-gan-voi-tri-tue-nhan-tao-ai.html" target="_blank" rel="noopener">bài tóm tắt của một công ty luật</a>, Nghị định 134/2026/NĐ-CP có hiệu lực từ 9/4/2026 đòi hỏi con người đóng góp đáng kể và mang tính quyết định, và người tạo phải kê khai trung thực việc dùng AI khi được yêu cầu. Người soạn chưa đọc toàn văn nghị định, nên bạn hãy mở văn bản gốc nếu cần dùng tới.</li>
 </ul>
 <p>Hai nơi cùng gợi ý một thói quen: giữ lại bằng chứng về phần bạn quyết định. Đặc tả, nhật ký quyết định và lịch sử commit của chương 9 chính là thứ đó.</p>
-<p><strong>Mã đó có vướng giấy phép của người khác không?</strong> Model học từ mã công khai, và thỉnh thoảng sinh ra đoạn gần giống mã có sẵn. Copilot có mục <a href="https://docs.github.com/en/copilot/concepts/completions/code-referencing" target="_blank" rel="noopener">đối chiếu mã công khai</a>: bạn chọn chặn gợi ý trùng, hoặc cho hiện kèm nguồn. Theo trang đó, phép so dùng khoảng 150 ký tự quanh gợi ý, nên đoạn ngắn hoặc đã bị sửa có thể lọt. Dấu hiệu bạn tự nhận ra được:</p>
+<p><strong>Mã đó có vướng giấy phép của người khác không?</strong> Model học từ mã công khai, và thỉnh thoảng sinh ra đoạn gần giống mã có sẵn. Copilot có mục <a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies" target="_blank" rel="noopener">đối chiếu mã công khai</a>: bạn chọn chặn gợi ý trùng, hoặc cho hiện kèm nguồn. Theo trang đó, phép so dùng khoảng 150 ký tự quanh gợi ý, nên đoạn ngắn hoặc đã bị sửa có thể lọt. Dấu hiệu bạn tự nhận ra được:</p>
 <ul>
 <li>một đoạn dài, rất hoàn chỉnh, có chú thích tên tác giả hoặc tên dự án lạ;</li>
 <li>agent nói "dựa trên cách làm của thư viện X" rồi chép cả hàm;</li>

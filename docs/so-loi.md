@@ -5,6 +5,41 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/12/2026 — Observability: bài 3.2 nói listener giữ mãi id của request đăng ký nó
+- **Triệu chứng:** Người học tin `emitter.on()` đăng ký trong request A luôn log id A; quiz chấm đúng cho ý sai này. Bài còn nói request B log id A sau khi `await` promise đệm.
+- **Nguyên nhân:** Nhầm listener thường với callback bọc `AsyncLocalStorage.bind` và bộ hẹn giờ. Listener chạy đồng bộ trong ngữ cảnh bên PHÁT (`content/courses/observability-monitoring/s03-correlation.mjs`).
+- **Cách sửa:** Chạy thật trên Node 22 sáu tình huống, viết lại sơ đồ, bẫy, tóm tắt; câu quiz đổi sang `setInterval` dùng chung (đúng là giữ id A). Regex traceparent nay từ chối id toàn số 0.
+- **Ảnh hưởng:** Bài 3.2, 3.4 và quiz chương 3; video 3.2 vốn đã nói đúng.
+- **Bài học:** Khẳng định về ngữ cảnh bất đồng bộ phải có đoạn mã chạy thật kèm theo, không suy từ một trường hợp sang trường hợp khác.
+
+### 30/12/2026 — Observability: bài 3.5 ghi 502 cho lỗi hết giờ, và nói mặc định của nginx là 30 giây
+- **Triệu chứng:** Sự cố mẫu "nginx bỏ cuộc sau 30 giây" trả 502 ở mọi chỗ trong bài.
+- **Nguyên nhân:** nginx hết giờ chờ upstream trả 504; 502 là nối không được hoặc đứt kết nối. Mặc định `proxy_read_timeout` là 60 giây (`s03-correlation.mjs`).
+- **Cách sửa:** Đổi sang 504, ghi rõ 30 giây là do cấu hình, thêm câu phân biệt 502 với 504; dòng log nginx đổi GET thành POST cho khớp backend.
+- **Ảnh hưởng:** Bài 3.5, 4.2; video 3.5 mở đầu đọc 502 rồi tự đính chính thành 504.
+- **Bài học:** Mã lỗi trong ví dụ phải lấy từ lượt chạy thật, vì người học sẽ dùng nó để khoanh vùng.
+
+### 30/12/2026 — Observability: bài 4.2 và 4.3 in số không khớp chính đoạn mã của bài
+- **Triệu chứng:** Chạy mã trong bài ra trung bình 47,6 ms và p99 khoảng 1.098 ms, bài in 39,5 và 989,4. Bảng ô histogram còn có 12.043 mẫu dưới 5 ms dù mẫu nhỏ nhất là 8 ms.
+- **Nguyên nhân:** Đổi phân bố trong mã mà không chạy lại để chép kết quả (`s04-chi-so.mjs`, kéo theo `s09`, `s10`, `s12`).
+- **Cách sửa:** Chạy lại, thay số ở bốn chương và quiz theo video; ghi "sai số tối đa" gồm cả p99,9 là 87,6%.
+- **Ảnh hưởng:** Bài 4.2, 4.3, 9.2, 10.2, 12.1.
+- **Bài học:** Sửa mã mẫu thì phải chạy lại và tìm mọi nơi nhắc con số cũ.
+
+### 30/12/2026 — Observability: bài 9.3 nói ngược công dụng của cửa sổ ngắn
+- **Triệu chứng:** Bài nói cửa sổ 5 phút giúp cảnh báo nổ sớm, cửa sổ 1 giờ một mình mất 20 phút; quiz và lab 9 lặp lại.
+- **Nguyên nhân:** Luật là phép VÀ nên không thể đúng trước vế tới muộn hơn; 1,44% của một giờ chỉ là 52 giây lỗi (`s09-canh-bao.mjs`, `lab/obs-lab-9.mjs`).
+- **Cách sửa:** Viết lại: cửa sổ dài lọc cú chớp, cửa sổ ngắn làm cảnh báo tắt sớm sau khi sửa. Sửa bài, thuật ngữ, quiz, lab, lời dẫn câu 31 đề PT3.
+- **Ảnh hưởng:** Bài 9.3, lab 9; video và đề đã đúng từ trước.
+- **Bài học:** Đề và video đã ghi "bài học sai" thì phải quay lại sửa bài, đừng để ghi chú nằm trong tệp đề.
+
+### 30/12/2026 — Observability: các chi tiết prom-client và Vector sai so với bản đang chạy
+- **Triệu chứng:** Bài nói `parse_json!` luôn vứt dòng hỏng; Counter có `dec()`; prom-client chỉ có độ trễ trung bình và max, không có p99.
+- **Nguyên nhân:** Viết theo trí nhớ. Vector mặc định `drop_on_error = false` nên cho dòng thô đi qua; Counter không có `dec`; prom-client 15 có tám chỉ số độ trễ, gồm p99.
+- **Cách sửa:** Chạy prom-client thật để đếm họ chỉ số; sửa bài 2.3, 4.1, 5.5, 12.1, thêm lưu ý hệ số phình không phải hằng số (2.1), đồ thị `rate` vẽ cú tụt thay vì khoảng trống (10.2), `pool.on('error')` (11.1).
+- **Ảnh hưởng:** Bài 2.1, 2.3, 4.1, 5.5, 10.2, 11.1, 12.1.
+- **Bài học:** Chi tiết của thư viện phải chạy đúng bản đang dùng rồi mới viết.
+
 ### 30/12/2026 — Khoá Redis, 11 bộ slide — Ảnh slide in số cũ và dạy MULTI thay cho Lua khi chuyển việc quá hạn (RD-SLIDE-V2)
 - **Triệu chứng:** Bài chữ đã sửa ngưỡng hash 512, số byte, HEXPIRE, WATCH và số slot, nhưng ảnh slide ngay trên bài vẫn in 128, mã trả về cũ, slot tính nhẩm; slide 4.4 còn dạy ZREM và RPUSH bằng MULTI, cách làm có thể chạy một việc hai lần.
 - **Nguyên nhân:** scripts/slides-src/rds-*.mjs gõ tay các con số, không ai chạy lại trên máy thật; ảnh nằm ở R2 nên sửa bài chữ không đụng tới.

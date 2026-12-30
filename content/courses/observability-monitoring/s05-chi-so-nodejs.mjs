@@ -1392,17 +1392,19 @@ collectDefaultMetrics({
 <pre><code>What that gives you, by family:
 
   process_*            9 metrics   CPU, RSS, fds, start time
-  nodejs_heap_*        7 metrics   the numbers from lesson 5.2
+  nodejs_heap_*        5 metrics   the numbers from lesson 5.2
+  nodejs_external_*    1 metric    Buffers and native memory
   nodejs_gc_*          1 histogram lesson 5.3
-  nodejs_eventloop_*   2 metrics   lag mean and max — NOT p99
-  nodejs_active_*      2 metrics   handles and requests, lesson 5.4
+  nodejs_eventloop_*   8 metrics   a sample, then min, max, mean,
+                                   stddev, p50, p90 and p99
+  nodejs_active_*      6 metrics   handles, requests, resources
   nodejs_version_info  1 metric    a gauge whose VALUE is 1 and
                                    whose LABELS carry the version
   ...plus per-heap-space breakdowns, which is most of the count</code></pre>
 
 <h3>The seven worth putting on a dashboard</h3>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-lname">1 · <code>nodejs_eventloop_lag_p99_seconds</code></span><span class="lz-lnote">The saturation metric from lesson 5.1. ⚠️ The default <code>nodejs_eventloop_lag_seconds</code> is a <em>mean</em> — which lesson 5.1 measured as 1.1 ms even while blocking 120 ms. Use the p99 variant or the custom gauge from that lesson.</span></div>
+  <div class="lz-layer"><span class="lz-lname">1 · <code>nodejs_eventloop_lag_p99_seconds</code></span><span class="lz-lnote">The saturation metric from lesson 5.1. ⚠️ The one without a suffix, <code>nodejs_eventloop_lag_seconds</code>, is a single sample taken at scrape time and reported one scrape late, so it misses almost every block; <code>…_mean_seconds</code> is an average and hides them. Use the p99 variant or the custom gauge from lesson 5.1.</span></div>
   <div class="lz-layer"><span class="lz-lname">2 · <code>process_resident_memory_bytes</code></span><span class="lz-lnote">RSS. Alert on this divided by the container limit, per lesson 5.2. The only memory number with a consequence attached.</span></div>
   <div class="lz-layer"><span class="lz-lname">3 · <code>nodejs_heap_size_used_bytes</code></span><span class="lz-lnote">heapUsed. Watch the <em>bottom</em> of the sawtooth over hours — that is the leak signature.</span></div>
   <div class="lz-layer"><span class="lz-lname">4 · <code>nodejs_external_memory_bytes</code></span><span class="lz-lnote">Buffers and native allocations. Rises when sharp, FFmpeg or an upload path holds data. The other half of &quot;memory is climbing&quot;.</span></div>
@@ -1432,7 +1434,7 @@ uses this to answer "did the deploy cause it?" in one query.</code></pre>
 <pre><code>nodejs_heap_space_size_*_bytes{space="new_space"|"old_space"|
   "code_space"|"map_space"|"large_object_space"|...}
 
-That is 3 metrics × ~7 spaces = ~21 of your ~60 series, and
+That is 3 metrics × 11 spaces = 33 of your ~60 series, and
 they are for debugging V8 itself. If you ever need them you
 will be reading a V8 issue tracker, not a dashboard.
 
@@ -1536,17 +1538,19 @@ collectDefaultMetrics({
 <pre><code>Nó cho bạn những gì, theo họ:
 
   process_*            9 chỉ số    CPU, RSS, fd, thời điểm khởi động
-  nodejs_heap_*        7 chỉ số    các con số ở bài 5.2
+  nodejs_heap_*        5 chỉ số    các con số ở bài 5.2
+  nodejs_external_*    1 chỉ số    Buffer và bộ nhớ native
   nodejs_gc_*          1 histogram bài 5.3
-  nodejs_eventloop_*   2 chỉ số    độ trễ trung bình và max — KHÔNG p99
-  nodejs_active_*      2 chỉ số    handle và request, bài 5.4
+  nodejs_eventloop_*   8 chỉ số    một mẫu tức thời, rồi min, max,
+                                   trung bình, stddev, p50, p90, p99
+  nodejs_active_*      6 chỉ số    handle, request, resource
   nodejs_version_info  1 chỉ số    một gauge có GIÁ TRỊ là 1 và có NHÃN
                                    mang phiên bản
   ...cộng phần chia nhỏ theo từng vùng heap, chiếm phần lớn con số</code></pre>
 
 <h3>Bảy cái đáng để lên bảng theo dõi</h3>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-lname">1 · <code>nodejs_eventloop_lag_p99_seconds</code></span><span class="lz-lnote">Chỉ số bão hoà của bài 5.1. ⚠️ Cái <code>nodejs_eventloop_lag_seconds</code> mặc định là một số TRUNG BÌNH — thứ mà bài 5.1 đo được là 1,1 ms ngay cả khi đang chặn 120 ms. Hãy dùng biến thể p99 hoặc cái gauge tự viết ở bài đó.</span></div>
+  <div class="lz-layer"><span class="lz-lname">1 · <code>nodejs_eventloop_lag_p99_seconds</code></span><span class="lz-lnote">Chỉ số bão hoà của bài 5.1. ⚠️ Cái không có hậu tố, <code>nodejs_eventloop_lag_seconds</code>, chỉ là MỘT mẫu lấy lúc quét và báo ra trễ một lượt quét, nên bỏ lỡ gần hết các cú chặn; còn <code>…_mean_seconds</code> là số trung bình nên che chúng đi. Hãy dùng biến thể p99 hoặc cái gauge tự viết ở bài 5.1.</span></div>
   <div class="lz-layer"><span class="lz-lname">2 · <code>process_resident_memory_bytes</code></span><span class="lz-lnote">RSS. Hãy cảnh báo theo con số này chia cho hạn mức container, theo bài 5.2. Là con số bộ nhớ duy nhất có một hệ quả gắn kèm.</span></div>
   <div class="lz-layer"><span class="lz-lname">3 · <code>nodejs_heap_size_used_bytes</code></span><span class="lz-lnote">heapUsed. Hãy nhìn <em>đáy</em> của răng cưa qua nhiều giờ — đó mới là chữ ký của rò rỉ.</span></div>
   <div class="lz-layer"><span class="lz-lname">4 · <code>nodejs_external_memory_bytes</code></span><span class="lz-lnote">Buffer và cấp phát native. Tăng lên khi sharp, FFmpeg hay một đường tải lên đang giữ dữ liệu. Là nửa còn lại của câu &quot;bộ nhớ đang leo&quot;.</span></div>
@@ -1576,7 +1580,7 @@ này để trả lời "có phải lần deploy gây ra không?" trong một tru
 <pre><code>nodejs_heap_space_size_*_bytes{space="new_space"|"old_space"|
   "code_space"|"map_space"|"large_object_space"|...}
 
-Đó là 3 chỉ số × ~7 vùng = ~21 trong khoảng 60 chuỗi của bạn, và
+Đó là 3 chỉ số × 11 vùng = 33 trong khoảng 60 chuỗi của bạn, và
 chúng dành cho việc gỡ lỗi chính V8. Nếu có lúc nào bạn cần tới
 chúng thì lúc ấy bạn đang đọc trình theo dõi lỗi của V8, chứ
 không phải một bảng theo dõi.
@@ -1687,7 +1691,7 @@ Cho cái đó thì bạn cần chương 6.</code></pre>
           {
             question: 'Why is alerting on MEAN event loop lag nearly useless?|||Vì sao cảnh báo theo độ trễ vòng lặp TRUNG BÌNH gần như vô dụng?',
             options: [
-              'Because a block is by definition occasional, so most turns are fine: the measurement showed p50 stayed at 1.1 ms in every case, including the run blocking for 120 ms, while p99 read 120.7 ms. prom-client\'s default nodejs_eventloop_lag_seconds is exactly this mean.|||Vì một cú chặn theo định nghĩa là thỉnh thoảng, nên phần lớn các vòng vẫn ổn: phép đo cho thấy p50 giữ nguyên 1,1 ms ở MỌI trường hợp, kể cả lượt chặn 120 ms, trong khi p99 đọc ra 120,7 ms. Cái nodejs_eventloop_lag_seconds mặc định của prom-client chính là con số trung bình đó.',
+              'Because a block is by definition occasional, so most turns are fine: the measurement showed p50 stayed at 1.1 ms in every case, including the run blocking for 120 ms, while p99 read 120.7 ms. So prefer nodejs_eventloop_lag_p99_seconds over nodejs_eventloop_lag_mean_seconds.|||Vì một cú chặn theo định nghĩa là thỉnh thoảng, nên phần lớn các vòng vẫn ổn: phép đo cho thấy p50 giữ nguyên 1,1 ms ở MỌI trường hợp, kể cả lượt chặn 120 ms, trong khi p99 đọc ra 120,7 ms. Vì vậy hãy dùng nodejs_eventloop_lag_p99_seconds thay cho nodejs_eventloop_lag_mean_seconds.',
               'Because the mean is computed only once at process start|||Vì trung bình chỉ được tính một lần lúc tiến trình khởi động',
               'Because lag is measured in nanoseconds, which round badly|||Vì độ trễ đo bằng nano giây nên làm tròn kém',
               'Because mean lag is always zero on a healthy service|||Vì độ trễ trung bình luôn bằng không trên một dịch vụ khoẻ mạnh',

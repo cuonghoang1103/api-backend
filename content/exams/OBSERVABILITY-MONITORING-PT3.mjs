@@ -12,7 +12,7 @@
  *
  * ═══ NHỮNG CHỖ MÁY KHÁC GIÁO TRÌNH — ĐỀ THEO MÁY ═══
  *
- *  1. **Bài 9.3 nói NGƯỢC về công dụng của cửa sổ NGẮN.** Nguyên văn phát hiện
+ *  1. **(Bài 9.3 đã sửa 30/12/2026.) Bản cũ nói NGƯỢC về công dụng của cửa sổ NGẮN.** Nguyên văn phát hiện
  *     số 2 của bài: "cửa sổ ngắn là thứ ngăn cảnh báo tới muộn — riêng cửa sổ
  *     1 giờ phải mất ~20 phút mới vượt ngưỡng trong một cú sập toàn phần, còn
  *     đòi thêm cửa sổ 5 phút thì nó kêu sau khoảng 5 phút." Điều đó không thể
@@ -572,25 +572,35 @@ export default {
         // ── Chương 11 — chẩn đoán ────────────────────────────────────────
         mcq({
           prompt: B(
-            'The first rule of incident response is "change nothing in the first five minutes". Why?',
-            'Luật đầu tiên của việc ứng phó sự cố là "đừng đổi gì trong năm phút đầu". Vì sao?',
+            'An incident timeline, reconstructed afterwards:' + code(
+              '09:00  deploy v41 finished, all checks green\n' +
+              '09:41  5xx rate climbs from 0.1% to 6%\n' +
+              '09:43  engineer rolls back to v40 without opening a graph or a log\n' +
+              '09:46  rollback done — 5xx still 6%, and a new error appears in the log',
+            ) + 'What did the 09:43 action cost?',
+            'Dòng thời gian một sự cố, dựng lại sau đó:' + code(
+              '09:00  deploy v41 xong, mọi phép kiểm xanh\n' +
+              '09:41  tỉ lệ 5xx leo từ 0,1% lên 6%\n' +
+              '09:43  kỹ sư quay lui về v40, không mở đồ thị hay log nào\n' +
+              '09:46  quay lui xong — 5xx vẫn 6%, và log có thêm một lỗi mới',
+            ) + 'Hành động lúc 09:43 đã làm mất điều gì?',
           ),
           options: [
             B(
-              'Because changing things before understanding the failure muddies the evidence: after an untested rollback you cannot tell the original bug from rollback side effects. Read first — the exact start time points straight to what changed',
-              'Vì thay đổi hệ thống trước khi hiểu lỗi sẽ làm rối bằng chứng: sau cú quay lui chưa kiểm chứng, bạn không phân biệt được lỗi gốc với hệ quả của quay lui. Đọc trước — mốc bắt đầu chính xác trỏ thẳng tới thứ vừa đổi',
+              'The clean evidence: two changes are now mixed, so nobody can say whether the new error belongs to the incident or to the rollback. The 41-minute gap after the deploy already hinted at another cause',
+              'Bằng chứng sạch: giờ hai thay đổi trộn vào nhau, không ai nói được lỗi mới thuộc về sự cố hay do cú quay lui. Khoảng cách 41 phút sau deploy vốn đã gợi ý một nguyên nhân khác',
             ),
             B(
-              'Because most production incidents clear themselves within five minutes, so intervening early makes it impossible to know whether your fix worked or the blip just passed; waiting out that window is the only way to attribute recovery accurately',
-              'Vì phần lớn sự cố production tự hết trong năm phút, nên can thiệp sớm khiến bạn không biết thay đổi của mình có tác dụng hay sự cố chỉ tự qua; chờ hết cửa sổ đó là cách duy nhất xác định chính xác nguyên nhân hồi phục',
+              'Nothing that matters: a rollback is always the safe first move, and it did its job here by proving that v41 was innocent, so the engineer can now search elsewhere with v41 fully ruled out of the picture',
+              'Không mất gì đáng kể: quay lui luôn là bước đầu an toàn, và ở đây nó đã làm xong việc là chứng minh v41 vô can, nên giờ kỹ sư có thể tìm chỗ khác khi đã loại hẳn v41 ra khỏi diện nghi ngờ',
             ),
             B(
-              'Because Prometheus metrics are unusable in the first five minutes of an outage: a 15-second scrape interval combined with a 5-minute rate window leaves graphs half-empty, so any decision made early is reacting purely to incomplete noise',
-              'Vì các chỉ số Prometheus chưa dùng được trong năm phút đầu sự cố: chu kỳ lấy mẫu 15 giây cộng cửa sổ tốc độ 5 phút khiến đồ thị mới điền được nửa chừng, nên mọi hành động sớm đều chỉ là phản ứng theo nhiễu thiếu dữ liệu',
+              'Only the three minutes spent on it: once the 5xx rate is unchanged the system is back in its 09:41 state, and the new log line must have been there all along, unnoticed because nobody had looked',
+              'Chỉ mất ba phút: tỉ lệ 5xx không đổi nghĩa là hệ thống đã về đúng trạng thái lúc 09:41, còn dòng log mới hẳn đã nằm đó từ đầu, chỉ là chưa ai để ý vì chưa ai mở log ra xem',
             ),
             B(
-              'Because production changes made during an incident skip code review, and unreviewed changes are the single largest source of cascading outages; the five-minute rule exists primarily to wait for a second engineer to review your command',
-              'Vì mọi thay đổi production giữa lúc sự cố đều bỏ qua bước duyệt mã, mà thay đổi chưa duyệt là nguồn lớn nhất gây sự cố dây chuyền; luật năm phút thực chất là để chờ một kỹ sư thứ hai xem lại câu lệnh trước khi chạy',
+              'The history in Prometheus: rolling back restarts the containers, and a restart erases the samples scraped before 09:43, so the climb at 09:41 can no longer be drawn or compared with the deploy marker',
+              'Lịch sử trong Prometheus: quay lui làm container khởi động lại, mà khởi động lại thì xoá các mẫu đã quét trước 09:43, nên không vẽ lại được đoạn leo lúc 09:41 để so với mốc deploy nữa',
             ),
           ],
           correct: 0,
@@ -1041,17 +1051,17 @@ export default {
             '<li><code>heSoDot(rows, m, cuaSoPhut, slo)</code> — the burn rate over the trailing window ending at minute <code>m</code>: the error ratio divided by the budget fraction. A burn rate of 1 spends the budget exactly evenly over the window; 1000 spends it in 43 minutes.</li>' +
             '<li><code>danhGia(rows, slo, nguong)</code> — at every minute, evaluate the 60-minute burn rate and the 5-minute burn rate, and report both the LONG-WINDOW-ONLY rule and the rule that requires BOTH. Return the first and last minute each rule holds.</li>' +
             '</ul>' +
-            '<p><b>Read the two ranges against each other before you accept what lesson 9.3 says about them.</b> The lesson claims the short window is what prevents a late alert. An <code>AND</code> of two conditions cannot become true before the later of them does — so compute it, and let the two ranges tell you what the short window actually buys.</p>' +
+            '<p><b>Read the two ranges against each other before you accept a claim you will meet in many blog posts:</b> that the short window is what prevents a late alert. An <code>AND</code> of two conditions cannot become true before the later of them does — so compute it, and let the two ranges tell you what the short window actually buys.</p>' +
             '<p>Keep the given data and the printing block exactly as they are.</p>',
 
-            '<p><b>Câu 31 — Ngân sách lỗi, hệ số đốt, và một khẳng định của bài học mà bạn nên kiểm lại (chương 9).</b> <code>PHUT</code> là một dòng thời gian 120 phút gồm <code>{ total, errors }</code>: nền 0,1% trong ba mươi phút, một sự cố 3% từ phút 30 tới 59, và lưu lượng sạch từ phút 60. SLO là 99,9%. Hãy cài đặt bốn hàm.</p>' +
+            '<p><b>Câu 31 — Ngân sách lỗi, hệ số đốt, và một khẳng định phổ biến mà bạn nên kiểm lại (chương 9).</b> <code>PHUT</code> là một dòng thời gian 120 phút gồm <code>{ total, errors }</code>: nền 0,1% trong ba mươi phút, một sự cố 3% từ phút 30 tới 59, và lưu lượng sạch từ phút 60. SLO là 99,9%. Hãy cài đặt bốn hàm.</p>' +
             '<ul>' +
             '<li><code>nganSach(slo, ngay)</code> — ngân sách dưới dạng một phân số của số request và dưới dạng SỐ PHÚT trên cả cửa sổ, làm tròn một chữ số thập phân.</li>' +
             '<li><code>tyLeLoi(rows, tu, den)</code> — tỉ lệ lỗi trên một khoảng phút bao gồm hai đầu, kẹp lại ở đầu mảng.</li>' +
             '<li><code>heSoDot(rows, m, cuaSoPhut, slo)</code> — hệ số đốt trên cửa sổ lùi kết thúc ở phút <code>m</code>: tỉ lệ lỗi chia cho phân số ngân sách. Hệ số đốt bằng 1 nghĩa là tiêu ngân sách đều tăm tắp trên cả cửa sổ; bằng 1000 là tiêu hết trong 43 phút.</li>' +
             '<li><code>danhGia(rows, slo, nguong)</code> — ở mỗi phút, tính hệ số đốt cửa sổ 60 phút và cửa sổ 5 phút, rồi báo cả luật CHỈ-DÙNG-CỬA-SỔ-DÀI lẫn luật đòi CẢ HAI. Trả về phút đầu tiên và phút cuối cùng mà mỗi luật còn đúng.</li>' +
             '</ul>' +
-            '<p><b>Hãy đọc hai khoảng đó đối chiếu nhau TRƯỚC khi chấp nhận điều bài 9.3 nói về chúng.</b> Bài học khẳng định rằng cửa sổ ngắn là thứ ngăn cảnh báo tới muộn. Một phép <code>VÀ</code> của hai điều kiện thì không thể đúng trước khi cái đúng-muộn-hơn đúng — nên hãy TÍNH nó ra, và để hai cái khoảng tự nói cho bạn biết cửa sổ ngắn thật sự mua được gì.</p>' +
+            '<p><b>Hãy đọc hai khoảng đó đối chiếu nhau TRƯỚC khi chấp nhận một khẳng định gặp trong nhiều bài blog:</b> rằng cửa sổ ngắn là thứ ngăn cảnh báo tới muộn. Một phép <code>VÀ</code> của hai điều kiện thì không thể đúng trước khi cái đúng-muộn-hơn đúng — nên hãy TÍNH nó ra, và để hai cái khoảng tự nói cho bạn biết cửa sổ ngắn thật sự mua được gì.</p>' +
             '<p>Giữ nguyên phần dữ liệu cho sẵn và khối in kết quả.</p>',
           ),
           language: 'javascript',

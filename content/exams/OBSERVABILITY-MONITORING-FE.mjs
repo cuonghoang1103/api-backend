@@ -1452,8 +1452,26 @@ export default {
         // q38 · đáp án 2
         mcq({
           prompt: B(
-            'A probe returns <b>HTTP 200</b> with the body ' + c('{"status":"error","database":"disconnected"}') + '. <b>What happens next?</b>',
-            'Một lượt thăm dò trả về <b>HTTP 200</b> với phần thân ' + c('{"status":"error","database":"disconnected"}') + '. <b>Chuyện gì xảy ra tiếp?</b>',
+            'Postgres goes down for three minutes. The load balancer polls this route every 5 seconds:' + code(
+              "app.get('/health/ready', async (_req, res) => {\n" +
+              '  try {\n' +
+              '    await prisma.$queryRaw`SELECT 1`;\n' +
+              "    res.json({ status: 'ok' });\n" +
+              '  } catch {\n' +
+              "    res.json({ status: 'error', database: 'disconnected' });\n" +
+              '  }\n' +
+              '});',
+            ) + '<b>What does the load balancer do during those three minutes?</b>',
+            'Postgres sập ba phút. Bộ cân bằng tải thăm dò route này mỗi 5 giây:' + code(
+              "app.get('/health/ready', async (_req, res) => {\n" +
+              '  try {\n' +
+              '    await prisma.$queryRaw`SELECT 1`;\n' +
+              "    res.json({ status: 'ok' });\n" +
+              '  } catch {\n' +
+              "    res.json({ status: 'error', database: 'disconnected' });\n" +
+              '  }\n' +
+              '});',
+            ) + '<b>Bộ cân bằng tải làm gì trong ba phút đó?</b>',
           ),
           options: [
             B(

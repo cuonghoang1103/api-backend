@@ -70,10 +70,10 @@ THIS REPO, COUNTED (lesson 0.1)
 
 <h3>Metrics</h3>
 <pre><code>THE AVERAGE HIDES THE TAIL (lesson 4.2, n=100,000)
-  mean 39.5ms  ← the only number a default dashboard shows
-  p50 15.2 · p90 21.0 · p95 21.7 · p99 989.4 · max 1299.7
-  requests over 200ms: 2,940 (2.9%)
-  → p95→p99 jumps 45×; a p95 dashboard shows a healthy service
+  mean 47.6ms  ← the only number a default dashboard shows
+  p50 18.3 · p90 26.6 · p95 27.6 · p99 1098 · max 1299.7
+  requests over 200ms: 3,022 (3.0%)
+  → p95→p99 jumps 40×; a p95 dashboard shows a healthy service
 
 HISTOGRAM COST AND ERROR (lessons 4.3, n=1,000,000)
   storing every sample     7.6 MB
@@ -139,7 +139,7 @@ ERROR BUDGET (lesson 9.3, 30-day window)
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Default histogram buckets can be 69% wrong</span><span class="lz-d">And silently. The p95 a dashboard shows is a linear interpolation across whatever bucket happens to contain it.</span></div>
   <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">A rising RSS graph is healthy</span><span class="lz-d">V8 does not return freed pages. The leak signature is the rising <em>bottom</em> of the heapUsed sawtooth, which almost nobody looks at.</span></div>
   <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">A blocked Node process reads as 24% CPU</span><span class="lz-d">On four cores. The dashboard your host provides shows the number that cannot see a total outage.</span></div>
-  <div class="lz-step"><span class="lz-k">6</span><span class="lz-t">p50 event-loop lag stays 1.1 ms through a 120 ms block</span><span class="lz-d">Which makes the default <code>nodejs_eventloop_lag_seconds</code> — a mean — nearly useless as an alert.</span></div>
+  <div class="lz-step"><span class="lz-k">6</span><span class="lz-t">p50 event-loop lag stays 1.1 ms through a 120 ms block</span><span class="lz-d">Which makes the median, the mean and the single-sample <code>nodejs_eventloop_lag_seconds</code> nearly useless as an alert. Use p99.</span></div>
   <div class="lz-step"><span class="lz-k">7</span><span class="lz-t">1% sampling needs 299 occurrences</span><span class="lz-d">Head sampling discards precisely the rare failures that traces were adopted to find.</span></div>
   <div class="lz-step"><span class="lz-k">8</span><span class="lz-t">A total outage exhausts a 99.9% month in 43 minutes</span><span class="lz-d">Which is the same 43 minutes the SLO permits, arriving from the other direction — and why one bad deploy is a quarter of the budget.</span></div>
 </div>
@@ -238,10 +238,10 @@ KHO NÀY, ĐẾM THẬT (bài 0.1)
 
 <h3>Chỉ số</h3>
 <pre><code>TRUNG BÌNH GIẤU ĐUÔI (bài 4.2, n=100.000)
-  TB 39,5ms  ← con số duy nhất bảng theo dõi mặc định hiện ra
-  p50 15,2 · p90 21,0 · p95 21,7 · p99 989,4 · max 1299,7
-  số request vượt 200ms: 2.940 (2,9%)
-  → p95→p99 nhảy 45 lần; một bảng hiện p95 báo dịch vụ khoẻ mạnh
+  TB 47,6ms  ← con số duy nhất bảng theo dõi mặc định hiện ra
+  p50 18,3 · p90 26,6 · p95 27,6 · p99 1098 · max 1299,7
+  số request vượt 200ms: 3.022 (3,0%)
+  → p95→p99 nhảy 40 lần; một bảng hiện p95 báo dịch vụ khoẻ mạnh
 
 CHI PHÍ VÀ SAI SỐ HISTOGRAM (bài 4.3, n=1.000.000)
   lưu mọi mẫu              7,6 MB
@@ -307,7 +307,7 @@ NGÂN SÁCH LỖI (bài 9.3, cửa sổ 30 ngày)
   <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Bộ ô histogram mặc định có thể sai 69%</span><span class="lz-d">Và sai trong im lặng. Cái p95 mà một bảng theo dõi hiện ra là một phép nội suy tuyến tính qua bất cứ cái ô nào tình cờ chứa nó.</span></div>
   <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Một đồ thị RSS đi lên là khoẻ mạnh</span><span class="lz-d">V8 không trả lại các trang đã giải phóng. Chữ ký của rò rỉ là ĐÁY của răng cưa heapUsed dâng lên, thứ gần như không ai nhìn.</span></div>
   <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Một tiến trình Node bị chặn đọc ra là 24% CPU</span><span class="lz-d">Trên bốn nhân. Cái bảng mà nhà cung cấp máy chủ đưa cho bạn hiển thị đúng con số không nhìn thấy được một sự cố toàn phần.</span></div>
-  <div class="lz-step"><span class="lz-k">6</span><span class="lz-t">p50 độ trễ vòng lặp giữ nguyên 1,1 ms xuyên qua một cú chặn 120 ms</span><span class="lz-d">Điều đó làm cho cái <code>nodejs_eventloop_lag_seconds</code> mặc định — một số trung bình — gần như vô dụng khi làm cảnh báo.</span></div>
+  <div class="lz-step"><span class="lz-k">6</span><span class="lz-t">p50 độ trễ vòng lặp giữ nguyên 1,1 ms xuyên qua một cú chặn 120 ms</span><span class="lz-d">Điều đó làm cho trung vị, trung bình và <code>nodejs_eventloop_lag_seconds</code> (một mẫu tức thời) gần như vô dụng khi làm cảnh báo. Hãy dùng p99.</span></div>
   <div class="lz-step"><span class="lz-k">7</span><span class="lz-t">Lấy mẫu 1% cần 299 lần xảy ra</span><span class="lz-d">Lấy mẫu đầu vứt đi chính xác những cú hỏng hiếm mà người ta dùng trace để tìm.</span></div>
   <div class="lz-step"><span class="lz-k">8</span><span class="lz-t">Một sự cố toàn phần đốt cạn tháng 99,9% trong 43 phút</span><span class="lz-d">Đúng bằng 43 phút mà SLO cho phép, đi tới từ hướng ngược lại — và đó là lý do một lần deploy hỏng là một phần tư ngân sách.</span></div>
 </div>
@@ -758,12 +758,12 @@ không câu trả lời nào.</code></pre>
             points: 1,
           },
           {
-            question: 'Mean latency is 39.5 ms, p50 is 15.2 ms, p99 is 989 ms. What does the mean describe?|||Độ trễ trung bình là 39,5 ms, p50 là 15,2 ms, p99 là 989 ms. Cái trung bình mô tả gì?',
+            question: 'Mean latency is 47.6 ms, p50 is 18.3 ms, p99 is 1,098 ms. What does the mean describe?|||Độ trễ trung bình là 47,6 ms, p50 là 18,3 ms, p99 là 1.098 ms. Cái trung bình mô tả gì?',
             options: [
-              'Nobody. The fast group sits near 15 ms and the slow group near 1,000 ms; the mean lands in the empty gap between them and also understates normal performance by 2.6×. And p95→p99 jumps 45×, so a dashboard showing p95 reports a perfectly healthy service.|||KHÔNG AI cả. Nhóm nhanh nằm quanh 15 ms và nhóm chậm quanh 1.000 ms; cái trung bình rơi vào khoảng trống rỗng giữa hai nhóm và đồng thời nói xấu hiệu năng bình thường 2,6 lần. Và p95→p99 nhảy 45 lần, nên một bảng theo dõi hiện p95 sẽ báo một dịch vụ khoẻ mạnh hoàn hảo.',
+              'Nobody. The fast group sits under 28 ms and the slow group above 700 ms; the mean lands in the empty gap between them and also understates normal performance by 2.6×. And p95→p99 jumps 40×, so a dashboard showing p95 reports a perfectly healthy service.|||KHÔNG AI cả. Nhóm nhanh nằm dưới 28 ms và nhóm chậm trên 700 ms; cái trung bình rơi vào khoảng trống rỗng giữa hai nhóm và đồng thời nói xấu hiệu năng bình thường 2,6 lần. Và p95→p99 nhảy 40 lần, nên một bảng theo dõi hiện p95 sẽ báo một dịch vụ khoẻ mạnh hoàn hảo.',
               'The typical request, since it is close to p50|||Request điển hình, vì nó gần với p50',
               'The worst case, since it is above p50|||Trường hợp tệ nhất, vì nó cao hơn p50',
-              'The service is healthy, since 39.5 ms is fast|||Rằng dịch vụ khoẻ mạnh, vì 39,5 ms là nhanh',
+              'The service is healthy, since 47.6 ms is fast|||Rằng dịch vụ khoẻ mạnh, vì 47,6 ms là nhanh',
             ],
             correctIndex: 0,
             points: 1,

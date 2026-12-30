@@ -1,0 +1,119 @@
+=== 71-1
+[vi]
+Câu hỏi thật ở đây là: Hibernate phải ra CSDL mấy lần, chứ không phải có mấy phiếu. Lần thứ nhất lấy danh sách 20 phiếu. Lúc đó mỗi `device` mới là một proxy (đối tượng đại diện, chưa có dữ liệu). Đọc tên máy lần đầu của một thiết bị thì tốn thêm một `SELECT`. Phiếu sau dùng lại đúng máy đó thì phiên đã có sẵn, không hỏi nữa. Ba máy khác nhau, vậy 1 + 3 = **4**.
+
+- **21** là công thức 1 + N học thuộc. Nó chỉ đúng khi 20 phiếu trỏ tới 20 máy khác nhau.
+- **1** xảy ra nếu danh sách được lấy bằng `join fetch`, tức là sau khi đã sửa. Đề đang để LAZY và không sửa gì.
+- **3** đếm đủ số máy nhưng quên câu lấy danh sách.
+
+Vì N+1 đếm theo số khoá khác nhau, dữ liệu mẫu chỉ có một hai máy sẽ che mất lỗi: trên máy lập trình thấy 2 câu, ra production với hàng trăm thiết bị thì thành hàng trăm câu. Muốn thấy sớm, hãy bật log SQL và thử với dữ liệu mà mỗi phiếu một máy.
+
+[en]
+The real question is how many trips Hibernate makes to the database, not how many loans exist. The first trip fetches the 20 loans. At that point each `device` is only a proxy, a stand-in without its data. The first time you read the name of a given device costs one more `SELECT`. A later loan pointing to the same device finds it already in the session. Three distinct devices give 1 + 3 = **4**.
+
+- **21** is the memorised 1 + N formula. It holds only when 20 loans point to 20 different devices.
+- **1** is what you get after switching the list query to `join fetch`; the question leaves the mapping LAZY and unchanged.
+- **3** counts the devices and forgets the list query itself.
+
+Since N+1 grows with the number of distinct keys, tiny sample data hides it: two statements on your laptop can become hundreds in production. To catch it early, turn on SQL logging and test with data where every loan has its own device.
+
+=== 71-2
+[vi]
+Mô hình này tính trước số câu khi Hibernate tải thiết bị theo lô (batch): thay vì mỗi mã một câu, nó gom nhiều mã vào một câu `IN`.
+
+Ghép lại: **một** câu lấy trang, cộng số lô cần cho các mã **khác nhau**. `HashSet` lo phần khác nhau. Còn số lô là phép chia làm tròn lên: 3 mã, lô 2, cần 2 lô vì mã lẻ cuối vẫn phải đi một chuyến. Trong số nguyên, viết `(n + size - 1) / size`.
+[code]
+**Chạy tay** `2 A B A C`: tập mã là A, B, C nên n = 3. `(3 + 1) / 2 = 2`. Tổng 3. Dòng `5` không có mã nào: n = 0, `4 / 5 = 0`, chỉ còn câu lấy trang.
+
+Hai lỗi đáng thử:
+- Viết `n / size`: 3 / 2 = 1, mất lô cuối, in 2. Ca đầu bắt ngay.
+- Quên loại trùng: ca đầu vẫn tình cờ ra 3. Thử `2 A A A`: đúng là 2, còn đếm cả mã lặp thì ra 3.
+
+Ngoài đời, `@BatchSize` hoặc `hibernate.default_batch_fetch_size` là cách bật tải theo lô. Số câu thật còn tuỳ phiên bản Hibernate, nên hãy đọc log thay vì chỉ tin công thức.
+
+[en]
+This model predicts the statement count when Hibernate loads devices in batches: instead of one query per ID, it packs several IDs into one `IN` query.
+
+So the total is **one** page query plus the number of batches needed for the **distinct** IDs. A `HashSet` handles "distinct". The number of batches is a division rounded up: 3 IDs with a batch of 2 need 2 trips, because the leftover ID still has to be fetched. With integers that is `(n + size - 1) / size`.
+[code]
+**Trace** `2 A B A C`: the set holds A, B, C, so n = 3. `(3 + 1) / 2 = 2`, total 3. The line `5` has no IDs: n = 0, `4 / 5 = 0`, only the page query remains.
+
+Two mistakes worth testing:
+- Writing `n / size`: 3 / 2 = 1, the last batch disappears and you print 2. The sample catches it.
+- Skipping deduplication: the sample still happens to print 3. Try `2 A A A`, where the answer is 2 but counting repeats gives 3.
+
+In a real project `@BatchSize` or `hibernate.default_batch_fetch_size` turns batching on. The exact statements depend on the Hibernate version, so read the log rather than trusting a formula alone.
+
+=== 71-3
+[vi]
+Bản đầu sai theo hai hướng cùng lúc: nó trả cả phiếu 3, và phiếu 2 (không có phụ kiện) lại biến mất. Mất phiếu 2 là do `JOIN` thường chỉ giữ cặp khớp. Còn "hai phiếu đầu" thì chưa ai giới hạn.
+
+Thêm `LIMIT 2` ở cuối câu được không? Không, vì `LIMIT` cắt **dòng kết quả**, mà phiếu 1 đã chiếm hai dòng (1A, 1B). Cắt xong chỉ còn một phiếu.
+
+Phải tách hai bước: chọn hai phiếu **trước** trong truy vấn con, rồi mới ghép phụ kiện. `LEFT JOIN` giữ lại phiếu không khớp và điền `NULL` vào `part`.
+[code]
+**Chạy tay:** truy vấn con cho phiếu 1 và 2. Ghép: phiếu 1 ra hai dòng, phiếu 2 ra một dòng `NULL`. Phiếu 3 và dây C không bao giờ được ghép. Thêm phiếu 0 vào bảng thì hai phiếu đầu là 0 và 1, nên kết quả đổi theo.
+
+`ORDER BY` xuất hiện hai lần vì hai việc khác nhau: bên trong quyết định phiếu nào được chọn, bên ngoài quyết định thứ tự hiển thị.
+
+**Phỏng vấn:** "phân trang kèm collection thì làm sao?". Trả lời: lấy trang ID trước, rồi nạp dữ liệu con theo các ID đó. Đây cũng là lý do Hibernate cảnh báo khi bạn `join fetch` một collection cùng `Pageable`.
+
+[en]
+The starter is wrong in two directions: it returns loan 3, and loan 2, which has no accessories, vanishes. Loan 2 disappears because a plain `JOIN` keeps matching pairs only. And nothing limits the result to the first two loans.
+
+Could you just append `LIMIT 2`? No: `LIMIT` cuts **result rows**, and loan 1 already takes two of them (1A, 1B). You would be left with a single loan.
+
+Split the work: pick the two loans **first** in a subquery, then attach accessories. `LEFT JOIN` keeps a loan with no match and fills `part` with `NULL`.
+[code]
+**Trace:** the subquery yields loans 1 and 2. Joining gives two rows for loan 1 and one `NULL` row for loan 2. Loan 3 and cable C never take part. Insert a loan 0 and the first two become 0 and 1, so the output shifts accordingly.
+
+`ORDER BY` appears twice for two different jobs: inside it decides which loans are chosen, outside it decides how they are listed.
+
+**Interview:** "how do you paginate with a child collection?" Page the parent IDs first, then load the children for those IDs. It is also why Hibernate warns when you combine a collection `join fetch` with `Pageable`.
+
+=== 71-4
+[vi]
+Sau khi ghép, mỗi dòng là một cặp (phiếu, phụ kiện), không còn là một phiếu. Viết ra theo `ORDER BY`: (1, A), (1, B), (2, C). `LIMIT 2` giữ hai dòng đầu, cả hai đều của phiếu 1. Còn lại **1** phiếu.
+
+- **2** là trực giác "giới hạn 2 thì được 2 phiếu". Nó đúng khi mỗi phiếu chỉ có một phụ kiện, giống trường hợp đối chiếu 1A, 2B, 3C.
+- **3** sẽ đúng nếu không có `LIMIT`... mà thật ra ngay cả khi đó cũng chỉ có hai phiếu, vì dữ liệu chỉ có phiếu 1 và 2.
+- **0** không thể xảy ra: hai dòng được giữ lại đều mang một mã phiếu.
+
+Lỗi này khó thấy vì trang vẫn đủ số dòng, chỉ thiếu phiếu. Khi kiểm thử phân trang, hãy đếm số mã cha khác nhau, và luôn tạo ít nhất một phiếu có từ hai con trở lên.
+
+[en]
+After a join, a row is a (loan, accessory) pair, no longer a loan. List the rows in `ORDER BY` order: (1, A), (1, B), (2, C). `LIMIT 2` keeps the first two, both belonging to loan 1. Only **1** loan survives.
+
+- **2** is the instinct "limit 2 gives 2 loans". It holds when each loan has a single accessory, like the comparison case 1A, 2B, 3C.
+- **3** cannot happen: the data contains only loans 1 and 2, with or without a limit.
+- **0** is impossible too, since both kept rows carry a loan ID.
+
+The bug hides well because the page still has the expected number of rows, just fewer parents. When testing pagination, count distinct parent IDs, and always create at least one parent with two or more children.
+
+=== 71-5
+[vi]
+Câu `IN (2, 1)` chỉ hỏi "mã có nằm trong tập này không". Nó không hứa trả hàng theo thứ tự 2 rồi 1. Thứ tự đúng nằm ở **trang đầu tiên**, tức phần trước dấu `/`.
+
+Vậy dùng hai thứ cho hai việc: một `Map` để tra tên theo mã (đến theo thứ tự nào cũng được), và danh sách mã của trang để quyết định thứ tự in.
+[code]
+**Chạy tay** `2 1 / 1:Mic 2:Lens`: nạp map {1→Mic, 2→Lens}. Duyệt nửa trái: mã 2 cho `Lens`, mã 1 cho `Mic`. In `Lens,Mic`.
+
+Bản đầu dựng xong `out` rồi lại trả `line`, công cốc. Hai lỗi khác:
+- Duyệt nửa phải để in: ra `Mic,Lens`, đúng theo thứ tự truy vấn thứ hai, sai theo trang.
+- Sắp mã tăng dần: ca `1 / 1:A` vẫn xanh vì chỉ có một phần tử. Cần ít nhất hai mã không theo thứ tự mới lộ, ví dụ `9 7`.
+
+Trong Spring Data, `findAllById` cũng không nên được coi là giữ thứ tự đầu vào. Gặp kiểu "lấy ID trang rồi nạp chi tiết", nhớ xếp lại theo danh sách ID, hoặc viết `ORDER BY` đúng tiêu chí của trang trong câu thứ hai.
+
+[en]
+`IN (2, 1)` only asks "is the ID in this set". It makes no promise to return 2 before 1. The correct order lives in the **page**, the part before the `/`.
+
+So use two structures for two jobs: a `Map` to look up a name by ID, filled in any order, and the page's ID list to drive the output order.
+[code]
+**Trace** `2 1 / 1:Mic 2:Lens`: the map becomes {1→Mic, 2→Lens}. Walking the left half, ID 2 gives `Lens` and ID 1 gives `Mic`. Output `Lens,Mic`.
+
+The starter builds `out` and then returns `line`, wasting the work. Two other slips:
+- Printing by walking the right half gives `Mic,Lens`, the order of the second query rather than of the page.
+- Sorting the IDs: `1 / 1:A` stays green with a single element. You need at least two IDs out of numeric order, such as `9 7`, to expose it.
+
+In Spring Data, do not assume `findAllById` preserves input order either. Whenever you fetch page IDs and then details, reorder by the ID list, or repeat the page's `ORDER BY` in the second query.
+

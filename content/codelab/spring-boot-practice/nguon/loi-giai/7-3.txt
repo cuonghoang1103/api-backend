@@ -1,0 +1,102 @@
+=== 73-1
+[vi]
+`REQUIRED` nghĩa là "đang có giao dịch thì dùng chung, chưa có thì mở mới". Hàm ngoài mở giao dịch, hàm ghi nhật ký thấy sẵn nên chui vào. Hai việc, **một** giao dịch. Bên ngoài rollback thì dòng nhật ký bị huỷ theo: **Không** còn.
+
+- **Có**: là kết quả khi nhật ký dùng `REQUIRES_NEW`, như trường hợp đối chiếu. Lúc đó nó có giao dịch riêng, commit xong trước khi bên ngoài hỏng.
+- **Tuỳ số dòng**: rollback huỷ toàn bộ, một dòng hay một vạn dòng như nhau.
+- **Tuỳ tên lớp**: tên không quyết định gì. Thứ có ảnh hưởng là lời gọi có đi qua proxy của Spring hay không.
+
+Điểm cuối đáng nhớ: nếu `audit` nằm cùng lớp với `outer` và bạn đổi nó sang `REQUIRES_NEW`, lời gọi nội bộ không qua proxy nên annotation bị bỏ qua, nhật ký vẫn mất. Tách sang một bean khác là cách làm thường gặp.
+
+[en]
+`REQUIRED` means "join the current transaction, or start one if there is none". The outer method opens a transaction and the audit method, finding it, climbs in. Two pieces of work, **one** transaction. When the outer side rolls back, the audit row goes with it: **No**.
+
+- **Yes** is what happens with `REQUIRES_NEW`, as in the comparison case: the audit owns a separate transaction, committed before the outer one fails.
+- **Depends on the row count**: a rollback discards everything, one row or ten thousand.
+- **Depends on the class name**: names decide nothing. What matters is whether the call passes through Spring's proxy.
+
+That last point is worth keeping: if `audit` sits in the same class as `outer` and you change it to `REQUIRES_NEW`, the internal call bypasses the proxy, the annotation is ignored and the log is still lost. Moving it to another bean is the common remedy.
+
+=== 73-2
+[vi]
+Ghi chú biến mất trong đúng một tình huống: nó đi chung giao dịch với bên ngoài (`SAME`) **và** bên ngoài hỏng (`FAIL`). Nhìn từ phía còn lại, ghi chú được giữ khi nó có giao dịch riêng (`NEW`) hoặc bên ngoài commit thành công (`OK`). Viết thẳng câu đó ra bằng `||`.
+[code]
+**Chạy tay cả bốn ô:**
+- `NEW FAIL`: ghi chú đã commit riêng, `KEEP`.
+- `NEW OK`: cả hai đều commit, `KEEP`.
+- `SAME OK`: chung số phận, mà số phận là commit, `KEEP`.
+- `SAME FAIL`: chung số phận rollback, `LOST`.
+
+Bản đầu luôn in `LOST`. Một lỗi tinh vi hơn là chỉ nhìn kết quả ngoài: `p[1].equals("OK")`. Ba ô vẫn đúng, chỉ `NEW FAIL` lộ ra, mà đó lại là lý do người ta dùng giao dịch riêng.
+
+**Đi làm:** nhật ký "đã thử mượn" hợp với `REQUIRES_NEW`. Nhưng đừng dùng nó cho dữ liệu phải cùng sống chết với phiếu, chẳng hạn trừ tồn kho: phiếu rollback mà kho vẫn bị trừ là lỗi nặng.
+
+[en]
+The note is lost in exactly one situation: it shares the outer transaction (`SAME`) **and** that transaction fails (`FAIL`). Put positively, the note survives when it has its own transaction (`NEW`) or the outer one commits (`OK`). Write that sentence directly with `||`.
+[code]
+**Trace all four cells:**
+- `NEW FAIL`: the note committed on its own, `KEEP`.
+- `NEW OK`: both commit, `KEEP`.
+- `SAME OK`: shared fate, and the fate is commit, `KEEP`.
+- `SAME FAIL`: shared fate, rolled back, `LOST`.
+
+The starter always prints `LOST`. A subtler slip looks at the outer result only: `p[1].equals("OK")`. Three cells stay correct and only `NEW FAIL` exposes it, which is precisely why people reach for a separate transaction.
+
+**At work:** an "attempted to borrow" log suits `REQUIRES_NEW`. Do not use it for data that must live or die with the loan, such as decrementing stock: a rolled-back loan with reduced stock is a serious bug.
+
+=== 73-3
+[vi]
+"Lượt chưa có phiếu" là câu hỏi về sự **vắng mặt**: với mỗi `attempt`, có tồn tại dòng `slip` cùng id không? `NOT EXISTS` viết đúng nguyên câu đó.
+[code]
+**Chạy tay:** lượt 1 tìm thấy phiếu 1, bị loại. Lượt 2 không thấy phiếu nào, được giữ. Dòng `NULL` trong `slip` chẳng khớp với ai nên không ảnh hưởng.
+
+Dòng `NULL` đó được gài vào để bẫy cách viết rất tự nhiên `WHERE id NOT IN (SELECT id FROM slip)`. Khi danh sách có `NULL`, phép so `2 <> NULL` cho kết quả "không biết" chứ không phải đúng, nên cả điều kiện không bao giờ đúng. Câu chạy không lỗi mà trả về **rỗng**, trông như mọi lượt đều đã có phiếu.
+
+Cách khác cũng đúng: `LEFT JOIN slip ... WHERE slip.id IS NULL`. Trong phỏng vấn, "vì sao `NOT IN` trả rỗng?" là câu hỏi SQL rất hay gặp; câu trả lời là logic ba giá trị của `NULL`. Đừng quên `ORDER BY`, không có nó thứ tự dòng không được bảo đảm.
+
+[en]
+"Attempts without a slip" asks about **absence**: for each `attempt`, does a `slip` with the same id exist? `NOT EXISTS` states that sentence as it is.
+[code]
+**Trace:** attempt 1 finds slip 1 and is excluded. Attempt 2 finds nothing and is kept. The `NULL` row in `slip` matches nobody, so it has no effect.
+
+That `NULL` is planted to trap the very natural `WHERE id NOT IN (SELECT id FROM slip)`. With a `NULL` in the list, `2 <> NULL` evaluates to "unknown" rather than true, so the whole condition is never true. The query runs without error and returns **nothing**, as if every attempt had its slip.
+
+Another correct form is `LEFT JOIN slip ... WHERE slip.id IS NULL`. "Why does my `NOT IN` return no rows?" is a very common SQL interview question, and the answer is three-valued logic. Keep the `ORDER BY`; without it row order is not guaranteed.
+
+=== 73-4
+[vi]
+Cờ rollback-only giống con dấu "huỷ" đóng lên cả giao dịch dùng chung. Hàm con đóng dấu, bên ngoài bắt lỗi rồi đi tiếp như không có gì, đến cuối xin commit. Spring không thể commit, cũng không nên im lặng rollback để bạn tưởng đã lưu, nên nó ném **`UnexpectedRollbackException`**.
+
+- **Commit**: là mong muốn của người viết `catch`. Bắt được ngoại lệ Java không gỡ được dấu trên giao dịch.
+- **Retry**: Spring không tự chạy lại giao dịch; muốn thử lại phải tự viết hoặc dùng công cụ retry.
+- **404**: là chuyện của tầng web, không liên quan việc commit.
+
+Mặc định, dấu này được đóng khi `RuntimeException` hoặc `Error` thoát ra khỏi proxy của hàm con; ngoại lệ checked thì không, trừ khi khai `rollbackFor`. Nếu lỗi của phần con thật sự được phép bỏ qua, hãy cho nó giao dịch riêng hay savepoint (`NESTED`), đừng chỉ bọc `try/catch`.
+
+[en]
+The rollback-only flag is like a "void" stamp on the whole shared transaction. The inner method stamps it, the outer one catches the error, carries on as if nothing happened and finally asks to commit. Spring cannot commit, and silently rolling back would let you believe the data was saved, so it throws **`UnexpectedRollbackException`**.
+
+- **Commit** is what the author of the `catch` hoped for. Catching a Java exception does not remove the stamp from the transaction.
+- **Retry**: Spring does not rerun a transaction by itself; you write that or add a retry tool.
+- **404** belongs to the web layer and has nothing to do with committing.
+
+By default the stamp is applied when a `RuntimeException` or `Error` leaves the inner method's proxy; checked exceptions do not, unless `rollbackFor` says so. If the inner failure is truly optional, give it its own transaction or a savepoint (`NESTED`) instead of only wrapping it in `try/catch`.
+
+=== 73-5
+[vi]
+`REQUIRES_NEW` không mượn lại kết nối của giao dịch ngoài. Giao dịch ngoài bị **tạm treo** nhưng vẫn giữ kết nối của nó, còn giao dịch con xin thêm một cái. Vậy mỗi quầy đang chạy phần ngoài giữ 1, và mỗi quầy đang ở phần con giữ thêm 1.
+[code]
+**Chạy tay** `3 2`: ba kết nối ngoài, hai quầy đang ghi nhật ký thêm hai, tổng 5. `4 0` ra 4. `5 5` ra 10: tệ nhất là gấp đôi số quầy.
+
+Nếu in `2 × số quầy` (ở đây là 6) tức là giả định quầy nào cũng đang ở phần con; đề cho số đó riêng để bạn cộng đúng.
+
+Con số này không phải chuyện lý thuyết. HikariCP, pool mặc định của Spring Boot, chứa 10 kết nối. Nếu 10 yêu cầu cùng giữ 10 kết nối ngoài rồi cùng xin thêm, không ai trả lại trước được, tất cả đứng chờ tới hết hạn chờ kết nối. Chạy thử một mình không bao giờ thấy, chỉ tải cao mới lộ. Khi dùng `REQUIRES_NEW`, hãy tự hỏi pool có còn chỗ cho kết nối thứ hai không.
+
+[en]
+`REQUIRES_NEW` does not borrow the outer transaction's connection. The outer transaction is **suspended** yet keeps its connection, while the inner one asks for another. So every desk in its outer work holds 1, and every desk currently in the inner step holds 1 more.
+[code]
+**Trace** `3 2`: three outer connections plus two for the desks writing their log, 5 in total. `4 0` gives 4. `5 5` gives 10: the worst case is twice the number of desks.
+
+Printing `2 × desks` (6 here) assumes every desk is inside the inner step; that count is given separately so you add the right one.
+
+The number is not academic. HikariCP, Spring Boot's default pool, holds 10 connections. If 10 requests each hold an outer connection and all ask for a second, none can give one back first and they all wait until the connection timeout. A single manual test never shows it, only load does. Before using `REQUIRES_NEW`, ask whether the pool has room for that second connection.

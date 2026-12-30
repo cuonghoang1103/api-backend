@@ -1,0 +1,665 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-6-4-jpql-query",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-6-4-jpql-query"
+  },
+  "exercises": [
+    {
+      "title": "The percent sign",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "Queries: JPQL, @Query, projections and paging",
+        "Read code",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Làm quen",
+        "Đọc mã"
+      ],
+      "problemHtml": "<p>A borrower searches by the prefix Mic. Neither matching label appears on the first page.</p><p>JPQL describes query conditions using Java property names. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Why does the starter return an empty list?</li></ul><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only</pre><h4>Comparison case</h4><pre>prefix · LIKE\n[Mic1] next=true</pre><p>Pattern matching finds both labels. The first page shows Mic1 and another page remains.</p>",
+      "problemHtmlVi": "<p>Khách tìm theo tiền tố Mic. Hai nhãn phù hợp vẫn không xuất hiện trên trang đầu.</p><p>JPQL dùng tên thuộc tính Java để mô tả điều kiện truy vấn. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Vì sao bản đầu trả danh sách rỗng?</li></ul><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only</pre><h4>Trường hợp đối chiếu</h4><pre>prefix · LIKE\n[Mic1] next=true</pre><p>Khi dùng mẫu tìm kiếm, cả hai nhãn khớp. Trang đầu có Mic1 và còn trang sau.</p>",
+      "inputSpec": "The desk searches Mic% with labels Mic1 and Mic2.|||Quầy tìm Mic% và có hai nhãn Mic1, Mic2.",
+      "outputSpec": "Why does the starter return an empty list?|||Vì sao bản đầu trả danh sách rỗng?",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "prefix · LIKE",
+          "output": "[Mic1] next=true",
+          "explanation": "Pattern matching finds both labels. The first page shows Mic1 and another page remains.|||Khi dùng mẫu tìm kiếm, cả hai nhãn khớp. Trang đầu có Mic1 và còn trang sau."
+        }
+      ],
+      "hintsJson": [
+        "What does % mean with equality?|||Dấu % có nghĩa gì khi dùng dấu bằng?",
+        "Inspect the WHERE operator.|||Tìm phép so ở phần WHERE.",
+        "Compare Mic% with the stored labels.|||Đối chiếu tham số Mic% với hai nhãn thực tế."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "Equality|||So bằng\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Searching <code>Mic%</code> with <code>Mic1</code> and <code>Mic2</code> stored gives an empty list. Look at the SQL <code>where</code>: <code>d1_0.label=?</code>. With <code>=</code>, <code>%</code> is no longer a wildcard; the database looks for a label <strong>exactly equal</strong> to the four characters <code>Mic%</code>. There is none: the answer is <strong>equality</strong>.</p><ul><li><strong>Missing join</strong>: there is one table, <code>device</code>, nothing to join.</li><li><strong>Second page</strong>: <code>PageRequest.of(0,1)</code> is the <strong>first</strong> page, counting from 0. Tempting because of <code>fetch first</code>.</li><li><strong>Wrong projection</strong>: <code>select d.label</code> returns the right <code>String</code> type; a bad projection usually throws rather than returns nothing.</li></ul><p><code>%</code> is special only after <code>LIKE</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Tìm <code>Mic%</code>, có <code>Mic1</code> và <code>Mic2</code>, mà danh sách rỗng. Nhìn <code>where</code> trong câu SQL: <code>d1_0.label=?</code>. Với dấu <code>=</code>, ký tự <code>%</code> không còn là wildcard; database tìm nhãn <strong>đúng bằng</strong> bốn ký tự <code>Mic%</code>. Không có nhãn nào như vậy: đáp án <strong>so bằng</strong>.</p><ul><li><strong>Thiếu JOIN</strong>: chỉ có một bảng <code>device</code>, không có gì để nối.</li><li><strong>Trang thứ hai</strong>: <code>PageRequest.of(0,1)</code> là trang <strong>đầu</strong>, vì đếm từ 0. Dễ chọn vì câu có <code>fetch first</code>.</li><li><strong>Sai projection</strong>: <code>select d.label</code> trả đúng kiểu <code>String</code>; sai projection thường ném lỗi, không trả rỗng.</li></ul><p><code>%</code> chỉ có nghĩa đặc biệt khi đứng sau <code>LIKE</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Why does the starter return an empty list?|||Vì sao bản đầu trả danh sách rỗng?",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Missing join|||Thiếu JOIN"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Wrong projection|||Sai projection"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Equality|||So bằng"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Second page|||Trang thứ hai"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Searching <code>Mic%</code> with <code>Mic1</code> and <code>Mic2</code> stored gives an empty list. Look at the SQL <code>where</code>: <code>d1_0.label=?</code>. With <code>=</code>, <code>%</code> is no longer a wildcard; the database looks for a label <strong>exactly equal</strong> to the four characters <code>Mic%</code>. There is none: the answer is <strong>equality</strong>.</p><ul><li><strong>Missing join</strong>: there is one table, <code>device</code>, nothing to join.</li><li><strong>Second page</strong>: <code>PageRequest.of(0,1)</code> is the <strong>first</strong> page, counting from 0. Tempting because of <code>fetch first</code>.</li><li><strong>Wrong projection</strong>: <code>select d.label</code> returns the right <code>String</code> type; a bad projection usually throws rather than returns nothing.</li></ul><p><code>%</code> is special only after <code>LIKE</code>.</p>|||<p>Tìm <code>Mic%</code>, có <code>Mic1</code> và <code>Mic2</code>, mà danh sách rỗng. Nhìn <code>where</code> trong câu SQL: <code>d1_0.label=?</code>. Với dấu <code>=</code>, ký tự <code>%</code> không còn là wildcard; database tìm nhãn <strong>đúng bằng</strong> bốn ký tự <code>Mic%</code>. Không có nhãn nào như vậy: đáp án <strong>so bằng</strong>.</p><ul><li><strong>Thiếu JOIN</strong>: chỉ có một bảng <code>device</code>, không có gì để nối.</li><li><strong>Trang thứ hai</strong>: <code>PageRequest.of(0,1)</code> là trang <strong>đầu</strong>, vì đếm từ 0. Dễ chọn vì câu có <code>fetch first</code>.</li><li><strong>Sai projection</strong>: <code>select d.label</code> trả đúng kiểu <code>String</code>; sai projection thường ném lỗi, không trả rỗng.</li></ul><p><code>%</code> chỉ có nghĩa đặc biệt khi đứng sau <code>LIKE</code>.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A larger page cannot produce matching rows.|||Tăng kích thước trang không tạo thêm dòng khớp."
+        },
+        {
+          "loi": "What does % mean with equality? Inspect the WHERE operator.|||Dấu % có nghĩa gì khi dùng dấu bằng? Tìm phép so ở phần WHERE."
+        }
+      ]
+    },
+    {
+      "title": "One extra row",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "Queries: JPQL, @Query, projections and paging",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Làm quen",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>A small screen displays two loans. The desk reads one extra row to decide whether to enable Next.</p><p>A Slice reports a portion of the list and whether another page exists. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read size 1–20 and at most size+1 ordered IDs.</li><li>Return up to size IDs joined with commas followed by :true or :false.</li><li>Leave the prefix empty for no IDs.</li></ul><p>This models Slice lookahead. Spring Data also accepts Pageable and sort metadata.</p><h4>Try this input</h4><pre>2 8 9 10</pre><pre>8,9:true</pre><p>2 8 9 10 has three IDs. Only 8 and 9 appear. ID 10 signals another page, yielding 8,9:true.</p>",
+      "problemHtmlVi": "<p>Màn hình nhỏ chỉ hiện hai phiếu. Quầy đọc thêm một dòng để quyết định có bật nút Tiếp không.</p><p>Slice trả một phần danh sách và cho biết còn trang sau hay không. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Nhập size 1–20 rồi tối đa size+1 id theo thứ tự.</li><li>Trả các id đầu tới size, nối dấu phẩy, sau đó :true hoặc :false.</li><li>Không có id thì phần trước dấu hai chấm rỗng.</li></ul><p>Mô phỏng Slice với dòng thăm dò. Spring Data còn nhận Pageable và thông tin sort.</p><h4>Thử với dữ liệu này</h4><pre>2 8 9 10</pre><pre>8,9:true</pre><p>2 8 9 10 có ba id. Chỉ 8 và 9 hiện ra, còn 10 cho biết có trang sau. Kết quả là 8,9:true.</p>",
+      "inputSpec": "Read size 1–20 and at most size+1 ordered IDs.|||Nhập size 1–20 rồi tối đa size+1 id theo thứ tự.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "2 8 9 10",
+          "output": "8,9:true\n",
+          "explanation": "2 8 9 10 has three IDs. Only 8 and 9 appear. ID 10 signals another page, yielding 8,9:true.|||2 8 9 10 có ba id. Chỉ 8 và 9 hiện ra, còn 10 cho biết có trang sau. Kết quả là 8,9:true."
+        },
+        {
+          "input": "2 8 9",
+          "output": "8,9:false\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Should the extra row be displayed?|||Dòng dư có được hiện ra không?",
+        "Count before trimming the list.|||Đếm trước khi cắt danh sách.",
+        "Limit visible rows to size and compare the total with size.|||Giới hạn phần hiển thị bằng size và so tổng với size."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        int size = Integer.parseInt(p[0]);\n        String shown = Arrays.stream(p).skip(1).limit(size).collect(Collectors.joining(\",\"));\n        return line + \":\" + (p.length - 1 > size);\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "2 8 9 10\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "8,9:true\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "2 8 9\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "8,9:false\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-64-2 — One extra row\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-64-2\",\n \"title\": \"One extra row\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"2 8 9 10\\n\",\n   \"expected\": \"8,9:true\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"2 8 9\\n\",\n   \"expected\": \"8,9:false\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiMVxuIiwiZXhwZWN0ZWQiOiI6ZmFsc2VcbiJ9\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiMSA4IDlcbiIsImV4cGVjdGVkIjoiODp0cnVlXG4ifQ==\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var p = line.split(\" \");\n        int size = Integer.parseInt(p[0]);\n        String shown = Arrays.stream(p).skip(1).limit(size).collect(Collectors.joining(\",\"));\n        return shown + \":\" + (p.length - 1 > size);\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "2 8 9 10\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "8,9:true\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "2 8 9\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "8,9:false\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-64-2 — One extra row\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-64-2\",\n \"title\": \"One extra row\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"2 8 9 10\\n\",\n   \"expected\": \"8,9:true\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"2 8 9\\n\",\n   \"expected\": \"8,9:false\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiMVxuIiwiZXhwZWN0ZWQiOiI6ZmFsc2VcbiJ9\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiMSA4IDlcbiIsImV4cGVjdGVkIjoiODp0cnVlXG4ifQ==\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>How do you know there is a next page without counting the table? Ask for <strong>one row more</strong> than you show. Receiving row <code>size + 1</code> means yes; that row is only a signal and is not displayed.</p><p>So compute the flag from the <strong>original</strong> row count, and trim the visible part to <code>size</code>.</p><pre>var p = line.split(\" \");\nint size = Integer.parseInt(p[0]);\nString shown = Arrays.stream(p).skip(1).limit(size).collect(Collectors.joining(\",\"));\nreturn shown + \":\" + (p.length - 1 &gt; size);</pre><p><strong>Trace</strong> <code>2 8 9 10</code>: size 2, three IDs; show <code>8,9</code>; <code>3 &gt; 2</code> holds: <code>8,9:true</code>. <code>2 8 9</code>: <code>2 &gt; 2</code> is false: <code>8,9:false</code>. <code>1</code>: no IDs, <code>:false</code>. <code>1 8 9</code>: <code>8:true</code>.</p><p><code>2 8 9</code>, exactly one page, catches <code>&gt;=</code>: it promises another page and the user clicks \"Next\" into nothing. Trimming before counting makes the flag always <code>false</code>. As given, the code echoes what was typed.</p><p>This is what Spring Data's <code>Slice</code> does: request <code>size+1</code>, run no <code>count</code>. <code>Page</code> gives the total but usually costs an extra count query, expensive on big tables. Infinite scrolling only needs <code>Slice</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Làm sao biết còn trang sau mà không đếm cả bảng? Xin <strong>nhiều hơn một dòng</strong> so với số cần hiện. Nhận được dòng thứ <code>size + 1</code> tức là còn; dòng đó chỉ làm tín hiệu, không hiển thị.</p><p>Vì thế phải tính cờ từ số dòng <strong>gốc</strong>, còn phần hiện thì cắt tới <code>size</code>.</p><pre>var p = line.split(\" \");\nint size = Integer.parseInt(p[0]);\nString shown = Arrays.stream(p).skip(1).limit(size).collect(Collectors.joining(\",\"));\nreturn shown + \":\" + (p.length - 1 &gt; size);</pre><p><strong>Chạy tay</strong> <code>2 8 9 10</code>: size 2, có ba id; hiện <code>8,9</code>; <code>3 &gt; 2</code> đúng: <code>8,9:true</code>. <code>2 8 9</code>: <code>2 &gt; 2</code> sai: <code>8,9:false</code>. <code>1</code>: không có id, <code>:false</code>. <code>1 8 9</code>: <code>8:true</code>.</p><p>Dòng <code>2 8 9</code>, vừa đủ một trang, bắt lỗi <code>&gt;=</code>: nó báo còn trang và người dùng bấm \"Sau\" ra trang trống. Cắt danh sách trước rồi mới đếm thì cờ luôn <code>false</code>. Bản đầu trả cả dòng nhập.</p><p>Đây là cách <code>Slice</code> của Spring Data làm: xin <code>size+1</code>, không chạy <code>count</code>. <code>Page</code> có tổng số trang nhưng thường thêm một truy vấn đếm, đắt trên bảng lớn. Cuộn vô tận thì <code>Slice</code> đủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "2 8 9 10\n",
+            "mongDoi": "8,9:true\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "2 8 9\n",
+            "mongDoi": "8,9:false\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "1\n",
+            "mongDoi": ":false\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "1 8 9\n",
+            "mongDoi": "8:true\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using >= on 2 8 9 wrongly signals another page.|||Dùng >= cho 2 8 9 báo còn trang dù không có dòng dư."
+        },
+        {
+          "loi": "Should the extra row be displayed? Count before trimming the list.|||Dòng dư có được hiện ra không? Đếm trước khi cắt danh sách."
+        }
+      ]
+    },
+    {
+      "title": "Scanner first page",
+      "language": "java",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 30,
+      "points": 15,
+      "concepts": [
+        "Queries: JPQL, @Query, projections and paging",
+        "Debug",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Vững",
+        "Sửa lỗi"
+      ],
+      "problemHtml": "<p>The scanner submits Mic% to inventory. The result is empty despite two microphones.</p><p>Pageable supplies page number, size and ordering to a query. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Use LIKE with the bound pattern.</li><li>Keep the String projection, Slice and label,id ordering.</li></ul><h4>Predict before running</h4><p>Which label should a one-item page contain?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> prefix checks two labels. noMatch tries an absent prefix.</li><li><code>src/main/java/lab/Desk.java</code> Search selects label and receives page settings from Pageable.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/java/lab/App.java</code> Spring Boot entry point in the lab package</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.prefix · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Scanner first page · Initially prefix fail → After the fix, 2/2 pass with no skips.</p><p>H2 2.3.232 in memory · Hibernate SQL for H2</p><h4>Starter</h4><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only\nHibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only\n[] next=false</pre><h4>After the fix</h4><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\nHibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\n[Mic1] next=true</pre><p>Sorting places Mic1 first. Mic2 signals another page.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Scanner first page</p>",
+      "problemHtmlVi": "<p>Máy quét gửi Mic% cho kho. Kết quả trống dù có hai micro.</p><p>Pageable mang số trang, kích thước và cách sắp xếp vào truy vấn. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Dùng LIKE với pattern đã bind.</li><li>Giữ projection String, Slice và thứ tự label,id.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Bạn dự đoán trang cỡ một chứa nhãn nào?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> prefix thử hai nhãn, noMatch thử tiền tố không có.</li><li><code>src/main/java/lab/Desk.java</code> Search chọn cột label và nhận thông tin trang từ Pageable.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/java/lab/App.java</code> Điểm khởi động của Spring Boot trong gói lab</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.prefix · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Trang đầu của máy quét · Ban đầu trượt prefix → Sau khi sửa, 2/2 đạt, không bỏ qua ca nào.</p><p>H2 2.3.232 trong bộ nhớ · SQL do Hibernate tạo cho H2</p><h4>Bản đầu</h4><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only\nHibernate: select d1_0.label from device d1_0 where d1_0.label=? order by d1_0.label,d1_0.id fetch first ? rows only\n[] next=false</pre><h4>Sau khi sửa</h4><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\nHibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\n[Mic1] next=true</pre><p>Sắp theo tên đưa Mic1 lên đầu. Mic2 là dòng dư báo còn trang tiếp theo.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Trang đầu của máy quét</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially prefix fail. After the fix, 2/2 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt prefix. Sau khi sửa, 2/2 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test\nUses H2 2.3.232 in memory. Hibernate emits SQL for the H2 dialect. PostgreSQL locking, types and plans are outside these checks.|||Dùng H2 2.3.232 trong RAM. SQL do Hibernate sinh theo dialect H2. Chưa kiểm hành vi khoá, kiểu dữ liệu hay kế hoạch chạy trên PostgreSQL.",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "Hibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\nHibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\n[Mic1] next=true",
+          "explanation": "Sorting places Mic1 first. Mic2 signals another page.|||Sắp theo tên đưa Mic1 lên đầu. Mic2 là dòng dư báo còn trang tiếp theo."
+        }
+      ],
+      "hintsJson": [
+        "Which label should a one-item page contain?|||Bạn dự đoán trang cỡ một chứa nhãn nào?",
+        "prefix checks two labels. noMatch tries an absent prefix.|||prefix thử hai nhãn, noMatch thử tiền tố không có.",
+        "Search selects label and receives page settings from Pageable.|||Search chọn cột label và nhận thông tin trang từ Pageable."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-data-jpa</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>com.h2database</groupId>\n      <artifactId>h2</artifactId>\n      <version>2.3.232</version>\n      <scope>runtime</scope>\n    </dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\n@Entity\nclass Device {\n    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)\n    Long id;\n    String label;\n    protected Device() {}\n    Device(String label) { this.label = label; }\n}\n\ninterface Devices extends JpaRepository<Device,Long> {\n    List<Device> findByLabel(String label);\n}\n\ninterface Search extends JpaRepository<Device,Long> {\n    @Query(\"select d.label from Device d where d.label = :pattern order by d.label, d.id\")\n    Slice<String> labels(@Param(\"pattern\") String pattern, Pageable page);\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n    static org.springframework.context.ConfigurableApplicationContext db() {\n        return new SpringApplicationBuilder(App.class)\n            .web(WebApplicationType.NONE)\n            .properties(\"spring.datasource.url=jdbc:h2:mem:desk\",\n                        \"spring.jpa.hibernate.ddl-auto=create-drop\",\n                        \"spring.jpa.show-sql=true\",\n                        \"spring.main.banner-mode=off\",\n                        \"logging.level.root=WARN\")\n            .run();\n    }\n\n\n    @Test void prefix() {\n        try (var ctx = db()) {\n            var repo = ctx.getBean(Search.class);\n            repo.saveAll(List.of(new Device(\"Mic2\"),new Device(\"Mic1\"),new Device(\"Lens\")));\n            var slice = repo.labels(\"Mic%\",PageRequest.of(0,1));\n            show(slice.getContent() + \" next=\" + slice.hasNext());\n            assertEquals(List.of(\"Mic1\"),slice.getContent());\n            assertTrue(slice.hasNext());\n        }\n    }\n\n    @Test void noMatch() {\n        try (var ctx = db()) {\n            assertFalse(ctx.getBean(Search.class).labels(\"Z%\",PageRequest.of(0,2)).hasNext());\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/main/java/lab/App.java",
+          "language": "java",
+          "code": "package lab;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.SpringApplication;\n\n@SpringBootApplication\npublic class App {\n    public static void main(String[] args) {\n        SpringApplication.run(App.class, args);\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-data-jpa</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>com.h2database</groupId>\n      <artifactId>h2</artifactId>\n      <version>2.3.232</version>\n      <scope>runtime</scope>\n    </dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\n@Entity\nclass Device {\n    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)\n    Long id;\n    String label;\n    protected Device() {}\n    Device(String label) { this.label = label; }\n}\n\ninterface Devices extends JpaRepository<Device,Long> {\n    List<Device> findByLabel(String label);\n}\n\ninterface Search extends JpaRepository<Device,Long> {\n    @Query(\"select d.label from Device d where d.label like :pattern order by d.label, d.id\")\n    Slice<String> labels(@Param(\"pattern\") String pattern, Pageable page);\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n    static org.springframework.context.ConfigurableApplicationContext db() {\n        return new SpringApplicationBuilder(App.class)\n            .web(WebApplicationType.NONE)\n            .properties(\"spring.datasource.url=jdbc:h2:mem:desk\",\n                        \"spring.jpa.hibernate.ddl-auto=create-drop\",\n                        \"spring.jpa.show-sql=true\",\n                        \"spring.main.banner-mode=off\",\n                        \"logging.level.root=WARN\")\n            .run();\n    }\n\n\n    @Test void prefix() {\n        try (var ctx = db()) {\n            var repo = ctx.getBean(Search.class);\n            repo.saveAll(List.of(new Device(\"Mic2\"),new Device(\"Mic1\"),new Device(\"Lens\")));\n            var slice = repo.labels(\"Mic%\",PageRequest.of(0,1));\n            show(slice.getContent() + \" next=\" + slice.hasNext());\n            assertEquals(List.of(\"Mic1\"),slice.getContent());\n            assertTrue(slice.hasNext());\n        }\n    }\n\n    @Test void noMatch() {\n        try (var ctx = db()) {\n            assertFalse(ctx.getBean(Search.class).labels(\"Z%\",PageRequest.of(0,2)).hasNext());\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/main/java/lab/App.java",
+          "language": "java",
+          "code": "package lab;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.SpringApplication;\n\n@SpringBootApplication\npublic class App {\n    public static void main(String[] args) {\n        SpringApplication.run(App.class, args);\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>prefix</code> expects <code>[Mic1] next=true</code> but gets <code>[] next=false</code>. The data has <code>Mic2</code>, <code>Mic1</code>, <code>Lens</code>, and the pattern is <code>Mic%</code>. The JPQL says <code>d.label = :pattern</code>, so <code>%</code> is read as an ordinary character.</p><p>Change <code>=</code> to <code>like</code>. Keep the rest: the <code>d.label</code> projection, <code>Slice</code>, <code>order by d.label, d.id</code>.</p><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\nHibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\n[Mic1] next=true</pre><p><strong>Trace:</strong> <code>like 'Mic%'</code> matches <code>Mic1</code>, <code>Mic2</code>; not <code>Lens</code>. Sorted by label, <code>Mic1</code> first. With page size 1 Spring asks for two rows, gets both, shows <code>[Mic1]</code>, <code>next=true</code>. <code>Z%</code> matches nothing, <code>next=false</code>.</p><p><strong>Wrong fix:</strong> dropping <code>order by</code>. <code>Mic2</code> was saved first and the database <strong>may</strong> return it first; without <code>order by</code> no order is promised, and paging can repeat or skip rows. <code>d.id</code> breaks ties between equal labels.</p><p><strong>At work,</strong> if users type the keyword, their <code>%</code> and <code>_</code> become wildcards; escape them. <code>like 'Mic%'</code> can use an index, while <code>like '%Mic%'</code> usually gets no help from a B-tree.</p>",
+      "solutionExplanationHtmlVi": "<p>Test <code>prefix</code> mong <code>[Mic1] next=true</code> nhưng nhận <code>[] next=false</code>. Dữ liệu có đủ <code>Mic2</code>, <code>Mic1</code>, <code>Lens</code>, pattern truyền vào là <code>Mic%</code>. Câu JPQL lại viết <code>d.label = :pattern</code>, nên <code>%</code> bị hiểu là chữ thường.</p><p>Đổi <code>=</code> thành <code>like</code>. Phần còn lại giữ: projection <code>d.label</code>, <code>Slice</code>, <code>order by d.label, d.id</code>.</p><pre>Hibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\nHibernate: select d1_0.label from device d1_0 where d1_0.label like ? escape '' order by d1_0.label,d1_0.id fetch first ? rows only\n[Mic1] next=true</pre><p><strong>Chạy tay:</strong> <code>like 'Mic%'</code> khớp <code>Mic1</code>, <code>Mic2</code>; <code>Lens</code> không. Sắp theo nhãn: <code>Mic1</code> trước. Cỡ trang 1, Spring xin hai dòng, nhận đủ hai nên hiện <code>[Mic1]</code>, <code>next=true</code>. <code>Z%</code> không khớp gì, <code>next=false</code>.</p><p><strong>Sửa nhầm:</strong> bỏ <code>order by</code>. <code>Mic2</code> được lưu trước, database <strong>có thể</strong> trả nó trước; không có <code>order by</code> thì không có thứ tự nào được hứa, và phân trang có thể lặp hoặc sót dòng. <code>d.id</code> phá hoà khi hai nhãn trùng.</p><p><strong>Đi làm:</strong> nếu người dùng tự gõ từ khoá, <code>%</code> và <code>_</code> trong đó trở thành wildcard; phải escape. <code>like 'Mic%'</code> còn dùng được index, <code>like '%Mic%'</code> thì B-tree thường không giúp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Removing ORDER BY may return Mic2 first.|||Bỏ ORDER BY có thể trả Mic2 trước."
+        },
+        {
+          "loi": "Which label should a one-item page contain? prefix checks two labels. noMatch tries an absent prefix.|||Bạn dự đoán trang cỡ một chứa nhãn nào? prefix thử hai nhãn, noMatch thử tiền tố không có."
+        }
+      ]
+    },
+    {
+      "title": "Loan-day report",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 25,
+      "concepts": [
+        "Queries: JPQL, @Query, projections and paging",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>The desk needs borrowers with substantial active time. One person can hold several short loans.</p><p>HAVING filters groups based on aggregate results. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Open lesson</a></p><h4>Your task · query.sql</h4><ul><li>Return member,total for groups with at least two open loan days.</li><li>Sort total descending then member ascending.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Sample result</h4><pre>member | total\n-------+------\nU2     | 3</pre><p>U1 has one active day. U2 has three, so only U2 appears with total 3.</p>",
+      "problemHtmlVi": "<p>Quầy cần tìm người đang giữ thiết bị nhiều ngày. Một người có thể mượn nhiều lần ngắn.</p><p>HAVING lọc theo kết quả tổng hợp của cả nhóm. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Xem bài học</a></p><h4>Việc của bạn · query.sql</h4><ul><li>Trả member,total cho nhóm có tổng ngày mở ít nhất 2.</li><li>Sắp total giảm rồi member tăng.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Kết quả trên dữ liệu mẫu</h4><pre>member | total\n-------+------\nU2     | 3</pre><p>U1 chỉ còn một ngày mở. U2 còn ba ngày nên báo cáo chỉ hiện U2 với tổng 3.</p>",
+      "inputSpec": "Tables and rows in setup.sql.|||Bảng và dữ liệu trong setup.sql.",
+      "outputSpec": "Return member,total for groups with at least two open loan days. Sort total descending then member ascending.|||Trả member,total cho nhóm có tổng ngày mở ít nhất 2. Sắp total giảm rồi member tăng.",
+      "constraints": "PostgreSQL. Leave setup.sql intact. Each run gets fresh data.|||PostgreSQL. Giữ nguyên setup.sql. Mỗi lần chạy có dữ liệu riêng.",
+      "examplesJson": [
+        {
+          "input": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+          "output": "member | total\n-------+------\nU2     | 3    ",
+          "explanation": "U1 has one active day. U2 has three, so only U2 appears with total 3.|||U1 chỉ còn một ngày mở. U2 còn ba ngày nên báo cáo chỉ hiện U2 với tổng 3."
+        }
+      ],
+      "hintsJson": [
+        "Do two one-day loans meet the threshold?|||Hai phiếu một ngày có đạt ngưỡng hai ngày không?",
+        "Exclude returned loans before summing.|||Loại phiếu đã trả trước khi cộng.",
+        "Apply a group predicate after GROUP BY.|||Dùng điều kiện nhóm sau GROUP BY."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT member, sum(days) AS total FROM loan GROUP BY member ORDER BY total DESC, member;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT member, sum(days) AS total FROM loan WHERE NOT returned\nGROUP BY member HAVING sum(days) >= 2 ORDER BY total DESC, member;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The question holds two conditions at <strong>two levels</strong>. \"Open\" describes each loan, filtered before grouping (<code>WHERE</code>). \"Total at least 2\" describes the group, filtered after summing (<code>HAVING</code>).</p><pre>SELECT member, sum(days) AS total FROM loan WHERE NOT returned\nGROUP BY member HAVING sum(days) &gt;= 2 ORDER BY total DESC, member;</pre><p><strong>Trace</strong> the sample: <code>WHERE</code> keeps loans 11 (U2, 3 days) and 12 (U1, 1 day). U2 totals 3, U1 totals 1. <code>HAVING</code> leaves only <code>U2, 3</code>.</p><p>Add one open 1-day loan for U1: U1 reaches 2 and appears. Writing <code>WHERE days &gt;= 2</code> drops both 1-day loans <strong>before summing</strong>, so U1 is lost. That is the revealing input: several small loans that add up to the threshold.</p><p>With a 2-day loan instead, U1 and U2 both have 3; <code>ORDER BY total DESC, member</code> puts U1 first.</p><p><code>WHERE sum(days) &gt;= 2</code> is impossible: no groups exist when <code>WHERE</code> runs. \"<code>WHERE</code> versus <code>HAVING</code>\" is a classic interview question; answer with the execution order.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu hỏi có hai điều kiện thuộc <strong>hai tầng</strong>. \"Đang mượn\" là tính chất của từng phiếu, lọc trước khi gom (<code>WHERE</code>). \"Tổng ít nhất 2\" là tính chất của cả nhóm, lọc sau khi cộng (<code>HAVING</code>).</p><pre>SELECT member, sum(days) AS total FROM loan WHERE NOT returned\nGROUP BY member HAVING sum(days) &gt;= 2 ORDER BY total DESC, member;</pre><p><strong>Chạy tay</strong> dữ liệu mẫu: <code>WHERE</code> giữ phiếu 11 (U2, 3 ngày) và 12 (U1, 1 ngày). U2 tổng 3, U1 tổng 1. <code>HAVING</code> chỉ giữ <code>U2, 3</code>.</p><p>Thêm một phiếu mở 1 ngày cho U1: U1 thành 2 và xuất hiện. Cách viết <code>WHERE days &gt;= 2</code> bỏ cả hai phiếu 1 ngày <strong>trước khi cộng</strong>, nên U1 mất. Đó là đầu vào bắt lỗi: nhiều phiếu nhỏ cộng lại đủ ngưỡng.</p><p>Thêm phiếu 2 ngày thì U1 và U2 cùng 3; <code>ORDER BY total DESC, member</code> đặt U1 trước.</p><p>Không viết được <code>WHERE sum(days) &gt;= 2</code>: lúc <code>WHERE</code> chạy chưa có nhóm nào. Câu \"<code>WHERE</code> khác <code>HAVING</code> thế nào\" là câu phỏng vấn kinh điển; trả lời bằng thứ tự thực thi thì chắc nhất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "tepChinh": "query.sql",
+        "viDuVao": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Sample rows|||Dữ liệu mẫu",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "member",
+                "total"
+              ],
+              "hang": [
+                [
+                  "U2",
+                  3
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO loan VALUES(20,3,'U1',1,false)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "member",
+                "total"
+              ],
+              "hang": [
+                [
+                  "U2",
+                  3
+                ],
+                [
+                  "U1",
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO loan VALUES(20,3,'U1',2,false)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "member",
+                "total"
+              ],
+              "hang": [
+                [
+                  "U1",
+                  3
+                ],
+                [
+                  "U2",
+                  3
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "WHERE days>=2 misses two one-day loans that qualify together.|||WHERE days>=2 bỏ hai lượt một ngày cộng lại đủ ngưỡng."
+        },
+        {
+          "loi": "Do two one-day loans meet the threshold? Exclude returned loans before summing.|||Hai phiếu một ngày có đạt ngưỡng hai ngày không? Loại phiếu đã trả trước khi cộng."
+        }
+      ]
+    },
+    {
+      "title": "Desk index",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 25,
+      "concepts": [
+        "Queries: JPQL, @Query, projections and paging",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>Staff frequently open one borrower’s active tickets. Returned history grows and is rarely read.</p><p>A partial index stores keys only for rows satisfying its predicate. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Open lesson</a></p><h4>Your task · query.sql</h4><ul><li>Create a B-tree index active_member on loan(member, id DESC) only for open loans.</li><li>Use NOT returned.</li><li>Compare the three plans below. Explain why PostgreSQL may scan the table even with the correct index.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Sample result</h4><pre>SELECT pg_get_indexdef(indexrelid,1,true) AS first_key, pg_get_indexdef(indexrelid,2,true) AS second_key FROM pg_index WHERE indexrelid='active_member'::regclass</pre><pre>first_key | second_key\n----------+-----------\nmember    | id</pre><p>U1 has tickets 10, 12 and 13. Only 12 is open. Compare EXPLAIN before and after indexing SELECT id FROM loan WHERE member='U1' AND NOT returned ORDER BY id DESC. PostgreSQL may scan a four-row table. On larger data, inspect filtered rows and sorting before drawing conclusions.</p><h4>PostgreSQL 14.19 · Before indexing, after indexing, after 10,001 more rows</h4><pre>Sort\n  Sort Key: id DESC\n  -&gt;  Seq Scan on loan\n        Filter: ((NOT returned) AND (member = 'U1'::text))\nSort\n  Sort Key: id DESC\n  -&gt;  Seq Scan on loan\n        Filter: ((NOT returned) AND (member = 'U1'::text))\nIndex Only Scan using active_member on loan\n  Index Cond: (member = 'U1'::text)</pre>",
+      "problemHtmlVi": "<p>Quầy thường mở danh sách phiếu chưa trả của một người. Lịch sử đã trả ngày càng dài và ít được đọc.</p><p>Chỉ mục riêng phần chỉ lưu khóa của các dòng thỏa điều kiện. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-4-jpql-query\">Xem bài học</a></p><h4>Việc của bạn · query.sql</h4><ul><li>Tạo chỉ mục B-tree tên active_member trên loan(member, id DESC) chỉ cho phiếu chưa trả.</li><li>Dùng điều kiện NOT returned.</li><li>Đọc ba kế hoạch bên dưới. Hãy giải thích vì sao chỉ mục có thể đúng mà PostgreSQL vẫn quét bảng.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Kết quả trên dữ liệu mẫu</h4><pre>SELECT pg_get_indexdef(indexrelid,1,true) AS first_key, pg_get_indexdef(indexrelid,2,true) AS second_key FROM pg_index WHERE indexrelid='active_member'::regclass</pre><pre>first_key | second_key\n----------+-----------\nmember    | id</pre><p>U1 có phiếu 10, 12, 13. Chỉ 12 còn mở. Hãy so EXPLAIN trước và sau khi tạo chỉ mục cho SELECT id FROM loan WHERE member='U1' AND NOT returned ORDER BY id DESC. Với bốn dòng, PostgreSQL có thể vẫn quét bảng. Khi dữ liệu lớn, hãy xem số dòng bị lọc và bước sắp xếp trước khi kết luận.</p><h4>PostgreSQL 14.19 · Trước chỉ mục, sau chỉ mục, sau khi thêm 10.001 dòng</h4><pre>Sort\n  Sort Key: id DESC\n  -&gt;  Seq Scan on loan\n        Filter: ((NOT returned) AND (member = 'U1'::text))\nSort\n  Sort Key: id DESC\n  -&gt;  Seq Scan on loan\n        Filter: ((NOT returned) AND (member = 'U1'::text))\nIndex Only Scan using active_member on loan\n  Index Cond: (member = 'U1'::text)</pre>",
+      "inputSpec": "Tables and rows in setup.sql.|||Bảng và dữ liệu trong setup.sql.",
+      "outputSpec": "Create a B-tree index active_member on loan(member, id DESC) only for open loans. Use NOT returned.|||Tạo chỉ mục B-tree tên active_member trên loan(member, id DESC) chỉ cho phiếu chưa trả. Dùng điều kiện NOT returned.",
+      "constraints": "PostgreSQL. Leave setup.sql intact. Each run gets fresh data.|||PostgreSQL. Giữ nguyên setup.sql. Mỗi lần chạy có dữ liệu riêng.",
+      "examplesJson": [
+        {
+          "input": "SELECT pg_get_indexdef(indexrelid,1,true) AS first_key, pg_get_indexdef(indexrelid,2,true) AS second_key FROM pg_index WHERE indexrelid='active_member'::regclass",
+          "output": "first_key | second_key\n----------+-----------\nmember    | id        ",
+          "explanation": "U1 has tickets 10, 12 and 13. Only 12 is open. Compare EXPLAIN before and after indexing SELECT id FROM loan WHERE member='U1' AND NOT returned ORDER BY id DESC. PostgreSQL may scan a four-row table. On larger data, inspect filtered rows and sorting before drawing conclusions.|||U1 có phiếu 10, 12, 13. Chỉ 12 còn mở. Hãy so EXPLAIN trước và sau khi tạo chỉ mục cho SELECT id FROM loan WHERE member='U1' AND NOT returned ORDER BY id DESC. Với bốn dòng, PostgreSQL có thể vẫn quét bảng. Khi dữ liệu lớn, hãy xem số dòng bị lọc và bước sắp xếp trước khi kết luận."
+        }
+      ],
+      "hintsJson": [
+        "Which column should lead for a lookup of U1?|||Nếu chỉ tìm U1, cột nào nên đứng đầu?",
+        "Isolate the borrower before considering ticket order.|||Khoanh nhóm người rồi xét thứ tự phiếu.",
+        "Add a predicate for indexed rows.|||Đặt điều kiện cho các dòng được đưa vào chỉ mục."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "CREATE INDEX active_member ON loan(member);\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "CREATE INDEX active_member ON loan USING btree(member, id DESC) WHERE NOT returned;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The query to serve: one <code>member</code>, open loans only, descending id. The index matches that shape: <code>member</code> first to isolate a borrower, <code>id DESC</code> so rows come out already ordered, and <code>WHERE NOT returned</code> so returned loans are <strong>not in it</strong> (a partial index).</p><pre>CREATE INDEX active_member ON loan USING btree(member, id DESC) WHERE NOT returned;</pre><p><strong>Read the three plans measured on PostgreSQL 14</strong> (shown with the task): with 4 rows and no index it is <code>Seq Scan</code> then <code>Sort</code>; after creating the index it is <strong>still the same</strong>, since reading a few rows directly is cheaper. After adding 10,001 loans and running <code>ANALYZE</code>, the plan becomes <code>Index Only Scan</code> and the <code>Sort</code> step vanishes.</p><p>So do not declare an index broken after testing on tiny data, and this exercise checks the catalogue rather than timing.</p><p>Common mistakes: a full index (no <code>WHERE</code>) also stores history; reversing to <code>(id, member)</code> cannot jump to one borrower. The query needs a matching <code>NOT returned</code> condition for the planner to use a partial index.</p><p>The price: every write must maintain the extra index.</p>",
+      "solutionExplanationHtmlVi": "<p>Truy vấn cần phục vụ: lọc một <code>member</code>, chỉ phiếu mở, id giảm dần. Chỉ mục khớp đúng hình đó: <code>member</code> đứng đầu để khoanh một người, <code>id DESC</code> để đọc ra đã đúng thứ tự, và <code>WHERE NOT returned</code> để chỉ mục <strong>không chứa</strong> phiếu đã trả (partial index).</p><pre>CREATE INDEX active_member ON loan USING btree(member, id DESC) WHERE NOT returned;</pre><p><strong>Đọc ba kế hoạch đo trên PostgreSQL 14</strong> (in ở phần đề): bảng 4 dòng, trước khi có chỉ mục là <code>Seq Scan</code> rồi <code>Sort</code>; tạo chỉ mục xong <strong>vẫn vậy</strong>, vì đọc thẳng vài dòng rẻ hơn. Sau khi thêm 10.001 phiếu và chạy <code>ANALYZE</code>, kế hoạch thành <code>Index Only Scan</code>, bước <code>Sort</code> biến mất.</p><p>Vì thế đừng kết luận \"chỉ mục hỏng\" khi thử trên dữ liệu tí hon, và bài này kiểm catalog thay vì đo giờ.</p><p>Lỗi hay mắc: chỉ mục toàn bảng (thiếu <code>WHERE</code>) chứa cả lịch sử; đảo thành <code>(id, member)</code> thì không nhảy thẳng tới một người được. Truy vấn phải có điều kiện <code>NOT returned</code> phù hợp thì planner mới dùng được chỉ mục riêng phần.</p><p>Cái giá: mỗi lần ghi phải cập nhật thêm chỉ mục.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "tepChinh": "query.sql",
+        "viDuVao": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "kiem": [
+          {
+            "kiem": "sau-lenh",
+            "moTa": "Columns|||Cột",
+            "kiemTra": "SELECT pg_get_indexdef(indexrelid,1,true) AS first_key, pg_get_indexdef(indexrelid,2,true) AS second_key FROM pg_index WHERE indexrelid='active_member'::regclass",
+            "mongDoi": {
+              "cot": [
+                "first_key",
+                "second_key"
+              ],
+              "hang": [
+                [
+                  "member",
+                  "id"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "Direction|||Thứ tự",
+            "kiemTra": "SELECT (indoption[1] & 1) AS descending FROM pg_index WHERE indexrelid='active_member'::regclass",
+            "mongDoi": {
+              "cot": [
+                "descending"
+              ],
+              "hang": [
+                [
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "Predicate|||Điều kiện",
+            "kiemTra": "SELECT pg_get_expr(indpred,indrelid) AS predicate FROM pg_index WHERE indexrelid='active_member'::regclass",
+            "mongDoi": {
+              "cot": [
+                "predicate"
+              ],
+              "hang": [
+                [
+                  "(NOT returned)"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A full index retains returned loans against the requirement.|||Chỉ mục toàn bảng giữ cả phiếu đã trả, trái yêu cầu."
+        },
+        {
+          "loi": "Which column should lead for a lookup of U1? Isolate the borrower before considering ticket order.|||Nếu chỉ tìm U1, cột nào nên đứng đầu? Khoanh nhóm người rồi xét thứ tự phiếu."
+        }
+      ]
+    }
+  ]
+}

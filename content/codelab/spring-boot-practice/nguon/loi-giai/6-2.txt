@@ -1,0 +1,110 @@
+=== 62-1
+[vi]
+Lần theo một đối tượng. `em.find` trả về `item` **đang được quản lý** (managed): Hibernate nhớ giá trị gốc `Mic` để so lúc commit. Ngay sau đó `em.detach(item)` bảo nó thôi theo dõi. Phép gán `Mic2` chỉ đổi một đối tượng Java bình thường, nên không có `UPDATE`. Đọc lại vẫn là `Mic`: đáp án **đã detach**.
+
+- **Thiếu id**: id được sinh khi `save`, và `find` tìm ra đúng dòng.
+- **Không có transaction**: `rename` có `@Transactional`. Đây là phương án hấp dẫn nhất, vì triệu chứng giống hệt.
+- **Sai kiểu cột**: `label` là chuỗi ghi vào cột chuỗi; sai kiểu thì đã ném lỗi chứ không lặng im.
+
+Transaction thôi chưa đủ; đối tượng còn phải nằm trong persistence context.
+
+[en]
+Follow one object. `em.find` returns a **managed** `item`: Hibernate remembers the original `Mic` to compare at commit. Right after, `em.detach(item)` tells it to stop watching. Assigning `Mic2` changes an ordinary Java object, so there is no `UPDATE`. Reloading still gives `Mic`: the answer is **detached**.
+
+- **Missing ID**: the ID is generated on `save`, and `find` gets the right row.
+- **No transaction**: `rename` is `@Transactional`. The most tempting option, since the symptom looks identical.
+- **Wrong column type**: a string goes into a string column; a type error would throw, not stay silent.
+
+A transaction alone is not enough; the object must also be in the persistence context.
+
+=== 62-2
+[vi]
+Ở đây có hai bản cần giữ riêng: bản trong bộ nhớ Java (`current`) và bản đã xuống database (`stored`). `set` chỉ đổi bản Java. `flush` chép sang database, nhưng chỉ khi đối tượng **còn được quản lý**. `detach` tắt cờ đó.
+[code]
+**Chạy tay** `A set:B flush set:C detach flush`: `current=B`; flush ghi `stored=B`; `current=C`; detach; flush sau không làm gì. Kết quả `B`. `A set:B` không flush nên vẫn `A`.
+
+Bỏ điều kiện `managed` thì dòng đầu ra `C`: mô hình ghi cả sửa đổi sau khi rời context. Trả `current` cũng ra `C`. Bản đầu luôn trả giá trị gốc.
+
+Hai điều ngoài mô hình nên biết. Hibernate thật **tự flush** khi commit và thường cả trước một số truy vấn, nên bạn ít khi gọi tay. Và `flush` khác `commit`: flush đã gửi SQL nhưng transaction vẫn có thể rollback. Phỏng vấn hay hỏi đúng chỗ phân biệt này.
+
+[en]
+Keep two versions apart: the Java memory one (`current`) and the database one (`stored`). `set` changes only the Java one. `flush` copies it to the database, but only while the object is **still managed**. `detach` turns that flag off.
+[code]
+**Trace** `A set:B flush set:C detach flush`: `current=B`; flush writes `stored=B`; `current=C`; detach; the later flush does nothing. Result `B`. `A set:B` never flushes, so `A`.
+
+Without the `managed` test the first line gives `C`: the model writes edits made after leaving the context. Returning `current` also gives `C`. The starter always returns the original.
+
+Two facts beyond the model. Real Hibernate **flushes on its own** at commit and often before some queries, so you rarely call it. And `flush` is not `commit`: the SQL is sent but the transaction can still roll back. Interviews often probe this distinction.
+
+=== 62-3
+[vi]
+`rename` chạy không lỗi, có `@Transactional`, mà `stored` vẫn in `Mic`. Trong log không hề có câu `update`. Hibernate không quên; nó được bảo là đừng theo dõi nữa bằng `em.detach(item)`, đặt ngay trước phép gán.
+
+Xoá dòng `detach`. Không cần `save` hay `merge`.
+[code]
+**Chạy tay:** `find` đọc `Mic` và giữ bản chụp. Gán `Mic2`. Khi transaction commit, Hibernate so với bản chụp, thấy khác (dirty checking), phát `update device set label=? where id=?`. Đọc lại ra `Mic2`. Test `absent` không đụng tới.
+
+**Sửa nhầm:** giữ `detach` nhưng chuyển xuống sau phép gán. Trông như "gán rồi mới tách là an toàn", nhưng `UPDATE` chỉ sinh lúc flush, và đối tượng đã tách thì không được flush. Muốn giữ `detach` phải gọi `flush` trước nó.
+
+**Đi làm:** dirty checking là con dao hai lưỡi. Sửa một entity managed "để hiển thị" trong transaction cũng sẽ ghi xuống database. Cần dữ liệu để trình bày thì chép sang DTO.
+
+[en]
+`rename` runs without error, is `@Transactional`, yet `stored` prints `Mic`. The log has no `update` at all. Hibernate did not forget; `em.detach(item)`, placed just before the assignment, told it to stop watching.
+
+Delete the `detach` line. No `save` or `merge` is needed.
+[code]
+**Trace:** `find` reads `Mic` and keeps a snapshot. Assign `Mic2`. At commit Hibernate compares with the snapshot, sees a difference (dirty checking) and issues `update device set label=? where id=?`. Reloading gives `Mic2`. `absent` is unaffected.
+
+**Wrong fix:** keeping `detach` but moving it after the assignment. "Assign first, then detach" looks safe, but the `UPDATE` is only produced at flush, and a detached object is not flushed. To keep `detach` you must `flush` before it.
+
+**At work,** dirty checking cuts both ways. Editing a managed entity "just for display" inside a transaction also writes to the database. Copy into a DTO for presentation.
+
+=== 62-4
+[vi]
+"Đóng các lượt đang mở của U1" có **hai** điều kiện: đúng người, và còn mở. Thiếu vế nào thì ghi nhầm.
+[code]
+**Chạy tay** trên dữ liệu mẫu: phiếu 10 (U1, đã trả) bỏ qua; 11 (U2, mở) không phải U1; 12 (U1, mở) đổi thành đã trả; 13 (U1, đã trả) bỏ qua. Chỉ một dòng đổi.
+
+`WHERE NOT returned` không kèm `member` đóng cả phiếu 11 của U2. `WHERE member = 'U1'` không kèm trạng thái cho bảng kết quả giống nhau ở đây, nhưng ghi đè cả dòng đã đóng: tốn công, chạy trigger thừa và nếu có cột `returned_at` sẽ làm sai ngày trả.
+
+Với `UPDATE` hay `DELETE` hàng loạt, chạy `SELECT` cùng `WHERE` trước, đếm dòng, rồi mới đổi.
+
+Liên quan tới JPA: câu bulk này đi thẳng xuống database, **không** cập nhật các entity đang nằm trong persistence context. Trong Spring Data, `@Modifying(clearAutomatically = true)` giúp tránh đọc lại bản cũ.
+
+[en]
+"Close U1's open loans" holds **two** conditions: the right person, and still open. Drop either and you write the wrong rows.
+[code]
+**Trace** the sample: loan 10 (U1, returned) skipped; 11 (U2, open) is not U1; 12 (U1, open) becomes returned; 13 (U1, returned) skipped. One row changes.
+
+`WHERE NOT returned` without `member` also closes U2's loan 11. `WHERE member = 'U1'` without the state gives the same table here, but rewrites closed rows too: wasted work, extra triggers, and with a `returned_at` column it would corrupt return dates.
+
+For bulk `UPDATE` or `DELETE`, run a `SELECT` with the same `WHERE` first, count the rows, then change.
+
+The JPA link: such a bulk statement goes straight to the database and does **not** update entities already in the persistence context. In Spring Data, `@Modifying(clearAutomatically = true)` avoids reading stale copies.
+
+=== 62-5
+[vi]
+Cần những chỗ cache **khác** dữ liệu thật, gồm cả cache bỏ trống. Viết `cached <> label` thì dòng cache `NULL` cho *unknown* và biến mất, đúng dòng lệch rõ nhất.
+
+`IS DISTINCT FROM` so sánh coi `NULL` như một giá trị: `NULL` khác `'Lens'` là đúng.
+[code]
+**Chạy tay:** dòng 1: `Mic` và `Mic`, giống, bỏ. Dòng 2: `NULL` và `Lens`, khác, lấy. Dòng 3: `Stand` và `Tripod`, lấy. Kết quả id 2 và 3.
+
+Thêm một cache `Mic` cho thiết bị 4 (nhãn thật cũng `Mic`) thì không đổi gì. Đổi nhãn thiết bị 1 thành `New` thì dòng 1 xuất hiện.
+
+`coalesce(cached,'') <> label` là cách chữa hay gặp nhưng coi `NULL` và chuỗi rỗng là một, sai nếu nhãn thật rỗng.
+
+Truy vấn này chỉ tìm chỗ lệch ở các id **có** trong cả hai bảng. Thiết bị chưa được cache không xuất hiện vì `JOIN` trong. Câu hỏi "cache lỗi thời thì phát hiện thế nào" rất hay gặp khi bàn thiết kế; một cột phiên bản thường rẻ hơn so từng cột.
+
+[en]
+You need where the cache **differs** from the truth, including an empty cache. With `cached <> label`, the `NULL` row yields *unknown* and disappears, the most obviously wrong row.
+
+`IS DISTINCT FROM` treats `NULL` as a value: `NULL` is distinct from `'Lens'`.
+[code]
+**Trace:** row 1: `Mic` and `Mic`, same, dropped. Row 2: `NULL` and `Lens`, different, kept. Row 3: `Stand` and `Tripod`, kept. Ids 2 and 3.
+
+Adding a cache `Mic` for device 4 (actually labelled `Mic`) changes nothing. Renaming device 1 to `New` makes row 1 appear.
+
+`coalesce(cached,'') <> label` is a common patch, but it merges `NULL` with the empty string, wrong if a real label is empty.
+
+This query only finds mismatches for ids present **in both** tables; an uncached device never appears because the `JOIN` is inner. "How do you detect stale cache?" comes up in design talks; a version column is often cheaper than comparing every column.

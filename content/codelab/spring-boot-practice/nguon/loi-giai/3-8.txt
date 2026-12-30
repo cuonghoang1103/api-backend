@@ -1,0 +1,30 @@
+=== 38-1
+[vi]
+Hai test đỏ, và chúng chỉ vào hai lỗi khác nhau. Đừng sửa gộp.
+
+**`calendar` mong `2030-03-01` mà nhận `2030-02-22`.** Đồng hồ test đặt ở 27/02/2030, vậy số 20/02 đâu ra? Từ `LocalDate.of(2030, 2, 20)` viết cứng trong `due`. Đổi thành `LocalDate.now(clock)`: "hôm nay" là thứ được đưa vào, test điều khiển được.
+
+**`shorterPolicy` đòi 3 ngày phải bị từ chối khi hạn mức là 2.** Mã so với số `7` viết cứng. Thay bằng `limits.days()`.
+
+Kết quả sau khi sửa:
+[code]
+**Chạy tay** `calendar`: hạn mức 3, xin 2 ngày, hợp lệ. 27/02 cộng 1 là 28/02, cộng 2 là 01/03 vì năm 2030 không nhuận. Với `shorterPolicy`: 3 > 2, ném `IllegalArgumentException` trước khi tính ngày. `positive` (0 ngày) vốn đã xanh, giữ cho nó xanh bằng vế `days < 1`.
+
+**Sửa nhầm:** dùng `LocalDate.now()` không tham số. Nó đúng khi chạy thật nhưng test lại phụ thuộc ngày bạn chạy. Đổi `7` thành `2` thì `shorterPolicy` xanh còn quầy có hạn mức khác hỏng.
+
+**Cách khác:** tiêm `Supplier<LocalDate>` cũng kiểm được, nhưng `Clock` mang cả múi giờ, và múi giờ quyết định "hôm nay" là ngày nào lúc gần nửa đêm.
+
+[en]
+Two tests fail, and they point to two separate faults. Fix them one at a time.
+
+**`calendar` expects `2030-03-01` and gets `2030-02-22`.** The test clock is set to 27 February 2030, so where does the 20th come from? From `LocalDate.of(2030, 2, 20)` hard-coded in `due`. Use `LocalDate.now(clock)`: "today" is then something handed in, which a test can control.
+
+**`shorterPolicy` requires 3 days to be rejected when the limit is 2.** The code compares with a hard-coded `7`. Use `limits.days()`.
+
+The output after the fix:
+[code]
+**Trace** `calendar`: limit 3, request 2, allowed. 27 February plus one is the 28th, plus two is 1 March, since 2030 is not a leap year. In `shorterPolicy`, 3 > 2 throws `IllegalArgumentException` before any date is computed. `positive` (0 days) already passes; keep `days < 1` so it stays that way.
+
+**Wrong fixes:** `LocalDate.now()` with no argument works in production but makes the test depend on the day you run it. Changing `7` to `2` satisfies `shorterPolicy` and breaks every desk with another limit.
+
+**Alternative:** injecting a `Supplier<LocalDate>` is testable too, but a `Clock` also carries the time zone, and the zone decides which day "today" is around midnight.

@@ -1,0 +1,130 @@
+=== 57-1
+[vi]
+Tệp chỉ có hai byte `1, 2`, được khai là `image/png`. Bản đầu hỏi ba điều: rỗng không (không), quá 1024 byte không (không), `getContentType()` có bằng `image/png` không (có). Nó không đọc nội dung để quyết định, nên trả **200** `png-header`.
+
+- **415**: điều đáng lẽ phải xảy ra, nếu code so chữ ký của tệp. Đọc thấy `readNBytes(8)` dễ tưởng đã so.
+- **400**: dành cho tệp rỗng; hai byte không phải rỗng.
+- **413**: tệp quá lớn; ở đây rất nhỏ.
+
+Bài học: `Content-Type` là **lời khai của client**, giống đuôi tệp. Ai cũng viết được tuỳ ý. Muốn biết tệp là gì thì phải đọc byte của nó.
+
+[en]
+The file holds two bytes `1, 2` and is declared `image/png`. The starter asks three things: empty (no), over 1024 bytes (no), is `getContentType()` equal to `image/png` (yes). It decides nothing from the content, so it returns **200** `png-header`.
+
+- **415** is what should happen if the code compared the file signature. Seeing `readNBytes(8)` makes you think it did.
+- **400** is for an empty file; two bytes are not empty.
+- **413** is for an oversized file; this one is tiny.
+
+The lesson: `Content-Type` is the **client's claim**, like a file extension. Anyone can write anything. To know what a file is, read its bytes.
+
+=== 57-2
+[vi]
+Tên tệp do người gửi đặt, nên họ đặt `../../x.png` cũng được. Ghép tên đó vào đường dẫn lưu là cho họ ghi file ra ngoài thư mục ảnh (path traversal). Cách chặn chắc nhất không phải là lọc ký tự xấu, mà là **không dùng tên đó chút nào**.
+
+Máy chủ tự đặt tên từ id của nó.
+[code]
+**Chạy tay** `7 ../../x.png`: tách theo dấu cách, `p[0] = "7"`, kết quả `image-7.png`. `p[1]` bị bỏ hẳn. `8 ..\a.png` cũng vậy, không phải nghĩ xem hệ điều hành nào hiểu dấu gạch ngược.
+
+Hai lỗi:
+- Dùng `p[1]` làm id (bản đầu): tên tệp chui vào tên mới.
+- Ghép thêm `"-" + p[1]` "cho dễ nhận ra": ra `image-7-../../x.png`, dấu `/` và `..` vẫn đi vào đường dẫn.
+
+Lọc bằng `replace("../", "")` cũng không đủ: `....//` sau khi xoá lại thành `../`.
+
+Đi làm, cần giữ tên gốc để hiển thị thì lưu nó vào một cột database, không dùng làm đường dẫn. Nhiều ảnh cho một thiết bị thì dùng `UUID`. Phỏng vấn hỏi upload file, đây là ý đầu tiên nên nói, rồi tới giới hạn kích thước và kiểm nội dung.
+
+[en]
+The sender chooses the filename, so they may choose `../../x.png`. Putting it into the storage path lets them write outside the image folder (path traversal). The safest defence is not filtering bad characters but **not using that name at all**.
+
+The server builds the name from its own id.
+[code]
+**Trace** `7 ../../x.png`: split on spaces, `p[0] = "7"`, giving `image-7.png`. `p[1]` is discarded. The same for `8 ..\a.png`, with no need to wonder which operating system reads a backslash.
+
+Two mistakes:
+- Using `p[1]` as the id (the starter) puts the client filename into the new name.
+- Appending `"-" + p[1]` "so it is recognisable" gives `image-7-../../x.png`; `/` and `..` still reach the path.
+
+Filtering with `replace("../", "")` is not enough either: `....//` turns back into `../` after removal.
+
+At work, if the original name must be shown, store it in a database column, never as a path. For several images per device use a `UUID`. When asked about file upload in interviews, say this first, then size limits and content checks.
+
+=== 57-3
+[vi]
+Bốn test đỏ, gom lại là hai lỗ hổng. `forged` (2 byte khai PNG) được nhận, `signature` (đúng 8 byte PNG, khai `text/plain`) bị từ chối: code đang tin **lời khai** thay vì **byte**. `truncated` và `complete` trả `png-header` khi `full=true`: nhánh giải mã bị tắt bởi `if (false)`.
+
+Sửa hai dòng: so tám byte đầu bằng `Arrays.equals(prefix, png)`, và bật lại `if (full)`.
+[code]
+**Chạy tay** tệp cụt với `full=true`: nhỏ hơn 1024, tám byte khớp, mở luồng **mới**, `ImageIO.read` không giải mã nổi, `IIOException` hoặc `null`, trả 415. Ảnh 1×1 hoàn chỉnh trả `decoded`. 1025 byte vẫn dừng ở 413 trước khi đọc nội dung.
+
+**Sửa nhầm:**
+- `prefix == png` hoặc `prefix.equals(png)`: so tham chiếu, ảnh thật cũng bị 415.
+- Đưa luồng đã đọc 8 byte cho `ImageIO`: nó không còn thấy chữ ký, ảnh tốt bị từ chối.
+
+Chỉ khớp chữ ký chưa chứng minh đó là ảnh lành, nên tên trả về là `png-header`. **Đi làm:** giải mã tốn bộ nhớ theo số pixel, không theo số byte; một PNG vài KB có thể khai kích thước khổng lồ. Kiểm chiều rộng, cao trước khi giải mã.
+
+[en]
+Four failing tests, two holes. `forged` (2 bytes claiming PNG) is accepted and `signature` (the true 8 PNG bytes, declared `text/plain`) is rejected: the code trusts the **claim** over the **bytes**. `truncated` and `complete` return `png-header` with `full=true`: the decoding branch is disabled by `if (false)`.
+
+Fix two lines: compare the first eight bytes with `Arrays.equals(prefix, png)`, and restore `if (full)`.
+[code]
+**Trace** the cut file with `full=true`: under 1024 bytes, signature matches, open a **new** stream, `ImageIO.read` cannot decode, `IIOException` or `null`, 415. A complete 1×1 image returns `decoded`. 1025 bytes still stop at 413 before any content is read.
+
+**Wrong fixes:**
+- `prefix == png` or `prefix.equals(png)` compares references, so real images get 415 too.
+- Handing `ImageIO` the stream that already consumed 8 bytes: it no longer sees the signature and rejects good images.
+
+A matching signature does not prove a sound image, hence the name `png-header`. **At work,** decoding costs memory per pixel, not per byte; a few-KB PNG can declare huge dimensions. Check width and height before decoding.
+
+=== 57-4
+[vi]
+Ảnh được xoá khi **cả hai** đúng: hơn 30 ngày và không ai tham chiếu. Vế đầu là `age > 30`. Vế sau nghe như `id NOT IN (SELECT photo_id FROM refs)`, nhưng `refs` có một dòng `NULL`.
+
+`1 NOT IN (2, NULL)` không phải *đúng*: SQL không biết `NULL` có phải là 1 không, nên kết quả là *unknown* và dòng bị loại. Truy vấn trả **rỗng**, job dọn chẳng dọn gì mà cũng không báo lỗi.
+
+`NOT EXISTS` hỏi khác: "có dòng nào khớp id này không". Dòng `NULL` không khớp ai, nên vô hại.
+[code]
+**Chạy tay:** ảnh 1 (31 ngày): không dòng `refs` nào bằng 1, giữ. Ảnh 2 (40): có tham chiếu, loại. Ảnh 3 (30): `30 > 30` sai, loại. Kết quả chỉ `1`.
+
+Đúng 30 ngày chưa được xoá; viết `>=` là xoá sớm một ngày. Thêm ảnh 4 tuổi 60 không ai dùng thì ra `1, 4`.
+
+**Cách khác:** `LEFT JOIN refs ... WHERE r.photo_id IS NULL` cũng đúng. **Đi làm:** với job xoá, chạy `SELECT` xem danh sách trước khi đổi thành `DELETE`. Phỏng vấn SQL rất thích hỏi bẫy `NOT IN` với `NULL`.
+
+[en]
+A photo is deletable when **both** hold: older than 30 days and unreferenced. The first is `age > 30`. The second sounds like `id NOT IN (SELECT photo_id FROM refs)`, but `refs` has a `NULL` row.
+
+`1 NOT IN (2, NULL)` is not *true*: SQL cannot tell whether `NULL` is 1, so the result is *unknown* and the row is dropped. The query returns **nothing**; the cleanup job cleans nothing and reports no error.
+
+`NOT EXISTS` asks something else: "is there a row matching this id?". The `NULL` row matches nobody, so it is harmless.
+[code]
+**Trace:** photo 1 (31 days): no `refs` row equals 1, kept. Photo 2 (40): referenced, dropped. Photo 3 (30): `30 > 30` is false, dropped. Only `1`.
+
+Exactly 30 days is not yet deletable; `>=` deletes a day early. Adding an unused photo 4 aged 60 gives `1, 4`.
+
+**Alternative:** `LEFT JOIN refs ... WHERE r.photo_id IS NULL` is also correct. **At work,** for a delete job, run the `SELECT` and look at the list before turning it into `DELETE`. SQL interviewers love the `NOT IN` with `NULL` trap.
+
+=== 57-5
+[vi]
+Giới hạn byte không chặn được ảnh "bom": tệp nhỏ nhưng khai kích thước khổng lồ. Nên phải đếm pixel **trước** khi giải mã: hai chiều dương và tích không quá 25 triệu.
+
+Chỗ khó là phép nhân. `int` chỉ tới khoảng 2,1 tỉ, vượt là **cuộn vòng** mà không báo lỗi. Ép một thừa số sang `long` trước khi nhân.
+[code]
+**Chạy tay** `65536 65536`: cả hai dương; `(long) 65536 * 65536 = 4294967296`, lớn hơn 25000000, `REJECT`. `5000 5000` đúng bằng ngưỡng, `OK`. `5001 5000`, `REJECT`. `0 100`, `REJECT`.
+
+Không có ép kiểu thì `65536 * 65536` ra đúng `0`, và `0 <= 25000000` cho **OK**: ảnh lớn nhất lại lọt. Viết `(long) (w * h)` cũng vô ích, vì phép nhân đã tràn trong ngoặc rồi mới ép. Các cỡ ảnh bình thường không bao giờ lộ lỗi này.
+
+`-1 -1` nhân ra số dương 1, nên phải kiểm dấu từng chiều.
+
+`Math.multiplyExact` là một cách khác: nó ném lỗi khi tràn thay vì im lặng. Phỏng vấn gặp bài này ở dạng "tính `(lo + hi) / 2` có gì sai": cùng một gốc tràn số.
+
+[en]
+A byte limit does not stop an image "bomb": a small file declaring enormous dimensions. So count pixels **before** decoding: both sides positive and the product at most 25 million.
+
+The difficulty is the multiplication. `int` reaches about 2.1 billion and then **wraps around** silently. Cast one factor to `long` before multiplying.
+[code]
+**Trace** `65536 65536`: both positive; `(long) 65536 * 65536 = 4294967296`, above 25000000, `REJECT`. `5000 5000` equals the cap, `OK`. `5001 5000`, `REJECT`. `0 100`, `REJECT`.
+
+Without the cast, `65536 * 65536` is exactly `0`, and `0 <= 25000000` says **OK**: the biggest image gets in. `(long) (w * h)` is useless too, since the product already overflowed inside the parentheses. Ordinary sizes never reveal it.
+
+`-1 -1` multiplies to a positive 1, so check the sign of each side.
+
+`Math.multiplyExact` is another option: it throws on overflow instead of staying silent. Interviewers ask the same thing as "what is wrong with `(lo + hi) / 2`".

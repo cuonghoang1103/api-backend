@@ -1,0 +1,114 @@
+=== 65-1
+[vi]
+Lô `["Mic", ""]`: `Mic` được `save`, rồi nhãn rỗng ném `IOException` ra khỏi `receive`. Mọi thứ nằm trong `@Transactional`, nghe như phải huỷ cả lô. Nhưng quy tắc mặc định của Spring: rollback khi ngoại lệ là `RuntimeException` hoặc `Error`; ngoại lệ **checked** như `IOException` thì vẫn **commit**. Còn **1** dòng.
+
+- **0**: đúng nếu lỗi là unchecked hoặc có `rollbackFor`. Đây là bẫy chính.
+- **2**: nhãn rỗng bị ném lỗi **trước** khi tới `save`.
+- **Không khởi động**: cấu hình hoàn toàn hợp lệ, lỗi chỉ về hành vi.
+
+Người gọi nhận ngoại lệ không có nghĩa là database đã hoàn tác.
+
+[en]
+The batch `["Mic", ""]`: `Mic` is saved, then the empty label throws `IOException` out of `receive`. Everything is `@Transactional`, so it sounds as if the batch is undone. But Spring's default: roll back on `RuntimeException` or `Error`; a **checked** exception such as `IOException` still **commits**. **1** row remains.
+
+- **0** would be right for an unchecked exception or with `rollbackFor`. This is the main trap.
+- **2**: the empty label throws **before** reaching `save`.
+- **Startup fails**: the configuration is valid, only the behaviour is wrong.
+
+The caller receiving an exception does not mean the database was undone.
+
+=== 65-2
+[vi]
+Hai chế độ chỉ khác nhau ở một chỗ: khi gặp `!`. `ATOMIC` (nguyên tử: được cả hoặc mất cả) xoá những gì đã ghi trong lô; `EACH` giữ lại. Cả hai đều **dừng**, không xử lý mã phía sau.
+[code]
+**Chạy tay** `EACH A B ! C`: ghi `A`, `B`; gặp `!`, không xoá, `break`; `C` không bao giờ chạy. Ra `A,B`. `ATOMIC A !`: xoá sạch, `NONE`. `ATOMIC A B`: không lỗi, `A,B`. `EACH ! C`: chưa ghi gì, `NONE`.
+
+Lỗi hay mắc:
+- Xoá danh sách mỗi khi gặp `!`, bất kể chế độ: `EACH A B ! C` thành `NONE`.
+- Dùng `continue` thay `break`: `C` bị ghi thêm.
+
+Bản đầu luôn `NONE`.
+
+Ngoài thực tế, `EACH` tương ứng mỗi mã một transaction. Đừng nghĩ gọi một phương thức `@Transactional(REQUIRES_NEW)` ngay trong cùng class là được: lời gọi nội bộ không đi qua proxy của Spring nên annotation bị bỏ qua. Câu này rất hay bị hỏi.
+
+[en]
+The two modes differ in one place: on `!`. `ATOMIC` (all or nothing) discards what the batch wrote; `EACH` keeps it. Both **stop** and skip the later codes.
+[code]
+**Trace** `EACH A B ! C`: write `A`, `B`; meet `!`, keep them, `break`; `C` never runs. `A,B`. `ATOMIC A !`: cleared, `NONE`. `ATOMIC A B`: no failure, `A,B`. `EACH ! C`: nothing written yet, `NONE`.
+
+Common mistakes:
+- Clearing on every `!` whatever the mode: `EACH A B ! C` becomes `NONE`.
+- `continue` instead of `break`: `C` gets written.
+
+The starter always says `NONE`.
+
+In real code, `EACH` means one transaction per code. Do not assume calling a `@Transactional(REQUIRES_NEW)` method in the same class does it: an internal call bypasses Spring's proxy, so the annotation is ignored. A very common interview question.
+
+=== 65-3
+[vi]
+`partial` đã thấy đúng `IOException`, nhưng in `remaining=1`: người gọi biết lô hỏng, kho vẫn giữ `Mic`. Phương thức có `@Transactional`, chỉ là không nói gì về ngoại lệ checked, mà mặc định loại đó vẫn commit.
+
+Khai rõ: `@Transactional(rollbackFor = java.io.IOException.class)`.
+[code]
+**Chạy tay:** `Mic` được `insert` (log vẫn có câu đó, vì id identity cần chèn ngay). Nhãn rỗng ném `IOException`; lớp proxy thấy khớp `rollbackFor`, rollback; `count()` bằng 0. `complete` không lỗi nên commit hai dòng. Ngoại lệ tới người gọi vẫn là `IOException`.
+
+**Sửa nhầm:** bọc vòng lặp trong `try/catch` rồi chỉ ghi log. Proxy không thấy lỗi nên commit, và `assertThrows` trượt. Đổi sang `RuntimeException` thì rollback nhưng đổi hợp đồng của `receive`, trái đề.
+
+Thấy `insert` trong log không có nghĩa dữ liệu đã được lưu; chỉ commit mới chốt.
+
+**Đi làm:** rollback database không thu hồi được email đã gửi hay file đã ghi. Những việc đó nên làm sau commit.
+
+[en]
+`partial` already sees the right `IOException` but prints `remaining=1`: the caller knows the batch failed, yet the store kept `Mic`. The method is `@Transactional`, it just says nothing about checked exceptions, which commit by default.
+
+State it: `@Transactional(rollbackFor = java.io.IOException.class)`.
+[code]
+**Trace:** `Mic` is inserted (the log still shows it, since identity IDs force an immediate insert). The empty label throws `IOException`; the proxy sees it matches `rollbackFor` and rolls back; `count()` is 0. `complete` has no failure and commits two rows. The caller still receives an `IOException`.
+
+**Wrong fix:** wrapping the loop in `try/catch` and only logging. The proxy sees no error and commits, and `assertThrows` fails. Switching to `RuntimeException` rolls back but changes `receive`'s contract, against the task.
+
+An `insert` in the log does not mean the data is saved; only commit decides.
+
+**At work,** a database rollback cannot recall a sent email or a written file. Do those after commit.
+
+=== 65-4
+[vi]
+"Đọc xem còn rảnh không, rồi mới đổi" có một kẽ hở giữa hai bước: hai quầy cùng đọc thấy rảnh và cùng nhận. Gộp **kiểm và đổi vào một câu**: điều kiện `available` nằm ngay trong `WHERE` của `UPDATE`.
+[code]
+**Chạy tay:** 7 đang `true`: đổi thành `false`, `RETURNING` trả `7`. Chạy lại: `WHERE` không khớp, không dòng nào, tức là không nhận được. 8 không bị đụng.
+
+Hai quầy cùng lúc trên PostgreSQL (mức mặc định `READ COMMITTED`): câu sau chờ khoá dòng, rồi **kiểm lại** `WHERE` trên giá trị mới, thấy `false`, trả rỗng.
+
+`WHERE id = 7` thiếu `AND available` vẫn trả 7 khi máy đã bận: quầy thứ hai tưởng thành công. Test chỉ có ca máy đang rảnh không lộ được.
+
+Trong Java, hãy xem số dòng bị đổi: 0 thì trả 409. `SELECT ... FOR UPDATE` và `@Version` (optimistic locking) là hai cách khác, hợp khi luật phức tạp hơn một cột. Đây là chủ đề phỏng vấn "race condition khi đặt chỗ".
+
+[en]
+"Read whether it is free, then change it" leaves a gap between the steps: two desks both see it free and both claim it. Merge **check and change into one statement**: put `available` in the `UPDATE`'s own `WHERE`.
+[code]
+**Trace:** 7 is `true`: it becomes `false` and `RETURNING` gives `7`. Run again: `WHERE` matches nothing, no row, so no claim. 8 is untouched.
+
+Two desks at once on PostgreSQL (default `READ COMMITTED`): the second waits for the row lock, then **rechecks** `WHERE` against the new value, sees `false` and returns nothing.
+
+`WHERE id = 7` without `AND available` still returns 7 when the device is busy: the second desk believes it succeeded. A test with only the free case cannot show it.
+
+In Java, look at the affected row count: 0 means answer 409. `SELECT ... FOR UPDATE` and `@Version` (optimistic locking) are alternatives for rules bigger than one column. This is the interview topic "booking race condition".
+
+=== 65-5
+[vi]
+Luật cần chặn: một thiết bị có tối đa một phiếu **chưa trả**, còn phiếu đã trả thì bao nhiêu cũng được. `UNIQUE(device_id)` thường quá rộng. Unique index **có điều kiện** chỉ áp luật lên đúng nhóm dòng đó.
+[code]
+**Chạy tay:** thiết bị 1 có phiếu 10 (đã trả) và 11 (mở); chỉ 11 nằm trong chỉ mục nên tạo được. Thêm phiếu mở cho thiết bị 1 hoặc 2: `23505`. Thêm phiếu đã trả cho thiết bị 1: được. Thêm phiếu mở cho thiết bị 4 (mới chỉ có phiếu đã trả): được.
+
+Unique toàn bảng **không tạo nổi** trên dữ liệu mẫu vì `device_id = 1` xuất hiện hai lần. Quên chữ `UNIQUE` thì chỉ mục tạo được nhưng không chặn gì: nhìn catalog thấy có index, thử chèn trùng mới biết.
+
+Khác với kiểm trong service, chỉ mục này chặn được cả hai request đồng thời và cả lệnh SQL chạy tay. Trong Spring, lỗi đó đến dưới dạng `DataIntegrityViolationException`; hãy đổi nó thành 409 thay vì để thành 500.
+
+[en]
+The rule: a device has at most one **unreturned** loan, but any number of returned ones. A plain `UNIQUE(device_id)` is too broad. A **partial** unique index applies the rule to just those rows.
+[code]
+**Trace:** device 1 has loans 10 (returned) and 11 (open); only 11 enters the index, so it can be built. Adding an open loan for device 1 or 2: `23505`. A returned loan for device 1: accepted. An open loan for device 4 (only returned history): accepted.
+
+A full unique index **cannot even be created** on the sample, because `device_id = 1` appears twice. Forgetting `UNIQUE` creates an index that blocks nothing: the catalogue shows an index, only a duplicate insert tells you.
+
+Unlike a check in the service, this index stops two concurrent requests and manual SQL too. In Spring the violation arrives as `DataIntegrityViolationException`; map it to 409 instead of letting it become 500.

@@ -1,0 +1,118 @@
+=== 33-1
+[vi]
+`Writer` đã ghi `lens`, mở bean `ledger` ra vẫn `[]`. Ghi đúng mà đọc không thấy thì câu hỏi đầu tiên là: **hai bên có cầm cùng một đối tượng không?**
+
+Không. Lớp cấu hình khai `proxyBeanMethods = false`, nên lời gọi `ledger()` bên trong `writer()` chỉ là gọi phương thức Java bình thường: chạy thân hàm, `new ArrayList`. Spring giữ một danh sách làm bean, `Writer` giữ một danh sách khác.
+
+- **Danh sách bất biến**: nếu vậy `add` đã ném `UnsupportedOperationException`, không im lặng.
+- **Chưa commit**: đây là `ArrayList` trong bộ nhớ, không có giao dịch hay database.
+- **Lỗi proxy giao dịch**: có chữ "proxy" nên dễ chọn, nhưng proxy ở đây là proxy của **lớp cấu hình**, đã bị tắt.
+
+Với `@Configuration` mặc định (`proxyBeanMethods = true`), Spring chặn lời gọi `ledger()` và trả lại đúng bean. Đây là khác biệt giữa "full mode" và "lite mode" mà phỏng vấn hay hỏi.
+
+[en]
+`Writer` added `lens`, yet the `ledger` bean is still `[]`. When a write succeeds but the read misses it, ask first: **are both sides holding the same object?**
+
+They are not. The configuration declares `proxyBeanMethods = false`, so calling `ledger()` inside `writer()` is a plain Java call: run the body, `new ArrayList`. Spring keeps one list as the bean and `Writer` keeps another.
+
+- **Immutable list**: then `add` would throw `UnsupportedOperationException`, not fail silently.
+- **Uncommitted write**: this is an in-memory `ArrayList`, with no transaction or database.
+- **Transaction proxy failure** is tempting because of the word "proxy", but the proxy here is the one around the **configuration class**, and it is switched off.
+
+With a default `@Configuration` (`proxyBeanMethods = true`), Spring intercepts `ledger()` and returns the registered bean. This is the "full mode" versus "lite mode" difference interviewers ask about.
+
+=== 33-2
+[vi]
+Gói `lab.apix` bắt đầu bằng đúng những chữ `lab.api`, nhưng nó có phải gói con của `lab.api` không? Không. Ranh giới của gói là **dấu chấm**, không phải vài ký tự đầu.
+
+Vậy điều kiện đúng là tên đầy đủ bắt đầu bằng `gốc + "."`. Lớp nằm ngay trong gói hay ở gói con sâu hơn đều thoả. Phần tử đầu của dòng là gốc nên `skip(1)`, giữ thứ tự nhập, rỗng thì `NONE`.
+[code]
+**Chạy tay** `lab.api lab.api.Read lab.apix.Read`: `lab.api.Read` bắt đầu bằng `lab.api.` nên giữ; `lab.apix.Read` có `x` ở chỗ cần dấu chấm nên loại. Kết quả `lab.api.Read`.
+
+Viết `startsWith(p[0])` thiếu dấu chấm sẽ in cả hai tên. Đầu vào chỉ có gói khác hẳn, như `lab x.A`, không phát hiện được gì; phải thử một gói **gần giống**.
+
+Đi làm, chuyện này hiện ra thành lỗi "không tìm thấy bean" sau khi ai đó chuyển một class sang gói khác. `@SpringBootApplication` quét từ gói chứa nó trở xuống, nên nhìn vị trí lớp main trước. Spring thật còn đòi lớp phải có stereotype như `@Service`; mô hình này chỉ xét phạm vi gói.
+
+[en]
+The package `lab.apix` starts with exactly the letters `lab.api`, but is it inside `lab.api`? No. A package boundary is a **dot**, not a few leading characters.
+
+So the correct test is that the qualified name starts with `base + "."`. Classes directly in the package and in deeper subpackages both pass. The first token is the base, hence `skip(1)`; keep input order and print `NONE` if nothing is left.
+[code]
+**Trace** `lab.api lab.api.Read lab.apix.Read`: `lab.api.Read` starts with `lab.api.`, so keep it; `lab.apix.Read` has an `x` where the dot should be, so drop it. The result is `lab.api.Read`.
+
+`startsWith(p[0])` without the dot prints both names. An input with a completely different package, such as `lab x.A`, reveals nothing; you need a **near miss**.
+
+At work this appears as "no such bean" after someone moves a class. `@SpringBootApplication` scans from its own package downwards, so check where the main class lives. Real Spring also requires a stereotype such as `@Service`; this model only looks at package scope.
+
+=== 33-3
+[vi]
+Muốn kiểm ngày trả, test phải quyết định được "hôm nay" là ngày nào. Vì thế code nhận `Clock` từ ngoài. Nhưng `Clock` là lớp của JDK, bạn không mở file của nó ra để gắn annotation được.
+
+Cách dành cho đối tượng không phải của mình: viết **factory method** có `@Bean` trong lớp cấu hình, trả `Clock.systemUTC()`. Spring gọi nó và quản lý kết quả như mọi bean.
+
+- **`@Service` trên field**: stereotype gắn lên **class**; đặt trên field không biên dịch được.
+- **`@Repository` trên `Clock`**: ý đúng là "đánh dấu cho Spring", nhưng bạn không sửa được mã thư viện, và đồng hồ cũng không phải tầng dữ liệu.
+- **`@ComponentScan("java.time")`**: quét chỉ nhặt lớp đã có stereotype. JDK không có, nên chẳng đăng ký được gì.
+
+Test sau đó chỉ cần đưa `Clock.fixed(...)` vào và ngày trả luôn như nhau, dù chạy hôm nào. Gọi `LocalDate.now()` rải rác trong service thì mất hẳn khả năng đó.
+
+[en]
+To test a due date, the test must decide what "today" is. So the code receives a `Clock` from outside. But `Clock` is a JDK class; you cannot open it and add an annotation.
+
+For objects you do not own, write a **factory method** annotated `@Bean` in a configuration class that returns `Clock.systemUTC()`. Spring calls it and manages the result like any bean.
+
+- **`@Service` on a field**: stereotypes go on **classes**; this does not compile.
+- **`@Repository` on `Clock`**: the idea of "mark it for Spring" is right, but you cannot edit library code, and a clock is not a data layer.
+- **`@ComponentScan("java.time")`**: scanning only picks up classes that already carry a stereotype. The JDK has none, so nothing is registered.
+
+A test then simply passes `Clock.fixed(...)` and gets the same due date on any day. Calling `LocalDate.now()` throughout your services gives that up.
+
+=== 33-4
+[vi]
+`sharedLedger` cho `Writer` ghi `lens`, rồi lấy bean tên `ledger` và thấy `[]`. Hai tham chiếu khác nhau. Danh sách thứ hai từ đâu ra? Từ dòng `new Writer(ledger())`: với `proxyBeanMethods = false`, đó là gọi hàm thường, sinh một `ArrayList` mới.
+
+Giữ nguyên cờ và đổi cách lấy phụ thuộc: khai **tham số** `List<String> ledger` cho phương thức `writer`. Spring tự đưa bean vào, không ai gọi lại `ledger()` nữa.
+[code]
+**Chạy tay:** Spring tạo bean `ledger` (rỗng), gọi `writer(ledger)`, `Writer` cầm chính nó. `add("lens")` xong, `getBean("ledger")` in `[lens]`. Context thứ hai lặp lại quy trình và có sổ riêng, nên `independentContexts` đạt.
+
+**Bẫy đáng nhớ:** đổi danh sách thành biến `static`. `sharedLedger` xanh ngay, nhưng hai context giờ dùng chung một sổ và test kia đỏ. Trong ứng dụng thật, đó là dữ liệu quầy này hiện ở quầy khác.
+
+**Cách khác:** bỏ `proxyBeanMethods = false` cũng làm `ledger()` trả đúng bean, đổi lại Spring phải tạo proxy cho lớp cấu hình. Đề yêu cầu giữ cờ, và tiêm qua tham số là cách đúng ở cả hai chế độ, nên đáng thành thói quen.
+
+[en]
+`sharedLedger` lets `Writer` add `lens`, then reads the bean named `ledger` and sees `[]`. Two different references. Where did the second list come from? From `new Writer(ledger())`: with `proxyBeanMethods = false` that is an ordinary method call producing a fresh `ArrayList`.
+
+Keep the flag and change how the dependency arrives: declare a `List<String> ledger` **parameter** on `writer`. Spring passes the bean in and nobody calls `ledger()` again.
+[code]
+**Trace:** Spring creates the `ledger` bean (empty), calls `writer(ledger)`, and `Writer` holds that very list. After `add("lens")`, `getBean("ledger")` prints `[lens]`. A second context repeats the process with its own ledger, so `independentContexts` passes.
+
+**A trap worth remembering:** making the list `static`. `sharedLedger` goes green at once, but both contexts now share one ledger and the other test fails. In a real application that is one desk's data showing up at another.
+
+**Alternative:** removing `proxyBeanMethods = false` also makes `ledger()` return the bean, at the cost of a proxy around the configuration class. The task asks you to keep the flag, and parameter injection is correct in both modes, so make it a habit.
+
+=== 33-5
+[vi]
+Hai quầy đều có bean tên `x`. Đó là một đối tượng hay hai? Singleton của Spring là "một cho mỗi tên **trong một context**", nên địa chỉ đầy đủ của đối tượng là cả cặp `context:bean`.
+
+Token nhập vào đã đúng là cặp đó, vậy dùng nguyên nó làm khoá. Gặp khoá mới thì cấp số `ids.size() + 1`; `putIfAbsent` giữ nguyên số cũ khi khoá đã có.
+[code]
+**Chạy tay** `A:x B:x A:x`: `A:x` chưa có, số 1. `B:x` là khoá khác, số 2. `A:x` đã có, lấy lại 1. Ra `1,2,1`.
+
+Lỗi hay mắc là "rút gọn" khoá còn tên bean: `split(":")[1]`. Ba token cùng thành `x`, in `1,1,1`. Đầu vào `A:a A:b` hay `A:x A:x` không phát hiện được gì, vì chỉ có một context. Muốn lộ lỗi phải có **cùng tên ở hai context**.
+
+Bản đầu trả cứng `"1"`, nên bất cứ dòng nào tạo từ hai đối tượng đều sai.
+
+**Liên hệ đi làm:** nhiều test tích hợp mở nhiều context. Trạng thái nằm trong singleton thì tách theo context, còn trạng thái `static` thì không, và đó là lý do test chạy riêng xanh mà chạy chung đỏ.
+
+[en]
+Two desks both have a bean called `x`. One object or two? A Spring singleton is "one per name **within one context**", so an object's full address is the pair `context:bean`.
+
+The input token already is that pair, so use it unchanged as the key. A new key gets `ids.size() + 1`; `putIfAbsent` keeps the old number for a known key.
+[code]
+**Trace** `A:x B:x A:x`: `A:x` is new, number 1. `B:x` is a different key, number 2. `A:x` exists, so reuse 1. The output is `1,2,1`.
+
+The usual mistake is "simplifying" the key to the bean name with `split(":")[1]`. All three tokens become `x` and print `1,1,1`. Inputs like `A:a A:b` or `A:x A:x` reveal nothing, since only one context is involved. You need **the same name in two contexts**.
+
+The starter returns a hard-coded `"1"`, so any line that creates two or more objects is wrong.
+
+**At work:** integration tests often open several contexts. State inside singletons is separated per context; `static` state is not, which is why tests can pass alone and fail together.

@@ -1,0 +1,126 @@
+=== 34-1
+[vi]
+Lượt một in `A`. Lượt hai gõ `B`, bạn đoán `B` vì `slip` là prototype? Hãy đọc kỹ factory: `var cached = slips.getObject();` chạy **một lần**, lúc Spring dựng `Counter`. Lambda `() -> cached` sau đó luôn trả đúng tờ phiếu ấy. Lượt một nối `A`, lượt hai nối tiếp `B`, in ra `AB`.
+
+- `B`: đúng nếu mỗi lượt xin phiếu mới, tức sau khi sửa. Prototype chỉ cho đối tượng mới **mỗi lần được hỏi**, mà ở đây không ai hỏi lại.
+- `A`: nghĩa là lượt hai không ghi được gì; `StringBuilder` đâu có khoá sau lần đầu.
+- `BA`: `append` luôn thêm vào cuối.
+
+Câu hỏi nối tiếp trong đề: hai luồng cùng in thì sao? Kể cả đã cấp phiếu riêng mỗi lượt thì mỗi luồng ghi một tờ, ổn. Còn với tờ chung, A nối chữ rồi tạm dừng, B nối tiếp và đọc `AB`; A chạy lại cũng có thể đọc `AB`. `StringBuilder` không thread-safe, và chạy tuần tự đúng không chứng minh được gì về đồng thời.
+
+[en]
+The first call prints `A`. The second passes `B`; did you guess `B` because `slip` is a prototype? Read the factory: `var cached = slips.getObject();` runs **once**, while Spring builds `Counter`. The lambda `() -> cached` then always returns that one slip. The first call appends `A`, the second appends `B`, printing `AB`.
+
+- `B` is right if each call asked for a new slip, which is the fixed version. A prototype gives a new object **each time it is asked**, and nobody asks again.
+- `A` would mean the second call wrote nothing; a `StringBuilder` does not lock after first use.
+- `BA`: `append` always adds at the end.
+
+The follow-up in the question: what if two threads print? With a fresh slip per call each writes its own. With the shared one, A appends and pauses, B appends and reads `AB`, and A may also read `AB` when it resumes. `StringBuilder` is not thread-safe, and a correct sequential run proves nothing about concurrency.
+
+=== 34-2
+[vi]
+Đóng cửa thì dọn gì trước? Thứ mở **sau cùng**, vì nó có thể đang dùng thứ mở trước. Và dọn những gì? Chỉ những đối tượng quầy còn giữ: `S` (singleton). `P` (prototype) đã giao cho người dùng, họ tự dọn.
+
+Hai việc tách bạch: lọc lấy `:S` theo thứ tự nhập, rồi đảo danh sách.
+[code]
+**Chạy tay** `A:S B:P C:S`: thêm `A`, bỏ `B`, thêm `C`; đảo lại được `C,A`. Với `B:P`, danh sách rỗng nên trả `NONE`.
+
+Hai lỗi nhìn giống đúng:
+- `sort` theo tên thay cho `reverse` (đây là bản đầu): ra `A,C`. Nếu tên tình cờ được đặt ngược bảng chữ cái, test vẫn xanh, nên hãy thử tên tăng dần.
+- Không lọc scope: ra `C,B,A`, tức quầy đóng cả thứ người khác đang cầm, có thể bị đóng hai lần.
+
+Spring cũng huỷ singleton theo chiều ngược lại của phụ thuộc: bean nào dùng bean khác thì được huỷ trước. Điểm khác là Spring dựa vào **quan hệ phụ thuộc**, không đơn thuần là thứ tự trong một danh sách như mô hình này.
+
+[en]
+At closing time, what do you release first? Whatever opened **last**, because it may still be using what opened earlier. And what do you release? Only what the desk still holds: `S` (singleton). A `P` (prototype) was handed to the caller, who cleans it up.
+
+Two separate steps: keep the `:S` entries in input order, then reverse the list.
+[code]
+**Trace** `A:S B:P C:S`: add `A`, skip `B`, add `C`; reversed gives `C,A`. For `B:P` the list is empty, so return `NONE`.
+
+Two mistakes that look right:
+- Sorting by name instead of reversing (the starter) gives `A,C`. If names happen to be in reverse alphabetical order the test still passes, so try ascending names.
+- Skipping the scope filter gives `C,B,A`: the desk closes something another owner is holding, possibly twice.
+
+Spring also destroys singletons against the direction of dependencies: a bean that uses another is destroyed first. The difference is that Spring follows the **dependency relationships**, not just the order of a list as this model does.
+
+=== 34-3
+[vi]
+`Collector` là prototype và có `@PreDestroy`. Annotation nằm đó thì ai gọi `close()`?
+
+Với prototype, Spring tạo, tiêm, chạy callback khởi tạo rồi **giao cho bạn và không giữ danh sách**. Đóng context cũng không gọi `close()` vì Spring không biết các bản đã phát ra. Vậy bên lấy đối tượng phải dọn.
+
+- **BeanFactory tự dọn**: đúng cho singleton, nên rất dễ suy ra cho mọi scope.
+- **GC gọi `@PreDestroy`**: GC chỉ thu hồi bộ nhớ, nó không biết annotation của Spring. File hay kết nối đang mở có thể nằm đó rất lâu.
+- **Mỗi lần `getBean`**: lần lấy sau tạo đối tượng mới, không đụng tới đối tượng cũ.
+
+Cách thực hành: cho lớp hiện thực `AutoCloseable` rồi dùng trong `try-with-resources`, hoặc tự gọi `close()`. Đây là câu phỏng vấn hay gặp: "`@PreDestroy` có chạy với prototype không?". Trả lời: không tự động.
+
+[en]
+`Collector` is a prototype with `@PreDestroy`. The annotation is there, but who calls `close()`?
+
+For a prototype, Spring creates it, injects it, runs initialisation callbacks, then **hands it over and keeps no list**. Closing the context does not call `close()`, because Spring does not track the copies it gave out. So whoever obtained the object must clean it up.
+
+- **BeanFactory does it** is true for singletons, so it is easy to assume it for every scope.
+- **GC calls `@PreDestroy`**: the garbage collector only reclaims memory; it knows nothing about Spring annotations. An open file or connection may linger for a long time.
+- **Each lookup**: the next lookup creates a new object and leaves the old one alone.
+
+In practice, implement `AutoCloseable` and use try-with-resources, or call `close()` yourself. A common interview question: "does `@PreDestroy` run for prototypes?" Answer: not automatically.
+
+=== 34-4
+[vi]
+**Nhìn vào kết quả trước.** Lượt hai chỉ gửi `B` mà phiếu in `AB`. Chữ `A` là của người trước, tức hai người đang viết chung một tờ giấy.
+
+**Vì sao chung giấy?** `slip` là prototype, mỗi lần **hỏi** Spring mới có tờ mới. Nhưng factory hỏi đúng một lần khi dựng `Counter`, cất vào `cached`, rồi trả tờ đó mãi. Test `distinct` vẫn xanh: khai báo prototype không sai, chỉ cách lấy là sai.
+
+**Sửa gì?** Dời lúc hỏi từ "khi dựng `Counter`" sang "mỗi lần `print`". `ObjectProvider` là cái quầy để hỏi lúc cần; truyền `slips::getObject` làm `Supplier` thì mỗi `slips.get()` trong `print` là một lần hỏi.
+
+**Chạy tay:** lượt một lấy tờ trống, viết `A`. Lượt hai lấy tờ khác, viết `B`, in `B`:
+[code]
+**Hay sửa nhầm:** giữ tờ chung và xoá trắng trước mỗi lượt. `secondSlip` vẫn xanh! Nhưng hai người in cùng lúc thì người này xoá đúng khi người kia đang viết. Lỗi chỉ hiện lúc đông khách.
+
+**Cách khác:** `new StringBuilder()` ngay khi in cũng đúng nếu phiếu không cần Spring tiêm gì.
+
+**Phỏng vấn:** "tiêm prototype vào singleton thì sao?". Ý chính: chỉ được tiêm một lần.
+
+[en]
+**Start from the output.** The second visitor sent only `B`, yet the ticket reads `AB`. The `A` belongs to the previous visitor, so two people are writing on one sheet of paper.
+
+**Why one sheet?** `slip` is a prototype: you get a new one each time you **ask** Spring. But the factory asks exactly once while building `Counter`, stores it in `cached`, and returns it forever. The `distinct` test still passes: the prototype declaration is fine, the way of obtaining it is not.
+
+**The fix** moves the asking from "when `Counter` is built" to "on every `print`". `ObjectProvider` is the window you can ask at later; passing `slips::getObject` as the `Supplier` makes every `slips.get()` inside `print` a fresh request.
+
+**Trace:** the first call gets a blank slip and writes `A`. The second gets another slip, writes `B`, prints `B`:
+[code]
+**The tempting wrong fix** keeps the shared slip and wipes it before each call. `secondSlip` still passes! But when two people print at once, one wipes while the other is writing. It only shows up when the desk is busy.
+
+**Alternative:** `new StringBuilder()` inside the print step is also correct if the slip needs nothing injected.
+
+**Interview:** "what happens when you inject a prototype into a singleton?" The key point: it is injected only once.
+
+=== 34-5
+[vi]
+Đây là bài viết **cái máy phát hiện lỗi**. Lỗi cần bắt: dùng lại phiếu thì phiếu sau dính chữ phiếu trước. Lượt đầu bộ đệm nào cũng trống, nên chỉ kiểm lượt đầu thì không bao giờ thấy gì.
+
+Vì thế phải so **sau từng lượt**: chữ in ra có đúng bằng nhãn của lượt này không. `fresh` tạo `StringBuilder` mới, `reuse` dùng `cache`. Lệch là trả `FAIL` ngay, đi hết mới `PASS`.
+[code]
+**Chạy tay** `reuse A B`: lượt 1, cache thành `A`, khớp. Lượt 2, cache thành `AB`, khác `B`, trả `FAIL`. Cùng nhãn với `fresh` thì ra `A`, `B`, đều khớp.
+
+Hai cách viết làm máy dò bị mù:
+- Chỉ so khi `i == 1`: `reuse A B` được `PASS` oan.
+- So bằng `contains` thay vì `equals`: `AB` vẫn chứa `B`, lỗi lọt. Kiểm "có chứa" quá lỏng cho việc dò rò rỉ.
+
+Bản đầu viết `if (false)` nên luôn `PASS`. Đó là hình ảnh của một test không có khả năng đỏ. **Đi làm:** viết test xong, hãy cố tình làm hỏng code một lần để chắc test đỏ thật.
+
+[en]
+Here you write the **leak detector**. The bug to catch: a reused slip carries the previous text into the next one. The first call always starts empty, so checking only that call can never see anything.
+
+So compare **after every call**: does the printed text equal this call's label exactly? `fresh` creates a new `StringBuilder`, `reuse` uses `cache`. Return `FAIL` on the first mismatch, and `PASS` only after all of them.
+[code]
+**Trace** `reuse A B`: call 1, the cache becomes `A`, which matches. Call 2, it becomes `AB`, which is not `B`, so `FAIL`. The same labels with `fresh` give `A` and `B`, both matching.
+
+Two ways to blind the detector:
+- Comparing only when `i == 1`: `reuse A B` wrongly gets `PASS`.
+- Using `contains` instead of `equals`: `AB` still contains `B`, so the leak slips through. "Contains" is too loose for leak checks.
+
+The starter says `if (false)` and always answers `PASS`. That is a test that cannot go red. **At work:** after writing a test, break the code on purpose once to make sure the test really fails.

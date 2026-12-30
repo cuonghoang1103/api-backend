@@ -1,0 +1,128 @@
+=== 43-1
+[vi]
+JSON gửi lên chỉ có `{"label":"Mic"}`, thiếu `copies`. Bạn quen rằng trường `int` không gán thì bằng 0, nên đoán 200 với `copies: 0`? Đó là luật của **field trong class**, không phải của việc đọc JSON vào record.
+
+`copies` là `int` nguyên thuỷ, không chứa được `null`. Jackson 3, bản mặc định của Boot 4, từ chối giá trị thiếu cho kiểu nguyên thuỷ, nên đọc thân thất bại và Spring trả **400** trước khi gọi `print`.
+
+- **200**: đúng với một số cấu hình Jackson cũ, không đúng ở đây; dự án đo được 400.
+- **415**: lỗi về `Content-Type`; request vẫn là `application/json`.
+- **406**: về `Accept`, tức định dạng client muốn nhận.
+
+Muốn phân biệt "không gửi" với "gửi 0", khai `Integer` rồi thêm `@NotNull`.
+
+[en]
+The JSON is only `{"label":"Mic"}`, with no `copies`. You know an unassigned `int` is 0, so you guess 200 with `copies: 0`? That rule is for **fields in a class**, not for reading JSON into a record.
+
+`copies` is a primitive `int` and cannot hold `null`. Jackson 3, the Boot 4 default, rejects a missing value for a primitive, so reading the body fails and Spring answers **400** before `print` is called.
+
+- **200** was true with some older Jackson settings, not here; the project measures 400.
+- **415** concerns `Content-Type`; the request is still `application/json`.
+- **406** concerns `Accept`, the format the client wants back.
+
+To tell "not sent" from "sent 0", declare `Integer` and add `@NotNull`.
+
+=== 43-2
+[vi]
+`08:00+07:00` là giờ trên đồng hồ Việt Nam. Cùng khoảnh khắc đó, đồng hồ UTC chỉ `01:00`. Phần `+07:00` không phải trang trí: bỏ nó đi là đổi sang một thời điểm khác.
+
+`OffsetDateTime.parse` giữ cả giờ lẫn độ lệch, `toInstant()` quy về một điểm duy nhất trên trục thời gian, và `toString()` của `Instant` in theo UTC với chữ `Z`.
+[code]
+**Chạy tay** `2030-01-01T00:30:00+07:00`: trừ 7 giờ, lùi qua nửa đêm, thành `2029-12-31T17:30:00Z`. Ngày, tháng, cả năm đều đổi.
+
+Lỗi hay mắc là `toLocalDateTime().toInstant(ZoneOffset.UTC)`: lấy phần giờ địa phương rồi dán nhãn UTC lên. `08:00+07:00` thành `08:00Z`, lệch bảy tiếng. Đầu vào đã là `Z` thì lỗi này vô hình, nên test chỉ dùng `Z` là test không kiểm gì. Với `-04:00`, sai lệch đi theo hướng ngược lại.
+
+Bản đầu trả nguyên chuỗi.
+
+**Đi làm:** lưu và so sánh thời điểm bằng `Instant` (hoặc cột `timestamptz`), chỉ đổi về múi giờ người dùng khi hiển thị. Nếu cần biết người gửi ở múi nào thì lưu thêm, vì `Instant` không nhớ.
+
+[en]
+`08:00+07:00` is what a clock in Vietnam shows. At that same moment a UTC clock shows `01:00`. The `+07:00` is not decoration: drop it and you name a different moment.
+
+`OffsetDateTime.parse` keeps both time and offset, `toInstant()` reduces them to a single point on the timeline, and `Instant.toString()` prints UTC with `Z`.
+[code]
+**Trace** `2030-01-01T00:30:00+07:00`: subtracting 7 hours goes back past midnight to `2029-12-31T17:30:00Z`. Day, month and even year change.
+
+The common mistake is `toLocalDateTime().toInstant(ZoneOffset.UTC)`: taking the local wall time and labelling it UTC. `08:00+07:00` becomes `08:00Z`, seven hours off. With input already in `Z` the bug is invisible, so a test using only `Z` tests nothing. With `-04:00` the error goes the other way.
+
+The starter returns the line unchanged.
+
+**At work,** store and compare moments as `Instant` (or a `timestamptz` column) and convert to the user's zone only for display. If you need to know the sender's zone, store it too, since `Instant` forgets it.
+
+=== 43-3
+[vi]
+Hai test `json` và `missing` cùng trả 400, dù một cái gửi đủ dữ liệu. Request đủ mà vẫn 400 thì server đang **đọc nhầm chỗ**. Không có `@RequestBody`, Spring hiểu `Request input` là đối tượng ghép từ **query hoặc form parameter**. Trong đó chẳng có `copies`, còn thân JSON không ai đọc.
+
+Thêm `@RequestBody` vào tham số: Spring chọn message converter theo `Content-Type` và dựng `Request` từ thân.
+[code]
+**Chạy tay:** `{"label":"Mic","copies":2}` đọc thành record, trả lại đúng JSON đó, 200. Thiếu `copies`: đọc thất bại, 400. `text/plain`: không khớp `consumes`, 415. Ba dòng in ra đúng như vậy.
+
+**Sửa nhầm:**
+- Bỏ `consumes`: không chữa được gì, thân vẫn không được đọc, và `text/plain` mất hàng rào.
+- Đổi `int` thành `Integer` cho hết 400: `json` vẫn đọc nhầm nguồn, còn `missing` thành 200.
+
+**Phỏng vấn:** `@RequestParam` lấy từ URL hoặc form, `@PathVariable` từ đường dẫn, `@RequestBody` từ thân. Quên cái cuối là lỗi người mới gặp nhiều nhất, vì biên dịch vẫn qua.
+
+[en]
+`json` and `missing` both return 400, although one sends everything. A complete request that still gets 400 means the server is **reading the wrong place**. Without `@RequestBody`, Spring treats `Request input` as an object assembled from **query or form parameters**. There is no `copies` there, and nobody reads the JSON body.
+
+Add `@RequestBody` to the parameter: Spring picks a message converter by `Content-Type` and builds `Request` from the body.
+[code]
+**Trace:** `{"label":"Mic","copies":2}` becomes the record and is returned as the same JSON, 200. Without `copies`, reading fails, 400. `text/plain` does not satisfy `consumes`, 415. The three printed lines say exactly that.
+
+**Wrong fixes:**
+- Removing `consumes` cures nothing: the body is still not read, and `text/plain` loses its guard.
+- Changing `int` to `Integer` to stop the 400: `json` still reads the wrong source, and `missing` becomes 200.
+
+**Interview:** `@RequestParam` comes from the URL or form, `@PathVariable` from the path, `@RequestBody` from the body. Forgetting the last is a classic beginner bug, because it compiles fine.
+
+=== 43-4
+[vi]
+Cần mỗi phòng **một dòng**, trong đó là danh sách nhãn. "Một dòng mỗi phòng" là `GROUP BY room`; "gom nhiều giá trị thành một" là hàm tổng hợp `json_agg`.
+
+Thứ tự bên trong mảng không tự có. `ORDER BY room` ở cuối chỉ sắp các **dòng**. Muốn sắp các **phần tử**, viết `ORDER BY` ngay trong ngoặc: `json_agg(label ORDER BY id)`. `::text` đổi kết quả thành chuỗi.
+[code]
+**Chạy tay** dữ liệu mẫu: phòng A có `(1, Mic)` và `(2, Lens)`, ra `["Mic", "Lens"]`. Phòng B có `(3, Tripod)` và `(4, Mic)`, ra `["Tripod", "Mic"]`.
+
+Phòng A là chỗ bắt lỗi: sắp theo `label` cho `Lens` đứng trước `Mic`, ngược với yêu cầu theo `id`. Một lỗi khác là `json_agg(DISTINCT label)`: thêm một `Mic` thứ hai vào phòng A thì nó biến mất, trong khi đề yêu cầu giữ nhãn trùng.
+
+Không có `ORDER BY` trong ngoặc, truy vấn có thể đúng hôm nay rồi đổi thứ tự khi bảng lớn lên. Cách khác là lấy từng dòng và gom trong Java: linh hoạt hơn về hình dạng, đổi lại phải tải hết và tự nhóm.
+
+[en]
+You need **one row** per room, holding a list of labels. "One row per room" is `GROUP BY room`; "squeeze many values into one" is the aggregate `json_agg`.
+
+Order inside the array is not automatic. The final `ORDER BY room` only sorts **rows**. To sort the **elements**, write `ORDER BY` inside the parentheses: `json_agg(label ORDER BY id)`. `::text` turns the result into a string.
+[code]
+**Trace** the sample: room A holds `(1, Mic)` and `(2, Lens)`, giving `["Mic", "Lens"]`. Room B holds `(3, Tripod)` and `(4, Mic)`, giving `["Tripod", "Mic"]`.
+
+Room A catches the mistake: sorting by `label` puts `Lens` before `Mic`, against the required `id` order. Another is `json_agg(DISTINCT label)`: add a second `Mic` to room A and it disappears, although duplicates must be kept.
+
+Without the inner `ORDER BY` the query may be right today and reorder itself as the table grows. The alternative is fetching rows and grouping in Java: more flexible shapes, at the price of loading everything.
+
+=== 43-5
+[vi]
+Hai header hay bị lẫn. `Content-Type` nói **tôi gửi cho bạn cái gì**. `Accept` nói **tôi muốn nhận lại cái gì**. Gửi sai loại là 415; đòi loại server không làm ra là 406.
+
+Server không đọc được đầu vào thì chuyện trả ra chưa đáng bàn, nên kiểm 415 trước. Sau đó `Accept` là `json` hoặc `*` thì 200.
+[code]
+**Chạy tay** `text text`: đầu vào không phải json, trả `415`, không xét tiếp. `json *`: đầu vào đúng, client nhận gì cũng được, `200`. `json text`: `406`.
+
+Ba chỗ dễ sai, mỗi chỗ có một dòng lộ ra:
+- Quên `*`: `json *` thành `406`. Trên thực tế `curl` mặc định gửi `Accept: */*`, lỗi này sẽ chặn gần như mọi lần thử.
+- Kiểm `Accept` trước: `text text` thành `406`.
+- Trả `406` cho đầu vào sai (bản đầu): client đi sửa header `Accept` trong khi lỗi ở thân gửi lên.
+
+Trong Spring, `consumes` sinh ra 415 và `produces` sinh ra 406. Đời thật phức tạp hơn mô hình này: có `application/*` và trọng số `q=`.
+
+[en]
+Two headers are often confused. `Content-Type` says **what I am sending you**. `Accept` says **what I want back**. Sending the wrong kind is 415; asking for something the server cannot produce is 406.
+
+If the server cannot read the input, the output is not yet worth discussing, so check 415 first. After that, `Accept` of `json` or `*` gives 200.
+[code]
+**Trace** `text text`: input is not json, so `415` with no further checks. `json *`: valid input and the client takes anything, `200`. `json text`: `406`.
+
+Three slips, each with a line that exposes it:
+- Forgetting `*`: `json *` becomes `406`. In real life `curl` sends `Accept: */*` by default, so this would block almost every attempt.
+- Checking `Accept` first: `text text` becomes `406`.
+- Returning `406` for bad input (the starter): the client fiddles with `Accept` while the problem is the body.
+
+In Spring, `consumes` produces the 415 and `produces` the 406. Reality is richer than this model, with `application/*` and `q=` weights.

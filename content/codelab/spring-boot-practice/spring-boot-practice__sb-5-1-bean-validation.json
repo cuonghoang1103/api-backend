@@ -1,0 +1,712 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-5-1-bean-validation",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-5-1-bean-validation"
+  },
+  "exercises": [
+    {
+      "title": "Packed label",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "Jakarta Bean Validation",
+        "Read code",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Làm quen",
+        "Đọc mã"
+      ],
+      "problemHtml": "<p>A parcel arrives with a blank label. The system accepts it even though staff cannot identify the contents.</p><p>Cascading validation lets Spring check objects inside a form. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>What does the starter return for POST /packs?</li></ul><pre>record Item(@NotBlank String code) {}\nrecord Pack(Item item) {}\n\n@RestController\nclass Desk {\n    @PostMapping(\"/packs\")\n    String pack(@Valid @RequestBody Pack pack) { return \"ok\"; }\n}</pre><h4>Comparison case</h4><pre>nested · @Valid Item\n400</pre><p>With cascading enabled, whitespace violates @NotBlank and the desk returns 400.</p>",
+      "problemHtmlVi": "<p>Quầy nhận một kiện có nhãn trống. Hệ thống báo nhận thành công dù nhân viên không biết bên trong là gì.</p><p>Kiểm lồng cho phép Spring xét cả đối tượng nằm bên trong form. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Bản đầu trả mã nào cho POST /packs?</li></ul><pre>record Item(@NotBlank String code) {}\nrecord Pack(Item item) {}\n\n@RestController\nclass Desk {\n    @PostMapping(\"/packs\")\n    String pack(@Valid @RequestBody Pack pack) { return \"ok\"; }\n}</pre><h4>Trường hợp đối chiếu</h4><pre>nested · @Valid Item\n400</pre><p>Khi bật kiểm lồng, nhãn toàn dấu cách vi phạm @NotBlank nên quầy trả 400.</p>",
+      "inputSpec": "A package contains an item whose code is whitespace.|||Một gói chứa item có code chỉ gồm dấu cách.",
+      "outputSpec": "What does the starter return for POST /packs?|||Bản đầu trả mã nào cho POST /packs?",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "nested · @Valid Item",
+          "output": "400",
+          "explanation": "With cascading enabled, whitespace violates @NotBlank and the desk returns 400.|||Khi bật kiểm lồng, nhãn toàn dấu cách vi phạm @NotBlank nên quầy trả 400."
+        }
+      ],
+      "hintsJson": [
+        "Does checking the parcel also check its contents?|||Kiểm kiện có tự kiểm món bên trong không?",
+        "Locate @Valid.|||Tìm vị trí của @Valid.",
+        "Follow Pack to Item and then code.|||Theo đường Pack đến Item rồi đến code."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "record Item(@NotBlank String code) {}\nrecord Pack(Item item) {}\n\n@RestController\nclass Desk {\n    @PostMapping(\"/packs\")\n    String pack(@Valid @RequestBody Pack pack) { return \"ok\"; }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "record Item(@NotBlank String code) {}\nrecord Pack(Item item) {}\n\n@RestController\nclass Desk {\n    @PostMapping(\"/packs\")\n    String pack(@Valid @RequestBody Pack pack) { return \"ok\"; }\n}\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "200|||200\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The controller has <code>@Valid</code>, <code>Item.code</code> has <code>@NotBlank</code>, so why does a code made of spaces get through? Because <code>@Valid</code> on the parameter only checks constraints **declared on <code>Pack</code>**. <code>item</code> is a nested object, and <code>record Pack(Item item)</code> never tells the validator to step inside. The starter returns <strong>200</strong>.</p><ul><li><strong>400</strong> would be right with <code>@Valid Item item</code>. Reading <code>Item</code> on its own makes this guess very natural.</li><li><strong>404</strong>: <code>/packs</code> has a handler; the data has nothing to do with it.</li><li><strong>415</strong>: the request is sent as <code>application/json</code>.</li></ul><p>The rule: nested validation must be <strong>switched on at each level</strong>. Annotations on the inner object are not enough.</p>",
+      "solutionExplanationHtmlVi": "<p>Controller đã có <code>@Valid</code>, <code>Item.code</code> đã có <code>@NotBlank</code>, vậy sao mã toàn dấu cách vẫn lọt? Vì <code>@Valid</code> ở tham số chỉ kiểm các ràng buộc **khai trên <code>Pack</code>**. <code>item</code> là đối tượng lồng bên trong, và <code>record Pack(Item item)</code> không bảo validator đi vào đó. Bản đầu trả <strong>200</strong>.</p><ul><li><strong>400</strong>: đúng nếu viết <code>@Valid Item item</code>. Nhìn riêng <code>Item</code> thì rất dễ đoán đáp án này.</li><li><strong>404</strong>: đường <code>/packs</code> có hàm xử lý, không liên quan dữ liệu.</li><li><strong>415</strong>: request gửi đúng <code>application/json</code>.</li></ul><p>Quy tắc: kiểm lồng phải được <strong>bật ở từng tầng</strong>. Đối tượng bên trong có annotation hay không là chưa đủ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "What does the starter return for POST /packs?|||Bản đầu trả mã nào cho POST /packs?",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "200|||200"
+              },
+              {
+                "ma": "b",
+                "noiDung": "400|||400"
+              },
+              {
+                "ma": "c",
+                "noiDung": "404|||404"
+              },
+              {
+                "ma": "d",
+                "noiDung": "415|||415"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The controller has <code>@Valid</code>, <code>Item.code</code> has <code>@NotBlank</code>, so why does a code made of spaces get through? Because <code>@Valid</code> on the parameter only checks constraints **declared on <code>Pack</code>**. <code>item</code> is a nested object, and <code>record Pack(Item item)</code> never tells the validator to step inside. The starter returns <strong>200</strong>.</p><ul><li><strong>400</strong> would be right with <code>@Valid Item item</code>. Reading <code>Item</code> on its own makes this guess very natural.</li><li><strong>404</strong>: <code>/packs</code> has a handler; the data has nothing to do with it.</li><li><strong>415</strong>: the request is sent as <code>application/json</code>.</li></ul><p>The rule: nested validation must be <strong>switched on at each level</strong>. Annotations on the inner object are not enough.</p>|||<p>Controller đã có <code>@Valid</code>, <code>Item.code</code> đã có <code>@NotBlank</code>, vậy sao mã toàn dấu cách vẫn lọt? Vì <code>@Valid</code> ở tham số chỉ kiểm các ràng buộc **khai trên <code>Pack</code>**. <code>item</code> là đối tượng lồng bên trong, và <code>record Pack(Item item)</code> không bảo validator đi vào đó. Bản đầu trả <strong>200</strong>.</p><ul><li><strong>400</strong>: đúng nếu viết <code>@Valid Item item</code>. Nhìn riêng <code>Item</code> thì rất dễ đoán đáp án này.</li><li><strong>404</strong>: đường <code>/packs</code> có hàm xử lý, không liên quan dữ liệu.</li><li><strong>415</strong>: request gửi đúng <code>application/json</code>.</li></ul><p>Quy tắc: kiểm lồng phải được <strong>bật ở từng tầng</strong>. Đối tượng bên trong có annotation hay không là chưa đủ.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading Item in isolation suggests 400.|||Đọc riêng Item dễ dự đoán 400."
+        },
+        {
+          "loi": "Does checking the parcel also check its contents? Locate @Valid.|||Kiểm kiện có tự kiểm món bên trong không? Tìm vị trí của @Valid."
+        }
+      ]
+    },
+    {
+      "title": "Box sticker",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "Jakarta Bean Validation",
+        "Dirty input",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Làm quen",
+        "Dữ liệu bẩn"
+      ],
+      "problemHtml": "<p>A scanner produces a seemingly empty code. Staff must distinguish a missing value from an invisible character.</p><p>UTF-16 encodes a Unicode code point in one or two units. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read a code, using - for null.</li><li>Return MISSING for null, BLANK for Java whitespace or U+200B only, LONG beyond eight UTF-16 units, otherwise OK.</li><li>Apply rules in that order.</li></ul><p>This models @NotBlank and @Size with a local policy. Bean Validation does not remove U+200B.</p><h4>Try this input</h4><pre>​</pre><pre>BLANK</pre><p>The first line contains only U+200B. Removing it for the blank check leaves nothing, giving BLANK.</p>",
+      "problemHtmlVi": "<p>Máy quét ghi một mã nhìn như dòng rỗng. Nhân viên cần biết mã thực sự thiếu hay có ký tự ẩn.</p><p>UTF-16 dùng một hoặc hai đơn vị để biểu diễn một điểm mã Unicode. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Một dòng là mã, dấu - biểu thị null.</li><li>Trả MISSING cho null, BLANK nếu chỉ có khoảng trắng Java hoặc U+200B, LONG nếu quá 8 đơn vị UTF-16, còn lại OK.</li><li>Kiểm theo thứ tự đó.</li></ul><p>Mô phỏng @NotBlank và @Size kèm luật riêng. Bean Validation không tự bỏ U+200B.</p><h4>Thử với dữ liệu này</h4><pre>​</pre><pre>BLANK</pre><p>Dòng đầu chỉ có U+200B. Khi bỏ ký tự ấy để kiểm, chuỗi rỗng nên kết quả là BLANK.</p>",
+      "inputSpec": "Read a code, using - for null.|||Một dòng là mã, dấu - biểu thị null.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "​",
+          "output": "BLANK\n",
+          "explanation": "The first line contains only U+200B. Removing it for the blank check leaves nothing, giving BLANK.|||Dòng đầu chỉ có U+200B. Khi bỏ ký tự ấy để kiểm, chuỗi rỗng nên kết quả là BLANK."
+        },
+        {
+          "input": "AB12",
+          "output": "OK\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Does Java count U+200B as whitespace?|||Java coi U+200B là khoảng trắng không?",
+        "Separate blankness from length.|||Tách quy tắc rỗng khỏi quy tắc độ dài.",
+        "Remove the invisible character only for isBlank.|||Chỉ bỏ ký tự ẩn trong phép thử isBlank."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        if (line.equals(\"-\")) return \"MISSING\";\n        if (line.replace(\"\\u200B\", \"\").isBlank()) return \"BLANK\";\n        return false ? \"LONG\" : \"OK\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "​\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "BLANK\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "AB12\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "OK\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-51-2 — Box sticker\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-51-2\",\n \"title\": \"Box sticker\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"​\\n\",\n   \"expected\": \"BLANK\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"AB12\\n\",\n   \"expected\": \"OK\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiLVxuICAgICAgICAgXG4iLCJleHBlY3RlZCI6Ik1JU1NJTkdcbkJMQU5LXG4ifQ==\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0Ijoi8J+YgPCfmIDwn5iA8J+YgPCfmIBcbiIsImV4cGVjdGVkIjoiTE9OR1xuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        if (line.equals(\"-\")) return \"MISSING\";\n        if (line.replace(\"\\u200B\", \"\").isBlank()) return \"BLANK\";\n        return line.length() > 8 ? \"LONG\" : \"OK\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "​\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "BLANK\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "AB12\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "OK\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-51-2 — Box sticker\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-51-2\",\n \"title\": \"Box sticker\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"​\\n\",\n   \"expected\": \"BLANK\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"AB12\\n\",\n   \"expected\": \"OK\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiLVxuICAgICAgICAgXG4iLCJleHBlY3RlZCI6Ik1JU1NJTkdcbkJMQU5LXG4ifQ==\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0Ijoi8J+YgPCfmIDwn5iA8J+YgPCfmIBcbiIsImV4cGVjdGVkIjoiTE9OR1xuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The first case looks like an empty line but holds one character: U+200B, a zero-width space that often sneaks in when pasting from web pages. <code>isBlank()</code> does <strong>not</strong> treat it as whitespace. To count it as blank, strip it from the copy you check.</p><p>Rule order matters too: <code>null</code> (the <code>-</code>), then blank, then too long.</p><pre>if (line.equals(\"-\")) return \"MISSING\";\nif (line.replace(\"\\u200B\", \"\").isBlank()) return \"BLANK\";\nreturn line.length() &gt; 8 ? \"LONG\" : \"OK\";</pre><p><strong>Trace</strong> the U+200B line: not <code>-</code>; removing the character leaves nothing, <code>BLANK</code>. Nine spaces are also <code>BLANK</code>, not <code>LONG</code>, because blank is tested first. Five <code>😀</code> give <code>length() == 10</code>, so <code>LONG</code>: <code>length()</code> counts UTF-16 units and each emoji takes two.</p><p>The common mistake is calling only <code>line.isBlank()</code>: the invisible code gets <code>OK</code> and a blank sticker is printed. The reverse is wrong too: measuring the length <strong>after stripping</strong> lets through a long code stuffed with hidden characters. The starter never returns <code>LONG</code>.</p><p>Bean Validation's <code>@NotBlank</code> and <code>@Size</code> do not remove U+200B either, so this rule must be yours. If the limit means \"8 characters a person sees\", count code points and state that choice.</p>",
+      "solutionExplanationHtmlVi": "<p>Ca đầu trông như dòng rỗng nhưng có một ký tự: U+200B, khoảng trắng độ rộng bằng 0, hay lẫn vào khi dán từ trang web. <code>isBlank()</code> <strong>không</strong> coi nó là khoảng trắng. Muốn tính là rỗng thì tự xoá nó khỏi bản dùng để kiểm.</p><p>Thứ tự luật cũng quan trọng: <code>null</code> (dấu <code>-</code>), rồi rỗng, rồi quá dài.</p><pre>if (line.equals(\"-\")) return \"MISSING\";\nif (line.replace(\"\\u200B\", \"\").isBlank()) return \"BLANK\";\nreturn line.length() &gt; 8 ? \"LONG\" : \"OK\";</pre><p><strong>Chạy tay</strong> dòng U+200B: không phải <code>-</code>; xoá ký tự ấy còn chuỗi rỗng, <code>BLANK</code>. Chín dấu cách cũng <code>BLANK</code> chứ không <code>LONG</code>, vì luật rỗng xét trước. Năm mặt cười <code>😀</code> cho <code>length() == 10</code>, ra <code>LONG</code>: <code>length()</code> đếm đơn vị UTF-16, mỗi emoji chiếm hai.</p><p>Lỗi hay mắc là chỉ gọi <code>line.isBlank()</code>: mã vô hình được <code>OK</code> và in ra một tem trống. Chiều ngược lại cũng sai: đo độ dài trên chuỗi <strong>đã xoá</strong> sẽ cho qua một mã dài đầy ký tự ẩn. Bản đầu không bao giờ trả <code>LONG</code>.</p><p><code>@NotBlank</code> và <code>@Size</code> của Bean Validation cũng không tự bỏ U+200B, nên nếu cần luật này bạn phải tự viết. Nếu giới hạn là \"8 ký tự người nhìn thấy\", hãy đếm bằng code point, và ghi rõ lựa chọn đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "​\n",
+            "mongDoi": "BLANK\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "AB12\n",
+            "mongDoi": "OK\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "-\n         \n",
+            "mongDoi": "MISSING\nBLANK\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "😀😀😀😀😀\n",
+            "mongDoi": "LONG\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Plain isBlank gives OK for U+200B.|||Dùng isBlank đơn thuần trả OK cho U+200B."
+        },
+        {
+          "loi": "Does Java count U+200B as whitespace? Separate blankness from length.|||Java coi U+200B là khoảng trắng không? Tách quy tắc rỗng khỏi quy tắc độ dài."
+        }
+      ]
+    },
+    {
+      "title": "Inside the parcel",
+      "language": "java",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 30,
+      "points": 15,
+      "concepts": [
+        "Jakarta Bean Validation",
+        "Debug",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Vững",
+        "Sửa lỗi"
+      ],
+      "problemHtml": "<p>A parcel with a blank barcode enters stock. The team wants to reject it before recording it.</p><p>@Valid marks a value for constraint checking. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Enable cascading on item.</li><li>Keep A valid.</li><li>Assume the item is present.</li></ul><h4>Predict before running</h4><p>What status do you expect for a blank label?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> nested sends a space and good sends A.</li><li><code>src/main/java/lab/Desk.java</code> Desk receives Pack, whose Item holds the code.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.nested · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Inside the parcel · Initially nested fail → After the fix, 2/2 pass with no skips.</p><h4>Starter</h4><pre>200 ok\n200 ok</pre><h4>After the fix</h4><pre>200 ok\n400</pre><p>Spring reaches code through item. A space fails while A returns 200.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Inside the parcel</p>",
+      "problemHtmlVi": "<p>Kiện hàng có mã vạch trắng vẫn được nhập kho. Nhóm cần chặn lỗi trước khi ghi sổ.</p><p>@Valid đánh dấu nơi cần kiểm dữ liệu theo các ràng buộc đã khai báo. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Bật kiểm lồng ở item.</li><li>Giữ mã A hợp lệ.</li><li>Chỉ xét item có mặt.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Bạn dự đoán nhãn trắng nhận mã nào?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> nested gửi một dấu cách, good gửi A.</li><li><code>src/main/java/lab/Desk.java</code> Desk nhận Pack, bên trong Pack có Item chứa mã.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.nested · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Kiểm bên trong kiện · Ban đầu trượt nested → Sau khi sửa, 2/2 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>200 ok\n200 ok</pre><h4>Sau khi sửa</h4><pre>200 ok\n400</pre><p>Spring kiểm được code sau khi đi qua item. Dấu cách bị từ chối, còn A trả 200.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Kiểm bên trong kiện</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially nested fail. After the fix, 2/2 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt nested. Sau khi sửa, 2/2 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "200 ok\n400",
+          "explanation": "Spring reaches code through item. A space fails while A returns 200.|||Spring kiểm được code sau khi đi qua item. Dấu cách bị từ chối, còn A trả 200."
+        }
+      ],
+      "hintsJson": [
+        "What status do you expect for a blank label?|||Bạn dự đoán nhãn trắng nhận mã nào?",
+        "nested sends a space and good sends A.|||nested gửi một dấu cách, good gửi A.",
+        "Desk receives Pack, whose Item holds the code.|||Desk nhận Pack, bên trong Pack có Item chứa mã."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nrecord Item(@NotBlank String code) {}\nrecord Pack(Item item) {}\n\n@RestController\nclass Desk {\n    @PostMapping(\"/packs\")\n    String pack(@Valid @RequestBody Pack pack) { return \"ok\"; }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    @Test void nested() throws Exception {\n        log(mvc(new Desk()).perform(post(\"/packs\").contentType(\"application/json\")\n                .content(\"{\\\"item\\\":{\\\"code\\\":\\\" \\\"}}\"))).andExpect(status().isBadRequest());\n    }\n\n    @Test void good() throws Exception {\n        log(mvc(new Desk()).perform(post(\"/packs\").contentType(\"application/json\")\n                .content(\"{\\\"item\\\":{\\\"code\\\":\\\"A\\\"}}\"))).andExpect(status().isOk());\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nrecord Item(@NotBlank String code) {}\nrecord Pack(@Valid Item item) {}\n\n@RestController\nclass Desk {\n    @PostMapping(\"/packs\")\n    String pack(@Valid @RequestBody Pack pack) { return \"ok\"; }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    @Test void nested() throws Exception {\n        log(mvc(new Desk()).perform(post(\"/packs\").contentType(\"application/json\")\n                .content(\"{\\\"item\\\":{\\\"code\\\":\\\" \\\"}}\"))).andExpect(status().isBadRequest());\n    }\n\n    @Test void good() throws Exception {\n        log(mvc(new Desk()).perform(post(\"/packs\").contentType(\"application/json\")\n                .content(\"{\\\"item\\\":{\\\"code\\\":\\\"A\\\"}}\"))).andExpect(status().isOk());\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>nested</code> sends <code>{\"item\":{\"code\":\" \"}}</code> and gets <code>200 ok</code>. The objects are built smoothly and nobody complains about the blank code. The controller already has <code>@Valid</code>, so the chain breaks between <code>Pack</code> and <code>Item</code>.</p><p>Mark the component: <code>record Pack(@Valid Item item)</code>. It tells the validator \"after checking me, continue into <code>item</code>\".</p><pre>200 ok\n400</pre><p><strong>Trace:</strong> send a single space as the code. The validator enters <code>Pack</code>, follows <code>@Valid</code> into <code>Item</code>, meets <code>@NotBlank</code>, records a violation; Spring throws <code>MethodArgumentNotValidException</code> and answers 400 before entering <code>pack</code>. With <code>\"A\"</code> there is no violation, 200.</p><p><strong>Wrong fix:</strong> <code>@NotNull</code> on <code>item</code>. It only asks \"is there an object?\", so a blank code still passes. Conversely <code>@Valid</code> alone does not catch a <strong>missing</strong> <code>item</code>: there is nothing to step into. The task assumes <code>item</code> is present; in real life you often need <code>@NotNull @Valid</code> together.</p><p><strong>At work</strong> lists work the same way, <code>List&lt;@Valid Item&gt;</code>. Every API taking nested data deserves a test with the bad element <strong>inside</strong>.</p>",
+      "solutionExplanationHtmlVi": "<p>Test <code>nested</code> gửi <code>{\"item\":{\"code\":\" \"}}</code> và nhận <code>200 ok</code>. Đối tượng được tạo trơn tru, không ai phàn nàn mã trống. Controller đã có <code>@Valid</code>, nên chỗ đứt nằm giữa <code>Pack</code> và <code>Item</code>.</p><p>Đánh dấu thành phần: <code>record Pack(@Valid Item item)</code>. Annotation này nói với validator: \"kiểm xong tôi thì đi tiếp vào <code>item</code>\".</p><pre>200 ok\n400</pre><p><strong>Chạy tay:</strong> gửi code là một dấu cách. Validator vào <code>Pack</code>, theo <code>@Valid</code> sang <code>Item</code>, gặp <code>@NotBlank</code>, vi phạm; Spring ném <code>MethodArgumentNotValidException</code> và trả 400 trước khi vào <code>pack</code>. Với <code>\"A\"</code>, không vi phạm, 200.</p><p><strong>Sửa nhầm:</strong> đặt <code>@NotNull</code> lên <code>item</code>. Nó chỉ hỏi \"có đối tượng không\", code trống vẫn qua. Ngược lại, <code>@Valid</code> một mình không bắt được trường hợp <strong>vắng hẳn</strong> <code>item</code>: validator không có gì để đi vào. Đề giả sử <code>item</code> luôn có; ngoài thực tế thường cần cả <code>@NotNull @Valid</code>.</p><p><strong>Đi làm:</strong> danh sách cũng vậy, <code>List&lt;@Valid Item&gt;</code>. Mỗi API nhận dữ liệu lồng nên có một test gửi đúng phần tử sai nằm <strong>bên trong</strong>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "@NotNull on item still accepts a blank code.|||Đặt @NotNull trên item vẫn nhận code toàn dấu cách."
+        },
+        {
+          "loi": "What status do you expect for a blank label? nested sends a space and good sends A.|||Bạn dự đoán nhãn trắng nhận mã nào? nested gửi một dấu cách, good gửi A."
+        }
+      ]
+    },
+    {
+      "title": "Legacy import",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 25,
+      "concepts": [
+        "Jakarta Bean Validation",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>The desk imports an old ledger. Some tickets omit duration and others exceed the limit.</p><p>SQL NULL represents a missing or unknown value. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Open lesson</a></p><h4>Your task · query.sql</h4><ul><li>List IDs with missing days or days outside 1–14 in ascending order.</li></ul><pre>CREATE TABLE incoming(id int, days int); INSERT INTO incoming VALUES (1,1),(2,15),(3,NULL),(4,0);</pre><h4>Sample result</h4><pre>id\n--\n2 \n3 \n4</pre><p>Ticket 2 has 15 days, 3 has none and 4 has zero. All three need correction.</p>",
+      "problemHtmlVi": "<p>Quầy nhập lại sổ cũ. Một số phiếu thiếu số ngày và một số vượt hạn.</p><p>NULL trong SQL biểu thị giá trị chưa biết hoặc bị thiếu. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Xem bài học</a></p><h4>Việc của bạn · query.sql</h4><ul><li>Liệt kê id của phiếu thiếu days hoặc ngoài 1–14, tăng dần id.</li></ul><pre>CREATE TABLE incoming(id int, days int); INSERT INTO incoming VALUES (1,1),(2,15),(3,NULL),(4,0);</pre><h4>Kết quả trên dữ liệu mẫu</h4><pre>id\n--\n2 \n3 \n4</pre><p>Phiếu 2 có 15 ngày, phiếu 3 thiếu ngày và phiếu 4 có 0 ngày. Cả ba cần sửa.</p>",
+      "inputSpec": "Tables and rows in setup.sql.|||Bảng và dữ liệu trong setup.sql.",
+      "outputSpec": "List IDs with missing days or days outside 1–14 in ascending order.|||Liệt kê id của phiếu thiếu days hoặc ngoài 1–14, tăng dần id.",
+      "constraints": "PostgreSQL. Leave setup.sql intact. Each run gets fresh data.|||PostgreSQL. Giữ nguyên setup.sql. Mỗi lần chạy có dữ liệu riêng.",
+      "examplesJson": [
+        {
+          "input": "CREATE TABLE incoming(id int, days int); INSERT INTO incoming VALUES (1,1),(2,15),(3,NULL),(4,0);",
+          "output": "id\n--\n2 \n3 \n4 ",
+          "explanation": "Ticket 2 has 15 days, 3 has none and 4 has zero. All three need correction.|||Phiếu 2 có 15 ngày, phiếu 3 thiếu ngày và phiếu 4 có 0 ngày. Cả ba cần sửa."
+        }
+      ],
+      "hintsJson": [
+        "Is NULL less than 1?|||NULL có nhỏ hơn 1 không?",
+        "Separate missing values from out-of-range values.|||Tách ngày vắng khỏi ngày ngoài miền.",
+        "Join both predicates with OR.|||Nối hai điều kiện bằng OR."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT id FROM incoming ORDER BY id;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE incoming(id int, days int); INSERT INTO incoming VALUES (1,1),(2,15),(3,NULL),(4,0);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT id FROM incoming WHERE days IS NULL OR days NOT BETWEEN 1 AND 14 ORDER BY id;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE incoming(id int, days int); INSERT INTO incoming VALUES (1,1),(2,15),(3,NULL),(4,0);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The legacy table has no constraints, so you must hunt for broken rows. \"Broken\" comes in two kinds: days <strong>missing</strong>, or present but outside 1–14. The missing kind never satisfies a numeric condition: <code>NULL NOT BETWEEN 1 AND 14</code> is <em>unknown</em>, and <code>WHERE</code> keeps only rows that are <strong>true</strong>.</p><p>So write two conditions joined with <code>OR</code>.</p><pre>SELECT id FROM incoming WHERE days IS NULL OR days NOT BETWEEN 1 AND 14 ORDER BY id;</pre><p><strong>Trace:</strong> row 1 (<code>1</code>) is in range, dropped. Row 2 (<code>15</code>) is out, kept. Row 3 (<code>NULL</code>) satisfies <code>IS NULL</code>, kept. Row 4 (<code>0</code>), kept. Result <code>2, 3, 4</code>.</p><p>With only <code>NOT BETWEEN</code> you get <code>2, 4</code>: it looks plausible, and the bug shows only when the data has a <code>NULL</code>. An added <code>days = 14</code> must not appear since <code>BETWEEN</code> includes <strong>both ends</strong>; an added <code>-1</code> must appear.</p><p>After cleaning the data, block it at the source: <code>NOT NULL</code> plus <code>CHECK (days BETWEEN 1 AND 14)</code>. A <code>CHECK</code> alone still lets <code>NULL</code> through. API validation cannot replace database constraints, because data also arrives through import jobs and manual statements. That is a good answer to \"we validate in Java, why a constraint too?\".</p>",
+      "solutionExplanationHtmlVi": "<p>Bảng nhập cũ không có ràng buộc nên phải tìm dòng hỏng. \"Hỏng\" gồm hai loại: <strong>thiếu</strong> số ngày, hoặc có số nhưng ngoài 1–14. Loại thiếu không lọt vào điều kiện so số được: <code>NULL NOT BETWEEN 1 AND 14</code> cho ra <em>unknown</em>, và <code>WHERE</code> chỉ giữ dòng <strong>đúng</strong>.</p><p>Vì vậy viết hai vế nối bằng <code>OR</code>.</p><pre>SELECT id FROM incoming WHERE days IS NULL OR days NOT BETWEEN 1 AND 14 ORDER BY id;</pre><p><strong>Chạy tay:</strong> dòng 1 (<code>1</code>) trong khoảng, loại. Dòng 2 (<code>15</code>) ngoài khoảng, giữ. Dòng 3 (<code>NULL</code>) thoả <code>IS NULL</code>, giữ. Dòng 4 (<code>0</code>), giữ. Kết quả <code>2, 3, 4</code>.</p><p>Câu chỉ có <code>NOT BETWEEN</code> trả <code>2, 4</code>: trông hợp lý, và lỗi chỉ lộ nếu dữ liệu có <code>NULL</code>. Thêm dòng <code>days = 14</code> không được xuất hiện vì <code>BETWEEN</code> tính <strong>cả hai đầu</strong>; thêm <code>-1</code> phải xuất hiện.</p><p>Tìm xong và dọn dữ liệu rồi, hãy chặn từ gốc: <code>NOT NULL</code> cùng <code>CHECK (days BETWEEN 1 AND 14)</code>. Nhớ rằng riêng <code>CHECK</code> vẫn cho <code>NULL</code> lọt qua. Validation ở API không thay được ràng buộc database, vì dữ liệu còn vào bằng job nhập và lệnh tay. Đó là câu trả lời tốt khi phỏng vấn hỏi \"đã validate ở Java sao còn cần constraint?\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE incoming(id int, days int); INSERT INTO incoming VALUES (1,1),(2,15),(3,NULL),(4,0);",
+        "tepChinh": "query.sql",
+        "viDuVao": "CREATE TABLE incoming(id int, days int); INSERT INTO incoming VALUES (1,1),(2,15),(3,NULL),(4,0);",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Sample rows|||Dữ liệu mẫu",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO incoming VALUES(5,14)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO incoming VALUES(6,-1)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id"
+              ],
+              "hang": [
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  6
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "NOT BETWEEN alone misses row 3.|||NOT BETWEEN riêng bỏ mất dòng 3."
+        },
+        {
+          "loi": "Is NULL less than 1? Separate missing values from out-of-range values.|||NULL có nhỏ hơn 1 không? Tách ngày vắng khỏi ngày ngoài miền."
+        }
+      ]
+    },
+    {
+      "title": "Day bounds",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "Jakarta Bean Validation",
+        "Write tests",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Phỏng vấn",
+        "Viết kiểm thử"
+      ],
+      "problemHtml": "<p>Testers try only valid durations. Errors on either side of the range can slip through.</p><p>A boundary case tests values near the transition between valid and invalid. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read day:ACCEPT or day:REJECT pairs.</li><li>Return FAIL on disagreement with 1–14, PASS if correct and covering 0,1,14,15, otherwise PARTIAL.</li></ul><p>This models Bean Validation testing. A real validator returns violations.</p><h4>Try this input</h4><pre>1:ACCEPT 14:ACCEPT</pre><pre>PARTIAL</pre><p>Both 1 and 14 pass, but 0 and 15 are absent. The result is PARTIAL.</p>",
+      "problemHtmlVi": "<p>Nhóm kiểm thử chỉ thử ngày hợp lệ. Lỗi tại hai đầu khoảng vẫn có thể lọt qua.</p><p>Ca biên kiểm các giá trị sát điểm chuyển giữa hợp lệ và không hợp lệ. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Đọc các cặp ngày:ACCEPT hoặc ngày:REJECT.</li><li>Trả FAIL nếu có sai với miền 1–14.</li><li>Trả PASS nếu đúng hết và đã kiểm 0,1,14,15, còn lại PARTIAL.</li></ul><p>Mô hình test Bean Validation. Validator thật trả tập vi phạm thay vì hai nhãn.</p><h4>Thử với dữ liệu này</h4><pre>1:ACCEPT 14:ACCEPT</pre><pre>PARTIAL</pre><p>1 và 14 đều hợp lệ nhưng chưa có 0 và 15. Kết quả là PARTIAL.</p>",
+      "inputSpec": "Read day:ACCEPT or day:REJECT pairs.|||Đọc các cặp ngày:ACCEPT hoặc ngày:REJECT.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "1:ACCEPT 14:ACCEPT",
+          "output": "PARTIAL\n",
+          "explanation": "Both 1 and 14 pass, but 0 and 15 are absent. The result is PARTIAL.|||1 và 14 đều hợp lệ nhưng chưa có 0 và 15. Kết quả là PARTIAL."
+        },
+        {
+          "input": "0:REJECT 1:ACCEPT 14:ACCEPT 15:REJECT",
+          "output": "PASS\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Which values just outside the bounds should you test?|||Bạn cần thử thêm số nào sát hai biên?",
+        "Track each tested day.|||Theo dõi từng ngày đã thử.",
+        "Use a set for missing days.|||Dùng tập hợp cho các ngày còn thiếu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var need = new HashSet<>(List.of(0,1,14,15));\n        for (String pair : line.split(\" \")) {\n            String[] fields = pair.split(\":\");\n            int day = Integer.parseInt(fields[0]);\n            boolean allowed = day >= 1 && day <= 14;\n            if (allowed != fields[1].equals(\"ACCEPT\")) return \"FAIL\";\n            need.remove(day);\n        }\n        return false ? \"PASS\" : \"PARTIAL\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "1:ACCEPT 14:ACCEPT\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "PARTIAL\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "0:REJECT 1:ACCEPT 14:ACCEPT 15:REJECT\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "PASS\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-51-5 — Day bounds\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-51-5\",\n \"title\": \"Day bounds\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"1:ACCEPT 14:ACCEPT\\n\",\n   \"expected\": \"PARTIAL\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"0:REJECT 1:ACCEPT 14:ACCEPT 15:REJECT\\n\",\n   \"expected\": \"PASS\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiMTpBQ0NFUFQgMTpBQ0NFUFQgMTpBQ0NFUFQgMTpBQ0NFUFRcbiIsImV4cGVjdGVkIjoiUEFSVElBTFxuIn0=\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiMDpBQ0NFUFRcbiIsImV4cGVjdGVkIjoiRkFJTFxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        var need = new HashSet<>(List.of(0,1,14,15));\n        for (String pair : line.split(\" \")) {\n            String[] fields = pair.split(\":\");\n            int day = Integer.parseInt(fields[0]);\n            boolean allowed = day >= 1 && day <= 14;\n            if (allowed != fields[1].equals(\"ACCEPT\")) return \"FAIL\";\n            need.remove(day);\n        }\n        return need.isEmpty() ? \"PASS\" : \"PARTIAL\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "1:ACCEPT 14:ACCEPT\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "PARTIAL\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "0:REJECT 1:ACCEPT 14:ACCEPT 15:REJECT\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "PASS\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-51-5 — Day bounds\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-51-5\",\n \"title\": \"Day bounds\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"1:ACCEPT 14:ACCEPT\\n\",\n   \"expected\": \"PARTIAL\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"0:REJECT 1:ACCEPT 14:ACCEPT 15:REJECT\\n\",\n   \"expected\": \"PASS\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiMTpBQ0NFUFQgMTpBQ0NFUFQgMTpBQ0NFUFQgMTpBQ0NFUFRcbiIsImV4cGVjdGVkIjoiUEFSVElBTFxuIn0=\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiMDpBQ0NFUFRcbiIsImV4cGVjdGVkIjoiRkFJTFxuIn0=\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This exercise grades <strong>the test set itself</strong>. Tests of the range 1–14 must answer two things: are the verdicts right, and were <strong>the risky spots</strong> tried? The risky spots are both sides of each boundary: <code>0, 1</code> and <code>14, 15</code>.</p><p>For each pair, compute <code>allowed</code>; disagreement with the label means <code>FAIL</code>. Otherwise cross that day off <code>need</code>. At the end an empty set is <code>PASS</code>, anything else <code>PARTIAL</code>.</p><pre>var need = new HashSet&lt;&gt;(List.of(0,1,14,15));\nfor (String pair : line.split(\" \")) {\n    String[] fields = pair.split(\":\");\n    int day = Integer.parseInt(fields[0]);\n    boolean allowed = day &gt;= 1 &amp;&amp; day &lt;= 14;\n    if (allowed != fields[1].equals(\"ACCEPT\")) return \"FAIL\";\n    need.remove(day);\n}\nreturn need.isEmpty() ? \"PASS\" : \"PARTIAL\";</pre><p><strong>Trace</strong> <code>1:ACCEPT 14:ACCEPT</code>: both correct, <code>0</code> and <code>15</code> still missing, <code>PARTIAL</code>. Add <code>0:REJECT</code> and <code>15:REJECT</code> and it is <code>PASS</code>. <code>0:ACCEPT</code> breaks the rule, <code>FAIL</code> at once.</p><p>The revealing input is <code>1:ACCEPT</code> four times. Treating \"four cases\" as full coverage prints <code>PASS</code> though only one point was tried. <strong>Number of tests is not coverage.</strong> The starter always says <code>PARTIAL</code>, so no test set can succeed.</p><p>Why <code>0</code> and <code>15</code> matter: typing <code>&gt;</code> for <code>&gt;=</code>, or <code>15</code> for <code>14</code>, only shows at the edges. A validator that accepts everything still passes both <code>ACCEPT</code> cases.</p><p>Interviewers call this <strong>boundary value analysis</strong>. With real Bean Validation tests, also check that the violation is on the right field, not just that there is one.</p>",
+      "solutionExplanationHtmlVi": "<p>Bài này chấm <strong>chính bộ test</strong>. Một bộ test về miền 1–14 phải trả lời hai câu: các phán quyết có đúng không, và đã thử <strong>đủ chỗ dễ sai</strong> chưa. Chỗ dễ sai là hai bên của mỗi biên: <code>0, 1</code> và <code>14, 15</code>.</p><p>Với mỗi cặp, tự tính <code>allowed</code>; lệch với nhãn thì <code>FAIL</code>. Đúng thì gạch ngày đó khỏi tập <code>need</code>. Hết dòng mà tập rỗng là <code>PASS</code>, còn lại <code>PARTIAL</code>.</p><pre>var need = new HashSet&lt;&gt;(List.of(0,1,14,15));\nfor (String pair : line.split(\" \")) {\n    String[] fields = pair.split(\":\");\n    int day = Integer.parseInt(fields[0]);\n    boolean allowed = day &gt;= 1 &amp;&amp; day &lt;= 14;\n    if (allowed != fields[1].equals(\"ACCEPT\")) return \"FAIL\";\n    need.remove(day);\n}\nreturn need.isEmpty() ? \"PASS\" : \"PARTIAL\";</pre><p><strong>Chạy tay</strong> <code>1:ACCEPT 14:ACCEPT</code>: cả hai đúng, còn thiếu <code>0</code> và <code>15</code>, <code>PARTIAL</code>. Thêm <code>0:REJECT</code> và <code>15:REJECT</code> thì <code>PASS</code>. <code>0:ACCEPT</code> sai luật, <code>FAIL</code> ngay.</p><p>Đầu vào bắt lỗi: <code>1:ACCEPT</code> lặp bốn lần. Ai coi \"đủ bốn ca\" là phủ hết sẽ in <code>PASS</code>, trong khi mới thử đúng một điểm. <strong>Số lượng test không phải độ phủ.</strong> Bản đầu luôn <code>PARTIAL</code>, tức không bộ test nào đạt.</p><p>Vì sao <code>0</code> và <code>15</code> quan trọng: lỗi gõ <code>&gt;=</code> thành <code>&gt;</code> hay <code>14</code> thành <code>15</code> chỉ lộ ở biên. Một validator nhận mọi thứ vẫn qua hai ca <code>ACCEPT</code>.</p><p>Phỏng vấn gọi đây là <strong>boundary value analysis</strong>. Khi viết test Bean Validation thật, hãy kiểm cả việc vi phạm nằm đúng trường, không chỉ \"có vi phạm\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "1:ACCEPT 14:ACCEPT\n",
+            "mongDoi": "PARTIAL\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "0:REJECT 1:ACCEPT 14:ACCEPT 15:REJECT\n",
+            "mongDoi": "PASS\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "1:ACCEPT 1:ACCEPT 1:ACCEPT 1:ACCEPT\n",
+            "mongDoi": "PARTIAL\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "0:ACCEPT\n",
+            "mongDoi": "FAIL\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting four copies of day 1 falsely passes.|||Đếm bốn ca trùng ngày 1 cho PASS sai."
+        },
+        {
+          "loi": "Which values just outside the bounds should you test? Track each tested day.|||Bạn cần thử thêm số nào sát hai biên? Theo dõi từng ngày đã thử."
+        }
+      ]
+    }
+  ]
+}

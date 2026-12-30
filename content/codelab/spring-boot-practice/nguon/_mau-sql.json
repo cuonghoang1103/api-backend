@@ -1,0 +1,22 @@
+{
+  "41-4": "id | label\n---+------\n2  | Lens ",
+  "42-4": "id | label  | uses\n---+--------+-----\n1  | Mic    | 2   \n2  | Lens   | 1   \n3  | Tripod | 0   \n4  | Mic    | 1   ",
+  "43-4": "room | labels           \n-----+------------------\nA    | [\"Mic\", \"Lens\"]  \nB    | [\"Tripod\", \"Mic\"]",
+  "44-4": "req | last_step\n----+----------\nA   | 2        ",
+  "45-4": "id | label \n---+-------\n4  | Mic   \n3  | Tripod",
+  "51-4": "id\n--\n2 \n3 \n4 ",
+  "52-4": "code    | hits\n--------+-----\nMISSING | 2   \nBAD     | 1   ",
+  "53-4": "id\n--\n2 ",
+  "54-4": "id | note\n---+-----\n1  | old \n2  | NULL\n3  | new ",
+  "57-4": "id\n--\n1 ",
+  "61-4": "Accepted (the statement succeeds).|||Chạy được (câu lệnh thành công).",
+  "61-5": "Accepted (the statement succeeds).|||Chạy được (câu lệnh thành công).",
+  "62-4": "id | member | days | state\n---+--------+------+------\n10 | U1     | 2    | true \n11 | U2     | 3    | false\n12 | U1     | 1    | true \n13 | U1     | 2    | true ",
+  "62-5": "id | cached | actual\n---+--------+-------\n2  | NULL   | Lens  \n3  | Stand  | Tripod",
+  "63-4": "loan_id | label\n--------+------\n10      | Mic  \n11      | Mic  \n12      | Lens \n13      | Mic  ",
+  "63-5": "id | label \n---+-------\n3  | Tripod\n4  | Mic   ",
+  "64-4": "member | total\n-------+------\nU2     | 3    ",
+  "64-5": "first_key | second_key\n----------+-----------\nmember    | id        ",
+  "65-4": "id\n--\n7 ",
+  "65-5": "Rejected by a constraint (error).|||Bị ràng buộc chặn (báo lỗi)."
+}

@@ -1,0 +1,98 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-moc-4",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-moc-4"
+  },
+  "exercises": [
+    {
+      "title": "Branch policies",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 60,
+      "points": 25,
+      "concepts": [
+        "🛠 Project milestone 4 — Let Spring wire it: layers, injection and rules in configuration",
+        "Project",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Dự án"
+      ],
+      "problemHtml": "<p>Branch A allows two days and branch B allows nine. Both terminals display the same limit.</p><p>Spring can bind settings to a typed object and validate them before startup. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-moc-4\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Wire Counter with bound Limits.</li><li>Reject desk.days=0 during binding.</li><li>Try branches with 2 and 9 days and record the outcome.</li></ul><h4>Predict before running</h4><p>What limit should a setting of 2 produce?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> policy tries three days, invalid tests zero and configured tries eight.</li><li><code>src/main/java/lab/Desk.java</code> Desk builds Counter from the Limits object Spring supplies.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.configured · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>Branch policies · Initially configured, invalid, policy fail → After the fix, 3/3 pass with no skips.</p><h4>Starter</h4><pre>limit=7</pre><h4>After the fix</h4><pre>limit=2</pre><p>Using the bound policy gives limit=2, rejecting three days. A limit of nine allows eight.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title Branch policies</p>",
+      "problemHtmlVi": "<p>Cơ sở A chỉ cho mượn hai ngày. Cơ sở B cho mượn chín ngày nhưng cả hai máy đều hiện cùng hạn mức.</p><p>Spring có thể đọc nhóm thuộc tính vào một đối tượng có kiểu và kiểm giới hạn trước khi mở quầy. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-moc-4\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Dùng Limits từ cấu hình để tạo Counter.</li><li>Chặn desk.days=0 khi bind.</li><li>Thử hai cơ sở 2 và 9 ngày rồi ghi lại kết quả.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Với cấu hình 2, bạn dự đoán limit bằng bao nhiêu?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> policy thử mượn ba ngày, invalid thử cấu hình 0, configured thử tám ngày.</li><li><code>src/main/java/lab/Desk.java</code> Desk tạo Counter từ đối tượng Limits do Spring cung cấp.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.configured · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Quy định từng cơ sở · Ban đầu trượt configured, invalid, policy → Sau khi sửa, 3/3 đạt, không bỏ qua ca nào.</p><h4>Bản đầu</h4><pre>limit=7</pre><h4>Sau khi sửa</h4><pre>limit=2</pre><p>Khi dùng đúng cấu hình, limit=2 nên ba ngày bị từ chối. Mức 9 cho phép tám ngày.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Quy định từng cơ sở</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially configured, invalid, policy fail. After the fix, 3/3 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt configured, invalid, policy. Sau khi sửa, 3/3 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "limit=2",
+          "explanation": "Using the bound policy gives limit=2, rejecting three days. A limit of nine allows eight.|||Khi dùng đúng cấu hình, limit=2 nên ba ngày bị từ chối. Mức 9 cho phép tám ngày."
+        }
+      ],
+      "hintsJson": [
+        "What limit should a setting of 2 produce?|||Với cấu hình 2, bạn dự đoán limit bằng bao nhiêu?",
+        "policy tries three days, invalid tests zero and configured tries eight.|||policy thử mượn ba ngày, invalid thử cấu hình 0, configured thử tám ngày.",
+        "Desk builds Counter from the Limits object Spring supplies.|||Desk tạo Counter từ đối tượng Limits do Spring cung cấp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@Configuration\n@EnableConfigurationProperties(Limits.class)\nclass Desk {\n    @Bean Clock clock() { return Clock.systemUTC(); }\n    @Bean Counter counter(Clock clock, Limits limits) {\n        return new Counter(clock, new Limits(7));\n    }\n}\n\n@ConfigurationProperties(\"desk\")\n@Validated\nrecord Limits(int days) {}\n\nrecord Counter(Clock clock, Limits limits) {\n    LocalDate due(int days) {\n        if (days < 1 || days > limits.days()) throw new IllegalArgumentException(\"days\");\n        return LocalDate.now(clock).plusDays(days);\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    final ApplicationContextRunner runner = new ApplicationContextRunner()\n        .withUserConfiguration(Desk.class);\n\n    @Test void policy() {\n        runner.withPropertyValues(\"desk.days=2\").run(ctx -> {\n            var counter = ctx.getBean(Counter.class);\n            show(\"limit=\" + counter.limits().days());\n            assertThrows(IllegalArgumentException.class, () -> counter.due(3));\n        });\n    }\n\n    @Test void invalid() {\n        runner.withPropertyValues(\"desk.days=0\").run(ctx -> assertNotNull(ctx.getStartupFailure()));\n    }\n\n    @Test void configured() {\n        runner.withPropertyValues(\"desk.days=9\").run(ctx ->\n            assertDoesNotThrow(() -> ctx.getBean(Counter.class).due(8)));\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\n@Configuration\n@EnableConfigurationProperties(Limits.class)\nclass Desk {\n    @Bean Clock clock() { return Clock.systemUTC(); }\n    @Bean Counter counter(Clock clock, Limits limits) {\n        return new Counter(clock, limits);\n    }\n}\n\n@ConfigurationProperties(\"desk\")\n@Validated\nrecord Limits(@Min(1) int days) {}\n\nrecord Counter(Clock clock, Limits limits) {\n    LocalDate due(int days) {\n        if (days < 1 || days > limits.days()) throw new IllegalArgumentException(\"days\");\n        return LocalDate.now(clock).plusDays(days);\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n\n    final ApplicationContextRunner runner = new ApplicationContextRunner()\n        .withUserConfiguration(Desk.class);\n\n    @Test void policy() {\n        runner.withPropertyValues(\"desk.days=2\").run(ctx -> {\n            var counter = ctx.getBean(Counter.class);\n            show(\"limit=\" + counter.limits().days());\n            assertThrows(IllegalArgumentException.class, () -> counter.due(3));\n        });\n    }\n\n    @Test void invalid() {\n        runner.withPropertyValues(\"desk.days=0\").run(ctx -> assertNotNull(ctx.getStartupFailure()));\n    }\n\n    @Test void configured() {\n        runner.withPropertyValues(\"desk.days=9\").run(ctx ->\n            assertDoesNotThrow(() -> ctx.getBean(Counter.class).due(8)));\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The setting says <code>desk.days=2</code>, yet <code>policy</code> prints <code>limit=7</code>. That 7 is not in the configuration, so it is in the code: <code>return new Counter(clock, new Limits(7));</code>. Spring bound <code>limits</code> correctly; the factory received it, <strong>ignored it</strong> and built its own.</p><p>That is also why <code>configured</code> fails: a branch with 9 days asking for 8 still gets <code>IllegalArgumentException</code>. Passing <code>new Counter(clock, limits)</code> fixes both.</p><p><code>invalid</code> is a different matter: <code>desk.days=0</code> still starts. The record has <code>@Validated</code> but no constraint to check. Add <code>@Min(1)</code> to <code>days</code>.</p><p>After both changes:</p><pre>limit=2</pre><p><strong>Trace:</strong> with <code>days=2</code> the counter rejects 3 days. With <code>days=0</code> binding fails and the context does not start. With <code>days=9</code>, asking for 8 is fine.</p><p><strong>Trap:</strong> fixing only the factory turns two tests green and feels finished, but zero still gets through: the desk opens and refuses every borrower.</p><p><strong>Alternative:</strong> <code>@Value(\"${desk.days}\")</code> is compact for one value, but once the policy has several fields, a <code>@ConfigurationProperties</code> record keeps the rules and constraints together. <strong>At work,</strong> when a setting seems ignored, follow the configuration object and check that it actually reaches the place that uses it.</p>",
+      "solutionExplanationHtmlVi": "<p>Tệp cấu hình ghi <code>desk.days=2</code> mà test <code>policy</code> in <code>limit=7</code>. Con số 7 không nằm trong cấu hình, vậy nó ở trong mã: <code>return new Counter(clock, new Limits(7));</code>. Spring đã bind <code>limits</code> đúng, factory nhận vào rồi <strong>bỏ đó</strong> và tự tạo cái khác.</p><p>Đó cũng là lý do <code>configured</code> đỏ: cơ sở đặt 9 ngày mà xin 8 vẫn bị ném <code>IllegalArgumentException</code>. Sửa factory thành <code>new Counter(clock, limits)</code> giải quyết cả hai.</p><p>Test <code>invalid</code> là chuyện khác: <code>desk.days=0</code> vẫn khởi động được. Record có <code>@Validated</code> nhưng không có ràng buộc nào để kiểm. Thêm <code>@Min(1)</code> lên <code>days</code>.</p><p>Sau hai sửa đổi:</p><pre>limit=2</pre><p><strong>Chạy tay:</strong> <code>days=2</code>, counter từ chối 3 ngày. <code>days=0</code>, bind thất bại, context không lên. <code>days=9</code>, xin 8 ngày hợp lệ.</p><p><strong>Bẫy:</strong> chỉ sửa factory thì hai test xanh và bạn dễ tưởng đã xong, nhưng cấu hình 0 vẫn lọt: quầy mở cửa và từ chối mọi người mượn.</p><p><strong>Cách khác:</strong> <code>@Value(\"${desk.days}\")</code> gọn cho một giá trị, nhưng khi quy định có thêm vài trường thì một record <code>@ConfigurationProperties</code> gom luật và ràng buộc vào một chỗ. <strong>Đi làm:</strong> thấy cấu hình \"không ăn\", hãy lần theo đối tượng cấu hình xem nó có thật sự được truyền tới nơi dùng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "project",
+      "mistakesJson": [
+        {
+          "loi": "Fixing only the factory still permits startup with zero.|||Chỉ sửa factory vẫn để cấu hình 0 khởi động được."
+        },
+        {
+          "loi": "What limit should a setting of 2 produce? policy tries three days, invalid tests zero and configured tries eight.|||Với cấu hình 2, bạn dự đoán limit bằng bao nhiêu? policy thử mượn ba ngày, invalid thử cấu hình 0, configured thử tám ngày."
+        }
+      ]
+    }
+  ]
+}

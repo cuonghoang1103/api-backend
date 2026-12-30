@@ -1,0 +1,114 @@
+=== 51-1
+[vi]
+Controller đã có `@Valid`, `Item.code` đã có `@NotBlank`, vậy sao mã toàn dấu cách vẫn lọt? Vì `@Valid` ở tham số chỉ kiểm các ràng buộc **khai trên `Pack`**. `item` là đối tượng lồng bên trong, và `record Pack(Item item)` không bảo validator đi vào đó. Bản đầu trả **200**.
+
+- **400**: đúng nếu viết `@Valid Item item`. Nhìn riêng `Item` thì rất dễ đoán đáp án này.
+- **404**: đường `/packs` có hàm xử lý, không liên quan dữ liệu.
+- **415**: request gửi đúng `application/json`.
+
+Quy tắc: kiểm lồng phải được **bật ở từng tầng**. Đối tượng bên trong có annotation hay không là chưa đủ.
+
+[en]
+The controller has `@Valid`, `Item.code` has `@NotBlank`, so why does a code made of spaces get through? Because `@Valid` on the parameter only checks constraints **declared on `Pack`**. `item` is a nested object, and `record Pack(Item item)` never tells the validator to step inside. The starter returns **200**.
+
+- **400** would be right with `@Valid Item item`. Reading `Item` on its own makes this guess very natural.
+- **404**: `/packs` has a handler; the data has nothing to do with it.
+- **415**: the request is sent as `application/json`.
+
+The rule: nested validation must be **switched on at each level**. Annotations on the inner object are not enough.
+
+=== 51-2
+[vi]
+Ca đầu trông như dòng rỗng nhưng có một ký tự: U+200B, khoảng trắng độ rộng bằng 0, hay lẫn vào khi dán từ trang web. `isBlank()` **không** coi nó là khoảng trắng. Muốn tính là rỗng thì tự xoá nó khỏi bản dùng để kiểm.
+
+Thứ tự luật cũng quan trọng: `null` (dấu `-`), rồi rỗng, rồi quá dài.
+[code]
+**Chạy tay** dòng U+200B: không phải `-`; xoá ký tự ấy còn chuỗi rỗng, `BLANK`. Chín dấu cách cũng `BLANK` chứ không `LONG`, vì luật rỗng xét trước. Năm mặt cười `😀` cho `length() == 10`, ra `LONG`: `length()` đếm đơn vị UTF-16, mỗi emoji chiếm hai.
+
+Lỗi hay mắc là chỉ gọi `line.isBlank()`: mã vô hình được `OK` và in ra một tem trống. Chiều ngược lại cũng sai: đo độ dài trên chuỗi **đã xoá** sẽ cho qua một mã dài đầy ký tự ẩn. Bản đầu không bao giờ trả `LONG`.
+
+`@NotBlank` và `@Size` của Bean Validation cũng không tự bỏ U+200B, nên nếu cần luật này bạn phải tự viết. Nếu giới hạn là "8 ký tự người nhìn thấy", hãy đếm bằng code point, và ghi rõ lựa chọn đó.
+
+[en]
+The first case looks like an empty line but holds one character: U+200B, a zero-width space that often sneaks in when pasting from web pages. `isBlank()` does **not** treat it as whitespace. To count it as blank, strip it from the copy you check.
+
+Rule order matters too: `null` (the `-`), then blank, then too long.
+[code]
+**Trace** the U+200B line: not `-`; removing the character leaves nothing, `BLANK`. Nine spaces are also `BLANK`, not `LONG`, because blank is tested first. Five `😀` give `length() == 10`, so `LONG`: `length()` counts UTF-16 units and each emoji takes two.
+
+The common mistake is calling only `line.isBlank()`: the invisible code gets `OK` and a blank sticker is printed. The reverse is wrong too: measuring the length **after stripping** lets through a long code stuffed with hidden characters. The starter never returns `LONG`.
+
+Bean Validation's `@NotBlank` and `@Size` do not remove U+200B either, so this rule must be yours. If the limit means "8 characters a person sees", count code points and state that choice.
+
+=== 51-3
+[vi]
+Test `nested` gửi `{"item":{"code":" "}}` và nhận `200 ok`. Đối tượng được tạo trơn tru, không ai phàn nàn mã trống. Controller đã có `@Valid`, nên chỗ đứt nằm giữa `Pack` và `Item`.
+
+Đánh dấu thành phần: `record Pack(@Valid Item item)`. Annotation này nói với validator: "kiểm xong tôi thì đi tiếp vào `item`".
+[code]
+**Chạy tay:** gửi code là một dấu cách. Validator vào `Pack`, theo `@Valid` sang `Item`, gặp `@NotBlank`, vi phạm; Spring ném `MethodArgumentNotValidException` và trả 400 trước khi vào `pack`. Với `"A"`, không vi phạm, 200.
+
+**Sửa nhầm:** đặt `@NotNull` lên `item`. Nó chỉ hỏi "có đối tượng không", code trống vẫn qua. Ngược lại, `@Valid` một mình không bắt được trường hợp **vắng hẳn** `item`: validator không có gì để đi vào. Đề giả sử `item` luôn có; ngoài thực tế thường cần cả `@NotNull @Valid`.
+
+**Đi làm:** danh sách cũng vậy, `List<@Valid Item>`. Mỗi API nhận dữ liệu lồng nên có một test gửi đúng phần tử sai nằm **bên trong**.
+
+[en]
+`nested` sends `{"item":{"code":" "}}` and gets `200 ok`. The objects are built smoothly and nobody complains about the blank code. The controller already has `@Valid`, so the chain breaks between `Pack` and `Item`.
+
+Mark the component: `record Pack(@Valid Item item)`. It tells the validator "after checking me, continue into `item`".
+[code]
+**Trace:** send a single space as the code. The validator enters `Pack`, follows `@Valid` into `Item`, meets `@NotBlank`, records a violation; Spring throws `MethodArgumentNotValidException` and answers 400 before entering `pack`. With `"A"` there is no violation, 200.
+
+**Wrong fix:** `@NotNull` on `item`. It only asks "is there an object?", so a blank code still passes. Conversely `@Valid` alone does not catch a **missing** `item`: there is nothing to step into. The task assumes `item` is present; in real life you often need `@NotNull @Valid` together.
+
+**At work** lists work the same way, `List<@Valid Item>`. Every API taking nested data deserves a test with the bad element **inside**.
+
+=== 51-4
+[vi]
+Bảng nhập cũ không có ràng buộc nên phải tìm dòng hỏng. "Hỏng" gồm hai loại: **thiếu** số ngày, hoặc có số nhưng ngoài 1–14. Loại thiếu không lọt vào điều kiện so số được: `NULL NOT BETWEEN 1 AND 14` cho ra *unknown*, và `WHERE` chỉ giữ dòng **đúng**.
+
+Vì vậy viết hai vế nối bằng `OR`.
+[code]
+**Chạy tay:** dòng 1 (`1`) trong khoảng, loại. Dòng 2 (`15`) ngoài khoảng, giữ. Dòng 3 (`NULL`) thoả `IS NULL`, giữ. Dòng 4 (`0`), giữ. Kết quả `2, 3, 4`.
+
+Câu chỉ có `NOT BETWEEN` trả `2, 4`: trông hợp lý, và lỗi chỉ lộ nếu dữ liệu có `NULL`. Thêm dòng `days = 14` không được xuất hiện vì `BETWEEN` tính **cả hai đầu**; thêm `-1` phải xuất hiện.
+
+Tìm xong và dọn dữ liệu rồi, hãy chặn từ gốc: `NOT NULL` cùng `CHECK (days BETWEEN 1 AND 14)`. Nhớ rằng riêng `CHECK` vẫn cho `NULL` lọt qua. Validation ở API không thay được ràng buộc database, vì dữ liệu còn vào bằng job nhập và lệnh tay. Đó là câu trả lời tốt khi phỏng vấn hỏi "đã validate ở Java sao còn cần constraint?".
+
+[en]
+The legacy table has no constraints, so you must hunt for broken rows. "Broken" comes in two kinds: days **missing**, or present but outside 1–14. The missing kind never satisfies a numeric condition: `NULL NOT BETWEEN 1 AND 14` is *unknown*, and `WHERE` keeps only rows that are **true**.
+
+So write two conditions joined with `OR`.
+[code]
+**Trace:** row 1 (`1`) is in range, dropped. Row 2 (`15`) is out, kept. Row 3 (`NULL`) satisfies `IS NULL`, kept. Row 4 (`0`), kept. Result `2, 3, 4`.
+
+With only `NOT BETWEEN` you get `2, 4`: it looks plausible, and the bug shows only when the data has a `NULL`. An added `days = 14` must not appear since `BETWEEN` includes **both ends**; an added `-1` must appear.
+
+After cleaning the data, block it at the source: `NOT NULL` plus `CHECK (days BETWEEN 1 AND 14)`. A `CHECK` alone still lets `NULL` through. API validation cannot replace database constraints, because data also arrives through import jobs and manual statements. That is a good answer to "we validate in Java, why a constraint too?".
+
+=== 51-5
+[vi]
+Bài này chấm **chính bộ test**. Một bộ test về miền 1–14 phải trả lời hai câu: các phán quyết có đúng không, và đã thử **đủ chỗ dễ sai** chưa. Chỗ dễ sai là hai bên của mỗi biên: `0, 1` và `14, 15`.
+
+Với mỗi cặp, tự tính `allowed`; lệch với nhãn thì `FAIL`. Đúng thì gạch ngày đó khỏi tập `need`. Hết dòng mà tập rỗng là `PASS`, còn lại `PARTIAL`.
+[code]
+**Chạy tay** `1:ACCEPT 14:ACCEPT`: cả hai đúng, còn thiếu `0` và `15`, `PARTIAL`. Thêm `0:REJECT` và `15:REJECT` thì `PASS`. `0:ACCEPT` sai luật, `FAIL` ngay.
+
+Đầu vào bắt lỗi: `1:ACCEPT` lặp bốn lần. Ai coi "đủ bốn ca" là phủ hết sẽ in `PASS`, trong khi mới thử đúng một điểm. **Số lượng test không phải độ phủ.** Bản đầu luôn `PARTIAL`, tức không bộ test nào đạt.
+
+Vì sao `0` và `15` quan trọng: lỗi gõ `>=` thành `>` hay `14` thành `15` chỉ lộ ở biên. Một validator nhận mọi thứ vẫn qua hai ca `ACCEPT`.
+
+Phỏng vấn gọi đây là **boundary value analysis**. Khi viết test Bean Validation thật, hãy kiểm cả việc vi phạm nằm đúng trường, không chỉ "có vi phạm".
+
+[en]
+This exercise grades **the test set itself**. Tests of the range 1–14 must answer two things: are the verdicts right, and were **the risky spots** tried? The risky spots are both sides of each boundary: `0, 1` and `14, 15`.
+
+For each pair, compute `allowed`; disagreement with the label means `FAIL`. Otherwise cross that day off `need`. At the end an empty set is `PASS`, anything else `PARTIAL`.
+[code]
+**Trace** `1:ACCEPT 14:ACCEPT`: both correct, `0` and `15` still missing, `PARTIAL`. Add `0:REJECT` and `15:REJECT` and it is `PASS`. `0:ACCEPT` breaks the rule, `FAIL` at once.
+
+The revealing input is `1:ACCEPT` four times. Treating "four cases" as full coverage prints `PASS` though only one point was tried. **Number of tests is not coverage.** The starter always says `PARTIAL`, so no test set can succeed.
+
+Why `0` and `15` matter: typing `>` for `>=`, or `15` for `14`, only shows at the edges. A validator that accepts everything still passes both `ACCEPT` cases.
+
+Interviewers call this **boundary value analysis**. With real Bean Validation tests, also check that the violation is on the right field, not just that there is one.

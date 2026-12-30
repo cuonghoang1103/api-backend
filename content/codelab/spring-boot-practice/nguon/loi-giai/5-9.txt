@@ -1,0 +1,26 @@
+=== m6-1
+[vi]
+Gửi tên rỗng và ngày 0, phản hồi 400 đúng nhưng `errors` chỉ có **một** khoá; test dừng ở `No results for path: $['errors']['days']`. Validator đã kiểm hết hay chưa? Đã: `getFieldErrors()` là cả danh sách. Lỗi nằm ở vòng lặp của advice, có `break` sau phần tử đầu.
+
+Xoá `break`. `TreeMap` giữ nguyên, để các trường luôn ra theo cùng thứ tự.
+
+Phản hồi 400 sau khi sửa:
+[code]
+**Chạy tay:** hai lỗi `device` và `days` lần lượt được `put`; JSON có `"days":"Min","device":"NotBlank"`. Phiếu 15 ngày chỉ có một lỗi, `Max`, trước và sau đều đúng, vì thế test `limit` không phát hiện được `break`. Muốn lộ lỗi gom, đầu vào phải sai **hai trường cùng lúc**. Phiếu hợp lệ vẫn 201.
+
+**Sửa nhầm:** đổi `TreeMap` sang `HashMap` mà giữ `break` thì vẫn mất một trường. Tự thêm cứng `fields.put("days", "Min")` thì test xanh còn API nói dối.
+
+**Chỗ còn hở:** `Map<String,String>` mỗi trường chỉ giữ một mã; một trường vi phạm hai luật thì mã sau đè mã trước. Cần đủ thì dùng `Map<String, List<String>>`, nhưng đó là đổi hợp đồng, phải báo phía giao diện.
+
+[en]
+Send a blank name with zero days: the 400 is right, but `errors` has only **one** key and the test stops at `No results for path: $['errors']['days']`. Did the validator check everything? Yes: `getFieldErrors()` is the whole list. The fault is in the advice loop, which has a `break` after the first element.
+
+Delete the `break`. Keep the `TreeMap` so fields always come out in the same order.
+
+The 400 responses after the fix:
+[code]
+**Trace:** the `device` and `days` errors are `put` in turn; the JSON holds `"days":"Min","device":"NotBlank"`. The 15-day ticket has a single error, `Max`, correct before and after, which is why `limit` cannot detect the `break`. To expose an aggregation bug the input must break **two fields at once**. A valid ticket is still 201.
+
+**Wrong fixes:** switching `TreeMap` to `HashMap` while keeping `break` still loses a field. Hard-coding `fields.put("days", "Min")` turns the test green and makes the API lie.
+
+**Remaining gap:** a `Map<String,String>` keeps one code per field; a field breaking two rules loses one. Use `Map<String, List<String>>` for everything, but that changes the contract, so tell the front end.

@@ -1,0 +1,718 @@
+{
+  "trackSlug": "spring-boot-practice",
+  "moduleSlug": "sb-6-3-quan-he-jpa",
+  "lesson": {
+    "course": "spring-boot",
+    "slug": "sb-6-3-quan-he-jpa"
+  },
+  "exercises": [
+    {
+      "title": "Three devices in one list",
+      "language": "java",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "Relationships: @ManyToOne, @OneToMany, @ManyToMany",
+        "Investigate",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Làm quen",
+        "Điều tra"
+      ],
+      "problemHtml": "<p>The loan list has three rows. Displaying names slows it down because each name triggers a lookup.</p><p>N+1 occurs when a list query triggers separate lookups for related data. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Open lesson</a></p><h4>Your task · Pick one answer</h4><ul><li>Explain the SELECT count after resetting statistics.</li></ul><pre>Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id</pre><h4>Comparison case</h4><pre>queryBudget · join fetch\n[Mic, Lens, Tripod] statements=1</pre><p>Fetching devices in the first query supplies all three labels. The counter records one statement.</p>",
+      "problemHtmlVi": "<p>Danh sách phiếu có ba dòng. Màn hình chậm vì mỗi lần hiện tên lại hỏi kho.</p><p>N+1 là tình huống một câu lấy danh sách kéo theo nhiều câu lấy dữ liệu liên quan. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Xem bài học</a></p><h4>Việc của bạn · Chọn một đáp án</h4><ul><li>Giải thích số câu SELECT sau khi bộ đếm được đặt lại.</li></ul><pre>Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id</pre><h4>Trường hợp đối chiếu</h4><pre>queryBudget · join fetch\n[Mic, Lens, Tripod] statements=1</pre><p>Khi tải cả thiết bị ngay trong câu đầu, ba tên đều có sẵn. Bộ đếm ghi một câu SQL.</p>",
+      "inputSpec": "A loan list has three tickets with distinct devices.|||Một bảng mượn hiển thị ba phiếu, mỗi phiếu có thiết bị riêng.",
+      "outputSpec": "Explain the SELECT count after resetting statistics.|||Giải thích số câu SELECT sau khi bộ đếm được đặt lại.",
+      "constraints": "One correct answer. Use the configuration shown.|||Một đáp án đúng. Xét đúng cấu hình trong đoạn trích.",
+      "examplesJson": [
+        {
+          "input": "queryBudget · join fetch",
+          "output": "[Mic, Lens, Tripod] statements=1",
+          "explanation": "Fetching devices in the first query supplies all three labels. The counter records one statement.|||Khi tải cả thiết bị ngay trong câu đầu, ba tên đều có sẵn. Bộ đếm ghi một câu SQL."
+        }
+      ],
+      "hintsJson": [
+        "Which statement loads loans and which loads names?|||Câu nào lấy phiếu và câu nào lấy tên?",
+        "Read the table name in each SELECT.|||Nhìn tên bảng trong từng SELECT.",
+        "Count device lookups after the first query.|||Đếm các lần đọc theo device_id sau câu đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "excerpt.txt",
+          "language": "text",
+          "code": "Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\n"
+        },
+        {
+          "name": "answer.txt",
+          "language": "text",
+          "code": "1 + 3|||1 + 3\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three tickets with a device each, the query says <code>join l.device</code>, yet the count is 4. A plain <code>join</code> only <strong>connects</strong> tables for filtering; it does not load <code>device</code>. The first query fetches the tickets and <code>device</code> stays a <code>LAZY</code> proxy. The loop calls <code>label()</code> on three different proxies, one <code>SELECT</code> each. So <strong>1 + 3</strong>.</p><ul><li><strong>1 + 1</strong> assumes Hibernate groups three IDs into one query; that needs batch fetching, not configured here.</li><li><strong>3 + 3</strong> assumes each ticket is read separately; the whole list arrives in one query.</li><li><strong>4 + 3</strong> counts inserts or table creation, but the statistics were cleared before the call.</li></ul><p>This is the <strong>N+1</strong> problem.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba phiếu, mỗi phiếu một thiết bị, truy vấn viết <code>join l.device</code> mà log vẫn đếm 4. Chữ <code>join</code> thường chỉ dùng để <strong>nối</strong> khi lọc; nó không nạp dữ liệu của <code>device</code>. Câu đầu lấy các phiếu, <code>device</code> vẫn là proxy vì <code>LAZY</code>. Vòng lặp gọi <code>label()</code> trên ba proxy khác nhau, mỗi lần một <code>SELECT</code>. Vậy <strong>1 + 3</strong>.</p><ul><li><strong>1 + 1</strong>: tưởng Hibernate gom ba id vào một câu; điều đó cần batch fetching, ở đây không cấu hình.</li><li><strong>3 + 3</strong>: tưởng mỗi phiếu cũng được đọc riêng; thực ra cả danh sách đến trong một câu.</li><li><strong>4 + 3</strong>: đếm luôn câu chèn hay tạo bảng, nhưng bộ đếm đã được <code>clear</code> trước khi gọi.</li></ul><p>Đây là lỗi <strong>N+1</strong>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "q1",
+            "de": "Explain the SELECT count after resetting statistics.|||Giải thích số câu SELECT sau khi bộ đếm được đặt lại.",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "4 + 3|||4 + 3"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1 + 1|||1 + 1"
+              },
+              {
+                "ma": "c",
+                "noiDung": "1 + 3|||1 + 3"
+              },
+              {
+                "ma": "d",
+                "noiDung": "3 + 3|||3 + 3"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Three tickets with a device each, the query says <code>join l.device</code>, yet the count is 4. A plain <code>join</code> only <strong>connects</strong> tables for filtering; it does not load <code>device</code>. The first query fetches the tickets and <code>device</code> stays a <code>LAZY</code> proxy. The loop calls <code>label()</code> on three different proxies, one <code>SELECT</code> each. So <strong>1 + 3</strong>.</p><ul><li><strong>1 + 1</strong> assumes Hibernate groups three IDs into one query; that needs batch fetching, not configured here.</li><li><strong>3 + 3</strong> assumes each ticket is read separately; the whole list arrives in one query.</li><li><strong>4 + 3</strong> counts inserts or table creation, but the statistics were cleared before the call.</li></ul><p>This is the <strong>N+1</strong> problem.</p>|||<p>Ba phiếu, mỗi phiếu một thiết bị, truy vấn viết <code>join l.device</code> mà log vẫn đếm 4. Chữ <code>join</code> thường chỉ dùng để <strong>nối</strong> khi lọc; nó không nạp dữ liệu của <code>device</code>. Câu đầu lấy các phiếu, <code>device</code> vẫn là proxy vì <code>LAZY</code>. Vòng lặp gọi <code>label()</code> trên ba proxy khác nhau, mỗi lần một <code>SELECT</code>. Vậy <strong>1 + 3</strong>.</p><ul><li><strong>1 + 1</strong>: tưởng Hibernate gom ba id vào một câu; điều đó cần batch fetching, ở đây không cấu hình.</li><li><strong>3 + 3</strong>: tưởng mỗi phiếu cũng được đọc riêng; thực ra cả danh sách đến trong một câu.</li><li><strong>4 + 3</strong>: đếm luôn câu chèn hay tạo bảng, nhưng bộ đếm đã được <code>clear</code> trước khi gọi.</li></ul><p>Đây là lỗi <strong>N+1</strong>.</p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Assuming an ordinary JPQL join fetches entities misses three reads.|||Nhìn chữ join trong JPQL rồi cho rằng đã tải entity liên quan sẽ bỏ sót ba lần đọc."
+        },
+        {
+          "loi": "Which statement loads loans and which loads names? Read the table name in each SELECT.|||Câu nào lấy phiếu và câu nào lấy tên? Nhìn tên bảng trong từng SELECT."
+        }
+      ]
+    },
+    {
+      "title": "Query loop",
+      "language": "java",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "Relationships: @ManyToOne, @OneToMany, @ManyToMany",
+        "Interview",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "java",
+        "spring-boot",
+        "Phỏng vấn",
+        "Phỏng vấn",
+        "interview"
+      ],
+      "problemHtml": "<p>Several tickets refer to one camera. Support wants to predict the number of lookups.</p><p>The first-level cache reuses loaded objects within one persistence context. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Open lesson</a></p><h4>Your task · Task.java → Task.solve</h4><ul><li>Read LAZY or JOIN followed by device IDs, with - for no link.</li><li>Count SELECTs including one page query.</li><li>LAZY adds one query per distinct nonempty ID.</li></ul><p>This models one first-level cache. Hibernate also has batch fetching, initialized proxies and second-level caching.</p><h4>Try this input</h4><pre>LAZY 3 3 - 4</pre><pre>3</pre><p>LAZY 3 3 - 4 requires one page query and two device queries for 3 and 4. The total is three.</p>",
+      "problemHtmlVi": "<p>Một trang hiển thị nhiều phiếu của cùng máy ảnh. Người trực muốn dự đoán số lượt hỏi kho.</p><p>Cache cấp một cho phép dùng lại đối tượng đã tải trong cùng phiên quản lý. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Xem bài học</a></p><h4>Việc của bạn · Task.java → Task.solve</h4><ul><li>Dòng gồm LAZY hoặc JOIN rồi danh sách id thiết bị, - là không có liên kết.</li><li>Trả số SELECT, luôn có một câu đọc trang.</li><li>Với LAZY thêm một câu cho mỗi id khác nhau không rỗng.</li></ul><p>Mô hình cache cấp một trong một context. Hibernate còn có batch fetch, proxy đã tải và cache cấp hai.</p><h4>Thử với dữ liệu này</h4><pre>LAZY 3 3 - 4</pre><pre>3</pre><p>LAZY 3 3 - 4 cần một câu lấy trang và hai câu lấy thiết bị 3, 4. Tổng là 3.</p>",
+      "inputSpec": "Read LAZY or JOIN followed by device IDs, with - for no link.|||Dòng gồm LAZY hoặc JOIN rồi danh sách id thiết bị, - là không có liên kết.",
+      "outputSpec": "Write one result per input line, preserving case, delimiters and order as in the examples.|||Mỗi dòng nhập cho một dòng kết quả. Giữ đúng chữ hoa, dấu phân cách và thứ tự trong ví dụ.",
+      "constraints": "JDK 21, standard library. At most 200 characters per line. Keep Main intact.|||JDK 21, thư viện chuẩn. Mỗi dòng tối đa 200 ký tự. Giữ nguyên Main.\nJava 21+; no build tool — plain javac. Main class: Main.|||Cú pháp Java 21+; không cần công cụ build — javac thuần. Lớp chạy: Main.",
+      "examplesJson": [
+        {
+          "input": "LAZY 3 3 - 4",
+          "output": "3\n",
+          "explanation": "LAZY 3 3 - 4 requires one page query and two device queries for 3 and 4. The total is three.|||LAZY 3 3 - 4 cần một câu lấy trang và hai câu lấy thiết bị 3, 4. Tổng là 3."
+        },
+        {
+          "input": "JOIN 2 3",
+          "output": "1\n",
+          "explanation": "Case 2 — Comparison.|||Ca 2 — Đối chiếu."
+        }
+      ],
+      "hintsJson": [
+        "Do two tickets with the same ID need two lookups?|||Hai phiếu trùng id có cần đọc lại cùng vật không?",
+        "Count distinct devices and skip empty links.|||Đếm thiết bị khác nhau, bỏ liên kết trống.",
+        "Handle JOIN before scanning IDs.|||Tách chế độ JOIN trước khi duyệt các id."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        String[] p = line.split(\" \");\n        if (p[0].equals(\"JOIN\")) return \"1\";\n        long count = Arrays.stream(p).skip(1).filter(s -> !s.equals(\"-\")).distinct().count();\n        return \"1\";\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "LAZY 3 3 - 4\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "JOIN 2 3\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "1\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-63-2 — Query loop\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-63-2\",\n \"title\": \"Query loop\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"LAZY 3 3 - 4\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"JOIN 2 3\\n\",\n   \"expected\": \"1\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiTEFaWSAtXG4iLCJleHBlY3RlZCI6IjFcbiJ9\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiTEFaWSAxIDIgM1xuIiwiZXhwZWN0ZWQiOiI0XG4ifQ==\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "src/Main.java",
+          "language": "java",
+          "code": "import java.util.Scanner;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) {\n        var input = new Scanner(System.in, StandardCharsets.UTF_8);\n        while (input.hasNextLine()) {\n            System.out.println(Task.solve(input.nextLine()));\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/Task.java",
+          "language": "java",
+          "code": "import java.util.*;\nimport java.time.*;\nimport java.util.stream.*;\n\nfinal class Task {\n    static String solve(String line) {\n        String[] p = line.split(\" \");\n        if (p[0].equals(\"JOIN\")) return \"1\";\n        long count = Arrays.stream(p).skip(1).filter(s -> !s.equals(\"-\")).distinct().count();\n        return Long.toString(1 + count);\n    }\n}\n"
+        },
+        {
+          "name": "tests/1.in",
+          "language": "text",
+          "code": "LAZY 3 3 - 4\n"
+        },
+        {
+          "name": "tests/1.out",
+          "language": "text",
+          "code": "3\n"
+        },
+        {
+          "name": "tests/2.in",
+          "language": "text",
+          "code": "JOIN 2 3\n"
+        },
+        {
+          "name": "tests/2.out",
+          "language": "text",
+          "code": "1\n"
+        },
+        {
+          "name": "cham.mjs",
+          "language": "javascript",
+          "code": "#!/usr/bin/env node\n// CuongThai Code Lab · PRO192 (Java OOP) — LOCAL GRADER · MÁY CHẤM CHẠY TRÊN MÁY BẠN\n// Exercise / Bài: sb-63-2 — Query loop\n//\n//   node cham.mjs            compile src/ with javac, run every case, check the rules, print the score\n//   node cham.mjs --show     also print your whole output for every case (Hiện toàn bộ output của bạn)\n//   node cham.mjs --case 2   run only case 2 (Chỉ chạy ca 2)\n//\n// Needs: Node.js 18+ and a JDK (javac + java on PATH, or JAVA_HOME set). Windows: PowerShell or cmd · macOS: Terminal.\n// Cần: Node.js 18+ và JDK (javac + java trong PATH, hoặc đặt JAVA_HOME). The website grades this exercise too:\n// when this script prints ALL CHECKS PASSED, paste your code on the exercise page and press Submit (Nộp).\n// Do not edit this file — the expected outputs are inside it. Đừng sửa tệp này — output mong đợi nằm trong nó.\nimport { spawn, spawnSync } from 'node:child_process';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\n\nconst DE = {\n \"id\": \"sb-63-2\",\n \"title\": \"Query loop\",\n \"src\": \"src\",\n \"extra\": [],\n \"main\": \"Main\",\n \"javaMin\": 21,\n \"timeoutMs\": 3000,\n \"loose\": false,\n \"lab211\": false,\n \"release\": 21,\n \"rules\": [],\n \"cases\": [\n  {\n   \"name\": \"Sample\",\n   \"input\": \"LAZY 3 3 - 4\\n\",\n   \"expected\": \"3\\n\"\n  },\n  {\n   \"name\": \"Comparison\",\n   \"input\": \"JOIN 2 3\\n\",\n   \"expected\": \"1\\n\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMiIsImlucHV0IjoiTEFaWSAtXG4iLCJleHBlY3RlZCI6IjFcbiJ9\"\n  },\n  {\n   \"h\": \"eyJuYW1lIjoiQm91bmRhcnkgMyIsImlucHV0IjoiTEFaWSAxIDIgM1xuIiwiZXhwZWN0ZWQiOiI0XG4ifQ==\"\n  }\n ]\n};\n\nconst HERE = path.dirname(fileURLToPath(import.meta.url));\nconst args = process.argv.slice(2);\nconst SHOW = args.includes('--show');\nconst RECORD = args.includes('--record') ? args[args.indexOf('--record') + 1] : null;\nconst ONLY = args.includes('--case') ? Number(args[args.indexOf('--case') + 1]) : null;\nconst WIN = process.platform === 'win32';\nconst color = process.stdout.isTTY && !process.env.NO_COLOR;\nconst paint = (c, s) => (color ? `\\x1b[${c}m${s}\\x1b[0m` : s);\nconst ok = (s) => paint('32', s), bad = (s) => paint('31', s), dim = (s) => paint('2', s), bold = (s) => paint('1', s);\nconst ra = (s = '') => process.stdout.write(s + '\\n');\n\n// ── hidden cases are stored encoded so the problem stays a puzzle (ca ẩn được mã hoá) ──\nconst CASES = DE.cases.map((c) => (c.h ? { ...JSON.parse(Buffer.from(c.h, 'base64').toString('utf8')), hidden: true } : c));\n\n// ── 1. find javac / java ──\nfunction tool(name) {\n  const exe = name + (WIN ? '.exe' : '');\n  const fromHome = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', exe) : null;\n  for (const cand of [name, fromHome].filter(Boolean)) {\n    const r = spawnSync(cand, ['-version'], { encoding: 'utf8' });\n    if (!r.error) return { cmd: cand, version: `${r.stdout || ''}${r.stderr || ''}`.trim() };\n  }\n  return null;\n}\nconst javac = tool('javac');\nconst java = tool('java');\nif (!javac || !java) {\n  ra(bad('✘ javac/java not found — install a JDK first (Không tìm thấy javac/java — cài JDK trước).'));\n  ra('  Windows: install \"Eclipse Temurin JDK 17\" (adoptium.net), tick \"Set JAVA_HOME\" + \"Add to PATH\", open a NEW terminal.');\n  ra('  macOS:   brew install openjdk@17  (or the .pkg from adoptium.net), then open a new Terminal.');\n  ra('  Check / Kiểm tra:  javac -version   and   java -version');\n  process.exit(2);\n}\nconst major = (() => {\n  const m = /(?:javac|version)\\s+\"?(\\d+)(?:\\.(\\d+))?/.exec(javac.version) || [];\n  const a = Number(m[1]);\n  return a === 1 ? Number(m[2]) : a;\n})();\nif (major && major < DE.javaMin) {\n  ra(bad(`✘ Your javac is Java ${major}; this exercise needs Java ${DE.javaMin}+ (Bài này cần Java ${DE.javaMin} trở lên).`));\n  ra('  Install JDK 17 or 21 and put it first in PATH (or set JAVA_HOME), then run again.');\n  process.exit(2);\n}\n\n// ── 2. collect sources (src/ = your code · cham/ = the grader's test classes) ──\nfunction walk(dir, out = [], res = null) {\n  if (!fs.existsSync(dir)) return out;\n  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {\n    const p = path.join(dir, e.name);\n    if (e.isDirectory()) walk(p, out, res);\n    else if (e.name.endsWith('.java')) out.push(p);\n    else if (res && !e.name.startsWith('.')) res.push(p);\n  }\n  return out;\n}\n// resources next to the classes (e.g. constants/Language_en.properties of a ResourceBundle) go on the classpath too\nconst resources = [];\nconst mine = walk(path.join(HERE, DE.src), [], resources);\nconst extra = DE.extra.flatMap((d) => walk(path.join(HERE, d)));\nif (!mine.length) {\n  ra(bad(`✘ No .java file under ${DE.src}/ — put your code there (Không thấy tệp .java nào trong ${DE.src}/).`));\n  process.exit(1);\n}\n\nra(bold(`CuongThai Code Lab · ${DE.title}`));\nra(dim(`${javac.version.split('\\n')[0]} · ${mine.length} source file(s) in ${DE.src}/ · ${CASES.length} case(s) · ${DE.rules.length + (DE.lab211 ? LAB211().length : 0)} rule(s)`));\n\n// ── 3. compile ──\nconst build = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-build-'));\nconst work = fs.mkdtempSync(path.join(os.tmpdir(), 'ctcl-run-'));\nconst cleanup = () => { for (const d of [build, work]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* ignore */ } } };\nprocess.on('exit', cleanup);\nprocess.on('SIGINT', () => { cleanup(); process.exit(130); });\n// DE.release = 8: the LAB211 room runs JDK 8 — a newer javac is told to accept only Java 8 (var, List.of… are errors)\nconst release = DE.release && major > 8 ? ['--release', String(DE.release), '-Xlint:-options'] : [];\nconst cp = spawnSync(javac.cmd, [...release, '-encoding', 'UTF-8', '-nowarn', '-d', build, ...mine, ...extra], { encoding: 'utf8', maxBuffer: 1 << 24 });\nif (cp.status !== 0) {\n  ra(bad('✘ COMPILE ERROR — fix it first (Lỗi biên dịch — sửa trước đã):'));\n  ra(String(cp.stderr || cp.stdout).split(/\\r?\\n/).slice(0, 30).map((l) => '  ' + l.replace(HERE + path.sep, '')).join('\\n'));\n  ra(bad(`\\nScore / Điểm: 0/${CASES.length + DE.rules.length + (DE.lab211 ? LAB211().length : 0)}`));\n  process.exit(1);\n}\nif (DE.release && major > 8) ra(dim(`compiled with javac --release ${DE.release} (Java ${DE.release} syntax and API only · chỉ cú pháp và thư viện Java ${DE.release})`));\nfor (const f of resources) {\n  const to = path.join(build, path.relative(path.join(HERE, DE.src), f));\n  fs.mkdirSync(path.dirname(to), { recursive: true });\n  fs.copyFileSync(f, to);\n}\n\n// ── 4. run the cases ──\n// DE.homNay: the program prints TODAY's date ⇒ today's date (in that pattern) is replaced by the pattern itself\n// before comparing (the expected output already shows \"dd/MM/yyyy\"). DE.captcha: a random captcha ⇒ the grader reads it\n// from your output, types it back where the input says {CAP1} (1st character), {CAPMID} (2nd + 3rd) or {CAP} (all),\n// and shows it as XXXXX when comparing.\nconst two = (n) => String(n).padStart(2, '0');\nconst today = (() => {\n  if (!DE.homNay) return null;\n  const d = new Date();\n  return DE.homNay.replace('yyyy', String(d.getFullYear())).replace('MM', two(d.getMonth() + 1)).replace('dd', two(d.getDate()));\n})();\nconst capRe = DE.captcha ? new RegExp(DE.captcha.show, 'g') : null;\nfunction mask(out) {\n  let o = out;\n  if (today) o = o.split(today).join(DE.homNay);\n  if (capRe) o = o.replace(capRe, (m, g) => m.replace(g, DE.captcha.as));\n  return o;\n}\nconst norm = (s) => {\n  let lines = String(s).replace(/\\r\\n?/g, '\\n').split('\\n').map((l) => l.replace(/[ \\t]+$/, ''));\n  if (DE.loose) lines = lines.map((l) => l.replace(/[ \\t]+/g, ' ').trim());\n  while (lines.length && lines[lines.length - 1] === '') lines.pop();\n  return lines;\n};\nconst show = (s) => JSON.stringify(s ?? '').slice(1, -1);\n// a correct program prints a few KB; megabytes mean an endless loop ⇒ stop it at once instead of waiting for the timeout\nconst MAX_OUT = 2 << 20;\nconst javaArgs = (c) => ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US',\n  '-cp', build, ...(c.argsJava || []), DE.main, ...(c.args || [])];\n// Captcha runs: the input is typed line by line; at a {CAP…} line the grader waits until the program is idle at a prompt,\n// takes the LAST captcha it printed and fills it in.\nfunction runLive(c, input, dir) {\n  return new Promise((done) => {\n    const p = spawn(java.cmd, javaArgs(c), { cwd: dir });\n    let out = '', err = '', last = Date.now(), finished = false, timedOut = false, tooBig = false;\n    const caps = () => [...out.matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]);\n    p.stdout.setEncoding('utf8');\n    p.stderr.setEncoding('utf8');\n    p.stdout.on('data', (d) => { out += d; last = Date.now(); if (out.length > MAX_OUT) { tooBig = true; p.kill(); } });\n    p.stderr.on('data', (d) => { err += d; last = Date.now(); });\n    p.stdin.on('error', () => { /* program ended early */ });\n    const killer = setTimeout(() => { timedOut = true; p.kill(); }, DE.timeoutMs);\n    p.on('close', (code, signal) => { finished = true; clearTimeout(killer); done({ stdout: out, stderr: err, status: code, signal, error: timedOut ? { code: 'ETIMEDOUT' } : tooBig ? { code: 'ENOBUFS' } : null }); });\n    const lines = String(input).replace(/\\n$/, '').split('\\n');\n    const prompt = new RegExp(DE.captcha.prompt);\n    (async () => {\n      for (const line of lines) {\n        if (finished) return;\n        if (/\\{CAP(1|MID)?\\}/.test(line)) {\n          // wait: idle 200 ms at the captcha prompt (or idle 1.5 s anywhere — your prompt may differ)\n          for (;;) {\n            await new Promise((r) => setTimeout(r, 25));\n            if (finished) return;\n            const idle = Date.now() - last;\n            const tail = out.slice(out.lastIndexOf('\\n') + 1);\n            if ((idle >= 200 && prompt.test(tail)) || idle >= 1500) break;\n          }\n          const all = caps();\n          const cap = all.length ? all[all.length - 1] : '';\n          p.stdin.write(line.replace('{CAP1}', cap.slice(0, 1)).replace('{CAPMID}', cap.slice(1, 3)).replace('{CAP}', cap) + '\\n');\n        } else p.stdin.write(line + '\\n');\n      }\n      p.stdin.end();\n    })();\n  });\n}\nasync function runCase(c) {\n  const dir = fs.mkdtempSync(path.join(work, 'case-'));\n  for (const [f, text] of Object.entries(c.files || (c.filesRef ? DE.shared[c.filesRef] : {}))) {\n    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });\n    fs.writeFileSync(path.join(dir, f), text);\n  }\n  const sessions = c.sessions || [c.input ?? ''];\n  let out = '', err = '', crash = null;\n  let caps = [];\n  for (const [i, input] of sessions.entries()) {\n    if (crash) break;\n    if (i > 0) out += `===== RESTART: session ${i + 1} (same folder, files kept) =====\\n`;\n    const r = DE.captcha ? await runLive(c, input, dir)\n      : spawnSync(java.cmd, javaArgs(c), { cwd: dir, input, encoding: 'utf8', timeout: DE.timeoutMs, maxBuffer: MAX_OUT });\n    if (capRe) caps = caps.concat([...String(r.stdout || '').matchAll(new RegExp(DE.captcha.show, 'g'))].map((m) => m[1]));\n    out += mask(r.stdout || '');\n    err += r.stderr || '';\n    if (r.error && r.error.code === 'ENOBUFS') crash = `STOPPED: more than ${MAX_OUT >> 20} MB of output — an endless loop, often after the input ran out (a catch (Exception) around nextLine() keeps asking forever at the end of the input) · in quá ${MAX_OUT >> 20} MB — vòng lặp vô tận, thường do hết input mà vẫn hỏi lại`;\n    else if (r.error && r.error.code === 'ETIMEDOUT') crash = `TIMEOUT after ${DE.timeoutMs} ms — an endless loop? (e.g. the menu never reads the exit choice) · quá giờ — vòng lặp vô tận?`;\n    else if (r.status !== 0 || /Exception in thread|^Exception|Error: /m.test(r.stderr || '')) {\n      crash = `CRASHED (exit ${r.status ?? r.signal}) · chương trình SẬP:\\n${String(r.stderr || '').split(/\\r?\\n/).filter(Boolean).slice(0, 6).map((l) => '      ' + l).join('\\n')}`;\n    }\n  }\n  // the captcha must be NEW at every login: 3+ captchas in one run that are all equal ⇒ not random\n  if (!crash && DE.captcha && caps.length >= 3 && new Set(caps).size === 1) {\n    crash = `the captcha \"${caps[0]}\" is the same at all ${caps.length} logins — generate a new random one each time · captcha phải sinh ngẫu nhiên MỚI mỗi lần đăng nhập`;\n  }\n  return { out, err, crash };\n}\n\nconst results = [];\nconst record = [];\nfor (const [i, c] of CASES.entries()) {\n  if (ONLY && ONLY !== i + 1) continue;\n  const r = await runCase(c);\n  record.push({ out: r.out, crash: r.crash });\n  if (RECORD) continue;\n  const want = norm(c.expected), got = norm(r.out);\n  const diffs = [];\n  for (let k = 0; k < Math.max(want.length, got.length); k++) {\n    if (want[k] !== got[k]) diffs.push(k);\n  }\n  const pass = !r.crash && diffs.length === 0;\n  const label = `case ${i + 1}${c.hidden ? ' (hidden · ẩn)' : ''} — ${c.name}`;\n  results.push(pass);\n  ra(`${pass ? ok('✔') : bad('✘')} ${label}`);\n  if (r.crash) ra(bad(`    ${r.crash}`));\n  if (diffs.length) {\n    ra(`    ${diffs.length} line(s) differ (dòng khác) — expected ${want.length} line(s), you printed ${got.length}:`);\n    for (const k of diffs.slice(0, 6)) {\n      ra(`    line ${k + 1}:`);\n      ra(`      expected / cần : ${k < want.length ? `\"${show(want[k])}\"` : dim('(no line · không có dòng)')}`);\n      ra(`      yours / bạn in: ${k < got.length ? `\"${show(got[k])}\"` : dim('(no line · thiếu dòng)')}`);\n    }\n    if (diffs.length > 6) ra(dim(`    … and ${diffs.length - 6} more (còn ${diffs.length - 6} dòng khác) — run with --show`));\n  }\n  if (SHOW || (!pass && !c.hidden && ONLY)) {\n    ra(dim('    ── input ──')); ra(dim((c.sessions || [c.input ?? '']).join('\\n— next session —\\n').replace(/^/gm, '    | ')));\n    ra(dim('    ── your output ──')); ra(dim(r.out.replace(/^/gm, '    | ')));\n  }\n}\nif (RECORD) {\n  fs.writeFileSync(path.resolve(RECORD), JSON.stringify(record));\n  process.exit(0);\n}\n\n// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──\nfunction strip(src, keep = false) {\n  let o = '', i = 0;\n  const n = src.length;\n  while (i < n) {\n    const c = src[i], d = src[i + 1];\n    if (c === '/' && d === '/') { while (i < n && src[i] !== '\\n') { o += ' '; i++; } continue; }\n    if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\\n' ? '\\n' : ' '; i++; } o += '  '; i += 2; continue; }\n    if (c === '\"' && src.startsWith('\"\"\"', i)) { o += '\"\"'; i += 3; while (i < n && !src.startsWith('\"\"\"', i)) { o += src[i] === '\\n' || keep ? src[i] : ''; i++; } i += 3; continue; }\n    if (c === '\"' || c === \"'\") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\\n') { const k = src[i] === '\\\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }\n    o += c; i++;\n  }\n  return o;\n}\nconst files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));\nconst lineOf = (code, idx) => code.slice(0, idx).split('\\n').length;\nfunction regexRule(r) {\n  const re = new RegExp(r.re, r.flags || 'gm');\n  const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\\bScanner\\b/.test(f.code)));\n  const hits = [];\n  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }\n  if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];\n  return hits;\n}\nfunction LAB211() {\n  return [\n    { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\\bSystem\\s*\\.\\s*exit\\s*\\(` },\n    // only files that use a Scanner: Random.nextInt() is not keyboard input\n    { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\\.\\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\\s*\\(`, scanner: true },\n    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only \"new ArrayList<>()\" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ \"new ArrayList<>()\" mới dùng lớp cụ thể', re: String.raw`(?<!\\bnew\\s+(?:java\\.util\\.)?)(?<!\\bextends\\s+)\\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\\s*<` },\n    { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}` },\n    { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },\n    { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },\n    { id: 'L7', en: '@Override on toString/equals/hashCode/compareTo/compare', vi: '@Override trên toString/equals/hashCode/compareTo/compare', fn: overrides },\n  ];\n}\nfunction fieldsPrivate() {\n  const hits = [];\n  for (const f of files) {\n    if (/\\binterface\\s+\\w+/.test(f.code) && !/\\bclass\\s+\\w+/.test(f.code)) continue;\n    let depth = 0;\n    f.code.split('\\n').forEach((line, i) => {\n      const s = line.trim();\n      if (depth === 1 && /;\\s*$/.test(s) && !/[()]/.test(s.split('=')[0]) && !/^(return|throw|package|import)\\b/.test(s)\n        && /^((public|protected|private|static|final|transient|volatile)\\s+)*[\\w<>[\\],.? ]+\\s+\\w+\\s*(=.*)?;$/.test(s)) {\n        const mods = s.match(/^((public|protected|private|static|final|transient|volatile)\\s+)*/)[0];\n        if (!/\\bprivate\\b/.test(mods) && !(/\\bstatic\\b/.test(mods) && /\\bfinal\\b/.test(mods))) hits.push(`${f.name}:${i + 1}`);\n      }\n      depth += (line.match(/\\{/g) || []).length - (line.match(/\\}/g) || []).length;\n    });\n  }\n  return hits;\n}\nfunction switchDefault() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/\\bswitch\\s*\\(/g)) {\n      let i = f.code.indexOf('{', m.index), depth = 0, j = i;\n      for (; j < f.code.length; j++) { if (f.code[j] === '{') depth++; else if (f.code[j] === '}' && --depth === 0) break; }\n      if (!/\\bdefault\\b/.test(f.code.slice(i, j))) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);\n    }\n  }\n  return hits;\n}\nfunction overrides() {\n  const hits = [];\n  for (const f of files) {\n    for (const m of f.code.matchAll(/^[ \\t]*public\\s+[\\w<>[\\]]+\\s+(toString|equals|hashCode|compareTo|compare)\\s*\\(/gm)) {\n      const before = f.code.slice(0, m.index).replace(/\\s+$/, '');\n      if (!/@Override$/.test(before)) hits.push(`${f.name}:${lineOf(f.code, m.index)} ${m[1]}()`);\n    }\n  }\n  return hits;\n}\nconst rules = [...DE.rules, ...(DE.lab211 ? LAB211() : [])];\nif (rules.length && !ONLY) ra(dim('── rules · luật ──'));\nfor (const r of ONLY ? [] : rules) {\n  const hits = r.fn ? r.fn() : regexRule(r);\n  results.push(hits.length === 0);\n  ra(`${hits.length ? bad('✘') : ok('✔')} rule ${r.id}: ${r.en} ${dim('· ' + r.vi)}`);\n  if (hits.length) ra(bad(`    at / tại: ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ` (+${hits.length - 5})` : ''}`));\n}\n\n// ── 6. score ──\nconst passed = results.filter(Boolean).length;\nra('');\nif (passed === results.length && !ONLY) {\n  ra(ok(bold(`Score / Điểm: ${passed}/${results.length} — ALL CHECKS PASSED · ĐẠT TẤT CẢ`)));\n  ra('Now paste your code on the exercise page and press Submit (Nộp) so it counts as solved.');\n  process.exitCode = 0;\n} else {\n  ra(bad(bold(`Score / Điểm: ${passed}/${results.length} (${Math.round((100 * passed) / Math.max(1, results.length))}%) — not yet · chưa đạt`)));\n  ra(dim('Tip: node cham.mjs --case N --show  prints the input and your whole output for case N.'));\n  process.exitCode = 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Why do two tickets for one device cost only one extra query? Within a persistence context a loaded device is kept (first-level cache) and reused. So count <strong>distinct</strong> IDs, not tickets.</p><p>The formula: <code>JOIN</code> is always 1; <code>LAZY</code> is 1 for the page plus the number of distinct IDs, ignoring <code>-</code>.</p><pre>String[] p = line.split(\" \");\nif (p[0].equals(\"JOIN\")) return \"1\";\nlong count = Arrays.stream(p).skip(1).filter(s -&gt; !s.equals(\"-\")).distinct().count();\nreturn Long.toString(1 + count);</pre><p><strong>Trace</strong> <code>LAZY 3 3 - 4</code>: IDs <code>3, 3, -, 4</code>; drop <code>-</code>, deduplicate to <code>3, 4</code>; total 3. <code>JOIN 2 3</code> gives 1. <code>LAZY -</code> gives 1: no link, nothing to load. <code>LAZY 1 2 3</code> gives 4.</p><p>Without <code>distinct</code> the first line gives 4. Keeping <code>-</code> also overcounts. The starter always returns 1.</p><p>This sharing is what hides N+1 during development: test data with a single device costs 2 queries, and only production with hundreds is slow. In query budget tests give every ticket its own device.</p><p>Interview: name N+1, how to measure it (SQL logging, <code>Statistics</code>) and the remedies: <code>join fetch</code>, <code>@EntityGraph</code>, <code>@BatchSize</code>, projections.</p>",
+      "solutionExplanationHtmlVi": "<p>Vì sao hai phiếu cùng thiết bị chỉ tốn thêm một câu? Trong một persistence context, thiết bị đã nạp được giữ lại (cache cấp một) và dùng lại. Nên đếm số id <strong>khác nhau</strong>, không đếm số phiếu.</p><p>Công thức: <code>JOIN</code> luôn là 1; <code>LAZY</code> là 1 cho trang, cộng số id khác nhau, bỏ dấu <code>-</code>.</p><pre>String[] p = line.split(\" \");\nif (p[0].equals(\"JOIN\")) return \"1\";\nlong count = Arrays.stream(p).skip(1).filter(s -&gt; !s.equals(\"-\")).distinct().count();\nreturn Long.toString(1 + count);</pre><p><strong>Chạy tay</strong> <code>LAZY 3 3 - 4</code>: các id là <code>3, 3, -, 4</code>; bỏ <code>-</code>, loại trùng còn <code>3, 4</code>; tổng 3. <code>JOIN 2 3</code> ra 1. <code>LAZY -</code> ra 1: không có liên kết thì không có gì để tải. <code>LAZY 1 2 3</code> ra 4.</p><p>Quên <code>distinct</code> thì dòng đầu ra 4. Quên bỏ <code>-</code> cũng tính thừa. Bản đầu luôn trả 1.</p><p>Chính việc dùng chung này làm N+1 khó thấy khi phát triển: dữ liệu thử toàn một thiết bị thì chỉ có 2 câu, lên thật với hàng trăm thiết bị mới chậm. Khi test ngân sách truy vấn, hãy cho mỗi phiếu một thiết bị riêng.</p><p>Phỏng vấn: nêu được N+1, cách đo (bật log SQL, <code>Statistics</code>) và các thuốc: <code>join fetch</code>, <code>@EntityGraph</code>, <code>@BatchSize</code>, projection.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "java",
+        "chayTaiMay": {
+          "lenh": "node cham.mjs",
+          "lyDo": "java",
+          "runner": "javac+java",
+          "java": 21,
+          "main": "Main",
+          "tep": [
+            "src/Main.java",
+            "src/Task.java"
+          ],
+          "ca": 4,
+          "caAn": 2,
+          "luat": []
+        },
+        "javaVao": {
+          "main": "Main",
+          "release": 21
+        },
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": "Sample",
+            "nhap": "LAZY 3 3 - 4\n",
+            "mongDoi": "3\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Comparison",
+            "nhap": "JOIN 2 3\n",
+            "mongDoi": "1\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 2",
+            "an": true,
+            "nhap": "LAZY -\n",
+            "mongDoi": "1\n"
+          },
+          {
+            "kiem": "chay",
+            "moTa": "Boundary 3",
+            "an": true,
+            "nhap": "LAZY 1 2 3\n",
+            "mongDoi": "4\n"
+          }
+        ]
+      },
+      "gradeKind": "java",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting every row yields five instead of three.|||Đếm từng dòng cho 5 thay vì 3."
+        },
+        {
+          "loi": "Do two tickets with the same ID need two lookups? Count distinct devices and skip empty links.|||Hai phiếu trùng id có cần đọc lại cùng vật không? Đếm thiết bị khác nhau, bỏ liên kết trống."
+        }
+      ]
+    },
+    {
+      "title": "List query budget",
+      "language": "java",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 30,
+      "points": 15,
+      "concepts": [
+        "Relationships: @ManyToOne, @OneToMany, @ManyToMany",
+        "Debug",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Vững",
+        "Sửa lỗi"
+      ],
+      "problemHtml": "<p>The desk wants fewer reads without changing the three names. The team allows one statement.</p><p>A fetch join requests related data in the same query. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Open lesson</a></p><h4>Your task · Desk.java</h4><ul><li>Fetch device in the same SELECT.</li><li>Preserve LAZY and ID order.</li><li>Inspect statistics after clear.</li></ul><h4>Predict before running</h4><p>How many statements do you expect after clear?</p><h4>Where to start</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> queryBudget resets statistics after setup. noLoans tries an empty list.</li><li><code>src/main/java/lab/Desk.java</code> Loans declares JPQL. Desk reads labels from each Loan.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/java/lab/App.java</code> Spring Boot entry point in the lab package</li></ol><p>IntelliJ or VS Code · Open the folder containing pom.xml · Run mvn test before and after editing Desk.java · Leave DeskTest.java intact</p><p>DeskTest.queryBudget · On the first red line look for the test name and expected versus actual, or Caused by if startup fails</p><p>List query budget · Initially queryBudget fail → After the fix, 2/2 pass with no skips.</p><p>H2 2.3.232 in memory · Hibernate SQL for H2</p><h4>Starter</h4><pre>Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\n[Mic, Lens, Tripod] statements=4</pre><h4>After the fix</h4><pre>Hibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\n[Mic, Lens, Tripod] statements=1</pre><p>The query now includes label. Three reads use loaded data, leaving the counter at one.</p><p>Check panel · Paste a log or screenshot, then send it to the tutor in chat with the title List query budget</p>",
+      "problemHtmlVi": "<p>Quầy muốn giảm số lượt đọc mà không đổi ba tên trên màn hình. Nhóm đặt giới hạn một câu SQL.</p><p>Fetch join yêu cầu Hibernate tải cả dữ liệu liên quan trong cùng truy vấn. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Xem bài học</a></p><h4>Việc của bạn · Desk.java</h4><ul><li>Sửa JPQL để lấy luôn device trong cùng SELECT.</li><li>Giữ LAZY và thứ tự id.</li><li>Xem thống kê sau khi clear.</li></ul><h4>Tự hỏi trước khi chạy</h4><p>Bạn đoán bộ đếm tăng bao nhiêu lần sau clear?</p><h4>Mở tệp theo thứ tự này</h4><ol><li><code>src/test/java/lab/DeskTest.java</code> queryBudget đặt lại thống kê sau khi tạo dữ liệu. noLoans thử danh sách rỗng.</li><li><code>src/main/java/lab/Desk.java</code> Loans khai báo JPQL, Desk đọc nhãn từ từng Loan.</li><li><code>pom.xml</code> Maven · JDK 21 · Spring Boot 4.1.2 · JUnit</li><li><code>src/main/java/lab/App.java</code> Điểm khởi động của Spring Boot trong gói lab</li></ol><p>IntelliJ hoặc VS Code · Mở thư mục chứa pom.xml · Chạy mvn test trước và sau khi sửa Desk.java · Giữ nguyên DeskTest.java</p><p>DeskTest.queryBudget · Dòng đỏ đầu tiên cần tìm tên phép kiểm, expected (kỳ vọng) và actual (thực tế) hoặc Caused by (nguyên nhân) nếu Spring dừng sớm</p><p>Ngân sách cho danh sách · Ban đầu trượt queryBudget → Sau khi sửa, 2/2 đạt, không bỏ qua ca nào.</p><p>H2 2.3.232 trong bộ nhớ · SQL do Hibernate tạo cho H2</p><h4>Bản đầu</h4><pre>Hibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select d1_0.id,d1_0.label from device d1_0 where d1_0.id=?\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id from loan l1_0 order by l1_0.id\n[Mic, Lens, Tripod] statements=4</pre><h4>Sau khi sửa</h4><pre>Hibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\n[Mic, Lens, Tripod] statements=1</pre><p>Câu truy vấn mới chứa cả cột label. Ba lần đọc nhãn dùng dữ liệu sẵn có nên bộ đếm dừng ở 1.</p><p>Kiểm bài · Dán log hoặc ảnh chụp, rồi gửi trợ giảng qua chat kèm tên Ngân sách cho danh sách</p>",
+      "inputSpec": "Maven project and fixtures in DeskTest.java.|||Dự án Maven và dữ liệu trong DeskTest.java.",
+      "outputSpec": "Initially queryBudget fail. After the fix, 2/2 pass with no skips. Compare the results below. Test order can vary.|||Ban đầu trượt queryBudget. Sau khi sửa, 2/2 đạt, không bỏ qua ca nào. So kết quả bên dưới. Thứ tự giữa các test có thể khác.",
+      "constraints": "Spring Boot 4.1.2 · Java 21 · mvn test\nUses H2 2.3.232 in memory. Hibernate emits SQL for the H2 dialect. PostgreSQL locking, types and plans are outside these checks.|||Dùng H2 2.3.232 trong RAM. SQL do Hibernate sinh theo dialect H2. Chưa kiểm hành vi khoá, kiểu dữ liệu hay kế hoạch chạy trên PostgreSQL.",
+      "examplesJson": [
+        {
+          "input": "mvn test",
+          "output": "Hibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\n[Mic, Lens, Tripod] statements=1",
+          "explanation": "The query now includes label. Three reads use loaded data, leaving the counter at one.|||Câu truy vấn mới chứa cả cột label. Ba lần đọc nhãn dùng dữ liệu sẵn có nên bộ đếm dừng ở 1."
+        }
+      ],
+      "hintsJson": [
+        "How many statements do you expect after clear?|||Bạn đoán bộ đếm tăng bao nhiêu lần sau clear?",
+        "queryBudget resets statistics after setup. noLoans tries an empty list.|||queryBudget đặt lại thống kê sau khi tạo dữ liệu. noLoans thử danh sách rỗng.",
+        "Loans declares JPQL. Desk reads labels from each Loan.|||Loans khai báo JPQL, Desk đọc nhãn từ từng Loan."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-data-jpa</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>com.h2database</groupId>\n      <artifactId>h2</artifactId>\n      <version>2.3.232</version>\n      <scope>runtime</scope>\n    </dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\n@Entity\nclass Device {\n    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)\n    Long id;\n    String label;\n    String label() { return label; }\n    protected Device() {}\n    Device(String label) { this.label = label; }\n}\n\ninterface Devices extends JpaRepository<Device,Long> {\n    List<Device> findByLabel(String label);\n}\n\n@Entity\nclass Loan {\n    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)\n    Long id;\n    @ManyToOne(fetch=FetchType.LAZY, optional=false)\n    Device device;\n    protected Loan() {}\n    Loan(Device device) { this.device = device; }\n}\n\ninterface Loans extends JpaRepository<Loan,Long> {\n    @Query(\"select l from Loan l join l.device order by l.id\")\n    List<Loan> list();\n}\n\n@Service\nclass Desk {\n    private final Loans loans;\n    Desk(Loans loans) { this.loans = loans; }\n\n    @Transactional(readOnly=true)\n    public List<String> labels() {\n        return loans.list().stream().map(l -> l.device.label()).toList();\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n    static org.springframework.context.ConfigurableApplicationContext db() {\n        return new SpringApplicationBuilder(App.class)\n            .web(WebApplicationType.NONE)\n            .properties(\"spring.datasource.url=jdbc:h2:mem:desk\",\n                        \"spring.jpa.hibernate.ddl-auto=create-drop\",\n                        \"spring.jpa.show-sql=true\",\n                        \"spring.main.banner-mode=off\",\n                        \"logging.level.root=WARN\")\n            .run();\n    }\n\n\n    @Test void queryBudget() {\n        try (var ctx = db()) {\n            var devices = ctx.getBean(Devices.class);\n            var loans = ctx.getBean(Loans.class);\n            for (String name : List.of(\"Mic\",\"Lens\",\"Tripod\")) {\n                loans.save(new Loan(devices.save(new Device(name))));\n            }\n            var stats = ctx.getBean(EntityManagerFactory.class)\n                .unwrap(org.hibernate.SessionFactory.class).getStatistics();\n            stats.setStatisticsEnabled(true);\n            stats.clear();\n            var labels = ctx.getBean(Desk.class).labels();\n            show(labels + \" statements=\" + stats.getPrepareStatementCount());\n            assertEquals(List.of(\"Mic\",\"Lens\",\"Tripod\"), labels);\n            assertEquals(1, stats.getPrepareStatementCount());\n        }\n    }\n\n    @Test void noLoans() {\n        try (var ctx = db()) {\n            assertTrue(ctx.getBean(Desk.class).labels().isEmpty());\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/main/java/lab/App.java",
+          "language": "java",
+          "code": "package lab;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.SpringApplication;\n\n@SpringBootApplication\npublic class App {\n    public static void main(String[] args) {\n        SpringApplication.run(App.class, args);\n    }\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "pom.xml",
+          "language": "text",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>4.1.2</version>\n    <relativePath/>\n  </parent>\n  <groupId>lab.devices</groupId>\n  <artifactId>counter</artifactId>\n  <version>1.0.0</version>\n  <properties>\n    <java.version>21</java.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-validation</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-webmvc-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-data-jpa</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>com.h2database</groupId>\n      <artifactId>h2</artifactId>\n      <version>2.3.232</version>\n      <scope>runtime</scope>\n    </dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+        },
+        {
+          "name": "src/main/java/lab/Desk.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\n@Entity\nclass Device {\n    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)\n    Long id;\n    String label;\n    String label() { return label; }\n    protected Device() {}\n    Device(String label) { this.label = label; }\n}\n\ninterface Devices extends JpaRepository<Device,Long> {\n    List<Device> findByLabel(String label);\n}\n\n@Entity\nclass Loan {\n    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)\n    Long id;\n    @ManyToOne(fetch=FetchType.LAZY, optional=false)\n    Device device;\n    protected Loan() {}\n    Loan(Device device) { this.device = device; }\n}\n\ninterface Loans extends JpaRepository<Loan,Long> {\n    @Query(\"select l from Loan l join fetch l.device order by l.id\")\n    List<Loan> list();\n}\n\n@Service\nclass Desk {\n    private final Loans loans;\n    Desk(Loans loans) { this.loans = loans; }\n\n    @Transactional(readOnly=true)\n    public List<String> labels() {\n        return loans.list().stream().map(l -> l.device.label()).toList();\n    }\n}\n"
+        },
+        {
+          "name": "src/test/java/lab/DeskTest.java",
+          "language": "java",
+          "code": "package lab;\n\nimport java.util.*;\nimport java.time.*;\nimport org.springframework.context.annotation.*;\nimport org.springframework.stereotype.Service;\nimport org.springframework.context.annotation.Scope;\nimport org.springframework.beans.factory.annotation.*;\nimport org.springframework.boot.autoconfigure.condition.*;\nimport org.springframework.boot.context.properties.*;\nimport org.springframework.validation.annotation.Validated;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.http.*;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.*;\nimport jakarta.persistence.*;\nimport org.springframework.data.jpa.repository.*;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.data.repository.query.Param;\nimport org.springframework.data.domain.*;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.builder.SpringApplicationBuilder;\nimport org.springframework.boot.WebApplicationType;\n\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.springframework.test.web.servlet.*;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\nimport org.springframework.mock.web.MockMultipartFile;\nimport org.springframework.boot.test.context.runner.ApplicationContextRunner;\n\nclass DeskTest {\n    static void show(String line) {\n        System.out.println(\"OBS \" + line);\n    }\n\n    static ResultActions log(ResultActions action) throws Exception {\n        var response = action.andReturn().getResponse();\n        show(response.getStatus() + \" \" + response.getContentAsString());\n        return action;\n    }\n\n    static MockMvc mvc(Object controller) {\n        return MockMvcBuilders.standaloneSetup(controller).build();\n    }\n\n    static AnnotationConfigApplicationContext context(Class<?>... configs) {\n        return new AnnotationConfigApplicationContext(configs);\n    }\n\n    static org.springframework.context.ConfigurableApplicationContext db() {\n        return new SpringApplicationBuilder(App.class)\n            .web(WebApplicationType.NONE)\n            .properties(\"spring.datasource.url=jdbc:h2:mem:desk\",\n                        \"spring.jpa.hibernate.ddl-auto=create-drop\",\n                        \"spring.jpa.show-sql=true\",\n                        \"spring.main.banner-mode=off\",\n                        \"logging.level.root=WARN\")\n            .run();\n    }\n\n\n    @Test void queryBudget() {\n        try (var ctx = db()) {\n            var devices = ctx.getBean(Devices.class);\n            var loans = ctx.getBean(Loans.class);\n            for (String name : List.of(\"Mic\",\"Lens\",\"Tripod\")) {\n                loans.save(new Loan(devices.save(new Device(name))));\n            }\n            var stats = ctx.getBean(EntityManagerFactory.class)\n                .unwrap(org.hibernate.SessionFactory.class).getStatistics();\n            stats.setStatisticsEnabled(true);\n            stats.clear();\n            var labels = ctx.getBean(Desk.class).labels();\n            show(labels + \" statements=\" + stats.getPrepareStatementCount());\n            assertEquals(List.of(\"Mic\",\"Lens\",\"Tripod\"), labels);\n            assertEquals(1, stats.getPrepareStatementCount());\n        }\n    }\n\n    @Test void noLoans() {\n        try (var ctx = db()) {\n            assertTrue(ctx.getBean(Desk.class).labels().isEmpty());\n        }\n    }\n}\n"
+        },
+        {
+          "name": "src/main/java/lab/App.java",
+          "language": "java",
+          "code": "package lab;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.SpringApplication;\n\n@SpringBootApplication\npublic class App {\n    public static void main(String[] args) {\n        SpringApplication.run(App.class, args);\n    }\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>queryBudget</code> prints the right <code>[Mic, Lens, Tripod]</code> but <code>statements=4</code> instead of 1. The data is correct, so only counting statements exposes it. The log: one <code>select</code> from <code>loan</code>, then three from <code>device</code> by ID.</p><p>Change <code>join</code> to <code>join fetch</code>: joining to filter becomes joining to <strong>load</strong>. The relation stays <code>LAZY</code>; only this query brings it along.</p><pre>Hibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\n[Mic, Lens, Tripod] statements=1</pre><p><strong>Trace:</strong> one statement returns both the <code>l.*</code> and <code>d.*</code> columns. Hibernate builds three <code>Loan</code>s with <code>device</code> already there; <code>label()</code> issues nothing. <code>noLoans</code> is still empty.</p><p><strong>Wrong fix:</strong> changing the relation to <code>FetchType.EAGER</code>. For a handwritten JPQL query Hibernate still runs your statement and then fetches each <code>device</code>, and every other use of <code>Loan</code> is forced to load too. Removing <code>@Transactional</code> is worse: the proxy cannot load and throws <code>LazyInitializationException</code>.</p><p><strong>At work,</strong> <code>join fetch</code> on a many-to-one like this is cheap. Fetching a child <strong>collection</strong> and paging is different: Hibernate may have to page in memory. Know that limit before applying it everywhere.</p>",
+      "solutionExplanationHtmlVi": "<p><code>queryBudget</code> in đúng <code>[Mic, Lens, Tripod]</code> nhưng <code>statements=4</code> thay vì 1. Dữ liệu đúng nên chỉ có đếm câu lệnh mới lộ. Log: một <code>select</code> từ <code>loan</code>, rồi ba <code>select</code> từ <code>device</code> theo id.</p><p>Đổi <code>join</code> thành <code>join fetch</code>: nối để lọc thành nối để <strong>nạp luôn</strong>. <code>LAZY</code> trên quan hệ vẫn giữ, chỉ truy vấn này lấy kèm.</p><pre>Hibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\nHibernate: select l1_0.id,l1_0.device_id,d1_0.id,d1_0.label from loan l1_0 join device d1_0 on d1_0.id=l1_0.device_id order by l1_0.id\n[Mic, Lens, Tripod] statements=1</pre><p><strong>Chạy tay:</strong> một câu trả về cả cột <code>l.*</code> và <code>d.*</code>. Hibernate dựng ba <code>Loan</code> với <code>device</code> đã sẵn; <code>label()</code> không phát thêm gì. <code>noLoans</code> vẫn rỗng.</p><p><strong>Sửa nhầm:</strong> đổi quan hệ sang <code>FetchType.EAGER</code>. Với truy vấn JPQL tự viết, Hibernate vẫn chạy câu của bạn rồi mới đi lấy từng <code>device</code>, và mọi nơi khác dùng <code>Loan</code> bị ép tải theo. Bỏ <code>@Transactional</code> thì tệ hơn: proxy không nạp được, ném <code>LazyInitializationException</code>.</p><p><strong>Đi làm:</strong> <code>join fetch</code> một quan hệ nhiều-một như đây rẻ. Fetch một <strong>danh sách</strong> con rồi phân trang là chuyện khác: Hibernate có thể phải phân trang trong bộ nhớ. Hãy biết giới hạn đó trước khi áp dụng khắp nơi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "manual"
+      },
+      "gradeKind": "manual",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "EAGER alone does not guarantee one SELECT.|||Chỉ đổi sang EAGER không đảm bảo một SELECT."
+        },
+        {
+          "loi": "How many statements do you expect after clear? queryBudget resets statistics after setup. noLoans tries an empty list.|||Bạn đoán bộ đếm tăng bao nhiêu lần sau clear? queryBudget đặt lại thống kê sau khi tạo dữ liệu. noLoans thử danh sách rỗng."
+        }
+      ]
+    },
+    {
+      "title": "Loans with device names",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 25,
+      "concepts": [
+        "Relationships: @ManyToOne, @OneToMany, @ManyToMany",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>An old ticket loses its device reference. The desk must still display the ticket number.</p><p>LEFT JOIN preserves left-side rows without matching right-side rows. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Open lesson</a></p><h4>Your task · query.sql</h4><ul><li>Return loan_id and label for every loan.</li><li>Preserve missing devices.</li><li>Sort by loan_id ascending.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Sample result</h4><pre>loan_id | label\n--------+------\n10      | Mic  \n11      | Mic  \n12      | Lens \n13      | Mic</pre><p>Tickets 10 and 11 both show Mic. An unlinked ticket retains its number with a NULL label.</p>",
+      "problemHtmlVi": "<p>Một phiếu cũ mất liên kết tới thiết bị. Quầy vẫn phải hiển thị số phiếu đó.</p><p>LEFT JOIN giữ dòng bên trái ngay cả khi thiếu dòng tương ứng bên phải. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Xem bài học</a></p><h4>Việc của bạn · query.sql</h4><ul><li>Trả loan_id và label cho mọi phiếu, giữ cả dòng thiếu thiết bị.</li><li>Sắp tăng loan_id.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Kết quả trên dữ liệu mẫu</h4><pre>loan_id | label\n--------+------\n10      | Mic  \n11      | Mic  \n12      | Lens \n13      | Mic</pre><p>Phiếu 10 và 11 đều hiện Mic. Phiếu không có thiết bị vẫn hiện số với nhãn NULL.</p>",
+      "inputSpec": "Tables and rows in setup.sql.|||Bảng và dữ liệu trong setup.sql.",
+      "outputSpec": "Return loan_id and label for every loan. Preserve missing devices. Sort by loan_id ascending.|||Trả loan_id và label cho mọi phiếu, giữ cả dòng thiếu thiết bị. Sắp tăng loan_id.",
+      "constraints": "PostgreSQL. Leave setup.sql intact. Each run gets fresh data.|||PostgreSQL. Giữ nguyên setup.sql. Mỗi lần chạy có dữ liệu riêng.",
+      "examplesJson": [
+        {
+          "input": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+          "output": "loan_id | label\n--------+------\n10      | Mic  \n11      | Mic  \n12      | Lens \n13      | Mic  ",
+          "explanation": "Tickets 10 and 11 both show Mic. An unlinked ticket retains its number with a NULL label.|||Phiếu 10 và 11 đều hiện Mic. Phiếu không có thiết bị vẫn hiện số với nhãn NULL."
+        }
+      ],
+      "hintsJson": [
+        "Which side must retain every row?|||Bên nào cần giữ mọi dòng?",
+        "Start with the loan table.|||Bắt đầu từ bảng phiếu.",
+        "Choose a join that preserves missing matches.|||Chọn kiểu nối giữ dòng khi thiếu thiết bị."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT id AS loan_id, device_id FROM loan ORDER BY id;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT l.id AS loan_id, d.label\nFROM loan l LEFT JOIN device d ON d.id = l.device_id ORDER BY l.id;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>\"Every ticket, including those without a device\" settles the join type. A plain (inner) <code>JOIN</code> keeps only rows that find a partner; a ticket with a null <code>device_id</code> matches nobody and is lost. <code>LEFT JOIN</code> keeps every left row and puts <code>NULL</code> in <code>label</code>.</p><p>One statement replaces the loop \"read the tickets, then ask for each device\".</p><pre>SELECT l.id AS loan_id, d.label\nFROM loan l LEFT JOIN device d ON d.id = l.device_id ORDER BY l.id;</pre><p><strong>Trace:</strong> tickets 10 and 11 both point to device 1, giving two <code>Mic</code> rows; 12 gives <code>Lens</code>; 13 gives <code>Mic</code> (device 4). Adding ticket 20 without a device gives <code>(20, NULL)</code>.</p><p>With an inner join the sample output is <strong>identical</strong>, because every ticket has a device. Only the added null row shows it. Do not conclude from a tidy dataset.</p><p>Do not add <code>DISTINCT</code> on <code>label</code>: two loans of the same Mic are two different events.</p><p>In JPA terms, <code>join fetch</code> is inner by default; for an optional relation write <code>left join fetch</code>. SQL interviews nearly always ask about <code>INNER</code> versus <code>LEFT</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>\"Mọi phiếu, kể cả phiếu thiếu thiết bị\" quyết định kiểu nối. <code>JOIN</code> thường (inner) chỉ giữ dòng tìm được bạn ghép; phiếu có <code>device_id</code> rỗng không ghép được với ai nên mất. <code>LEFT JOIN</code> giữ mọi dòng bên trái và điền <code>NULL</code> vào <code>label</code>.</p><p>Một câu này thay cho vòng lặp \"đọc phiếu rồi hỏi từng thiết bị\".</p><pre>SELECT l.id AS loan_id, d.label\nFROM loan l LEFT JOIN device d ON d.id = l.device_id ORDER BY l.id;</pre><p><strong>Chạy tay:</strong> phiếu 10 và 11 đều trỏ thiết bị 1, ra hai dòng <code>Mic</code>; 12 ra <code>Lens</code>; 13 ra <code>Mic</code> (thiết bị 4). Thêm phiếu 20 không có thiết bị: ra <code>(20, NULL)</code>.</p><p>Dùng inner join, trên dữ liệu mẫu kết quả <strong>giống hệt</strong>, vì phiếu nào cũng có thiết bị. Chỉ khi thêm dòng rỗng mới lộ. Đừng kết luận từ một bộ dữ liệu đẹp.</p><p>Đừng thêm <code>DISTINCT</code> theo <code>label</code>: hai phiếu của cùng một chiếc Mic là hai sự việc khác nhau.</p><p>Đối chiếu với JPA: <code>join fetch</code> mặc định là inner; quan hệ có thể rỗng thì viết <code>left join fetch</code>. Phỏng vấn SQL gần như luôn hỏi khác nhau giữa <code>INNER</code> và <code>LEFT</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "tepChinh": "query.sql",
+        "viDuVao": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Sample rows|||Dữ liệu mẫu",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "loan_id",
+                "label"
+              ],
+              "hang": [
+                [
+                  10,
+                  "Mic"
+                ],
+                [
+                  11,
+                  "Mic"
+                ],
+                [
+                  12,
+                  "Lens"
+                ],
+                [
+                  13,
+                  "Mic"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO loan VALUES(20,NULL,'U2',2,false)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "loan_id",
+                "label"
+              ],
+              "hang": [
+                [
+                  10,
+                  "Mic"
+                ],
+                [
+                  11,
+                  "Mic"
+                ],
+                [
+                  12,
+                  "Lens"
+                ],
+                [
+                  13,
+                  "Mic"
+                ],
+                [
+                  20,
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO loan VALUES(20,3,'U2',2,false)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "loan_id",
+                "label"
+              ],
+              "hang": [
+                [
+                  10,
+                  "Mic"
+                ],
+                [
+                  11,
+                  "Mic"
+                ],
+                [
+                  12,
+                  "Lens"
+                ],
+                [
+                  13,
+                  "Mic"
+                ],
+                [
+                  20,
+                  "Tripod"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "INNER JOIN loses loan 20 in the expanded fixture.|||INNER JOIN bỏ phiếu 20 trong ca bổ sung."
+        },
+        {
+          "loi": "Which side must retain every row? Start with the loan table.|||Bên nào cần giữ mọi dòng? Bắt đầu từ bảng phiếu."
+        }
+      ]
+    },
+    {
+      "title": "Available equipment",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 25,
+      "concepts": [
+        "Relationships: @ManyToOne, @OneToMany, @ManyToMany",
+        "Implement",
+        "Spring Boot 4.1.2"
+      ],
+      "prerequisites": [
+        "Java 21"
+      ],
+      "tags": [
+        "spring-boot",
+        "Như đi làm",
+        "Viết mã"
+      ],
+      "problemHtml": "<p>A borrower asks what is available. One microphone has a past return and a new open loan.</p><p>NOT EXISTS succeeds when no row matches a condition. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Open lesson</a></p><h4>Your task · query.sql</h4><ul><li>Return id and label for devices with no open loan, sorted by ID.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Sample result</h4><pre>id | label \n---+-------\n3  | Tripod\n4  | Mic</pre><p>Mic 1 has open ticket 11. Tripod 3 has no loans and Mic 4 was returned, so both are available.</p>",
+      "problemHtmlVi": "<p>Người mượn hỏi quầy còn thiết bị nào rảnh. Một micro đã từng được trả nhưng đang có phiếu mới.</p><p>NOT EXISTS kiểm xem có dòng nào thỏa điều kiện hay không và chỉ nhận trường hợp không có. <a href=\"/courses/spring-boot/learn?lessonSlug=sb-6-3-quan-he-jpa\">Xem bài học</a></p><h4>Việc của bạn · query.sql</h4><ul><li>Trả id, label cho thiết bị chưa có lượt mở, tăng dần id.</li></ul><pre>CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);</pre><h4>Kết quả trên dữ liệu mẫu</h4><pre>id | label \n---+-------\n3  | Tripod\n4  | Mic</pre><p>Mic 1 còn phiếu 11 nên bị loại. Tripod 3 chưa từng mượn và Mic 4 đã trả, nên cả hai còn rảnh.</p>",
+      "inputSpec": "Tables and rows in setup.sql.|||Bảng và dữ liệu trong setup.sql.",
+      "outputSpec": "Return id and label for devices with no open loan, sorted by ID.|||Trả id, label cho thiết bị chưa có lượt mở, tăng dần id.",
+      "constraints": "PostgreSQL. Leave setup.sql intact. Each run gets fresh data.|||PostgreSQL. Giữ nguyên setup.sql. Mỗi lần chạy có dữ liệu riêng.",
+      "examplesJson": [
+        {
+          "input": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+          "output": "id | label \n---+-------\n3  | Tripod\n4  | Mic   ",
+          "explanation": "Mic 1 has open ticket 11. Tripod 3 has no loans and Mic 4 was returned, so both are available.|||Mic 1 còn phiếu 11 nên bị loại. Tripod 3 chưa từng mượn và Mic 4 đã trả, nên cả hai còn rảnh."
+        }
+      ],
+      "hintsJson": [
+        "Does a past return prove current availability?|||Một lần trả trong quá khứ có đủ chứng minh đang rảnh không?",
+        "Find a reason to exclude each device.|||Tìm lý do loại từng thiết bị.",
+        "Check for the absence of an open ticket with the same ID.|||Kiểm sự vắng mặt của phiếu mở cùng id."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT id, label FROM device ORDER BY id;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT d.id, d.label FROM device d\nWHERE NOT EXISTS (SELECT 1 FROM loan l WHERE l.device_id = d.id AND NOT l.returned)\nORDER BY d.id;\n"
+        },
+        {
+          "name": "setup.sql",
+          "language": "sql",
+          "code": "-- setup.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- setup.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>\"Available\" means there is <strong>no</strong> open loan. That is a question about absence, so do not join and filter row by row: a device may have both returned and open loans. <code>NOT EXISTS</code> asks about the device as a whole.</p><pre>SELECT d.id, d.label FROM device d\nWHERE NOT EXISTS (SELECT 1 FROM loan l WHERE l.device_id = d.id AND NOT l.returned)\nORDER BY d.id;</pre><p><strong>Trace:</strong> Mic 1 has open loan 11, excluded. Lens 2 has open loan 12, excluded. Tripod 3 was never borrowed, no open loan, kept. Mic 4 has only returned loan 13, kept. Result 3 and 4.</p><p><code>JOIN ... WHERE l.returned</code> is wrong twice: it takes Mic 1 because it was <strong>once</strong> returned, and drops Tripod because there is nothing to join. <code>DISTINCT</code> hides repeats without fixing the logic.</p><p>An extra open loan with a null <code>device_id</code> changes nothing, while <code>NOT IN</code> would return nothing.</p><p>Equivalent: <code>LEFT JOIN loan l ON l.device_id = d.id AND NOT l.returned WHERE l.id IS NULL</code>. The state condition must be in <code>ON</code>; moving it to <code>WHERE</code> breaks it.</p>",
+      "solutionExplanationHtmlVi": "<p>\"Còn rảnh\" nghĩa là <strong>không có</strong> phiếu mở nào. Đó là câu hỏi về sự vắng mặt, nên đừng nối rồi lọc từng dòng: một thiết bị có thể có cả phiếu đã trả lẫn phiếu đang mở. <code>NOT EXISTS</code> hỏi đúng cho cả thiết bị.</p><pre>SELECT d.id, d.label FROM device d\nWHERE NOT EXISTS (SELECT 1 FROM loan l WHERE l.device_id = d.id AND NOT l.returned)\nORDER BY d.id;</pre><p><strong>Chạy tay:</strong> Mic 1 có phiếu 11 đang mở, loại. Lens 2 có phiếu 12 mở, loại. Tripod 3 chưa từng mượn, không có phiếu mở, lấy. Mic 4 chỉ có phiếu 13 đã trả, lấy. Kết quả 3 và 4.</p><p>Câu <code>JOIN ... WHERE l.returned</code> sai hai lần: lấy Mic 1 vì nó <strong>từng</strong> được trả, và bỏ Tripod vì không có phiếu nào để nối. Thêm <code>DISTINCT</code> chỉ che dòng lặp, không sửa logic.</p><p>Thêm một phiếu mở có <code>device_id</code> rỗng không làm đổi kết quả, trong khi <code>NOT IN</code> sẽ trả rỗng.</p><p>Cách tương đương: <code>LEFT JOIN loan l ON l.device_id = d.id AND NOT l.returned WHERE l.id IS NULL</code>. Điều kiện trạng thái phải nằm trong <code>ON</code>; đưa xuống <code>WHERE</code> là sai.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "tepChinh": "query.sql",
+        "viDuVao": "CREATE TABLE device(id int PRIMARY KEY, label text NOT NULL, room text NOT NULL);\nCREATE TABLE loan(id int PRIMARY KEY, device_id int REFERENCES device, member text NOT NULL,\n                  days int NOT NULL, returned boolean NOT NULL);\nINSERT INTO device VALUES (1,'Mic','A'),(2,'Lens','A'),(3,'Tripod','B'),(4,'Mic','B');\nINSERT INTO loan VALUES (10,1,'U1',2,true),(11,1,'U2',3,false),(12,2,'U1',1,false),(13,4,'U1',2,true);",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Sample rows|||Dữ liệu mẫu",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "label"
+              ],
+              "hang": [
+                [
+                  3,
+                  "Tripod"
+                ],
+                [
+                  4,
+                  "Mic"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO loan VALUES(20,3,'U3',2,false)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "label"
+              ],
+              "hang": [
+                [
+                  4,
+                  "Mic"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "More rows|||Dữ liệu mở rộng",
+            "an": true,
+            "themCsdl": "INSERT INTO loan VALUES(20,NULL,'U3',2,false)",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "label"
+              ],
+              "hang": [
+                [
+                  3,
+                  "Tripod"
+                ],
+                [
+                  4,
+                  "Mic"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filtering returned=true includes Mic 1 and loses Tripod.|||Lọc returned=true lấy nhầm Mic 1 và bỏ Tripod."
+        },
+        {
+          "loi": "Does a past return prove current availability? Find a reason to exclude each device.|||Một lần trả trong quá khứ có đủ chứng minh đang rảnh không? Tìm lý do loại từng thiết bị."
+        }
+      ]
+    }
+  ]
+}

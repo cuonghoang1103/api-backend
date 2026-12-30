@@ -1,0 +1,122 @@
+=== 52-1
+[vi]
+Phản hồi `ProblemDetail` cho `/labels/2` có `"instance":"/labels/2"`. Trường này trả lời câu "**lần lỗi nào**": nó chỉ tới lần xảy ra cụ thể, và khi bạn không tự gán, Spring MVC điền **đường dẫn của request**.
+
+- **Tên lớp ngoại lệ**: `ProblemDetail` không tự đưa `NoSuchElementException` ra ngoài, và cũng không nên, vì lộ chi tiết bên trong.
+- **Mã trạng thái**: đó là trường `status`, ở đây 404.
+- **Tên bean**: chi tiết của Spring, client không cần biết.
+
+Muốn nhóm lỗi theo **loại**, dùng `type` hoặc một thuộc tính mã lỗi của bạn. Nhóm theo `instance` thì mỗi id thành một "loại lỗi" riêng.
+
+[en]
+The `ProblemDetail` for `/labels/2` contains `"instance":"/labels/2"`. This field answers "**which occurrence**": it points at this particular failure, and when you do not set it, Spring MVC fills in the **request path**.
+
+- **Original exception class**: `ProblemDetail` does not expose `NoSuchElementException`, and should not, since that leaks internals.
+- **Status code**: that is the `status` field, here 404.
+- **Bean name**: a Spring detail the client has no use for.
+
+To group errors by **kind**, use `type` or your own error code property. Grouping by `instance` turns every id into its own "kind of error".
+
+=== 52-2
+[vi]
+Ném `Missing`, mà có handler cho `Exception` và cho `Runtime`. Ai nhận? Cái **gần lớp của lỗi nhất**: `Runtime` là cha trực tiếp, `Exception` là ông. Thứ tự bạn khai handler không tính.
+
+Vì dòng đầu vào đã liệt kê chuỗi lớp từ cụ thể đến cha, chỉ cần duyệt **chuỗi lớp** và trả tên đầu tiên có trong tập handler.
+[code]
+**Chạy tay** `Missing Runtime Exception / Exception Runtime`: `Missing` không có handler; `Runtime` có, trả ngay. `Exception` không được xét tới.
+
+Lỗi hay mắc là duyệt ngược vòng: đi qua **danh sách handler** và lấy cái đầu tiên khớp, ở đây ra `Exception`, đúng kiểu bộ xử lý chung che mất bộ xử lý riêng. Nếu handler được khai tình cờ theo thứ tự cụ thể trước, lỗi không lộ; hãy đặt cái chung lên đầu khi thử. Bản đầu tìm ra rồi lại trả `NONE`.
+
+Spring cũng chọn theo độ gần trong cây kế thừa, nhưng **trong một** `@RestControllerAdvice`. Giữa nhiều advice, thứ tự advice (`@Order`) có thể khiến một handler `Exception` ở advice ưu tiên hơn nhận trước handler cụ thể ở advice sau. Đó là câu hỏi phỏng vấn đáng chuẩn bị.
+
+[en]
+`Missing` is thrown, and there are handlers for `Exception` and `Runtime`. Who gets it? The one **closest to the error's class**: `Runtime` is the parent, `Exception` the grandparent. The order you declare handlers in does not count.
+
+The input already lists the class chain from specific to general, so walk **the class chain** and return the first name found in the handler set.
+[code]
+**Trace** `Missing Runtime Exception / Exception Runtime`: no handler for `Missing`; `Runtime` has one, return it. `Exception` is never considered.
+
+The usual mistake loops the other way round: over the **handler list**, taking the first match, which gives `Exception`, exactly how a generic handler hides a specific one. If handlers happen to be declared specific-first, the bug stays hidden; put the generic one first when testing. The starter finds the match and then returns `NONE`.
+
+Spring also picks by closeness in the hierarchy, but **within one** `@RestControllerAdvice`. Across several advice classes, advice order (`@Order`) can let an `Exception` handler in an earlier advice win over a specific one later. An interview question worth preparing.
+
+=== 52-3
+[vi]
+`GET /labels/2` trả `400 Bad Request`. Số 2 là id hợp lệ, request không sai gì; chỉ là **không có** nhãn đó. Mã đúng cho tình huống này là 404. 400 bảo client sửa request của họ, mà họ chẳng có gì để sửa.
+
+Lỗi nằm một chỗ: handler tạo `ProblemDetail` với `HttpStatus.BAD_REQUEST`. Đổi thành `NOT_FOUND`. Không cần `ResponseEntity`: Spring lấy mã HTTP từ chính `status` trong `ProblemDetail`.
+
+Sau khi sửa:
+[code]
+**Chạy tay:** `get(2)` không phải 1 nên ném `NoSuchElementException("missing label")`. Advice bắt, tạo problem 404, `title` thành `Not Found`, `detail` giữ thông điệp, `instance` được điền `/labels/2`. `/labels/1` không ném gì, trả `A`.
+
+**Sửa nhầm:** đổi chữ trong `detail` cho "đúng nghĩa" mà mã vẫn 400. Người đọc thấy ổn, máy thì vẫn coi là request sai. Bỏ luôn advice cũng không cho 404: ngoại lệ thoát ra thành lỗi server.
+
+**Đi làm:** client, gateway và hệ giám sát đều phản ứng theo **mã**, ít ai đọc câu chữ. Cẩn thận khi đưa `ex.getMessage()` ra ngoài: ở đây là câu bạn tự viết, còn thông điệp của thư viện có thể lộ tên bảng.
+
+[en]
+`GET /labels/2` returns `400 Bad Request`. 2 is a valid id and nothing is wrong with the request; there simply is **no** such label. The right code is 404. A 400 tells clients to fix their request, and they have nothing to fix.
+
+The fault is one spot: the handler builds `ProblemDetail` with `HttpStatus.BAD_REQUEST`. Change it to `NOT_FOUND`. No `ResponseEntity` is needed: Spring takes the HTTP status from the `status` inside `ProblemDetail`.
+
+After the fix:
+[code]
+**Trace:** `get(2)` is not 1, so it throws `NoSuchElementException("missing label")`. The advice catches it and builds a 404 problem: `title` becomes `Not Found`, `detail` keeps the message, `instance` is filled with `/labels/2`. `/labels/1` throws nothing and returns `A`.
+
+**Wrong fix:** rewording `detail` while the status stays 400. It reads fine to a person, but machines still see a bad request. Deleting the advice does not give 404 either: the exception escapes as a server error.
+
+**At work** clients, gateways and monitoring react to the **status**, rarely to the wording. Be careful exposing `ex.getMessage()`: here you wrote it, but a library message may reveal table names.
+
+=== 52-4
+[vi]
+Giám sát muốn biết **lỗi do client** nào xảy ra nhiều nhất. Ba việc theo thứ tự SQL thực hiện: lọc đúng nhóm 4xx, gom theo `code`, đếm rồi sắp.
+
+4xx nghĩa là từ 400 đến 499, nên cần **cả hai biên**.
+[code]
+**Chạy tay:** `WHERE` giữ hai dòng `MISSING` và một dòng `BAD`, loại `STORE` 500. Gom được `MISSING = 2`, `BAD = 1`. Sắp `hits` giảm dần.
+
+Viết `status >= 400` nghe đúng vì "lỗi là từ 400 trở lên", nhưng kéo cả 500 vào; lỗi server lẫn vào báo cáo lỗi client làm người trực đi tìm sai phía.
+
+`ORDER BY hits DESC, code`: thêm một `BAD` mã 409 thì hai nhóm cùng 2, và `code` quyết định `BAD` đứng trước. Thiếu khoá phụ, thứ tự lúc hoà không được bảo đảm, test lúc xanh lúc đỏ. `429` cũng thuộc 4xx.
+
+`MISSING` đến từ hai đường dẫn khác nhau mà vẫn một nhóm: đó là lý do API nên có mã lỗi ổn định, đừng nhóm theo câu thông báo hay URL.
+
+[en]
+Monitoring wants to know which **client errors** happen most. Three steps in the order SQL performs them: keep the 4xx rows, group by `code`, count and sort.
+
+4xx means 400 through 499, so you need **both bounds**.
+[code]
+**Trace:** `WHERE` keeps the two `MISSING` rows and one `BAD`, dropping `STORE` at 500. Grouping gives `MISSING = 2`, `BAD = 1`, sorted by descending `hits`.
+
+`status >= 400` sounds right because "errors start at 400", but it drags in 500; server faults mixed into a client error report send whoever is on call the wrong way.
+
+`ORDER BY hits DESC, code`: add a `BAD` with 409 and both groups have 2, so `code` puts `BAD` first. Without the secondary key, order among ties is not guaranteed and tests flicker. `429` is 4xx too.
+
+`MISSING` comes from two different paths yet forms one group: that is why an API should carry stable error codes, rather than grouping by message or URL.
+
+=== 52-5
+[vi]
+Form sai ba chỗ mà màn hình chỉ hiện một thì người dùng phải gửi ba lần. Cần gom: mỗi **trường** một nhóm, trong nhóm là các mã **không trùng**, tất cả có thứ tự cố định.
+
+`TreeMap` giữ tên trường đã sắp, `TreeSet` vừa loại trùng vừa sắp mã. `computeIfAbsent` chỉ tạo tập mới khi trường **chưa có**.
+[code]
+**Chạy tay** `days:Min name:Blank days:Max`: tạo `days={Min}`, `name={Blank}`, rồi thêm `Max` vào `days` sẵn có. In `days=Max+Min,name=Blank` (`Max` đứng trước `Min` vì `a` < `i`).
+
+Lỗi hay mắc là dùng `compute` (hoặc `put`) tạo tập mới mỗi lần: `Min` biến mất. Đầu vào mà mỗi trường chỉ có một lỗi không phát hiện được. `a:X a:X` thử phần loại trùng: phải ra `a=X`, không phải `X+X`. Bản đầu trả nguyên dòng nhập.
+
+Vì sao cần sắp? Validator không hứa thứ tự vi phạm, nên không sắp thì test so chuỗi lúc đạt lúc trượt.
+
+Trong Spring, `getBindingResult().getFieldErrors()` cho bạn nguyên liệu này. Đừng quên còn lỗi cấp đối tượng (`getGlobalErrors`), ví dụ "ngày kết thúc phải sau ngày bắt đầu", không thuộc trường nào.
+
+[en]
+If a form has three faults and the screen shows one, the user submits three times. Group them: one entry per **field**, holding **unique** codes, all in a fixed order.
+
+`TreeMap` keeps field names sorted, `TreeSet` both deduplicates and sorts codes. `computeIfAbsent` creates a new set only when the field is **not there yet**.
+[code]
+**Trace** `days:Min name:Blank days:Max`: create `days={Min}`, `name={Blank}`, then add `Max` to the existing `days`. Output `days=Max+Min,name=Blank` (`Max` precedes `Min` because `a` < `i`).
+
+The usual mistake is `compute` (or `put`) creating a fresh set every time: `Min` vanishes. Input with one error per field cannot detect it. `a:X a:X` tests deduplication: it must give `a=X`, not `X+X`. The starter returns the input line.
+
+Why sort at all? A validator promises no order for violations, so unsorted output makes string comparisons pass or fail at random.
+
+In Spring, `getBindingResult().getFieldErrors()` provides this material. Remember object-level errors too (`getGlobalErrors`), such as "end must be after start", which belong to no field.

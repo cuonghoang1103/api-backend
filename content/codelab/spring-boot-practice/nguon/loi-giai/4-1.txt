@@ -1,0 +1,118 @@
+=== 41-1
+[vi]
+`/boxes/latest` khớp được cả hai mẫu: `/latest` viết nguyên chữ, và `/{id}` nhận bất kỳ đoạn nào. Spring chọn ai? Mẫu **cụ thể hơn**, tức đường tĩnh. Nó gọi `latest()`, hàm này trả `box(7)`, kết quả `200 B7`.
+
+- **400 · lỗi kiểu**: bạn nghĩ `{id}` khai trước nên được thử trước, rồi `latest` không đổi được thành `int`. Spring MVC không chọn theo thứ tự khai báo.
+- **404**: chỉ xảy ra khi không mẫu nào khớp; ở đây có tới hai.
+- **405**: dành cho đường khớp mà sai phương thức HTTP. Request là GET và cả hai hàm đều là `@GetMapping`.
+
+Lời gọi `box(7)` bên trong là gọi Java thường, không có đổi kiểu hay định tuyến nào nữa.
+
+[en]
+`/boxes/latest` fits both patterns: the literal `/latest` and `/{id}`, which accepts any segment. Which does Spring pick? The **more specific** one, the literal path. It calls `latest()`, which returns `box(7)`, giving `200 B7`.
+
+- **400 · type error** assumes `{id}` is tried first because it is declared first, and then `latest` fails to become an `int`. Spring MVC does not choose by declaration order.
+- **404** happens only when no pattern matches; here two do.
+- **405** is for a matching path with the wrong HTTP method. This is a GET and both methods use `@GetMapping`.
+
+The inner `box(7)` is a plain Java call, with no conversion or routing.
+
+=== 41-2
+[vi]
+Bản đầu không trả sai mã mà **nổ** `ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2`. Với `GET /items`, `split` chỉ cho hai phần tử `""` và `items`, vậy mà điều kiện hỏi `parts[2]` trước tiên. Toán tử `||` chạy từ trái sang và dừng ở vế đúng đầu tiên, nên vế kiểm độ dài phải đứng **trước** vế đụng tới chỉ số.
+
+Sau đó là ba tầng theo đúng thứ tự: đường có khớp không (404), phương thức có đúng không (405), id có đổi được không (400).
+[code]
+**Chạy tay** `GET /items/5/`: `split("/", -1)` cho `""`, `items`, `5`, `""`, dài 4, trả `404`. `POST /items/x`: đường khớp, không phải GET, trả `405` và chưa hề parse `x`.
+
+Lỗi khó thấy: `split("/")` không có `-1` sẽ **vứt các chuỗi rỗng ở cuối**, nên `/items/5/` co lại còn ba phần và được `200`. Một đối số tưởng như thừa lại quyết định kết quả.
+
+`2147483648` vượt `int` nên `parseInt` ném lỗi, ra `400`.
+
+[en]
+The starter does not return a wrong code; it **crashes** with `ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2`. For `GET /items`, `split` yields only `""` and `items`, yet the condition asks for `parts[2]` first. `||` evaluates left to right and stops at the first true side, so the length test must come **before** anything that uses the index.
+
+Then come three layers in order: does the path match (404), is the method right (405), can the id be converted (400).
+[code]
+**Trace** `GET /items/5/`: `split("/", -1)` gives `""`, `items`, `5`, `""`, length 4, so `404`. `POST /items/x`: the path matches, it is not GET, so `405` without ever parsing `x`.
+
+A quiet bug: `split("/")` without `-1` **drops trailing empty strings**, so `/items/5/` shrinks to three parts and gets `200`. An argument that looks optional decides the answer.
+
+`2147483648` is past the `int` range, so `parseInt` throws and you get `400`.
+
+=== 41-3
+[vi]
+`/boxes/2` chạy tốt, `POST` vẫn 405, riêng `/boxes/latest` nhận **400**. 400 chứ không phải 404, nghĩa là đã có một mẫu nhận request này. Chỉ có `/{id}` nhận được, rồi nó thất bại khi đổi `latest` thành `int`. Vậy đường dành riêng cho `latest` đâu? Nó bị khai thành `/last`.
+
+Sửa đúng một chuỗi thành `@GetMapping("/latest")`. Đường tĩnh cụ thể hơn nên thắng `{id}`.
+[code]
+**Chạy tay:** `GET /boxes/latest` gọi `latest()`, trả `B7`. `GET /boxes/2` không khớp đường tĩnh, vào `box(2)`, trả `B2`. `POST /boxes/2` có đường khớp mà không có hàm cho POST, trả 405 kèm header `Allow: GET`.
+
+**Sửa nhầm:** đổi luôn `/{id}` thành `/latest`, hoặc gộp hai thứ vào một hàm, thì `/boxes/2` mất đường và test `number` đỏ. Bắt `"latest"` bằng cách đổi `int id` thành `String` cũng khiến bạn phải tự xử lý mọi chuỗi lạ.
+
+**Đi làm:** đổi tên URL đang được dùng thì giữ cả hai một thời gian: `@GetMapping({"/latest", "/last"})`. Và viết một test cho mỗi đường tĩnh nằm cạnh đường có biến.
+
+[en]
+`/boxes/2` works, `POST` still gives 405, only `/boxes/latest` gets **400**. A 400 rather than a 404 means some pattern accepted the request. Only `/{id}` could, and then it failed to turn `latest` into an `int`. So where is the dedicated route? It was declared as `/last`.
+
+Fix that one string: `@GetMapping("/latest")`. The literal path is more specific and beats `{id}`.
+[code]
+**Trace:** `GET /boxes/latest` calls `latest()` and returns `B7`. `GET /boxes/2` does not match the literal, enters `box(2)` and returns `B2`. `POST /boxes/2` matches a path with no POST method, so 405 with an `Allow: GET` header.
+
+**Wrong fixes:** turning `/{id}` itself into `/latest` removes the numeric route and `number` fails. Catching `"latest"` by changing `int id` to `String` leaves you handling every odd string yourself.
+
+**At work,** when renaming a URL in use, keep both for a while: `@GetMapping({"/latest", "/last"})`. And give every literal route that sits beside a variable one its own test.
+
+=== 41-4
+[vi]
+Phiếu cần **thiết bị số 2**, không phải "thiết bị tên Lens". Hôm nay hai câu đó trả cùng một dòng, vì dữ liệu mẫu tình cờ như thế. Địa chỉ `/devices/2` mang khoá chính, nên điều kiện phải lọc theo khoá chính.
+[code]
+**Chạy tay:** quét bảng `device`, chỉ dòng `(2, 'Lens', 'A')` thoả `id = 2`; chiếu hai cột `id, label`. Không có id 2 thì trả bảng rỗng, controller có thể đổi thành 404.
+
+Máy chấm thử ba biến thể và chúng làm lộ cách lọc theo tên:
+- Đổi tên thiết bị 2 thành `Scope`: `WHERE label = 'Lens'` trả rỗng.
+- Đổi thiết bị 1 thành `Lens`: lọc theo tên trả hai dòng, hoặc trả nhầm thiết bị.
+
+Đi làm, giá trị 2 đến từ người dùng, hãy truyền bằng **tham số** (`WHERE id = ?` hoặc `:id` trong repository). Nối chuỗi vào câu SQL mở cửa cho SQL injection.
+
+[en]
+The slip needs **device number 2**, not "the device called Lens". Today both return the same row, only because of the sample data. The address `/devices/2` carries the primary key, so filter on the primary key.
+[code]
+**Trace:** scan `device`; only row `(2, 'Lens', 'A')` satisfies `id = 2`; project `id, label`. With no id 2 the result is empty, which a controller can turn into 404.
+
+The grader tries variations that expose filtering by name:
+- Rename device 2 to `Scope`: `WHERE label = 'Lens'` returns nothing.
+- Rename device 1 to `Lens`: filtering by name returns two rows, or the wrong device.
+
+At work that 2 comes from the user, so pass it as a **parameter** (`WHERE id = ?`, or `:id` in a repository). Concatenating it into SQL opens the door to SQL injection.
+
+=== 41-5
+[vi]
+Một bộ kiểm khói (smoke test) phải trả lời: cả **hai** đường có được thử, và không lần nào hỏng? Đó là hai điều kiện, và đếm số `200` không kiểm được điều nào: `latest=200` hai lần cũng cho hai số `200`.
+
+Giữ một tập `missing` gồm hai URL bắt buộc. Gặp URL ngoài danh sách thì bỏ qua. URL trong danh sách mà khác `200` thì `FAIL` ngay; bằng `200` thì gạch khỏi tập. Cuối cùng tập phải rỗng.
+[code]
+**Chạy tay** `/boxes/2=400 /boxes/2=200 /boxes/latest=200`: cặp đầu là URL bắt buộc, mã 400, trả `FAIL`. Lần `200` sau không xoá được lần hỏng trước.
+
+Hai phiên bản hỏng:
+- Bản đầu `return` luôn `PASS`.
+- Bỏ câu kiểm `200`: chỉ cần gọi tới là tính đạt, dòng trên ra `PASS`.
+
+`/other=500` không ảnh hưởng, vì bộ kiểm này chỉ nói về hai đường của nó.
+
+**Đi làm:** `deploy` thường có bước gọi vài URL sau khi lên bản mới, và mã 404 ở đó nghĩa là đường chưa được gắn. Bộ kiểm không bao giờ đỏ thì tệ hơn không có, vì ai cũng tin nó.
+
+[en]
+A smoke test has to answer: were **both** routes tried, and did neither ever fail? Those are two conditions, and counting `200`s checks neither: `latest=200` twice also yields two `200`s.
+
+Keep a `missing` set with the two required URLs. Skip other URLs. A required URL with any status but `200` means `FAIL` immediately; a `200` removes it from the set. At the end the set must be empty.
+[code]
+**Trace** `/boxes/2=400 /boxes/2=200 /boxes/latest=200`: the first pair is a required URL with 400, so `FAIL`. A later `200` does not erase an earlier failure.
+
+Two broken versions:
+- The starter always returns `PASS`.
+- Dropping the `200` check counts any call as success, so that line prints `PASS`.
+
+`/other=500` does not matter, since this test only speaks for its two routes.
+
+**At work,** deployments often call a few URLs after a release, and a 404 there means the route was never mounted. A check that can never fail is worse than none, because people trust it.

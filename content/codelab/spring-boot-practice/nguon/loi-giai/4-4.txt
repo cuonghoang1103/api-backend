@@ -1,0 +1,122 @@
+=== 44-1
+[vi]
+Phản hồi đã ra tới client với `ok`, nhưng thiếu header. Filter của ta gọi `chain.doFilter` **trước**, rồi mới gán. Trong lúc đó `ping` gọi `flushBuffer()`: phản hồi được **commit**, tức header và phần đầu đã gửi đi. Khi quyền quay về filter, `isCommitted()` là `true`, điều kiện `!` thành sai và `setHeader` không chạy.
+
+- **Thiếu `@RequestBody`**: `ping` là GET không nhận thân.
+- **Sai URL**: client nhận đúng `ok`, tức đã tới đúng hàm.
+- **Thiếu converter**: hàm trả `void` và tự ghi bằng `getWriter()`, không cần chuyển đổi gì.
+
+Quy tắc nhớ: header đi **trước** thân, nên muốn thêm header chắc chắn thì gán trước khi chuyển request xuống dưới.
+
+[en]
+The client received `ok`, but no header. Our filter calls `chain.doFilter` **first** and sets the header afterwards. Meanwhile `ping` calls `flushBuffer()`: the response is **committed**, meaning the status and headers have been sent. When control returns to the filter, `isCommitted()` is `true`, the negated condition is false, and `setHeader` never runs.
+
+- **Missing `@RequestBody`**: `ping` is a GET with no body to read.
+- **Wrong URL**: the client got `ok`, so the right method ran.
+- **Missing converter**: the method returns `void` and writes through `getWriter()`, so nothing needs converting.
+
+Remember: headers travel **before** the body, so to be sure a header is sent, set it before passing the request down.
+
+=== 44-2
+[vi]
+Giá trị do máy ngoài gửi sẽ được ghi vào log theo dòng. Nếu nó chứa ký tự xuống dòng, người gửi có thể tự chế ra một dòng log giả (log injection). Nếu nó dài vài nghìn ký tự, log phình lên. Nên chỉ nhận đúng những gì mình cho phép: chữ ASCII, số, `-`, `_`, dài 1 đến 32.
+
+Một biểu thức chính quy diễn đạt trọn luật đó. `matches` đòi **cả chuỗi** khớp, nên không cần `^` và `$`.
+[code]
+**Chạy tay** `A_7-2`: năm ký tự đều trong tập cho phép, trả nguyên. `A 7` có dấu cách, `NEW`. `é` không phải ASCII, `NEW`.
+
+Dòng 33 chữ số là đầu vào bắt lỗi quan trọng: thay `{1,32}` bằng `+` thì mọi thử nghiệm ngắn đều xanh, chỉ chuỗi quá dài lọt qua. Lỗi ngược lại là quên `_` hay `-`, loại nhầm `A_7-2`; còn `\\w` thì không có `-`.
+
+Trong regex, đặt `-` ở cuối nhóm `[...]` để nó được hiểu là dấu gạch, không phải "từ... đến...".
+
+**Đi làm:** mọi header đều là dữ liệu người dùng. Kiểm nó ngay ở filter đầu tiên, rồi từ đó về sau mã bên trong được tin.
+
+[en]
+A value sent from outside will be written into a line-based log. If it contains a newline, the sender can forge a fake log line (log injection). If it is thousands of characters long, the log bloats. So accept only what you allow: ASCII letters, digits, `-`, `_`, length 1 to 32.
+
+One regular expression states the whole rule. `matches` requires the **entire string** to match, so no `^` or `$` is needed.
+[code]
+**Trace** `A_7-2`: all five characters are allowed, so return it. `A 7` has a space, `NEW`. `é` is not ASCII, `NEW`.
+
+The 33-digit line matters: replace `{1,32}` with `+` and every short test still passes; only the oversized value slips through. The opposite mistake is forgetting `_` or `-` and rejecting `A_7-2`; `\\w` does not include `-`.
+
+Put `-` last inside `[...]` so it means a hyphen and not a range.
+
+**At work,** every header is user input. Check it in the first filter, and code further in can trust it.
+
+=== 44-3
+[vi]
+Log test cho thấy `200 ok` đi cùng `X-Trace=null`. Request chạy tốt, chỉ header rơi mất. Lần theo thứ tự: filter gọi `chain` trước, `ping` ghi `ok` rồi `flushBuffer()`, phản hồi đã commit. Lúc filter định gán header thì câu `if (!response.isCommitted())` sai.
+
+Sửa bằng cách đổi chỗ: gán header **trước** `chain.doFilter`, bỏ luôn câu `if`.
+[code]
+**Chạy tay:** filter đặt `X-Trace: t7`, chuyển xuống, `ping` ghi thân và flush, header đi cùng thân. `/no-route` vẫn 404 và cũng mang header, vì filter chạy trước khi Spring tìm handler.
+
+**Sửa nhầm:** chỉ xoá câu `if` mà vẫn gán sau chain. MockMvc có thể vẫn cho qua, còn server thật bỏ qua header đặt sau khi đã commit: test xanh, production vẫn thiếu. Bỏ `flushBuffer()` trong `ping` thì chỉ chữa một endpoint; endpoint tải tệp lớn khác sẽ dính lại.
+
+**Cách khác:** `HandlerInterceptor` làm được việc này cho request vào tới Spring MVC, nhưng request bị một filter phía trước chặn thì không tới. **Phỏng vấn:** filter thuộc servlet, bọc ngoài `DispatcherServlet`; interceptor nằm bên trong.
+
+[en]
+The test log shows `200 ok` beside `X-Trace=null`. The request worked; only the header was lost. Follow the order: the filter calls `chain` first, `ping` writes `ok` and calls `flushBuffer()`, so the response is committed. By the time the filter wants to set the header, `if (!response.isCommitted())` is false.
+
+Fix it by swapping the order: set the header **before** `chain.doFilter` and drop the `if`.
+[code]
+**Trace:** the filter sets `X-Trace: t7` and passes on, `ping` writes and flushes, and the header leaves with the body. `/no-route` is still 404 and carries the header too, because the filter runs before Spring looks for a handler.
+
+**Wrong fixes:** deleting only the `if` while still setting the header afterwards. MockMvc may accept it, but a real server ignores headers set after commit: green test, missing header in production. Removing `flushBuffer()` cures one endpoint; the next one streaming a large file hits it again.
+
+**Alternative:** a `HandlerInterceptor` can do this for requests reaching Spring MVC, but not for those an earlier filter rejects. **Interview:** a filter belongs to the servlet layer and wraps `DispatcherServlet`; an interceptor lives inside it.
+
+=== 44-4
+[vi]
+"Request từng chạm repository" và "bước cuối cùng của request" là hai câu khác nhau. A đi `C`, `R`, rồi `E`: bước lớn nhất là 3, nhưng bước `R` lớn nhất là 2. Vậy phải **lọc trước, tổng hợp sau**.
+
+`WHERE layer = 'R'` bỏ mọi dòng khác tầng, `GROUP BY req` gom theo request, `max(step)` lấy lần chạm kho muộn nhất. B không có dòng `R` nào nên biến mất, đúng yêu cầu.
+[code]
+**Chạy tay** dữ liệu mẫu: sau `WHERE` chỉ còn `(A, 2, R)`. Một nhóm, kết quả `A | 2`.
+
+Câu sai thường gặp lấy `max(step)` trên mọi dòng: được `A 3` và `B 1`, sai cả số lẫn danh sách. Thêm bước `(A, 4, R)` thì đáp án đúng đổi thành 4, chứng tỏ truy vấn đọc dữ liệu chứ không đoán. Thêm request `D` chỉ có `R` thì nó phải xuất hiện.
+
+`ORDER BY req` không thừa: `GROUP BY` không hứa thứ tự.
+
+Nhớ thứ tự logic của SQL: `WHERE` chạy trước `GROUP BY`, còn muốn lọc **theo kết quả gộp** (ví dụ request chạm kho hơn hai lần) thì dùng `HAVING count(*) > 2`. Phỏng vấn rất hay hỏi chỗ khác nhau này.
+
+[en]
+"Requests that reached a repository" and "the last step of a request" are different questions. A goes `C`, `R`, then `E`: its largest step is 3, but its largest `R` step is 2. So **filter first, aggregate afterwards**.
+
+`WHERE layer = 'R'` drops the other layers, `GROUP BY req` groups by request, and `max(step)` takes the latest repository visit. B has no `R` row, so it disappears, as required.
+[code]
+**Trace** the sample: after `WHERE` only `(A, 2, R)` remains. One group, result `A | 2`.
+
+The usual wrong query takes `max(step)` over all rows: `A 3` and `B 1`, wrong numbers and wrong list. Adding `(A, 4, R)` changes the right answer to 4, showing the query reads the data. A request `D` with only an `R` step must appear.
+
+`ORDER BY req` is not redundant: `GROUP BY` promises no order.
+
+Remember SQL's logical order: `WHERE` runs before `GROUP BY`; to filter **on the aggregate** (say, requests that touched the store more than twice) use `HAVING count(*) > 2`. Interviewers like this difference.
+
+=== 44-5
+[vi]
+Server dùng lại thread. `ThreadLocal` gắn dữ liệu với **thread**, không phải với request, nên mã theo dõi của A còn nằm đó khi thread phục vụ B, trừ khi có ai xoá.
+
+Câu hỏi là xoá ở đâu cho chắc. Đặt sau phần xử lý thì lúc có lỗi sẽ bị nhảy qua. `finally` chạy dù thành công hay ném exception.
+[code]
+**Chạy tay** `A:fail B:ok`: gán `A`, ném lỗi, `catch` nhận, `finally` xoá, `get()` là `null`, không đếm. B tương tự. Kết quả `0`.
+
+Hai cách viết rò:
+- Chỉ xoá khi `ok`: với `A:fail B:ok` đếm được 1. Đầu vào toàn `ok` không lộ gì, phải có một lỗi.
+- Thay `remove()` bằng `set` một giá trị "rỗng" nào đó (bản đầu đặt `stale`): vẫn còn thứ nằm lại, đếm mọi lượt.
+
+Trong ứng dụng thật, `MDC` của thư viện log dùng đúng cơ chế này. Quên xoá thì log của người sau mang mã của người trước, và bạn điều tra nhầm request. Mẫu chuẩn là `try { chain.doFilter(...) } finally { MDC.remove("trace"); }`. Với xử lý bất đồng bộ, công việc nhảy sang thread khác nên mã không tự đi theo.
+
+[en]
+Servers reuse threads. `ThreadLocal` ties data to the **thread**, not to the request, so A's trace ID is still there when the thread serves B unless someone removes it.
+
+The question is where to remove it reliably. Code after the handler is skipped when an error is thrown. `finally` runs whether it succeeds or throws.
+[code]
+**Trace** `A:fail B:ok`: set `A`, throw, caught, `finally` removes, `get()` is `null`, nothing counted. B likewise. Result `0`.
+
+Two leaky versions:
+- Removing only on `ok`: `A:fail B:ok` counts 1. All-`ok` input shows nothing; you need a failure.
+- Replacing `remove()` with `set` of some placeholder (the starter sets `stale`): something is always left behind and every event counts.
+
+Real logging `MDC` works this way. Forget to clear it and the next user's log lines carry the previous ID, so you investigate the wrong request. The standard shape is `try { chain.doFilter(...) } finally { MDC.remove("trace"); }`. With asynchronous work the task moves to another thread and the ID does not follow.

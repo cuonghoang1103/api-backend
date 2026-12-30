@@ -1,0 +1,26 @@
+=== m5-1
+[vi]
+Hai lần POST đều trả `id: 1`, và `GET /loans/1` ngay sau đó lại 404. Hai triệu chứng, một nguyên nhân: id được tính bằng `issued.size() + 1`, mà `issued` **không bao giờ được ghi**. Kích thước mãi là 0.
+
+Thêm `issued.put(id, ticket)` trước khi trả phản hồi.
+[code]
+**Chạy tay:** lần một, `size` 0, id 1, cất phiếu. Lần hai, `size` 1, id 2, cất phiếu. `GET /loans/1` tìm thấy; `GET /loans/3` chưa có, vẫn 404. `location` vốn đã xanh vì phản hồi 201 được dựng đúng, chỉ thiếu bước lưu: một phản hồi đẹp không chứng minh dữ liệu đã được giữ.
+
+**Sửa nhầm:** thêm biến đếm `nextId++` mà không lưu. `second` có thể xanh, vì id đã là 2, nhưng `fetch` vẫn đỏ.
+
+**Vì sao có `synchronized`?** Tính id rồi cất là hai bước. Hai request chen vào giữa sẽ cùng nhận một id và phiếu sau đè phiếu trước. Đừng bỏ từ khoá đó. Nó chỉ bảo vệ **một** tiến trình; khởi động lại là mất hết phiếu, và hai bản ứng dụng mỗi bản một danh sách.
+
+**Đi làm:** vì thế id thường do database cấp (identity hoặc sequence). `size() + 1` còn cấp lại id cũ nếu có chức năng xoá phiếu.
+
+[en]
+Both POSTs return `id: 1`, and `GET /loans/1` right after gives 404. Two symptoms, one cause: the id is `issued.size() + 1`, and `issued` is **never written**. Its size stays 0.
+
+Add `issued.put(id, ticket)` before returning the response.
+[code]
+**Trace:** first call, size 0, id 1, store it. Second, size 1, id 2, store it. `GET /loans/1` finds it; `GET /loans/3` does not exist, still 404. `location` already passed because the 201 response was built correctly; only the saving step was missing. A nice response does not prove the data was kept.
+
+**Wrong fix:** a `nextId++` counter without storing. `second` may pass, since the id is 2, but `fetch` still fails.
+
+**Why `synchronized`?** Computing the id and storing are two steps. Two requests slipping in between would get the same id and one ticket would overwrite the other. Keep the keyword. It protects only **one** process; a restart loses every ticket, and two instances each keep their own list.
+
+**At work** this is why the database usually assigns ids (identity or sequence). `size() + 1` would also reissue an old id once tickets can be deleted.

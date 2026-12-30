@@ -52,6 +52,10 @@ await trinhDuyet.close();
 may.close();
 may.closeAllConnections();`;
 
+import G11_1 from './giang/aic-11-1.mjs';
+import G11_2 from './giang/aic-11-2.mjs';
+import G11_3 from './giang/aic-11-3.mjs';
+
 export default {
   lessons: [
     {
@@ -61,6 +65,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Codex CLI 0.180.0. Nhiệm vụ 10 phút: gõ năm lệnh vào bức tường của Codex, đoán lệnh nào lọt. Đo thật: ghi ra ngoài bị chặn, .env thì đọc được, còn npm test đứng im vì không mở nổi cổng. Mười mấy dòng cấu hình sửa cả hai chỗ.',
       content: `
+${G11_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Other tools</span>
 <h2>Codex from zero: the wall comes before the question</h2>
@@ -256,6 +261,7 @@ ${ds(['Học công cụ thứ hai vì có lý do, đừng vì sợ mình lạc h
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Codex CLI 0.180.0 và Claude Code 2.1.358. Nhiệm vụ 10 phút: năm dòng lệnh để hai agent đọc chung một tệp dặn và chung một skill. Đo thật: Codex không đọc CLAUDE.md, luật forbidden bị lách bằng bốn kiểu gõ, còn codex review bắt được lỗi cài thử trong 25 giây.',
       content: `
+${G11_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Other tools</span>
 <h2>One set of rules for two agents</h2>
@@ -455,6 +461,7 @@ ${ds(['Viết một lần trong AGENTS.md, CLAUDE.md chỉ trỏ sang.', 'Một 
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 theo tài liệu Antigravity và agy 1.6.4 --help; bài này CHƯA chạy agent của Antigravity, chỗ nào chạy thật đều ghi rõ. Nhiệm vụ 10 phút: mở trang datlich ở bề rộng điện thoại 360px và nhìn cái mà 28 bài test xanh không thấy.',
       content: `
+${G11_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Other tools</span>
 <h2>Antigravity: a plan you comment on, a browser it drives</h2>

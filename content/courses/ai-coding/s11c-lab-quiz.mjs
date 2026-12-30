@@ -70,6 +70,8 @@ const MAU = `
 +      if (!laGio(moi.batDau) || !laGio(moi.ketThuc)) return traJson(res, 400, { loi: 'Giờ phải là số phút trong ngày, ví dụ 540' });
 `;
 
+import G11_7 from './giang/aic-11-7.mjs';
+
 export default {
   lessons: [
     {
@@ -79,6 +81,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358 và Codex CLI 0.180.0. Lab chương 11, chừng 60 tới 90 phút, làm tiếp trên repo datlich. Một bên làm nửa đầu, bên kia làm nốt từ tờ bàn giao, rồi soát chéo. Bảng chấm 12 điểm: bản gốc 1/12, bản thiếu điều đã chốt 9/12. Chỉ có một công cụ cũng làm được.',
       content: `
+${G11_7}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Lab</span>
 <h2>Lab: "when is the room free?", one task, two heads</h2>

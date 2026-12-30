@@ -52,6 +52,10 @@ cd tran-claude && claude -p "$DE" --effort medium \\
 cd ../tran-codex && codex exec "$DE" --effort medium -s workspace-write
 node cham.mjs ../tran-claude ; node cham.mjs ../tran-codex      # bộ kiểm giấu`;
 
+import G11_4 from './giang/aic-11-4.mjs';
+import G11_5 from './giang/aic-11-5.mjs';
+import G11_6 from './giang/aic-11-6.mjs';
+
 export default {
   lessons: [
     {
@@ -61,6 +65,7 @@ export default {
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 theo trang chính thức của từng công cụ; bài này KHÔNG chạy công cụ nào trong số đó. Nhiệm vụ 10 phút: mở trang gốc của một công cụ bạn từng nghe, tìm ba điều: ai còn được dùng, bản cuối ra ngày nào, nó chặn lệnh nguy hiểm bằng gì.',
       content: `
+${G11_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Other tools</span>
 <h2>Cursor, Copilot, OpenCode and the rest: one hour is enough</h2>
@@ -238,6 +243,7 @@ ${ds(['Ba chỗ ngồi, rất nhiều cái tên.', 'Ai được dùng, bản cu�
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358 và Codex CLI 0.180.0. Nhiệm vụ 10 phút: viết một tờ bàn giao dưới 15 dòng cho việc đang làm dở. Đo thật: Claude làm nửa đầu, Codex làm nửa sau, có tờ giấy và không có. Cả hai lần 39/39 test xanh, nhưng một lần sai đúng điều đã chốt.',
       content: `
+${G11_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Other tools</span>
 <h2>Hand the work over: thirteen lines that matter</h2>
@@ -417,6 +423,7 @@ ${ds(['Đã xong, đã chốt và vì sao, bước tiếp theo, lệnh kiểm.',
       isFreePreview: true,
       description: 'Kiểm ngày 30/12/2026 với Claude Code 2.1.358 và Codex CLI 0.180.0. Nhiệm vụ 10 phút: viết năm phép kiểm giấu cho một việc của bạn trước khi giao cho agent nào. Đo thật: ba lượt mỗi bên, cùng commit, cùng câu, 16/16 cả sáu lượt. Một lần đấu không nói bên nào giỏi hơn, nhưng dạy cách tự so.',
       content: `
+${G11_6}
 <div class="ml-en">
 <span class="eyebrow">Chapter 11 · Other tools</span>
 <h2>Same task, two agents: a match with an honest ending</h2>
@@ -467,7 +474,7 @@ ${bang(['320 wide, a long name', 'Column with the room'], [
     ['Claude Code', '<code>A101</code>'],
     ['Codex', '<code>A1</code> and below it <code>01</code>'],
   ])}
-<p>I let each side review the other. The review of Claude's work by Codex: no problems. The review of Codex's work by Claude: "a short room name can break in the middle, src/server.mjs line 58", found by calculating, without a browser. I repeated it in the browser, it was right.</p>
+<p>I let each side review the other. The review of Claude's work by Codex: no problems. The review of Codex's work by Claude: "a short room name can break in the middle, src/server.mjs line 58", found by calculating, without a browser. I repeated it in the browser, it was right. Then I let Codex review its own change: "no actionable regressions", and the broken name was right there. The same tool in a new session still shared the writer's blind spot.</p>
 <p>Does that mean Claude wins? No. One round, one task, one lucky or unlucky line of CSS. Next time it can be the other way round. What it does show: <strong>a second reader found something that 29 tests and the writer had missed.</strong></p>
 
 <h3>What this match does not prove</h3>
@@ -555,7 +562,7 @@ ${bang(['Rộng 320, tên người đặt dài', 'Cột phòng hiện ra'], [
     ['Claude Code', '<code>A101</code>'],
     ['Codex', '<code>A1</code>, xuống dòng là <code>01</code>'],
   ])}
-<p>Mình cho hai bên soát chéo. Codex soát bài của Claude: không có vấn đề. Claude soát bài của Codex: "tên phòng ngắn có thể bị bẻ giữa chữ, src/server.mjs dòng 58". Nó tìm ra bằng cách tính nhẩm bề rộng, không hề mở trình duyệt. Mình mở trình duyệt thử lại, đúng thật.</p>
+<p>Mình cho hai bên soát chéo. Codex soát bài của Claude: không có vấn đề. Claude soát bài của Codex: "tên phòng ngắn có thể bị bẻ giữa chữ, src/server.mjs dòng 58". Nó tìm ra bằng cách tính nhẩm bề rộng, không hề mở trình duyệt. Mình mở trình duyệt thử lại, đúng thật. Rồi mình cho Codex tự soát lại bản của chính nó: "không thấy lỗi nào cần sửa", mà tên phòng bị bẻ nằm ngay trong đó. Cùng một công cụ, dù mở phiên mới, vẫn mù đúng chỗ người viết đã mù.</p>
 <p>Vậy là Claude thắng? Không. Một lượt, một đề, một dòng CSS gặp may hoặc xui. Lần sau có thể ngược lại. Điều nó cho thấy là: <strong>người đọc thứ hai tìm ra thứ mà 29 bài test và người viết đều bỏ sót.</strong></p>
 
 <h3>Trận này KHÔNG chứng minh điều gì?</h3>

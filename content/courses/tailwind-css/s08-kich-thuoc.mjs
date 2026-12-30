@@ -1,3 +1,8 @@
+import G08_1 from './giang/twc-08-1.mjs';
+import G08_2 from './giang/twc-08-2.mjs';
+import G08_3 from './giang/twc-08-3.mjs';
+import G08_4 from './giang/twc-08-4.mjs';
+import G08_5 from './giang/twc-08-5.mjs';
 const REF = '?ref=%2Fcourses%2Ftailwind-css%2Flearn&reflabel=Tailwind%20CSS';
 /**
  * Tailwind CSS — Chương 8: Kích thước đầu ra, đo thật.
@@ -19,6 +24,7 @@ export default {
       type: 'VIDEO',
       description: 'Dựng chính config và chính mã nguồn của kho này: 371.550 byte thô, 45.242 byte sau gzip, 3.664 quy tắc, ~5,3 giây. Bốn con số ấy trả lời gần hết các câu hỏi mà người ta thường tranh cãi bằng cảm giác.',
       content: `
+${G08_1}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.1</span>
 <h2>Build it and weigh it</h2>
@@ -212,6 +218,7 @@ run 3: 5.205 ms
       type: 'VIDEO',
       description: 'Đo có ĐỐI CHỨNG: CSS Tailwind nén 8,52:1, CSS viết tay 3,68:1, mã nguồn .tsx 4,10:1. Và cú so sánh dứt điểm — `globals.css` 166 KB thô nén xuống 45.229 B, gần Y HỆT bản Tailwind 371 KB. Một nửa kích thước thô, CÙNG cái giá qua mạng.',
       content: `
+${G08_2}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.2</span>
 <h2>Why gzip ends the raw-size argument</h2>
@@ -383,6 +390,7 @@ globals.css       166.234 byte tho  ->  45.229 byte gzip
       type: 'VIDEO',
       description: 'Không phải "tiện ích nói chung". Gradient và shadow là 11,8% số quy tắc và 28,4% số byte — nặng gấp 2,4 lần mức trung bình. Và giá trị tuỳ ý là 29,6% quy tắc nhưng 33,1% byte. Byte tập trung ở chỗ ĐOÁN ĐƯỢC.',
       content: `
+${G08_3}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.3</span>
 <h2>Where the bytes actually concentrate</h2>
@@ -609,6 +617,7 @@ byte tuy y          : 105.189 / 317.448  (33,1% so byte)
       type: 'VIDEO',
       description: 'Chĩa `content` vào một đường dẫn gõ sai: dựng xong trong 147 ms thay vì 5.300 ms, đầu ra 10.379 byte, KHÔNG quy tắc nào. Nhanh gấp 36 lần vì nó KHÔNG LÀM GÌ. Ba con số ấy là chữ ký của một glob hỏng.',
       content: `
+${G08_4}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.4</span>
 <h2>A fast build is a symptom, not a win</h2>
@@ -814,6 +823,7 @@ fi
       type: 'VIDEO',
       description: 'Bốn bước xếp theo BYTE TIẾT KIỆM chia CÔNG SỨC, đo từ chính kho này — và một lập luận rằng với 45 KB thì bước một và hai là chỗ NÊN DỪNG. Cộng ba cú "tối ưu" LÀM MỌI THỨ TỆ ĐI.',
       content: `
+${G08_5}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.5</span>
 <h2>The optimisation order, and where to stop</h2>
